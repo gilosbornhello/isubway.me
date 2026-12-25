@@ -1,0 +1,29 @@
+{
+  "name": "isubway.me",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test \"tests/{unit,reference,boundary}/**/*.test.ts\"",
+    "data:build": "if [ -f tools/data-build.ts ]; then node --import tsx tools/data-build.ts; else echo 'data:build 尚未实现，由 T02 提供' >&2; exit 1; fi",
+    "data:check": "if [ -f tools/data-check.ts ]; then node --import tsx tools/data-check.ts; else echo 'data:check 尚未实现，由 T02 提供' >&2; exit 1; fi",
+    "build": "vite build && node --import tsx tools/budget.ts dist",
+    "preview": "vite preview",
+    "test:e2e": "node --import tsx --test --test-concurrency=1 \"tests/e2e/**/*.test.ts\"",
+    "test:perf": "if ls tests/perf/*.test.ts >/dev/null 2>&1; then node --import tsx --test --test-concurrency=1 \"tests/perf/*.test.ts\"; else echo 'test:perf 尚未实现，由 T12 提供' >&2; exit 1; fi"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/three": "0.187.0",
+    "playwright": "1.66.0",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "vite": "8.4.4"
+  }
+}

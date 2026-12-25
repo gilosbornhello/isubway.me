@@ -1,0 +1,254 @@
+{
+  "schema": "itrain.shanghai-cabs/1",
+  "version": "1.0.0",
+  "accessed": "2026-12-24",
+  "notes": ["驾驶方式、信号和最高速度取自 research 里的两份资料核对。", "按钮叫法、操作次序、停站多久都是游戏约定，不是任何一条线的作业规程。", "驾驶室和车头只做大类区分。查不到的写推定，画面是示意；没有描照片，没有用运营方的标志和涂装。"],
+  "levels": {"official": "公开一手", "secondary": "公开二手", "inferred": "推定", "unknown": "未知"},
+  "sources": {
+    "design": {"title": "本项目的游戏约定和示意", "publisher": "isubway.me", "url": "data/shanghai/metro-cabs.md", "date": "2026-12-24", "accessed": "2026-12-24", "scope": "没有查到资料的项，为了能玩、好认而定，可以整项替换"},
+    "atc-line1": {"title": "上海地铁一号线车载信号系统", "publisher": "中国土木工程学会轨道交通分会网站", "url": "https://www.chinametro.net/index.php?m=mobilenewscon&id=539&aid=37510", "date": "2004-05-25", "accessed": "2026-12-24", "scope": "1 号线早期 6 节车的司机台：双指针速度表，红色外针是限速、黄色内针是实际车速；有“ATO发车”按钮；自动驾驶时司机只做发车和开关门。现在各批车是否仍是这样，没有查到"},
+    "sheitc-2021": {"title": "“上海标准”引领轨交全自动发展", "publisher": "上海市经济和信息化委员会，转自解放日报", "url": "https://sheitc.sh.gov.cn/zxxx/20210115/e3dcf55182e243f7bdd21db1889c5b0a.html", "date": "2021-01-15", "accessed": "2026-12-24", "scope": "10 号线列车正陆续拆除司机室隔断，车头只有覆着白色盖板的操作台；写到 14、15、18 号线同为最高等级全自动"},
+    "shgov-front": {"title": "上海地铁全自动驾驶“气氛组”来了！看看TA们是谁", "publisher": "上海市人民政府办公厅，新浪财经转载", "url": "https://finance.sina.cn/2021-02-14/detail-ikftpnny6721497.d.html", "date": "2021-02-14", "accessed": "2026-12-24", "scope": "10、15、18 号线和浦江线的车头开放，操作台覆着白色盖板。把浦江线也算在内，与写浦江线没有驾驶室的报道不一致"},
+    "kankan-14": {"title": "执牛耳者│揭秘上海全自动运行的地铁", "publisher": "看看新闻网", "url": "https://m.kankanews.com/detail/PqwPl75POwV", "date": "2023-07-28", "accessed": "2026-12-24", "scope": "14 号线头班车：操作台覆着白色盖板，乘客站在车头能看隧道"},
+    "paper-30y": {"title": "三十而立｜全球第一的城市轨交网如何“从零生长”", "publisher": "澎湃新闻", "url": "https://www.thepaper.cn/newsDetail_forward_23236386", "date": "2023-05-28", "accessed": "2026-12-24", "scope": "图注写明 15 号线车头不设驾驶室；16 号线 2021 年 11 月起平峰试行“3+3”在线拆并"},
+    "lock-15": {"title": "无人驾驶车头“乘客”惹担忧，15号线回应", "publisher": "新闻晨报随申Hi", "url": "https://c.m.163.com/news/a/G195NO4D0514A42S.html", "date": "2021-01-26", "accessed": "2026-12-24", "scope": "10、15、18 号线：驾驶台面板平时锁着，座椅折在柜体里；初期有列控员随车"},
+    "pujiang-front": {"title": "记者上午探访沪首条无人驾驶APM线路浦江线", "publisher": "新民网", "url": "https://wap.xinmin.cn/content/31371621.html", "date": "2018-03-23", "accessed": "2026-12-24", "scope": "浦江线没有驾驶室，车头车尾是超大观景车窗；车门宽 1.98 米"},
+    "pujiang-pax": {"title": "智能公交让全民体验智慧出行", "publisher": "人民网，转自经济参考报", "url": "http://it.people.com.cn/n1/2018/0517/c1009-29995653-2.html", "date": "2018-05-17", "accessed": "2026-12-24", "scope": "浦江线没有驾驶室，车上不配司机和跟车人员，前方是超大景观车窗"},
+    "atc-types": {"title": "城市轨道交通信号系统简介", "publisher": "中国土木工程学会轨道交通分会网站", "url": "https://www.chinametro.net/index.php?m=mobilenewscon&id=539&aid=37744", "date": "2004-10-09", "accessed": "2026-12-24", "scope": "通用说明：车上显示实际速度、推荐速度、目标速度、目标距离；自动驾驶时自动加速、巡航、制动和停车。没有哪条线屏幕的样子"},
+    "wiki-1": {"title": "上海轨道交通1号线", "publisher": "中文维基百科编者", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通1号线&oldid=95483339", "date": "2026-11-09", "accessed": "2026-12-24", "scope": "该版本的线路信息框、车站列表和车辆表；编者汇编，不是运营方确认"},
+    "wiki-2": {"title": "上海轨道交通2号线", "publisher": "中文维基百科编者", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通2号线&oldid=95601000", "date": "2026-11-15", "accessed": "2026-12-24", "scope": "该版本的线路信息框、车站列表和车辆表；编者汇编，不是运营方确认"},
+    "wiki-3": {"title": "上海轨道交通3号线", "publisher": "中文维基百科编者", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通3号线&oldid=94173461", "date": "2026-09-03", "accessed": "2026-12-24", "scope": "该版本的线路信息框、车站列表和车辆表；编者汇编，不是运营方确认"},
+    "zjw-264": {"title": "沪建综规〔2022〕264 号：3、4 号线信号系统改造批复", "publisher": "上海市住房和城乡建设管理委员会", "url": "https://zjw.sh.gov.cn/cmsres/3d/3db8c41f4eb240dca8874bec2cbb1db1/d41012d167f812d6e8b75f13046a8b61.pdf", "date": "2022-06-21", "accessed": "2026-12-24", "scope": "3、4 号线改造工程的批复内容，是计划指标"},
+    "shgov-baoshan": {"title": "宝山路站改造完成并恢复运营", "publisher": "上海市政府", "url": "https://www.shanghai.gov.cn/nw17239/20260226/73ef09216b6a4558bdbbbacca9a7e887.html", "date": "2026-02-25", "accessed": "2026-12-24", "scope": "宝山路站台布置、3、4 号线信号改造"},
+    "wiki-4": {"title": "上海轨道交通4号线", "publisher": "中文维基百科编者", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通4号线&oldid=96010481", "date": "2026-12-07", "accessed": "2026-12-24", "scope": "该版本的线路信息框、车站列表和车辆表；编者汇编，不是运营方确认"},
+    "wiki-5": {"title": "上海轨道交通5号线", "publisher": "中文维基百科编者", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通5号线&oldid=95483307", "date": "2026-11-09", "accessed": "2026-12-24", "scope": "该版本的线路信息框、车站列表和车辆表；编者汇编，不是运营方确认"},
+    "wiki-6": {"title": "上海轨道交通6号线", "publisher": "中文维基百科编者", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通6号线&oldid=96199400", "date": "2026-12-22", "accessed": "2026-12-24", "scope": "该版本的线路信息框、车站列表和车辆表；编者汇编，不是运营方确认"},
+    "wiki-7": {"title": "上海轨道交通7号线", "publisher": "中文维基百科编者", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通7号线&oldid=95483898", "date": "2026-11-09", "accessed": "2026-12-24", "scope": "该版本的线路信息框、车站列表和车辆表；编者汇编，不是运营方确认"},
+    "wiki-8": {"title": "上海轨道交通8号线", "publisher": "中文维基百科编者", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通8号线&oldid=95483843", "date": "2026-11-09", "accessed": "2026-12-24", "scope": "该版本的线路信息框、车站列表和车辆表；编者汇编，不是运营方确认"},
+    "wiki-9": {"title": "上海轨道交通9号线", "publisher": "中文维基百科编者", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通9号线&oldid=95482522", "date": "2026-11-09", "accessed": "2026-12-24", "scope": "该版本的线路信息框、车站列表和车辆表；编者汇编，不是运营方确认"},
+    "wiki-10": {"title": "上海轨道交通10号线", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A10%E5%8F%B7%E7%BA%BF&oldid=94367593", "date": "2026-09-15", "accessed": "2026-12-24", "scope": "线路概况、站表、车辆表、交路和时刻表；日期是该版本的编辑日"},
+    "overview-2023": {"title": "上海概览 2023，PDF 第 37 页", "publisher": "上海市政府", "url": "https://www.shanghai.gov.cn/shanghai/newshanghai/shgl2023.pdf#page=37", "date": "2023（截至 2022 年底）", "accessed": "2026-12-24", "scope": "写明 10、14、15、18 号线和浦江线为最高等级（GoA4）"},
+    "eia-10-2": {"title": "10 号线二期工程环境影响报告书", "publisher": "铁四院（中铁第四勘察设计院），上海环境热线公示（互联网档案馆存档）", "url": "https://web.archive.org/web/2018id_/http://www.envir.gov.cn/docs/2014/20140317256.pdf", "date": "2014-03（按文件编号和生成时间）", "accessed": "2026-12-24", "scope": "新江湾城—基隆路，环评阶段"},
+    "wiki-11": {"title": "上海轨道交通11号线", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A11%E5%8F%B7%E7%BA%BF&oldid=95859797", "date": "2026-11-27", "accessed": "2026-12-24", "scope": "线路概况、站表、车辆表、交路和时刻表；日期是该版本的编辑日"},
+    "ndrc-11": {"title": "11 号线北段（罗山路—迪士尼乐园）工程可行性研究报告通过批准", "publisher": "国家发展改革委", "url": "https://www.ndrc.gov.cn/fzggw/jgsj/zcs/sjdt/201301/t20130128_1145302.html", "date": "2013-01-28", "accessed": "2026-12-24", "scope": "罗山路—迪士尼段批复；写明与北段一、二期贯通"},
+    "crrc-11": {"title": "上海市轨道交通十一号线北段车辆", "publisher": "中国中车", "url": "https://www.crrcgc.cc/zj/2013-11/24/article_276BAB5A802A44D39D01ADF1E5057547.html", "date": "2013-11-24", "accessed": "2026-12-24", "scope": "11 号线北段首批车"},
+    "wiki-12": {"title": "上海轨道交通12号线", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A12%E5%8F%B7%E7%BA%BF&oldid=95482544", "date": "2026-11-09", "accessed": "2026-12-24", "scope": "线路概况、站表、车辆表、交路和时刻表；日期是该版本的编辑日"},
+    "wiki-13": {"title": "上海轨道交通13号线", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A13%E5%8F%B7%E7%BA%BF&oldid=95483851", "date": "2026-11-09", "accessed": "2026-12-24", "scope": "线路概况、站表、车辆表、交路和时刻表；日期是该版本的编辑日"},
+    "eia-13-3": {"title": "13 号线三期工程环境影响报告书", "publisher": "铁四院（中铁第四勘察设计院），上海环境热线公示（互联网档案馆存档）", "url": "https://web.archive.org/web/2018id_/http://www.envir.gov.cn/docs/2014/20140314243.pdf", "date": "2014-03（按文件编号和生成时间）", "accessed": "2026-12-24", "scope": "华夏中路—张江路，环评阶段；供电一句写明与一、二期一致"},
+    "wiki-14": {"title": "上海轨道交通14号线", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A14%E5%8F%B7%E7%BA%BF&oldid=93912362", "date": "2026-08-16", "accessed": "2026-12-24", "scope": "线路概况、站表、车辆表、交路和时刻表；日期是该版本的编辑日"},
+    "finance-2020": {"title": "2020 年第一批上海市政府专项债券项目实施方案", "publisher": "上海市财政局", "url": "https://czj.sh.gov.cn/resource/d9/d985f713a8a34075a620e5ce51713793/1ed5c34193f0e1195196070413859809.pdf#page=11", "date": "2020-02", "accessed": "2026-12-24", "scope": "在建工程和增购车辆的计划指标"},
+    "wiki-15": {"title": "上海轨道交通15号线", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A15%E5%8F%B7%E7%BA%BF&oldid=95588842", "date": "2026-11-14", "accessed": "2026-12-24", "scope": "线路概况、站表、车辆表、交路和时刻表；日期是该版本的编辑日"},
+    "wiki-16": {"title": "上海轨道交通16号线", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A16%E5%8F%B7%E7%BA%BF&oldid=96010925", "date": "2026-12-07", "accessed": "2026-12-24", "scope": "线路概况、站表、车辆表、交路和时刻表；日期是该版本的编辑日"},
+    "wiki-17": {"title": "上海轨道交通17号线", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A17%E5%8F%B7%E7%BA%BF&oldid=96026562", "date": "2026-12-08", "accessed": "2026-12-24", "scope": "线路概况、站表、车辆表、交路和时刻表；日期是该版本的编辑日"},
+    "fgw-17": {"title": "17 号线工程可行性研究报告的批复", "publisher": "上海市发展和改革委员会（互联网档案馆存档）", "url": "https://web.archive.org/web/20220702142935/https://app.fgw.sh.gov.cn/fgw-interaction-front/biz/projectApproval/info?id=2dff4bcd50311e870aee48b5a222fded", "date": "页面未取到发布日期；存档于 2022-07-02", "accessed": "2026-12-24", "scope": "工程批复指标"},
+    "eia-17w": {"title": "17 号线西延伸工程（东方绿舟—西岑）环境影响报告书（最终公示版）", "publisher": "上海市生态环境局公示", "url": "https://link.sthj.sh.gov.cn/file/exchange_file/BEFE239577A3406E9920F07A59F0FBB0_%E6%9C%80%E7%BB%88%E7%89%88%E7%8E%AF%E8%AF%84%E6%8A%A5%E5%91%8A%E5%85%AC%E7%A4%BA%E7%89%88_1.pdf", "date": "2021-05（按文件生成时间）", "accessed": "2026-12-24", "scope": "东方绿舟—西岑段的设计标准；供电一句写明与既有 17 号线一致"},
+    "wiki-18": {"title": "上海轨道交通18号线", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A18%E5%8F%B7%E7%BA%BF&oldid=95483905", "date": "2026-11-09", "accessed": "2026-12-24", "scope": "线路概况、站表、车辆表、交路和时刻表；日期是该版本的编辑日"},
+    "eia-18-2": {"title": "18 号线二期工程环境影响报告书（公示版）", "publisher": "宝山区生态环境局公示", "url": "http://apps.shbsq.gov.cn/file/AEF1311A058A4E92B867EAEBF11DA2DA/AEF1311A058A4E92B867EAEBF11DA2DA_%E5%85%AC%E7%A4%BA_1.pdf", "date": "2021-05（按文件生成时间）", "accessed": "2026-12-24", "scope": "长江南路—康文路（文中叫大康路）段的设计标准，环评阶段"},
+    "wiki-pujiang": {"title": "上海轨道交通浦江线", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E6%B5%A6%E6%B1%9F%E7%BA%BF&oldid=95548808", "date": "2026-11-12", "accessed": "2026-12-24", "scope": "线路概况、站表、车辆表、交路和时刻表；日期是该版本的编辑日"},
+    "m-08C01": {"title": "上海地铁08C01型电动列车", "publisher": "中文维基百科编者", "url": "https://zh.wikipedia.org/w/index.php?title=上海地铁08C01型电动列车&oldid=92572117", "date": "2026-05-07", "accessed": "2026-12-24", "scope": "只指该条目写的车型"},
+    "wiki-16A01": {"title": "上海地铁16A01型电动列车", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E5%9C%B0%E9%93%8116A01%E5%9E%8B%E7%94%B5%E5%8A%A8%E5%88%97%E8%BD%A6&oldid=92969381", "date": "2026-06-06", "accessed": "2026-12-24", "scope": "只说这一型车；参数表多数没有引注"},
+    "paper-16-coupling": {"title": "轨交在线解挂编，完美诠释“3+3>6”", "publisher": "澎湃号转载", "url": "https://m.thepaper.cn/baijiahao_15651747", "date": "2021-12-02", "accessed": "2026-12-24", "scope": "2021 年 11 月 12 日起 3+3 在线拆并的试行；2026 年是否照旧没有写"}
+  },
+  "ways": {
+    "GoA2": {
+      "name": "自动运行，司机值守",
+      "short": "司机关门发车，中间自动开",
+      "steps": {"value": ["车门关好后，看一眼，按“确认”", "按“发车”，列车自己开、自己停", "停稳后按“开门”，上下客完按“关门”"], "level": "inferred", "sources": ["design"], "note": "按钮叫法和次序是游戏约定，没有查到各线的作业规程"},
+      "who": "你坐在司机的位置，管车门和发车。"
+    },
+    "GoA3": {
+      "name": "全自动，有人值守",
+      "short": "自己开、自己停，车上的人管车门和异常",
+      "steps": {"value": ["停稳后按“开门”，上下客完按“关门”", "关好门，列车自己发车", "有提示时按“确认”，列车才继续走"], "level": "inferred", "sources": ["design"], "note": "哪些事由车上的人做，没有查到这条线的规程。每趟固定安排一次车门提示，是游戏设定"},
+      "who": "你是车上值守的人，管车门，也管突发情况。"
+    },
+    "GoA4": {
+      "name": "全自动，无人值守",
+      "short": "从开门到发车都由系统自己完成",
+      "steps": {"value": ["列车自己开门、关门、发车、停车", "你可以看前方，也可以按 C 看车外", "想自己开就按“接手”"], "level": "inferred", "sources": ["design"], "note": "停站多久、什么时候发车是游戏设定"},
+      "who": "平时没有司机。你站在车头看它自己开。",
+      "manual": {"value": "这条线平时没有司机。手动开是游戏设定。", "level": "inferred", "sources": ["design"]}
+    }
+  },
+  "cabs": {
+    "dial": {"name": "双针速度表", "note": "一根针指车速，一根针指允许速度", "look": {"value": "圆表盘，两根针", "level": "secondary", "sources": ["atc-line1"], "note": "来源说的是早期列车；表盘刻度、台面布置是示意"}},
+    "screen": {"name": "屏幕速度表", "note": "屏幕上有车速、目标速度和到停车点的距离", "look": {"value": "一块屏幕", "level": "inferred", "sources": ["design", "atc-types"], "note": "移动闭塞的车会显示目标速度和目标距离，这是通用说明；各线屏幕的样子没有查到，画面是示意"}},
+    "lid": {"name": "盖板操作台", "note": "操作台平时盖着，接手后才打开", "look": {"value": "白色盖板收起操作台", "level": "official", "sources": ["sheitc-2021", "lock-15"], "note": "盖板怎么打开、里面的按钮怎么排没有查到，画面是示意"}},
+    "open": {"name": "开放车头，盖板操作台", "note": "车头和车厢连着，没有单独的司机室", "look": {"value": "不隔出司机室，操作台盖着", "level": "secondary", "sources": ["paper-30y", "shgov-front", "lock-15"], "note": "车头里的扶手和窗的大小是示意"}},
+    "view": {"name": "观景车头", "note": "没有驾驶台，前面是一整块大窗", "look": {"value": "没有驾驶室，大观景窗", "level": "secondary", "sources": ["pujiang-front", "pujiang-pax"], "note": "接手后出现的小驾驶台是游戏加的，真车上没有"}}
+  },
+  "fronts": {
+    "upright": {"name": "直立平脸", "look": {"value": "直立平脸", "level": "inferred", "sources": ["design"], "note": "只分大类，方便认；没有描任何一种真车的照片"}},
+    "slant": {"name": "上部后倾", "look": {"value": "上部后倾", "level": "inferred", "sources": ["design"], "note": "只分大类，方便认；没有描任何一种真车的照片"}},
+    "blunt": {"name": "窄身平脸", "look": {"value": "窄身平脸", "level": "inferred", "sources": ["design"], "note": "只分大类，方便认；没有描任何一种真车的照片"}},
+    "glass": {"name": "大前窗", "look": {"value": "大前窗", "level": "inferred", "sources": ["design"], "note": "只分大类，方便认；没有描任何一种真车的照片"}},
+    "fast": {"name": "斜面快车脸", "look": {"value": "斜面快车脸", "level": "inferred", "sources": ["design"], "note": "只分大类，方便认；没有描任何一种真车的照片"}},
+    "view": {"name": "整面观景窗", "look": {"value": "整面观景窗", "level": "secondary", "sources": ["pujiang-front"], "note": "大观景窗有公开报道，轮廓是示意"}}
+  },
+  "play": {
+    "dwellS": {"value": 3, "level": "inferred", "sources": ["design"], "note": "上下客完成后再等这么久才关门。真实停站时间未知"},
+    "departS": {"value": 2, "level": "inferred", "sources": ["design"], "note": "关好门后隔这么久自己发车"},
+    "recoverS": {"value": 5, "level": "inferred", "sources": ["design"], "note": "无人值守的线，紧急制动停稳后等这么久自己接着开"},
+    "brakeMs2": {"value": 0.7, "level": "inferred", "sources": ["design"], "note": "自动进站用的减速度，留出余量，不用全力制动"},
+    "underKmh": {"value": 3, "level": "inferred", "sources": ["design"], "note": "自动运行比上限低这么多，留出余量"},
+    "handlePerStep": {"value": 20, "level": "inferred", "sources": ["design"], "note": "手柄每 20 毫秒最多动这么多，满格是 1000；接手和交还时不会跳"}
+  },
+  "lines": {
+    "1": {
+      "way": {"value": "GoA2", "level": "secondary", "sources": ["wiki-1"]},
+      "signal": {"value": "连续式固定闭塞", "level": "secondary", "sources": ["wiki-1"]},
+      "topKmh": {"value": 80, "level": "secondary", "sources": ["wiki-1"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "dial", "level": "secondary", "sources": ["atc-line1"], "note": "来源写的是早期列车"},
+      "front": {"value": "upright", "level": "inferred", "sources": ["design"]}
+    },
+    "2": {
+      "way": {"value": "GoA2", "level": "secondary", "sources": ["wiki-2"], "note": "信息框仍写 GoA2"},
+      "later": {"value": "2024 年 6 月 29 日起试用 GoA3。现在是不是全线、全天都用，没有查到。", "level": "secondary", "sources": ["wiki-2"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-2"]},
+      "topKmh": {"value": 80, "level": "secondary", "sources": ["wiki-2"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "screen", "level": "inferred", "sources": ["design", "atc-types"], "note": "这条线驾驶室的样子没有查到"},
+      "front": {"value": "upright", "level": "inferred", "sources": ["design"]}
+    },
+    "3": {
+      "way": {"value": "GoA2", "level": "secondary", "sources": ["wiki-3"]},
+      "later": {"value": "信号正在换新，换完后打算升到 GoA3。什么时候换完没有查到。", "level": "secondary", "sources": ["wiki-3", "zjw-264", "shgov-baoshan"], "note": "换信号有政府批复，拟升 GoA3 只见于维基条目"},
+      "signal": {"value": "准移动闭塞", "level": "secondary", "sources": ["wiki-3"], "note": "新信号已在装，全线何时切换未知"},
+      "topKmh": {"value": 80, "level": "secondary", "sources": ["wiki-3"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "screen", "level": "inferred", "sources": ["design", "atc-types"], "note": "这条线驾驶室的样子没有查到"},
+      "front": {"value": "upright", "level": "inferred", "sources": ["design"]}
+    },
+    "4": {
+      "way": {"value": "GoA2", "level": "secondary", "sources": ["wiki-4"]},
+      "later": {"value": "信号正在换新，换完后打算升到 GoA3。什么时候换完没有查到。", "level": "secondary", "sources": ["wiki-4", "zjw-264", "shgov-baoshan"], "note": "换信号有政府批复，拟升 GoA3 只见于维基条目"},
+      "signal": {"value": "准移动闭塞", "level": "secondary", "sources": ["wiki-4"], "note": "新信号已在装，全线何时切换未知"},
+      "topKmh": {"value": 80, "level": "secondary", "sources": ["wiki-4"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "screen", "level": "inferred", "sources": ["design", "atc-types"], "note": "这条线驾驶室的样子没有查到"},
+      "front": {"value": "upright", "level": "inferred", "sources": ["design"]}
+    },
+    "5": {
+      "way": {"value": "GoA3", "level": "secondary", "sources": ["wiki-5"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-5"]},
+      "topKmh": {"value": 80, "level": "secondary", "sources": ["wiki-5"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "screen", "level": "inferred", "sources": ["design", "atc-types"], "note": "这条线驾驶室的样子没有查到"},
+      "front": {"value": "blunt", "level": "inferred", "sources": ["design"]}
+    },
+    "6": {
+      "way": {"value": "GoA2", "level": "secondary", "sources": ["wiki-6"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-6"]},
+      "topKmh": {"value": 80, "level": "secondary", "sources": ["wiki-6"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "screen", "level": "inferred", "sources": ["design", "atc-types"], "note": "这条线驾驶室的样子没有查到"},
+      "front": {"value": "blunt", "level": "inferred", "sources": ["design"]}
+    },
+    "7": {
+      "way": {"value": "GoA2", "level": "secondary", "sources": ["wiki-7"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-7"]},
+      "topKmh": {"value": 80, "level": "secondary", "sources": ["wiki-7"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "screen", "level": "inferred", "sources": ["design", "atc-types"], "note": "这条线驾驶室的样子没有查到"},
+      "front": {"value": "upright", "level": "inferred", "sources": ["design"]}
+    },
+    "8": {
+      "way": {"value": "GoA2", "level": "secondary", "sources": ["wiki-8"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-8"]},
+      "topKmh": {"value": 80, "level": "secondary", "sources": ["wiki-8"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "screen", "level": "inferred", "sources": ["design", "atc-types"], "note": "这条线驾驶室的样子没有查到"},
+      "front": {"value": "blunt", "level": "inferred", "sources": ["design"]}
+    },
+    "9": {
+      "way": {"value": "GoA2", "level": "secondary", "sources": ["wiki-9"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-9"]},
+      "topKmh": {"value": 80, "level": "secondary", "sources": ["wiki-9"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "screen", "level": "inferred", "sources": ["design", "atc-types"], "note": "这条线驾驶室的样子没有查到"},
+      "front": {"value": "upright", "level": "inferred", "sources": ["design"]}
+    },
+    "10": {
+      "way": {"value": "GoA4", "level": "secondary", "sources": ["wiki-10", "overview-2023"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-10"]},
+      "topKmh": {"value": 80, "level": "official", "sources": ["eia-10-2"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "lid", "level": "official", "sources": ["sheitc-2021"], "note": "原来有司机室，2021 年起陆续拆隔断；现在拆了多少没有查到"},
+      "front": {"value": "slant", "level": "inferred", "sources": ["design"]}
+    },
+    "11": {
+      "way": {"value": "GoA2", "level": "secondary", "sources": ["wiki-11"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-11"]},
+      "topKmh": {"value": 100, "level": "official", "sources": ["ndrc-11", "crrc-11"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "screen", "level": "inferred", "sources": ["design", "atc-types"], "note": "这条线驾驶室的样子没有查到"},
+      "front": {"value": "slant", "level": "inferred", "sources": ["design"]}
+    },
+    "12": {
+      "way": {"value": "GoA2", "level": "secondary", "sources": ["wiki-12"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-12"]},
+      "topKmh": {"value": 80, "level": "secondary", "sources": ["wiki-12"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "screen", "level": "inferred", "sources": ["design", "atc-types"], "note": "这条线驾驶室的样子没有查到"},
+      "front": {"value": "slant", "level": "inferred", "sources": ["design"]}
+    },
+    "13": {
+      "way": {"value": "GoA2", "level": "secondary", "sources": ["wiki-13"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-13"]},
+      "topKmh": {"value": 80, "level": "official", "sources": ["eia-13-3"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "screen", "level": "inferred", "sources": ["design", "atc-types"], "note": "这条线驾驶室的样子没有查到"},
+      "front": {"value": "slant", "level": "inferred", "sources": ["design"]}
+    },
+    "14": {
+      "way": {"value": "GoA4", "level": "secondary", "sources": ["wiki-14", "overview-2023"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-14"]},
+      "topKmh": {"value": 80, "level": "official", "sources": ["finance-2020"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "lid", "level": "secondary", "sources": ["kankan-14"]},
+      "front": {"value": "glass", "level": "inferred", "sources": ["design"]}
+    },
+    "15": {
+      "way": {"value": "GoA4", "level": "secondary", "sources": ["wiki-15", "overview-2023"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-15"]},
+      "topKmh": {"value": 80, "level": "official", "sources": ["finance-2020"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "open", "level": "secondary", "sources": ["wiki-15", "paper-30y"]},
+      "front": {"value": "glass", "level": "inferred", "sources": ["design"]}
+    },
+    "16": {
+      "way": {"value": "GoA2", "level": "secondary", "sources": ["wiki-16"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-16"]},
+      "topKmh": {"value": 120, "level": "secondary", "sources": ["wiki-16"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "screen", "level": "inferred", "sources": ["design", "atc-types"], "note": "这条线驾驶室的样子没有查到"},
+      "front": {"value": "fast", "level": "inferred", "sources": ["design"]}
+    },
+    "17": {
+      "way": {"value": "GoA3", "level": "secondary", "sources": ["wiki-17"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-17"]},
+      "topKmh": {"value": 100, "level": "official", "sources": ["fgw-17", "eia-17w"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "screen", "level": "inferred", "sources": ["design", "atc-types"], "note": "这条线驾驶室的样子没有查到"},
+      "front": {"value": "fast", "level": "inferred", "sources": ["design"]}
+    },
+    "18": {
+      "way": {"value": "GoA4", "level": "secondary", "sources": ["wiki-18", "overview-2023"]},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-18"]},
+      "topKmh": {"value": 80, "level": "official", "sources": ["finance-2020", "eia-18-2"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "lid", "level": "secondary", "sources": ["shgov-front", "lock-15"]},
+      "front": {"value": "glass", "level": "inferred", "sources": ["design"]}
+    },
+    "pujiang": {
+      "way": {"value": "GoA4", "level": "secondary", "sources": ["wiki-pujiang", "overview-2023"], "note": "车上没有司机"},
+      "signal": {"value": "CBTC 移动闭塞", "level": "secondary", "sources": ["wiki-pujiang"]},
+      "topKmh": {"value": 80, "level": "secondary", "sources": ["wiki-pujiang"], "note": "线路指标，不是区间限速"},
+      "cab": {"value": "view", "level": "secondary", "sources": ["pujiang-front", "pujiang-pax"]},
+      "front": {"value": "view", "level": "secondary", "sources": ["pujiang-front"]}
+    }
+  },
+  "trains": {
+    "8-6c": {
+      "line": "8",
+      "of": "8-7c",
+      "name": "6 节 C 型车",
+      "units": 1,
+      "model": {"value": "08C01", "level": "secondary", "sources": ["wiki-8", "m-08C01"], "note": "90 列里有 28 列，和 7 节车混着跑"},
+      "cars": {"value": 6, "level": "secondary", "sources": ["wiki-8", "m-08C01"]},
+      "lengthM": {"value": 116.74, "level": "secondary", "sources": ["m-08C01"]}
+    },
+    "16-3x2": {
+      "line": "16",
+      "of": "16-6a",
+      "name": "两列 3 节 A 型车连着开",
+      "units": 2,
+      "model": {"value": "16A01", "level": "secondary", "sources": ["wiki-16", "wiki-16A01", "paper-16-coupling"], "note": "46 列 3 节车。2021 年起工作日平峰试行在线拆并，现在是否照旧没有查到"},
+      "cars": {"value": 6, "level": "secondary", "sources": ["wiki-16A01", "paper-16-coupling"], "note": "3 + 3 节"},
+      "doorsPerCar": {"value": 3, "level": "secondary", "sources": ["wiki-16A01"], "note": "每节每侧"}
+    }
+  }
+}

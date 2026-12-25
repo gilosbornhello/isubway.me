@@ -1,0 +1,475 @@
+{
+ "schema": "itrain.line/1",
+ "id": "cn-shanghai-1",
+ "name": {
+  "zh": "上海地铁 1 号线",
+  "en": "Shanghai Metro Line 1"
+ },
+ "status": "seed",
+ "grade": "silver",
+ "direction": {
+  "zh": "往富锦路",
+  "en": "Towards Fujin Road"
+ },
+ "sources": {
+  "wiki-l1": {
+   "title": "维基百科：上海轨道交通1号线",
+   "url": "https://zh.wikipedia.org/zh-hans/上海轨道交通1号线",
+   "caveat": "站表无逐项引注",
+   "accessed": "2026-12-22"
+  },
+  "wiki-01a06": {
+   "title": "维基百科：01A06型电动列车",
+   "url": "https://zh.wikipedia.org/zh-cn/上海地铁01A06型、01A07型、02A05型电动列车",
+   "caveat": "信息框无引注",
+   "accessed": "2026-12-22"
+  },
+  "wiki-01a03": {
+   "title": "维基百科：01A03型、01A04型电动列车",
+   "url": "https://zh.wikipedia.org/zh-hans/上海地铁01A03型、01A04型电动列车",
+   "caveat": "同线车型，不是 01A06",
+   "accessed": "2026-12-22"
+  },
+  "ato-2009": {
+   "title": "地铁列车自动运行系统的分析与设计",
+   "url": "https://c.chuandong.com/669/case_5336.html",
+   "caveat": "2009 年转载，描述旧系统",
+   "accessed": "2026-12-22"
+  },
+  "cab-2008": {
+   "title": "上海地铁一号线车载信号系统（上）",
+   "url": "http://www.gongkong.com/article/200806/2888.html",
+   "caveat": "2008 年，描述旧系统",
+   "accessed": "2026-12-22"
+  },
+  "osm": {
+   "title": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/376634452",
+   "caveat": "ODbL 1.0，须署名",
+   "accessed": "2026-12-22"
+  },
+  "search-01a06": {
+   "title": "01A06 参数搜索摘要（百科类页面）",
+   "url": "https://baike.baidu.com/item/上海轨道交通01A06型电动列车/52063138",
+   "caveat": "原页 403，只见摘要",
+   "accessed": "2026-12-22"
+  },
+  "design": {
+   "title": "本项目推定",
+   "url": "docs/03-资料与证据.md",
+   "caveat": "理由见该文件",
+   "accessed": "2026-12-22"
+  }
+ },
+ "stations": [
+  {
+   "id": "xujiahui",
+   "name": {
+    "zh": "徐家汇",
+    "en": "Xujiahui"
+   },
+   "centreM": {
+    "value": 10957,
+    "level": "public",
+    "source": "wiki-l1",
+    "note": "公开里程按站中心处理；这样三座站台都落在直线段"
+   },
+   "stopM": {
+    "value": 11051.21,
+    "level": "inferred",
+    "source": "design",
+    "note": "车头停车点 = 站中心 + 半列车长"
+   },
+   "opened": {
+    "value": "1993-05-28",
+    "level": "public",
+    "source": "wiki-l1"
+   },
+   "platformType": {
+    "value": "island",
+    "level": "public",
+    "source": "wiki-l1"
+   },
+   "doorSide": {
+    "value": "left",
+    "level": "public",
+    "source": "wiki-l1"
+   },
+   "platformFromM": {
+    "value": 10864,
+    "level": "inferred",
+    "source": "design",
+    "note": "有效长 186 m 为推定"
+   },
+   "platformToM": {
+    "value": 11050,
+    "level": "inferred",
+    "source": "design"
+   },
+   "lines": {
+    "value": [
+     "1",
+     "9",
+     "11"
+    ],
+    "level": "public",
+    "source": "wiki-l1"
+   },
+   "platformDoors": {
+    "value": null,
+    "level": "unknown",
+    "source": "design",
+    "note": "实地看：全高、半高还是没有"
+   },
+   "depthM": {
+    "value": null,
+    "level": "unknown",
+    "source": "design"
+   },
+   "dwellS": {
+    "value": 35,
+    "level": "inferred",
+    "source": "design"
+   }
+  },
+  {
+   "id": "hengshan-road",
+   "name": {
+    "zh": "衡山路",
+    "en": "Hengshan Road"
+   },
+   "centreM": {
+    "value": 12430,
+    "level": "public",
+    "source": "wiki-l1",
+    "note": "公开里程按站中心处理；这样三座站台都落在直线段"
+   },
+   "stopM": {
+    "value": 12524.21,
+    "level": "inferred",
+    "source": "design",
+    "note": "车头停车点 = 站中心 + 半列车长"
+   },
+   "opened": {
+    "value": "1995-04-10",
+    "level": "public",
+    "source": "wiki-l1"
+   },
+   "platformType": {
+    "value": "island",
+    "level": "public",
+    "source": "wiki-l1"
+   },
+   "doorSide": {
+    "value": "left",
+    "level": "public",
+    "source": "wiki-l1"
+   },
+   "platformFromM": {
+    "value": 12337,
+    "level": "inferred",
+    "source": "design",
+    "note": "有效长 186 m 为推定"
+   },
+   "platformToM": {
+    "value": 12523,
+    "level": "inferred",
+    "source": "design"
+   },
+   "lines": {
+    "value": [
+     "1"
+    ],
+    "level": "public",
+    "source": "wiki-l1"
+   },
+   "platformDoors": {
+    "value": null,
+    "level": "unknown",
+    "source": "design",
+    "note": "实地看：全高、半高还是没有"
+   },
+   "depthM": {
+    "value": null,
+    "level": "unknown",
+    "source": "design"
+   },
+   "dwellS": {
+    "value": 35,
+    "level": "inferred",
+    "source": "design"
+   }
+  },
+  {
+   "id": "changshu-road",
+   "name": {
+    "zh": "常熟路",
+    "en": "Changshu Road"
+   },
+   "centreM": {
+    "value": 13586,
+    "level": "public",
+    "source": "wiki-l1",
+    "note": "公开里程按站中心处理；这样三座站台都落在直线段"
+   },
+   "stopM": {
+    "value": 13680.21,
+    "level": "inferred",
+    "source": "design",
+    "note": "车头停车点 = 站中心 + 半列车长"
+   },
+   "opened": {
+    "value": "1995-04-10",
+    "level": "public",
+    "source": "wiki-l1"
+   },
+   "platformType": {
+    "value": "island",
+    "level": "public",
+    "source": "wiki-l1"
+   },
+   "doorSide": {
+    "value": "left",
+    "level": "public",
+    "source": "wiki-l1"
+   },
+   "platformFromM": {
+    "value": 13493,
+    "level": "inferred",
+    "source": "design",
+    "note": "有效长 186 m 为推定"
+   },
+   "platformToM": {
+    "value": 13679,
+    "level": "inferred",
+    "source": "design"
+   },
+   "lines": {
+    "value": [
+     "1",
+     "7"
+    ],
+    "level": "public",
+    "source": "wiki-l1"
+   },
+   "platformDoors": {
+    "value": null,
+    "level": "unknown",
+    "source": "design",
+    "note": "实地看：全高、半高还是没有"
+   },
+   "depthM": {
+    "value": null,
+    "level": "unknown",
+    "source": "design"
+   },
+   "dwellS": {
+    "value": 35,
+    "level": "inferred",
+    "source": "design"
+   }
+  }
+ ],
+ "alignment": "alignment.seed.json",
+ "curves": [
+  {
+   "id": "C1",
+   "fromM": 11100,
+   "toM": 11277,
+   "radiusM": 616,
+   "hand": "right",
+   "turnDeg": 21.8,
+   "fitErrorM": 0.6,
+   "level": "inferred",
+   "source": "osm",
+   "note": "由开放地图折线拟合，非设计值"
+  },
+  {
+   "id": "C2",
+   "fromM": 12570,
+   "toM": 12834,
+   "radiusM": 457,
+   "hand": "left",
+   "turnDeg": -36.6,
+   "fitErrorM": 0.7,
+   "level": "inferred",
+   "source": "osm",
+   "note": "由开放地图折线拟合，非设计值"
+  },
+  {
+   "id": "C3",
+   "fromM": 13056,
+   "toM": 13486,
+   "radiusM": 360,
+   "hand": "right",
+   "turnDeg": 70.0,
+   "fitErrorM": 2.0,
+   "level": "inferred",
+   "source": "osm",
+   "note": "由开放地图折线拟合，非设计值"
+  }
+ ],
+ "profile": {
+  "value": [
+   [
+    10700,
+    0
+   ],
+   [
+    11057,
+    0
+   ],
+   [
+    11693.5,
+    -1.9095
+   ],
+   [
+    12330,
+    0
+   ],
+   [
+    12530,
+    0
+   ],
+   [
+    13008,
+    -1.434
+   ],
+   [
+    13486,
+    0
+   ],
+   [
+    13900,
+    0
+   ]
+  ],
+  "level": "inferred",
+  "source": "design",
+  "note": "[里程 m, 相对高程 m]；3‰ 只为让手感有坡，不是实测"
+ },
+ "speedCodesKmh": {
+  "value": [
+   0,
+   20,
+   30,
+   45,
+   55,
+   65,
+   80
+  ],
+  "level": "public",
+  "source": "ato-2009",
+  "note": "来源列六档；0 表示无码或停车，为本项目约定"
+ },
+ "blocks": {
+  "value": [
+   {
+    "fromM": 10700,
+    "toM": 11060,
+    "clearCodeKmh": 80
+   },
+   {
+    "fromM": 11060,
+    "toM": 11200,
+    "clearCodeKmh": 80
+   },
+   {
+    "fromM": 11200,
+    "toM": 11440,
+    "clearCodeKmh": 80
+   },
+   {
+    "fromM": 11440,
+    "toM": 11680,
+    "clearCodeKmh": 80
+   },
+   {
+    "fromM": 11680,
+    "toM": 11920,
+    "clearCodeKmh": 80
+   },
+   {
+    "fromM": 11920,
+    "toM": 12160,
+    "clearCodeKmh": 80
+   },
+   {
+    "fromM": 12160,
+    "toM": 12340,
+    "clearCodeKmh": 80
+   },
+   {
+    "fromM": 12340,
+    "toM": 12530,
+    "clearCodeKmh": 80
+   },
+   {
+    "fromM": 12530,
+    "toM": 12800,
+    "clearCodeKmh": 80
+   },
+   {
+    "fromM": 12800,
+    "toM": 13060,
+    "clearCodeKmh": 65
+   },
+   {
+    "fromM": 13060,
+    "toM": 13280,
+    "clearCodeKmh": 65
+   },
+   {
+    "fromM": 13280,
+    "toM": 13490,
+    "clearCodeKmh": 65
+   },
+   {
+    "fromM": 13490,
+    "toM": 13690,
+    "clearCodeKmh": 65
+   },
+   {
+    "fromM": 13690,
+    "toM": 13900,
+    "clearCodeKmh": 65
+   }
+  ],
+  "level": "inferred",
+  "source": "design",
+  "note": "分界和各段速度码均为推定"
+ },
+ "stationMarkersM": {
+  "value": [
+   350,
+   150,
+   25,
+   8
+  ],
+  "level": "public",
+  "source": "ato-2009",
+  "note": "距停车点的距离"
+ },
+ "stopToleranceM": {
+  "value": 0.25,
+  "level": "public",
+  "source": "cab-2008"
+ },
+ "timetable": {
+  "value": [
+   {
+    "from": "xujiahui",
+    "to": "hengshan-road",
+    "runS": 110
+   },
+   {
+    "from": "hengshan-road",
+    "to": "changshu-road",
+    "runS": 100
+   }
+  ],
+  "level": "inferred",
+  "source": "design",
+  "note": "参考算例加约 15 秒余量；实地计时后替换"
+ }
+}

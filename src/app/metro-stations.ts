@@ -1,0 +1,45 @@
+import { doorOf, platformOf, stationFormOf } from '../line/metro-doors.ts'
+import { berthKindOf } from '../line/metro-forms.ts'
+import { servicesOf, terminiOf, type ServiceId } from '../line/metro-fleet.ts'
+import type { Transfer } from '../line/shanghai-route.ts'
+import type { MetroRoute, ShanghaiNetwork } from '../line/shanghai-schema.ts'
+import type { StationStyles } from '../line/station-styles.ts'
+import { text } from '../ui/text.zh.ts'
+import type { RouteLooks } from '../world/atlas.ts'
+import { LINE_COLOURS } from '../world/city-lines.ts'
+import type { BoardText } from '../world/exterior-boards.ts'
+
+// 全网驾驶的车站：把资料里的开门侧、站台号、站型和可换的线，换成画面要的样子和站牌上的字。
+
+const FALLBACK = 0x59666c
+const colourOf = (line: string): number => LINE_COLOURS[line] ?? FALLBACK
+/** 画布和样式用的写法 */
+export const inkOf = (line: string): string => `#${colourOf(line).toString(16).padStart(6, '0')}`
+
+/** 给了 styles，各站才有自己的造型 */
+export function looksFor(route: MetroRoute, service: ServiceId | undefined, styles?: StationStyles): RouteLooks {
+  return {
+    id: service ?? 'all', ...(styles && { styleOf: styles.styleOf }),
+    lookOf(station) {
+      const form = stationFormOf(station), { side } = doorOf(route.id, station, service), berth = styles && berthKindOf(route.id, station, side)
+      return { side, colour: colourOf(route.line), ...(berth && { berth }), ...(form && { form: form.form }), ...(form?.with !== undefined && { mateColour: colourOf(form.with) }) }
+    },
+  }
+}
+
+/** 站牌：站名、开往哪里、站台号、可换的线，并写明是示意。transfersAt 给的是现有换乘点，不保证站内能走通，所以只写「附近」 */
+export function boardsFor({ stations, lines }: Pick<ShanghaiNetwork, 'stations' | 'lines'>, transfersAt: (station: string) => readonly Transfer[]): (route: MetroRoute, station: string, service?: string) => BoardText {
+  const names = new Map(stations.map(({ id, name }) => [id, name.zh])), nameOf = (id: string) => names.get(id) ?? id, words = text.atlas.board, own = text.metro.board
+  return (route, station, service) => {
+    const { id, line, stops, loop } = route, called = servicesOf(id).find((own) => own.id === service), at = (own: string) => stops.findIndex((stop) => stop.station === own), end = terminiOf(route, called?.id)[1]
+    // 折返点再往前的站，这趟车不到，照整条交路写
+    const last = at(station) > at(end) ? terminiOf(route)[1] : end, platform = platformOf(id, station), others = new Set(transfersAt(station).map((transfer) => transfer.line).filter((other) => other !== line))
+    return {
+      title: nameOf(station), toward: loop ? words.loop[loop] : last === station ? words.last : words.toward(nameOf(last)), note: words.note,
+      dress: {
+        colour: inkOf(line), platform: platform && own.platform(platform.value), transferText: stationFormOf(station)?.form === 'same-level' ? own.sameLevel : own.nearby,
+        transfers: lines.filter((other) => others.has(other.id)).map((other) => ({ label: text.atlas.short(other.id, other.name.zh), colour: inkOf(other.id) })),
+      },
+    }
+  }
+}

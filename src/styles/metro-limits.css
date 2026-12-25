@@ -1,0 +1,34 @@
+/* 全网限速：选车时的开法、开车时的限速牌。颜色沿用 menu.css 和 hud.css */
+.metro-go:has(.metro-mode) .metro-begin { grid-row: 2 / 5; }
+.metro-mode { grid-area: 1 / 1 / 2 / 3; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; align-items: center; }
+.metro-mode-label { grid-column: 1 / 3; color: var(--quiet); font-size: 12px; line-height: 1.2; }
+.metro-mode-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.menu .metro-mode-picks .atlas-route { min-height: 44px; padding: 4px 14px; text-align: center; white-space: nowrap; }
+.metro-mode-note { font-size: 13px; line-height: 1.3; }
+.metro-mode-source { grid-column: 1 / 3; color: var(--quiet); font-size: 12px; line-height: 1.35; }
+
+/* 右上角，不挡台面和字幕。车外那里有一排镜头按钮，放到它们下面 */
+.metro-limit { position: absolute; right: 16px; top: 14px; z-index: 2; min-width: 190px; padding: 6px 14px 8px; border-left: 5px solid var(--teal); background: rgb(12 19 21 / 0.86); color: var(--text); pointer-events: none; }
+.hud:has(.hud-desk.is-outside) .metro-limit { top: 74px; }
+.metro-limit-now { display: flex; align-items: baseline; gap: 8px; }
+.metro-limit-now span { font-size: 14px; }
+.metro-limit-kmh { color: var(--red); font-size: 34px; font-weight: 600; line-height: 1.1; }
+.metro-limit-level { padding: 0 6px; border: 1px solid var(--warm); border-radius: 3px; color: var(--warm); }
+.metro-limit-next { font-size: 15px; }
+.metro-limit-next.is-drop { color: var(--warm); font-weight: 600; }
+.metro-limit-mode { color: var(--quiet); font-size: 13px; }
+.metro-limit[data-tone='soon'] { border-left-color: var(--warm); }
+.metro-limit[data-tone='over'] { border-left-color: var(--red); background: rgb(96 20 14 / 0.92); }
+.metro-limit[data-tone='over'] .metro-limit-kmh { color: var(--text); }
+
+@media (max-height: 720px), (max-width: 1100px) {
+  .metro-mode-source { font-size: 11px; line-height: 1.25; }
+  .menu .metro-mode-picks .atlas-route { padding: 2px 8px; }
+  .metro-limit { right: 8px; top: 8px; min-width: 160px; padding: 4px 10px; }
+  .hud:has(.hud-desk.is-outside) .metro-limit { top: 62px; }
+  .metro-limit-kmh { font-size: 26px; }
+  .metro-limit-next { font-size: 13px; }
+}
+
+/* 手机横屏太矮，小标题让给车站列表；读屏仍有分组名 */
+@media (max-height: 500px) { .metro-mode-label { display: none; } }

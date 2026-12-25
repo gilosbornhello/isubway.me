@@ -1,0 +1,90 @@
+{
+  "schema": "itrain.stations/1",
+  "version": "1.0.0",
+  "note": "三站挑战的车站卡。内容照 docs/03-资料与证据.md，数值与线路包一致。没有来源的事不写，写 unknown。每站文案不超过 180 字。",
+  "sources": {
+    "wiki-l1": {
+      "title": "维基百科：上海轨道交通1号线",
+      "url": "https://zh.wikipedia.org/zh-hans/上海轨道交通1号线",
+      "caveat": "站表无逐项引注",
+      "accessed": "2026-12-22"
+    },
+    "osm": {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/376634452",
+      "caveat": "ODbL 1.0，须署名",
+      "accessed": "2026-12-22"
+    },
+    "design": {
+      "title": "本项目推定",
+      "url": "docs/03-资料与证据.md",
+      "caveat": "理由见该文件",
+      "accessed": "2026-12-22"
+    }
+  },
+  "stations": [
+    {
+      "id": "1/xujiahui",
+      "name": { "zh": "徐家汇", "en": "Xujiahui" },
+      "nameEn": { "value": "Xujiahui", "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+      "lead": { "value": "1、9、11 号线在这里相会，三站挑战从这里出发。", "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+      "facts": {
+        "opened": { "value": "1993-05-28", "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+        "lines": { "value": ["1", "9", "11"], "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+        "transfers": { "value": ["9", "11"], "level": "public", "source": "wiki-l1", "checked": "2026-12-22", "note": "站表列出的换乘线路" },
+        "platformType": { "value": "island", "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+        "doorSide": { "value": "left", "level": "public", "source": "wiki-l1", "checked": "2026-12-22", "note": "往富锦路方向" },
+        "centreM": { "value": 10957, "level": "public", "source": "wiki-l1", "checked": "2026-12-22", "note": "站表没有逐项引注；按站中心处理是推定" },
+        "structure": { "value": "underground", "level": "public", "source": "osm", "checked": "2026-12-22", "note": "按轨道的隧道标签" },
+        "floors": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "各来源写法不一，待核" },
+        "depthM": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "没有查到" },
+        "platformLengthM": { "value": 186, "level": "inferred", "source": "design", "checked": "2026-12-22", "note": "与 8 节编组长度相称，没有找到来源" },
+        "platformDoors": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "待实地看：全高、半高还是没有" },
+        "feature": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "没有查到站内装修资料" },
+        "trivia": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "与早期试验段有什么关系，来源还没有补上" }
+      }
+    },
+    {
+      "id": "1/hengshan-road",
+      "name": { "zh": "衡山路", "en": "Hengshan Road" },
+      "nameEn": { "value": "Hengshan Road", "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+      "lead": { "value": "三站挑战的中间站，只有 1 号线停靠。", "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+      "facts": {
+        "opened": { "value": "1995-04-10", "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+        "lines": { "value": ["1"], "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+        "transfers": { "value": [], "level": "public", "source": "wiki-l1", "checked": "2026-12-22", "note": "站表列出的换乘线路" },
+        "platformType": { "value": "island", "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+        "doorSide": { "value": "left", "level": "public", "source": "wiki-l1", "checked": "2026-12-22", "note": "往富锦路方向" },
+        "centreM": { "value": 12430, "level": "public", "source": "wiki-l1", "checked": "2026-12-22", "note": "站表没有逐项引注；按站中心处理是推定" },
+        "structure": { "value": "underground", "level": "public", "source": "osm", "checked": "2026-12-22", "note": "按轨道的隧道标签" },
+        "floors": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "没有可靠来源，待核" },
+        "depthM": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "没有查到" },
+        "platformLengthM": { "value": 186, "level": "inferred", "source": "design", "checked": "2026-12-22", "note": "与 8 节编组长度相称，没有找到来源" },
+        "platformDoors": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "待实地看：全高、半高还是没有" },
+        "feature": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "没有查到站内装修资料" },
+        "trivia": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "这一带早年的试验资料还没有核到原文" }
+      }
+    },
+    {
+      "id": "1/changshu-road",
+      "name": { "zh": "常熟路", "en": "Changshu Road" },
+      "nameEn": { "value": "Changshu Road", "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+      "lead": { "value": "三站挑战的终点，可以换乘 7 号线。", "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+      "facts": {
+        "opened": { "value": "1995-04-10", "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+        "lines": { "value": ["1", "7"], "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+        "transfers": { "value": ["7"], "level": "public", "source": "wiki-l1", "checked": "2026-12-22", "note": "站表列出的换乘线路" },
+        "platformType": { "value": "island", "level": "public", "source": "wiki-l1", "checked": "2026-12-22" },
+        "doorSide": { "value": "left", "level": "public", "source": "wiki-l1", "checked": "2026-12-22", "note": "往富锦路方向" },
+        "centreM": { "value": 13586, "level": "public", "source": "wiki-l1", "checked": "2026-12-22", "note": "站表没有逐项引注；按站中心处理是推定" },
+        "structure": { "value": "underground", "level": "public", "source": "osm", "checked": "2026-12-22", "note": "按轨道的隧道标签" },
+        "floors": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "没有可靠来源，待核" },
+        "depthM": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "没有查到" },
+        "platformLengthM": { "value": 186, "level": "inferred", "source": "design", "checked": "2026-12-22", "note": "与 8 节编组长度相称，没有找到来源" },
+        "platformDoors": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "待实地看：全高、半高还是没有" },
+        "feature": { "value": null, "level": "unknown", "source": "design", "checked": "2026-12-22", "note": "没有查到站内装修资料" },
+        "trivia": { "value": "1 号线与 7 号线都在这里停靠。", "level": "public", "source": "wiki-l1", "checked": "2026-12-22" }
+      }
+    }
+  ]
+}

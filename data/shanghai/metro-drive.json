@@ -1,0 +1,32 @@
+{
+  "schema": "itrain.shanghai-drive/1",
+  "version": "1.0.0",
+  "note": "全网驾驶这套玩法的游戏配置。停准、开关门、辅助进站这些规则 19 条线相同，不是任何线路的运营资料。动力、制动和车速上限由各线的代表列车替换，见 metro-fleets.json，这里的是没有配车时的示意值。各线真实的车辆、限速、坡度、信号、开门侧、停站时间仍是未知，见 network.json 的 unknowns。",
+  "sources": {
+    "design": { "title": "本项目推定", "url": "data/shanghai/metro-drive.json", "caveat": "为好玩、好上手而定，理由写在各项 note，不是实测", "accessed": "2026-12-23" },
+    "vehicle-pack": { "title": "本项目车辆包 01A06 参数参考车", "url": "data/vehicles/sh-01a06.json", "caveat": "只作参照，不代表其余线路的车", "accessed": "2026-12-23" },
+    "pujiang": { "title": "政府网站：浦江线制式", "url": "https://www.shhk.gov.cn/xwzx/002014/20180328/97666155-6563-4989-a9ea-33c375f7beda.html", "caveat": "网址由监督者记在 docs/进度.md，实现者未联网复读", "accessed": "2026-12-23" }
+  },
+  "params": {
+    "topSpeedKmh": { "value": 80, "level": "inferred", "source": "design", "note": "到这个速度牵引自动收住。是游戏上限，不是任何线路的限速" },
+    "startAccelMs2": { "value": 1.0, "level": "inferred", "source": "design", "note": "全牵引起步的加速度，与常见地铁列车同一量级" },
+    "fullForceToKmh": { "value": 40, "level": "inferred", "source": "design", "note": "超过后按恒功率减弱" },
+    "serviceBrakeMs2": { "value": 1.0, "level": "inferred", "source": "vehicle-pack", "note": "取车辆包全常用制动的推定值" },
+    "emergencyBrakeMs2": { "value": 1.3, "level": "inferred", "source": "vehicle-pack", "note": "取车辆包紧急制动的推定值" },
+    "jerkMs3": { "value": 1.0, "level": "inferred", "source": "design", "note": "比 1 号线三站任务略快，手柄反应更跟手" },
+    "rollingMs2": { "value": 0.015, "level": "inferred", "source": "design", "note": "惰行时的滚动阻力" },
+    "dragAtTopMs2": { "value": 0.035, "level": "inferred", "source": "design", "note": "最高速时的空气阻力，随车速平方变化" },
+    "alignM": { "value": 3, "level": "inferred", "source": "design", "note": "离停车点这么近就算停准、能开门，比三站任务宽" },
+    "recoverM": { "value": 60, "level": "inferred", "source": "design", "note": "停过或停短这么远以内，都能慢速对位" },
+    "creepKmh": { "value": 10, "level": "inferred", "source": "design", "note": "慢速对位的车速，前进后退都可以" },
+    "doorOpenS": { "value": 2.5, "level": "inferred", "source": "design", "note": "开门用时" },
+    "doorCloseS": { "value": 3, "level": "inferred", "source": "design", "note": "关门用时，关好前没有牵引" },
+    "boardS": { "value": 6, "level": "inferred", "source": "design", "note": "门全开后上下客用时，真实停站时间未知" },
+    "assistMs2": { "value": 0.65, "level": "inferred", "source": "design", "note": "辅助进站从需要这么大的减速度起接手" },
+    "adviseMs2": { "value": 0.55, "level": "inferred", "source": "design", "note": "需要这么大的减速度时，提示该刹车了" },
+    "endMarginM": { "value": 12, "level": "inferred", "source": "design", "note": "本趟终点前来不及停时自动紧急制动，最多冲过这么远，不会开出线路" }
+  },
+  "lineNotes": {
+    "pujiang": { "value": "浦江线实际是无人驾驶的胶轮小车，没有司机室。这里让你手动开，只是模拟体验。", "level": "public", "source": "pujiang" }
+  }
+}

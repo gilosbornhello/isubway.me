@@ -1,0 +1,192 @@
+{
+  "schema": "itrain.shanghai-doors/1",
+  "version": "1.1.0",
+  "note": "全网驾驶里每条交路、每座站开哪一侧的门。左右都按行车方向。public 是公开的二手站表，不是运营方确认，临时调整时可能不同；inferred 是由公开资料推出来的，note 写怎么推。side 为 null 是说不准，level 写 unknown，why 写原因。站台编号另列，不能拿来推开门侧。没有列出的站一律未知。怎么改见 metro-doors.md。",
+  "sources": {
+    "design": { "title": "本项目推定", "publisher": "isubway.me", "url": "data/shanghai/metro-doors.md", "date": "2026-12-23", "scope": "没有资料、为了能玩而定的规则和示意画法" },
+    "wiki-1": { "title": "上海轨道交通1号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通1号线&oldid=95483339", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "wiki-2": { "title": "上海轨道交通2号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通2号线&oldid=95601000", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "wiki-2-guanglan": { "title": "广兰路站，站台", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/wiki/广兰路站", "date": "2026-12-23 访问", "scope": "二手资料。只用贯通全程的列车；在本站始发、终到的短交路开的是另一侧，这里没有短交路" },
+    "wiki-3": { "title": "上海轨道交通3号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通3号线&oldid=94173461", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "st-north-jiangyang": { "title": "江杨北路站，车站结构", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=江杨北路站&oldid=96164207", "date": "2026-12-19", "scope": "车站的站台结构图，二手资料，不是运营方确认，可能有临时调整" },
+    "wiki-4": { "title": "上海轨道交通4号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通4号线&oldid=96010481", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整。内圈是宜山路往虹桥路、延安西路" },
+    "wiki-5": { "title": "上海轨道交通5号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通5号线&oldid=95483307", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "wiki-6": { "title": "上海轨道交通6号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通6号线&oldid=96199400", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "wiki-7": { "title": "上海轨道交通7号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通7号线&oldid=95483898", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "wiki-8": { "title": "上海轨道交通8号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通8号线&oldid=95483843", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "wiki-9": { "title": "上海轨道交通9号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通9号线&oldid=95482522", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "wiki-10": { "title": "上海轨道交通10号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通10号线&oldid=94367593", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整。没有写新江湾城往返航中路的列车" },
+    "wiki-10-xinjiangwan": { "title": "新江湾城站，站台", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=新江湾城站&oldid=95773238", "date": "2026-12-23 访问", "scope": "二手资料。折返列车有几种开法，和线路站表对不上" },
+    "wiki-11": { "title": "上海轨道交通11号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通11号线&oldid=95859797", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "st-huaqiao": { "title": "花桥站（昆山市地铁车站），车站结构", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=花桥站_(昆山市地铁车站)&oldid=95483512", "date": "2026-11-09", "scope": "车站的站台结构图，二手资料，不是运营方确认，可能有临时调整" },
+    "wiki-12": { "title": "上海轨道交通12号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通12号线&oldid=95482544", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "wiki-13": { "title": "上海轨道交通13号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通13号线&oldid=95483851", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "wiki-14": { "title": "上海轨道交通14号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通14号线&oldid=93912362", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整。龙居路不停，没有列" },
+    "wiki-15": { "title": "上海轨道交通15号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通15号线&oldid=95588842", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "wiki-16": { "title": "上海轨道交通16号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通16号线&oldid=96010925", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整。两端按站台和车种不同" },
+    "wiki-17": { "title": "上海轨道交通17号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通17号线&oldid=96026562", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "wiki-18": { "title": "上海轨道交通18号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通18号线&oldid=95483905", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整。江杨南路没有开通，没有列" },
+    "wiki-pujiang": { "title": "上海轨道交通浦江线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通浦江线&oldid=95548808", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
+    "shgov-baoshan-road": { "title": "宝山路站改造后 3、4 号线分站台乘车", "publisher": "上海市政府，宝山区", "url": "https://www.shanghai.gov.cn/nw17239/20260226/73ef09216b6a4558bdbbbacca9a7e887.html", "date": "2026-02-25", "scope": "只说几号站台开往哪里，没有说开哪一侧的门" },
+    "jtw-2020": { "title": "10 号线二期：港城路高架同层换乘，新江湾城有几种开法", "publisher": "上海市交通委员会", "url": "https://jtw.sh.gov.cn/bmts/20201225/be0cf9f1e8fa4fdf8c81b624df3fda7d.html", "date": "2020-12-25", "scope": "只确认港城路 6、10 号线在高架同一层换乘，没有给出站台尺寸" },
+    "gzw-xicen": { "title": "17 号线西岑站：高架三层岛式，钢结构屋顶取折扇意象", "publisher": "上海市国资委", "url": "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20240123/a67c0754f13c4810b838b58e5d03597d.html", "date": "2024-01-23", "scope": "只确认样式的意思。画面是自己建的示意，不照图纸" }
+  },
+  "play": {
+    "both": { "value": "together", "level": "inferred", "source": "design", "note": "站表只说两侧都开，没有说先后。游戏里两侧一起开、一起关" },
+    "unknown": { "value": "either", "level": "inferred", "source": "design", "note": "说不准的站两边都画示意站台，按哪一侧都能开，不算错" }
+  },
+  "lines": {
+    "1": [
+      { "side": "left", "level": "public", "source": "wiki-1", "routes": ["1-xinzhuang-to-fujin-road", "1-fujin-road-to-xinzhuang"], "stations": ["1/caobao-road", "1/shanghai-south-railway-station", "1/shanghai-indoor-stadium", "1/xujiahui", "1/hengshan-road", "1/changshu-road", "1/south-shaanxi-road", "1/site-of-the-first-cpc-national-congress-south-huangpi-road", "1/peoples-square", "1/xinzha-road", "1/hanzhong-road", "1/shanghai-railway-station", "1/north-zhongshan-road", "1/yanchang-road", "1/shanghai-circus-world"] },
+      { "side": "right", "level": "public", "source": "wiki-1", "routes": ["1-xinzhuang-to-fujin-road", "1-fujin-road-to-xinzhuang"], "stations": ["1/xinzhuang", "1/waihuanlu", "1/lianhua-road", "1/jinjiang-park", "1/wenshui-road", "1/pengpu-xincun", "1/gongkang-road", "1/tonghe-xincun", "1/hulan-road", "1/gongfu-xincun", "1/baoan-highway", "1/west-youyi-road"] },
+      { "side": "right", "level": "public", "source": "wiki-1", "routes": ["1-xinzhuang-to-fujin-road"], "stations": ["1/fujin-road"], "note": "终点站到达时" },
+      { "side": null, "why": "variable", "level": "unknown", "source": "wiki-1", "routes": ["1-fujin-road-to-xinzhuang"], "stations": ["1/fujin-road"], "note": "从这里始发时左或右，要看停哪个站台" }
+    ],
+    "2": [
+      { "side": "left", "level": "public", "source": "wiki-2", "routes": ["2-pudong-airport-terminal-1-and-2-to-panxiang-road-shanghai-national-accounting-institute", "2-panxiang-road-shanghai-national-accounting-institute-to-pudong-airport-terminal-1-and-2"], "stations": ["2/haitiansan-road", "2/yuandong-avenue", "2/tangzhen", "2/jinke-road", "2/zhangjiang-hi-tech-park", "2/longyang-road", "2/century-park", "2/shanghai-science-and-technology-museum", "2/century-avenue", "2/south-pudong-road", "2/lujiazui", "2/east-nanjing-road", "2/peoples-square", "2/west-nanjing-road", "2/jingan-temple", "2/jiangsu-road", "2/zhongshan-park", "2/loushanguan-road", "2/weining-road", "2/beixinjing", "2/songhong-road", "2/hongqiao-railway-station", "2/national-exhibition-and-convention-center", "2/panxiang-road-shanghai-national-accounting-institute"] },
+      { "side": "right", "level": "public", "source": "wiki-2", "routes": ["2-pudong-airport-terminal-1-and-2-to-panxiang-road-shanghai-national-accounting-institute", "2-panxiang-road-shanghai-national-accounting-institute-to-pudong-airport-terminal-1-and-2"], "stations": ["2/middle-chuangxin-road", "2/east-huaxia-road", "2/chuansha", "2/lingkong-road", "2/pudong-airport-terminal-1-and-2"] },
+      { "side": "both", "level": "public", "source": "wiki-2", "routes": ["2-panxiang-road-shanghai-national-accounting-institute-to-pudong-airport-terminal-1-and-2"], "stations": ["2/hongqiao-airport-terminal-2"], "note": "往浦东两侧都开" },
+      { "side": "left", "level": "public", "source": "wiki-2", "routes": ["2-pudong-airport-terminal-1-and-2-to-panxiang-road-shanghai-national-accounting-institute"], "stations": ["2/hongqiao-airport-terminal-2"], "note": "往蟠祥路只开左侧" },
+      { "side": "right", "level": "public", "source": "wiki-2-guanglan", "routes": ["2-panxiang-road-shanghai-national-accounting-institute-to-pudong-airport-terminal-1-and-2"], "stations": ["2/guanglan-road"], "note": "贯通往浦东的列车。在这里终到的短交路开左侧，游戏里没有" },
+      { "side": "left", "level": "public", "source": "wiki-2-guanglan", "routes": ["2-pudong-airport-terminal-1-and-2-to-panxiang-road-shanghai-national-accounting-institute"], "stations": ["2/guanglan-road"], "note": "贯通往蟠祥路的列车。在这里始发的短交路开右侧，游戏里没有" }
+    ],
+    "3": [
+      { "side": "left", "level": "public", "source": "wiki-3", "routes": ["3-shanghai-south-railway-station-to-north-jiangyang-road", "3-north-jiangyang-road-to-shanghai-south-railway-station"], "stations": ["3/shanghai-south-railway-station", "3/zhongshan-park", "3/shanghai-railway-station"] },
+      { "side": "left", "level": "public", "source": "wiki-3", "routes": ["3-shanghai-south-railway-station-to-north-jiangyang-road"], "stations": ["3/north-jiangyang-road"], "note": "终到。两座侧式站台，列车站前折返，通常都停南侧站台" },
+      { "side": "right", "level": "inferred", "source": "st-north-jiangyang", "routes": ["3-north-jiangyang-road-to-shanghai-south-railway-station"], "stations": ["3/north-jiangyang-road"], "note": "推出来的：到站停南侧站台，开左侧；同一座站台反过来发车，就在右侧。线路站表只笼统写左侧" },
+      { "side": "right", "level": "public", "source": "wiki-3", "routes": ["3-shanghai-south-railway-station-to-north-jiangyang-road", "3-north-jiangyang-road-to-shanghai-south-railway-station"], "stations": ["3/shilong-road", "3/longcao-road", "3/caoxi-road", "3/yishan-road", "3/hongqiao-road", "3/west-yanan-road", "3/jinshajiang-road", "3/caoyang-road", "3/zhenping-road", "3/zhongtan-road", "3/baoshan-road", "3/dongbaoxing-road", "3/hongkou-football-stadium", "3/chifeng-road", "3/dabaishu", "3/jiangwan-town", "3/west-yingao-road", "3/south-changjiang-road", "3/songfa-road", "3/zhanghuabang", "3/songbin-road", "3/shuichan-road", "3/baoyang-road", "3/youyi-road", "3/tieli-road"] }
+    ],
+    "4": [
+      { "side": "left", "level": "public", "source": "wiki-4", "routes": ["4-inner", "4-outer"], "stations": ["4/yishan-road", "4/zhongshan-park", "4/shanghai-railway-station", "4/hailun-road", "4/dalian-road", "4/yangshupu-road", "4/pudong-avenue", "4/century-avenue", "4/xiangcheng-road", "4/lancun-road", "4/tangqiao", "4/south-xizang-road", "4/luban-road", "4/damuqiao-road", "4/dongan-road", "4/shanghai-stadium", "4/shanghai-indoor-stadium"] },
+      { "side": "right", "level": "public", "source": "wiki-4", "routes": ["4-inner", "4-outer"], "stations": ["4/hongqiao-road", "4/west-yanan-road", "4/jinshajiang-road", "4/caoyang-road", "4/zhenping-road", "4/zhongtan-road"] },
+      { "side": "right", "level": "public", "source": "wiki-4", "routes": ["4-inner"], "stations": ["4/baoshan-road", "4/nanpu-bridge"], "note": "内圈" },
+      { "side": "left", "level": "public", "source": "wiki-4", "routes": ["4-outer"], "stations": ["4/baoshan-road", "4/nanpu-bridge"], "note": "外圈" },
+      { "side": "left", "level": "public", "source": "wiki-4", "routes": ["4-inner"], "stations": ["4/linping-road"], "note": "内圈" },
+      { "side": "right", "level": "public", "source": "wiki-4", "routes": ["4-outer"], "stations": ["4/linping-road"], "note": "外圈" }
+    ],
+    "5": [
+      { "side": "left", "level": "public", "source": "wiki-5", "routes": ["5-xinzhuang-to-fengxian-xincheng", "5-fengxian-xincheng-to-xinzhuang"], "stations": ["5/fengpu-avenue", "5/huanchengdong-road", "5/wangyuan-road", "5/jinhai-lake", "5/fengxian-xincheng"] },
+      { "side": "right", "level": "public", "source": "wiki-5", "routes": ["5-xinzhuang-to-fengxian-xincheng", "5-fengxian-xincheng-to-xinzhuang", "5-xinzhuang-to-minhang-development-zone", "5-minhang-development-zone-to-xinzhuang"], "stations": ["5/xinzhuang", "5/chunshen-road", "5/yindu-road", "5/zhuanqiao", "5/beiqiao", "5/jianchuan-road"] },
+      { "side": "right", "level": "public", "source": "wiki-5", "routes": ["5-xinzhuang-to-fengxian-xincheng", "5-fengxian-xincheng-to-xinzhuang"], "stations": ["5/jiangchuan-road", "5/xidu", "5/xiaotang"] },
+      { "side": "right", "level": "public", "source": "wiki-5", "routes": ["5-xinzhuang-to-minhang-development-zone", "5-minhang-development-zone-to-xinzhuang"], "stations": ["5/jinping-road", "5/huaning-road", "5/wenjing-road", "5/minhang-development-zone"] },
+      { "side": "left", "level": "public", "source": "wiki-5", "routes": ["5-xinzhuang-to-fengxian-xincheng", "5-fengxian-xincheng-to-xinzhuang"], "stations": ["5/dongchuan-road"], "note": "往来江川路的奉贤主线" },
+      { "side": "right", "level": "public", "source": "wiki-5", "routes": ["5-xinzhuang-to-minhang-development-zone", "5-minhang-development-zone-to-xinzhuang"], "stations": ["5/dongchuan-road"], "note": "往来金平路的闵行支线" }
+    ],
+    "6": [
+      { "side": "left", "level": "public", "source": "wiki-6", "routes": ["6-gangcheng-road-to-oriental-sports-center", "6-oriental-sports-center-to-gangcheng-road"], "stations": ["6/jufeng-road", "6/pudian-road", "6/lancun-road", "6/shanghai-childrens-medical-center", "6/linyi-xincun", "6/west-gaoke-road", "6/dongming-road", "6/gaoqing-road"] },
+      { "side": "right", "level": "public", "source": "wiki-6", "routes": ["6-gangcheng-road-to-oriental-sports-center", "6-oriental-sports-center-to-gangcheng-road"], "stations": ["6/oriental-sports-center", "6/south-lingyan-road", "6/shangnan-road", "6/west-huaxia-road", "6/century-avenue", "6/yuanshen-sports-centre", "6/minsheng-road", "6/beiyangjing-road", "6/deping-road", "6/yunshan-road", "6/jinqiao-road", "6/boxing-road", "6/wulian-road", "6/dongjing-road", "6/wuzhou-avenue", "6/zhouhai-road", "6/south-waigaoqiao-free-trade-zone", "6/hangjin-road", "6/north-waigaoqiao-free-trade-zone", "6/gangcheng-road"] }
+    ],
+    "7": [
+      { "side": "left", "level": "public", "source": "wiki-7", "routes": ["7-meilan-lake-to-huamu-road", "7-huamu-road-to-meilan-lake"], "stations": ["7/panguang-road", "7/liuhang", "7/gucun-park", "7/qihua-road", "7/shanghai-university", "7/nanchen-road", "7/changzhong-road", "7/dachang-town", "7/xingzhi-road", "7/dahuasan-road", "7/xincun-road", "7/langao-road", "7/zhenping-road", "7/changshou-road", "7/jingan-temple", "7/changshu-road", "7/zhaojiabang-road", "7/dongan-road", "7/middle-longhua-road", "7/houtan", "7/changqing-road", "7/yaohua-road", "7/yuntai-road", "7/west-gaoke-road", "7/south-yanggao-road", "7/jinxiu-road", "7/fanghua-road", "7/longyang-road"] },
+      { "side": "right", "level": "public", "source": "wiki-7", "routes": ["7-meilan-lake-to-huamu-road", "7-huamu-road-to-meilan-lake"], "stations": ["7/luonan-xincun", "7/changping-road"] },
+      { "side": "left", "level": "public", "source": "wiki-7", "routes": ["7-huamu-road-to-meilan-lake"], "stations": ["7/meilan-lake", "7/huamu-road"], "note": "往美兰湖" },
+      { "side": "right", "level": "public", "source": "wiki-7", "routes": ["7-meilan-lake-to-huamu-road"], "stations": ["7/meilan-lake", "7/huamu-road"], "note": "往花木路" },
+      { "side": "right", "level": "public", "source": "wiki-7", "routes": ["7-huamu-road-to-meilan-lake"], "stations": ["7/shangda-road"], "note": "往美兰湖，和两端的站相反" },
+      { "side": "left", "level": "public", "source": "wiki-7", "routes": ["7-meilan-lake-to-huamu-road"], "stations": ["7/shangda-road"], "note": "往花木路，和两端的站相反" }
+    ],
+    "8": [
+      { "side": "left", "level": "public", "source": "wiki-8", "routes": ["8-shendu-highway-to-shiguang-road", "8-shiguang-road-to-shendu-highway"], "stations": ["8/shendu-highway", "8/lianhang-road", "8/jiangyue-road", "8/pujiang-town", "8/luheng-road", "8/lingzhao-xincun", "8/oriental-sports-center", "8/yangsi", "8/chengshan-road", "8/china-art-museum", "8/south-xizang-road", "8/lujiabang-road", "8/laoximen", "8/dashijie", "8/qufu-road", "8/zhongxing-road", "8/north-xizang-road", "8/hongkou-football-stadium", "8/siping-road", "8/anshan-xincun", "8/jiangpu-road", "8/huangxing-road", "8/middle-yanji-road"] },
+      { "side": "right", "level": "public", "source": "wiki-8", "routes": ["8-shendu-highway-to-shiguang-road", "8-shiguang-road-to-shendu-highway"], "stations": ["8/shiguang-road", "8/nenjiang-road", "8/xiangyin-road", "8/huangxing-park", "8/quyang-road", "8/yaohua-road"] },
+      { "side": "both", "level": "public", "source": "wiki-8", "routes": ["8-shiguang-road-to-shendu-highway"], "stations": ["8/peoples-square"], "note": "往沈杜公路两侧都开" },
+      { "side": "left", "level": "public", "source": "wiki-8", "routes": ["8-shendu-highway-to-shiguang-road"], "stations": ["8/peoples-square"], "note": "往市光路只开左侧" }
+    ],
+    "9": [
+      { "side": "left", "level": "public", "source": "wiki-9", "routes": ["9-shanghai-songjiang-railway-station-to-caolu", "9-caolu-to-shanghai-songjiang-railway-station"], "stations": ["9/shanghai-songjiang-railway-station", "9/zuibaichi-park", "9/songjiang-sports-center", "9/songjiang-xincheng", "9/sheshan", "9/jiuting", "9/qibao", "9/xingzhong-road", "9/hechuan-road", "9/caohejing-hi-tech-park", "9/yishan-road", "9/xujiahui", "9/zhaojiabang-road", "9/jiashan-road", "9/dapuqiao", "9/lujiabang-road", "9/xiaonanmen", "9/shangcheng-road", "9/century-avenue", "9/middle-yanggao-road", "9/fangdian-road", "9/lantian-road", "9/taierzhuang-road", "9/jinqiao", "9/jinji-road", "9/jinhai-road", "9/gutang-road", "9/minlei-road"] },
+      { "side": "right", "level": "public", "source": "wiki-9", "routes": ["9-shanghai-songjiang-railway-station-to-caolu", "9-caolu-to-shanghai-songjiang-railway-station"], "stations": ["9/songjiang-university-town", "9/dongjing", "9/sijing", "9/madang-road"] },
+      { "side": "left", "level": "public", "source": "wiki-9", "routes": ["9-shanghai-songjiang-railway-station-to-caolu"], "stations": ["9/zhongchun-road", "9/guilin-road"], "note": "往曹路" },
+      { "side": "right", "level": "public", "source": "wiki-9", "routes": ["9-caolu-to-shanghai-songjiang-railway-station"], "stations": ["9/zhongchun-road", "9/guilin-road"], "note": "往上海松江站" },
+      { "side": "right", "level": "public", "source": "wiki-9", "routes": ["9-shanghai-songjiang-railway-station-to-caolu"], "stations": ["9/caolu"], "note": "往曹路，终点站到达时" },
+      { "side": "left", "level": "public", "source": "wiki-9", "routes": ["9-caolu-to-shanghai-songjiang-railway-station"], "stations": ["9/caolu"], "note": "往上海松江站，始发时" }
+    ],
+    "10": [
+      { "side": "left", "level": "public", "source": "wiki-10", "routes": ["10-hangzhong-road-to-jilong-road", "10-jilong-road-to-hangzhong-road"], "stations": ["10/ziteng-road", "10/longbai-xincun"] },
+      { "side": "left", "level": "public", "source": "wiki-10", "routes": ["10-hongqiao-railway-station-to-jilong-road", "10-jilong-road-to-hongqiao-railway-station"], "stations": ["10/shanghai-zoo"] },
+      { "side": "left", "level": "public", "source": "wiki-10", "routes": ["10-hangzhong-road-to-jilong-road", "10-jilong-road-to-hangzhong-road", "10-hongqiao-railway-station-to-jilong-road", "10-jilong-road-to-hongqiao-railway-station"], "stations": ["10/shuicheng-road", "10/yili-road", "10/hongqiao-road", "10/jiao-tong-university", "10/shanghai-library", "10/south-shaanxi-road", "10/laoximen", "10/yuyuan-garden", "10/east-nanjing-road", "10/tiantong-road", "10/hailun-road", "10/tongji-university", "10/guoquan-road", "10/wujiaochang", "10/jiangwan-stadium", "10/sanmen-road", "10/east-yingao-road", "10/guofan-road"] },
+      { "side": "right", "level": "public", "source": "wiki-10", "routes": ["10-hongqiao-railway-station-to-jilong-road", "10-jilong-road-to-hongqiao-railway-station"], "stations": ["10/hongqiao-railway-station", "10/hongqiao-airport-terminal-1"] },
+      { "side": "right", "level": "public", "source": "wiki-10", "routes": ["10-hangzhong-road-to-jilong-road", "10-jilong-road-to-hangzhong-road", "10-hongqiao-railway-station-to-jilong-road", "10-jilong-road-to-hongqiao-railway-station"], "stations": ["10/songyuan-road", "10/site-of-the-first-cpc-national-congress-xintiandi", "10/north-sichuan-road", "10/youdian-xincun", "10/siping-road", "10/shuangjiang-road", "10/west-gaoqiao", "10/gaoqiao", "10/gangcheng-road", "10/jilong-road"] },
+      { "side": "right", "level": "public", "source": "wiki-10", "routes": ["10-jilong-road-to-hangzhong-road"], "stations": ["10/hangzhong-road"], "note": "往航中路，终点站到达时" },
+      { "side": "left", "level": "public", "source": "wiki-10", "routes": ["10-hangzhong-road-to-jilong-road"], "stations": ["10/hangzhong-road"], "note": "往基隆路，始发时" },
+      { "side": "both", "level": "public", "source": "wiki-10", "routes": ["10-hongqiao-railway-station-to-jilong-road"], "stations": ["10/hongqiao-airport-terminal-2"], "note": "往基隆路两侧都开" },
+      { "side": "right", "level": "public", "source": "wiki-10", "routes": ["10-jilong-road-to-hongqiao-railway-station"], "stations": ["10/hongqiao-airport-terminal-2"], "note": "往虹桥火车站只开右侧" },
+      { "side": "left", "level": "public", "source": "wiki-10", "routes": ["10-hangzhong-road-to-jilong-road"], "stations": ["10/longxi-road"], "note": "航中路开来的列车" },
+      { "side": "right", "level": "public", "source": "wiki-10", "routes": ["10-jilong-road-to-hangzhong-road", "10-hongqiao-railway-station-to-jilong-road", "10-jilong-road-to-hongqiao-railway-station"], "stations": ["10/longxi-road"], "note": "只有航中路开来的列车开左侧" },
+      { "side": "left", "level": "public", "source": "wiki-10", "routes": ["10-hongqiao-railway-station-to-jilong-road", "10-jilong-road-to-hongqiao-railway-station"], "stations": ["10/xinjiangwancheng"], "note": "贯通虹桥火车站和基隆路的主线列车" },
+      { "side": null, "why": "conflict", "level": "unknown", "source": "wiki-10-xinjiangwan", "routes": ["10-hangzhong-road-to-jilong-road", "10-jilong-road-to-hangzhong-road"], "stations": ["10/xinjiangwancheng"], "note": "站表没有写，另几份资料又对不上：只有部分折返列车两侧都开" }
+    ],
+    "11": [
+      { "side": "left", "level": "public", "source": "wiki-11", "routes": ["11-disney-resort-to-north-jiading", "11-north-jiading-to-disney-resort", "11-disney-resort-to-huaqiao", "11-huaqiao-to-disney-resort"], "stations": ["11/disney-resort", "11/luoshan-road", "11/yuqiao", "11/kangheng-road", "11/east-sanlin", "11/oriental-sports-center", "11/longyao-road", "11/longhua", "11/shanghai-swimming-center", "11/xujiahui", "11/jiao-tong-university", "11/jiangsu-road", "11/longde-road", "11/fengqiao-road", "11/shanghai-west-railway-station", "11/liziyuan", "11/qilianshan-road", "11/wuwei-road", "11/taopu-xincun"] },
+      { "side": "left", "level": "public", "source": "wiki-11", "routes": ["11-disney-resort-to-north-jiading", "11-north-jiading-to-disney-resort", "11-disney-resort-to-huaqiao", "11-huaqiao-to-disney-resort"], "stations": ["11/sanlin"], "note": "平时。高峰期往花桥的支线列车两侧都开，游戏里没有高峰期" },
+      { "side": "left", "level": "public", "source": "wiki-11", "routes": ["11-disney-resort-to-north-jiading", "11-north-jiading-to-disney-resort"], "stations": ["11/west-jiading"] },
+      { "side": "left", "level": "public", "source": "wiki-11", "routes": ["11-disney-resort-to-huaqiao", "11-huaqiao-to-disney-resort"], "stations": ["11/anting", "11/zhaofeng-road"] },
+      { "side": "right", "level": "public", "source": "st-huaqiao", "routes": ["11-disney-resort-to-huaqiao", "11-huaqiao-to-disney-resort"], "stations": ["11/huaqiao"], "note": "下客、上客两座侧式站台都写右侧。线路站表写左侧，但同一行又写侧式，自相矛盾，没有采用" },
+      { "side": "right", "level": "public", "source": "wiki-11", "routes": ["11-disney-resort-to-north-jiading", "11-north-jiading-to-disney-resort", "11-disney-resort-to-huaqiao", "11-huaqiao-to-disney-resort"], "stations": ["11/kangxin-highway", "11/xiuyan-road", "11/pusan-road", "11/yunjin-road", "11/chenxiang-highway", "11/malu"] },
+      { "side": "right", "level": "public", "source": "wiki-11", "routes": ["11-disney-resort-to-north-jiading", "11-north-jiading-to-disney-resort"], "stations": ["11/baiyin-road", "11/north-jiading"] },
+      { "side": "right", "level": "public", "source": "wiki-11", "routes": ["11-disney-resort-to-huaqiao", "11-huaqiao-to-disney-resort"], "stations": ["11/shanghai-circuit", "11/east-changji-road", "11/shanghai-automobile-city", "11/guangming-road"] },
+      { "side": "left", "level": "public", "source": "wiki-11", "routes": ["11-huaqiao-to-disney-resort"], "stations": ["11/jiading-xincheng"], "note": "花桥开来的列车" },
+      { "side": "right", "level": "public", "source": "wiki-11", "routes": ["11-disney-resort-to-north-jiading", "11-north-jiading-to-disney-resort", "11-disney-resort-to-huaqiao"], "stations": ["11/jiading-xincheng"], "note": "只有花桥开来的列车开左侧" },
+      { "side": "left", "level": "public", "source": "wiki-11", "routes": ["11-north-jiading-to-disney-resort", "11-huaqiao-to-disney-resort"], "stations": ["11/nanxiang", "11/caoyang-road"], "note": "往迪士尼" },
+      { "side": "right", "level": "public", "source": "wiki-11", "routes": ["11-disney-resort-to-north-jiading", "11-disney-resort-to-huaqiao"], "stations": ["11/nanxiang", "11/caoyang-road"], "note": "往嘉定北、花桥" },
+      { "side": "right", "level": "public", "source": "wiki-11", "routes": ["11-north-jiading-to-disney-resort", "11-huaqiao-to-disney-resort"], "stations": ["11/zhenru"], "note": "往迪士尼" },
+      { "side": "left", "level": "public", "source": "wiki-11", "routes": ["11-disney-resort-to-north-jiading", "11-disney-resort-to-huaqiao"], "stations": ["11/zhenru"], "note": "往嘉定北、花桥" }
+    ],
+    "12": [
+      { "side": "left", "level": "public", "source": "wiki-12", "routes": ["12-qixin-road-to-jinhai-road", "12-jinhai-road-to-qixin-road"], "stations": ["12/qixin-road", "12/hongxin-road", "12/gudai-road", "12/donglan-road", "12/hongmei-road", "12/hongcao-road", "12/guilin-park", "12/caobao-road", "12/longcao-road", "12/longhua", "12/damuqiao-road", "12/jiashan-road", "12/south-shaanxi-road", "12/west-nanjing-road", "12/hanzhong-road", "12/qufu-road", "12/tilanqiao", "12/dalian-road", "12/jiangpu-park", "12/ningguo-road", "12/aiguo-road", "12/fuxing-island", "12/donglu-road", "12/jufeng-road", "12/north-yanggao-road", "12/jinjing-road", "12/shenjiang-road"] },
+      { "side": "right", "level": "public", "source": "wiki-12", "routes": ["12-qixin-road-to-jinhai-road", "12-jinhai-road-to-qixin-road"], "stations": ["12/middle-longhua-road", "12/tiantong-road", "12/international-cruise-terminal", "12/longchang-road", "12/jinhai-road"] }
+    ],
+    "13": [
+      { "side": "left", "level": "public", "source": "wiki-13", "routes": ["13-zhangjiang-road-to-jinyun-road", "13-jinyun-road-to-zhangjiang-road"], "stations": ["13/zhangjiang-road", "13/xuelin-road", "13/zhongke-road", "13/middle-huaxia-road", "13/lianxi-road", "13/chenchun-road", "13/beicai", "13/xianan-road", "13/huapeng-road", "13/dongming-road", "13/chengshan-road", "13/changqing-road", "13/world-expo-museum", "13/madang-road", "13/site-of-the-first-cpc-national-congress-xintiandi", "13/middle-huaihai-road", "13/shanghai-natural-history-museum", "13/hanzhong-road", "13/jiangning-road", "13/changshou-road", "13/wuning-road", "13/longde-road", "13/jinshajiang-road", "13/zhenbei-road", "13/south-qilianshan-road", "13/fengzhuang", "13/west-jinshajiang-road", "13/jinyun-road"] },
+      { "side": "right", "level": "public", "source": "wiki-13", "routes": ["13-zhangjiang-road-to-jinyun-road", "13-jinyun-road-to-zhangjiang-road"], "stations": ["13/daduhe-road", "13/west-nanjing-road"] },
+      { "side": "left", "level": "public", "source": "wiki-13", "routes": ["13-zhangjiang-road-to-jinyun-road"], "stations": ["13/shibo-avenue"], "note": "往金运路" },
+      { "side": "right", "level": "public", "source": "wiki-13", "routes": ["13-jinyun-road-to-zhangjiang-road"], "stations": ["13/shibo-avenue"], "note": "往张江路" }
+    ],
+    "14": [
+      { "side": "left", "level": "public", "source": "wiki-14", "routes": ["14-guiqiao-road-to-fengbang", "14-fengbang-to-guiqiao-road"], "stations": ["14/guiqiao-road", "14/jinyue-road", "14/pudong-football-stadium", "14/yunshun-road", "14/huangyang-road", "14/lantian-road", "14/yunshan-road", "14/xiepu-road", "14/changyi-road", "14/pudong-avenue", "14/south-pudong-road", "14/lujiazui", "14/yuyuan-garden", "14/dashijie", "14/jingan-temple", "14/wuding-road", "14/wuning-road", "14/zhongning-road", "14/zhenru", "14/tongchuan-road", "14/zhenguang-road", "14/zhenxin-xincun", "14/dingbian-road", "14/jiayi-road", "14/lintao-road", "14/lexiu-road", "14/fengbang"] },
+      { "side": "right", "level": "public", "source": "wiki-14", "routes": ["14-guiqiao-road-to-fengbang", "14-fengbang-to-guiqiao-road"], "stations": ["14/site-of-the-first-cpc-national-congress-south-huangpi-road", "14/yuanshen-road"] },
+      { "side": "left", "level": "public", "source": "wiki-14", "routes": ["14-fengbang-to-guiqiao-road"], "stations": ["14/caoyang-road"], "note": "往桂桥路" },
+      { "side": "right", "level": "public", "source": "wiki-14", "routes": ["14-guiqiao-road-to-fengbang"], "stations": ["14/caoyang-road"], "note": "往封浜" }
+    ],
+    "15": [
+      { "side": "left", "level": "public", "source": "wiki-15", "routes": ["15-zizhu-hi-tech-park-to-gucun-park", "15-gucun-park-to-zizhu-hi-tech-park"], "stations": ["15/zizhu-hi-tech-park", "15/yongde-road", "15/yuanjiang-road", "15/shuangbai-road", "15/shujian-road", "15/jingxi-road", "15/south-hongmei-road", "15/jinghong-road", "15/zhumei-road", "15/luoxiu-road", "15/east-china-university-of-science-and-technology", "15/shanghai-south-railway-station", "15/guilin-park", "15/guilin-road", "15/wuzhong-road", "15/yaohong-road", "15/hongbaoshi-road", "15/loushanguan-road", "15/daduhe-road", "15/north-meiling-road", "15/tongchuan-road", "15/shanghai-west-railway-station", "15/east-wuwei-road", "15/qian-road", "15/nanda-road", "15/fengxiang-road", "15/jinqiu-road", "15/gucun-park"] },
+      { "side": "left", "level": "public", "source": "wiki-15", "routes": ["15-gucun-park-to-zizhu-hi-tech-park"], "stations": ["15/changfeng-park", "15/gulang-road"], "note": "往紫竹高新区" },
+      { "side": "right", "level": "public", "source": "wiki-15", "routes": ["15-zizhu-hi-tech-park-to-gucun-park"], "stations": ["15/changfeng-park", "15/gulang-road"], "note": "往顾村公园" }
+    ],
+    "16": [
+      { "side": "left", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/middle-huaxia-road", "16/luoshan-road", "16/east-hangtou", "16/wild-animal-park", "16/east-huinan"] },
+      { "side": "right", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/east-zhoupu", "16/heshahangcheng", "16/xinchang", "16/huinan"] },
+      { "side": "right", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake"], "stations": ["16/shuyuan", "16/lingang-avenue"], "note": "往滴水湖" },
+      { "side": "left", "level": "public", "source": "wiki-16", "routes": ["16-dishui-lake-to-longyang-road"], "stations": ["16/shuyuan", "16/lingang-avenue"], "note": "往龙阳路" },
+      { "side": "right", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/longyang-road"], "services": ["express"], "note": "大站车停 2 站台" },
+      { "side": "left", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/dishui-lake"], "services": ["express"], "note": "大站车停 2 站台" },
+      { "side": null, "why": "variable", "level": "unknown", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/longyang-road"], "services": ["all"], "note": "普通车停 1、3 站台开左侧，停 4 站台开右侧，不知道这趟停哪个" },
+      { "side": null, "why": "variable", "level": "unknown", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/dishui-lake"], "services": ["all"], "note": "普通车停 1、3 站台开右侧，停 4 站台开左侧，不知道这趟停哪个" },
+      { "side": null, "why": "unstated", "level": "unknown", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/longyang-road", "16/dishui-lake"], "services": ["direct"], "note": "站表没有写直达车停哪个站台" }
+    ],
+    "17": [
+      { "side": "left", "level": "public", "source": "wiki-17", "routes": ["17-hongqiao-railway-station-to-xicen", "17-xicen-to-hongqiao-railway-station"], "stations": ["17/national-exhibition-and-convention-center", "17/panlong-road", "17/xuying-road", "17/xujingbeicheng", "17/qingpu-xincheng", "17/caoying-road", "17/dianshanhu-avenue", "17/zhujiajiao", "17/oriental-land", "17/xicen"] },
+      { "side": "right", "level": "public", "source": "wiki-17", "routes": ["17-hongqiao-railway-station-to-xicen", "17-xicen-to-hongqiao-railway-station"], "stations": ["17/hongqiao-railway-station", "17/middle-jiasong-road", "17/zhaoxiang", "17/huijin-road"] }
+    ],
+    "18": [
+      { "side": "left", "level": "public", "source": "wiki-18", "routes": ["18-hangtou-to-kangwen-road", "18-kangwen-road-to-hangtou"], "stations": ["18/hangtou", "18/xiasha", "18/hetao-road", "18/shenmei-road", "18/fanrong-road", "18/zhoupu", "18/kangqiao", "18/lianxi-road", "18/beizhong-road", "18/fangxin-road", "18/longyang-road", "18/yingchun-road", "18/middle-yanggao-road", "18/minsheng-road", "18/changyi-road", "18/danyang-road", "18/jiangpu-park", "18/jiangpu-road", "18/fushun-road", "18/guoquan-road", "18/fudan-university", "18/shanghai-university-of-finance-and-economics", "18/yingao-road", "18/south-changjiang-road", "18/tongnan-road", "18/west-changjiang-road", "18/aihui-road", "18/hulan-road"] },
+      { "side": "left", "level": "public", "source": "wiki-18", "routes": ["18-hangtou-to-kangwen-road"], "stations": ["18/yuqiao"], "note": "往康文路" },
+      { "side": "right", "level": "public", "source": "wiki-18", "routes": ["18-kangwen-road-to-hangtou"], "stations": ["18/yuqiao"], "note": "往航头" },
+      { "side": "right", "level": "public", "source": "wiki-18", "routes": ["18-hangtou-to-kangwen-road"], "stations": ["18/pingliang-road", "18/kangwen-road"], "note": "往康文路" },
+      { "side": "left", "level": "public", "source": "wiki-18", "routes": ["18-kangwen-road-to-hangtou"], "stations": ["18/pingliang-road", "18/kangwen-road"], "note": "往航头" }
+    ],
+    "pujiang": [
+      { "side": "left", "level": "public", "source": "wiki-pujiang", "routes": ["pujiang-shendu-highway-to-huizhen-road", "pujiang-huizhen-road-to-shendu-highway"], "stations": ["pujiang/huizhen-road"] },
+      { "side": "right", "level": "public", "source": "wiki-pujiang", "routes": ["pujiang-shendu-highway-to-huizhen-road", "pujiang-huizhen-road-to-shendu-highway"], "stations": ["pujiang/sanlu-highway", "pujiang/minrui-road", "pujiang/puhang-road", "pujiang/dongchengyi-road"] },
+      { "side": "both", "level": "public", "source": "wiki-pujiang", "routes": ["pujiang-shendu-highway-to-huizhen-road", "pujiang-huizhen-road-to-shendu-highway"], "stations": ["pujiang/shendu-highway"], "note": "两侧都开" }
+    ]
+  },
+  "platforms": [
+    { "station": "3/baoshan-road", "route": "3-shanghai-south-railway-station-to-north-jiangyang-road", "value": "3", "level": "public", "source": "shgov-baoshan-road", "note": "和 4 号线内圈同一站台" },
+    { "station": "3/baoshan-road", "route": "3-north-jiangyang-road-to-shanghai-south-railway-station", "value": "2", "level": "public", "source": "shgov-baoshan-road" },
+    { "station": "4/baoshan-road", "route": "4-inner", "value": "3", "level": "public", "source": "shgov-baoshan-road", "note": "和 3 号线往江杨北路同一站台" },
+    { "station": "4/baoshan-road", "route": "4-outer", "value": "1", "level": "public", "source": "shgov-baoshan-road" }
+  ],
+  "forms": [
+    { "station": "6/gangcheng-road", "form": "same-level", "with": "10", "level": "public", "source": "jtw-2020", "note": "高架同一层换 10 号线。站台多宽、对面的轨道在哪里是示意" },
+    { "station": "10/gangcheng-road", "form": "same-level", "with": "6", "level": "public", "source": "jtw-2020", "note": "高架同一层换 6 号线。站台多宽、对面的轨道在哪里是示意" },
+    { "station": "17/xicen", "form": "fan-roof", "level": "public", "source": "gzw-xicen", "note": "折扇意象的屋顶。折几道、多高是示意" }
+  ]
+}

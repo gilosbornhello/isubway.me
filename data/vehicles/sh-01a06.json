@@ -1,0 +1,222 @@
+{
+ "schema": "itrain.vehicle/1",
+ "id": "sh-01a06",
+ "name": {
+  "zh": "01A06 型参数参考车",
+  "en": "Reference train (01A06 data)"
+ },
+ "sources": {
+  "wiki-01a06": {
+   "title": "维基百科：01A06型电动列车",
+   "url": "https://zh.wikipedia.org/zh-cn/上海地铁01A06型、01A07型、02A05型电动列车",
+   "caveat": "信息框无引注",
+   "accessed": "2026-12-22"
+  },
+  "wiki-01a03": {
+   "title": "维基百科：01A03型、01A04型电动列车",
+   "url": "https://zh.wikipedia.org/zh-hans/上海地铁01A03型、01A04型电动列车",
+   "caveat": "同线车型，不是 01A06",
+   "accessed": "2026-12-22"
+  },
+  "search-01a06": {
+   "title": "01A06 参数搜索摘要（百科类页面）",
+   "url": "https://baike.baidu.com/item/上海轨道交通01A06型电动列车/52063138",
+   "caveat": "原页 403，只见摘要",
+   "accessed": "2026-12-22"
+  },
+  "design": {
+   "title": "本项目推定",
+   "url": "docs/03-资料与证据.md",
+   "caveat": "理由见该文件",
+   "accessed": "2026-12-22"
+  },
+  "resistance-r1": {
+   "title": "城市轨道交通网：A 型车基本阻力公式",
+   "url": "https://www.chinametro.net/index.php?m=newscon&id=539&aid=40698",
+   "caveat": "只见搜索摘要，具体是哪一页待核",
+   "accessed": "2026-12-22"
+  },
+  "tech-design": {
+   "title": "本项目技术设计",
+   "url": "docs/02-技术设计.md",
+   "caveat": "设计选定，非实测",
+   "accessed": "2026-12-22"
+  }
+ },
+ "formation": {
+  "value": [
+   "Tc",
+   "Mp",
+   "M",
+   "Mp",
+   "M",
+   "M",
+   "Mp",
+   "Tc"
+  ],
+  "level": "public",
+  "source": "wiki-01a06"
+ },
+ "lengthM": {
+  "value": 188.42,
+  "level": "public",
+  "source": "search-01a06"
+ },
+ "carLengthM": {
+  "value": {
+   "Tc": 24.4,
+   "Mp": 22.8,
+   "M": 22.8
+  },
+  "level": "public",
+  "source": "wiki-01a06",
+  "note": "2×24.4+6×22.8=185.6，与 188.42 相差 2.82 m，原因未核"
+ },
+ "widthM": {
+  "value": 3,
+  "level": "public",
+  "source": "wiki-01a06"
+ },
+ "heightM": {
+  "value": 3.8,
+  "level": "public",
+  "source": "wiki-01a06"
+ },
+ "motors": {
+  "value": {
+   "count": 24,
+   "kwEach": 190
+  },
+  "level": "public",
+  "source": "search-01a06"
+ },
+ "powerKW": {
+  "value": 4560,
+  "level": "public",
+  "source": "search-01a06"
+ },
+ "operatingMaxKmh": {
+  "value": 80,
+  "level": "public",
+  "source": "wiki-01a06"
+ },
+ "designMaxKmh": {
+  "value": null,
+  "level": "unknown",
+  "source": "design",
+  "note": "一处写 80，另一处写 90"
+ },
+ "massAw0T": {
+  "value": 290,
+  "level": "inferred",
+  "source": "design"
+ },
+ "passengersAw2": {
+  "value": 2480,
+  "level": "public",
+  "source": "search-01a06"
+ },
+ "passengerKg": {
+  "value": 60,
+  "level": "inferred",
+  "source": "design"
+ },
+ "axles": {
+  "value": 32,
+  "level": "public",
+  "source": "wiki-01a06"
+ },
+ "rotaryFactor": {
+  "value": 0.08,
+  "level": "inferred",
+  "source": "design"
+ },
+ "frontAreaM2": {
+  "value": 11.4,
+  "level": "inferred",
+  "source": "design",
+  "note": "宽×高"
+ },
+ "startAccelMs2": {
+  "value": 0.92,
+  "level": "inferred",
+  "source": "wiki-01a03",
+  "note": "01A03 为 3.2 km/h/s≈0.89，取整到同量级"
+ },
+ "tractionEfficiency": {
+  "value": 0.95,
+  "level": "inferred",
+  "source": "design"
+ },
+ "fullServiceMs2": {
+  "value": 1,
+  "level": "inferred",
+  "source": "wiki-01a03",
+  "note": "3.6 km/h/s"
+ },
+ "emergencyMs2": {
+  "value": 1.3,
+  "level": "inferred",
+  "source": "wiki-01a03",
+  "note": "4.7 km/h/s≈1.306"
+ },
+ "jerkMs3": {
+  "value": 0.75,
+  "level": "inferred",
+  "source": "design"
+ },
+ "tunnelDragFactor": {
+  "value": 2,
+  "level": "inferred",
+  "source": "design"
+ },
+ "resistanceMassNPerT": {
+  "value": 6.4,
+  "level": "public",
+  "source": "resistance-r1",
+  "note": "docs/03 第 3 节基本阻力 6.4M 项，搜索摘要待核"
+ },
+ "resistanceAxleNPerAxle": {
+  "value": 130,
+  "level": "public",
+  "source": "resistance-r1",
+  "note": "docs/03 第 3 节基本阻力 130n 项，搜索摘要待核"
+ },
+ "resistanceSpeedNPerTKmh": {
+  "value": 0.14,
+  "level": "public",
+  "source": "resistance-r1",
+  "note": "docs/03 第 3 节基本阻力 0.14MV 项，搜索摘要待核"
+ },
+ "dragFirstCarNPerM2Kmh2": {
+  "value": 0.046,
+  "level": "public",
+  "source": "resistance-r1",
+  "note": "docs/03 第 3 节基本阻力 0.046AV² 项，搜索摘要待核"
+ },
+ "dragPerExtraCarNPerM2Kmh2": {
+  "value": 0.0065,
+  "level": "public",
+  "source": "resistance-r1",
+  "note": "docs/03 第 3 节基本阻力 0.0065(N−1)AV² 项，搜索摘要待核"
+ },
+ "curveResistanceFactorM": {
+  "value": 0.6,
+  "level": "inferred",
+  "source": "design",
+  "note": "docs/03 第 3 节 600/R 牛每千牛，除以 1000 得 0.6/R，R 为 m；常用经验式，未找到来源"
+ },
+ "electricBrakeZeroKmh": {
+  "value": 3,
+  "level": "inferred",
+  "source": "tech-design",
+  "note": "docs/02 第 4.5 节：3 km/h 时电制动占 0，只影响声音和仪表，非实测"
+ },
+ "electricBrakeFullKmh": {
+  "value": 8,
+  "level": "inferred",
+  "source": "tech-design",
+  "note": "docs/02 第 4.5 节：车速 ≥ 8 km/h 时电制动占 1，只影响声音和仪表，非实测"
+ },
+ "hash": "badee5f754aeff5b70cc4037b7ae38970f4536793561cef6afb68d90a7c4a8af"
+}

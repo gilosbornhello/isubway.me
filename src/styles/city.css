@@ -1,0 +1,48 @@
+/* 镜头远近和车外的界面。颜色沿用 menu.css。层本身不挡鼠标，空处照样能拖动 */
+.zoom { --panel: rgb(18 25 27 / 0.86); position: absolute; inset: 0; z-index: 2; overflow: hidden; container-type: size; pointer-events: none; }
+.zoom :is(button, a, .zoom-rail) { pointer-events: auto; }
+
+/* 驾驶室左侧窗柱的中线：视角按窗高算，所以离画面中央是窗高的 0.759 倍 */
+.zoom-strip { position: absolute; left: max(8px, calc(50% - 75.9cqh - 26px)); top: 18px; display: grid; justify-items: center; width: 52px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); pointer-events: auto; }
+.menu .zoom-step { width: 100%; min-height: 46px; padding: 0; border: 0; background: none; color: var(--text); font-size: 26px; line-height: 1; }
+.menu .zoom-step:hover { color: var(--teal); }
+.zoom-rail { position: relative; width: 44px; height: clamp(84px, 20cqh, 180px); cursor: ns-resize; touch-action: none; }
+.zoom-rail::before { content: ''; position: absolute; inset: 0 20px; border-radius: 2px; background: linear-gradient(var(--warm), var(--teal)); }
+.zoom-knob { position: absolute; left: 8px; width: 28px; height: 12px; margin-top: -6px; border-radius: 3px; background: var(--text); box-shadow: 0 0 0 2px var(--ink); }
+.zoom-hint { position: absolute; left: max(4px, calc(50% - 75.9cqh - 32px)); top: calc(clamp(84px, 20cqh, 180px) + 122px); width: 64px; padding: 6px 5px; border-radius: 4px; background: var(--warm); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.35; text-align: center; }
+
+.zoom-card { position: absolute; left: calc(max(8px, 50% - 75.9cqh - 26px) + 68px); top: 18px; min-width: 216px; padding: 10px 16px; border-left: 5px solid var(--teal); background: var(--panel); }
+.zoom-place { font-size: 17px; font-weight: 600; }
+.zoom-numbers { display: flex; align-items: baseline; gap: 14px; }
+.zoom-speed { color: var(--yellow, #ffd84a); font-size: 30px; font-weight: 600; line-height: 1.25; }
+.zoom-limit { color: var(--red, #ff5a48); font-size: 17px; }
+.zoom-limit.is-over { padding: 0 6px; background: var(--red, #ff5a48); color: var(--ink); font-weight: 600; }
+.zoom-handle { color: var(--quiet); font-size: 14px; }
+
+.zoom-tools { position: absolute; right: 16px; top: 18px; display: flex; gap: 6px; }
+.menu .zoom-tool { padding: 0 14px; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); color: var(--text); font-size: 15px; white-space: nowrap; }
+.menu .zoom-tool:hover, .menu .zoom-tool[aria-pressed='true'] { border-color: var(--teal); color: var(--teal); }
+.menu .zoom-tool.is-main { border-color: var(--warm); background: var(--warm); color: var(--ink); font-weight: 600; }
+
+.zoom-label { position: absolute; left: 0; top: 0; padding: 1px 7px; border-radius: 3px; background: rgb(247 249 248 / 0.88); color: #1d2a2d; font-size: 13px; line-height: 20px; white-space: nowrap; will-change: transform; }
+.zoom-label[hidden] { display: none; }
+.zoom-label.is-own { background: #1f8f7d; color: #fff; font-weight: 600; }
+.zoom-label.is-train { background: var(--warm); color: var(--ink); font-weight: 600; }
+.zoom-label.is-place { background: rgb(38 52 56 / 0.86); color: #eef2f1; }
+.zoom-label.is-aside { border: 1px dashed #59666c; font-style: normal; }
+.zoom-credit { position: absolute; right: 0; bottom: 0; padding: 2px 10px; background: var(--panel); color: var(--quiet); font-size: 12px; }
+.zoom-credit a { color: var(--text); }
+
+/* 台面收下去以后，操作按钮排成一行放在画面下方，仍是同一批按钮 */
+.hud-desk.is-outside { z-index: 3; align-self: end; justify-self: center; display: flex; gap: 6px; margin-bottom: 30px; padding: 6px; border-radius: 6px; background: rgb(18 25 27 / 0.86); overflow: visible; }
+.hud .hud-desk.is-outside .hud-key { min-height: 46px; padding: 0 12px; border-color: var(--rule); font-size: 15px; }
+.hud .hud-desk.is-outside .key-openRight { margin-right: 14px; }
+.hud .hud-desk.is-outside .key-emergency { border-color: var(--red); }
+.hud .hud-desk.is-outside :is(.key-requestOverride, .key-creep, .key-releaseEmergency):not(.is-ready) { display: none; }
+
+@media (max-height: 720px), (max-width: 1100px) {
+  .zoom-strip, .zoom-card, .zoom-tools { top: 12px; }
+  .zoom-hint { top: calc(clamp(84px, 20cqh, 180px) + 112px); }
+  .zoom-card { min-width: 190px; padding: 6px 12px; }
+  .zoom-speed { font-size: 24px; }
+}

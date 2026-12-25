@@ -1,0 +1,87 @@
+/* 触屏：左边一列按钮，右边拉杆。各占一栏，驾驶窗让出位置，谁也不压谁 */
+.hud { touch-action: none; }
+.hud.is-touch { grid-template-columns: auto minmax(0, 1fr) auto; }
+.hud.is-touch > * { grid-column: 1 / 4; }
+.hud.is-touch > .hud-window { grid-column: 2; }
+.hud.is-touch > .hud-desk { display: none; }
+.touch-left, .touch-right { grid-row: 2; min-height: 0; padding: 8px; background: var(--ink); touch-action: none; -webkit-touch-callout: none; }
+.hud.is-touch > .touch-left { grid-column: 1; display: grid; grid-template-columns: 1fr 1fr; align-content: end; gap: 8px; width: 164px; overflow: hidden; }
+.hud.is-touch > .touch-right { grid-column: 3; display: flex; flex-direction: column; gap: 8px; width: 104px; }
+.metro:not(.is-driving) :is(.touch-left, .touch-right) { display: none !important; }
+
+.menu .touch-key { min-width: 44px; min-height: 52px; padding: 2px 0; border: 1px solid var(--quiet); border-radius: 6px; background: #1d282b; color: var(--text); font-size: 16px; line-height: 1.2; touch-action: none; user-select: none; -webkit-user-select: none; }
+.touch-key[hidden] { display: none; }
+.menu .touch-key.is-ready { border-color: var(--teal); background: var(--teal); color: var(--ink); font-weight: 600; }
+.menu .touch-key.is-down { background: var(--text); color: var(--ink); }
+.touch-left :is(.touch-close, .touch-requestOverride, .touch-releaseEmergency), .touch-left .touch-openLeft:has(+ .touch-openRight[hidden]), .touch-left .touch-creep:has(+ .touch-horn[hidden]) { grid-column: 1 / 3; }
+.menu .touch-emergency { flex: none; padding: 0; white-space: nowrap; display: grid; align-content: center; width: 84px; height: 84px; margin: 0 auto; border: 4px solid #7c1f16; border-radius: 50%; background: #d8321f; color: #fff; font-weight: 600; }
+.menu .touch-emergency.is-down { background: #fff; color: #a01b0d; }
+.touch-emergency small { font-size: 12px; font-weight: 400; }
+
+.touch-lever { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; border: 1px solid var(--rule); border-radius: 8px; background: #1d282b; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.touch-percent { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.touch-end { color: var(--quiet); font-size: 13px; line-height: 1.2; }
+/* 拉杆头有半个头伸出行程，上下留空 */
+.touch-track { position: relative; flex: 1; width: 8px; min-height: 0; margin: 20px 0; border-radius: 4px; background: linear-gradient(var(--teal), var(--rule) 44%, var(--text) 49%, var(--text) 51%, var(--rule) 56%, var(--warm)); }
+.touch-knob { position: absolute; left: 50%; top: 50%; width: 72px; height: 36px; margin: -18px 0 0 -36px; border: 2px solid var(--ink); border-radius: 8px; background: var(--text); box-shadow: 0 2px 6px rgb(0 0 0 / 0.6); }
+.touch-knob::after { content: ''; position: absolute; inset: 15px 10px; border-block: 1px solid #7a8886; }
+
+/* 那句话原来写的是滚轮。正在搭城市时说的是进度，不换 */
+.is-touch .zoom:not([data-state='loading'], [data-state='failed']) .zoom-hint { font-size: 0; }
+.is-touch .zoom:not([data-state='loading'], [data-state='failed']) .zoom-hint::after { content: '两指并拢，看车外和上海'; font-size: 13px; }
+/* 按键说明是给键盘的，触屏上的按钮自己写着字 */
+.is-touch .metro-keys { display: none; }
+.is-touch.metro-stage .key-releaseEmergency { display: none; }
+.touch-turn h1::before { content: '⟳ '; color: var(--teal); }
+
+/* 「资料」给手指点，不写键名 */
+.is-touch .strip-key { min-width: 44px; min-height: 44px; }
+.is-touch .strip-key kbd { display: none; }
+
+/* 两边占了栏，车外那排按钮窄一点，车速小窗也收窄，才不相压 */
+@media (max-height: 720px), (max-width: 1100px) {
+  .is-touch .zoom-card { min-width: 0; }
+  .is-touch .zoom-tools { gap: 4px; }
+  .menu .is-touch .zoom-tool { padding: 0 7px; }
+}
+
+@media (max-height: 500px) {
+  .hud.is-touch .hud-guide { height: 46px; padding: 0 10px; gap: 8px; }
+  .hud.is-touch .hud-message { font-size: 16px; line-height: 20px; white-space: normal; }
+  .hud.is-touch .hud-top { padding: 1px 12px; }
+  .touch-left, .touch-right { padding: 6px; }
+  .menu .touch-key { min-height: 46px; font-size: 15px; }
+  .menu .touch-emergency { width: 70px; height: 70px; min-height: 70px; font-size: 14px; }
+  .touch-end { display: none; }
+  /* 手机横屏放不下一排：远近用两指，只留回驾驶室；提示不能压台面，挪到滑杆右边 */
+  .is-touch .zoom-card { min-width: 0; }
+  .hud.is-touch .zoom-tool:not(.is-main, .sight-names) { display: none; }
+  .is-touch .zoom-hint { left: calc(max(8px, 50% - 75.9cqh - 26px) + 58px); top: 84px; }
+  /* 右上角是限速牌，左边是远近滑杆，字幕放在两者中间 */
+  .hud.metro-stage.is-touch .hud-caption { left: auto; right: 190px; max-width: calc(100% - 330px); transform: none; }
+  /* 选线页太矮：下半截压成三行，把地方让给车站列表 */
+  .metro-panel { padding: 6px 10px; }
+  .metro-stations .atlas-stops { min-height: 0; }
+  .metro-go:has(.metro-mode) { grid-template-columns: auto auto minmax(0, 1fr); gap: 2px 14px; padding-top: 4px; }
+  .metro-go .metro-mode { grid-area: 1 / 1 / 2 / 4; }
+  .metro-go .metro-assist { min-height: 44px; }
+  .metro-go .metro-assist span { display: none; }
+  .metro-go:has(.metro-mode) .metro-begin { grid-area: 2 / 3 / 3 / 4; min-height: 44px; padding: 4px 12px; }
+  .metro-go .metro-summary { grid-area: 3 / 1 / 4 / 4; }
+  .metro-picking-row .card-link { margin-block: -11px; }
+  /* 资料条排成两行，放在字幕的位置；字幕这时让到下面 */
+  .hud.is-touch .strip-list { left: auto; right: 176px; top: 8px; display: grid; grid-template-columns: auto auto; max-width: calc(100% - 264px); transform: none; }
+  .hud.is-touch .strip-list[hidden] { display: none; }
+  .hud.is-touch .strip-list > div { padding: 3px 8px; border: 0; }
+  .hud.is-touch .strip-list dt { white-space: nowrap; }
+  .hud.is-touch .strip-value { font-size: 14px; white-space: normal; }
+  .hud.is-touch:has(.strip-list:not([hidden])) .hud-caption { top: 112px; }
+  .hud.is-touch:has(.hud-desk.is-outside) .strip-list { top: 62px; }
+  .hud.is-touch:has(.hud-desk.is-outside):has(.strip-list:not([hidden])) .hud-caption { top: 168px; }
+}
+/* 再窄的手机：看资料条时先不显示字幕，车外两块各让一点 */
+@media (max-height: 500px) and (max-width: 800px) {
+  .hud.is-touch:has(.strip-list:not([hidden])) :is(.hud-caption, .zoom-hint) { display: none; }
+  .is-touch .zoom-card { padding: 6px; }
+  .menu .is-touch .zoom-tool { padding: 0 4px; }
+}

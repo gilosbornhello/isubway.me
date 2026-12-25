@@ -1,0 +1,70 @@
+/* 车站卡、资料条、来源页。颜色和按钮沿用 menu.css，--line 是这一站所在的线 */
+dialog.station-card { width: min(760px, 94vw); max-height: 92vh; margin: auto; padding: 28px 36px; border-left: 9px solid var(--line, var(--teal)); overflow: auto; }
+.station-card h1 { padding-right: 110px; font-size: 32px; }
+.card-choose { display: flex; align-items: center; gap: 12px; margin-top: 12px; color: var(--quiet); font-size: 14px; }
+.card-choose[hidden] { display: none; }
+.card-pick { min-width: 0; max-width: 300px; min-height: 44px; padding: 0 10px; border: 1px solid var(--quiet); border-radius: 3px; background: var(--ink); color: var(--text); font: inherit; font-size: 16px; }
+.card-en { color: var(--quiet); }
+.card-lead { margin: 12px 0; font-size: 20px; line-height: 1.5; }
+.card-made { margin-left: 10px; color: var(--quiet); font-size: 13px; }
+.card-brief { display: flex; flex-wrap: wrap; gap: 8px 36px; }
+.card-brief p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.card-label { color: var(--quiet); font-size: 14px; }
+.card-line { min-width: 30px; padding: 1px 8px; border-radius: 4px; background: var(--line); color: #fff; font-weight: 600; text-align: center; }
+.card-level, .strip-level { flex: none; justify-self: start; padding: 0 6px; border: 1px solid var(--rule); border-radius: 3px; color: var(--warm); font-size: 12px; font-weight: 400; line-height: 18px; white-space: nowrap; }
+.card-lead .card-level { margin-left: 10px; vertical-align: 3px; }
+:is(.card-level, .strip-level):is([data-level='public'], [data-level='measured']) { color: var(--teal); }
+:is(.card-level, .strip-level)[data-level='unknown'] { border-style: dashed; color: var(--quiet); }
+.card-full { margin-top: 18px; border-top: 1px solid var(--rule); }
+.card-full summary { width: max-content; padding: 10px 4px; color: var(--teal); cursor: pointer; }
+.card-facts { list-style: none; }
+.card-facts li { display: grid; grid-template-columns: 84px minmax(0, 1fr) 64px minmax(0, 1fr); gap: 0 12px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--rule); }
+.card-value { overflow-wrap: anywhere; }
+.card-value small { display: block; color: var(--quiet); font-size: 13px; }
+.card-note { color: var(--quiet); font-size: 13px; overflow-wrap: anywhere; }
+.station-card h2 { margin-top: 16px; }
+.card-sources { padding-left: 24px; }
+.card-sources li { padding: 6px 0; font-size: 14px; }
+.card-sources :is(strong, span) { display: block; }
+.card-sources span { color: var(--quiet); }
+.card-sources .sources-url { color: var(--teal); overflow-wrap: anywhere; user-select: all; }
+.card-levels { margin-top: 10px; color: var(--quiet); font-size: 13px; }
+.source-list h2 { margin-top: 16px; }
+.source-list .sources-osm { color: var(--text); font-size: 16px; }
+.source-list .sources-partial { color: var(--warm); }
+
+/* 「车站介绍」小字链接：暂停页、到站页和选线页 */
+/* 和旁边的按钮一样高，多出来的收进上下外边距，不把一行撑高 */
+.menu .card-link { align-self: flex-start; min-height: 44px; padding: 0 6px; margin-block: -6px; margin-left: -6px; font-size: 15px; outline-offset: -2px; }
+/* 暂停页里接在地点后面，同一行：不压地点的字，1024×640 也不出滚动条 */
+.pause-where:has(+ .card-link) { display: inline-block; margin-right: 18px; }
+.metro-picking-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.metro:not(.is-driving) .strip { display: none; }
+
+/* 资料条：在字幕下面，不占台面。按钮在画面右上角，给触屏用；车外时让到工具栏下面 */
+.strip { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.strip-key { position: absolute; right: 16px; top: 72px; display: flex; align-items: center; gap: 6px; padding: 0 10px; border: 1px solid var(--rule); border-radius: 4px; background: rgb(12 19 21 / 0.72); color: var(--text); font-size: 14px; pointer-events: auto; }
+.strip-key[aria-pressed='true'] { border-color: var(--teal); color: var(--teal); }
+.strip-key kbd { padding: 0 5px; border: 1px solid var(--quiet); border-radius: 3px; color: var(--quiet); font: 12px/1.5 system-ui, sans-serif; }
+.strip-list { position: absolute; left: 50%; top: 92px; display: flex; gap: 0; width: max-content; max-width: calc(100% - 220px); border-radius: 4px; background: rgb(12 19 21 / 0.92); transform: translateX(-50%); }
+.strip-list[hidden] { display: none; }
+.strip-list > div { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2px 8px; align-items: center; min-width: 116px; padding: 8px 14px; }
+.strip-list > div + div { border-left: 1px solid var(--rule); }
+.strip-list dt { color: var(--quiet); font-size: 13px; }
+.strip-list .strip-level { grid-column: 2; grid-row: 1; justify-self: start; }
+.strip-value { grid-column: 1 / 3; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud:has(.hud-desk.is-outside) .strip-list { top: 206px; }
+/* 全网的右上角有限速牌，按钮让到它下面 */
+.hud:has(.metro-limit) .strip-key { top: 126px; }
+.hud:has(.metro-limit):has(.hud-desk.is-outside) .strip-key { top: 186px; }
+
+@media (max-height: 720px), (max-width: 1100px) {
+  dialog.station-card { padding: 18px 26px; }
+  .station-card h1 { font-size: 26px; }
+  .station-card .sources-close { top: 16px; right: 26px; }
+  .strip-list { max-width: calc(100% - 190px); }
+  .strip-list > div { min-width: 0; padding: 6px 10px; }
+  .strip-value { font-size: 15px; }
+  .hud:has(.metro-limit) .strip-key { top: 100px; }
+  .hud:has(.metro-limit):has(.hud-desk.is-outside) .strip-key { top: 154px; }
+}

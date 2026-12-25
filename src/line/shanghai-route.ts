@@ -1,0 +1,184 @@
+// 全网交路的位置查询。纯函数，只依赖已载入的数据包；没有高度，因为资料里没有埋深和桥高。
+import type { Provenance } from './schema.ts'
+import { unpackLine } from './shanghai-geo.ts'
+import type { MetroRoute, RouteStop, ShanghaiNetwork, Structure } from './shanghai-schema.ts'
+
+/** 与驾驶画面同一坐标系：x 东、z 南（m）。朝向从正北顺时针，连续展开；环线每多走一圈差 2π */
+export interface RoutePose { m: number; x: number; z: number; headingRad: number; structure: Structure }
+export interface StructureSpan { fromM: number; toM: number; structure: Structure; level: Provenance['level'] }
+export interface StopRef extends RouteStop { index: number }
+/** distanceM 沿线量，站在前方为正 */
+export interface StopDistance extends StopRef { distanceM: number }
+export interface Transfer { line: string; station: string; route: string; m: number; sameStation: boolean }
+
+export interface RouteGeometry {
+  id: string; info: MetroRoute; lengthM: number; loop: boolean
+  structures: readonly StructureSpan[]
+  /** 开放线路只收 0 至 lengthM；环线可用任意里程，返回的 m 归到一圈内 */
+  poseAt(m: number): RoutePose
+  /** 开放线路到头停住；环线不截断，也不归零，朝向才能连续 */
+  advance(m: number, deltaM: number): { m: number; ended: 'start' | 'end' | null }
+  /** 当前点前后的等距点，含端点；开放线路到头为止 */
+  around(m: number, behindM: number, aheadM: number, stepM: number): RoutePose[]
+  stop(station: string): StopRef
+  nearestStop(m: number): StopDistance
+  /** 正停在站上时返回再下一站 */
+  nextStop(m: number): StopDistance | null
+  project(x: number, z: number): { m: number; offsetM: number }
+}
+
+export interface ShanghaiRoutes {
+  route(id: string): RouteGeometry
+  /** 在这座站能换到的全部交路，含本线其他方向和分支 */
+  transfersAt(station: string): Transfer[]
+}
+
+/** 朝向取前后各 10 m 的连线，折点处才不会突然转向 */
+const HEADING_REACH_M = 10
+const AT_STOP_M = 0.5
+const ROUNDING_M = 0.005
+
+function get<T>(list: readonly T[], i: number): T {
+  const item = list[i]
+  if (item === undefined) throw new RangeError(`下标 ${i} 超出 ${list.length}`)
+  return item
+}
+const wrapAngle = (rad: number) => rad - 2 * Math.PI * Math.round(rad / (2 * Math.PI))
+
+interface Vertex { x: number; z: number; m: number }
+type RouteData = Pick<ShanghaiNetwork, 'routes' | 'stations' | 'tracks' | 'nameGroups'>
+
+function readVertices(network: RouteData, route: MetroRoute): { vertices: Vertex[]; structures: StructureSpan[] } {
+  const vertices: Vertex[] = [], structures: StructureSpan[] = []
+  for (const index of route.tracks) {
+    const track = get(network.tracks, index)
+    const fromM = vertices.at(-1)?.m ?? 0
+    for (const [xCm, yCm] of unpackLine(track.points).slice(vertices.length === 0 ? 0 : 1)) {
+      const x = xCm / 100, z = -yCm / 100, last = vertices.at(-1)
+      vertices.push({ x, z, m: last ? last.m + Math.hypot(x - last.x, z - last.z) : 0 })
+    }
+    const toM = vertices.at(-1)?.m ?? 0, previous = structures.at(-1)
+    if (previous?.structure === track.structure) previous.toM = toM
+    else structures.push({ fromM, toM, structure: track.structure, level: track.level })
+  }
+  return { vertices, structures }
+}
+
+function createRoute(network: RouteData, info: MetroRoute): RouteGeometry {
+  const { vertices, structures } = readVertices(network, info)
+  const lengthM = get(vertices, vertices.length - 1).m, loop = info.loop !== null
+  const stops = info.stops.map((stop, index): StopRef => ({ ...stop, index }))
+  const segments = vertices.slice(1).map((b, i) => {
+    const a = get(vertices, i)
+    return Math.atan2(b.x - a.x, a.z - b.z)
+  })
+  // 展开成连续角度；折角都远小于 180°，取最近的一圈即可
+  segments.forEach((heading, i) => { if (i > 0) segments[i] = get(segments, i - 1) + wrapAngle(heading - get(segments, i - 1)) })
+  const lapTurn = loop ? 2 * Math.PI * Math.round((get(segments, segments.length - 1) - get(segments, 0)) / (2 * Math.PI)) : 0
+
+  const locate = (m: number) => {
+    let low = 0, high = vertices.length - 2
+    while (low < high) {
+      const middle = (low + high + 1) >> 1
+      if (get(vertices, middle).m <= m) low = middle
+      else high = middle - 1
+    }
+    return low
+  }
+  const lapOf = (m: number) => (loop ? Math.floor(m / lengthM) : 0)
+  const pointAt = (m: number) => {
+    const local = m - lapOf(m) * lengthM, i = locate(local), a = get(vertices, i), b = get(vertices, i + 1)
+    const t = b.m > a.m ? (local - a.m) / (b.m - a.m) : 0
+    return { x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, segment: i }
+  }
+  // 数据里的里程取两位小数，末端允许多出这点舍入
+  const check = (m: number) => {
+    if (!Number.isFinite(m) || (!loop && (m < 0 || m > lengthM + ROUNDING_M))) throw new RangeError(`里程 ${m} 不在 ${info.id} 的 0 至 ${lengthM} 内`)
+    return loop ? m : Math.min(m, lengthM)
+  }
+  const advance = (m: number, deltaM: number): ReturnType<RouteGeometry['advance']> => {
+    const next = check(m) + deltaM
+    if (loop) return { m: next, ended: null }
+    return next < 0 ? { m: 0, ended: 'start' } : next > lengthM ? { m: lengthM, ended: 'end' } : { m: next, ended: null }
+  }
+
+  const geometry: RouteGeometry = {
+    id: info.id, info, lengthM, loop, structures, advance,
+    poseAt(raw) {
+      const m = check(raw), { x, z, segment } = pointAt(m), lap = lapOf(m)
+      const [back, front] = [-HEADING_REACH_M, HEADING_REACH_M].map((d) => pointAt(loop ? m + d : Math.min(lengthM, Math.max(0, m + d))))
+      if (!back || !front) throw new Error('缺少朝向取样点')
+      const base = get(segments, segment)
+      const headingRad = base + wrapAngle(Math.atan2(front.x - back.x, back.z - front.z) - base) + lap * lapTurn
+      const local = m - lap * lengthM
+      const span = structures.find((s) => local < s.toM) ?? get(structures, structures.length - 1)
+      return { m: local, x, z, headingRad, structure: span.structure }
+    },
+    around(m, behindM, aheadM, stepM) {
+      if (!(stepM > 0) || !(behindM >= 0) || !(aheadM >= 0)) throw new RangeError('间距必须为正，前后距离不能为负')
+      const from = advance(m, -behindM).m, to = advance(m, aheadM).m, at = new Set([from, m, to])
+      for (let d = stepM; m - d > from; d += stepM) at.add(m - d)
+      for (let d = stepM; m + d < to; d += stepM) at.add(m + d)
+      return [...at].sort((a, b) => a - b).map((p) => geometry.poseAt(p))
+    },
+    stop(station) {
+      const found = stops.find((s) => s.station === station)
+      if (!found) throw new Error(`${info.id} 不停 ${station}`)
+      return found
+    },
+    nearestStop(raw) {
+      const m = check(raw), local = m - lapOf(m) * lengthM
+      const list = stops.map((stop): StopDistance => ({ ...stop, distanceM: loop ? wrapTo(stop.m - local, lengthM) : stop.m - local }))
+      return list.reduce((best, s) => (Math.abs(s.distanceM) < Math.abs(best.distanceM) ? s : best))
+    },
+    nextStop(raw) {
+      const m = check(raw), local = m - lapOf(m) * lengthM
+      const ahead = stops.find((s) => s.m > local + AT_STOP_M)
+      if (ahead) return { ...ahead, distanceM: ahead.m - local }
+      const first = loop ? stops.find((s) => s.m + lengthM > local + AT_STOP_M) : undefined
+      return first ? { ...first, distanceM: first.m + lengthM - local } : null
+    },
+    project(x, z) {
+      let best = { m: 0, offsetM: Infinity }
+      for (let i = 1; i < vertices.length; i++) {
+        const a = get(vertices, i - 1), b = get(vertices, i), dx = b.x - a.x, dz = b.z - a.z, square = dx * dx + dz * dz
+        const t = square > 0 ? Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / square)) : 0
+        const offsetM = Math.hypot(x - a.x - dx * t, z - a.z - dz * t)
+        if (offsetM < best.offsetM) best = { m: a.m + (b.m - a.m) * t, offsetM }
+      }
+      return best
+    },
+  }
+  return geometry
+}
+
+/** 归到 ±半圈内 */
+function wrapTo(value: number, lap: number): number {
+  return value - lap * Math.round(value / lap)
+}
+
+export function createShanghaiRoutes(network: RouteData): ShanghaiRoutes {
+  const infos = new Map(network.routes.map((r) => [r.id, r]))
+  const stations = new Map(network.stations.map((s) => [s.id, s]))
+  const built = new Map<string, RouteGeometry>()
+  return {
+    // 用到哪条才展开哪条，首屏不必算全网
+    route(id) {
+      const known = built.get(id)
+      if (known) return known
+      const info = infos.get(id)
+      if (!info) throw new Error(`没有交路 ${id}`)
+      const geometry = createRoute(network, info)
+      built.set(id, geometry)
+      return geometry
+    },
+    transfersAt(station) {
+      if (!stations.has(station)) throw new Error(`没有车站 ${station}`)
+      const near = network.nameGroups.find((g) => g.near && g.stations.includes(station))?.stations ?? [station]
+      return near.flatMap((id) => network.routes.flatMap((route): Transfer[] => {
+        const stop = route.stops.find((s) => s.station === id)
+        return stop ? [{ line: route.line, station: id, route: route.id, m: stop.m, sameStation: id === station }] : []
+      }))
+    },
+  }
+}

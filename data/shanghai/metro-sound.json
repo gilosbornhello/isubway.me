@@ -1,0 +1,29 @@
+{
+  "schema": "itrain.shanghai-sound/1",
+  "version": "1.0.0",
+  "note": "全网驾驶里每种车型合成声音用的数。全部推定，只为听得出不同，不是任何一列车的实测。节数、长度、是不是胶轮取自 metro-fleets.json，这里不重复。",
+  "sources": {
+    "tech-doc": { "title": "本项目技术设计第 12 节", "url": "docs/02-技术设计.md", "caveat": "传动比、极对数、轮径都写明是推定", "accessed": "2026-12-24" },
+    "design": { "title": "本项目推定", "url": "data/shanghai/metro-sound.md", "caveat": "没有查到资料，为了听得出车型不同而定", "accessed": "2026-12-24" }
+  },
+  "classes": {
+    "A": {
+      "gearRatio": { "value": 6.5, "level": "inferred", "source": "tech-doc" },
+      "polePairs": { "value": 2, "level": "inferred", "source": "tech-doc" },
+      "wheelM": { "value": 0.84, "level": "inferred", "source": "tech-doc" },
+      "inverterHz": { "value": 700, "level": "inferred", "source": "tech-doc", "note": "起步到 25 km/h 固定的音" }
+    },
+    "C": {
+      "gearRatio": { "value": 6.9, "level": "inferred", "source": "design", "note": "比 A 型车略高，音调随之略高" },
+      "polePairs": { "value": 2, "level": "inferred", "source": "design" },
+      "wheelM": { "value": 0.84, "level": "inferred", "source": "design" },
+      "inverterHz": { "value": 820, "level": "inferred", "source": "design", "note": "与 A 型车分得开" }
+    },
+    "APM": {
+      "gearRatio": { "value": 8.5, "level": "inferred", "source": "design", "note": "胶轮小车，轮子大、车速低" },
+      "polePairs": { "value": 2, "level": "inferred", "source": "design" },
+      "wheelM": { "value": 1.0, "level": "inferred", "source": "design" },
+      "inverterHz": { "value": 560, "level": "inferred", "source": "design", "note": "闷一些，配胶轮的低噪声" }
+    }
+  }
+}

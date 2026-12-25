@@ -1,0 +1,147 @@
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+import type { Page } from 'playwright'
+import { begin, frames, pick } from './metro.app.ts'
+import { coast, heard, listen, overlap, settle, suspended } from './metro-audio.app.ts'
+import { arriveInCab, click, home, useSite } from './metro-rides.app.ts'
+
+// 生产构建、真 Chrome：全网驾驶真的在响，跟着开车变，暂停页里管得住，换线不叠音，字幕总在。
+
+const { visit, shoot } = useSite(4198, 'metro-audio')
+const SILENT_DB = -90
+const dialog = (page: Page) => page.getByRole('dialog')
+
+describe('全网驾驶的声音', { concurrency: 3 }, () => {
+  test('从链接直接进驾驶室：没碰过就不开声音，第一下按 R 就响；惰行有滚动声；暂停停住，静音全静，记得住', async () => {
+    const { page, end } = await visit('?ride=3', { prepare: listen() })
+    await arriveInCab(page)
+    const before = await settle(page)
+    assert.deepEqual([before.made, before.spoken], [0, []])
+    assert.match(before.caption, /3 号线，从.+往/)
+    await page.keyboard.press('KeyR')
+    const first = await settle(page)
+    assert.deepEqual([first.open, first.made], [['running'], 1])
+    assert.ok(first.levelDb > -60, `关门时 ${first.levelDb}`)
+    await coast(page)
+    const rolling = await settle(page)
+    assert.ok(rolling.levelDb > -60 && rolling.toneShare < 0.5, `惰行 ${rolling.levelDb} ${rolling.toneShare}`)
+    assert.deepEqual([rolling.made, rolling.spoken], [1, []], '语音默认关')
+
+    await page.keyboard.press('Escape')
+    assert.ok(await suspended(page), '暂停后声音没有停住')
+    const mute = dialog(page).getByRole('checkbox', { name: '静音' })
+    await mute.check()
+    await click(page, '继续')
+    assert.ok((await settle(page)).levelDb < SILENT_DB, '静音还有声音')
+    await page.keyboard.press('Escape')
+    await mute.uncheck()
+    await dialog(page).getByRole('slider', { name: '总音量' }).fill('30')
+    await click(page, '继续')
+    const quiet = await settle(page)
+    assert.ok(quiet.levelDb < rolling.levelDb - 8 && quiet.levelDb > SILENT_DB, `${rolling.levelDb} → ${quiet.levelDb}`)
+    await page.reload()
+    await arriveInCab(page)
+    await page.keyboard.press('Escape')
+    assert.deepEqual([await dialog(page).getByRole('slider', { name: '总音量' }).inputValue(), await mute.isChecked()], ['30', false])
+    await end()
+  })
+
+  test('语音要自己打开，只用本机的声音；关掉就不再说', async () => {
+    const { page, end } = await visit('?ride=1', { prepare: listen() })
+    await arriveInCab(page)
+    await page.keyboard.press('Escape')
+    const speech = dialog(page).getByRole('checkbox', { name: '合成语音报站' })
+    assert.equal(await speech.isChecked(), false)
+    await speech.check()
+    await click(page, '继续')
+    await coast(page, 10)
+    const { spoken, caption } = await heard(page)
+    assert.deepEqual(spoken, [[caption, 'local']], '念的和字幕同一句，用本机的声音')
+    await page.keyboard.press('Escape')
+    await speech.uncheck()
+    await click(page, '从头再开')
+    await frames(page, 3)
+    assert.equal((await heard(page)).spoken.length, 1)
+    assert.match((await heard(page)).caption, /从.+往/, '字幕还在')
+    await end()
+
+    const other = await visit('?ride=1', { prepare: listen(['remote']) })
+    await arriveInCab(other.page)
+    await other.page.keyboard.press('Escape')
+    assert.equal(await dialog(other.page).getByRole('checkbox', { name: '合成语音报站' }).isDisabled(), true, '不能退到联网的声音')
+    assert.match(await dialog(other.page).innerText(), /没有装本机中文语音/)
+    await other.end()
+  })
+
+  test('换线、换车、重开、退出：任何时候最多一份声音，选线和首页没有声音', async () => {
+    const { page, end } = await visit('?ride=pujiang', { prepare: listen() })
+    await arriveInCab(page)
+    await coast(page, 20)
+    for (let i = 0; i < 3; i++) {
+      await page.keyboard.press('Escape')
+      await click(page, '从头再开')
+      assert.deepEqual([(await settle(page)).open, (await heard(page)).made], [['running'], 1])
+    }
+    await page.keyboard.press('Escape')
+    await dialog(page).getByRole('button', { name: '选线' }).click()
+    await frames(page, 3)
+    await page.waitForTimeout(150)
+    assert.deepEqual([(await heard(page)).open, (await heard(page)).caption], [[], ''])
+    await pick(page, { line: '4 号线' })
+    await begin(page)
+    const loop = await settle(page)
+    assert.deepEqual(loop.open, ['running'])
+    assert.match(loop.caption, /4 号线，从.+[内外]圈/)
+    await page.keyboard.press('Escape')
+    await dialog(page).getByRole('button', { name: '返回首页' }).click()
+    await home(page).waitFor()
+    await frames(page, 3)
+    await page.waitForTimeout(150)
+    assert.deepEqual((await heard(page)).open, [])
+    await page.keyboard.press('KeyR')
+    assert.deepEqual((await heard(page)).open, [], '首页按键不出声')
+    await end()
+  })
+
+  test('被系统拦住：暂停页说明，点「重新打开声音」就好；不挡开车', async () => {
+    const { page, end } = await visit('?ride=3', { prepare: listen() })
+    await arriveInCab(page)
+    await page.evaluate('window.heard.isStuck = true')
+    await coast(page, 20)
+    assert.ok((await settle(page)).levelDb < SILENT_DB)
+    await page.keyboard.press('Escape')
+    assert.match(await dialog(page).innerText(), /声音没有响起来/)
+    await shoot(page, '声音被拦住')
+    await page.evaluate('window.heard.isStuck = false')
+    await click(page, '重新打开声音')
+    assert.doesNotMatch(await dialog(page).innerText(), /声音没有响起来/)
+    await click(page, '继续')
+    const back = await settle(page)
+    assert.deepEqual(back.open, ['running'])
+    assert.ok(back.levelDb > -60, `${back.levelDb}`)
+    await end()
+  })
+
+  test('字幕和音量两档大小都不挡操作：驾驶室里、车外、暂停页', async () => {
+    for (const size of [{ width: 1440, height: 900 }, { width: 1024, height: 640 }]) {
+      const { page, end } = await visit('?ride=16', { size, prepare: listen() }), name = `${size.width}x${size.height}`
+      await arriveInCab(page)
+      await coast(page, 10)
+      assert.match((await heard(page)).caption, /下一站/)
+      await shoot(page, `驾驶室-${name}`)
+      for (const other of ['.metro-top', '.hud-guide', '.zoom-strip', '.key-traction', '.key-close']) assert.equal(await overlap(page, '.hud-caption', other), false, `${name} ${other}`)
+      await page.keyboard.press('Escape')
+      const panel = dialog(page)
+      assert.deepEqual(await panel.evaluate((node) => [node.scrollHeight <= node.clientHeight + 1, node.scrollWidth <= node.clientWidth + 1]), [true, true], `${name} 暂停页要滚动`)
+      assert.equal(await panel.getByRole('slider').count(), 4)
+      await shoot(page, `暂停-${name}`)
+      await click(page, '继续')
+      await page.locator('.key-view').click()
+      await frames(page, 25)
+      assert.ok((await heard(page)).caption)
+      await shoot(page, `车外-${name}`)
+      for (const other of ['.zoom-tools', '.zoom-card', '.zoom-strip', '.hud-desk']) assert.equal(await overlap(page, '.hud-caption', other), false, `${name} ${other}`)
+      await end()
+    }
+  })
+})

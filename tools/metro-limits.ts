@@ -1,0 +1,127 @@
+// 由线网包离线推出全网推定限速。只读仓库内数据，不联网、不写盘；metro-limits-build 写，--check 比对。
+import { existsSync, readFileSync } from 'node:fs'
+import { fleetOf } from '../src/line/metro-fleet.ts'
+import { applyCited, type CitedFile, type LimitPack, type LimitRow, type RouteLimits } from '../src/line/metro-limits.ts'
+import { createShanghaiRoutes, type RouteGeometry } from '../src/line/shanghai-route.ts'
+import type { ShanghaiNetwork } from '../src/line/shanghai-schema.ts'
+import { floorsOn, FLOOR_SOURCES, type FloorSpan } from './metro-radii.ts'
+
+export const METHOD = {
+  /** 沿线每隔这么远算一次 */
+  stepM: 10,
+  /** 平滑窗口：前后各取一条这么长的弦，比较两条弦的朝向。一处的半径因此由前后各 120 m 的走向决定 */
+  windowM: 120,
+  /** 最大超高与允许欠超高，mm */
+  cantMm: 120, cantDeficiencyMm: 61, cantFactor: 11.8,
+  roundKmh: 5,
+  /** 低限速区至少这么长，短的往两边放宽 */
+  minLowM: 200,
+  /** 两个低限速区之间不到这么长，就不放开 */
+  minHighM: 300,
+} as const
+
+export interface Drivable { readonly network: ShanghaiNetwork; readonly routes: readonly { readonly route: RouteGeometry; readonly topKmh: number; readonly floors: readonly FloorSpan[] }[] }
+/** 能开的全部交路，照线网包现有的清单，加了交路重跑就有。车速上限从车辆配置读 */
+export function readDrivable(): Drivable {
+  const network = JSON.parse(readFileSync(url('network.json'), 'utf8')) as ShanghaiNetwork, geometry = createShanghaiRoutes(network), own = new Set(network.lines.map(({ id }) => id)), orders = new Map<string, string[]>()
+  for (const { line, stops } of network.routes) if (stops.length > (orders.get(line)?.length ?? 0)) orders.set(line, stops.map(({ station }) => station))
+  return { network, routes: network.routes.filter(({ line }) => own.has(line)).map(({ id, line }) => { const route = geometry.route(id); return { route, topKmh: fleetOf(id).topKmh, floors: floorsOn(route, orders.get(line) ?? []) } }) }
+}
+
+const url = (name: string): URL => new URL(`../data/shanghai/${name}`, import.meta.url)
+export const LIMITS_URL = url('metro-limits.json')
+/** 以后查到公开限速写在这里，格式见 data/shanghai/metro-limits.md。没有这个文件就全是推定 */
+const CITED_URL = url('research/speed-limits.json')
+
+/** 曲线限速，取整到 5 km/h，只往下取 */
+export function curveKmh(radiusM: number): number {
+  const { cantMm, cantDeficiencyMm, cantFactor, roundKmh } = METHOD
+  return Math.floor(Math.sqrt((cantMm + cantDeficiencyMm) * radiusM / cantFactor) / roundKmh + 1e-9) * roundKmh
+}
+
+/** 末位浮点差别不进文件 */
+const toCm = (m: number): number => Math.round(m * 100) / 100
+
+type Path = Pick<RouteGeometry, 'poseAt' | 'lengthM' | 'loop'>
+/** 每个取样点的半径，直线上很大。开放线路两头不足一窗的，用最近一个能算的 */
+export function radiiOf({ poseAt, lengthM, loop }: Path): number[] {
+  const { stepM, windowM } = METHOD, count = Math.ceil(lengthM / stepM)
+  const headingOf = (fromM: number): number => { const a = poseAt(fromM), b = poseAt(fromM + windowM); return Math.atan2(b.x - a.x, a.z - b.z) }
+  return Array.from({ length: count }, (_, i) => {
+    const middle = (i + 0.5) * stepM, m = loop ? middle : Math.max(windowM, Math.min(lengthM - windowM, middle)), turn = headingOf(m) - headingOf(m - windowM)
+    return windowM / Math.max(1e-6, Math.abs(turn - 2 * Math.PI * Math.round(turn / (2 * Math.PI))))
+  })
+}
+
+interface Run { from: number; to: number; kmh: number }
+function runsOf(cells: readonly number[]): Run[] {
+  const runs: Run[] = []
+  cells.forEach((kmh, i) => { const last = runs.at(-1); if (last?.kmh === kmh) last.to = i + 1; else runs.push({ from: i, to: i + 1, kmh }) })
+  return runs
+}
+
+/** 合并过短的区段。只降不升：短的低区放宽，短的台阶并进低的一边，两个低区之间的短空当不放开 */
+export function mergeCells(raw: readonly number[]): number[] {
+  const cells = [...raw], low = METHOD.minLowM / METHOD.stepM, high = METHOD.minHighM / METHOD.stepM
+  const lower = (from: number, to: number, kmh: number): boolean => {
+    let isChanged = false
+    for (let i = Math.max(0, from); i < Math.min(cells.length, to); i++) if ((cells[i] ?? 0) > kmh) { cells[i] = kmh; isChanged = true }
+    return isChanged
+  }
+  // 每次只动一处，改完重新分段。总在往下降，一定会停
+  const fixOne = (): boolean => {
+    const runs = runsOf(cells)
+    return runs.some(({ from, to, kmh }, i) => {
+      const before = runs[i - 1]?.kmh ?? Infinity, after = runs[i + 1]?.kmh ?? Infinity, size = to - from
+      if (kmh > before && kmh > after) return size < high && lower(from, to, Math.max(before, after))
+      if (kmh < before && kmh < after) { const more = Math.ceil((low - size) / 2); return size < low && lower(from - more, to + more, kmh) }
+      return size < low && lower(from, to, Math.min(before, after))
+    })
+  }
+  while (fixOne());
+  return cells
+}
+
+/** 算出来比设计最小半径还小的，多半是地图折线的噪声，按设计最小半径算 */
+const floored = (radii: readonly number[], floors: readonly Pick<FloorSpan, 'fromM' | 'toM' | 'radiusM'>[]): number[] => radii.map((radiusM, i) => {
+  const m = (i + 0.5) * METHOD.stepM
+  return floors.reduce((most, floor) => (m >= floor.fromM && m <= floor.toM ? Math.max(most, floor.radiusM) : most), radiusM)
+})
+
+/** 一条交路的推定限速，首尾相接，盖满全程 */
+export function inferLimits(path: Path, topKmh: number, floors: readonly Pick<FloorSpan, 'fromM' | 'toM' | 'radiusM'>[] = []): LimitRow[] {
+  const { stepM } = METHOD, radii = floored(radiiOf(path), floors), { lengthM, loop } = path, raw = radii.map((radiusM) => Math.min(topKmh, curveKmh(radiusM)))
+  // 环线铺三圈取中间一圈，接头处就和别处一样
+  const cells = loop ? mergeCells([...raw, ...raw, ...raw]).slice(raw.length, raw.length * 2) : mergeCells(raw)
+  return runsOf(cells).map(({ from, to, kmh }): LimitRow => {
+    const sharpestM = Math.round(radii.slice(from, to).reduce((least, radiusM) => Math.min(least, radiusM), Infinity))
+    return [to === cells.length ? toCm(lengthM) : to * stepM, kmh, kmh < topKmh ? sharpestM : null]
+  })
+}
+
+const HEAD = {
+  schema: 'itrain.shanghai-limits/1' as const, version: '1.1.0',
+  note: '全网驾驶「按限速开」用的分段限速，由 tools/metro-limits-build.ts 从 network.json 的轨道走向推出，有公开设计最小半径的区段用它兜底，全部是推定，不是各线真实限速。做法和依据见 metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，从 0 开始首尾相接；null 是没有弯道限制，取代表列车的车速上限。有第四项的是公开资料，写来源编号。',
+  sources: {
+    'bj-995': { title: '北京市地方标准 DB11/T 995-2025《城市轨道交通工程设计标准》第 4.3 节条文说明：曲线限速 V = ((h + h0)·R / 11.8)^½ = 3.9·R^½，h = 120 mm，h0 = 61 mm', publisher: '北京市规划和自然资源委员会', url: 'https://ghzrzyw.beijing.gov.cn/biaozhunguanli/bz/szjgdjt/202002/P020250807363674527804.pdf', date: '2025-06-25', accessed: '2026-12-24', scope: '北京的标准，写的是设计时怎样由半径算限速，不是上海任何一段的限速。车速超过 100 km/h 的线它允许超高 150 mm，这里没有采用' },
+    'gb-50157': { title: 'GB 50157-2013《地铁设计规范》第 7.2.3 条：最大超高 120 mm，未被平衡超高不宜大于 61 mm', publisher: '条文转载页，非正式出版物', url: 'https://m.tpy119.com/30-0-1974-1.html', date: '网页未注明', accessed: '2026-12-24', scope: '全国通用的设计上限，只见转载，待核正式文本。实际每条弯道设了多少超高未知' },
+    network: { title: '本项目线网包：轨道走向', publisher: 'OpenStreetMap contributors, ODbL 1.0', url: 'data/shanghai/network.json', date: '2026-12-23', accessed: '2026-12-24', scope: '地图折线，平均约 100 m 一个折点，半径只能估计' },
+    fleets: { title: '本项目车辆配置：代表列车的车速上限', publisher: 'isubway.me', url: 'data/shanghai/metro-fleets.json', date: '2026-12-23', accessed: '2026-12-24', scope: '车型或工程指标，不是区间限速' },
+  },
+  method: { ...METHOD, level: 'inferred' as const, source: 'bj-995' },
+}
+
+export function buildLimits({ network, routes }: Drivable = readDrivable()): LimitPack {
+  const cited = existsSync(CITED_URL) ? JSON.parse(readFileSync(CITED_URL, 'utf8')) as CitedFile : null
+  const built = Object.fromEntries(routes.map(({ route, topKmh, floors }): [string, RouteLimits] => {
+    const rows = inferLimits(route, topKmh, floors)
+    return [route.id, { topKmh, lengthM: toCm(route.lengthM), rows: applyCited(rows, cited?.limits.filter((limit) => limit.route === route.id) ?? [], topKmh) }]
+  }))
+  return { ...HEAD, sources: { ...HEAD.sources, ...FLOOR_SOURCES, ...cited?.sources }, network: network.hash, routes: built }
+}
+
+/** 每条交路一行，其余缩进，便于看差异 */
+export function limitsText({ routes, ...head }: LimitPack): string {
+  const rows = Object.entries(routes).map(([id, limits]) => `  ${JSON.stringify(id)}: ${JSON.stringify(limits)}`)
+  return `${JSON.stringify(head, null, 2).slice(0, -2)},\n  "routes": {\n${rows.join(',\n')}\n  }\n}\n`
+}

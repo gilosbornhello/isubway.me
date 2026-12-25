@@ -1,0 +1,95 @@
+/* 速度曲线、全网到站页的停站表、挑错。颜色沿用 menu.css */
+.chart { --now: var(--warm); --before: #9db4ba; --limit: #ff5a48; display: grid; gap: 4px; margin: 12px 0; }
+.chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+.chart-key::before { content: ''; display: inline-block; width: 26px; margin-right: 8px; border-top: 3px solid var(--now); vertical-align: middle; }
+.chart-key.is-before::before { border-top: 2px dashed var(--before); }
+.chart-key.is-limit::before { border-top: 2px solid var(--limit); }
+.chart-unit { color: var(--quiet); }
+.chart-body { display: grid; grid-template: clamp(96px, 20vh, 190px) 22px / 28px minmax(0, 1fr); column-gap: 6px; padding: 8px 8px 0 0; } /* 右边留的是游标圆点的半径 */
+.chart-scale { position: relative; color: var(--quiet); font-size: 12px; font-variant-numeric: tabular-nums; }
+.chart-scale span { position: absolute; right: 0; line-height: 1; transform: translateY(50%); }
+.chart-plot { position: relative; cursor: crosshair; touch-action: pan-y; user-select: none; }
+.chart-plot svg { display: block; width: 100%; height: 100%; }
+.chart-plot path { fill: none; stroke-linejoin: round; }
+.chart-grid { stroke: var(--rule); stroke-width: 1; }
+.chart-now { stroke: var(--now); stroke-width: 2; }
+.chart-before { stroke: var(--before); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart-limit { stroke: var(--limit); stroke-width: 2; }
+.chart-cursor { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--text); pointer-events: none; }
+.chart-dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--now); box-shadow: 0 0 0 2px var(--ink); pointer-events: none; }
+.chart-dot[hidden] { display: none; }
+.chart-names { position: relative; grid-column: 2; overflow: hidden; color: var(--quiet); font-size: 13px; line-height: 22px; }
+.chart-names span { position: absolute; white-space: nowrap; transform: translateX(-50%); }
+.chart-names [data-edge='start'] { transform: none; left: 0 !important; }
+.chart-names [data-edge='end'] { transform: none; left: auto !important; right: 0; }
+/* 一格一格固定宽，移动游标时字不左右跳 */
+.chart-reading { display: grid; grid-template-columns: minmax(0, 1fr) 78px 76px 82px 96px; gap: 0 12px; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chart-place { overflow: hidden; text-overflow: ellipsis; }
+.chart-remark { color: var(--quiet); font-size: 13px; }
+.chart-legs { display: flex; gap: 6px; }
+.menu .chart-step { width: 44px; padding: 0; border: 1px solid var(--quiet); border-radius: 3px; background: none; color: var(--text); font-size: 20px; }
+.chart-legs select { min-height: 44px; max-width: 300px; padding: 0 8px; border: 1px solid var(--quiet); border-radius: 3px; background: var(--ink); color: var(--text); font: inherit; font-size: 15px; }
+/* 说明和按钮排一行，小窗口里给曲线读数让出地方 */
+.result .menu-notice:has(button) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+
+/* 全网到站页：中间一段自己滚，标题和去处始终看得见 */
+dialog.metro-over:has(.journey) { display: flex; flex-direction: column; width: min(980px, 94vw); max-height: 94vh; overflow: hidden; }
+.metro-over .journey { flex: 1 1 auto; min-height: 0; margin-top: 8px; overflow: auto; }
+.metro-over:has(.journey) .pause-actions { display: flex; flex-wrap: wrap; margin: 10px 0; }
+.metro-over:has(.journey) .pause-actions .menu-primary { min-height: 44px; font-size: 16px; }
+.journey .result-items { margin-top: 6px; font-size: 15px; }
+.journey .result-items > * { padding: 3px 0; }
+.journey .result-total { font-size: 34px; }
+.journey-summary { font-size: 15px; }
+.journey-summary span { margin-left: 16px; color: var(--quiet); font-size: 13px; }
+.journey-stops { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 0 20px; margin: 4px 0 8px; font-size: 14px; list-style: none; }
+.journey-stops li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-top: 1px solid var(--rule); white-space: nowrap; }
+.journey-stops span { overflow: hidden; text-overflow: ellipsis; }
+.journey-stops strong { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.journey-stops .is-start strong { color: var(--quiet); font-weight: 400; }
+.journey-stops .is-off strong { color: var(--warm); }
+
+/* 挑错。开着的时候，底下的暂停页先藏起来 */
+dialog.pause:has(~ dialog.report) { visibility: hidden; }
+dialog.report[open] { display: flex; flex-direction: column; gap: 8px; width: min(720px, 94vw); max-height: 96vh; margin: auto; padding: 24px 32px; border-left: 9px solid var(--warm); overflow: auto; }
+.report h1 { font-size: 26px; }
+.report-lead, .report-when, .report-words > span { color: var(--quiet); font-size: 14px; }
+.report-facts { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; font-size: 14px; }
+.report-shot { width: 100%; border: 1px solid var(--rule); }
+.report-shot.is-missing { display: grid; place-items: center; min-height: 72px; color: var(--quiet); font-size: 13px; text-align: center; }
+.report-line { font-weight: 600; }
+.report-evidence { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 4px; color: var(--quiet); font-size: 13px; list-style: none; }
+.report-kinds { display: flex; flex-wrap: wrap; gap: 0 14px; border-top: 1px solid var(--rule); }
+.report-kinds legend { float: left; line-height: 44px; }
+.report-kinds label { display: flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; }
+.report-kinds input { width: 18px; height: 18px; margin: 0; accent-color: var(--teal); }
+.report-trust { color: var(--warm); font-size: 14px; }
+.report-words { display: grid; gap: 4px; font-size: 14px; }
+.report-note { width: 100%; padding: 8px 10px; border: 1px solid var(--quiet); border-radius: 3px; background: #0b1011; color: var(--text); font: 16px/1.4 inherit; font-family: inherit; resize: vertical; }
+.report .result-actions { align-items: center; }
+.report .menu-notice button { margin-top: 6px; }
+.report [hidden] { display: none; }
+dialog.report.is-list[open] { width: min(860px, 94vw); overflow: hidden; }
+.report-list { flex: 1 1 auto; min-height: 0; overflow: auto; list-style: none; }
+.report-list li { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 10px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.report-said { font-size: 16px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.report-notice { color: var(--teal); font-size: 14px; }
+.report-notice:empty { display: none; }
+
+/* 提示栏里的旗子：窄，只有图标，名字给读屏软件和悬停提示 */
+.hud .hud-guide .key-report { width: 44px; padding: 0; font-size: 20px; }
+.start-foot .start-reports { grid-area: 3 / 2; }
+
+@media (max-height: 720px), (max-width: 1100px) {
+  .result .result-head { gap: 2px 20px; }
+  .result .result-total { font-size: 30px; }
+  .result .result-stars { font-size: 26px; }
+  .result .result-items { margin-top: 4px; font-size: 14px; }
+  .result .result-items > * { padding: 3px 0; }
+  .result .result-items + .result-advice, .result .result-advice { padding-top: 4px; font-size: 15px; }
+  .chart { gap: 2px; margin: 4px 0; }
+  .chart-body { grid-template-rows: 100px 20px; }
+  dialog.report[open] { padding: 14px 24px; gap: 4px; }
+  .report h1 { font-size: 22px; }
+}

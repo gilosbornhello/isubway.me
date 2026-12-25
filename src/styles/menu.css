@@ -1,0 +1,147 @@
+/* 开始、暂停、结算共用。只作用于 .menu，不影响调试页 */
+.menu {
+  --ink: #12191b;
+  --rule: #344245;
+  --text: #e9eeec;
+  --quiet: #a3b1b0;
+  --teal: #45b7a4;
+  --warm: #f2b04c;
+  box-sizing: border-box;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--ink);
+  font: 16px/1.5 system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.menu * { box-sizing: border-box; }
+/* 用 :where 压低优先级，下面各处才能改回来 */
+:where(.menu) :where(h1, h2, p, ul, ol, dl, dd, fieldset) { margin: 0; padding: 0; border: 0; }
+.menu h1 { font-weight: 600; line-height: 1.2; }
+.menu :is(h2, legend) { color: var(--teal); font-size: 14px; font-weight: 600; padding: 0; }
+.menu button { min-height: 44px; font: inherit; cursor: pointer; }
+.menu button:disabled { cursor: default; opacity: 0.55; }
+.menu :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.menu-primary { padding: 0 28px; border: 0; border-radius: 3px; background: var(--warm); color: var(--ink); font-weight: 600; }
+.menu-secondary { padding: 0 20px; border: 1px solid var(--quiet); border-radius: 3px; background: none; color: var(--text); }
+.menu-primary:hover:enabled { background: #ffc56e; }
+.menu-secondary:hover:enabled { border-color: var(--teal); color: var(--teal); }
+.menu-link { padding: 0; border: 0; background: none; color: var(--teal); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.menu-notice:not(:empty) { padding-bottom: 8px; color: var(--warm); font-size: 14px; }
+
+.start, .loading {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-rows: auto minmax(200px, 1fr) auto auto auto;
+  padding: 28px 56px 20px;
+  overflow: auto;
+}
+.start-head { display: flex; justify-content: space-between; gap: 24px; font-size: 15px; }
+.start-direction { margin-left: 16px; color: var(--teal); }
+.start-grade { color: var(--quiet); }
+.start-grade strong { margin-right: 10px; padding: 2px 8px; border: 1px solid var(--quiet); color: var(--text); font-weight: 600; }
+.start-route { display: flex; flex-direction: column; min-height: 0; padding-top: 20px; }
+.start-route h1 { font-size: 40px; }
+.route { flex: 1; width: 100%; min-height: 0; }
+.route text { fill: var(--quiet); font-size: 17px; text-anchor: middle; }
+.route .route-name { fill: var(--text); font-size: 30px; font-weight: 600; }
+.route .route-distance { fill: var(--text); font-size: 20px; font-variant-numeric: tabular-nums; }
+.route .route-direction { fill: var(--teal); font-size: 20px; }
+.route .route-side { text-anchor: start; }
+.route path { fill: none; stroke: var(--teal); stroke-width: 9; stroke-linejoin: round; }
+.route .route-ticks { stroke: var(--quiet); stroke-width: 1.5; }
+.route .route-arrow { stroke-width: 7; }
+.route .route-north { stroke: var(--quiet); stroke-width: 2; }
+.route-stop { fill: var(--ink); stroke: var(--text); stroke-width: 6; }
+
+.start-order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px auto;
+  gap: 48px;
+  align-items: center;
+  padding: 18px 0;
+  border-block: 1px solid var(--rule);
+}
+.start-choice { display: grid; grid-template-columns: 20px 84px 1fr; gap: 10px; align-items: center; min-height: 34px; cursor: pointer; }
+.start-choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--teal); }
+.start-choice span { color: var(--quiet); font-size: 14px; }
+.start-last { align-self: start; }
+.start-total { font-size: 34px; font-weight: 600; line-height: 1.3; }
+.start-none { padding-top: 6px; color: var(--quiet); }
+.start .start-begin { min-height: 64px; padding: 0 44px; font-size: 20px; }
+.start-foot { display: grid; grid-template-columns: 1fr auto; gap: 2px 32px; align-items: center; padding-top: 12px; color: var(--quiet); font-size: 13px; }
+.start-foot p { grid-column: 1; }
+.start-foot .start-safety { color: var(--text); font-size: 14px; }
+.start-foot .menu-link { grid-area: 1 / 2 / span 2; font-size: 14px; }
+
+dialog.menu { max-width: none; max-height: none; border: 0; }
+dialog.menu::backdrop { background: rgb(8 12 13 / 72%); }
+dialog.sources { width: min(760px, 92vw); max-height: 86vh; margin: auto; padding: 32px 40px; overflow: auto; }
+.sources-close { position: absolute; top: 24px; right: 40px; }
+.sources h1 { margin-bottom: 12px; font-size: 26px; }
+.sources p { color: var(--quiet); font-size: 14px; }
+.sources ul { margin: 16px 0; list-style: none; }
+.sources li { display: grid; padding: 10px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.sources li span { color: var(--quiet); }
+.sources .sources-url { color: var(--teal); overflow-wrap: anywhere; user-select: all; }
+
+dialog.pause { width: min(560px, 92vw); max-height: 96vh; margin: auto; padding: 36px 44px; border-left: 9px solid var(--teal); overflow: auto; }
+.pause h1 { margin-bottom: 8px; font-size: 32px; }
+.pause-why { margin-top: 8px; color: var(--warm); }
+.pause-actions { display: grid; gap: 12px; margin: 24px 0 16px; }
+.pause-actions .menu-primary { min-height: 56px; font-size: 18px; }
+.pause-note { color: var(--quiet); font-size: 14px; }
+.pause-display { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; margin-bottom: 8px; border-top: 1px solid var(--rule); }
+.pause-display fieldset { display: flex; align-items: center; gap: 0 16px; }
+/* 标题和选项排在同一行，浮动以后它才跟着弹性布局走 */
+.pause-display legend { float: left; }
+.pause-display label { display: flex; align-items: center; gap: 8px; min-height: 44px; white-space: nowrap; cursor: pointer; }
+.pause-display label:has(:disabled) { color: var(--quiet); cursor: default; }
+.pause-display input { width: 18px; height: 18px; margin: 0; accent-color: var(--teal); }
+.pause-sound { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; padding: 6px 0; border-top: 1px solid var(--rule); }
+.pause-sound label { display: flex; align-items: center; gap: 8px; min-height: 36px; white-space: nowrap; cursor: pointer; }
+.pause-sound label:has(:disabled) { color: var(--quiet); cursor: default; }
+.pause-sound .pause-volume { display: grid; grid-template-columns: 52px minmax(0, 1fr) 28px; }
+.pause-volume span { color: var(--quiet); font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
+.pause-sound input { width: 18px; height: 18px; margin: 0; accent-color: var(--teal); }
+.pause-sound .pause-volume input { width: 100%; }
+.pause-sound p { grid-column: 1 / 3; margin: 0; font-size: 13px; }
+.pause-sound .menu-link { margin-left: 12px; }
+
+/* 只有中间一段会滚，标题和按钮始终在画面里 */
+dialog.result[open] { display: flex; flex-direction: column; width: min(980px, 94vw); max-height: 94vh; margin: auto; padding: 32px 48px; overflow: hidden; }
+.result h1 { padding-bottom: 14px; border-bottom: 9px solid var(--teal); font-size: 30px; }
+.result-body { flex: 1 1 auto; min-height: 0; padding: 18px 0; overflow: auto; }
+.result-body > p { margin-bottom: 10px; }
+.result-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; }
+.result-total { font-size: 48px; font-weight: 600; line-height: 1.1; }
+.result-stars { color: var(--warm); font-size: 36px; line-height: 1.1; }
+.result-medal { color: var(--warm); font-size: 20px; }
+.result-items { display: grid; grid-template-columns: 72px 72px 1fr; margin-top: 14px; }
+.result-items > * { padding: 7px 0; border-top: 1px solid var(--rule); }
+.result-points { font-weight: 600; font-variant-numeric: tabular-nums; }
+.result-why { color: var(--quiet); }
+.result-items .result-why p { display: inline-block; margin-right: 24px; }
+.result-advice { color: var(--text); }
+.result-items + .result-advice { padding-top: 12px; border-top: 1px solid var(--rule); }
+.result-body > .result-fact { font-size: 22px; }
+.result-places { margin: 8px 0 16px; padding-left: 24px; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 14px; border-top: 1px solid var(--rule); }
+
+@media (max-height: 720px), (max-width: 1100px) {
+  dialog.pause { padding: 14px 36px; }
+  .pause-actions { margin: 12px 0 10px; }
+  /* 多了声音一栏，去处排成一行才放得下；有四个的（全网）仍排两列 */
+  .pause:has(.pause-sound) .pause-actions { grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .pause:has(.pause-sound) .pause-actions .menu-primary { grid-column: 1 / -1; }
+  .pause:has(.pause-sound) .menu-secondary { grid-column: span 2; padding: 0 8px; }
+  .pause:has(.pause-sound) .pause-actions:has(:nth-child(5)) .menu-secondary { grid-column: span 3; }
+  dialog.result { padding: 18px 32px; }
+  .result h1 { padding-bottom: 8px; font-size: 24px; }
+  .result-body { padding: 10px 0; }
+  .start, .loading { padding: 18px 36px 12px; }
+  .start-route { padding-top: 10px; }
+  .start-route h1 { font-size: 30px; }
+  .start-order { grid-template-columns: minmax(0, 1fr) 150px auto; gap: 28px; padding: 10px 0; }
+  .start-foot { padding-top: 8px; }
+}

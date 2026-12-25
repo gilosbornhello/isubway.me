@@ -1,0 +1,229 @@
+import { DoubleSide, Group, ShaderMaterial, type Mesh } from 'three'
+import type { DoorSide } from '../line/metro-doors.ts'
+import type { CityUniforms } from './city-material.ts'
+import { createStopBoards, type BoardText } from './exterior-boards.ts'
+import { createExteriorCrowd } from './exterior-crowd.ts'
+import { createExteriorHalls } from './exterior-halls.ts'
+import { createLampHalos } from './exterior-halos.ts'
+import type { ExteriorPath } from './exterior-path.ts'
+import { createExteriorTrain, type ExteriorShape, type PlacedCar } from './exterior-train.ts'
+import { createExteriorWay, WAY_KIND } from './exterior-way.ts'
+import type { Range, Section } from './frame.ts'
+import { LAMP } from './materials.ts'
+import type { MetroVisit } from './metro-crowd.ts'
+import { createRideLight, RIDE_GLSL, type RideLight } from './ride-light.ts'
+import { smooth } from './zoom.ts'
+
+// 车外近景的总装：整列车加它周围的线路。坐标相对 origin，与驾驶画面相同。
+
+export { WAY_KIND, WAY_QUADS } from './exterior-way.ts'
+export type { BoardText } from './exterior-boards.ts'
+export type { ExteriorShape } from './exterior-train.ts'
+export { berthOf, createDrivePath, createRoutePath, isTrough, slotAlong, slotOf, type ExteriorPath, type SlotSpot, type StopLook } from './exterior-path.ts'
+
+export interface ExteriorMoment {
+  readonly frontM: number
+  readonly doorProgress: number
+  /** 正在动的是哪一侧，null 是不分侧、两边一起。只有给了 path.looks 的列车右侧才会动，path.isShut 的不会 */
+  readonly doorSide?: DoorSide | null
+  readonly origin: Section
+  /** 0 至 1，整列车从下往上画出多少 */
+  readonly grown: number
+  /** 隧道从轨面以上多高切开 */
+  readonly lidM: number
+  /** 驾驶画面没在画隧道，这里自己补上 */
+  readonly isAlone?: boolean
+  /** 坐在驾驶室里往前看：身后不画，前面画远 */
+  readonly isCab?: boolean
+  /** 游戏时刻和停站记录，站台上的人照它走动。不给就只是等着 */
+  readonly timeS?: number
+  readonly visits?: readonly MetroVisit[]
+  /** 镜头离车多远，远了不画人 */
+  readonly awayM?: number
+  /** 开得快时，隧道灯的起伏收小 */
+  readonly speedMs?: number
+}
+export interface Exterior {
+  readonly group: Group
+  readonly way: Mesh
+  /** 有造型的车站，最近的两座。没有造型时是空的 */
+  readonly halls: readonly Mesh[]
+  update(moment: ExteriorMoment): void
+  /** 剖口从哪里到哪里 */
+  rangeOf(frontM: number, isCab?: boolean): Range
+  cars(): PlacedCar[]
+  dispose(): void
+}
+
+/** 车头前后画多长。后面要盖住整列车 */
+const WINDOW = { behindM: 225, aheadM: 165 } as const
+const CAB_WINDOW = { behindM: 45, aheadM: 450 } as const
+/** 窗口按这么长一格挪动，不必每帧重填 */
+const SHIFT_M = 30
+/** 顶还盖着就按地下的灯光画，揭开后换成天光 */
+const INSIDE_LID = { fromM: 2.5, toM: 5.5 } as const
+/** 列车最高处，含车顶设备 */
+const TRAIN_TOP_M = 3.9
+
+/** 整列车画出这么多以后才有受电弓 */
+const PANTOGRAPH_FROM = 0.95
+
+/** 环境光、斜阳、朝天一面的增减。车是深灰漆，露天的天光从四面照到车身，比贴着地的线路亮一档；车顶略压暗，免得和浅色桥面连成一片。漆色本身不变 */
+const ON_WAY = '0.64 + 0.3 * max(dot(n, sun), 0.0) + 0.1 * n.y'
+const OPEN_AIR = '1.12 + 0.62 * max(dot(n, sun), 0.0) - 0.04 * n.y'
+/** 顶揭开以后，洞里仍比地面暗这么多，看得出是地下，车灯也显得出来。驾驶画面自己画隧道时不压 */
+const OPENED_DIM = 0.42
+/** 车灯在日光下只看得出一点，在洞里才是主要的光 */
+const HEAD_BY_DAY = 0.16
+/**
+ * 镜头在地下时的画法，只用算式，不加贴图和灯。
+ * seams 是管片环缝、块缝和墙板缝，远处密得分不清时淡掉；lampLit 是灯下亮、灯间暗、车灯照着前方，站厅里整片亮，站口往外漏一截。
+ */
+const RING_M = 1.2, PANEL_M = 2.4
+const UNDERGROUND = `
+      float lineAt(float at, float everyM, float halfM) {
+        float soft = max(fwidth(at), 1e-4), awayM = (0.5 - abs(fract(at / everyM) - 0.5)) * everyM;
+        return (1.0 - smoothstep(halfM, halfM + soft + 0.015, awayM)) * clamp(1.4 - soft * 3.0 / everyM, 0.0, 1.0);
+      }
+      float seams() {
+        float kind = vFinish.y;
+        if (vFinish.z > 0.5) return 1.0;
+        if (abs(kind - ${WAY_KIND.lining.toFixed(1)}) < 0.1) {
+          float ring = floor(vAcross.y / ${RING_M.toFixed(1)}), across = vAcross.x + mod(ring, 2.0) * 1.44, tone = fract(sin(ring * 12.99 + floor(across / 2.88) * 78.2) * 43758.5);
+          return (0.92 + 0.1 * tone) * (1.0 - 0.5 * max(lineAt(vAcross.y, ${RING_M.toFixed(1)}, 0.018), lineAt(across, 2.88, 0.014)));
+        }
+        if (abs(kind - ${WAY_KIND.wall.toFixed(1)}) < 0.1) return 1.0 - 0.28 * lineAt(vAcross.y, ${PANEL_M.toFixed(1)}, 0.012);
+        return 1.0;
+      }
+      vec3 lampLit(vec3 own, vec3 n, float gloss, float awayM, float head) {
+        float isRoom = step(${(WAY_KIND.room - 0.5).toFixed(1)}, vFinish.y), isLining = 1.0 - step(0.1, abs(vFinish.y - ${WAY_KIND.lining.toFixed(1)}));
+        float wash = lampWash(isLining, n.y, toLampM(vS)), shine = gloss * gloss;
+        vec3 near = roomAt(vS), warm = vec3(1.0, 0.96, 0.87), beam = vec3(1.0, 0.95, 0.84);
+        vec3 tunnel = own * (vec3(0.04, 0.047, 0.056) + warm * 0.52 * wash + beam * 0.62 * head + near * (0.3 + 0.12 * n.y)) + shine * (warm * 0.34 * wash + beam * 0.42 * head + near * 0.1);
+        vec3 room = near * (own * (0.8 + 0.26 * max(n.y, 0.0)) + 0.12 * shine) + own * 0.1 * head;
+        vec3 lit = mix(mix(vec3(0.03, 0.036, 0.042), tunnel, exp(-awayM / 95.0)), mix(vec3(0.05), room, exp(-awayM / 260.0)), isRoom);
+        return mix(lit, vColor, vFinish.z);
+      }`
+/** 站棚底下比太阳里暗，灯带一格一格地亮着。车站的网格记着横向和高度，线路的没有 */
+const CANOPY = `
+      uniform vec4 roofs[4]; uniform float frontM;
+      float canopyAt() {
+        float under = 0.0;
+        for (int i = 0; i < 4; i++) under = max(under, smoothstep(roofs[i].x - 0.5, roofs[i].x + 0.5, vS) * (1.0 - smoothstep(roofs[i].y - 0.5, roofs[i].y + 0.5, vS)) * smoothstep(roofs[i].z - 0.4, roofs[i].z + 0.2, vAcross.x) * (1.0 - smoothstep(roofs[i].w - 0.2, roofs[i].w + 0.4, vAcross.x)));
+        return under * (1.0 - smoothstep(4.7, 5.0, vAcross.y));
+      }`
+/** 整列车：洞里靠隧道灯和站灯，车窗、车厢里的灯显得更亮。车厢里的地板、座椅、立杆只受车厢灯照，太阳晒不到。白天玻璃是深色的，只透出一点灯光，进洞才亮。车窗是漆面里最光的那一种，前后挡风玻璃不算 */
+const TRAIN_LIT = `
+      float s = distance(vWorld.xz, frontAt.xz) * (dot(vWorld.xz - frontAt.xz, headTo.xz) < 0.0 ? -1.0 : 1.0), dark = dim * (1.0 - skyAt(s));
+      vec3 near = min(roomAt(s), vec3(1.1));
+      c = mix(c * trussAt(s), own * (vec3(0.17, 0.18, 0.2) + vec3(0.42, 0.4, 0.36) * lampWash(1.0, -0.2, toLampM(s)) + near * (0.62 + 0.2 * n.y)) + horizon * gloss * gloss * 0.1, dark);
+      c = mix(c, own * vec3(1.0, 0.96, 0.86) * 0.95, step(0.05, vFinish.z));
+      float isPane = step(vFinish.x, 0.09) * step(vFinish.z, 0.01);
+      c = mix(c, vec3(1.0, 0.94, 0.8) * (0.72 + 0.26 * smoothstep(1.75, 2.8, vRiseM)), isPane * mix(0.1, 0.86, dark));
+      glow = min(1.0, glow * (1.0 + 1.5 * dark));`
+/** 车站的网格自己不随剖面重画，揭开顶时在这里裁：墙切在剖面上，柱子、长椅多留一截，坑沿以外的都压在土底下 */
+const HALL_CUT = `if (vFinish.y > ${(WAY_KIND.room - 0.5).toFixed(1)} && lidM < 6.0 && vAcross.y > lidM + (abs(vAcross.x) > 5.72 ? -0.03 : vFinish.y > ${(WAY_KIND.wall - 0.5).toFixed(1)} ? 0.0 : 1.05)) discard;`
+/** 车和线路共用一种材质：漫射光加斜阳，玻璃映一点天光。颜色按显示器的数值换算 */
+function createMaterial(uniforms: CityUniforms, light: RideLight, isTrain: boolean, isHall = false): ShaderMaterial {
+  return new ShaderMaterial({
+    side: DoubleSide,
+    uniforms: { ...uniforms, ...light.uniforms, topM: { value: TRAIN_TOP_M }, inside: { value: 0 }, dim: { value: 0 }, roadM: { value: 0 }, lidM: { value: 6.2 } },
+    vertexShader: `
+      attribute vec3 color; attribute vec3 finish; uniform float frontM;${isTrain || isHall ? '' : ' attribute float chainM;'}
+      varying vec3 vColor; varying vec3 vNormal; varying vec3 vSeen; varying vec3 vWorld; varying float vRiseM; varying vec3 vFinish; varying vec2 vAcross; varying float vS;${isHall ? ' varying float vAlong;' : ''}
+      #ifndef USE_UV1
+        attribute vec2 uv1;
+      #endif
+      void main() {
+        vAcross = vec2(uv.x, uv1.x * ${LAMP.everyM.toFixed(1)});
+        vColor = pow(color, vec3(1.0 / 2.2)); vFinish = finish; vRiseM = position.y;
+        vec4 at = vec4(position, 1.0); vec3 n = normal;
+        #ifdef USE_INSTANCING
+          at = instanceMatrix * at; n = mat3(instanceMatrix) * n;
+        #endif
+        vNormal = n; vWorld = (modelMatrix * at).xyz;
+        // 车站的里程每 1200 m 从头数，换成离车头多远时取近的一边
+        ${isHall ? `vAcross = uv; vAlong = uv1.x * ${LAMP.everyM.toFixed(1)}; vRiseM = vWorld.y; vS = vAlong - mod(frontM, 1200.0); vS -= 1200.0 * floor(vS / 1200.0 + 0.5);` : isTrain ? 'vS = 0.0;' : 'vS = chainM - frontM;'}
+        vec4 seen = modelViewMatrix * at; vSeen = seen.xyz; gl_Position = projectionMatrix * seen;
+      }`,
+    fragmentShader: `
+      uniform vec3 sun; uniform vec3 horizon; uniform vec2 hazeM; uniform float topM; uniform float inside; uniform float dim; uniform float roadM; uniform float lidM; uniform vec3 frontAt;
+      varying vec3 vColor; varying vec3 vNormal; varying vec3 vSeen; varying vec3 vWorld; varying float vRiseM; varying vec3 vFinish; varying vec2 vAcross; varying float vS;${isHall ? ' varying float vAlong;' : ''}
+      ${RIDE_GLSL}
+      ${isTrain ? '' : isHall ? UNDERGROUND.replaceAll('vAcross.y', 'vAlong') + CANOPY : UNDERGROUND}
+      void main() {
+        ${isTrain ? 'if (vRiseM > topM) discard;' : isHall ? HALL_CUT : ''}
+        vec3 n = normalize(vNormal), toEye = normalize(cameraPosition - vWorld);
+        if (dot(n, toEye) < 0.0) n = -n;
+        ${isTrain ? 'vec3 own = vColor;' : 'vec3 own = vColor * seams();'}
+        vec3 c = own * (${isTrain ? OPEN_AIR : ON_WAY});
+        float gloss = 1.0 - vFinish.x, skyward = clamp(reflect(-toEye, n).y, 0.0, 1.0), glow = vFinish.z;
+        c += horizon * gloss * gloss * 0.42 * smoothstep(0.0, 0.7, skyward);
+        ${isTrain ? TRAIN_LIT : `float head = headLit(vWorld, n);
+        ${isHall ? 'float canopy = canopyAt(); c = c * (1.0 - 0.26 * canopy) + own * vec3(0.1, 0.09, 0.06) * canopy * smoothstep(1.6, 0.4, abs(fract(vS / 4.8 + frontM / 4.8) - 0.5) * 4.8);' : 'c *= trussAt(vS);'}
+        c += own * vec3(1.0, 0.95, 0.84) * head * (${HEAD_BY_DAY.toFixed(2)} + 0.6 * dim * (1.0 - inside) * (1.0 - skyAt(vS)));`}
+        c = mix(c, vColor, glow);
+        float t = clamp((length(vSeen) - hazeM.x) / (hazeM.y - hazeM.x), 0.0, 1.0);
+        c = mix(c, horizon, t * t * (3.0 - 2.0 * t));
+        ${isTrain ? '' : `// 管片和站厅只在洞里才有；日光从洞口照进来，越往里越弱。从车外看时，离镜头远不等于看不清
+        float under = max(inside, dim) * (1.0 - skyAt(vS)) * max(step(0.5, vFinish.y), 1.0 - smoothstep(-7.0, -3.0, vRiseM - roadM));
+        if (under > 0.0) c = mix(c, lampLit(own, n, gloss, mix(min(length(vSeen), 30.0), length(vSeen), inside), head), under);`}
+        gl_FragColor = vec4(c, 1.0);
+      }`,
+  })
+}
+
+export interface ExteriorOptions {
+  readonly path: ExteriorPath
+  readonly vehicle: ExteriorShape
+  readonly uniforms: CityUniforms
+  /** 各站站牌上写什么，与 path.stopsM 一一对应。不给就只有空牌子 */
+  readonly boards?: readonly BoardText[]
+  /** 驾驶台也要用同一份灯时由外面给 */
+  readonly light?: RideLight
+}
+export function createExterior({ path, vehicle, uniforms, boards: texts, light = createRideLight() }: ExteriorOptions): Exterior {
+  const group = new Group(), paint = createMaterial(uniforms, light, true), ground = createMaterial(uniforms, light, false), hallPaint = createMaterial(uniforms, light, false, true), halos = createLampHalos(uniforms, vehicle)
+  const train = createExteriorTrain(path.frame, vehicle, paint, path.looks !== undefined && !path.isShut, path), way = createExteriorWay(path, ground), halls = createExteriorHalls(path, hallPaint, WAY_KIND), boards = texts && path.stopsM.length > 0 ? createStopBoards(path, texts) : null
+  const crowd = halls.meshes.length > 0 ? createExteriorCrowd(path, vehicle, uniforms) : null
+  group.add(...train.objects, way.mesh, ...halls.meshes, halos.mesh, ...(crowd?.objects ?? []), ...(boards ? [boards.mesh] : []))
+  const rangeOf = (frontM: number, isCab = false): Range => {
+    const at = Math.round(frontM / SHIFT_M) * SHIFT_M, { behindM, aheadM } = isCab ? CAB_WINDOW : WINDOW
+    return { fromM: Math.max(path.frame.fromM, at - behindM), toM: Math.min(path.frame.toM, at + aheadM) }
+  }
+  return {
+    group, way: way.mesh, halls: halls.meshes, rangeOf, cars: train.cars,
+    update({ frontM, doorProgress, doorSide = null, origin, grown, lidM, isAlone = false, isCab = false, timeS = 0, visits = [], awayM = 0, speedMs = 0 }) {
+      const range = rangeOf(frontM, isCab), lit = smooth(INSIDE_LID.fromM, INSIDE_LID.toM, lidM), dimmed = isAlone ? Math.max(OPENED_DIM, lit) : lit
+      light.update({ path, frontM, origin, isCab, speedMs })
+      way.update(range, origin, lidM, isAlone)
+      halls.update(frontM, range, origin)
+      boards?.update(frontM, origin)
+      for (const { uniforms: { inside, dim, roadM, lidM: cut } } of [ground, hallPaint, paint]) {
+        if (inside) inside.value = lit
+        if (dim) dim.value = dimmed
+        if (roadM) roadM.value = path.groundY - origin.y
+        if (cut) cut.value = lidM
+      }
+      for (const object of train.objects) object.visible = grown > 0
+      if (train.pantographs) train.pantographs.visible = grown > PANTOGRAPH_FROM
+      const { topM } = paint.uniforms
+      if (topM) topM.value = TRAIN_TOP_M * grown + 0.001
+      if (grown > 0) train.place(frontM, doorSide === 'right' ? 0 : doorProgress, origin, doorSide === 'left' ? 0 : doorProgress)
+      halos.place(grown > 0.5 && !isCab ? train.cars() : [])
+      crowd?.place({ halls: halls.shown(), visits, timeS, origin, lidM, inside: lit, awayM, cars: grown > 0 ? train.cars() : [] })
+    },
+    dispose() {
+      group.removeFromParent()
+      train.dispose()
+      way.dispose()
+      crowd?.dispose()
+      boards?.dispose()
+      halos.dispose()
+      paint.dispose()
+      ground.dispose()
+      halls.dispose()
+      hallPaint.dispose()
+    },
+  }
+}

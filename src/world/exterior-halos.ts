@@ -1,0 +1,71 @@
+import { BufferAttribute, BufferGeometry, Matrix4, Mesh, ShaderMaterial, Vector3 } from 'three'
+import type { CityUniforms } from './city-material.ts'
+import { lampSpotOf, type ExteriorShape, type PlacedCar } from './exterior-train.ts'
+
+// 车头两盏白灯、车尾两盏红灯的光晕：四块始终朝着镜头的软边圆斑，拉远了也认得出车往哪边开。不照亮别的东西。
+
+/** 圆斑多大；再远也不小于几个像素；画的时候朝镜头挪近多少，圆斑才不会切进斜着的车头里。推定。灯在哪里问 exterior-train.ts */
+const HALO = { radiusM: 0.62, leastPx: 8, nearerM: 0.5 } as const
+const WHITE = [1, 0.97, 0.86] as const, RED = [0.95, 0.13, 0.08] as const
+
+export interface LampHalos { readonly mesh: Mesh; /** 空的就是不画 */ place(cars: readonly PlacedCar[]): void; dispose(): void }
+
+export function createLampHalos(uniforms: CityUniforms, vehicle: Pick<ExteriorShape, 'front' | 'widthM'>): LampHalos {
+  const geometry = new BufferGeometry(), at = new BufferAttribute(new Float32Array(16 * 3), 3), facing = new BufferAttribute(new Float32Array(16 * 3), 3), corner = new Float32Array(16 * 2), tint = new Float32Array(16 * 3)
+  for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) {
+    corner.set([k === 1 || k === 2 ? 1 : -1, k > 1 ? 1 : -1], (i * 4 + k) * 2)
+    tint.set(i < 2 ? WHITE : RED, (i * 4 + k) * 3)
+  }
+  for (const [name, buffer] of [['position', at], ['facing', facing], ['corner', new BufferAttribute(corner, 2)], ['tint', new BufferAttribute(tint, 3)]] as const) geometry.setAttribute(name, buffer)
+  geometry.setIndex([0, 1, 2, 3].flatMap((i) => [0, 1, 2, 0, 2, 3].map((k) => i * 4 + k)))
+  geometry.setDrawRange(0, 4 * 6)
+  const material = new ShaderMaterial({
+    uniforms: { ...uniforms }, transparent: true, depthWrite: false,
+    vertexShader: `
+      attribute vec3 facing; attribute vec2 corner; attribute vec3 tint; uniform float pxPerRad;
+      varying vec2 vCorner; varying vec3 vTint; varying float vShown;
+      void main() {
+        vec4 seen = modelViewMatrix * vec4(position, 1.0);
+        float awayM = length(seen.xyz);
+        // 正对着最亮，从侧面后面看不见
+        vShown = smoothstep(-0.05, 0.45, dot(normalize(cameraPosition - (modelMatrix * vec4(position, 1.0)).xyz), facing));
+        vCorner = corner; vTint = tint;
+        seen.xy += corner * max(${HALO.radiusM.toFixed(2)}, ${HALO.leastPx.toFixed(1)} * awayM / pxPerRad);
+        // 顺着视线挪，屏幕上的位置不变
+        seen.xyz *= 1.0 - min(${HALO.nearerM.toFixed(2)} / awayM, 0.5);
+        gl_Position = projectionMatrix * seen;
+      }`,
+    fragmentShader: `
+      varying vec2 vCorner; varying vec3 vTint; varying float vShown;
+      void main() {
+        // 内芯要够大：几十米外单靠两盏灯自己就认得出，不借旁边白车的光
+        float r = length(vCorner), core = 1.0 - smoothstep(0.16, 0.36, r), rim = pow(max(0.0, 1.0 - r), 2.0);
+        gl_FragColor = vec4(vTint, vShown * max(core, 0.62 * rim));
+      }`,
+  })
+  const mesh = new Mesh(geometry, material), lamp = lampSpotOf(vehicle), spot = new Vector3(), way = new Vector3(), matrix = new Matrix4()
+  mesh.name = 'lamp-halos'
+  mesh.frustumCulled = false
+  mesh.visible = false
+  mesh.renderOrder = 60 // 在不透明的和站台影子之后
+  return {
+    mesh,
+    place(cars) {
+      const front = cars[0], rear = cars.at(-1)
+      mesh.visible = front !== undefined && rear !== undefined
+      if (!front || !rear) return
+      for (let i = 0; i < 4; i++) {
+        const car = i < 2 ? front : rear, end = i < 2 ? -1 : 1
+        matrix.copy(car.matrix)
+        spot.set(i % 2 ? lamp.lateralM : -lamp.lateralM, lamp.heightM, end * (car.lengthM / 2 + lamp.outM)).applyMatrix4(matrix)
+        way.set(0, 0, end).transformDirection(matrix)
+        for (let k = 0; k < 4; k++) { at.setXYZ(i * 4 + k, spot.x, spot.y, spot.z); facing.setXYZ(i * 4 + k, way.x, way.y, way.z) }
+      }
+      at.needsUpdate = facing.needsUpdate = true
+    },
+    dispose() {
+      geometry.dispose()
+      material.dispose()
+    },
+  }
+}

@@ -1,0 +1,147 @@
+/* 驾驶仪表。颜色和按钮沿用 menu.css。三行上下相接：顶栏、驾驶窗、仪表板，仪表板不会压住画面 */
+.hud {
+  --red: #ff5a48;
+  --yellow: #ffd84a;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.hud [hidden] { display: none; }
+/* 有两样东西叠在同一行，不写明会被排到旁边一列 */
+.hud > * { grid-column: 1; }
+.hud-window { grid-row: 2; position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #000; }
+.hud-window canvas { display: block; }
+/* 只在左侧视角出现，压在画面左下角，不挡鼠标 */
+.hud-note { position: absolute; left: 0; bottom: 0; z-index: 1; padding: 4px 12px; background: rgb(0 0 0 / 0.6); color: var(--text); font-size: 13px; pointer-events: none; }
+/* 报站字幕：在画面上方正中，避开台面和两侧的按钮。车外时两边都有卡片，放到卡片底边以下 */
+.hud-caption { position: absolute; left: 50%; top: 14px; z-index: 3; width: max-content; max-width: min(620px, 46%); padding: 7px 16px; border-left: 5px solid var(--line, var(--teal)); background: rgb(12 19 21 / 0.86); color: var(--text); font-size: 18px; line-height: 1.45; transform: translateX(-50%); pointer-events: none; }
+.hud-caption:empty { display: none; }
+.hud:has(.hud-desk.is-outside) .hud-caption { top: 118px; max-width: min(620px, 36%); }
+
+.hud-top { grid-row: 1; display: grid; grid-template-columns: 1fr 1fr auto; align-items: baseline; gap: 32px; padding: 8px 28px; border-bottom: 1px solid var(--rule); }
+.hud-top div { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.hud-top .hud-time { gap: 28px; }
+.hud-top dt { color: var(--quiet); font-size: 14px; }
+.hud-top dd { font-size: 20px; font-weight: 600; }
+.hud-time dd { font-size: 16px; }
+/* 倒数时字数会变，占住位置免得左右跳 */
+.hud-time div:last-child dd { min-width: 136px; }
+
+/* 高度固定：话来了又走，画面不跟着跳 */
+.hud-guide { grid-row: 3; display: flex; align-items: center; gap: 20px; height: 52px; padding: 0 40px; border-top: 1px solid var(--rule); }
+.hud-message { flex: 1; min-width: 0; font-size: 20px; line-height: 40px; white-space: nowrap; }
+.hud-message[data-tone='hint'] { color: var(--teal); font-weight: 600; }
+.hud-message[data-tone='caution'] { color: var(--warm); font-weight: 600; }
+.hud-message[data-tone='alarm'] { padding: 0 16px; background: var(--red); color: var(--ink); font-weight: 600; }
+
+.hud-panel {
+  grid-row: 4;
+  display: grid;
+  grid-template-columns: 184px 290px 280px minmax(0, 420px);
+  justify-content: space-between;
+  align-items: center;
+  height: 268px;
+  padding: 12px 40px;
+  border-top: 1px solid var(--rule);
+}
+.hud-state { display: grid; gap: 12px; }
+.lamps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lamp { padding: 12px 0; border: 1px solid var(--rule); border-radius: 3px; color: var(--quiet); text-align: center; }
+.lamp.is-on { border-color: transparent; background: var(--warm); color: var(--ink); font-weight: 600; }
+.lamp-green.is-on { background: var(--teal); }
+.lamp-red.is-on, .lamp.is-emergency { background: var(--red); }
+.lamp.is-emergency { animation: lamp-flash 1s steps(1) infinite; }
+.is-steady .lamp.is-emergency { animation: none; }
+@keyframes lamp-flash { 50% { background: none; color: var(--red); border-color: var(--red); } }
+@media (prefers-reduced-motion: reduce) { .lamp.is-emergency { animation: none; } }
+.hud-next { min-height: 24px; color: var(--warm); font-size: 15px; white-space: nowrap; }
+.hud-next:empty { visibility: hidden; }
+
+.gauge { width: 100%; height: 100%; min-height: 0; }
+.gauge text { fill: var(--quiet); font-size: 15px; text-anchor: middle; }
+.gauge-tick { stroke: var(--text); stroke-width: 1.5; }
+.gauge-limit { fill: var(--red); }
+.gauge-speed { fill: var(--yellow); }
+.gauge-hub { fill: var(--text); }
+.gauge .gauge-kmh { fill: var(--text); font-size: 36px; font-weight: 600; }
+.gauge .gauge-unit { font-size: 13px; }
+.gauge .gauge-code { fill: var(--red); font-size: 17px; }
+
+.hud-handle { display: grid; grid-template-columns: 1fr 112px; gap: 16px; align-items: center; height: 100%; min-height: 0; }
+.handle { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.handle-percent { font-size: 26px; font-weight: 600; line-height: 1.2; text-align: right; padding-right: 16px; }
+.handle svg { flex: 1; width: 100%; min-height: 0; }
+.handle text { fill: var(--quiet); font-size: 14px; text-anchor: end; }
+.handle-tick { stroke: var(--quiet); stroke-width: 1.5; }
+.handle-track { stroke: var(--rule); stroke-width: 6; }
+.handle-knob { fill: var(--text); }
+
+.hud-levers { display: grid; gap: 8px; }
+.hud-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hud .hud-key {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 8px;
+  border: 1px solid var(--quiet);
+  border-radius: 3px;
+  background: none;
+  color: var(--text);
+  font-size: 16px;
+  white-space: nowrap;
+  touch-action: none;
+}
+.hud .hud-key[hidden] { display: none; }
+.hud .hud-key:hover { border-color: var(--teal); }
+.hud .hud-key:active { background: var(--rule); }
+.hud .hud-key.is-ready { border-color: var(--teal); background: var(--teal); color: var(--ink); font-weight: 600; }
+.hud-key kbd { min-width: 22px; padding: 1px 5px; border: 1px solid var(--rule); border-radius: 3px; color: var(--quiet); font: 13px/1.4 system-ui, 'PingFang SC', sans-serif; }
+.is-ready kbd { border-color: currentcolor; color: inherit; }
+/* 在提示那一行里，比仪表板上的矮 */
+.hud .hud-guide .hud-key { flex: none; min-height: 44px; padding: 0 14px; }
+.hud .key-view[aria-disabled='true'] { border-color: var(--rule); color: var(--quiet); }
+.hud .key-emergency { grid-column: span 2; border-color: var(--red); color: var(--red); }
+
+/* 正式页面：仪表画在三维台面上。下面这层按钮透明，正好盖在实体按钮上；层本身不挡鼠标，空处照样能拖动转头 */
+.hud-desk { --aside: 252px; --edge: 40px; grid-row: 2; position: relative; z-index: 1; min-width: 0; min-height: 0; overflow: hidden; pointer-events: none; }
+.hud-desk .hud-key { pointer-events: auto; }
+.hud .hud-desk:not(.is-aside, .is-outside) .hud-key { position: absolute; gap: 0; min-height: 0; padding: 0; overflow: hidden; border: 0; border-radius: 8px; background: none; color: transparent; }
+.hud .hud-desk:not(.is-aside, .is-outside) kbd { border-color: transparent; color: transparent; }
+.hud .hud-desk:not(.is-aside, .is-outside) .hud-key:hover { box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.3); }
+.hud .hud-desk .hud-key:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+/* 看左侧时台面不在眼前，开关门的按钮放进提示栏右端，提示栏让出位置 */
+.hud-desk.is-aside { grid-row: 3; justify-self: end; align-self: center; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: var(--aside); margin-right: var(--edge); overflow: visible; }
+.hud .is-aside .hud-key { display: none; min-height: 44px; padding: 0 2px; gap: 6px; font-size: 15px; }
+.hud .is-aside :is(.key-openLeft, .key-close, .key-openRight) { display: flex; }
+.hud-desk.is-aside ~ .hud-guide { padding-right: 312px; }
+.is-aside ~ .hud-guide .hud-message { font-size: 16px; line-height: 20px; white-space: normal; }
+/* 停过、停短、紧急制动时开不了门，让给这时有用的那一个 */
+.hud .is-aside:has(:is(.key-requestOverride, .key-creep, .key-releaseEmergency).is-ready) :is(.key-openLeft, .key-openRight) { display: none; }
+.hud .is-aside :is(.key-requestOverride, .key-creep, .key-releaseEmergency).is-ready { display: flex; grid-column: span 2; }
+/* 要确认时门已经锁上，不必再占地方 */
+.hud:has(.hud-confirm:not([hidden])) .is-aside { display: none; }
+.hud:has(.hud-confirm:not([hidden])) .is-aside ~ .hud-guide { padding-right: 40px; }
+/* 台面上都有，这里只给读屏软件 */
+.hud-readings { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-height: 720px), (max-width: 1100px) {
+  .hud-top { padding: 4px 20px; gap: 20px; }
+  .hud-guide { height: 48px; padding: 0 20px; }
+  .hud-message { font-size: 18px; }
+  .hud-caption { padding: 5px 12px; font-size: 16px; }
+  .hud-panel { grid-template-columns: 148px 236px 228px minmax(0, 336px); height: 212px; padding: 10px 20px; }
+  .lamp { padding: 9px 0; font-size: 15px; }
+  .hud-next { font-size: 14px; }
+  .hud-handle { grid-template-columns: 1fr 96px; gap: 10px; }
+  .handle-percent { font-size: 22px; }
+  .hud .hud-key { min-height: 52px; padding: 0 4px; gap: 6px; font-size: 15px; }
+  .hud-desk { --aside: 228px; --edge: 20px; }
+  .hud-desk.is-aside ~ .hud-guide { padding-right: 262px; gap: 12px; }
+  .hud:has(.hud-confirm:not([hidden])) .is-aside ~ .hud-guide { padding-right: 20px; }
+}

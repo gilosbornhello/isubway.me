@@ -1,0 +1,103 @@
+// 驾驶状态 → 声音参数。规则见 docs/02 第 12 节。全是算式，不碰 Web Audio，三站和全网共用。
+
+/** 声音要听的一刻。两种仿真各自换成这个样子再送来，不看画面 */
+export interface SoundMoment {
+  /** 仿真的钟，暂停时不走 */
+  readonly timeS: number
+  readonly speedMs: number
+  /** 0..1，取自快照 */
+  readonly tractionRatio: number; readonly brakeRatio: number; readonly electricShare: number
+  /** 每米转多少弧度，左右弯正负不同 */
+  readonly curvature: number
+  /** 0..1：在洞里几分、在站里几分、在高架上几分 */
+  readonly cover: number; readonly room: number; readonly viaduct: number
+  /** 镜头离车多远：0 在驾驶室，1 看全城 */
+  readonly away: number
+  readonly door: 'closed' | 'opening' | 'open' | 'closing'
+  /** 1 为全开 */
+  readonly doorProgress: number
+  readonly alarm: 'overspeed' | 'emergency' | null
+  /** 到终点、越站、没在开车：什么都不响 */
+  readonly isOver: boolean
+}
+export const SILENT_MOMENT: SoundMoment = {
+  timeS: 0, speedMs: 0, tractionRatio: 0, brakeRatio: 0, electricShare: 0, curvature: 0, cover: 0, room: 0, viaduct: 0, away: 0, door: 'closed', doorProgress: 0, alarm: null, isOver: true,
+}
+
+/** 一列车听起来有什么不同。数和等级见 data/shanghai/metro-sound.json */
+export interface TrainSound {
+  /** 车速每 1 m/s 对应的电机电频率 */
+  readonly motorHzPerMs: number
+  /** 起步时逆变器固定的那个音 */
+  readonly inverterHz: number
+  readonly cars: number; readonly carLengthM: number
+  /** 胶轮车没有钢轨 */
+  readonly isTyred: boolean
+}
+/** 三站任务那列车：传动比 6.5、极对数 2、轮径 0.84 m，均为推定 */
+export const STEEL_TRAIN: TrainSound = { motorHzPerMs: 6.5 * 2 / (Math.PI * 0.84), inverterHz: 700, cars: 8, carLengthM: 23.2, isTyred: false }
+
+/** 名字以 Level、Wet 结尾的是增益，以 Hz 结尾的是频率 */
+export interface SoundTargets {
+  readonly motorLevel: number; readonly motorHz: number; readonly motorCutHz: number
+  readonly inverterLevel: number; readonly inverterHz: number
+  readonly rollLevel: number; readonly rollHz: number; readonly beatHz: number
+  readonly bridgeLevel: number
+  readonly squealLevel: number; readonly squealHz: number
+  readonly frictionLevel: number
+  readonly airLevel: number; readonly airHz: number
+  readonly slideLevel: number
+  readonly alarmLevel: number; readonly alarmHz: number
+  readonly tunnelWet: number; readonly stationWet: number
+  /** 镜头远近：整列车的大小，和隔着车厢有多闷 */
+  readonly trainLevel: number; readonly cabinHz: number
+  /** 闸缸里还压着多少，缓解时放气。不直接发声 */
+  readonly airPressure: number
+}
+
+const clamp = (value: number): number => Math.max(0, Math.min(1, value))
+const ramp = (from: number, to: number, value: number): number => clamp((value - from) / (to - from))
+const mix = (a: number, b: number, t: number): number => a + (b - a) * t
+
+/** 逆变器换挡的车速和倍频 */
+const GEARS = { fixedBelowKmh: 25, middleBelowKmh: 45, middle: 9, high: 3 } as const
+const SQUEAL = { overCurvature: 1 / 450, fullCurvature: 1 / 200, overMs: 8 } as const
+/** 滚动声按这个车速算满 */
+const FULL_MS = 22
+/** 快停下时摩擦声跟着车速收掉，停稳正好为 0 */
+const RUB_FADE_MS = 1.5
+/** 超速音一声多长、一秒几声 */
+const BEEP = { perS: 2.5, share: 0.5 } as const
+
+function inverterHzOf(kmh: number, motorHz: number, { inverterHz }: TrainSound): number {
+  if (kmh < GEARS.fixedBelowKmh) return inverterHz + kmh // 略微往上爬，听得出在加速
+  return motorHz * (kmh < GEARS.middleBelowKmh ? GEARS.middle : GEARS.high)
+}
+
+export function soundOf(now: SoundMoment, train: TrainSound = STEEL_TRAIN): SoundTargets {
+  const speed = Math.abs(now.speedMs), kmh = speed * 3.6, fast = speed / FULL_MS, live = now.isOver ? 0 : 1
+  const electric = speed > 0 ? now.brakeRatio * now.electricShare : 0, pressure = now.brakeRatio * (1 - now.electricShare)
+  const isBraking = electric > now.tractionRatio, force = Math.max(now.tractionRatio, electric)
+  const motorHz = speed * train.motorHzPerMs, bend = Math.abs(now.curvature)
+  const { cover, room, away } = now, dry = 1 - clamp(away / 0.4)
+  /** 长车同时压着轨道的轮子多 */
+  const weight = Math.sqrt(train.cars / 8)
+  return {
+    motorLevel: live * force * (isBraking ? 0.16 : 0.2), motorHz, motorCutHz: isBraking ? 420 : 2600,
+    inverterLevel: live * force * (isBraking ? 0.02 : 0.1), inverterHz: inverterHzOf(kmh, motorHz, train) * (isBraking ? 0.5 : 1),
+    // 没有洞壁和站台挡回来，露天要轻一些
+    rollLevel: live * weight * mix(0.76, 1, Math.max(cover, room)) * (train.isTyred ? 0.5 : 0.9) * fast ** 1.2, rollHz: (train.isTyred ? 75 : 115) + (train.isTyred ? 6 : 10) * speed,
+    beatHz: speed / train.carLengthM,
+    bridgeLevel: live * weight * now.viaduct * (1 - cover) * 0.55 * fast,
+    squealLevel: train.isTyred || speed <= SQUEAL.overMs || bend <= SQUEAL.overCurvature ? 0 : live * 0.09 * mix(0.25, 1, ramp(SQUEAL.overCurvature, SQUEAL.fullCurvature, bend)) * ramp(SQUEAL.overMs - 2, 16, speed),
+    squealHz: 2200 + 800 * clamp(fast),
+    frictionLevel: live * 0.5 * pressure * Math.min(1, speed / RUB_FADE_MS),
+    // 站里留一点底噪，停着也不是真空；露天的风更轻、更亮
+    airLevel: live * (mix(0.1, 0.3, cover * (1 - 0.6 * room)) * fast ** 1.5 + 0.012 * room), airHz: mix(850, 380, cover * (1 - room)),
+    slideLevel: live * (now.door === 'opening' || (now.door === 'closing' && now.doorProgress < 1) ? 0.16 : 0),
+    alarmLevel: live * (now.alarm === 'emergency' ? 0.16 : now.alarm === 'overspeed' && now.timeS * BEEP.perS % 1 < BEEP.share ? 0.13 : 0), alarmHz: now.alarm === 'emergency' ? 620 : 880,
+    tunnelWet: 0.5 * cover * (1 - room) * dry, stationWet: room * mix(0.18, 0.6, cover) * dry,
+    trainLevel: (1 - clamp(away)) ** 2 * 0.95 + 0.05, cabinHz: mix(3400, 9000, ramp(0, 0.15, away)),
+    airPressure: pressure,
+  }
+}

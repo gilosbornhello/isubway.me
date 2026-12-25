@@ -1,0 +1,51 @@
+{
+ "schema": "itrain.shanghai-corrections/1",
+ "sources": {
+  "gov-line9-jinji": {
+   "title": "上海市政府新闻办公室：9 号线车站依次为金桥、金吉路、金海路",
+   "url": "https://www.shio.gov.cn/TrueCMS/shxwbgs/ywts/content/4949caa2-43c1-47ba-b8bc-db1a24f81c25.html",
+   "caveat": "由监督者核实并给出，实现者未联网复读",
+   "accessed": "2026-12-23"
+  },
+  "gov-line9-jinji-2025": {
+   "title": "上海市人民政府：金吉路是 9 号线车站",
+   "url": "https://www.shanghai.gov.cn/nw4411/20250314/3088ee1409594bcd833659c805ba9c4b.html",
+   "caveat": "由监督者核实并给出，实现者未联网复读",
+   "accessed": "2026-12-23"
+  },
+  "gov-line14-longju": {
+   "title": "上海市浦东新区建设和交通委员会答复：14 号线龙居路站仅满足列车过站运营",
+   "url": "https://www.pudong.gov.cn/pudong-interaction-front/consult/content/18b251ccd2d240ef96f1640c02c6f32a",
+   "caveat": "由监督者核实并给出，实现者未联网复读；以后开通要另查",
+   "accessed": "2026-12-23"
+  }
+ },
+ "records": [
+  {
+   "id": "line9-jinji-road",
+   "kind": "stop-added",
+   "line": "9",
+   "relations": [214629, 7451834],
+   "name": { "zh": "金吉路", "en": "Jinji Road" },
+   "between": ["金桥", "金海路"],
+   "centre": { "file": "jinji-local", "node": 5308162425, "areaFile": "jinji-area", "area": 7849590 },
+   "maxOffsetM": 30,
+   "source": "gov-line9-jinji",
+   "evidence": ["gov-line9-jinji-2025", "osm-jinji"],
+   "note": "线路关系的两个方向都漏了这座站。站名和站序公开；快照只有站中心，没有两个方向的停靠点，停靠里程是站中心到各自轨道的垂足，属推定。四个出入口的平均位置沿线相差约 29 m，可当作误差大小的参考",
+   "undoWhen": "线路关系补上两个方向的停靠点后，改用新快照并删去这条；构建时发现关系里已有金吉路会停下提醒"
+  },
+  {
+   "id": "line14-longju-road",
+   "kind": "stop-not-served",
+   "line": "14",
+   "relations": [10557250, 10557251],
+   "name": { "zh": "龙居路", "en": "Longju Road" },
+   "nodes": [7116961123, 7116961521],
+   "source": "gov-line14-longju",
+   "evidence": ["osm-metro"],
+   "note": "列车过站不停，不上下客。轨道和里程照留，不作停靠站，也不能选作起点或终点",
+   "undoWhen": "有官方通告说明龙居路站开通载客后，删去这条，两个方向各恢复为 31 站"
+  }
+ ]
+}

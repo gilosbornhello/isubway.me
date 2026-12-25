@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>isubway.me</title>
+    <!-- 不给图标的话，浏览器会去要 /favicon.ico，控制台出现 404 -->
+    <link rel="icon" type="image/svg+xml" href="/src/styles/icon.svg" />
+    <!-- 样式从这里引入，不在 TS 里 import：开发模式会把后者变成内联样式，被上面的策略拦下 -->
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
+</html>
