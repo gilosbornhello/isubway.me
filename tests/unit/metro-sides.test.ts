@@ -80,7 +80,7 @@ test('全网 44 条交路每一站：一键都开对；自己选时只有错侧�
   }
   const lap = openedAlong('4-inner', false, 'openLeft', '4/baoshan-road'), back = openedAlong('4-outer', false, 'openLeft', '4/baoshan-road')
   assert.deepEqual([lap.opened[0], lap.opened.at(-1), back.opened[0], back.opened.at(-1)], ['right', 'right', 'left', 'left'])
-  assert.deepEqual(openedAlong('16-longyang-road-to-dishui-lake', false, 'openLeft', undefined, 'express').opened, ['right', 'left', 'right', 'right', 'right', 'left'])
+  assert.deepEqual(openedAlong('16-longyang-road-to-dishui-lake', false, 'openLeft', undefined, 'express').opened, ['left', 'left', 'right', 'right', 'right', 'left'])
 })
 
 function runAt(chooses: boolean): { readonly run: MetroRun; readonly events: MetroEvent[]; readonly frames: (count: number) => void; readonly hold: (action: 'creep', count: number) => void; readonly tap: (action: 'openLeft' | 'openRight' | 'close') => void } {

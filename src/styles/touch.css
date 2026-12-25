@@ -75,6 +75,10 @@
   .hud.is-touch .strip-list > div { padding: 3px 8px; border: 0; }
   .hud.is-touch .strip-list dt { white-space: nowrap; }
   .hud.is-touch .strip-value { font-size: 14px; white-space: normal; }
+  .hud.is-touch .strip-list > .strip-power { grid-column: 1 / -1; padding-block: 1px 3px; }
+  .hud.is-touch .strip-power .strip-value { font-size: 13px; line-height: 1.25; }
+  /* 多了供电那一行就到字幕的位置了，看的时候先不显示字幕 */
+  .hud.is-touch:has(.strip-list:not([hidden]) > .strip-power:not([hidden])) .hud-caption { display: none; }
   .hud.is-touch:has(.strip-list:not([hidden])) .hud-caption { top: 112px; }
   .hud.is-touch:has(.hud-desk.is-outside) .strip-list { top: 62px; }
   .hud.is-touch:has(.hud-desk.is-outside):has(.strip-list:not([hidden])) .hud-caption { top: 168px; }

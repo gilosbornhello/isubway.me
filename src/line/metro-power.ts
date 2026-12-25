@@ -49,3 +49,26 @@ export function powerSourceOf(id: string): FleetSource {
   if (!source) throw new Error(`没有来源 ${id}`)
   return source
 }
+
+/** 供电方式没有定论时要说的话里有什么 */
+export interface PowerDoubt {
+  /** 说法对不上的来源有几份 */
+  readonly papers: number
+  /** 这几份是不是都是环评 */
+  readonly areAssessments: boolean
+  /** 画面照并列的第一种画 */
+  readonly drawn: PowerKind
+}
+type Paper = Pick<FleetSource, 'title' | 'publisher'>
+/** 一手的来源自己就对不上时只数一手的；要靠二手的才对不上，就全数上 */
+export function doubtOf({ level, claims = [] }: PowerFact, sourceOf: (id: string) => Paper): PowerDoubt | null {
+  const drawn = claims[0]?.value
+  if (level !== 'unknown' || !drawn) return null
+  const firstHand = claims.filter(({ source }) => !sourceOf(source).publisher.includes('维基百科')), told = new Set(firstHand.map(({ value }) => value)).size > 1 ? firstHand : claims, papers = [...new Set(told.map(({ source }) => source))]
+  return { papers: papers.length, areAssessments: papers.every((id) => sourceOf(id).title.includes('环境影响报告')), drawn }
+}
+/** 这条线的供电方式有没有定论。有定论或没有登记的是 null */
+export function powerDoubt(line: string): PowerDoubt | null {
+  const fact = powerOf(line)
+  return fact && doubtOf(fact, powerSourceOf)
+}

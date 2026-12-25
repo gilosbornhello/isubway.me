@@ -9,10 +9,12 @@ export interface StripOptions {
   /** 正在开车。选线、暂停、到站页上 Tab 照常走焦点 */
   readonly isLive: () => boolean
   readonly read: () => StripReading | null
+  /** 这条线供电方式没有定论时的说明，没有就不多这一行 */
+  readonly power?: () => string | null
 }
 
 /** 返回值用来拆下 */
-export function attachStrip({ window: host, isLive, read }: StripOptions): () => void {
+export function attachStrip({ window: host, isLive, read, power }: StripOptions): () => void {
   let isHeld = false, isPinned = false, frameId = 0
   const strip = createProvenanceStrip(() => { isPinned = !isPinned; refresh() })
   host.append(strip.node)
@@ -21,7 +23,7 @@ export function attachStrip({ window: host, isLive, read }: StripOptions): () =>
   function refresh(): void {
     window.cancelAnimationFrame(frameId)
     const isShown = (isHeld || isPinned) && isLive()
-    strip.show(isShown ? read() : null)
+    strip.show(isShown ? read() : null, power?.())
     if (isHeld || isPinned) frameId = window.requestAnimationFrame(refresh)
   }
   function onKeyDown(event: KeyboardEvent): void {

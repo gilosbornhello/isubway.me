@@ -18,7 +18,7 @@ const DAY_FADE_M = 16, ROOM_FADE_M = 9
 /** 窗口两头多看这么远，洞口进出窗口时早已没有影响 */
 const PAD_M = 90
 const SCAN_M = 3
-/** 桁架的竖杆从桥头数起，两头都要看得到。大桥不到 440 m */
+/** 桁架的竖杆从桥头数起，两头都要量到，哪怕窗口只碰到一头。大桥不到 440 m，再往外量这么远一定够 */
 const TRUSS_PAD_M = 600
 const COVERS = 4, ROOMS = 2, ROOFS = 4
 /** 不用的格子放到这么远，着色器里永远够不到 */
@@ -41,22 +41,35 @@ export function roomLevel(style: Pick<StationStyle, 'roof' | 'seed'> | undefined
   return { level: (ROOF_LEVEL[style.roof] ?? 1) * mix(0.97, 1.03, style.seed), tint: [mix(0.95, 1.02, style.seed), 0.99, mix(1.03, 0.9, style.seed)] }
 }
 
-/** 一段段连着成立的里程，边界二分到 1 厘米。碰到窗口边上的当作一直延伸下去 */
-function spansWhere(range: Range, isIn: (m: number) => boolean): Range[] {
+/**
+ * 一段段连着成立的里程，边界二分到 1 厘米。碰到窗口边上的当作一直延伸下去，那一头是无穷远：只能拿来比远近，不能拿来算位置。
+ * 要按两头算位置的，用 beyondM 说最多往窗口外再量多远；量出来的两头总是有限的数，窗口挪了也还是同一处。
+ */
+function spansWhere(range: Range, isIn: (m: number) => boolean, beyondM = 0): Range[] {
   const out: { fromM: number; toM: number }[] = []
   const edge = (outside: number, inside: number): number => {
     let [a, b] = [outside, inside]
     while (Math.abs(a - b) > 0.01) { const middle = (a + b) / 2; if (isIn(middle)) b = middle; else a = middle }
     return b
   }
-  let was = isIn(range.fromM)
+  /** 从窗口边上接着往外量，步子接着窗口里的走 */
+  const endBeyond = (edgeM: number, stepM: number): number => {
+    let inside = edgeM
+    while (Math.abs(inside - edgeM) < beyondM) { if (!isIn(inside + stepM)) return edge(inside + stepM, inside); inside += stepM }
+    return inside
+  }
+  let was = isIn(range.fromM), lastM = range.fromM
   if (was) out.push({ fromM: -Infinity, toM: Infinity })
   for (let m = range.fromM + SCAN_M; m <= range.toM; m += SCAN_M) {
     const now = isIn(m), last = out.at(-1)
     if (now && !was) out.push({ fromM: edge(m - SCAN_M, m), toM: Infinity })
     if (!now && was && last) last.toM = edge(m, m - SCAN_M)
     was = now
+    lastM = m
   }
+  const first = out[0], last = out.at(-1)
+  if (beyondM > 0 && first?.fromM === -Infinity) first.fromM = endBeyond(range.fromM, -SCAN_M)
+  if (beyondM > 0 && last?.toM === Infinity) last.toM = endBeyond(lastM, SCAN_M)
   return out
 }
 
@@ -64,7 +77,7 @@ function spansWhere(range: Range, isIn: (m: number) => boolean): Range[] {
 export function lightsAlong(path: ExteriorPath, { fromM, toM }: Range): RideLights {
   const { frame, groundY, carries, trussPanelM, stopsM, lapM, looks } = path, range = { fromM: fromM - PAD_M, toM: toM + PAD_M }, { behindM, aheadM } = reachOf(path)
   const covered = spansWhere(range, (m) => groundY - frame.at(m).y > 1.2 && !isTrough(path, m)), isUnder = (m: number) => covered.some((own) => m > own.fromM && m < own.toM)
-  const trusses = carries && trussPanelM ? spansWhere({ fromM: range.fromM - TRUSS_PAD_M, toM: range.toM + TRUSS_PAD_M },(m) => carries(frame.at(m))).map((span) => ({ ...span, panelM: trussPanelM })) : []
+  const trusses = carries && trussPanelM ? spansWhere({ fromM: range.fromM - TRUSS_PAD_M, toM: range.toM + TRUSS_PAD_M },(m) => carries(frame.at(m)), TRUSS_PAD_M).map((span) => ({ ...span, panelM: trussPanelM })) : []
   const rooms: LitRoom[] = path.halls.map(({ fromM: from, toM: to }) => ({ fromM: from, toM: to, tint: NEUTRAL, laterals: [-4.35, -8.45] })), roofs: LitRoof[] = []
   stopsM.forEach((own, index) => {
     // 环线上每圈各有一个停车点

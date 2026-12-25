@@ -287,6 +287,10 @@ export const text = {
     assist: '辅助进站', assistNote: '快到站时帮你刹车。开着车也能按 G 开关',
     begin: '开这趟车',
     note: '每条线配一种代表列车，停准和开关门的规则各线相同。车速上限不是哪一段的限速；各线真实的限速、坡度和信号没有资料。',
+    /** 供电方式几份资料对不上时，选线页和资料条都写这一句 */
+    power: {
+      doubt: ({ papers, areAssessments, drawn }: { readonly papers: number; readonly areAssessments: boolean; readonly drawn: 'catenary' | 'third-rail' | 'guide-rail' }) => `供电方式未知：${['零', '一', '两', '三', '四', '五'][papers] ?? papers}份${areAssessments ? '环评' : '资料'}说法不一，画面按${{ catenary: '架空接触网', 'third-rail': '接触轨', 'guide-rail': '导向梁供电轨' }[drawn]}示意`,
+    },
     doors: {
       choose: '自己选开门侧', chooseNote: '左边按 Q，右边按 E。不选就一键开对',
       opens: { left: '开左门', right: '开右门', both: '两侧都开' }, key: { left: '按 Q', right: '按 E' }, eitherKey: '按 Q 或 E',

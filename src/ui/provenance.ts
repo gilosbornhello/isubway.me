@@ -12,8 +12,8 @@ const write = (node: Element, value: string): void => { if (node.textContent !==
 export interface ProvenanceStrip {
   /** 放进驾驶窗 */
   readonly node: HTMLElement
-  /** null 收起来 */
-  show(reading: StripReading | null): void
+  /** null 收起来。power 是供电方式未知的说明，给了就在下面多一行 */
+  show(reading: StripReading | null, power?: string | null): void
 }
 
 /** 四项写成字。三站和全网共用 */
@@ -31,7 +31,10 @@ export function createProvenanceStrip(onToggle: () => void): ProvenanceStrip {
     const value = el('dd', 'strip-value'), level = el('dd', 'strip-level')
     return { name, value, level, node: el('div', '', el('dt', '', words.items[name]), value, level) }
   })
-  const list = el('dl', 'strip-list', ...cells.map(({ node }) => node)), toggle = button(words.key, 'strip-key', onToggle)
+  const powerSays = el('dd', 'strip-value'), powerLevel = el('dd', 'strip-level', stationText.levels.unknown), powerRow = el('div', 'strip-power', el('dt', '', words.power), powerSays, powerLevel)
+  powerLevel.dataset.level = 'unknown'
+  powerRow.hidden = true
+  const list = el('dl', 'strip-list', ...cells.map(({ node }) => node), powerRow), toggle = button(words.key, 'strip-key', onToggle)
   toggle.append(el('kbd', '', 'Tab'))
   toggle.title = words.keyHint
   toggle.setAttribute('aria-pressed', 'false')
@@ -42,12 +45,14 @@ export function createProvenanceStrip(onToggle: () => void): ProvenanceStrip {
   list.hidden = true
   return {
     node: el('div', 'strip', toggle, list),
-    show(reading) {
+    show(reading, power = null) {
       if (list.hidden !== (reading === null)) {
         list.hidden = reading === null
         toggle.setAttribute('aria-pressed', String(reading !== null))
       }
       if (!reading) return
+      if (powerRow.hidden !== (power === null)) powerRow.hidden = power === null
+      write(powerSays, power ?? '')
       const says = stripWords(reading), levels: Readonly<Record<ItemName, StripItem<unknown>['level']>> = { mileage: reading.mileageM.level, limit: reading.limitKmh.level, gradient: reading.gradient.level, bend: reading.bend.level }
       for (const { name, value, level } of cells) {
         write(value, says[name])

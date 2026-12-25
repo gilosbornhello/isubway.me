@@ -1,6 +1,6 @@
 {
   "schema": "itrain.shanghai-doors/1",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "note": "全网驾驶里每条交路、每座站开哪一侧的门。左右都按行车方向。public 是公开的二手站表，不是运营方确认，临时调整时可能不同；inferred 是由公开资料推出来的，note 写怎么推。side 为 null 是说不准，level 写 unknown，why 写原因。站台编号另列，不能拿来推开门侧。没有列出的站一律未知。怎么改见 metro-doors.md。",
   "sources": {
     "design": { "title": "本项目推定", "publisher": "isubway.me", "url": "data/shanghai/metro-doors.md", "date": "2026-12-23", "scope": "没有资料、为了能玩而定的规则和示意画法" },
@@ -24,6 +24,8 @@
     "wiki-14": { "title": "上海轨道交通14号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通14号线&oldid=93912362", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整。龙居路不停，没有列" },
     "wiki-15": { "title": "上海轨道交通15号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通15号线&oldid=95588842", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
     "wiki-16": { "title": "上海轨道交通16号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通16号线&oldid=96010925", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整。两端按站台和车种不同" },
+    "shmetro-express-2016": { "title": "16 号线大站车公告，候车站台", "publisher": "上海地铁，互联网档案馆 2016-04-12 副本", "url": "https://web.archive.org/web/20160412225839/http://service.shmetro.com/yygg/1342.htm", "date": "2016-03-18", "scope": "滴水湖和龙阳路两端，大站车候车都在 2 号站台。没有写开哪一侧。之后有没有改，未知" },
+    "cctv-direct-2021": { "title": "上海地铁很忙：16号线改卧铺？", "publisher": "央视网上海频道，引上海地铁负责人", "url": "https://sh.cctv.com/2021/08/10/ARTI4eyy0Bc3XPzUfWQJXe3a210810.shtml", "date": "2021-08-10", "scope": "大站车和直达车的候车地点都是 2 号站台。没有写开哪一侧。之后有没有改，未知" },
     "wiki-17": { "title": "上海轨道交通17号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通17号线&oldid=96026562", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
     "wiki-18": { "title": "上海轨道交通18号线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通18号线&oldid=95483905", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整。江杨南路没有开通，没有列" },
     "wiki-pujiang": { "title": "上海轨道交通浦江线，车站列表", "publisher": "中文维基百科，CC BY-SA 4.0", "url": "https://zh.wikipedia.org/w/index.php?title=上海轨道交通浦江线&oldid=95548808", "date": "2026-12-23 访问", "scope": "二手站表，按行车方向记左右，不是运营方确认，可能有临时调整" },
@@ -155,11 +157,16 @@
       { "side": "right", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/east-zhoupu", "16/heshahangcheng", "16/xinchang", "16/huinan"] },
       { "side": "right", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake"], "stations": ["16/shuyuan", "16/lingang-avenue"], "note": "往滴水湖" },
       { "side": "left", "level": "public", "source": "wiki-16", "routes": ["16-dishui-lake-to-longyang-road"], "stations": ["16/shuyuan", "16/lingang-avenue"], "note": "往龙阳路" },
-      { "side": "right", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/longyang-road"], "services": ["express"], "note": "大站车停 2 站台" },
-      { "side": "left", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/dishui-lake"], "services": ["express"], "note": "大站车停 2 站台" },
+      { "side": "right", "level": "public", "source": "wiki-16", "routes": ["16-dishui-lake-to-longyang-road"], "stations": ["16/longyang-road"], "services": ["express"], "note": "终到，大站车停 2 站台" },
+      { "side": "left", "level": "inferred", "source": "shmetro-express-2016", "routes": ["16-longyang-road-to-dishui-lake"], "stations": ["16/longyang-road"], "services": ["express"], "note": "2 号站台是公开的，左右按同一座站台反向发车推出：到站开右侧，发车就在左侧。线路站表只写到站的左右" },
+      { "side": "left", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake"], "stations": ["16/dishui-lake"], "services": ["express"], "note": "终到，大站车停 2 站台" },
+      { "side": "right", "level": "inferred", "source": "shmetro-express-2016", "routes": ["16-dishui-lake-to-longyang-road"], "stations": ["16/dishui-lake"], "services": ["express"], "note": "2 号站台是公开的，左右按同一座站台反向发车推出：到站开左侧，发车就在右侧。线路站表只写到站的左右" },
       { "side": null, "why": "variable", "level": "unknown", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/longyang-road"], "services": ["all"], "note": "普通车停 1、3 站台开左侧，停 4 站台开右侧，不知道这趟停哪个" },
       { "side": null, "why": "variable", "level": "unknown", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/dishui-lake"], "services": ["all"], "note": "普通车停 1、3 站台开右侧，停 4 站台开左侧，不知道这趟停哪个" },
-      { "side": null, "why": "unstated", "level": "unknown", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/longyang-road", "16/dishui-lake"], "services": ["direct"], "note": "站表没有写直达车停哪个站台" }
+      { "side": "right", "level": "inferred", "source": "cctv-direct-2021", "routes": ["16-dishui-lake-to-longyang-road"], "stations": ["16/longyang-road"], "services": ["direct"], "note": "推出来的：直达车停 2 号站台是公开的，线路站表写停这座站台的车到站开右侧" },
+      { "side": "left", "level": "inferred", "source": "cctv-direct-2021", "routes": ["16-longyang-road-to-dishui-lake"], "stations": ["16/longyang-road"], "services": ["direct"], "note": "2 号站台是公开的，左右按同一座站台反向发车推出：到站开右侧，发车就在左侧。线路站表只写到站的左右" },
+      { "side": "left", "level": "inferred", "source": "cctv-direct-2021", "routes": ["16-longyang-road-to-dishui-lake"], "stations": ["16/dishui-lake"], "services": ["direct"], "note": "推出来的：直达车停 2 号站台是公开的，线路站表写停这座站台的车到站开左侧" },
+      { "side": "right", "level": "inferred", "source": "cctv-direct-2021", "routes": ["16-dishui-lake-to-longyang-road"], "stations": ["16/dishui-lake"], "services": ["direct"], "note": "2 号站台是公开的，左右按同一座站台反向发车推出：到站开左侧，发车就在右侧。线路站表只写到站的左右" }
     ],
     "17": [
       { "side": "left", "level": "public", "source": "wiki-17", "routes": ["17-hongqiao-railway-station-to-xicen", "17-xicen-to-hongqiao-railway-station"], "stations": ["17/national-exhibition-and-convention-center", "17/panlong-road", "17/xuying-road", "17/xujingbeicheng", "17/qingpu-xincheng", "17/caoying-road", "17/dianshanhu-avenue", "17/zhujiajiao", "17/oriental-land", "17/xicen"] },

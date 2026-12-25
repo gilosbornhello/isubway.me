@@ -12,6 +12,7 @@ import { stripOfRoute, type LimitAt } from '../line/station-facts-strip.ts'
 import type { StationStyles } from '../line/station-styles.ts'
 import { openMetro, openMetroEnd, openMetroPause, openPictureLost, type LeaveMetro, type MetroChoice } from '../ui/metro.ts'
 import { deskOf } from '../ui/metro-guide.ts'
+import { powerNote } from '../ui/power-note.ts'
 import { areSightsNamed } from '../ui/sight-names.ts'
 import { autoText } from '../ui/text.metro-auto.zh.ts'
 import { limitText } from '../ui/text.metro-limits.zh.ts'
@@ -441,7 +442,7 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     const kmh = run && limits.limitKmh(run.now), level = run && limits.evidence(run.now).level
     return kmh && level && level !== 'unknown' ? { kmh, level } : null
   }
-  const detachStrip = attachStrip({ window: view.window, isLive: () => run !== null && !run.now.finished && isLive(), read: () => run && stripOfRoute(choice.route, run.now.x, limitAt) })
+  const detachStrip = attachStrip({ window: view.window, isLive: () => run !== null && !run.now.finished && isLive(), read: () => run && stripOfRoute(choice.route, run.now.x, limitAt), power: () => powerNote(choice.route.info.line) })
   prepareStationCards(network)
   lessMotion.addEventListener('change', applySteady)
   applySteady()

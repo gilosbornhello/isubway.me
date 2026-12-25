@@ -12,9 +12,9 @@
 .metro-panel > .atlas-head { grid-column: 1 / 3; }
 .metro-pick { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: auto; scrollbar-width: thin; }
 .metro-pick > * { flex: none; }
-.metro-note, .metro-line-note { color: var(--quiet); font-size: 13px; }
-.metro-line-note { color: var(--warm); }
-.metro-line-note:empty { display: none; }
+.metro-note, .metro-line-note, .metro-power-note { color: var(--quiet); font-size: 13px; }
+.metro-line-note, .metro-power-note { color: var(--warm); }
+.metro-line-note:empty, .metro-power-note:empty { display: none; }
 /* 这条线的车和开门侧：节数车型、下一站开哪边最大，尺寸和推定项小字 */
 .metro-fleet, .metro-doors { display: grid; justify-items: start; gap: 2px; padding: 8px 10px; border: 1px solid var(--rule); border-left: 4px solid var(--line); border-radius: 4px; font-size: 13px; }
 :is(.metro-fleet, .metro-doors) strong { font-size: 17px; font-weight: 600; }

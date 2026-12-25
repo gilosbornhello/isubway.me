@@ -61,7 +61,7 @@ test('19 线 523 个分线站、44 条交路、16 号线三种开法：每一项
 const servicesFor = (route: string): ServiceId[] => { const all = servicesOf(route).map(({ id }) => id); return all.length ? all : ['all'] }
 
 test('分方向、分支线、分开法的站逐条对：两侧同开和「左或右说不准」分得开', () => {
-  const U2 = null
+  const U2 = null, LAKE = '16-longyang-road-to-dishui-lake'
   const cases: readonly (readonly [string, string, string, DoorSide | null, ServiceId?])[] = [
     ['1-xinzhuang-to-fujin-road', '1', '富锦路', 'right'], ['1-fujin-road-to-xinzhuang', '1', '富锦路', U2],
     ['2-panxiang-road-shanghai-national-accounting-institute-to-pudong-airport-terminal-1-and-2', '2', '虹桥2号航站楼', 'both'], ['2-pudong-airport-terminal-1-and-2-to-panxiang-road-shanghai-national-accounting-institute', '2', '虹桥2号航站楼', 'left'],
@@ -81,7 +81,7 @@ test('分方向、分支线、分开法的站逐条对：两侧同开和「左�
     ['15-gucun-park-to-zizhu-hi-tech-park', '15', '古浪路', 'left'], ['15-zizhu-hi-tech-park-to-gucun-park', '15', '长风公园', 'right'],
     ['16-longyang-road-to-dishui-lake', '16', '书院', 'right'], ['16-dishui-lake-to-longyang-road', '16', '临港大道', 'left'],
     ...(['16-longyang-road-to-dishui-lake', '16-dishui-lake-to-longyang-road'] as const).flatMap((id) => [
-      [id, '16', '龙阳路', U2, 'all'], [id, '16', '龙阳路', 'right', 'express'], [id, '16', '龙阳路', U2, 'direct'], [id, '16', '滴水湖', U2, 'all'], [id, '16', '滴水湖', 'left', 'express'], [id, '16', '滴水湖', U2, 'direct'], [id, '16', '惠南', 'right', 'express'],
+      [id, '16', '龙阳路', U2, 'all'], [id, '16', '龙阳路', id === LAKE ? 'left' : 'right', 'express'], [id, '16', '龙阳路', id === LAKE ? 'left' : 'right', 'direct'], [id, '16', '滴水湖', U2, 'all'], [id, '16', '滴水湖', id === LAKE ? 'left' : 'right', 'express'], [id, '16', '滴水湖', id === LAKE ? 'left' : 'right', 'direct'], [id, '16', '惠南', 'right', 'express'],
     ] as const),
     ['18-hangtou-to-kangwen-road', '18', '御桥', 'left'], ['18-kangwen-road-to-hangtou', '18', '御桥', 'right'], ['18-hangtou-to-kangwen-road', '18', '平凉路', 'right'], ['18-hangtou-to-kangwen-road', '18', '康文路', 'right'], ['18-kangwen-road-to-hangtou', '18', '康文路', 'left'],
     ['pujiang-huizhen-road-to-shendu-highway', 'pujiang', '沈杜公路', 'both'], ['pujiang-shendu-highway-to-huizhen-road', 'pujiang', '沈杜公路', 'both'],

@@ -10,6 +10,7 @@ import { createDoorCard, doorLine, doorMark, openDoorBasis, type DoorTrip } from
 import { createFleetCard, createServicePicker, openFleetBasis } from './metro-fleet.ts'
 import { deskOf, guideOf, passAhead, type DoorPlan, type Tone } from './metro-guide.ts'
 import type { KeyWords } from './key-words.ts'
+import { powerNote } from './power-note.ts'
 import { createPart, openPart } from './part.ts'
 import { chooseDisplay, chooseSound, stationLink, type DisplayChoice, type PictureTrouble, type Quality, type SoundActions, type SoundChoice } from './pause.ts'
 import { button, el, openDialog } from './start.ts'
@@ -210,7 +211,7 @@ function createChooser(network: MetroOptions['network'], colourOf: MetroOptions[
     chip.setAttribute('aria-label', name.zh)
     return [id, chip]
   }))
-  const title = el('h2', 'atlas-title'), routes = el('div', 'atlas-routes'), lineSays = el('p', 'metro-line-note'), summary = el('p', 'metro-summary'), stops = el('ol', 'atlas-stops')
+  const title = el('h2', 'atlas-title'), routes = el('div', 'atlas-routes'), lineSays = el('p', 'metro-line-note'), powerSays = el('p', 'metro-power-note'), summary = el('p', 'metro-summary'), stops = el('ol', 'atlas-stops')
   routes.setAttribute('role', 'group')
   routes.setAttribute('aria-label', words.direction)
   const assist = el('input', '')
@@ -232,7 +233,7 @@ function createChooser(network: MetroOptions['network'], colourOf: MetroOptions[
   ends.setAttribute('aria-label', words.fromTo)
   const node = el('aside', 'metro-panel',
     el('header', 'atlas-head', el('h1', '', words.title), button(words.exit, 'menu-secondary atlas-exit', actions.onExit)),
-    el('div', 'metro-pick', el('div', 'atlas-lines', ...chips.values()), title, routes, services.node, doors.node, fleet.node, lineSays, el('p', 'metro-note', words.note)),
+    el('div', 'metro-pick', el('div', 'atlas-lines', ...chips.values()), title, routes, services.node, doors.node, fleet.node, lineSays, powerSays, el('p', 'metro-note', words.note)),
     el('div', 'metro-stations', ends, el('div', 'metro-picking-row', hint, ...stationLink(() => { if (shown) actions.onStationCard(shown[picking]) })), stops),
     el('footer', 'metro-go', el('label', 'metro-assist', assist, el('strong', '', words.assist), assistNote),
       el('label', 'metro-assist', side, el('strong', '', words.doors.choose), sideNote), summary, begin),
@@ -282,6 +283,7 @@ function createChooser(network: MetroOptions['network'], colourOf: MetroOptions[
       for (const [id, chip] of chips) chip.setAttribute('aria-pressed', String(id === line))
       write(title, lineNameOf(line))
       write(lineSays, note ?? '')
+      write(powerSays, powerNote(line) ?? '')
       routes.replaceChildren(...network.routes.filter((own) => own.line === line).map((own) => {
         const [first, last] = terminiOf(own, serviceOf(own.id, service?.id)?.id), pick = button(text.atlas.routeName(own.loop, nameOf(first), nameOf(last)), 'atlas-route', () => actions.onRoute(own.id))
         pick.setAttribute('aria-pressed', String(own.id === route.id))

@@ -50,7 +50,7 @@ export const stationText = {
 
   strip: {
     label: '这里的资料', key: '资料', keyHint: '按住 Tab 看里程、限速、坡度和半径可不可靠',
-    items: { mileage: '里程', limit: '限速', gradient: '坡度', bend: '半径' },
+    items: { mileage: '里程', limit: '限速', gradient: '坡度', bend: '半径' }, power: '供电',
     mileage: (from: StripReading['from'], m: number) => (from === 'line' ? `K${Math.floor(m / 1000)}+${String(Math.floor(m % 1000)).padStart(3, '0')}` : `离起点 ${(m / 1000).toFixed(2)} km`),
     limit: (kmh: number) => `${kmh} km/h`,
     gradient: (perMille: number) => (Math.abs(perMille) < 0.05 ? '平坡' : `${perMille > 0 ? '上坡' : '下坡'} ${Math.abs(perMille).toFixed(1)}‰`),

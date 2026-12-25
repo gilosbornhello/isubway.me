@@ -53,6 +53,11 @@ dialog.station-card { width: min(760px, 94vw); max-height: 92vh; margin: auto; p
 .strip-list dt { color: var(--quiet); font-size: 13px; }
 .strip-list .strip-level { grid-column: 2; grid-row: 1; justify-self: start; }
 .strip-value { grid-column: 1 / 3; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 供电没有定论的线在下面多一整行。不参与定宽，太窄就折行 */
+.strip-list:has(.strip-power:not([hidden])) { flex-wrap: wrap; }
+.strip-list > .strip-power { flex: 1 0 100%; grid-template-columns: auto 1fr; box-sizing: border-box; contain: inline-size; border-top: 1px solid var(--rule); border-left: 0; }
+.strip-list > .strip-power[hidden] { display: none; }
+.strip-power .strip-value { font-size: 14px; font-weight: 400; white-space: normal; }
 .hud:has(.hud-desk.is-outside) .strip-list { top: 206px; }
 /* 全网的右上角有限速牌，按钮让到它下面 */
 .hud:has(.metro-limit) .strip-key { top: 126px; }
