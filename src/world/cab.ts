@@ -71,6 +71,8 @@ export interface CabReading {
   readonly isAuto?: boolean
   /** 屏幕表上的目标速度和目标距离 */
   readonly aim?: ScreenAim
+  /** 屏幕上另有一套能按的键：台面上画的那套盖住，不出现两套。手机上按键还压着灯，灯也盖住 */
+  readonly cover?: 'keys' | 'all' | null
 }
 export const IDLE_READING: CabReading = {
   speedKmh: 0, limitKmh: 0, handle: 0, lamps: { overspeed: false, aligned: false, locked: false, braking: false, emergency: false },
@@ -235,6 +237,16 @@ function addConsoleSolids(solids: ReturnType<typeof createSolids>): void {
   addDeskParts(solids, BUTTONS, CAP, LEVER_X)
 }
 
+/** 触屏时盖在按钮、手柄和蘑菇钮上的三块素板，手柄那块上头开一个窗，放前方限速。hasLamps 是把灯那一行留出来 */
+function createBlank(materials: Record<SolidKind, Material>, hasLamps: boolean): Group {
+  const solids = createSolids(), blank = new Group(), z = 0.0135, x = HANDLE.x
+  for (const [at, y, widthM, heightM] of [hasLamps ? [-0.396, -0.055, 0.424, 0.153] : [-0.396, -0.009, 0.424, 0.245], [x, -0.009, 0.254, 0.245], [MUSHROOM.x, -0.009, 0.158, 0.245]] as const) solids.add('metal', COLORS.plate, slab(roundedRect(widthM, heightM, 0.012), 0.012, 0.0018), { x: at, y, z })
+  solids.add('dark', COLORS.well, slab(roundedRect(0.236, 0.034, 0.004), 0.002, 0.0004), { x, y: NEXT.y, z: z + 0.0006 })
+  blank.name = 'blank'
+  blank.add(...solids.build(materials))
+  return blank
+}
+
 // ---- 会动的 ----
 
 /** 顶上带一块字的圆角按钮。字以外的面都指向图集的空格 */
@@ -339,8 +351,8 @@ export function createConsole(materials: ConsoleMaterials, glyphs: Glyphs, creat
   })
   const lamps = CAB_LAMPS.map((lamp) => {
     const look = lit(lamp, COLORS.lamp, GAUGE_COLORS.quiet)
-    add(`lamp-${lamp}`, createCap(glyphs, glyphs.of(lamp), { ...LAMP_SIZE, highM: 0.006, radiusM: 0.0028 }), look.material, { x: LAMP_XS[lamp], y: LAMP_Y, z: CAP_Z })
-    return { lamp, look }
+    const mesh = add(`lamp-${lamp}`, createCap(glyphs, glyphs.of(lamp), { ...LAMP_SIZE, highM: 0.006, radiusM: 0.0028 }), look.material, { x: LAMP_XS[lamp], y: LAMP_Y, z: CAP_Z })
+    return { lamp, look, mesh }
   })
   const mushroomLook = lit('emergency', COLORS.mushroom, COLORS.white), mushroom = add('key-emergency', createMushroom(glyphs), mushroomLook.material, { x: MUSHROOM.x, y: MUSHROOM.y, z: 0.006 })
   // 铭牌排在最后一块
@@ -353,10 +365,26 @@ export function createConsole(materials: ConsoleMaterials, glyphs: Glyphs, creat
     { glyph: glyphs.of('ahead'), x: -0.503, ...window }, { glyph: glyphs.of('aheadLimit'), x: -0.37, ...window },
     ...codeQuads.slice(0, 1).map((tens): TextQuad => ({ ...tens, x: tens.x - (tens.widthM ?? 0) })), // 百位，80 以下空着
   ]), materials.text)
+  const blanks: Partial<Record<'keys' | 'all', Group>> = {}
+  let covered: CabReading['cover'] = null
+  function cover(to: 'keys' | 'all' | null): void {
+    if (to === covered) return
+    covered = to
+    if (to && !blanks[to]) object.add(blanks[to] = createBlank(materials, to === 'keys'))
+    for (const [name, blank] of Object.entries(blanks)) blank.visible = name === to
+    const isTouch = to !== null
+    for (const item of [lever, labels, percent, mushroom, ...buttons.map(({ mesh }) => mesh)]) item.visible = !isTouch
+    for (const { mesh } of lamps) mesh.visible = to !== 'all'
+    // 显示窗左右对着 NEXT.x 排的，缩一点挪到手柄那块板上
+    const scale = isTouch ? 0.6 : 1
+    next.scale.set(scale, scale, 1)
+    next.position.set(isTouch ? HANDLE.x - NEXT.x * scale : 0, isTouch ? NEXT.y * (1 - scale) : 0, isTouch ? 0.0085 : 0)
+  }
 
   return {
     object,
     update(reading) {
+      cover(reading.cover ?? null)
       const { handle, lamps: on, ready, pressed, timeS, isSteady } = reading
       gauge.update(reading)
       lever.rotation.x = -handleAngle(handle)
@@ -588,6 +616,7 @@ export function createCab(renderer: WebGLRenderer, words: CabWords, lamps?: Lamp
     scene, camera,
     update(reading) {
       panel.update(reading)
+      glow.desk.visible = !reading.cover
       open = cover?.update(reading) ?? 1
       const { lamps, limitKmh, next, ready, timeS, isSteady } = reading, speedKmh = Math.round(reading.speedKmh)
       const isFlashing = lamps.emergency && (isSteady || isFlashOn(timeS)), seen = JSON.stringify([lamps, limitKmh, speedKmh, next !== null, ready, isFlashing, open === 1])

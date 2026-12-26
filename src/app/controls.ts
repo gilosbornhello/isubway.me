@@ -57,6 +57,8 @@ export interface Controls {
   stop(): void
   /** 竖着，盖着提示 */
   readonly isBlocked: boolean
+  /** 屏上有一套手指按的键时，台面上画的要盖住多少，见 CabReading.cover */
+  readonly cover: 'keys' | 'all' | null
   /** 竖屏提示重新放到最上面，别的弹窗后来才打开时用 */
   raise(): void
   /** 手柄控制器断开后的说明，继续以后收走 */
@@ -67,7 +69,7 @@ export interface Controls {
 
 export function createControls(options: ControlsOptions): Controls {
   const { root, hud, bindings, press, release, move } = options
-  const coarse = window.matchMedia('(pointer: coarse)'), portrait = window.matchMedia('(orientation: portrait)')
+  const coarse = window.matchMedia('(pointer: coarse)'), portrait = window.matchMedia('(orientation: portrait)'), short = window.matchMedia('(max-height: 500px)')
   let source: InputSource = 'keys', names = options.names, deck: TouchDeck | null = null, lever: { stop(): void } | null = null
   let isClosed = false, isLoading = false, notice: string | null = null, closeRotate: (() => void) | null = null, touchUi: typeof import('../ui/touch.ts') | null = null
 
@@ -155,6 +157,7 @@ export function createControls(options: ControlsOptions): Controls {
     rekey: () => options.onWords(keyWords(source, bindings())),
     stop() { lever?.stop() },
     get isBlocked() { return closeRotate !== null },
+    get cover() { return deck && (short.matches ? 'all' : 'keys') },
     raise() {
       if (!closeRotate) return
       closeRotate()

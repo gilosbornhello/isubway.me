@@ -1,26 +1,120 @@
-/* 触屏：左边一列按钮，右边拉杆。各占一栏，驾驶窗让出位置，谁也不压谁 */
+/* 触屏：三维画面铺满整个屏幕，顶栏、按键、拉杆都半透明浮在上面，躲开刘海。选择器带 #app，压过各页自己的媒体查询，不用一条条加码 */
 .hud { touch-action: none; }
-.hud.is-touch { grid-template-columns: auto minmax(0, 1fr) auto; }
-.hud.is-touch > * { grid-column: 1 / 4; }
-.hud.is-touch > .hud-window { grid-column: 2; }
-.hud.is-touch > .hud-desk { display: none; }
-.touch-left, .touch-right { grid-row: 2; min-height: 0; padding: 8px; background: var(--ink); touch-action: none; -webkit-touch-callout: none; }
-.hud.is-touch > .touch-left { grid-column: 1; display: grid; grid-template-columns: 1fr 1fr; align-content: end; gap: 8px; width: 164px; overflow: hidden; }
-.hud.is-touch > .touch-right { grid-column: 3; display: flex; flex-direction: column; gap: 8px; width: 104px; }
 .metro:not(.is-driving) :is(.touch-left, .touch-right) { display: none !important; }
 
-.menu .touch-key { min-width: 44px; min-height: 52px; padding: 2px 0; border: 1px solid var(--quiet); border-radius: 6px; background: #1d282b; color: var(--text); font-size: 16px; line-height: 1.2; touch-action: none; user-select: none; -webkit-user-select: none; }
+:root { --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px); --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); }
+@media (pointer: coarse) { #app :is(.metro, .atlas, .hud:not(.metro-stage)) { height: 100dvh; } }
+
+/* 选线页也带着这一块，还没开车，不算 */
+#app .hud.is-touch:where(:not(.metro:not(.is-driving) *)) {
+  --bar: 52px; --glass: rgb(12 19 21 / 0.66); --lever: 92px; --red-size: 84px;
+  --l: max(10px, var(--safe-l)); --r: max(10px, var(--safe-r)); --b: max(8px, var(--safe-b));
+  /* 顶栏右边那几颗按键一共多宽。「资料」排在它们左边 */
+  --keys: 188px;
+  /* 顶栏下面第一行的高低；滑杆右边、拉杆左边 */
+  --y: calc(var(--safe-t) + var(--bar) + 8px); --in-l: calc(var(--l) + 62px); --in-r: calc(var(--r) + var(--lever) + 10px); --sign: 172px;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+
+  & > .hud-window { grid-area: 1 / 1 / -1 / -1; }
+  & > .hud-desk { display: none; }
+
+  /* ---- 顶栏：线路、下一站、站距，和几颗按键 ---- */
+  & > :is(.metro-top, .hud-top, .hud-guide) { z-index: 4; box-sizing: border-box; height: calc(var(--bar) + var(--safe-t)); margin: 0; padding: var(--safe-t) 0 0; border: 0; background: var(--glass); }
+  & > :is(.metro-top, .hud-top) { grid-area: 1 / 1; display: flex; align-items: center; gap: 14px; min-width: 0; padding-inline: var(--l) 64px; pointer-events: none; }
+  & > [hidden] { display: none; }
+  & .metro-before { display: none; }
+  & .metro-line { flex: 0 1 auto; align-items: center; }
+  & .metro-chip { flex: none; }
+  & .metro-now { flex: 0 1 auto; min-width: 0; }
+  & .metro-label { flex: none; }
+  & .metro-next { overflow: hidden; font-size: 22px; text-overflow: ellipsis; }
+  & .metro-distance { flex: none; min-width: 74px; font-size: 22px; }
+  & :is(.metro-after, .metro-count) { flex: 0 9 auto; min-width: 0; text-align: left; }
+  & .metro-bar { position: absolute; inset: calc(var(--safe-t) + var(--bar) - 4px) 0 auto; height: 4px; margin: 0; border-radius: 0; }
+  & .metro-ticks i { top: 0; height: 4px; }
+  & .metro-ticks .is-pass { top: 1px; }
+  & .metro-extra { display: none; }
+  & .hud-top div { min-width: 0; }
+  & .hud-top dd { overflow: hidden; font-size: 20px; text-overflow: ellipsis; }
+  & .hud-top .hud-time { gap: 16px; margin-left: auto; }
+  & .hud-top .hud-time dd { min-width: 0; font-size: 15px; }
+
+  & > .hud-guide { grid-area: 1 / 2; display: flex; align-items: center; gap: 4px; padding-right: var(--r); }
+  & .hud-guide .hud-key { width: 44px; min-height: 44px; padding: 0; border-color: var(--rule); font-size: 15px; }
+  & .hud-guide .key-view { width: 78px; }
+  & .hud-guide .key-pause { width: 50px; }
+  /* 三站那一段这颗写的是「看左侧站台」，五个字 */
+  &:not(.metro-stage) { --keys: 198px; & .key-view { width: 88px; } }
+  & .strip { z-index: 5; }
+  & .strip-key { box-sizing: border-box; top: calc(var(--safe-t) + (var(--bar) - 44px) / 2); right: calc(var(--r) + var(--keys) + 4px); justify-content: center; width: 50px; min-height: 44px; padding: 0; background: none; font-size: 15px; }
+  & :is(.strip-key, .hud-guide, .zoom-tool, .metro-pilot) kbd { display: none; }
+
+  /* ---- 一句提示和报站：在天空那一块，夹在滑杆和限速牌中间 ---- */
+  & :is(.hud-message, .hud-caption) { position: absolute; left: var(--in-l); right: calc(var(--in-r) + var(--sign) + 8px); top: var(--y); z-index: 4; box-sizing: border-box; width: fit-content; max-width: none; margin: 0 auto; padding: 5px 14px; border-radius: 6px; background: var(--glass); font-size: 18px; line-height: 1.35; white-space: normal; transform: none; pointer-events: none; }
+  & .hud-message:empty { display: none; }
+  & .hud-message[data-tone='alarm'] { background: var(--red); }
+  /* 平常那句话先让给报站；要紧的话留着，报站排在下面 */
+  &:has(.hud-caption:not(:empty)) .hud-message[data-tone='plain'] { visibility: hidden; }
+  &:has(.hud-message:is([data-tone='hint'], [data-tone='caution'], [data-tone='alarm'])) .hud-caption { top: calc(var(--y) + 60px); }
+  /* 看车外：字幕排在车速小窗下面，那一行右边空着，放宽些 */
+  &:has(.hud-desk.is-outside) .hud-caption { left: var(--in-l) !important; right: var(--in-r); top: calc(var(--y) + 160px) !important; }
+  & .hud-confirm { position: absolute; left: 50%; bottom: var(--b); transform: translateX(-50%); }
+  & .hud-note { left: 50%; bottom: 0; transform: translateX(-50%); }
+
+  /* ---- 远近滑杆、限速牌、自动运行的小台、按时刻表的钟 ---- */
+  & .zoom-strip { left: var(--l); top: var(--y); width: 46px; background: var(--glass); }
+  & .zoom-step { min-height: 44px; }
+  & .zoom-rail { height: clamp(54px, 100cqh - 276px, 150px); }
+  & .zoom-hint { left: var(--in-l); top: calc(var(--y) + 60px); width: auto; max-width: 172px; }
+  &:has(.hud-caption:not(:empty)) .zoom-hint { display: none; }
+  & .metro-limit { right: var(--in-r); top: var(--y); box-sizing: border-box; width: var(--sign); min-width: 0; background: var(--glass); }
+  & .metro-limit[data-tone='over'] { background: rgb(96 20 14 / 0.86); }
+  & .metro-pilot { left: var(--in-l); top: calc(var(--y) + 60px); background: var(--glass); }
+  &:has(.metro-pilot:not([hidden])):has(.hud-message:is([data-tone='hint'], [data-tone='caution'], [data-tone='alarm'])) .hud-caption { left: calc(var(--in-l) + 250px); }
+  & .duty-strip { right: var(--in-r); top: calc(var(--y) + 92px); background: var(--glass); }
+  &:has(.metro-event:not([hidden])) .duty-strip { top: calc(var(--y) + 180px); }
+
+  /* ---- 左手的按键，右手的拉杆和紧急制动 ---- */
+  & > .touch-left { grid-area: 2 / 1; z-index: 4; place-self: end start; display: grid; grid-template-columns: repeat(2, 112px); gap: 8px; padding: 0 0 var(--b) var(--l); }
+  &:has(.touch-openRight:not([hidden])) > .touch-left { grid-template-columns: repeat(3, 100px); }
+  & > .touch-right { grid-area: 2 / 2; z-index: 4; place-self: end; display: flex; flex-direction: row-reverse; align-items: flex-end; gap: 10px; box-sizing: border-box; height: min(100%, 440px); padding: 8px var(--r) var(--b) 0; }
+  & > :is(.touch-left, .touch-right) { pointer-events: none; }
+  & > :is(.touch-left, .touch-right) > * { pointer-events: auto; }
+
+  /* ---- 看车外：没有台面，中间下方空着，放看法和署名 ---- */
+  & .zoom-tools { left: calc(var(--l) + 240px); right: calc(var(--in-r) + var(--red-size) + 10px); top: auto; bottom: calc(var(--b) + 26px); flex-wrap: wrap; justify-content: center; gap: 4px; }
+  &:has(.touch-openRight:not([hidden])) .zoom-tools { left: calc(var(--l) + 326px); }
+  & .zoom-tool { padding: 0 11px; }
+  & .zoom-credit { left: calc(var(--l) + 240px); right: calc(var(--in-r) + var(--red-size) + 10px); bottom: 0; width: fit-content; margin: 0 auto; text-align: center; }
+  & .zoom-card { left: var(--in-l); top: calc(var(--y) + 60px); min-width: 0; background: var(--glass); }
+  &:has(.metro-pilot:not([hidden])) .zoom-card { display: none; }
+
+  /* ---- 「资料」：顶栏收起来的来源说明也在这里 ---- */
+  & .strip-list { left: var(--in-l); right: calc(var(--in-r) + var(--sign) + 8px); top: calc(var(--y) + 92px); flex-wrap: wrap; box-sizing: border-box; width: auto; max-width: 640px; max-height: calc(100% - var(--y) - 92px - 150px); margin: 0 auto; border-radius: 0 0 6px 6px; background: rgb(12 19 21 / 0.9); overflow-y: auto; transform: none; pointer-events: auto; touch-action: pan-y; }
+  & .strip-list[hidden] { display: none; }
+  & .strip-list > div { flex: 1 1 auto; border: 0; }
+  & .strip-list > .strip-note { position: static; flex: 1 0 100%; box-sizing: border-box; contain: inline-size; }
+  & .strip-value { white-space: normal; }
+  &:has(.strip-list:not([hidden])) {
+    & :is(.hud-caption, .zoom-hint, .zoom-card, .metro-pilot, .hud-message:not([data-tone='alarm'])) { display: none; }
+    & .metro-extra { position: absolute; left: var(--in-l); right: calc(var(--in-r) + var(--sign) + 8px); top: var(--y); display: flex; flex-wrap: wrap; align-content: start; gap: 2px 12px; box-sizing: border-box; height: 92px; max-width: 640px; margin: 0 auto; padding: 8px 12px; border-radius: 6px 6px 0 0; background: rgb(12 19 21 / 0.9); overflow: hidden; white-space: normal; pointer-events: auto; }
+    & .metro-extra > * { flex: 0 1 auto; margin: 0; overflow: visible; }
+    & .metro-extra > [hidden] { display: none; }
+  }
+}
+
+.touch-left, .touch-right { touch-action: none; -webkit-touch-callout: none; }
+.menu .touch-key { min-width: 44px; min-height: 58px; padding: 2px 0; border: 1px solid rgb(233 238 236 / 0.5); border-radius: 8px; background: rgb(18 25 27 / 0.72); color: var(--text); font-size: 17px; line-height: 1.2; touch-action: none; user-select: none; -webkit-user-select: none; }
 .touch-key[hidden] { display: none; }
-.menu .touch-key.is-ready { border-color: var(--teal); background: var(--teal); color: var(--ink); font-weight: 600; }
+.menu .touch-key.is-ready { border-color: var(--teal); background: rgb(69 183 164 / 0.9); color: var(--ink); font-weight: 600; }
 .menu .touch-key.is-down { background: var(--text); color: var(--ink); }
-.touch-left :is(.touch-close, .touch-requestOverride, .touch-releaseEmergency), .touch-left .touch-openLeft:has(+ .touch-openRight[hidden]), .touch-left .touch-creep:has(+ .touch-horn[hidden]) { grid-column: 1 / 3; }
-.menu .touch-emergency { flex: none; padding: 0; white-space: nowrap; display: grid; align-content: center; width: 84px; height: 84px; margin: 0 auto; border: 4px solid #7c1f16; border-radius: 50%; background: #d8321f; color: #fff; font-weight: 600; }
+.menu .touch-emergency { flex: none; box-sizing: border-box; padding: 0; white-space: nowrap; display: grid; align-content: center; width: var(--red-size); height: var(--red-size); min-height: 0; border: 4px solid #7c1f16; border-radius: 50%; background: rgb(216 50 31 / 0.92); color: #fff; font-weight: 600; }
 .menu .touch-emergency.is-down { background: #fff; color: #a01b0d; }
 .touch-emergency small { font-size: 12px; font-weight: 400; }
 
-.touch-lever { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; border: 1px solid var(--rule); border-radius: 8px; background: #1d282b; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.touch-lever { flex: none; align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 4px; box-sizing: border-box; width: var(--lever); min-height: 0; border: 1px solid rgb(233 238 236 / 0.3); border-radius: 10px; background: rgb(12 19 21 / 0.55); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .touch-percent { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.3; }
-.touch-end { color: var(--quiet); font-size: 13px; line-height: 1.2; }
+.touch-end { color: var(--text); font-size: 13px; line-height: 1.2; }
 /* 拉杆头有半个头伸出行程，上下留空 */
 .touch-track { position: relative; flex: 1; width: 8px; min-height: 0; margin: 20px 0; border-radius: 4px; background: linear-gradient(var(--teal), var(--rule) 44%, var(--text) 49%, var(--text) 51%, var(--rule) 56%, var(--warm)); }
 .touch-knob { position: absolute; left: 50%; top: 50%; width: 72px; height: 36px; margin: -18px 0 0 -36px; border: 2px solid var(--ink); border-radius: 8px; background: var(--text); box-shadow: 0 2px 6px rgb(0 0 0 / 0.6); }
@@ -34,39 +128,88 @@
 .is-touch.metro-stage .key-releaseEmergency { display: none; }
 .touch-turn h1::before { content: '⟳ '; color: var(--teal); }
 
-/* 「资料」给手指点，不写键名 */
-.is-touch .strip-key { min-width: 44px; min-height: 44px; }
-.is-touch .strip-key kbd { display: none; }
+/* 最窄的手机：站名和站距要写全，省掉两个标签 */
+@media (max-width: 780px) { #app .hud.is-touch .hud-top :is(div:first-child, .hud-time) dt { display: none; } }
+@media (max-width: 700px) { #app .hud.is-touch .metro-toward { display: none; } }
+@media (max-width: 1100px) { #app .hud.is-touch .metro-after { display: none; } }
 
-/* 两边占了栏，车外那排按钮窄一点，车速小窗也收窄，才不相压 */
-@media (max-height: 720px), (max-width: 1100px) {
-  .is-touch .zoom-card { min-width: 0; }
-  .is-touch .zoom-tools { gap: 4px; }
-  .menu .is-touch .zoom-tool { padding: 0 7px; }
-}
-
+/* 手机横屏 */
 @media (max-height: 500px) {
-  .hud.is-touch .hud-guide { height: 46px; padding: 0 10px; gap: 8px; }
-  .hud.is-touch .hud-message { font-size: 16px; line-height: 20px; white-space: normal; }
-  .hud.is-touch .hud-top { padding: 1px 12px; }
-  .touch-left, .touch-right { padding: 6px; }
+  #app .hud.is-touch:where(:not(.metro:not(.is-driving) *)) {
+    --bar: 46px; --lever: 84px; --red-size: 70px; --sign: 128px; --keys: 160px; --l: max(8px, var(--safe-l)); --r: max(8px, var(--safe-r)); --b: max(6px, var(--safe-b)); --y: calc(var(--safe-t) + var(--bar) + 5px); --in-l: calc(var(--l) + 54px); --in-r: calc(var(--r) + var(--lever) + 8px);
+
+    & > :is(.metro-top, .hud-top) { gap: 8px; padding-right: 52px; }
+    & .metro-count { display: none; }
+    & .metro-chip { padding: 2px 7px; font-size: 14px; white-space: nowrap; }
+    & .metro-line { flex: 0 99 auto; min-width: max-content; }
+    & .metro-toward { font-size: 14px; }
+    & .metro-now { gap: 6px; }
+    & .metro-label { font-size: 13px; }
+    & .metro-next, & .metro-distance { font-size: 18px; }
+    & .metro-distance { min-width: 60px; }
+    & .hud-top dd { font-size: 17px; }
+    & .hud-top dt { font-size: 13px; }
+    & .hud-top .hud-time div:first-child { display: none; }
+    & .hud-guide .hud-key { font-size: 14px; }
+    & .hud-guide .key-view { width: 64px; }
+    & .hud-guide .key-pause { width: 44px; }
+    &:not(.metro-stage) { --keys: 174px; & .key-view { width: 78px; } }
+    & .strip-key { width: 44px; font-size: 14px; }
+
+    & :is(.hud-message, .hud-caption) { padding: 3px 10px; font-size: 15px; line-height: 20px; }
+    &:has(.hud-message:is([data-tone='hint'], [data-tone='caution'], [data-tone='alarm'])) .hud-caption { top: calc(var(--y) + 49px); }
+    &:has(.hud-desk.is-outside) .hud-caption { top: calc(var(--y) + 106px) !important; }
+    & .metro-limit { padding: 3px 8px 4px; border-left-width: 4px; }
+    & .metro-limit-now { gap: 5px; }
+    & .metro-limit-now span { font-size: 12px; }
+    & .metro-limit-next { font-size: 12px; line-height: 1.3; }
+    & .metro-limit-mode { display: none; }
+    & .metro-event { margin: 3px -8px -4px; padding: 3px 8px; }
+    & .metro-event-now, & .metro-event-basis { max-width: none; font-size: 12px; }
+    & .metro-pilot { top: calc(var(--y) + 49px); grid-template-columns: auto auto auto; gap: 6px; max-width: none; padding: 3px 6px; }
+    & .metro-pilot-who { grid-column: 1; display: grid; gap: 0; }
+    & .metro-pilot-who strong { font-size: 13px; }
+    & .metro-pilot-kmh { font-size: 15px; line-height: 1.2; }
+    & .metro-pilot button { min-height: 44px; padding: 0 9px; font-size: 14px; }
+    & .metro-pilot .metro-pilot-main { grid-column: auto; min-height: 44px; font-size: 15px; }
+    & .metro-pilot-note { display: none; }
+    &:has(.metro-pilot:not([hidden])):has(.hud-message:is([data-tone='hint'], [data-tone='caution'], [data-tone='alarm'])) .hud-caption { left: var(--in-l); top: calc(var(--y) + 104px); }
+    & .duty-strip { top: calc(var(--y) + 78px); max-width: none; padding: 2px 8px 3px; }
+    &:has(.metro-event:not([hidden])) .duty-strip { top: calc(var(--y) + 120px); }
+
+    & > .touch-left { grid-template-columns: repeat(2, 78px); gap: 6px; }
+    &:has(.touch-openRight:not([hidden])) > .touch-left { grid-template-columns: repeat(3, 66px); }
+    & > .touch-right { gap: 8px; padding-top: 5px; }
+
+    & :is(.zoom-tools, .zoom-credit) { left: calc(var(--l) + 170px); }
+    &:has(.touch-openRight:not([hidden])) :is(.zoom-tools, .zoom-credit) { left: calc(var(--l) + 216px); }
+    & .zoom-tools { bottom: calc(var(--b) + 34px); }
+    /* 远近用两指和滑杆，只留回驾驶室和地标名 */
+    & .zoom-tool:not(.is-main, .sight-names) { display: none; }
+    & .zoom-tool { padding: 0 8px; font-size: 14px; }
+    & .zoom-credit { padding: 1px 6px; font-size: 11px; line-height: 1.3; }
+    & .zoom-card { top: calc(var(--y) + 49px); padding: 3px 9px; }
+    & .zoom-speed { font-size: 20px; }
+    & :is(.zoom-place, .zoom-limit) { font-size: 14px; }
+    & .zoom-handle { display: none; }
+
+    & .strip-list { left: var(--l); right: var(--in-r); top: calc(var(--y) + 46px); max-width: none; max-height: calc(100% - var(--y) - 46px - var(--b) - 104px); margin: 0; }
+    & .strip-list > div { padding: 3px 8px; }
+    & .strip-value { font-size: 14px; line-height: 1.3; }
+    &:has(.strip-list:not([hidden])) {
+      & :is(.zoom-strip, .metro-limit, .duty-strip) { display: none; }
+      & .metro-extra { left: var(--l); right: var(--in-r); height: 46px; max-width: none; margin: 0; padding: 3px 8px; gap: 0 10px; font-size: 12px; line-height: 20px; overflow-y: auto; }
+      & .metro-door { padding: 0 6px; font-size: 12px; line-height: 18px; }
+    }
+  }
   .menu .touch-key { min-height: 46px; font-size: 15px; }
-  .menu .touch-emergency { width: 70px; height: 70px; min-height: 70px; font-size: 14px; }
+  .menu .touch-emergency { font-size: 14px; }
+  /* 选线页的地图只剩一条，窄的那几台连地标名也不放 */
+  #app .metro:not(.is-driving) .zoom-tool:not(.sight-names) { display: none; }
+  @media (max-width: 780px) { #app .metro:not(.is-driving) .zoom-tools { display: none; } }
   .touch-end { display: none; }
   /* 四个字要放在圆里 */
   :root[data-large-text='true'] .menu .touch-emergency { font-size: 15px; }
-  /* 手机横屏放不下一排：远近用两指，只留回驾驶室；提示不能压台面，挪到滑杆右边 */
-  .is-touch .zoom-card { min-width: 0; }
-  .hud.is-touch .zoom-tool:not(.is-main, .sight-names) { display: none; }
-  .is-touch .zoom-hint { left: calc(max(8px, 50% - 75.9cqh - 26px) + 58px); top: 84px; }
-  /* 右上角是限速牌，左边是远近滑杆，字幕放在两者中间 */
-  .hud.metro-stage.is-touch .hud-caption { left: auto; right: 190px; max-width: calc(100% - 330px); transform: none; }
-  /* 看车外：署名两行贴着窗底，要一直看得见。字幕从它上面往上长，夹在远近滑杆和限速牌之间，字小一号才放得下最长的报站。类名写三遍是为了压过上面和小台那几条的位置 */
-  .hud.is-touch.is-touch.is-touch:has(.hud-desk.is-outside) .hud-caption { left: auto; right: 176px; top: auto; bottom: 46px; max-width: calc(100% - 300px); padding: 4px 12px; font-size: 15px; line-height: 1.4; transform: none; }
-  /* 有自动运行的小台时再给字幕腾地方：小台自己写着车速，拉杆上写着手柄，车速小窗就先收起，小台顶上去 */
-  .hud.is-touch:has(.hud-desk.is-outside):has(.metro-pilot:not([hidden])) .zoom-card { display: none; }
-  .hud.is-touch:has(.hud-desk.is-outside) .metro-pilot { top: 6px; padding: 4px 10px; row-gap: 2px; }
-  .hud.is-touch:has(.hud-desk.is-outside) :is(.metro-pilot-note, .metro-pilot kbd) { display: none; }
   /* 选线页太矮：下半截压成三行，把地方让给车站列表 */
   .metro-panel { padding: 6px 10px; }
   .metro-stations .atlas-stops { min-height: 0; }
@@ -77,58 +220,52 @@
   .metro-go:has(.metro-mode) .metro-begin { grid-area: 2 / 3 / 3 / 4; min-height: 44px; padding: 4px 12px; }
   .metro-go .metro-summary { grid-area: 3 / 1 / 4 / 4; }
   .metro-picking-row .card-link { margin-block: -11px; }
-  /* 资料条排成两行，放在字幕的位置；字幕这时让到下面 */
-  .hud.is-touch .strip-list { left: 8px; right: 176px; top: 8px; display: grid; grid-template-columns: auto auto; width: auto; max-width: 400px; max-height: calc(100% - 16px); overflow-y: auto; transform: none; pointer-events: auto; touch-action: pan-y; }
-  /* 远近滑杆先让开，资料条宽了才矮得下来，不压署名和提示栏。两指照样能拉 */
-  .hud.is-touch:has(.strip-list:not([hidden])) .zoom-strip { display: none; }
-  .hud.is-touch .strip-list[hidden] { display: none; }
-  .hud.is-touch .strip-list > div { padding: 3px 8px; border: 0; }
-  .hud.is-touch .strip-list > .strip-note { position: static; grid-column: 1 / -1; gap: 0 6px; padding: 2px 6px 3px; line-height: 1.3; }
-  .hud.is-touch .strip-list dt { white-space: nowrap; }
-  .hud.is-touch .strip-value { font-size: 14px; white-space: normal; }
-  .hud.is-touch .strip-list > .strip-power { grid-column: 1 / -1; padding-block: 1px 3px; }
-  .hud.is-touch .strip-power .strip-value { font-size: 13px; line-height: 1.25; }
-  /* 多了供电那一行就到字幕的位置了，看的时候先不显示字幕 */
-  .hud.is-touch:has(.strip-list:not([hidden]) > .strip-power:not([hidden])) .hud-caption { display: none; }
-  .hud.is-touch:has(.strip-list:not([hidden])) .hud-caption { top: 112px; }
-  .hud.is-touch:has(.hud-desk.is-outside) .strip-list { top: 70px; max-height: calc(100% - 78px); }
-  /* 手柄在拉杆上写着，看资料条时车速小窗只留车速，矮到资料条上面 */
-  .hud.is-touch:has(.hud-desk.is-outside):has(.strip-list:not([hidden])) .zoom-handle { display: none; }
-  /* 供电没有定论的线再多三行，车速小窗和地标名按钮也先收起 */
-  .hud.is-touch:has(.hud-desk.is-outside):has(.strip-power:not([hidden])) .strip-list { top: 8px; max-height: calc(100% - 16px); }
-  .hud.is-touch:has(.hud-desk.is-outside):has(.strip-list:not([hidden]) > .strip-power:not([hidden])) :is(.zoom-card, .sight-names) { display: none; }
-  .hud.is-touch:has(.hud-desk.is-outside):has(.strip-list:not([hidden])) .hud-caption { top: 168px; }
-  /* 多了对向轨道一行，字幕再往下让就压着操作台：看资料条时先不显示，底下的提示还在 */
-  .hud.is-touch:has(.strip-list:not([hidden]) > .strip-note:not([hidden])) .hud-caption { display: none; }
 }
-/* 再窄的手机：看资料条时先不显示字幕，车外两块各让一点 */
-@media (max-height: 500px) and (max-width: 800px) {
-  .hud.is-touch:has(.strip-list:not([hidden])) :is(.hud-caption, .zoom-hint) { display: none; }
-  .is-touch .zoom-card { left: calc(max(8px, 50% - 75.9cqh - 26px) + 58px); padding: 6px; }
-  .is-touch .zoom-tools { right: 6px; }
-  .hud.is-touch.is-touch.is-touch:has(.hud-desk.is-outside) .hud-caption { max-width: calc(100% - 264px); }
-  .menu .is-touch .zoom-tool { padding: 0 4px; }
-}
-/* 最宽的几种手机也要，844 宽时还差几个像素 */
-@media (max-height: 500px) and (max-width: 950px) {
-  /* 三站大字号：按钮变宽，车速小窗就收窄、限速换行。手柄在拉杆上写着，这里不再写 */
-  :root[data-large-text='true'] .hud.is-touch:not(.metro-stage) {
-    & .zoom-card { max-width: 160px; }
-    & .zoom-place { font-size: 16px; line-height: 1.25; }
-    & .zoom-numbers { flex-wrap: wrap; gap: 0 10px; }
-    & .zoom-speed { font-size: 30px; line-height: 1.15; }
-    & .zoom-limit { font-size: 16px; line-height: 1.3; }
-    & .zoom-handle { display: none; }
+
+/* ---- 漫游：同样铺满，选线的一栏和行车的一条浮在上面 ---- */
+@media (pointer: coarse) {
+  #app .atlas {
+    & .atlas-window { grid-area: 1 / 1 / -1 / -1; }
+    & .atlas-ride { z-index: 3; background: rgb(18 25 27 / 0.8); }
+    & .zoom-tools { right: max(10px, var(--safe-r)); }
+  }
+  @media (min-height: 501px) {
+    #app .atlas {
+      --side: calc(236px + var(--safe-l));
+      grid-template-columns: var(--side) minmax(0, 1fr);
+      & .atlas-panel { z-index: 3; padding-left: max(10px, var(--safe-l)); background: rgb(18 25 27 / 0.82); }
+      & .atlas-ride { box-sizing: border-box; height: calc(122px + var(--safe-b)); padding-right: max(12px, var(--safe-r)); padding-bottom: calc(6px + var(--safe-b)); }
+      & .zoom-strip { left: calc(var(--side) + 14px); }
+      & .zoom-tools { left: calc(var(--side) + 80px); }
+      & .zoom-credit { bottom: calc(122px + var(--safe-b)); }
+    }
+  }
+  @media (max-height: 500px) {
+    #app .atlas {
+      & .atlas-ride { padding-inline: max(8px, var(--safe-l)) max(8px, var(--safe-r)); }
+      & .atlas-panel { left: max(16px, var(--safe-l)); }
+      &.is-lines .atlas-panel { padding-left: max(8px, var(--safe-l)); padding-right: max(8px, var(--safe-r)); }
+      & .zoom-strip { left: max(16px, var(--safe-l)); }
+      & .zoom-credit { right: var(--safe-r); bottom: var(--bar); }
+      &.is-more .zoom-credit { bottom: calc(var(--bar) + var(--more)); }
+    }
+  }
+  /* 回看也铺满，时间轴浮在下面 */
+  #app .metro.is-replay:has(.is-touch) {
+    & .metro-stage { grid-area: 1 / 1 / -1 / -1; }
+    & .replay { grid-area: 2 / 1; z-index: 5; padding-inline: max(10px, var(--safe-l)) max(10px, var(--safe-r)); background: rgb(18 25 27 / 0.8); }
   }
 }
-/* 最窄的手机：看车外只留「回驾驶室」，隐藏地标名在选线页和漫游页也有；小台收紧，不碰限速牌 */
-@media (max-height: 500px) and (max-width: 700px) {
-  /* 资料条里有同一个限速，看的时候限速牌先收起，资料条才够宽 */
-  .hud.is-touch .strip-list, .hud.is-touch:has(.hud-desk.is-outside) .strip-list { right: 92px; top: 8px; max-height: calc(100% - 16px); }
-  .hud.is-touch:has(.strip-list:not([hidden])) :is(.metro-limit, .zoom-card) { display: none; }
-  .hud.is-touch .zoom-tool.sight-names { display: none; }
-  :is(.hud.is-touch, .hud.is-touch:has(.hud-desk.is-outside)) .metro-pilot { left: calc(max(8px, 50% - 75.9cqh - 26px) + 58px); padding: 4px 6px; column-gap: 6px; }
-  .hud.is-touch .metro-pilot .metro-pilot-main.metro-pilot-main { padding: 0 8px; font-size: 16px; }
-  .hud.is-touch .metro-pilot button { padding: 0 8px; }
-  .hud.is-touch .metro-pilot-who { gap: 8px; }
+
+/* 刘海两边：菜单一类的页让开，底色照样铺到边 */
+#app :is(.start, .loading, .practice, .book, .atlas-wait) { border: solid transparent; border-width: 0 var(--safe-r) 0 var(--safe-l); }
+#app .metro:not(.is-driving) { padding-left: var(--safe-l); }
+#app .metro:not(.is-driving) .zoom-tools { margin-right: var(--safe-r); }
+#app dialog.menu { max-width: calc(100vw - 2 * max(var(--safe-l), var(--safe-r))); }
+@media (pointer: coarse) {
+  /* 不回弹、不放大整页、长按不选字。弹窗里照样滚 */
+  html { overscroll-behavior: none; touch-action: pan-x pan-y; }
+  body { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  dialog.menu { overscroll-behavior: contain; }
+  :is(input, textarea, select, .sources-url) { user-select: text; -webkit-user-select: text; }
 }

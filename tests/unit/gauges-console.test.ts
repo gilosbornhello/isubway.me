@@ -166,3 +166,19 @@ test('字都在图集里，按钮上的键名跟着给的字走', () => {
   for (const text of [...Object.values(words.keys), ...Object.values(words.lamps), ...Object.values(words.detents), words.plate]) assert.ok(texts.includes(text), text)
   assert.ok(DIGIT_LABELS.every(({ id }) => glyphs.cells.has(id)))
 })
+
+test('触屏时画的按钮、手柄和蘑菇钮都收起；前方限速挪到右边那块板上，速度表不动；换回键盘原样回来', () => {
+  const { console, set } = open(), next = { aheadM: 320, codeKmh: 55 }, shown = (name: string) => named(console.object, name).visible
+  set({ next })
+  const home = boxOf(console.object, 'next-readout'), drawn = ['key-openLeft', 'key-close', 'key-creep', 'key-emergency', 'handle-readout', 'labels']
+  for (const [cover, hasLamps] of [['keys', true], ['all', false]] as const) {
+    set({ next, cover })
+    assert.deepEqual(drawn.filter(shown), [], cover)
+    assert.deepEqual(CAB_LAMPS.map((lamp) => shown(`lamp-${lamp}`)), CAB_LAMPS.map(() => hasLamps), cover)
+    const box = boxOf(console.object, 'next-readout')
+    assert.ok(shown('next-readout') && shown('bezel') && box.min.x > HANDLE.x - 0.12 && box.max.x < HANDLE.x + 0.12 && box.min.y > 0.07 && box.max.y < 0.113, JSON.stringify(box))
+  }
+  set({ next, cover: null })
+  assert.deepEqual(drawn.filter((name) => !shown(name)), [])
+  assert.ok(boxOf(console.object, 'next-readout').equals(home))
+})

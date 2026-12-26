@@ -122,11 +122,4 @@ dialog.duty-turn::backdrop { background: none; }
 @media (max-height: 500px) and (max-width: 800px) {
   .duty-strip { right: 168px; gap: 0 8px; max-width: calc(100% - 262px); padding: 2px 8px 3px; }
   .duty-strip > :is(.duty-plan, small) { grid-column: 1 / 3; justify-self: start; max-width: 100%; overflow: hidden; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
-  /* 比小台那一条轻，有小台时听小台的 */
-  .hud.is-touch:has(.duty-strip:not([hidden])) .hud-caption { top: 78px; right: 168px; max-width: calc(100% - 262px); }
-}
-/* 又按时刻表开、又是系统在开：左上角让给小台，钟挪到右下角。看车外时没有空处，先收起，回驾驶室就有 */
-@media (max-height: 500px) {
-  .hud.metro-stage.is-touch:has(.metro-pilot:not([hidden])) .duty-strip { right: 8px; top: auto; bottom: 4px; }
-  .hud.metro-stage.is-touch:has(.metro-pilot:not([hidden])):has(.hud-desk.is-outside) .duty-strip { display: none; }
 }

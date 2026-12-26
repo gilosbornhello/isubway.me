@@ -35,14 +35,10 @@
 /* 小屏上字幕居中会压到小台：靠右放，夹在小台和限速牌中间 */
 @media (max-height: 720px), (max-width: 1100px) {
   .hud.metro-stage:has(.metro-pilot:not([hidden])) .hud-caption { left: auto; right: 190px; max-width: calc(100% - 610px); transform: none; }
-  .hud.metro-stage.is-touch:has(.metro-pilot:not([hidden])) .hud-caption { max-width: calc(100% - 520px); }
 }
 /* 手机横屏中间放不下字幕：两个按钮并排，字幕挪到小台下面 */
 @media (max-height: 500px) {
   .hud .metro-pilot .metro-pilot-main { grid-column: 1; min-height: 44px; }
-  .hud.is-touch .metro-pilot kbd { display: none; }
-  /* 紧挨在小台下面，右边留给「资料」 */
-  .hud.metro-stage.is-touch:has(.metro-pilot:not([hidden])) .hud-caption { top: 104px; right: 72px; max-width: calc(100% - 180px); font-size: 15px; line-height: 1.35; }
 }
 /* 系统在开时，不再说这是手动体验 */
 .metro:has(.metro-pilot.is-on) .metro-top .metro-auto { display: none; }

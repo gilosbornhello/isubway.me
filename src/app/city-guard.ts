@@ -12,7 +12,7 @@ const GRID_PX = 16
 const FIT_FROM = 0.5
 /** 取景变了，镜头滑过去的快慢，每秒 */
 const EASE = 4
-const OVERLAYS = '.zoom-strip, .zoom-card, .zoom-tool, .zoom-credit, .hud-desk.is-outside, .metro-limit'
+const OVERLAYS = '.zoom-strip, .zoom-card, .zoom-tool, .zoom-credit, .hud-desk.is-outside, .metro-limit, .is-touch > .metro-top, .is-touch > .hud-guide, .touch-key, .touch-lever, .touch-emergency, .atlas-ride, .atlas-panel'
 /** 手机上漫游页角上的两颗钮：标签要躲开，但它们会收起，取景不跟着变 */
 const CORNERS = '.atlas:not(.is-lines) :is(.atlas-exit, .atlas-metro)'
 

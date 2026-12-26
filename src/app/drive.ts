@@ -170,7 +170,7 @@ export function openDrive(root: HTMLElement, { packages: { linePackage, line, ve
     const nowMs = performance.now(), gaze = { view, ...head.at(nowMs), sway }, outside = city.frame({ frontM: x, doorProgress, gaze, nowMs, current, handle })
     scene.render(x, {
       timeS, doorProgress, events: game.events(), gaze, ...(outside && { outside }),
-      cab: { ...desk, pressed: CAB_KEYS.filter((key) => keysDown.has(key)), speedKmh: current.train.v * 3.6, limitKmh: current.atc.codeKmh, handle, timeS, isSteady: isSteady() },
+      cab: { ...desk, pressed: CAB_KEYS.filter((key) => keysDown.has(key)), speedKmh: current.train.v * 3.6, limitKmh: current.atc.codeKmh, handle, timeS, isSteady: isSteady(), cover: controls.cover },
     })
     city.label()
     hud.placeControls(scene.cabControls())

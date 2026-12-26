@@ -43,9 +43,4 @@
   .metro-go:has(.metro-trip) .metro-mode-note { position: absolute; right: 0; bottom: 0; max-width: calc(100% - 140px); text-align: right; font-size: 12px; }
   .metro-go .metro-trip-note { display: none; }
   .metro-event-basis { display: none; }
-  /* 小牌子把限速牌撑高了，中间又是报站的字：「资料」放到右下角 */
-  .hud.is-touch:has(.metro-event:not([hidden])):not(:has(.hud-desk.is-outside)) .strip-key { right: 8px; top: auto; bottom: 8px; }
-  .hud.metro-stage.is-touch:has(.metro-event:not([hidden])):not(:has(.hud-desk.is-outside)) .hud-caption { right: 206px; max-width: calc(100% - 300px); }
-  /* 窗口矮了远近滑杆会往里靠，宽一点的手机上字幕给它再让一点 */
-  @media (min-width: 801px) { .hud.metro-stage.is-touch:has(.metro-event:not([hidden])):not(:has(.hud-desk.is-outside)) .hud-caption { max-width: calc(100% - 326px); } }
 }
