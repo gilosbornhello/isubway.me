@@ -1,6 +1,8 @@
 // 提前下载。清单由 vite.config.ts 在构建时写进 index.html 的 <meta name="warm-…">，开发模式没有，就什么也不做。
 // 只把文件放进浏览器缓存，不解析也不运行；真正用时照常读。读不到不作声，由真正读的那一次说明。
 
+import { cityId } from '../line/city-facts.ts'
+
 export type WarmGroup = 'metro' | 'atlas'
 /** navigator.connection 只有 Chromium 有，没有就当网络正常 */
 interface Connection { readonly saveData?: boolean; readonly effectiveType?: string }
@@ -10,7 +12,9 @@ export function mayWarm({ connection }: { readonly connection?: Connection } = n
   return connection?.saveData !== true && !/2g$/.test(connection?.effectiveType ?? '')
 }
 
-export const filesOf = (group: WarmGroup): string[] => document.querySelector<HTMLMetaElement>(`meta[name="warm-${group}"]`)?.content.split(' ').filter(Boolean) ?? []
+/** 清单是照上海列的。开别的城时脚本和样式一样，资料用那座城自己的，由它的入口去读 */
+const isWanted = (url: string): boolean => cityId() === 'shanghai' || !url.endsWith('.json')
+export const filesOf = (group: WarmGroup): string[] => document.querySelector<HTMLMetaElement>(`meta[name="warm-${group}"]`)?.content.split(' ').filter((url) => url !== '' && isWanted(url)) ?? []
 
 /** 每个文件只提前要一次。没要到的不再试，留给真正读的那一次 */
 const asked = new Set<string>()

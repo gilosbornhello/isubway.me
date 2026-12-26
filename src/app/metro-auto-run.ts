@@ -34,7 +34,11 @@ export interface AutoPilot {
   step(turn: PilotTurn): MetroCommand
   /** 重开之后。开着的仍开着，从头等起 */
   rewind(now: MetroSnapshot, isTrip: boolean): void
+  /** 谁开了哪几段和现在做到哪一步，可 JSON 往返。存下来，下次接着开时还给它 */
+  save(): PilotMark
+  restore(mark: PilotMark): void
 }
+export interface PilotMark { readonly state: AutoState; readonly turns: readonly { readonly tick: number; readonly isOn: boolean }[] }
 
 export function createAutoPilot(plan: AutoPlan): AutoPilot {
   let state: AutoState = { ...AUTO_OFF, isOn: true }
@@ -72,6 +76,12 @@ export function createAutoPilot(plan: AutoPlan): AutoPilot {
       if (state.isOn) state = switchOn(state, now, 0)
       turns = isTrip ? [] : turns.filter(({ tick }) => tick < now.tick)
       noteTurn(now.tick)
+    },
+    save: () => ({ state, turns }),
+    restore(mark) {
+      queue = []
+      state = mark.state
+      turns = [...mark.turns]
     },
   }
 }

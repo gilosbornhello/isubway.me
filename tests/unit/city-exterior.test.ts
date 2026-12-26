@@ -10,12 +10,13 @@ import { createCityUniforms } from '../../src/world/city-material.ts'
 import { createDrivePath, createExterior, createRoutePath, slotAlong, slotOf, type ExteriorPath } from '../../src/world/exterior.ts'
 import { createTrackFrame } from '../../src/world/frame.ts'
 import { createTrain, hallsOf } from '../../src/world/station.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 const read = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), 'utf8'))
 // 数据包已由 data:check 校验
 const network = read('shanghai/network.json') as ShanghaiNetwork
 const line = await loadLine(read('lines/cn-shanghai-1/line.json')), vehicle = toVehicleData(await loadVehicle(read('vehicles/sh-01a06.json')))
-const routes = createShanghaiRoutes(network), heights = createTrackHeights(network), frame = createTrackFrame(line)
+const routes = createShanghaiRoutes(network), heights = createTrackHeights(network, readRise('shanghai')), frame = createTrackFrame(line)
 const drive = createDrivePath(line, network, routes)
 /** 一条交路上，从哪里起连着 lengthM 都是这种结构 */
 function stretch(kind: string, lengthM: number): { readonly path: ExteriorPath; readonly m: number } {

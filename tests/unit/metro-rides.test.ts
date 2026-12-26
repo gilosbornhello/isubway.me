@@ -7,10 +7,12 @@ import { sidesOf, stationFormOf } from '../../src/line/metro-doors.ts'
 import { planTrip } from '../../src/line/metro-drive.ts'
 import { fleetOf, rulesOf, serviceOf } from '../../src/line/metro-fleet.ts'
 import { rideProblems, tripOf } from '../../src/line/metro-rides-check.ts'
-import { RIDES, RIDES_CONFIG, rideOf, type Ride, type RideSight } from '../../src/line/metro-rides.ts'
+import { rides, RIDES_CONFIG, rideOf, type Ride, type RideSight } from '../../src/line/metro-rides.ts'
 import { createCityMask } from '../../src/line/shanghai-mask.ts'
 import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import type { ShanghaiCity, ShanghaiCorridor, ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
+
+const RIDES = rides()
 
 // 首页 19 趟示范短程：每条线恰好一趟，站名、方向、停站和资料一致，说的特色在资料里查得到，真的能开完。
 const read = <T>(name: string): T => JSON.parse(readFileSync(new URL(`../../data/shanghai/${name}.json`, import.meta.url), 'utf8')) as T

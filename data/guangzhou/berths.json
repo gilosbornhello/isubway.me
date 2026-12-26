@@ -1,0 +1,46 @@
+{
+ "schema": "itrain.city-berths/1",
+ "note": "小交路折返时停在哪一股。线路关系给的全程走正线，这里逐条登记停另一股的，构建时把中线换过去再截。没有来源说明停哪一股的不登记，地图没画的股道不补。写法见 docs/07 和 data/shanghai/berths.md",
+ "sources": {
+  "zh-tiyu-xilu": {
+   "title": "体育西路站",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=96066151",
+   "date": "2026-12-11",
+   "accessed": "2026-12-26",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "caveat": "二手资料，不是运营方确认"
+  },
+  "en-tiyu-xilu": {
+   "title": "Tiyu Xilu station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1353054548",
+   "accessed": "2026-12-26",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "caveat": "二手资料，不是运营方确认"
+  },
+  "osm-tonghe-tiyu-xilu": {
+   "title": "OpenStreetMap 线路关系 21301937、21301938：同和和体育西路之间的小交路",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/relation/21301937",
+   "accessed": "2026-12-25",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors",
+   "level": "public",
+   "caveat": "两个关系分别写了渡线、中间股道和停靠点 5076905500，和条目的说法一致"
+  },
+  "gb-50157-turnout": {
+   "title": "GB 50157-2013《地铁设计规范》第 6.2 节条文说明：9 号道岔侧向 35 km/h",
+   "url": "https://gf.cabr-fire.com/m/article-11359.htm",
+   "accessed": "2026-12-25",
+   "licence": "只引用事实",
+   "level": "public",
+   "caveat": "条文转载页。是规范里的数，不是这几处道岔的实际限速"
+  }
+ },
+ "records": [
+  {"id": "line3-tiyu-xilu-arrive", "route": "3-tonghe-to-tiyu-xilu", "station": "体育西路", "track": "中间股道，5、6 号站台", "level": "public", "side": "both", "source": "zh-tiyu-xilu", "evidence": ["zh-tiyu-xilu", "en-tiyu-xilu", "osm-tonghe-tiyu-xilu"], "after": 5823280634, "before": null, "path": [{"way": 615862159, "from": 5823280634, "to": 5823281168}, {"way": 615862157, "from": 5823281168, "to": 5823281181}, {"way": 896169166, "from": 5823281181, "to": 5082912987}, {"way": 1553832265, "from": 5082912987, "to": 5076905500}, {"way": 724737480, "from": 5076905500, "to": 5082912989}], "turnout": {"kmh": 35, "source": "gb-50157-turnout", "note": "推定：道岔号数和实际限速没有资料，按 9 号道岔侧向 35 km/h。道岔在哪里照地图，也是推定；地图把渡线画成一条直线，限速照整条渡线写，比真的岔区长", "ways": [615862159]}, "note": "条目写中央路轨专供体育西路—机场北交路，机场北方向来的车终到时同时开两侧车门。同和来的短线走同一段线，地图关系画的也是这一股", "undoWhen": "3 号线支线拆成 10 号线、或运营方改了折返办法，条目和地图关系都改了以后"},
+  {"id": "line3-tiyu-xilu-depart", "route": "3-tiyu-xilu-to-tonghe", "station": "体育西路", "track": "中间股道，5、6 号站台", "level": "public", "side": "both", "source": "zh-tiyu-xilu", "evidence": ["zh-tiyu-xilu", "en-tiyu-xilu", "osm-tonghe-tiyu-xilu"], "after": null, "before": 5823281169, "path": [{"way": 724737480, "from": 5082912989, "to": 5076905500}, {"way": 1553832265, "from": 5076905500, "to": 5082912987}, {"way": 896169166, "from": 5082912987, "to": 5823281181}, {"way": 615862157, "from": 5823281181, "to": 5823281168}, {"way": 1553832261, "from": 5823281168, "to": 5823281169}], "turnout": {"kmh": 35, "source": "gb-50157-turnout", "note": "推定：道岔号数和实际限速没有资料，按 9 号道岔侧向 35 km/h。道岔在哪里照地图，也是推定；地图把渡线画成一条直线，限速照整条渡线写，比真的岔区长", "ways": [1553832261]}, "note": "条目写车到中央路轨后就地折返，成为往机场北方向的始发车，两侧都是站台、同时开关两侧车门。往同和的短线，地图关系画的也是这一股", "undoWhen": "3 号线支线拆成 10 号线、或运营方改了折返办法，条目和地图关系都改了以后"}
+ ]
+}

@@ -1,4 +1,5 @@
 import config from '../../data/shanghai/metro-rides.json'
+import { perCity } from './city-facts.ts'
 import type { ServiceId } from './metro-fleet.ts'
 
 // 首页上 19 条线各一趟的示范短程。首页要在读线网包之前就显示站名，所以这里只带这份小配置；
@@ -32,8 +33,9 @@ export interface Ride {
 }
 
 // JSON 里的字符串推不出字面量类型。内容由 rideProblems 逐项核对
-const raw = config as unknown as { readonly rides: readonly (Omit<Ride, 'line' | 'service'> & { readonly service?: ServiceId })[] }
-export const RIDES: readonly Ride[] = raw.rides.map(({ service, ...ride }) => ({ ...ride, line: ride.id, service: service ?? null }))
+interface RawConfig { readonly rides: readonly (Omit<Ride, 'line' | 'service'> & { readonly service?: ServiceId })[] }
+/** 这座城的全部短程，次序就是首页的次序 */
+export const rides = perCity('metro-rides', config, (raw): readonly Ride[] => (raw as RawConfig).rides.map(({ service, ...ride }) => ({ ...ride, line: ride.id, service: service ?? null })))
 
 /** 只认登记过的编号，一个字都不能差；别的一律 null */
-export const rideOf = (id: string | null): Ride | null => RIDES.find((ride) => ride.id === id) ?? null
+export const rideOf = (id: string | null): Ride | null => rides().find((ride) => ride.id === id) ?? null

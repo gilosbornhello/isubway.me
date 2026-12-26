@@ -1,0 +1,42 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "平日的行车间隔，秒，取自线路条目，写范围的取中间。hours 是早高峰起止、晚高峰起止，条目没有写钟点，推定。",
+  "sources": {
+    "wiki-brown": {
+      "title": "Brown Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390227937",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "棕线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-green": {
+      "title": "Green Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390228011",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "绿线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "unknown": {
+    "red": "线路条目没有写平日白天几分钟一趟。官方班次文件的许可只准用来帮乘客出行，没有用",
+    "blue": "线路条目没有写平日白天几分钟一趟。官方班次文件的许可只准用来帮乘客出行，没有用",
+    "orange": "线路条目没有写平日白天几分钟一趟。官方班次文件的许可只准用来帮乘客出行，没有用",
+    "purple": "线路条目没有写平日白天几分钟一趟。官方班次文件的许可只准用来帮乘客出行，没有用",
+    "yellow": "线路条目没有写平日白天几分钟一趟。官方班次文件的许可只准用来帮乘客出行，没有用",
+    "pink": "线路条目只写高峰 8 到 9 分钟、半夜以后 20 分钟，白天没有写"
+  },
+  "lines": {
+    "brown": {"hours": [6, 9, 16, 19], "level": "public", "kind": "average", "source": "wiki-brown", "date": "2026-12-25 看到的条目", "zones": [{"between": ["kimball", "washington-wells"], "am": 330, "flat": 450, "pm": 330, "other": 540}], "note": "高峰 3 到 8 分钟，中午 7 到 8 分钟，晚上 6 到 12 分钟。"},
+    "green": {"hours": [6, 9, 16, 19], "level": "public", "kind": "average", "source": "wiki-green", "date": "2026-12-25 看到的条目", "zones": [{"between": ["harlem-lake", "garfield-green"], "am": 1200, "flat": 1440, "pm": 1200, "other": null}, {"between": ["garfield-green", "ashland-63rd"], "am": 1200, "flat": 1440, "pm": 1200, "other": null}], "note": "只数开这个南端的车。加菲尔德以北两边合起来高峰 10 分钟、平时 12 分钟，按一半一半推。"},
+    "greenc": {"hours": [6, 9, 16, 19], "level": "public", "kind": "average", "source": "wiki-green", "date": "2026-12-25 看到的条目", "zones": [{"between": ["harlem-lake", "garfield-green"], "am": 1200, "flat": 1440, "pm": 1200, "other": null}, {"between": ["garfield-green", "cottage-grove"], "am": 1200, "flat": 1440, "pm": 1200, "other": null}], "note": "只数开这个南端的车。加菲尔德以北两边合起来高峰 10 分钟、平时 12 分钟，按一半一半推。"}
+  }
+}

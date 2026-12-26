@@ -8,6 +8,7 @@ import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import { createSampleLink } from '../../src/line/shanghai-sample.ts'
 import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { decodeGeo, type SourceFile } from '../../tools/shanghai-source.ts'
+import { rawAt } from './shanghai-berths.shared.ts'
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), 'utf8'))
 const net: ShanghaiNetwork = read('shanghai/network.json')
@@ -28,8 +29,10 @@ test('每条交路：同一里程的采样点与原始折线相差不超过 5 cm
     const raw = (relation?.ways ?? []).flatMap((id, k) => unpackLine(ways.get(id)?.line ?? []).slice(k === 0 ? 0 : 1)).map((p) => toLocal(decodeGeo(p)))
     let i = 1, along = 0
     // 原始折线与采样同向前进，逐段比对，不会把别处交叉的轨道当成最近点
-    for (let m = 0; m <= route.lengthM; m += 7) {
-      const { x, z } = geometry.poseAt(m)
+    for (let atM = 0; atM <= route.lengthM; atM += 7) {
+      const m = rawAt(route.id, atM)
+      if (m === null) continue // 换过股道的一段由 shanghai-berths.test.ts 对公开轨道核
+      const { x, z } = geometry.poseAt(atM)
       let a = raw[i - 1] ?? assert.fail(), b = raw[i] ?? assert.fail(), step = Math.hypot(b.x - a.x, b.y - a.y)
       while (along + step < m && i < raw.length - 1) {
         along += step; i++

@@ -1,0 +1,78 @@
+{
+  "schema": "itrain.city-limits/1",
+  "version": "0.1.0",
+  "note": "分段限速，由 tools/city-build.ts 从 network.json 的轨道走向按弯道半径推出，全部是推定，不是这条线的真实限速。算法和上海同一套，见 data/shanghai/metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，null 是没有弯道限制，取代表列车的车速上限。没有查到这条线的设计最小半径，所以没有兜底，地图折线粗的地方可能偏低。",
+  "sources": {
+    "bj-995": {
+      "title": "北京市地方标准 DB11/T 995-2025《城市轨道交通工程设计标准》第 4.3 节条文说明：曲线限速 V = ((h + h0)·R / 11.8)^½ = 3.9·R^½，h = 120 mm，h0 = 61 mm",
+      "publisher": "北京市规划和自然资源委员会",
+      "url": "https://ghzrzyw.beijing.gov.cn/biaozhunguanli/bz/szjgdjt/202002/P020250807363674527804.pdf",
+      "date": "2025-06-25",
+      "accessed": "2026-12-24",
+      "scope": "北京的标准，写的是设计时怎样由半径算限速，不是上海任何一段的限速。车速超过 100 km/h 的线它允许超高 150 mm，这里没有采用",
+      "licence": "标准文本，没有写开放许可，只引用公式",
+      "level": "public"
+    },
+    "gb-50157": {
+      "title": "GB 50157-2013《地铁设计规范》第 7.2.3 条：最大超高 120 mm，未被平衡超高不宜大于 61 mm",
+      "publisher": "条文转载页，非正式出版物",
+      "url": "https://m.tpy119.com/30-0-1974-1.html",
+      "date": "网页未注明",
+      "accessed": "2026-12-24",
+      "scope": "全国通用的设计上限，只见转载，待核正式文本。实际每条弯道设了多少超高未知",
+      "licence": "标准文本，没有写开放许可，只引用数值",
+      "level": "public"
+    },
+    "network": {
+      "title": "本城线网包：轨道走向",
+      "publisher": "OpenStreetMap contributors, ODbL 1.0",
+      "url": "data/changchun/network.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "地图折线，半径只能估计",
+      "licence": "ODbL 1.0",
+      "level": "public"
+    },
+    "fleets": {
+      "title": "本城车辆配置：代表列车的车速上限",
+      "publisher": "isubway.me",
+      "url": "data/changchun/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "全线最高速度，不是区间限速",
+      "licence": "本项目整理的事实",
+      "level": "inferred"
+    }
+  },
+  "method": {
+    "stepM": 10,
+    "windowM": 120,
+    "cantMm": 120,
+    "cantDeficiencyMm": 61,
+    "cantFactor": 11.8,
+    "roundKmh": 5,
+    "minLowM": 200,
+    "minHighM": 300,
+    "level": "inferred",
+    "source": "bj-995"
+  },
+  "network": "fae841545537d3bf187745d73bdca2d5c8b8826e48fa1afca521113df1e4a303",
+  "routes": {
+  "1-north-ring-road-to-hongzuizi": {"topKmh":80,"lengthM":19375.25,"rows":[[4290,80,null],[4590,55,204],[19375.25,80,null]]},
+  "1-hongzuizi-to-north-ring-road": {"topKmh":80,"lengthM":19376.7,"rows":[[14730,80,null],[15030,55,203],[19376.7,80,null]]},
+  "2-automobile-park-to-wukaihe-dajie": {"topKmh":80,"lengthM":35188.26,"rows":[[2330,80,null],[2540,70,348],[3020,80,null],[3230,65,301],[11860,80,null],[12070,70,359],[17490,80,null],[17700,65,279],[18300,80,null],[18510,70,320],[24670,80,null],[24880,75,368],[25820,80,null],[26030,70,346],[35188.26,80,null]]},
+  "2-wukaihe-dajie-to-automobile-park": {"topKmh":80,"lengthM":35210.17,"rows":[[9170,80,null],[9370,75,383],[10290,80,null],[10500,70,336],[16660,80,null],[16870,70,327],[17470,80,null],[17680,65,276],[23080,80,null],[23290,70,366],[31920,80,null],[32130,65,312],[32600,80,null],[32860,75,374],[35210.17,80,null]]},
+  "3-puppet-regime-palace-museum-to-changchun-movie-wonderland": {"topKmh":70,"lengthM":33778.02,"rows":[[250,50,191],[3090,70,null],[3300,55,223],[10730,70,null],[10930,55,207],[23310,70,null],[23520,60,267],[24120,70,null],[24390,65,295],[24590,60,249],[29210,70,null],[29610,65,296],[31140,70,null],[31630,65,291],[31840,60,245],[32820,70,null],[33030,65,286],[33778.02,70,null]]},
+  "3-changchun-movie-wonderland-to-puppet-regime-palace-museum": {"topKmh":70,"lengthM":33743.58,"rows":[[750,70,null],[960,65,291],[1920,70,null],[2130,60,240],[2440,70,null],[2650,65,297],[4360,70,null],[4560,65,301],[9180,70,null],[9380,60,254],[9590,65,296],[10230,70,null],[10440,60,272],[20050,70,null],[20250,65,317],[22810,70,null],[23020,55,206],[30440,70,null],[30640,55,224],[33510,70,null],[33743.58,50,189]]},
+  "4-changchun-railway-station-north-to-tianxin-road": {"topKmh":70,"lengthM":20123.41,"rows":[[1980,70,null],[2190,55,211],[4310,70,null],[4520,65,283],[5020,70,null],[5350,65,304],[5560,60,272],[20123.41,70,null]]},
+  "4-tianxin-road-to-changchun-railway-station-north": {"topKmh":70,"lengthM":20128.03,"rows":[[14570,70,null],[15010,65,281],[15600,70,null],[15810,65,283],[17900,70,null],[18100,55,216],[20128.03,70,null]]},
+  "5-dongdaqiao-bridge-to-zhuoyue-dajie": {"topKmh":80,"lengthM":18932.35,"rows":[[6460,80,null],[6720,70,335],[6920,65,313],[7310,80,null],[7800,65,278],[10240,80,null],[10640,65,287],[18932.35,80,null]]},
+  "5-zhuoyue-dajie-to-dongdaqiao-bridge": {"topKmh":80,"lengthM":18925.62,"rows":[[8280,80,null],[8690,65,279],[11120,80,null],[11570,65,280],[12020,80,null],[12470,65,296],[18925.62,80,null]]},
+  "6-shuangfeng-to-changchun-movie-wonderland": {"topKmh":80,"lengthM":30271.22,"rows":[[2930,80,null],[3210,45,156],[13620,80,null],[13900,40,117],[19760,80,null],[20010,45,158],[20730,80,null],[20930,75,375],[21420,80,null],[21760,70,346],[21970,60,259],[22960,80,null],[23210,35,100],[24590,80,null],[24830,35,91],[30080,80,null],[30271.22,75,369]]},
+  "6-changchun-movie-wonderland-to-shuangfeng": {"topKmh":80,"lengthM":30260.7,"rows":[[200,75,378],[5370,80,null],[5620,35,99],[6990,80,null],[7240,35,103],[8260,80,null],[8730,65,276],[9290,80,null],[9490,70,343],[10220,80,null],[10460,50,172],[16330,80,null],[16590,40,121],[27030,80,null],[27330,50,163],[30260.7,80,null]]},
+  "7-east-ring-road-to-automobile-park": {"topKmh":80,"lengthM":22364.81,"rows":[[2880,80,null],[3400,65,294],[14060,80,null],[14310,75,396],[14990,80,null],[15480,70,355],[22364.81,80,null]]},
+  "7-automobile-park-to-east-ring-road": {"topKmh":80,"lengthM":22391.86,"rows":[[6820,80,null],[7260,70,358],[7940,80,null],[8200,75,390],[18890,80,null],[19240,70,348],[19500,65,301],[22391.86,80,null]]},
+  "8-north-ring-road-to-guangtong-road": {"topKmh":80,"lengthM":13211.13,"rows":[[390,80,null],[680,45,161],[1030,60,265],[3400,80,null],[3770,65,276],[7340,80,null],[7840,75,371],[9760,80,null],[10050,45,148],[11500,80,null],[11820,65,301],[12810,80,null],[13010,70,365],[13211.13,80,null]]},
+  "8-guangtong-road-to-north-ring-road": {"topKmh":80,"lengthM":13146.7,"rows":[[1320,80,null],[1630,65,296],[3150,80,null],[3440,45,150],[5300,80,null],[5800,70,343],[9430,80,null],[9790,65,282],[12120,80,null],[12510,60,268],[12790,45,158],[13146.7,80,null]]}
+  }
+}

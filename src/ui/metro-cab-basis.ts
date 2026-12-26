@@ -1,4 +1,4 @@
-import { cabLookOf, cabSourceOf, frontLookOf, levelName, lineCabOf, wayOf, type CabFact, type Train } from '../line/metro-cabs.ts'
+import { cabLookOf, cabSourceOf, frontLookOf, levelName, lineCabOf, wayOf, wayTitle, type CabFact, type Train } from '../line/metro-cabs.ts'
 import { button, el, openDialog } from './start.ts'
 import { autoText } from './text.metro-auto.zh.ts'
 
@@ -14,7 +14,7 @@ export function openCabBasis(root: HTMLElement, lineName: string, line: string, 
     el('li', '', el('strong', '', autoText.rows[name]), el('span', 'metro-fact', value), el('span', `metro-level is-${level === 'official' || level === 'secondary' ? 'public' : level}`, levelName(level)), el('span', 'metro-fact-note', autoText.cite([more, note ?? ''].filter(Boolean).join('。'), sources.map(numberOf))))
   const plain = (name: RowName, fact: CabFact<string | number>): HTMLElement => row(name, fact, autoText.value(name, fact.value))
   const rows = [
-    row('way', own.way, `${way.name} ${own.way.value}`), ...(own.later ? [plain('later', own.later)] : []), plain('signal', own.signal), plain('topKmh', own.topKmh),
+    row('way', own.way, wayTitle(own.way.value)), ...(own.later ? [plain('later', own.later)] : []), plain('signal', own.signal), plain('topKmh', own.topKmh),
     row('cab', own.cab, cab.name, cab.note), row('cab', cab.look, cab.look.value), row('front', own.front, front.name), row('front', front.look, front.look.value),
     row('steps', way.steps, autoText.steps(way.steps.value)), ...(way.manual ? [plain('manual', way.manual)] : []),
   ]

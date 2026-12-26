@@ -3,9 +3,11 @@ import { test } from 'node:test'
 import { InstancedMesh, Matrix4, Mesh, Vector3 } from 'three'
 import { doorOf, type DoorSide } from '../../src/line/metro-doors.ts'
 import { fleetOf, shapeOf } from '../../src/line/metro-fleet.ts'
+import { EYE_BEHIND_FRONT_M } from '../../src/world/camera.ts'
 import { createCityUniforms } from '../../src/world/city-material.ts'
+import { BOARD, boardMarksOf } from '../../src/world/exterior-path.ts'
 import { createExterior, createRoutePath, type Exterior, type ExteriorPath } from '../../src/world/exterior.ts'
-import { berthAt, heights, IN, pointsOf, routes, sided, sidesIn, wantedAt, yellowOf } from './metro-platforms.shared.ts'
+import { berthAt, heights, IN, network, pointsOf, routes, sided, sidesIn, wantedAt, yellowOf } from './metro-platforms.shared.ts'
 
 // 三维站台按侧画：开门的一侧才有站台、站牌、黄线和会动的门；没有资料的照旧两侧都画。
 const OUT = { grown: 1, lidM: 1.05, isAlone: true } as const
@@ -68,4 +70,13 @@ test('全网漫游不给侧：站台照旧两侧都有，也没有多出来的�
   assert.equal(exterior.group.children.some(({ name }) => name === 'doors-right'), false)
   assert.deepEqual([sidesIn(yellowOf(way)), sidesIn(boards)], ['left,right', 'left,right'])
   exterior.dispose()
+})
+
+test('停稳时坐在车头看前面那块站牌，最短的车也看得全：最外边离正前方不超过 30 度，再偏就被左边的窗柱挡住', () => {
+  for (const { id, line } of network.routes) {
+    if (!network.lines.some((own) => own.id === line)) continue // 磁浮只有资料
+    const ahead = Math.max(...boardMarksOf(sided(id))), outerM = BOARD.lateral + BOARD.halfM
+    const awayDeg = Math.atan2(outerM, ahead + EYE_BEHIND_FRONT_M) * 180 / Math.PI
+    assert.ok(awayDeg <= 30, `${id} 的站牌最外边偏了 ${awayDeg.toFixed(1)} 度`)
+  }
 })

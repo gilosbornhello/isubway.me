@@ -1,0 +1,74 @@
+{
+  "schema": "itrain.city-limits/1",
+  "version": "0.1.0",
+  "note": "分段限速，由 tools/city-build.ts 从 network.json 的轨道走向按弯道半径推出，全部是推定，不是这条线的真实限速。算法和上海同一套，见 data/shanghai/metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，null 是没有弯道限制，取代表列车的车速上限。没有查到这条线的设计最小半径，所以没有兜底，地图折线粗的地方可能偏低。超高和系数借新加坡陆路交通管理局 2010 年的设计标准，取绝对上限。台北各线实际设了多少没有查到。",
+  "sources": {
+    "lta-cdc": {
+      "title": "Civil Design Criteria for Road and Rail Transit Systems E/GD/09/106/A1",
+      "publisher": "Land Transport Authority（新加坡）",
+      "url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/civil_standards/pdf/DC_EGD09106A1_Overall.pdf",
+      "date": "2010-02",
+      "accessed": "2026-12-25",
+      "scope": "新加坡的线路设计标准，借来推台北的弯道",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public"
+    },
+    "network": {
+      "title": "本城线网包：轨道走向",
+      "publisher": "OpenStreetMap contributors, ODbL 1.0",
+      "url": "data/taipei/network.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "地图折线，半径只能估计",
+      "licence": "ODbL 1.0",
+      "level": "public"
+    },
+    "fleets": {
+      "title": "本城车辆配置：代表列车的车速上限",
+      "publisher": "isubway.me",
+      "url": "data/taipei/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "全线最高速度，不是区间限速",
+      "licence": "本项目整理的事实",
+      "level": "inferred"
+    }
+  },
+  "method": {
+    "stepM": 10,
+    "windowM": 120,
+    "cantMm": 150,
+    "cantDeficiencyMm": 110,
+    "cantFactor": 11.82,
+    "roundKmh": 5,
+    "minLowM": 200,
+    "minHighM": 300,
+    "level": "inferred",
+    "source": "lta-cdc"
+  },
+  "network": "6009637db4aef4ff947bb8beffc451fc825670ac2a71f447f9999d9f6e18c204",
+  "routes": {
+  "r-guangci-fengtian-temple-to-tamsui": {"topKmh":80,"lengthM":29594.86,"rows":[[340,80,null],[540,75,280],[5880,80,null],[6820,65,197],[23640,80,null],[23890,75,270],[29594.86,80,null]]},
+  "r-tamsui-to-guangci-fengtian-temple": {"topKmh":80,"lengthM":29628.04,"rows":[[5640,80,null],[5840,75,277],[22810,80,null],[23750,65,199],[29080,80,null],[29290,75,266],[29628.04,80,null]]},
+  "rx-beitou-to-xinbeitou": {"topKmh":25,"lengthM":1196.75,"rows":[[1196.75,25,null]]},
+  "rx-xinbeitou-to-beitou": {"topKmh":25,"lengthM":1207.49,"rows":[[1207.49,25,null]]},
+  "g-xindian-to-songshan": {"topKmh":80,"lengthM":19452.69,"rows":[[9540,80,null],[9740,70,232],[10290,80,null],[10490,65,208],[11950,80,null],[12420,70,240],[12630,65,220],[18080,80,null],[18450,75,268],[19452.69,80,null]]},
+  "g-songshan-to-xindian": {"topKmh":80,"lengthM":19468.9,"rows":[[920,80,null],[1120,70,240],[6760,80,null],[6970,65,219],[7270,80,null],[7480,70,242],[8930,80,null],[9140,65,216],[9720,80,null],[9930,70,224],[19468.9,80,null]]},
+  "gx-qizhang-to-xiaobitan": {"topKmh":65,"lengthM":1874.91,"rows":[[1874.91,65,null]]},
+  "gx-xiaobitan-to-qizhang": {"topKmh":65,"lengthM":1887,"rows":[[1887,65,null]]},
+  "o-nanshijiao-to-huilong": {"topKmh":80,"lengthM":24598.73,"rows":[[420,80,null],[690,65,216],[4670,80,null],[4890,70,244],[5480,80,null],[5690,65,210],[6160,80,null],[6560,65,207],[7140,80,null],[7440,65,208],[10290,80,null],[10590,65,199],[13330,80,null],[13530,75,280],[15790,80,null],[15990,75,275],[19080,80,null],[19290,75,287],[23130,80,null],[23620,70,226],[24598.73,80,null]]},
+  "o-huilong-to-nanshijiao": {"topKmh":80,"lengthM":24601.82,"rows":[[940,80,null],[1300,70,250],[1500,65,218],[5330,80,null],[5530,75,285],[8650,80,null],[8850,70,226],[10030,80,null],[10230,70,254],[11120,80,null],[11320,75,281],[14080,80,null],[14350,70,226],[17150,80,null],[17440,65,206],[18040,80,null],[18430,65,199],[18880,80,null],[19090,65,210],[19630,80,null],[19870,70,255],[20760,80,null],[20960,70,255],[23890,80,null],[24120,65,204],[24601.82,80,null]]},
+  "ol-nanshijiao-to-luzhou": {"topKmh":80,"lengthM":19326.85,"rows":[[420,80,null],[690,65,216],[4670,80,null],[4890,70,244],[5480,80,null],[5690,65,210],[6160,80,null],[6560,65,207],[7140,80,null],[7440,65,208],[10290,80,null],[10590,65,199],[13290,80,null],[13500,75,262],[16670,80,null],[16870,50,130],[18910,80,null],[19120,60,172],[19326.85,80,null]]},
+  "ol-luzhou-to-nanshijiao": {"topKmh":80,"lengthM":19293.08,"rows":[[400,60,186],[2170,80,null],[2420,75,284],[2630,50,132],[5840,80,null],[6040,75,260],[8770,80,null],[9040,70,226],[11840,80,null],[12130,65,206],[12730,80,null],[13120,65,198],[13570,80,null],[13780,65,209],[14320,80,null],[14560,70,256],[15460,80,null],[15660,70,256],[18590,80,null],[18810,65,205],[19293.08,80,null]]},
+  "bl-dingpu-to-taipei-nangang-exhibition-center": {"topKmh":80,"lengthM":26774.53,"rows":[[5090,80,null],[5290,65,194],[15150,80,null],[15440,65,206],[26774.53,80,null]]},
+  "bl-taipei-nangang-exhibition-center-to-dingpu": {"topKmh":80,"lengthM":26745.09,"rows":[[11350,80,null],[11620,65,207],[18310,80,null],[18520,75,285],[21430,80,null],[21630,70,224],[26745.09,80,null]]},
+  "br-taipei-zoo-to-taipei-nangang-exhibition-center": {"topKmh":70,"lengthM":25737.78,"rows":[[620,70,null],[820,65,207],[2460,70,null],[2660,55,163],[3070,65,202],[3590,60,168],[6010,70,null],[6220,60,180],[6890,70,null],[7110,40,89],[11500,70,null],[11730,35,65],[12180,70,null],[12630,65,205],[12890,50,137],[13890,70,null],[14090,55,155],[14610,70,null],[14880,55,144],[16490,70,null],[16860,60,188],[21800,70,null],[22010,65,211],[22860,70,null],[23090,40,92],[23630,70,null],[24200,65,207],[25050,70,null],[25530,55,149],[25737.78,45,93]]},
+  "br-taipei-nangang-exhibition-center-to-taipei-zoo": {"topKmh":70,"lengthM":25237.5,"rows":[[220,40,92],[650,55,151],[1450,70,null],[2080,65,202],[2580,70,null],[2800,40,90],[3710,70,null],[3910,65,214],[8860,70,null],[9160,60,187],[10870,70,null],[11130,55,148],[11630,70,null],[11830,55,152],[12840,70,null],[13080,55,139],[13520,65,201],[13930,70,null],[14160,35,67],[18540,70,null],[18760,40,90],[19480,70,null],[19690,60,178],[20620,70,null],[20830,65,221],[22060,70,null],[22560,60,169],[23020,65,204],[23220,60,166],[24890,70,null],[25237.5,65,204]]},
+  "r-guangci-fengtian-temple-to-beitou": {"topKmh":80,"lengthM":19731.04,"rows":[[340,80,null],[540,75,280],[5880,80,null],[6820,65,197],[19731.04,80,null]]},
+  "r-beitou-to-guangci-fengtian-temple": {"topKmh":80,"lengthM":19786.24,"rows":[[12970,80,null],[13910,65,199],[19240,80,null],[19450,75,266],[19786.24,80,null]]},
+  "g-taipower-building-to-songshan": {"topKmh":80,"lengthM":11758.13,"rows":[[2100,80,null],[2300,70,232],[2850,80,null],[3050,65,208],[4510,80,null],[4980,70,240],[5190,65,220],[10640,80,null],[11010,75,268],[11758.13,80,null]]},
+  "g-songshan-to-taipower-building": {"topKmh":80,"lengthM":11838.96,"rows":[[670,80,null],[870,70,239],[6510,80,null],[6710,65,220],[7020,80,null],[7230,70,244],[8670,80,null],[8880,65,218],[9470,80,null],[9670,70,224],[11838.96,80,null]]},
+  "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center": {"topKmh":80,"lengthM":21006.16,"rows":[[9380,80,null],[9670,65,206],[21006.16,80,null]]},
+  "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital": {"topKmh":80,"lengthM":20985.57,"rows":[[11350,80,null],[11620,65,207],[18310,80,null],[18520,75,285],[20985.57,80,null]]}
+  }
+}

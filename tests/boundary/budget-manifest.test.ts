@@ -62,3 +62,14 @@ test('清单里没有的脚本按首次计；清单没有入口或缺块就失�
   assert.equal(broken.status, 1)
   assert.match(broken.output, /缺少 _gone\.js/)
 })
+
+test('多一座城：它的入口和资料都是点开才载入，首次一个字节不多', () => {
+  const files = { 'a/index.js': randomBytes(100_000), 'a/shared.js': randomBytes(100_000), 'a/cab.js': randomBytes(300_000) }
+  const city = { 'assets/shenzhen.js': randomBytes(2_000), 'assets/city/shenzhen/network.json': randomBytes(90_000) }
+  const manifest = { ...MANIFEST, 'index.html': { ...MANIFEST['index.html'], dynamicImports: ['src/cab.ts', 'src/line/cities/shenzhen.ts'] }, 'src/line/cities/shenzhen.ts': { file: 'assets/shenzhen.js', isDynamicEntry: true, imports: ['_shared.js'] } }
+  const { status, output } = runBudget({ ...files, ...city }, manifest)
+  assert.equal(status, 0, output)
+  assert.match(output, /首次脚本 200\.\d \/ 350 KB/)
+  assert.match(output, /按需脚本 302\.\d KB，全部脚本合计 502\.\d \/ 700 KB/)
+  assert.match(output, /城市 shenzhen 90\.\d \/ 5500 KB/)
+})

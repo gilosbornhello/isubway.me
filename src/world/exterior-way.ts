@@ -1,12 +1,20 @@
 import type { Mesh, Material } from 'three'
-import { BOARD, boardHeightOf, boardMarksOf, isTrough, PLATFORM_TOP, platformSides, reachOf, slotOf, TROUGH, troughWallM, type ExteriorPath } from './exterior-path.ts'
+import { BESIDE_LANE, LANE } from '../line/pier-plan.ts'
+import { BOARD, boardHeightOf, boardMarksOf, isTrough, PLATFORM_TOP, platformSides, pairOffsetM, pastBesides, reachOf, slotFrameOf, slotOf, TROUGH, troughSidesM, troughWallM, type ExteriorPath } from './exterior-path.ts'
 import { drawStation, WIDE } from './exterior-station.ts'
 import { ticks, without, type Range, type Section } from './frame.ts'
+import { DECKS_MEET_M, type Beside, type Besides } from './rail-beside.ts'
+import { ISLAND_M, mateEdgeM, type Mate } from './rail-mate.ts'
 import { CENTRE_HEIGHT_M, finish, INNER_RADIUS_M, type Finish } from './materials.ts'
-import { drawSupply } from './power-draw.ts'
+import { drawSupply, platformAt, thirdRailSpans } from './power-draw.ts'
+import { drawRailBed } from './rail-bed.ts'
+import { drawViaduct, PIER_EVERY_M } from './rail-bridge.ts'
+import { drawLimitSigns } from './rail-signs.ts'
+import { drawTunnelFittings } from './rail-tunnel.ts'
+import { banded, railFinish, remembered, type RailView, lay } from './rail-view.ts'
 import { TUNNEL_LAMPS } from './ride-light.ts'
 import { hallOf } from './station-hall.ts'
-import { boundsOf, createSurfaceMesh, drawCap, loft, rectangle, type Pen, type Shape } from './track-mesh.ts'
+import { boundsOf, createSurfaceMesh, drawCap, rectangle, type Pen, type Shape } from './track-mesh.ts'
 
 // 列车附近的线路：地下是剖开的土层和半圈隧道，高架是桥面、栏板和桥墩，地面是路基。
 // 高度全部是示意；示意站台只标出停在哪里，不代表真实站台在哪一侧、多长。
@@ -14,28 +22,35 @@ import { boundsOf, createSurfaceMesh, drawCap, loft, rectangle, type Pen, type S
 /** 着色器按它分画法，借用漆面里用不到的金属度那一格：plain 平常的面，lining 管片，room 站厅里的物件，wall 站厅的墙和顶 */
 export const WAY_KIND = { plain: 0, lining: 1, room: 2, wall: 3 } as const
 const LOOK = {
-  tube: finish(0xb9bebc, 0.7, WAY_KIND.lining), lamp: finish(0xfff3d6, 0.5, WAY_KIND.lining, 1), tray: finish(0x3b4346, 0.7),
+  tube: finish(0xb9bebc, 0.7, WAY_KIND.lining), lamp: finish(0xfff3d6, 0.5, WAY_KIND.lining, 1),
   wall: finish(0xd3d6d1, 0.6, WAY_KIND.wall), dado: finish(0x56666b, 0.6, WAY_KIND.wall), ceiling: finish(0x8d9594, 0.8, WAY_KIND.wall), pit: finish(0x5b6160, 0.9, WAY_KIND.room), end: finish(0xb4b9b5, 0.7, WAY_KIND.room),
   strip: finish(0xfffaf0, 0.5, WAY_KIND.room, 1), board: finish(0x20292c, 0.6, WAY_KIND.room),
-  crust: finish(0x9aa2a3, 0.9), soil: finish(0x9c8f7e, 0.95), clay: finish(0x857868, 0.95), deep: finish(0x6e6459, 0.95), bench: finish(0x7d7266, 0.95), lining: finish(0xc2c7c6, 0.7),
-  deck: finish(0xccd1d0, 0.7), parapet: finish(0xdde1df, 0.7), pier: finish(0xb9bfbe, 0.8), ballast: finish(0x858a88, 0.95), sleeper: finish(0xb5b9b6, 0.9), rail: finish(0xe9eef0, 0.3), web: finish(0x5c5650, 0.8),
-  platform: finish(0xc6ccca, 0.8), shaded: finish(0xa4aaaa, 0.8), edge: finish(0xe8b83c, 0.6), canopy: finish(0xc3cbcd, 0.7),
+  crust: finish(0x9aa2a3, 0.9), soil: railFinish(0xa8906c, 0.95, 'soil'), clay: railFinish(0x99886e, 0.95, 'soil'), deep: railFinish(0x847b69, 0.95, 'soil'), bench: railFinish(0x8f8371, 0.95, 'soil'),
+  coping: railFinish(0xcfd3cf, 0.75, 'cast'), lagging: railFinish(0xa9aba5, 0.95, 'lagging'), ledge: finish(0xa2947a, 0.95), pile: finish(0x5f6f78, 0.6), waler: finish(0x7b8b92, 0.55), grout: finish(0xb7a98d, 0.9), ring: railFinish(0xd2d6d4, 0.7, 'lid'), lining: finish(0xc2c7c6, 0.7),
+  deck: finish(0xccd1d0, 0.7), parapet: finish(0xdde1df, 0.7), pier: finish(0xb9bfbe, 0.8), ballast: finish(0x858a88, 0.95), gravel: railFinish(0x8a857c, 0.95, 'ballast'),
+  platform: railFinish(0xc6ccca, 0.8, 'tile'), shaded: railFinish(0xa4aaaa, 0.8, 'tile'), tactile: railFinish(0xd9b04a, 0.7, 'tactile'), lip: railFinish(0x868d8c, 0.7, 'lid'), nose: finish(0xdfe3e1, 0.5), verge: railFinish(0x8d9a78, 0.95, 'cast'), lid: railFinish(0xb4b9b5, 0.85, 'lid'), edge: finish(0xe8b83c, 0.6), canopy: finish(0xc3cbcd, 0.7),
   pad: finish(0xb4b8b4, 0.85), beam: finish(0x59666c, 0.5),
 } as const
 const LINING_M = 0.32
 const OUTER_M = INNER_RADIUS_M + LINING_M
+/** 管片外面注浆填的一圈 */
+const GROUT_M = 0.18
+/** 剖口：压顶多宽，支护做到多深，平台半宽，桩距，细节画多远 */
+const CUT = { copingM: 0.4, stageM: 3.4, ledgeM: 0.45, pileM: 4.8, fine: { behindM: 110, aheadM: 80 } } as const
 /** 管片内沿稍稍探进去，盖住折线和圆弧之间的缝 */
 const LIP_M = INNER_RADIUS_M - 0.1
 /** 剖口的底，在隧道底和站台下轨道以下 */
 const FLOOR_M = -2.4
 const STEP_M = 6
-const PIER_EVERY_M = 30
+/** 离车头这么远以外，弯道上 12 m 一段也看不出折角 */
+const COARSE = { stepM: 12, behindM: 30, aheadM: 90 } as const
 /** 示意站台：两侧都画，长度取列车长。站棚两头让开这么多，长车照原样，短车按比例 */
 const PLATFORM = { ...PLATFORM_TOP, farM: 5.6, openAheadM: 48, openBehindM: 20 } as const
 /** 胶轮车的走行带和导向梁，尺寸是示意 */
 const GUIDEWAY = { padFromM: 0.82, padToM: 1.42, beamHalfM: 0.14, beamTopM: 0.1 } as const
 /** 地下的示意站厅：一个方盒子，两头接隧道 */
 const ROOM = { halfM: 5.75, topM: 4.6, floorM: -0.5, dadoM: 2.35, bandM: 0.35 } as const
+const ROOM_END = { leftM: -ROOM.halfM, rightM: ROOM.halfM, topM: ROOM.topM, holes: [0] } as const
 /** 没有站台的一侧，墙立在隧道口的边上 */
 const BLIND_M = INNER_RADIUS_M + 0.05
 /** 隧道灯带：两侧各一条，沿线每隔这么远亮一段 */
@@ -44,26 +59,71 @@ export { BOARD, boardMarksOf } from './exterior-path.ts'
 /** 引道的挡墙高出路面多少 */
 const KERB_M = 0.9
 export const WAY_QUADS = 12_000
-const inRoom = (face: Finish): Finish => ({ ...face, metalness: WAY_KIND.room })
+/** 画对向轨道时另外备这么多块 */
+export const MATE_QUADS = 3000
+/** 站里其余的股道，最多四股露在画面里 */
+export const BESIDE_QUADS = 6000
+/** 对向轨道离得比这远，只画它的大样子 */
+const MATE_FINE_M = 14
+/** 坐在车里，洞口往里这么长一段看得见对面的洞 */
+const MOUTH_M = 48
+/** 什么都不画细的看法 */
+const FAR_VIEW: RailView = { atM: -1e8, isCab: false }
+const inRoom = (face: Finish): Finish => ({ ...face, metalness: WAY_KIND.room + face.metalness })
 /** 每帧都要用，先算好 */
-const ROOM_LOOK = { ballast: inRoom(LOOK.ballast), sleeper: inRoom(LOOK.sleeper), rail: inRoom(LOOK.rail), web: inRoom(LOOK.web), platform: inRoom(LOOK.platform), edge: inRoom(LOOK.edge) } as const
+const ROOM_LOOK = { platform: inRoom(LOOK.platform), edge: inRoom(LOOK.edge), tactile: inRoom(LOOK.tactile), lip: inRoom(LOOK.lip), nose: inRoom(LOOK.nose) } as const
+
+/** 对向轨道自己的线：里程和朝向跟本线一样，支柱立在外侧，站台在本线站台的对面 */
+function matePathOf(path: ExteriorPath, mate: Mate): ExteriorPath {
+  const { stopsM, lapM } = path, { frame } = mate, swap = { left: 'right', right: 'left', both: 'both' } as const
+  const isFree = (m: number): boolean => {
+    if (mate.offsetAt(m) === null || path.carries?.(frame.at(m))) return false
+    const index = platformAt(path, m, 1)
+    if (index === null) return true
+    const own = stopsM[index] ?? 0, stopM = lapM === undefined ? own : own + Math.round((m - own) / lapM) * lapM
+    return mate.stopAt(index, stopM)?.kind !== 'across' && !isTrough(path, m)
+  }, sideAt = (m: number): -1 | 1 => ((mate.offsetAt(m) ?? -1) < 0 ? -1 : 1), { besides } = path
+  return {
+    frame, groundY: path.groundY, halls: [], stopsM, drawn: null, ...(lapM !== undefined && { lapM }), ...(path.berth && { berth: path.berth }), ...(path.supply && { supply: path.supply }), ...(path.carries && { carries: path.carries }),
+    ...(path.looks && { looks: path.looks.map(({ side }) => ({ side: side && swap[side] })) }), masts: { sideAt, isFree: besides ? (m) => isFree(m) && besides.isFree(m, mate.offsetAt(m) ?? 0, sideAt(m)) : isFree },
+  }
+}
+/** 站里没有车走的一股：支柱立在离本线远的一侧；第三轨立在站台对面，道岔里挨着别的钢轨的一截不立 */
+function besidePathOf(path: ExteriorPath, besides: Besides, { frame, offsetAt, fromM, toM, stopM }: Beside): { readonly path: ExteriorPath; readonly supplied: ExteriorPath } {
+  const at = (m: number) => offsetAt(m) ?? 0, middleM = (fromM + toM) / 2, outer = at(middleM) < 0 ? -1 : 1, gapTo = (side: -1 | 1) => besides.gapM(middleM, at(middleM), side, true)
+  // 夹在两股中间的，离得宽的那边是站台；都不宽，站台就在外侧
+  const inner = outer === 1 ? -1 : 1, platform = gapTo(inner) > 8 && gapTo(inner) < ISLAND_M ? inner : outer
+  const isClear = (m: number) => Math.min(besides.gapM(m, at(m), -1, true), besides.gapM(m, at(m), 1, true)) > 3.6
+  let clearFromM = fromM, clearToM = toM
+  while (clearFromM < clearToM && !isClear(clearFromM)) clearFromM += 3
+  while (clearToM > clearFromM && !isClear(clearToM)) clearToM -= 3
+  const own: ExteriorPath = {
+    frame, groundY: path.groundY, halls: [], stopsM: [stopM], looks: [{ side: platform < 0 ? 'left' : 'right' }], drawn: null, ...(path.berth && { berth: path.berth }), ...(path.supply && { supply: path.supply }), ...(path.carries && { carries: path.carries }), ...(path.piers && { piers: path.piers }),
+    masts: { sideAt: () => outer, isFree: (m) => m > fromM && m < toM && besides.hasPier(m, at(m)) && besides.isFree(m, at(m), outer) && !(platform === outer && platformAt(path, m, 1) !== null) },
+  }
+  return { path: own, supplied: { ...own, frame: { ...frame, fromM: clearFromM, toM: clearToM } } }
+}
 
 type Zone = 'cut' | 'trough' | 'bridge' | 'level'
+type Bond = 'none' | 'apart' | 'shared'
 const zoneOf = (depthM: number): Zone => (depthM > 1.2 ? 'cut' : depthM < -2.2 ? 'bridge' : 'level')
 
 export interface ExteriorWay {
   readonly mesh: Mesh
-  /** lidM 是隧道从轨面以上多高切开 */
-  update(range: Range, origin: Section, lidM: number, isAlone?: boolean): void
+  /** lidM 是隧道从轨面以上多高切开。view 说车头在哪，近处画细、远处化简；不给就处处画细 */
+  update(range: Range, origin: Section, lidM: number, isAlone?: boolean, view?: RailView): void
   dispose(): void
 }
 
-export function createExteriorWay(path: ExteriorPath, material: Material): ExteriorWay {
-  const { frame, groundY, drawn, halls, stopsM } = path
-  const surface = createSurfaceMesh(WAY_QUADS, material)
+export function createExteriorWay(given: ExteriorPath, material: Material): ExteriorWay {
+  const frame = remembered(given.frame), path: ExteriorPath = { ...given, frame }, cutFrame = slotFrameOf(given), { groundY, drawn, halls, stopsM } = path
+  let view: RailView | undefined
+  const surface = createSurfaceMesh(WAY_QUADS + (given.mate ? MATE_QUADS : 0) + (given.besides ? BESIDE_QUADS : 0), material)
   const depthAt = (m: number) => groundY - frame.at(m).y
-  const reach = reachOf(path), marksM = boardMarksOf(path), lengthM = path.berth?.lengthM ?? Infinity
+  const reach = reachOf(path), mated = given.mate ? { ...matePathOf(path, given.mate), ...(given.piers && { piers: given.piers }) } : null, { besides } = path, idle = besides?.list.map((beside) => ({ beside, ...besidePathOf(path, besides, beside) })) ?? [], marksM = boardMarksOf(path), lengthM = path.berth?.lengthM ?? Infinity
   const openAheadM = Math.min(PLATFORM.openAheadM, lengthM * 0.26), openBehindM = Math.min(PLATFORM.openBehindM, lengthM * 0.11)
+  /** 有自己桥资料的城：这一次画过的几排柱子 */
+  const bents = new Set<object>()
   let isAll = false
   const isDrawn = (m: number) => !isAll && drawn !== null && m >= drawn.fromM && m <= drawn.toM
   const zoneAt = (m: number): Zone => (isTrough(path, m) ? 'trough' : zoneOf(depthAt(m)))
@@ -76,60 +136,206 @@ export function createExteriorWay(path: ExteriorPath, material: Material): Exter
   const dressed = (index: number, stopM: number) => { const hall = path.looks?.[index]?.design ? hallOf(path, index, stopM) : null; return hall?.isNarrow ? null : hall }
   const dressedIn = (range: Range) => platformsIn(range).flatMap(({ index, stopM }) => dressed(index, stopM) ?? [])
 
+  /** 对向轨道在 m 处怎么画：共用一座桥、一对挡墙；各走各的；没有、太远 */
+  const bondAt = (m: number): Bond => (!given.mate || given.mate.offsetAt(m) === null ? 'none' : zoneAt(m) === 'cut' ? (pairOffsetM(path, m) === null ? 'none' : 'apart') : given.mate.isShared(m) ? 'shared' : 'apart')
+  const offsetAt = (m: number): number => given.mate?.offsetAt(m) ?? 0
   /** 按结构分段，每段里画法不变 */
-  function split({ fromM, toM }: Range, rooms: readonly Range[]): { readonly part: Range; readonly zone: Zone; readonly isOwn: boolean; readonly isHall: boolean; readonly isRoom: boolean; readonly wallM: number }[] {
+  function split({ fromM, toM }: Range, rooms: readonly Range[]): { readonly part: Range; readonly zone: Zone; readonly isOwn: boolean; readonly isHall: boolean; readonly isRoom: boolean; readonly wallM: number; readonly bond: Bond }[] {
     const marks = [fromM, ...ticks({ fromM, toM }, STEP_M), toM, ...rooms.flatMap((r) => [r.fromM, r.toM]), ...halls.flatMap((h) => [h.fromM, h.toM]), ...(drawn ? [drawn.fromM, drawn.toM] : [])].filter((m) => m >= fromM && m <= toM).sort((a, b) => a - b)
-    const out: { part: Range; zone: Zone; isOwn: boolean; isHall: boolean; isRoom: boolean; wallM: number }[] = []
+    const out: { part: Range; zone: Zone; isOwn: boolean; isHall: boolean; isRoom: boolean; wallM: number; bond: Bond }[] = []
     marks.forEach((to, i) => {
       const from = marks[i - 1]
       if (from === undefined || to - from < 1e-6) return
       const middle = (from + to) / 2, zone = zoneAt(middle), isRoom = zone === 'cut' && rooms.some((r) => middle > r.fromM && middle < r.toM)
-      const next = { zone, isOwn: !isDrawn(middle), isHall: inHall(middle), isRoom, wallM: zone === 'trough' ? troughWallM(path, middle) : 0 }, last = out.at(-1)
-      if (last && last.zone === next.zone && last.wallM === next.wallM && last.isOwn === next.isOwn && last.isHall === next.isHall && last.isRoom === isRoom) last.part = { fromM: last.part.fromM, toM: to }
+      const next = { zone, isOwn: !isDrawn(middle), isHall: inHall(middle), isRoom, wallM: zone === 'trough' ? troughWallM(path, middle) : 0, bond: isRoom ? 'none' as const : bondAt(middle) }, last = out.at(-1)
+      if (last && last.zone === next.zone && last.bond === next.bond && last.wallM === next.wallM && last.isOwn === next.isOwn && last.isHall === next.isHall && last.isRoom === isRoom) last.part = { fromM: last.part.fromM, toM: to }
       else out.push({ part: { fromM: from, toM: to }, ...next })
     })
     return out
   }
 
-  /** 剖开的土：两面侧壁分层，隧道外面是一级平台。shut 是两头封口 */
-  function drawCut(pen: Pen, part: Range, isHall: boolean, isRoom: boolean, lidM: number, whole: Range): void {
+  /**
+   * 剖开的土：坑沿一圈压顶，上半截是喷浆的支护，隔一段一根桩、两道横梁；中间一级平台，下面是一层层的土，再往下是管片外面的注浆层。
+   * 支护的做法和土层都是示意，逐处的地质没有资料。shut 是两头封口
+   */
+  function drawCut(pen: Pen, part: Range, isHall: boolean, isRoom: boolean, lidM: number, whole: Range, isPaired: boolean): void {
     // 站厅和区间的坡面在同一条斜线上，区间只是早一点截断，两段接头才不漏缝；上沿压在路面底下一点
     const slot = (m: number) => {
       const { leftM, rightM, footLeftM, footRightM } = slotOf(path, m), depthM = depthAt(m) - 0.04, bottomM = isHall ? FLOOR_M : Math.min(lidM, depthM - 0.02)
       const topLeft = leftM - 0.6, topRight = rightM + 0.6, along = (depthM - bottomM) / (depthM - FLOOR_M)
       return { topLeft, topRight, left: topLeft + (footLeftM - topLeft) * along, right: topRight + (footRightM - topRight) * along, depthM, benchM: bottomM }
     }
-    const layers = (m: number, side: 'left' | 'right'): Shape => {
-      const { topLeft, topRight, left, right, depthM, benchM } = slot(m), [top, foot] = side === 'left' ? [topLeft, left] : [topRight, right]
-      const down = [0, 0.07, 0.4, 0.75, 1].map((t) => [top + (foot - top) * t, depthM + (benchM - depthM) * t] as const)
-      return side === 'left' ? down : down.reverse()
+    // 从坑沿往下走：横着的一段是压顶和平台。inM 是往坑里挪多少，画贴在坡面上的东西用
+    const { copingM, stageM, ledgeM } = CUT
+    const downAt = (m: number, inM = 0) => {
+      const { topLeft, topRight, left, right, depthM, benchM } = slot(m), deepM = Math.max(0.01, depthM - benchM), isTiered = !path.drawn && deepM > stageM + 1.5
+      const wall = (side: -1 | 1, d: number, shift: number): readonly [number, number, number] => { const [top, foot] = side < 0 ? [topLeft, left] : [topRight, right]; return [top + (foot - top) * Math.min(1, d / deepM) - side * (shift + inM), depthM - Math.min(d, deepM), d] }
+      const steps = (side: -1 | 1) => (isTiered
+        ? [wall(side, 0, 0), wall(side, 0, copingM), wall(side, copingM, copingM), wall(side, stageM, -ledgeM), wall(side, stageM, ledgeM), wall(side, stageM + 1.7, ledgeM * 0.6), wall(side, stageM + 3.6, 0.1), wall(side, deepM, 0)]
+        : [wall(side, 0, 0), wall(side, deepM * 0.07, 0), wall(side, deepM * 0.2, 0), wall(side, deepM * 0.4, 0), wall(side, deepM * 0.5, 0), wall(side, deepM * 0.65, 0), wall(side, deepM * 0.8, 0), wall(side, deepM, 0)])
+      return { steps, isTiered }
     }
-    const bands = [LOOK.crust, LOOK.soil, LOOK.clay, LOOK.deep]
-    loft(pen, frame, part, [], { outline: (m) => layers(m, 'left'), finishes: bands, stepM: STEP_M })
-    loft(pen, frame, part, [], { outline: (m) => layers(m, 'right'), finishes: [...bands].reverse(), stepM: STEP_M })
+    const { isTiered } = downAt((part.fromM + part.toM) / 2), bands = isTiered ? [LOOK.coping, LOOK.coping, LOOK.lagging, LOOK.ledge, LOOK.soil, LOOK.clay, LOOK.deep] : [LOOK.crust, LOOK.soil, LOOK.soil, LOOK.clay, LOOK.clay, LOOK.deep, LOOK.deep]
+    lay(pen, cutFrame, part, [], { outline: (m) => downAt(m).steps(-1), finishes: bands, stepM: STEP_M, tileM: 1 })
+    lay(pen, cutFrame, part, [], { outline: (m) => [...downAt(m).steps(1)].reverse(), finishes: [...bands].reverse(), stepM: STEP_M, tileM: 1 })
+    const near = isTiered && !isHall ? banded(part, view, { behindM: 0, aheadM: 0 }, CUT.fine).near : null
+    if (near && !view?.isCab) {
+      for (const side of [-1, 1] as const) {
+        const face = (m: number, inM: number): Shape => { const [, , top, foot] = downAt(m, inM).steps(side); return top && foot ? (side < 0 ? [top, foot] : [foot, top]) : [] }
+        for (const m of ticks(near, CUT.pileM)) {
+          if (m + 0.4 > near.toM) continue
+          lay(pen, cutFrame, { fromM: m, toM: m + 0.36 }, [], { stepM: STEP_M, outline: (at) => face(at, 0.24), finishes: [LOOK.pile] })
+          for (const at of [m, m + 0.36]) { const back = face(at, 0), front = face(at, 0.24), [a, b] = back, [c, d] = front; if (a && b && c && d) drawCap(pen, cutFrame, at, [[a[0], a[1]], [b[0], b[1]]], [[c[0], c[1]], [d[0], d[1]]], LOOK.pile, { isAway: at !== m }) }
+        }
+        // 横梁：贴着桩，上下两道
+        for (const share of [0.28, 0.76]) lay(pen, cutFrame, near, [], { stepM: STEP_M, finishes: [LOOK.waler], outline: (m) => {
+          const [a, b] = face(m, 0.24), [top, foot] = side < 0 ? [a, b] : [b, a]
+          if (!top || !foot) return []
+          const x = top[0] + (foot[0] - top[0]) * share, h = top[1] + (foot[1] - top[1]) * share, into = -side * 0.26
+          return side < 0 ? [[x, h + 0.16], [x + into, h + 0.16], [x + into, h - 0.16]] : [[x + into, h - 0.16], [x + into, h + 0.16], [x, h + 0.16]]
+        } })
+      }
+    }
     for (const m of [whole.fromM, whole.toM]) if (m === part.fromM || m === part.toM) {
       const { topLeft, topRight, depthM } = slot(m)
-      drawCap(pen, frame, m, [[topLeft, FLOOR_M], [topRight, FLOOR_M]],[[topLeft, depthM], [topRight, depthM]], LOOK.clay, { isAway: m === whole.fromM })
+      drawCap(pen, cutFrame, m, [[topLeft, FLOOR_M], [topRight, FLOOR_M]],[[topLeft, depthM], [topRight, depthM]], LOOK.clay, { isAway: m === whole.fromM })
     }
     // 垫一层底，从侧面往下看不会看穿
-    loft(pen, frame, part, [], { stepM: STEP_M, finishes: [LOOK.deep], outline: (m) => { const { footLeftM, footRightM } = slotOf(path, m); return [[footLeftM, FLOOR_M], [footRightM, FLOOR_M]] } })
+    lay(pen, cutFrame, part, [], { stepM: STEP_M, finishes: [LOOK.deep], outline: (m) => { const { footLeftM, footRightM } = slotOf(path, m); return [[footLeftM, FLOOR_M], [footRightM, FLOOR_M]] } })
     if (isHall) return
     // 站厅盖着顶时平台整片盖过去；切到顶以下，平台让到墙外
     const reach = (h: number, r: number) => (isRoom ? (h < ROOM.topM ? ROOM.halfM + r - INNER_RADIUS_M : 0) : Math.sqrt(Math.max(0, r * r - (h - CENTRE_HEIGHT_M) ** 2)))
-    loft(pen, frame, part, [], { stepM: STEP_M, finishes: [LOOK.bench, LOOK.lining], outline: (m) => { const { left, benchM } = slot(m); return [[left, benchM], [-reach(benchM, OUTER_M), benchM], [-reach(benchM, LIP_M), benchM]] } })
-    loft(pen, frame, part, [], { stepM: STEP_M, finishes: [LOOK.lining, LOOK.bench], outline: (m) => { const { right, benchM } = slot(m); return [[reach(benchM, LIP_M), benchM], [reach(benchM, OUTER_M), benchM], [right, benchM]] } })
+    /** 隧道中线在剖口里偏到哪 */
+    const offAt = (m: number) => { const a = frame.at(m), b = cutFrame.at(m); return (a.x - b.x) * Math.cos(b.heading) + (a.z - b.z) * Math.sin(b.heading) }
+    const rings = [LOOK.bench, LOOK.grout, LOOK.ring]
+    // 左右两根管子：旁边那根只画外形。离得太近时从正中间分开，两圈不互相穿过去
+    const holesAt = (m: number): readonly [number, number] => { const x = offAt(m), by = isPaired ? offsetAt(m) : 0; return [x + Math.min(0, by), x + Math.max(0, by)] }
+    lay(pen, cutFrame, part, [], { stepM: STEP_M, tileM: 1, finishes: rings, outline: (m) => { const { left, benchM } = slot(m), [x] = holesAt(m), at = (r: number) => (isPaired ? Math.max(left, x - reach(benchM, r)) : x - reach(benchM, r)); return [[left, benchM, 0], [at(OUTER_M + GROUT_M), benchM, 3], [at(OUTER_M), benchM, 0], [at(LIP_M), benchM, LINING_M]] } })
+    lay(pen, cutFrame, part, [], { stepM: STEP_M, tileM: 1, finishes: [...rings].reverse(), outline: (m) => { const { right, benchM } = slot(m), [, x] = holesAt(m), at = (r: number) => (isPaired ? Math.min(right, x + reach(benchM, r)) : x + reach(benchM, r)); return [[at(LIP_M), benchM, LINING_M], [at(OUTER_M), benchM, 0], [at(OUTER_M + GROUT_M), benchM, 3], [right, benchM, 0]] } })
+    if (isPaired) lay(pen, cutFrame, part, [], { stepM: STEP_M, tileM: 1, finishes: [LOOK.ring, LOOK.grout, LOOK.bench, LOOK.grout, LOOK.ring], outline: (m) => {
+      const { left, right, benchM } = slot(m), [a, b] = holesAt(m), c = (a + b) / 2, clip = (v: number) => Math.max(left, Math.min(right, v)), low = (r: number) => clip(Math.min(c, a + reach(benchM, r))), high = (r: number) => clip(Math.max(c, b - reach(benchM, r)))
+      return [[low(LIP_M), benchM, LINING_M], [low(OUTER_M), benchM, 0], [low(OUTER_M + GROUT_M), benchM, 3], [high(OUTER_M + GROUT_M), benchM, 0], [high(OUTER_M), benchM, 0], [high(LIP_M), benchM, LINING_M]]
+    } })
   }
 
   /** 隧道下半圈的内壁，两边切在 lidM */
   function drawTube(pen: Pen, part: Range, lidM: number): void {
     const cut = Math.asin(Math.max(-1, Math.min(1, (lidM - CENTRE_HEIGHT_M) / INNER_RADIUS_M))), isShut = lidM >= CENTRE_HEIGHT_M + INNER_RADIUS_M, count = isShut ? 18 : 12
     const outline = Array.from({ length: count + 1 }, (_, i) => { const a = Math.PI - cut + (Math.PI + 2 * cut) * i / count; return [INNER_RADIUS_M * Math.cos(a), CENTRE_HEIGHT_M + INNER_RADIUS_M * Math.sin(a)] as const })
-    loft(pen, frame, part, [], { outline, finishes: [LOOK.tube], stepM: STEP_M, isRound: isShut, tileM: 1 })
+    const { near, far } = banded(part, view, COARSE)
+    for (const [range, stepM] of [...(near ? [[near, STEP_M] as const] : []), ...far.map((range) => [range, COARSE.stepM] as const)]) lay(pen, frame, range, [], { outline, finishes: [LOOK.tube], stepM, isRound: isShut, tileM: 1 })
+    const middleM = (part.fromM + part.toM) / 2, isRailRight = path.supply === 'third-rail' && thirdRailSpans(path).some(({ side, fromM, toM }) => side === 1 && middleM > fromM && middleM < toM)
+    drawTunnelFittings(pen, path, { part, lidM, view, walkSide: isRailRight ? -1 : 1, wallAt: (h) => Math.sqrt(Math.max(0, INNER_RADIUS_M ** 2 - (h - CENTRE_HEIGHT_M) ** 2)) })
     const { everyM, lengthM, lateral, heightM } = LAMPS
     for (const side of [-1, 1]) {
-      if (lidM > 1.75) loft(pen, frame, part, [], { outline: rectangle(side * 2.5 - 0.12, side * 2.5 + 0.12, 1.55, 1.68), finishes: [LOOK.tray], stepM: STEP_M })
-      if (lidM > heightM + 0.1) for (const m of ticks(part, everyM)) loft(pen, frame, { fromM: m - lengthM / 2, toM: Math.min(part.toM, m + lengthM / 2) }, [], { outline: rectangle(side * lateral - 0.05, side * lateral + 0.05, heightM - 0.07, heightM + 0.07), finishes: [LOOK.lamp], stepM: STEP_M })
+      if (lidM > heightM + 0.1) for (const m of ticks(part, everyM)) lay(pen, frame, { fromM: m - lengthM / 2, toM: Math.min(part.toM, m + lengthM / 2) }, [], { outline: side < 0 ? [[-lateral + 0.05, heightM + 0.07], [-lateral + 0.05, heightM - 0.07], [-lateral - 0.05, heightM - 0.07]] : [[lateral + 0.05, heightM - 0.07], [lateral - 0.05, heightM - 0.07], [lateral - 0.05, heightM + 0.07]], finishes: [LOOK.lamp], stepM: STEP_M })
     }
+  }
+
+  /** 旁边那根管子的外形：下半圈内壁和粗略的道床。位置照对向中线，管径、埋深跟本线一样，是推定 */
+  function drawNeighbour(pen: Pen, part: Range, lidM: number, own: ExteriorPath): void {
+    const cut = Math.asin(Math.max(-1, Math.min(1, (lidM - CENTRE_HEIGHT_M) / INNER_RADIUS_M))), count = 10
+    lay(pen, own.frame, part, [], { stepM: COARSE.stepM, tileM: 1, finishes: [LOOK.tube], outline: Array.from({ length: count + 1 }, (_, i) => { const a = Math.PI - cut + (Math.PI + 2 * cut) * i / count; return [INNER_RADIUS_M * Math.cos(a), CENTRE_HEIGHT_M + INNER_RADIUS_M * Math.sin(a)] as const }) })
+    if (!own.berth?.isGuideway) drawRailBed(pen, own, { part, zone: 'cut', isRoom: false, view: FAR_VIEW })
+  }
+  /** 对向轨道自己的一份：道床、钢轨、供电，离得远时连它自己的桥、路基 */
+  function drawMate(pen: Pen, own: ExteriorPath, part: Range, zone: Zone, bond: Bond, lidM: number, whole: Range): void {
+    if (zone === 'cut') {
+      if (!view?.isCab) { drawNeighbour(pen, part, lidM, own); return }
+      const { fromM, toM } = part
+      if (zoneAt(fromM - 1) === 'trough') drawNeighbour(pen, { fromM, toM: Math.min(toM, fromM + MOUTH_M) }, lidM, own)
+      if (zoneAt(toM + 1) === 'trough') drawNeighbour(pen, { fromM: Math.max(fromM, toM - MOUTH_M), toM }, lidM, own)
+      return
+    }
+    const middleM = (part.fromM + part.toM) / 2, near = Math.abs(offsetAt(middleM)) > MATE_FINE_M ? FAR_VIEW : view, footAt = (m: number) => groundY - own.frame.at(m).y
+    const isEnd = (m: number) => m > whole.fromM && m < whole.toM && bondAt(m + (m === part.fromM ? -1 : 1)) === 'none'
+    // 各走各的那一段标高也是自己的，桥、路基另外看；引道和洞在自己的路面底下，看不见
+    for (const { part: piece, kind } of bond === 'shared' ? [{ part, kind: zone }] : zonesOf(part, footAt)) {
+      if (bond === 'apart' && !drawBase(pen, own, { part: piece, kind, near, footAt, lane: LANE.mate, isEnd, wallsOf: (span, side) => unblocked([span], side, offsetAt) })) continue
+      drawTrackOf(pen, own, own, piece, kind, lidM, near)
+    }
+  }
+  interface Base { readonly part: Range; readonly kind: Zone; readonly near: RailView | undefined; footAt(m: number): number; readonly lane: number; hasPier?(m: number): boolean; isEnd(m: number): boolean; wallsOf(span: Range, side: -1 | 1): readonly Range[] }
+  /** 别的股道自己的桥或路基。埋在路面底下的不画，返回 false */
+  function drawBase(pen: Pen, own: ExteriorPath, { part, kind, near, footAt, lane, hasPier, isEnd, wallsOf }: Base): boolean {
+    if (kind === 'cut' || kind === 'trough') return false
+    if (kind === 'level') { drawVerge(pen, own.frame, part, footAt, () => 0); return true }
+    for (const span of offBridge(part, own.frame)) {
+      drawViaduct(pen, own, { lane, drawn: bents, ...(hasPier && { hasPier }), part: span, view: near, footAt, isByPlatform: (m) => platformAt(path, m, 6) !== null, wallsOf: (side) => wallsOf(span, side) })
+      for (const m of [span.fromM, span.toM]) if (isEnd(m)) drawCap(pen, own.frame, m, [[-1.8, -2.1], [1.8, -2.1]], [[-4.7, -0.42], [4.7, -0.42]], LOOK.parapet, { isAway: m === span.toM })
+    }
+    return true
+  }
+  function drawTrackOf(pen: Pen, own: ExteriorPath, supplied: ExteriorPath, part: Range, zone: Zone, lidM: number, near: RailView | undefined): void {
+    if (own.berth?.isGuideway) drawGuideway(pen, part, own.frame)
+    else drawRailBed(pen, own, { part, zone, isRoom: false, view: near })
+    const powered = { fromM: Math.max(part.fromM, supplied.frame.fromM), toM: Math.min(part.toM, supplied.frame.toM) }
+    if (powered.toM - powered.fromM > 1) drawSupply(pen, supplied, { part: powered, zone, lidM, ...(near && { view: near }) })
+  }
+  /** 从离本线 atM 的那一股往 side 看，这几段里哪些地方该立栏板：站里另一股的桥面接过来的，中间是站台的，都不立。isAll 时本线、对向也算 */
+  function unblocked(spans: readonly Range[], side: -1 | 1, atM: (m: number) => number, isAll = false): Range[] {
+    if (!besides) return [...spans]
+    return spans.flatMap((span) => {
+      const out: { fromM: number; toM: number }[] = [], marks = [span.fromM, ...ticks(span, STEP_M).filter((m) => m > span.fromM && m < span.toM), span.toM]
+      marks.slice(1).forEach((toM, i) => {
+        const fromM = marks[i] ?? toM, m = (fromM + toM) / 2, last = out.at(-1)
+        // 股道到头的那一格，两端也要看，栏板才不会早立一格
+        if ([fromM, m, toM].some((at) => { const awayM = besides.gapM(at, atM(at), side, isAll); return awayM < DECKS_MEET_M || (awayM < ISLAND_M && platformAt(path, at) !== null) })) return
+        if (last?.toM === fromM) last.toM = toM
+        else out.push({ fromM, toM })
+      })
+      return out
+    })
+  }
+  /** 站里没有车走的几股，连同它们中间的岛式站台 */
+  function drawIdle(pen: Pen, range: Range, lidM: number): void {
+    if (!besides) return
+    idle.forEach(({ beside, path: own, supplied }, i) => {
+      const part = { fromM: Math.max(range.fromM, beside.fromM), toM: Math.min(range.toM, beside.toM) }, at = (m: number) => beside.offsetAt(m) ?? 0, footAt = (m: number) => groundY - own.frame.at(m).y
+      if (part.toM - part.fromM < 1) return
+      // 站台在它外侧的，那一边也不立栏板
+      const halls = dressedIn(part)
+      const isEnd = (m: number) => (m === beside.fromM || m === beside.toM) && Math.abs(at(m)) > 1
+      /** 和本线同在一条引道里的，坑底已经铺好了 */
+      const isInTrough = (m: number) => { const off = at(m), [leftM, rightM] = troughSidesM(path, m); return isTrough(path, m) && off > -leftM && off < rightM }
+      for (const { part: piece, kind } of zonesOf(part, footAt, isInTrough)) if (kind === 'trough' || drawBase(pen, own, { part: piece, kind, near: FAR_VIEW, footAt, lane: BESIDE_LANE + i, hasPier: (m) => besides.hasPier(m, at(m)), isEnd, wallsOf: (span, side) => unblocked(without(span, halls.filter((hall) => hall.mate === beside && hall.across?.side === side)), side, at, true) })) drawTrackOf(pen, own, supplied, piece, kind, lidM, FAR_VIEW)
+    })
+    for (const { fromM, toM, index } of platformsIn(range)) for (const { left, right } of besides.islandsIn({ fromM, toM }, platformSides(path, index))) drawIsland(pen, { fromM: Math.max(range.fromM, fromM), toM: Math.min(range.toM, toM) }, left, right)
+  }
+  /** 本线不挨着的岛式站台：只有台面、两条黄线和站棚，两边跟着各自的股道弯。推定 */
+  function drawIsland(pen: Pen, part: Range, left: (m: number) => number, right: (m: number) => number): void {
+    const edgeM = mateEdgeM(path.berth?.nearM ?? PLATFORM.nearM), { topM } = PLATFORM, roof = { fromM: part.fromM + openBehindM, toM: part.toM - openBehindM }, middle = (m: number) => (left(m) + right(m)) / 2
+    lay(pen, frame, part, [], { stepM: STEP_M, tileM: 1, finishes: [LOOK.platform], outline: (m) => rectangle(left(m) + edgeM, right(m) - edgeM, topM - 0.5, topM) })
+    for (const isAway of [false, true]) { const m = isAway ? part.toM : part.fromM, l = left(m) + edgeM, r = right(m) - edgeM; drawCap(pen, frame, m, [[l, topM - 0.5], [r, topM - 0.5]], [[l, topM], [r, topM]], LOOK.platform, { isAway }) }
+    for (const [at, side] of [[left, 1], [right, -1]] as const) lay(pen, frame, part, [], { stepM: STEP_M, finishes: [LOOK.edge], outline: (m) => { const a = at(m) + side * (edgeM + 0.35), b = at(m) + side * (edgeM + 0.5); return [[Math.min(a, b), topM + 0.012], [Math.max(a, b), topM + 0.012]] } })
+    if (roof.toM - roof.fromM < 12) return
+    lay(pen, frame, roof, [], { stepM: STEP_M, finishes: [LOOK.canopy], outline: (m) => rectangle(left(m) + edgeM + 0.3, right(m) - edgeM - 0.3, 4.9, 5.05) })
+    for (const m of ticks(roof, 12)) if (m + 0.3 < roof.toM) lay(pen, frame, { fromM: m, toM: m + 0.3 }, [], { stepM: STEP_M, finishes: [LOOK.canopy], outline: rectangle(middle(m) - 0.15, middle(m) + 0.15, topM, 4.9) })
+  }
+  const zonesOf = (part: Range, footAt: (m: number) => number, isInTrough?: (m: number) => boolean): { readonly part: Range; readonly kind: Zone }[] => {
+    const out: { part: Range; kind: Zone }[] = [], marks = [part.fromM, ...ticks(part, STEP_M).filter((m) => m > part.fromM), part.toM]
+    marks.slice(1).forEach((toM, i) => {
+      const fromM = marks[i] ?? toM, middleM = (fromM + toM) / 2, depthM = footAt(middleM), kind = isInTrough?.(middleM) ? 'trough' : depthM > 0 ? 'cut' : zoneOf(depthM), last = out.at(-1)
+      if (last?.kind === kind) last.part = { fromM: last.part.fromM, toM }
+      else out.push({ part: { fromM, toM }, kind })
+    })
+    return out
+  }
+  /** 地面上的路基：两边放坡，中间铺平，和轨枕下面是同一种道砟，两股道隔得再开也接得上。横坐标记进贴图，石子才对得齐。byAt 是对向轨道离多远，0 是只有一股 */
+  function drawVerge(pen: Pen, own: ExteriorPath['frame'], whole: Range, footAt: (m: number) => number, byAt: (m: number) => number): void {
+    // 跨水面的一小段换成平板小桥。轨面太低、板底要泡水的照旧铺过去
+    const wet = own === frame ? (path.waters ?? []).flatMap((w): Range[] => { const fromM = Math.max(whole.fromM, w.fromM - 1), toM = Math.min(whole.toM, w.toM + 1); return toM > fromM && footAt((fromM + toM) / 2) < -0.6 ? [{ fromM, toM }] : [] }) : []
+    for (const span of wet) drawCulvert(pen, own, span, byAt)
+    for (const part of without(whole, wet)) drawBank(pen, own, part, footAt, byAt)
+  }
+  /** 水上的平板小桥：一块板、两道边坎。尺寸是示意，桥台就是路基的端头 */
+  function drawCulvert(pen: Pen, own: ExteriorPath['frame'], part: Range, byAt: (m: number) => number): void {
+    const sides = (m: number) => { const by = byAt(m); return [Math.min(0, by) - 2.9, Math.max(0, by) + 2.9] as const }
+    lay(pen, own, part, [], { stepM: STEP_M, finishes: [LOOK.parapet, LOOK.parapet, LOOK.parapet, LOOK.gravel, LOOK.parapet, LOOK.parapet, LOOK.parapet, LOOK.pier], outline: (m) => { const [l, r] = sides(m); return [[l - 0.3, -0.7], [l - 0.3, -0.1], [l, -0.1], [l, -0.4], [r, -0.4], [r, -0.1], [r + 0.3, -0.1], [r + 0.3, -0.7], [l - 0.3, -0.7]] } })
+    for (const m of [part.fromM, part.toM]) { const [l, r] = sides(m), foot = -0.7; for (const isAway of [false, true]) drawCap(pen, own, m, [[l - 0.3, foot - 0.2], [r + 0.3, foot - 0.2]], [[l - 0.3, -0.1], [r + 0.3, -0.1]].map(([x = 0]) => [x, -0.42] as const), LOOK.pier, { isAway }) }
+  }
+  function drawBank(pen: Pen, own: ExteriorPath['frame'], part: Range, footAt: (m: number) => number, byAt: (m: number) => number): void {
+    lay(pen, own, part, [], { stepM: STEP_M, finishes: [LOOK.verge, LOOK.gravel, LOOK.verge], outline: (m) => { const foot = Math.min(-0.45, footAt(m)), spread = 2.9 + (-0.4 - foot) * 1.3, by = byAt(m), l = Math.min(0, by), r = Math.max(0, by); return [[l - spread, foot, l - spread], [l - 2.7, -0.4, l - 2.7], [r + 2.7, -0.4, r + 2.7], [r + spread, foot, r + spread]] } })
   }
 
   /** 示意站厅：地、两面墙、顶，两条灯带，两头端墙中间留出隧道口。只有个大概，不是任何一座真站的样子 */
@@ -137,59 +343,60 @@ export function createExteriorWay(path: ExteriorPath, material: Material): Exter
     const { halfM: w, floorM, dadoM, bandM } = ROOM, topM = Math.min(ROOM.topM, lidM), isShut = lidM >= ROOM.topM
     const wall = [topM, dadoM + bandM, dadoM, floorM].filter((h) => h <= topM), left = wall.map((h) => [-w, h] as const), right = [...wall].reverse().map((h) => [w, h] as const)
     const faces = wall.slice(1).map((h) => (h === dadoM ? LOOK.dado : LOOK.wall)), shell = [...faces, LOOK.pit, ...[...faces].reverse()]
-    loft(pen, frame, part, [], { stepM: STEP_M, tileM: 1, outline: isShut ? [[0, topM], ...left, ...right, [0, topM]] : [...left, ...right], finishes: isShut ? [LOOK.ceiling, ...shell, LOOK.ceiling] : shell })
-    if (isShut) for (const side of [-1, 1]) loft(pen, frame, part, [], { stepM: STEP_M, outline: [[side * 3.3 - 0.09, topM - 0.03], [side * 3.3 + 0.09, topM - 0.03]], finishes: [LOOK.strip] })
+    lay(pen, frame, part, [], { stepM: STEP_M, tileM: 1, outline: isShut ? [[0, topM], ...left, ...right, [0, topM]] : [...left, ...right], finishes: isShut ? [LOOK.ceiling, ...shell, LOOK.ceiling] : shell })
+    if (isShut) for (const side of [-1, 1]) lay(pen, frame, part, [], { stepM: STEP_M, outline: [[side * 3.3 - 0.09, topM - 0.03], [side * 3.3 + 0.09, topM - 0.03]], finishes: [LOOK.strip] })
   }
   /** 有造型的站厅只画坑底，加上站台面以下的两道边 */
   function drawPit(pen: Pen, part: Range, lidM: number): void {
     const { halfM: w, floorM } = ROOM, topM = Math.min(lidM, PLATFORM.topM)
-    loft(pen, frame, part, [], { stepM: STEP_M, outline: [[-w, topM], [-w, floorM], [w, floorM], [w, topM]], finishes: [LOOK.pit] })
+    lay(pen, frame, part, [], { stepM: STEP_M, outline: [[-w, topM], [-w, floorM], [w, floorM], [w, topM]], finishes: [LOOK.pit] })
   }
   /** 引道：两面挡墙夹着轨道，墙头高出路面一点。刚下坡时墙头从地面慢慢长起来 */
-  function drawTrough(pen: Pen, part: Range, whole: Range, w: number, rooms: readonly Range[]): void {
-    const outerM = w + TROUGH.thickM, { floorM } = ROOM
+  function drawTrough(pen: Pen, part: Range, whole: Range, rooms: readonly Range[]): void {
+    const { thickM } = TROUGH, { floorM } = ROOM, middleM = (part.fromM + part.toM) / 2, isPair = bondAt(middleM) === 'shared'
+    /** 挡墙内侧。对向轨道画不画按整段算，段头上的一点不会忽宽忽窄 */
+    const sidesAt = (m: number): readonly [number, number] => { const w = troughWallM(path, middleM), by = isPair ? offsetAt(m) : 0; return pastBesides(path, m, [by < 0 ? Math.max(w, TROUGH.wallM - by) : w, by > 0 ? Math.max(w, TROUGH.wallM + by) : w]) }
     const topAt = (m: number) => { const depthM = depthAt(m); return depthM + Math.max(0.05, Math.min(KERB_M, depthM)) }
-    loft(pen, frame, part, [], {
+    lay(pen, frame, part, [], {
       stepM: STEP_M, finishes: [LOOK.lining, LOOK.parapet, LOOK.pier, LOOK.ballast, LOOK.pier, LOOK.parapet, LOOK.lining],
-      outline: (m) => { const topM = topAt(m), roadM = depthAt(m) - 0.1; return [[-outerM, roadM], [-outerM, topM], [-w, topM], [-w, floorM], [w, floorM], [w, topM], [outerM, topM], [outerM, roadM]] },
+      outline: (m) => { const topM = topAt(m), roadM = depthAt(m) - 0.1, [l, r] = sidesAt(m); return [[-l - thickM, roadM], [-l - thickM, topM], [-l, topM], [-l, floorM], [r, floorM], [r, topM], [r + thickM, topM], [r + thickM, roadM]] },
     })
     // 两头接什么就封什么，窗口边上的断面不算
     for (const m of [part.fromM, part.toM]) {
       if (m === whole.fromM || m === whole.toM) continue
-      const isAway = m === part.fromM, beyondM = isAway ? m - 0.1 : m + 0.1, zone = zoneAt(beyondM), topM = topAt(m)
+      const isAway = m === part.fromM, beyondM = isAway ? m - 0.1 : m + 0.1, zone = zoneAt(beyondM), topM = topAt(m), [l, r] = sidesAt(m), leftM = -l - thickM, rightM = r + thickM
       if (zone === 'trough') { // 站台边的挡墙收窄到区间的宽度
-        const narrowM = troughWallM(path, beyondM)
-        if (narrowM < w) for (const [from, to] of [[-outerM, -narrowM], [narrowM, outerM]] as const) drawCap(pen, frame, m, [[from, floorM], [to, floorM]], [[from, topM], [to, topM]], LOOK.pier, { isAway })
-      } else if (zone === 'cut' && rooms.some((r) => beyondM > r.fromM && beyondM < r.toM)) drawCap(pen, frame, m, [[-outerM, ROOM.topM], [outerM, ROOM.topM]], [[-outerM, topM], [outerM, topM]], LOOK.pier, { isAway })
-      else if (zone === 'cut') drawRoomEnd(pen, m, Infinity, isAway, { halfM: outerM, topM })
+        const [nextL, nextR] = troughSidesM(path, beyondM)
+        for (const [from, to, isWider] of [[leftM, -nextL, nextL < l], [nextR, rightM, nextR < r]] as const) if (isWider) drawCap(pen, frame, m, [[from, floorM], [to, floorM]], [[from, topM], [to, topM]], LOOK.pier, { isAway })
+      } else if (zone === 'cut' && rooms.some((r) => beyondM > r.fromM && beyondM < r.toM)) drawCap(pen, frame, m, [[leftM, ROOM.topM], [rightM, ROOM.topM]], [[leftM, topM], [rightM, topM]], LOOK.pier, { isAway })
+      else if (zone === 'cut') drawRoomEnd(pen, m, Infinity, isAway, { leftM, rightM, topM, holes: isPair ? [0, offsetAt(m)] : [0] })
     }
   }
-  function drawRoomEnd(pen: Pen, m: number, lidM: number, isAway: boolean, size: { readonly halfM: number; readonly topM: number } = ROOM): void {
-    const { halfM: w } = size, { floorM } = ROOM, topM = Math.min(size.topM, lidM), r = INNER_RADIUS_M, clip = (h: number) => Math.max(floorM, Math.min(topM, h))
-    const across = Array.from({ length: 13 }, (_, i) => -r + 2 * r * i / 12), arc = (x: number) => Math.sqrt(Math.max(0, r * r - x * x))
-    for (const [from, to] of [[-w, -r], [r, w]] as const) drawCap(pen, frame, m, [[from, floorM], [to, floorM]], [[from, topM], [to, topM]], LOOK.end, { isAway })
+  function drawRoomEnd(pen: Pen, m: number, lidM: number, isAway: boolean, size: { readonly leftM: number; readonly rightM: number; readonly topM: number; readonly holes: readonly number[] } = ROOM_END): void {
+    const { leftM, rightM, holes } = size, { floorM } = ROOM, topM = Math.min(size.topM, lidM), r = INNER_RADIUS_M, clip = (h: number) => Math.max(floorM, Math.min(topM, h))
+    // 两个洞口挨着时连成一片，端墙只画洞外面的
+    const lowX = Math.max(leftM, Math.min(...holes) - r), highX = Math.min(rightM, Math.max(...holes) + r), count = 12 * holes.length
+    const across = Array.from({ length: count + 1 }, (_, i) => lowX + (highX - lowX) * i / count), arc = (x: number) => Math.max(...holes.map((at) => Math.sqrt(Math.max(0, r * r - (x - at) ** 2))))
+    for (const [from, to] of [[leftM, lowX], [highX, rightM]] as const) drawCap(pen, frame, m, [[from, floorM], [to, floorM]], [[from, topM], [to, topM]], LOOK.end, { isAway })
     drawCap(pen, frame, m, across.map((x) => [x, clip(CENTRE_HEIGHT_M + arc(x))]), across.map((x) => [x, topM]), LOOK.end, { isAway })
     drawCap(pen, frame, m, across.map((x) => [x, floorM]), across.map((x) => [x, clip(CENTRE_HEIGHT_M - arc(x))]), LOOK.end, { isAway })
   }
 
-  function drawTrackBed(pen: Pen, part: Range, zone: Zone, look: Pick<typeof LOOK, 'ballast' | 'sleeper' | 'rail' | 'web'>): void {
-    if (path.berth?.isGuideway) { drawGuideway(pen, part); return }
-    const half = zone === 'level' ? 1.9 : 1.3
-    loft(pen, frame, part, [], { outline: [[-half - 0.3, -0.42], [-half, -0.18], [half, -0.18], [half + 0.3, -0.42]], finishes: [look.ballast], stepM: STEP_M })
-    for (const m of ticks(part, 1.2)) loft(pen, frame, { fromM: m, toM: Math.min(part.toM, m + 0.28) }, [], { outline: [[-1.2, -0.165], [1.2, -0.165]], finishes: [look.sleeper], stepM: STEP_M })
-    for (const side of [-1, 1]) loft(pen, frame, part, [], { outline: rectangle(side * 0.7525 - 0.035, side * 0.7525 + 0.035, -0.17, 0).slice(0, 5), finishes: [look.rail, look.web, look.web, look.web], stepM: STEP_M })
+  function drawTrackBed(pen: Pen, part: Range, zone: Zone, isRoom: boolean): void {
+    if (path.berth?.isGuideway) drawGuideway(pen, part)
+    else drawRailBed(pen, path, { part, zone, isRoom, view })
   }
 
   /** 胶轮车走的：左右各一条平的混凝土带，中间一根导向梁，每隔一段一个支座 */
-  function drawGuideway(pen: Pen, part: Range): void {
+  function drawGuideway(pen: Pen, part: Range, frame: ExteriorPath['frame'] = path.frame): void {
     const { padFromM, padToM, beamHalfM, beamTopM } = GUIDEWAY
-    for (const side of [-1, 1]) loft(pen, frame, part, [], { stepM: STEP_M, finishes: [LOOK.pad], outline: rectangle(side < 0 ? -padToM : padFromM, side < 0 ? -padFromM : padToM, -0.42, 0) })
-    loft(pen, frame, part, [], { stepM: STEP_M, finishes: [LOOK.beam], outline: rectangle(-beamHalfM, beamHalfM, -0.12, beamTopM) })
-    for (const m of ticks(part, 3)) loft(pen, frame, { fromM: m, toM: Math.min(part.toM, m + 0.4) }, [], { stepM: STEP_M, finishes: [LOOK.pier], outline: rectangle(-0.3, 0.3, -0.42, -0.12) })
+    for (const side of [-1, 1]) lay(pen, frame, part, [], { stepM: STEP_M, finishes: [LOOK.pad], outline: rectangle(side < 0 ? -padToM : padFromM, side < 0 ? -padFromM : padToM, -0.42, 0) })
+    lay(pen, frame, part, [], { stepM: STEP_M, finishes: [LOOK.beam], outline: rectangle(-beamHalfM, beamHalfM, -0.12, beamTopM) })
+    for (const m of ticks(part, 3)) lay(pen, frame, { fromM: m, toM: Math.min(part.toM, m + 0.4) }, [], { stepM: STEP_M, finishes: [LOOK.pier], outline: rectangle(-0.3, 0.3, -0.42, -0.12) })
   }
 
   /** 大桥自己带桥面，普通高架只画到它两头 */
-  function offBridge({ fromM, toM }: Range): Range[] {
+  function offBridge({ fromM, toM }: Range, frame: ExteriorPath['frame'] = path.frame): Range[] {
     const { carries } = path
     if (!carries) return [{ fromM, toM }]
     const out: { fromM: number; toM: number }[] = [], marks = [fromM, ...ticks({ fromM, toM }, 2).filter((m) => m > fromM), toM]
@@ -201,23 +408,25 @@ export function createExteriorWay(path: ExteriorPath, material: Material): Exter
     })
     return out
   }
-  function drawBridge(pen: Pen, part: Range): void {
-    const side = (k: number): Shape => rectangle(k * 4.55 - 0.13, k * 4.55 + 0.13, -0.5, 0.75), wide = dressedIn(part)
-    loft(pen, frame, part, [], { stepM: STEP_M, finishes: [LOOK.deck, LOOK.parapet, LOOK.pier, LOOK.pier, LOOK.pier, LOOK.parapet], outline: [[-4.7, -0.42], [4.7, -0.42], [4.7, -0.95], [2.3, -2.1], [-2.3, -2.1], [-4.7, -0.95], [-4.7, -0.42]] })
-    // 站台、另一条轨道接出去的一侧不立栏板
-    for (const k of [-1, 1]) for (const own of without(part, wide.filter(({ sides, trackM, bypassM }) => sides.some((s) => s.side === k) || Math.sign(trackM ?? 0) === k || Math.sign(bypassM ?? 0) === k))) loft(pen, frame, own, [], { stepM: STEP_M, outline: side(k), finishes: [LOOK.parapet] })
-    for (const m of ticks(part, PIER_EVERY_M)) {
-      const pier = { fromM: m - 0.9, toM: m + 0.9 }, footM = depthAt(m), outline = rectangle(-1.1, 1.1, footM, -2.05)
-      loft(pen, frame, pier, [], { outline, finishes: [LOOK.pier], stepM: STEP_M })
-      for (const isAway of [false, true]) drawCap(pen, frame, isAway ? pier.toM : pier.fromM, [[-1.1, footM], [1.1, footM]], [[-1.1, -2.05], [1.1, -2.05]], LOOK.pier, { isAway })
+  function drawBridge(pen: Pen, part: Range, bond: Bond): void {
+    const wide = dressedIn(part)
+    /** 站台、另一条轨道接出去的一侧不立栏板。对向轨道外侧没有站台的，栏板照样立在它外面 */
+    const isOpen = ({ mate, across, trackM, bypassM, sides }: (typeof wide)[number], k: number) => {
+      const isTracked = Math.sign(trackM ?? 0) === k
+      return Math.sign(bypassM ?? 0) === k || (mate && mate === path.mate && !across && isTracked ? false : isTracked || sides.some((s) => s.side === k))
     }
+    drawViaduct(pen, path, {
+      part, view, drawn: bents, footAt: depthAt, isByPlatform: (m) => platformAt(path, m, 6) !== null,
+      ...(bond === 'shared' && mated && { mate: { path: mated, offsetAt } }),
+      wallsOf: (k) => unblocked(without(part, wide.filter((hall) => isOpen(hall, k))), k, (m) => (bond === 'shared' && offsetAt(m) * k > 0 ? offsetAt(m) : 0)),
+    })
   }
 
   /** 地下没有站台的一侧：贴着隧道边一面墙。揭开顶看时，墙后面盖平 */
   function drawBlindWall(pen: Pen, part: Range, side: -1 | 1, lidM: number): void {
     const { halfM, floorM, dadoM, bandM } = ROOM, topM = Math.min(ROOM.topM, lidM), at = side * BLIND_M, heights = [topM, dadoM + bandM, dadoM, floorM].filter((h) => h <= topM)
-    loft(pen, frame, part, [], { stepM: STEP_M, tileM: 1, outline: heights.map((h) => [at, h] as const), finishes: heights.slice(1).map((h) => (h === dadoM ? LOOK.dado : LOOK.wall)) })
-    if (lidM < ROOM.topM) loft(pen, frame, part, [], { stepM: STEP_M, outline: side < 0 ? [[-halfM, topM], [at, topM]] : [[at, topM], [halfM, topM]], finishes: [LOOK.bench] })
+    lay(pen, frame, part, [], { stepM: STEP_M, tileM: 1, outline: heights.map((h) => [at, h] as const), finishes: heights.slice(1).map((h) => (h === dadoM ? LOOK.dado : LOOK.wall)) })
+    if (lidM < ROOM.topM) lay(pen, frame, part, [], { stepM: STEP_M, outline: side < 0 ? [[-halfM, topM], [at, topM]] : [[at, topM], [halfM, topM]], finishes: [LOOK.bench] })
   }
 
   function drawPlatforms(pen: Pen, range: Range, lidM: number): void {
@@ -226,11 +435,19 @@ export function createExteriorWay(path: ExteriorPath, material: Material): Exter
       for (const side of [-1, 1] as const) if (!sides.includes(side)) for (const { part, isUnder } of pieces) if (isUnder) drawBlindWall(pen, part, side, lidM)
       for (const { part, isUnder } of pieces) for (const side of sides) {
         const isRaised = !isUnder, look = isRaised ? LOOK : ROOM_LOOK, own = path.looks?.[index], hall = dressed(index, stopM), isWide = isRaised && !hall && own?.form === 'same-level'
-        const farM = isWide ? WIDE.farM : PLATFORM.farM, nearM = path.berth?.nearM ?? PLATFORM.nearM, topM = PLATFORM.topM + (isDeep ? PLATFORM.deepM : 0), left = side < 0 ? -farM : nearM, right = side < 0 ? -nearM : farM, line = side < 0 ? [right - 0.5, right - 0.35] as const : [left + 0.35, left + 0.5] as const
+        // 对向轨道从外侧不远处过的，站台收到它里面
+        const farM = isWide ? WIDE.farM : Math.min(PLATFORM.farM, own?.design ? hallOf(path, index, stopM).sides.find((s) => s.side === side)?.farM ?? Infinity : Infinity), nearM = path.berth?.nearM ?? PLATFORM.nearM, topM = PLATFORM.topM + (isDeep ? PLATFORM.deepM : 0), left = side < 0 ? -farM : nearM, right = side < 0 ? -nearM : farM, line = side < 0 ? [right - 0.5, right - 0.35] as const : [left + 0.35, left + 0.5] as const
         // 站棚盖着的一段照不到太阳
         const roofs = hall && isRaised ? hall.sides.flatMap((s) => (s.side === side && s.roof.toM > part.fromM && s.roof.fromM < part.toM ? [{ fromM: Math.max(part.fromM, s.roof.fromM), toM: Math.min(part.toM, s.roof.toM) }] : [])) : []
-        for (const [spans, face] of [[without(part, roofs), look.platform], [roofs, LOOK.shaded]] as const) for (const span of spans) loft(pen, frame, span, [], { outline: rectangle(left, right, topM - 0.5, topM), finishes: [face], stepM: STEP_M })
-        loft(pen, frame, part, [], { outline: [[line[0], topM + 0.012], [line[1], topM + 0.012]], finishes: [look.edge], stepM: STEP_M })
+        for (const [spans, face] of [[without(part, roofs), look.platform], [roofs, LOOK.shaded]] as const) for (const span of spans) lay(pen, frame, span, [], { outline: rectangle(left, right, topM - 0.5, topM), finishes: [face], stepM: STEP_M, tileM: 1 })
+        lay(pen, frame, part, [], { outline: [[line[0], topM + 0.012], [line[1], topM + 0.012]], finishes: [look.edge], stepM: STEP_M })
+        // 站台边一条深色的石材，一块一块接起来，外沿一道浅色护角
+        const lip = side < 0 ? [right - 0.32, right] as const : [left, left + 0.32] as const, nose = side < 0 ? [right - 0.05, right + 0.004] as const : [left - 0.004, left + 0.05] as const
+        lay(pen, frame, part, [], { outline: [[lip[0], topM + 0.01, 0], [lip[1], topM + 0.01, 0.3]], finishes: [look.lip], stepM: STEP_M, tileM: 1 })
+        lay(pen, frame, part, [], { outline: [[nose[0], topM + 0.013], [nose[1], topM + 0.013]], finishes: [look.nose], stepM: STEP_M })
+        // 盲道：黄线里面一条，直行的长条纹
+        const tactile = side < 0 ? [right - 1.42, right - 1.12] as const : [left + 1.12, left + 1.42] as const
+        lay(pen, frame, part, [], { outline: [[tactile[0], topM + 0.014, 0], [tactile[1], topM + 0.014, 0.3]], finishes: [look.tactile], stepM: STEP_M, tileM: 1 })
         for (const isAway of [false, true]) drawCap(pen, frame, isAway ? part.toM : part.fromM, [[left, topM - 0.5], [right, topM - 0.5]], [[left, topM], [right, topM]], look.platform, { isAway })
         drawBoards(pen, part, stopM, side, topM, boardHeightOf(path, index))
         if (hall) continue
@@ -249,8 +466,8 @@ export function createExteriorWay(path: ExteriorPath, material: Material): Exter
         if (!isRaised) continue
         // 站棚靠轨道一侧缩到 3.6 m 以外：跟车时视线从棚上看得到车顶，从棚下看得到车身
         const eaves = side < 0 ? [left + 0.2, right - 1.95] as const : [left + 1.95, right - 0.2] as const
-        if (roof.toM > roof.fromM) loft(pen, frame, roof, [], { outline: [[eaves[0], 5.05], [eaves[1], 5.05], [eaves[1], 4.9], [eaves[0], 4.9], [eaves[0], 5.05]], finishes: [LOOK.canopy], stepM: STEP_M })
-        if (roof.toM > roof.fromM) for (const m of ticks(roof, 12)) loft(pen, frame, { fromM: m, toM: m + 0.3 }, [], { outline: rectangle(side * 4.1 - 0.15, side * 4.1 + 0.15, topM, 4.95), finishes: [LOOK.canopy], stepM: STEP_M })
+        if (roof.toM > roof.fromM) lay(pen, frame, roof, [], { outline: [[eaves[0], 5.05], [eaves[1], 5.05], [eaves[1], 4.9], [eaves[0], 4.9], [eaves[0], 5.05]], finishes: [LOOK.canopy], stepM: STEP_M })
+        if (roof.toM > roof.fromM) for (const m of ticks(roof, 12)) lay(pen, frame, { fromM: m, toM: m + 0.3 }, [], { outline: rectangle(side * 4.1 - 0.15, side * 4.1 + 0.15, topM, 4.95), finishes: [LOOK.canopy], stepM: STEP_M })
       }
     }
   }
@@ -260,9 +477,9 @@ export function createExteriorWay(path: ExteriorPath, material: Material): Exter
     for (const markM of marksM) {
       const m = stopM + markM
       if (m < range.fromM || m + 0.1 > range.toM) continue
-      loft(pen, frame, { fromM: m, toM: m + 0.1 }, [], { outline: rectangle(at - halfM - 0.05, at + halfM + 0.05, bottomM - 0.05, topM + 0.05), finishes: [LOOK.board], stepM: STEP_M })
+      lay(pen, frame, { fromM: m, toM: m + 0.1 }, [], { outline: rectangle(at - halfM - 0.05, at + halfM + 0.05, bottomM - 0.05, topM + 0.05), finishes: [LOOK.board], stepM: STEP_M })
       for (const isAway of [false, true]) drawCap(pen, frame, isAway ? m + 0.1 : m, [[at - halfM - 0.05, bottomM - 0.05], [at + halfM + 0.05, bottomM - 0.05]], [[at - halfM - 0.05, topM + 0.05], [at + halfM + 0.05, topM + 0.05]], LOOK.board, { isAway })
-      loft(pen, frame, { fromM: m + 0.02, toM: m + 0.1 }, [], { outline: rectangle(at - 0.05, at + 0.05, floorM, bottomM), finishes: [LOOK.board], stepM: STEP_M })
+      lay(pen, frame, { fromM: m + 0.02, toM: m + 0.1 }, [], { outline: rectangle(at - 0.05, at + 0.05, floorM, bottomM), finishes: [LOOK.board], stepM: STEP_M })
       // 立柱朝来车的一面
       if (path.looks) drawCap(pen, frame, m + 0.02, [[at - 0.05, floorM], [at + 0.05, floorM]], [[at - 0.05, bottomM], [at + 0.05, bottomM]], LOOK.board)
     }
@@ -289,27 +506,34 @@ export function createExteriorWay(path: ExteriorPath, material: Material): Exter
   let last = ''
   return {
     mesh: surface.mesh,
-    update(range, origin, lidM, isAlone = false) {
-      const key = [range.fromM, range.toM, origin.x, origin.z, lidM.toFixed(2), isAlone].join()
+    update(range, origin, lidM, isAlone = false, from) {
+      const key = [range.fromM, range.toM, origin.x, origin.z, lidM.toFixed(2), isAlone, from?.atM, from?.isCab].join()
       if (key === last) return
       last = key
       isAll = isAlone
+      view = from
+      frame.forget()
       surface.refill(origin, boundsOf(frame, range, origin, 60), (pen) => {
+        bents.clear()
         const rooms = platformsIn(range)
-        for (const { part, zone, isOwn, isHall, isRoom, wallM } of split(range, rooms)) {
-          if (zone === 'cut') drawCut(pen, part, isHall, isRoom, lidM, range)
-          if (zone === 'trough') drawTrough(pen, part, range, wallM, rooms)
-          if (zone === 'bridge') for (const own of offBridge(part)) drawBridge(pen, own)
-          if (zone === 'level') loft(pen, frame, part, [], { stepM: STEP_M, finishes: [LOOK.ballast, LOOK.deck, LOOK.ballast], outline: (m) => { const foot = Math.min(-0.45, depthAt(m)), spread = 2.9 + (-0.4 - foot) * 1.3; return [[-spread, foot], [-2.7, -0.4], [2.7, -0.4], [spread, foot]] } })
+        for (const { part, zone, isOwn, isHall, isRoom, bond } of split(range, rooms)) {
+          // 坐在车里、顶又盖着，土层全在管片和墙后面
+          if (zone === 'cut' && !(view?.isCab && lidM >= 6 && !isHall)) drawCut(pen, part, isHall, isRoom, lidM, range, bond !== 'none')
+          if (zone === 'trough') drawTrough(pen, part, range, rooms)
+          if (zone === 'bridge') for (const own of offBridge(part)) drawBridge(pen, own, bond)
+          if (zone === 'level') drawVerge(pen, frame, part, depthAt, bond === 'shared' ? offsetAt : () => 0)
+          if (mated && bond !== 'none') drawMate(pen, mated, part, zone, bond, lidM, range)
           if (!isOwn) continue
           if (isRoom && dressedIn(part).length > 0) drawPit(pen, part, lidM)
           else if (isRoom) drawRoom(pen, part, lidM)
           else if (zone === 'cut') drawTube(pen, part, lidM)
-          drawTrackBed(pen, part, zone, isRoom ? ROOM_LOOK : LOOK)
-          drawSupply(pen, path, { part, zone, lidM })
+          drawTrackBed(pen, part, zone, isRoom)
+          drawSupply(pen, path, { part, zone, lidM, ...(view && { view }) })
+          if (!isRoom) drawLimitSigns(pen, path, part, { view, isSunk: zone === 'cut', lidM, side: zone === 'cut' && path.supply === 'third-rail' ? -1 : 1, isByPlatform: (m) => platformAt(path, m, 2) !== null })
         }
         for (const { fromM, toM } of rooms) for (const m of [fromM, toM]) if (m > range.fromM && m < range.toM && zoneAt(m) === 'cut') drawRoomEnd(pen, m, lidM, m === fromM)
         drawPlatforms(pen, range, lidM)
+        drawIdle(pen, range, lidM)
       })
     },
     dispose: () => surface.dispose(),

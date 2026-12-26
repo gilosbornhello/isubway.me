@@ -1,0 +1,74 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "各线工作日的行车间隔，秒。新加坡没有公布逐线时刻表，数字来自陆路交通管理局和交通部的公开说法，多是全网或整条线的约数。hours 是早高峰起止、晚高峰起止。null 是没查到。",
+  "sources": {
+    "lta-2024": {
+      "title": "Public transport: Keeping it convenient, affordable",
+      "publisher": "Land Transport Authority",
+      "url": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2024/9/media-replies/public-transport---keeping-it-convenient--affordable.html",
+      "date": "2024-09",
+      "accessed": "2026-12-25",
+      "scope": "全网工作日高峰平均 2 到 3 分钟，平峰和周末约 5 分钟，汤申-东海岸线平峰约 6 分钟",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "lta-net": {
+      "title": "Rail Network",
+      "publisher": "Land Transport Authority",
+      "url": "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "全网早高峰 7 点到 9 点 2 到 3 分钟，平峰约 5 到 7 分钟；各线列表",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "lta-ccl6": {
+      "title": "Explore Three New Circle Line Stage 6 Stations on 4 July 2026",
+      "publisher": "Land Transport Authority",
+      "url": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/6/news-releases/explore-three-new-circle-line-stage-6-stations-on-4-july-2026.html",
+      "date": "2026-06",
+      "accessed": "2026-12-25",
+      "scope": "环线 2026-07-12 合拢，三座新站，合拢后的班次",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "lta-tel4": {
+      "title": "Factsheet: Explore Seven New Thomson-East Coast Line Stage 4 Stations on 21 June",
+      "publisher": "Land Transport Authority",
+      "url": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2024/6/news-releases/explore_seven_new_TEL_stage_4_stations.html",
+      "date": "2024-06",
+      "accessed": "2026-12-25",
+      "scope": "汤申-东海岸线全程高峰 3 分钟、平峰 6 分钟，2024-06-23 起",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "mot-nel": {
+      "title": "Written Reply to Parliamentary Questions on Correlation Between Number of Trains Operating on NEL During Peak and Capacity Utilisation",
+      "publisher": "Ministry of Transport",
+      "url": "https://www.mot.gov.sg/news-resources/newsroom/written-reply-to-parliamentary-questions-on-correlation-between-number-of-trains-operating-on-nel-during-peak-and-capacity-utilisation/",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "东北线早高峰 7:30 到 9:30 最多 40 列车，间隔不到 2 分钟",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "unknown": {
+    "cgl": "支线单独往返，间隔没有查到。陆路交通管理局只写全网的约数，不知道算不算支线"
+  },
+  "lines": {
+    "nsl": {"hours": [7, 9, 17, 19], "level": "public", "kind": "average", "source": "lta-2024", "date": "2024-09 的说法", "zones": [{"between": ["jurong-east", "marina-south-pier"], "am": 180, "flat": 300, "pm": 180, "other": 300}], "note": "官方只写全网工作日高峰平均 2 到 3 分钟、平峰约 5 分钟，没有逐线写。取长的一头。另一页写平峰 5 到 7 分钟。晚高峰和早高峰按一样写，晚高峰的钟点没有查到，按 17 点到 19 点；其他时段按平峰"},
+    "ewl": {"hours": [7, 9, 17, 19], "level": "public", "kind": "average", "source": "lta-2024", "date": "2024-09 的说法", "zones": [{"between": ["pasir-ris", "tuas-link"], "am": 180, "flat": 300, "pm": 180, "other": 300}], "note": "官方只写全网工作日高峰平均 2 到 3 分钟、平峰约 5 分钟，没有逐线写。取长的一头。另一页写平峰 5 到 7 分钟。晚高峰和早高峰按一样写，晚高峰的钟点没有查到，按 17 点到 19 点；其他时段按平峰"},
+    "dtl": {"hours": [7, 9, 17, 19], "level": "public", "kind": "average", "source": "lta-2024", "date": "2024-09 的说法", "zones": [{"between": ["bukit-panjang", "expo"], "am": 180, "flat": 300, "pm": 180, "other": 300}], "note": "官方只写全网工作日高峰平均 2 到 3 分钟、平峰约 5 分钟，没有逐线写。取长的一头。另一页写平峰 5 到 7 分钟。晚高峰和早高峰按一样写，晚高峰的钟点没有查到，按 17 点到 19 点；其他时段按平峰"},
+    "nel": {"hours": [7, 9, 17, 19], "level": "public", "kind": "mixed", "source": "mot-nel", "date": "2025 年以后的说法", "zones": [{"between": ["harbourfront", "punggol-coast"], "am": 120, "flat": 300, "pm": 120, "other": 300}], "note": "早高峰 7:30 到 9:30 间隔不到 2 分钟，取 120 秒，是最密的一阵；平峰是全网约 5 分钟的平均数。晚高峰和早高峰按一样写，晚高峰的钟点没有查到，按 17 点到 19 点；其他时段按平峰"},
+    "ccl": {"hours": [7, 9, 17, 19], "level": "public", "kind": "average", "source": "lta-ccl6", "date": "2026-07-12 起", "zones": [{"between": ["inner", "outer"], "am": 120, "flat": 360, "pm": 120, "other": 360}], "note": "高峰主环约 2 分钟，平峰和周末平均 5 到 6 分钟，取长的一头。连多美歌方向的车在内；宝门廊到海湾舫、滨海湾一段只有环线的车，约 4 分钟，一圈只能写一个数，没有分开。晚高峰和早高峰按一样写，晚高峰的钟点没有查到，按 17 点到 19 点；其他时段按平峰", "merged": ["ccb"]},
+    "ccb": {"hours": [7, 9, 17, 19], "level": "public", "kind": "average", "source": "lta-ccl6", "date": "2026-07-12 起", "zones": [{"between": ["dhoby-ghaut", "stadium"], "am": 240, "flat": 360, "pm": 240, "other": 360}, {"between": ["stadium", "prince-edward-road"], "am": 240, "flat": 0, "pm": 240, "other": 0}], "note": "高峰多美歌到宝门廊、海湾舫、滨海湾约 4 分钟，平峰和周末平均 5 到 6 分钟，取长的一头。平峰的车到体育场就折返，体育场以远写 0，那一段平峰只有环线的车。晚高峰和早高峰按一样写，晚高峰的钟点没有查到，按 17 点到 19 点；其他时段按平峰"},
+    "tel": {"hours": [7, 9, 17, 19], "level": "public", "kind": "average", "source": "lta-tel4", "date": "2024-06-23 起", "zones": [{"between": ["woodlands-north", "bayshore"], "am": 180, "flat": 360, "pm": 180, "other": 360}], "note": "全程高峰 3 分钟、平峰 6 分钟。晚高峰和早高峰按一样写，晚高峰的钟点没有查到，按 17 点到 19 点；其他时段按平峰"}
+  }
+}

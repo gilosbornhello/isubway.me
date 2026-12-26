@@ -1,0 +1,7146 @@
+{
+  "schema": "itrain.city-pack/1",
+  "id": "tokyo",
+  "version": "1.0.0",
+  "status": "open",
+  "name": {
+    "zh": "东京",
+    "en": "Tokyo",
+    "local": "東京",
+    "lang": "ja"
+  },
+  "timeZone": "Asia/Tokyo",
+  "origin": {
+    "lat": 35.7,
+    "lon": 139.72,
+    "metresPerDegree": {
+      "lat": 110953.5,
+      "lon": 90503.9
+    }
+  },
+  "roadSide": {
+    "value": "left",
+    "level": "inferred",
+    "source": "design",
+    "note": "日本道路靠左行车，是常识，没有另找条文"
+  },
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "toei-line": {
+      "title": "交通局の概要 都営地下鉄：営業線の概要（線区）",
+      "publisher": "東京都交通局／東京都オープンデータカタログ",
+      "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/about/about_subway_gaiyou_01.csv",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "都营四条线的区间、营业里程和站数",
+      "licence": "CC BY 4.0，署名“東京都交通局”",
+      "level": "public",
+      "reuse": "open"
+    },
+    "toei-spec": {
+      "title": "交通局の概要 都営地下鉄：営業線の概要（車両・規格）",
+      "publisher": "東京都交通局／東京都オープンデータカタログ",
+      "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/about/about_subway_gaiyou_02.csv",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车长、编成、轨距、电气方式和保安装置",
+      "licence": "CC BY 4.0，署名“東京都交通局”",
+      "level": "public",
+      "reuse": "open"
+    },
+    "toei-run": {
+      "title": "交通局の概要 都営地下鉄：営業線の概要（運転）",
+      "publisher": "東京都交通局／東京都オープンデータカタログ",
+      "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/about/about_subway_gaiyou_03.csv",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "最高速度和直通的对方",
+      "licence": "CC BY 4.0，署名“東京都交通局”",
+      "level": "public",
+      "reuse": "open"
+    },
+    "toei-km": {
+      "title": "都営地下鉄キロ程表",
+      "publisher": "東京都交通局／東京都オープンデータカタログ",
+      "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/080_002b.csv",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "都营四条线的逐段站间里程",
+      "licence": "CC BY 4.0，署名“東京都交通局”",
+      "level": "public",
+      "reuse": "open"
+    },
+    "toei-zh": {
+      "title": "都营地铁各站页面（官方简体中文）",
+      "publisher": "東京都交通局",
+      "url": "https://www.kotsu.metro.tokyo.jp/ch_k/services/subway.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "只取站名。站页挡自动读取，没有打开，站名是从搜索引擎列出的页面标题和邻站栏看到的",
+      "licence": "运营方网页，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "ja-mita": {
+      "title": "都営地下鉄三田線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111808866",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、历史、车站和开通经过。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-asakusa": {
+      "title": "都営地下鉄浅草線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111958416",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-chiyoda": {
+      "title": "東京メトロ千代田線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112224456",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-fukutoshin": {
+      "title": "東京メトロ副都心線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111784628",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-ginza": {
+      "title": "東京メトロ銀座線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112277681",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-hanzomon": {
+      "title": "東京メトロ半蔵門線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111703701",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-hibiya": {
+      "title": "東京メトロ日比谷線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112179190",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-marunouchi": {
+      "title": "東京メトロ丸ノ内線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112277993",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-namboku": {
+      "title": "東京メトロ南北線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111866216",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-oedo": {
+      "title": "都営地下鉄大江戸線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112096809",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-shinjuku": {
+      "title": "都営地下鉄新宿線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111894151",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-stations": {
+      "title": "日文维基百科：东京各地铁站条目，一站一页",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/wiki/Category:%E6%9D%B1%E4%BA%AC%E5%9C%B0%E4%B8%8B%E9%89%84%E3%81%AE%E9%89%84%E9%81%93%E9%A7%85",
+      "date": "每条的 page 里有修订号",
+      "accessed": "2026-12-25",
+      "scope": "车站条目里写的读音、站台和各线开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-tozai": {
+      "title": "東京メトロ東西線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112219687",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-yurakucho": {
+      "title": "東京メトロ有楽町線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112172237",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-limits": {
+      "title": "OpenStreetMap 轨道上的限速标签",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "银座线、千代田线、东西线有几段轨道写的限速比原来开得低",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-tags": {
+      "title": "OpenStreetMap 轨道和线路关系的标签",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "线路关系和它们的总关系里写的线号、颜色、起讫",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    },
+    "toei-open": {
+      "title": "都営地下鉄 開通年月日（浅草線、新宿線、大江戸線）",
+      "publisher": "東京都交通局／東京都オープンデータカタログ",
+      "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/about/about_subway_asakusa.csv",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "各区间开通的日期，一条线一份表",
+      "licence": "CC BY 4.0，署名“東京都交通局”",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-asakusa": {
+      "title": "淺草線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95647075",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-chiyoda": {
+      "title": "千代田線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94256898",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-fukutoshin": {
+      "title": "副都心線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93560327",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-ginza": {
+      "title": "銀座線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94736000",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-hanzomon": {
+      "title": "半藏門線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94263188",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-hibiya": {
+      "title": "日比谷線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93559771",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-marunouchi": {
+      "title": "丸之內線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93558889",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-namboku": {
+      "title": "南北線 (東京地下鐵)",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93739114",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-oedo": {
+      "title": "大江戶線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96158242",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-shinjuku": {
+      "title": "新宿線 (都營地下鐵)",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95928455",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-tozai": {
+      "title": "東西線 (東京地下鐵)",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94167132",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-yurakucho": {
+      "title": "有樂町線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95913700",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "extract": {
+    "title": "Geofabrik 关东分区包 261224",
+    "url": "https://download.geofabrik.de/asia/japan/kanto/kanto-261224.osm.pbf",
+    "file": "kanto.osm.pbf",
+    "bytes": 533462695,
+    "sha256": "266c9b90a0705540d8336baecfc264edccfcca360fbc15abe0b159697e8b3442",
+    "dataUntil": "2026-12-24T21:21:14Z",
+    "accessed": "2026-12-25",
+    "licence": "ODbL 1.0，© OpenStreetMap contributors",
+    "level": "public",
+    "relations": [
+      443286,
+      8019910,
+      8026074,
+      443281,
+      443282,
+      8015932,
+      8015931,
+      8015930,
+      443272,
+      8026155,
+      5371620,
+      8026141,
+      21780070,
+      21780069,
+      443269,
+      11371520,
+      443279,
+      8026159,
+      7730199,
+      8026070,
+      5375678,
+      8026168,
+      3302734,
+      8019849,
+      8019858,
+      443259,
+      8019883,
+      3355612
+    ]
+  },
+  "curve": {
+    "cantMm": {
+      "value": 105,
+      "level": "inferred",
+      "source": "ja-cant",
+      "note": "没有查到都营和东京地下铁各线用多少。取同为 1067 mm 轨距的 JR 在来线上限 105 mm"
+    },
+    "deficiencyMm": {
+      "value": 60,
+      "level": "inferred",
+      "source": "ja-cant",
+      "note": "没有查到都营和东京地下铁各线用多少。取 1067 mm 轨距普通车辆的规定值 60 mm"
+    },
+    "factor": {
+      "value": 8.4,
+      "level": "public",
+      "source": "mlit",
+      "hand": "first",
+      "note": "日本的公式直接用轨距：1067 / 127"
+    },
+    "note": "超高和系数用日本 1067 mm 轨距的数，不是中国的。1435 mm 和 1372 mm 轨距的线也用这一组：假设超高和欠超高的上限随轨距同比变化，推出的限速就和 1067 mm 的公式完全相同。这是推定，不是各线的规定；查到某条线自己的超高上限或限速，就以查到的为准。",
+    "sources": {
+      "mlit": {
+        "title": "鉄道に関する技術上の基準を定める省令等の解釈基準",
+        "publisher": "国土交通省",
+        "url": "https://www.mlit.go.jp/common/001968198.pdf",
+        "date": "2026-03-31",
+        "accessed": "2026-12-25",
+        "scope": "全国通用的技术标准。曲线超高 C = G·V²/127R，G 是轨距。不是这条线实际设了多少超高",
+        "licence": "政府公开文件，只引用公式",
+        "level": "public",
+        "reuse": "facts"
+      },
+      "ja-cant": {
+        "title": "カント (路線)",
+        "publisher": "日文维基百科编者",
+        "url": "https://ja.wikipedia.org/w/index.php?oldid=102172793",
+        "date": "2026-12-25 访问",
+        "accessed": "2026-12-25",
+        "scope": "日本铁路常用的超高和欠超高上限。写的是 JR 在来线，不是都营。二手资料，不是运营方确认",
+        "licence": "CC BY-SA 4.0",
+        "level": "public",
+        "reuse": "open"
+      }
+    }
+  },
+  "corrections": [
+    {
+      "element": "relation/8015931",
+      "tag": "ref",
+      "from": "M",
+      "value": "Mb",
+      "source": "osm-tags",
+      "note": "地图上支线和本线写同一个线号。这里分开列，才改成自己的编号，不是地图写错"
+    },
+    {
+      "element": "relation/8015931",
+      "tag": "colour",
+      "from": null,
+      "value": "#F62E36",
+      "source": "osm-tags",
+      "note": "线路关系没有写颜色，按同一条线的总关系"
+    },
+    {
+      "element": "relation/8015930",
+      "tag": "ref",
+      "from": "M",
+      "value": "Mb",
+      "source": "osm-tags",
+      "note": "地图上支线和本线写同一个线号。这里分开列，才改成自己的编号，不是地图写错"
+    },
+    {
+      "element": "relation/443279",
+      "tag": "to",
+      "from": "押上",
+      "value": "押上〈スカイツリー前〉",
+      "source": "osm-tags",
+      "note": "起讫标签的写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/8026159",
+      "tag": "from",
+      "from": "押上",
+      "value": "押上〈スカイツリー前〉",
+      "source": "osm-tags",
+      "note": "起讫标签的写法和站表不同，按站表"
+    }
+  ],
+  "transfers": [
+    {
+      "name": "目黑",
+      "opened": {
+        "mita": "2000-09-26",
+        "namboku": "2000-09-26"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111564610"
+    },
+    {
+      "name": "白金台",
+      "opened": {
+        "mita": "2000-09-26",
+        "namboku": "2000-09-26"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110943049"
+    },
+    {
+      "name": "白金高轮",
+      "opened": {
+        "mita": "2000-09-26",
+        "namboku": "2000-09-26"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110943023"
+    },
+    {
+      "name": "三田",
+      "opened": {
+        "mita": "1973-11-27",
+        "asakusa": "1968-06-21"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=112036001"
+    },
+    {
+      "name": "日比谷",
+      "opened": {
+        "mita": "1972-06-30",
+        "hibiya": "1964-08-29",
+        "chiyoda": "1971-03-20"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111972941"
+    },
+    {
+      "name": "大手町",
+      "opened": {
+        "mita": "1972-06-30",
+        "marunouchi": "1956-07-20",
+        "tozai": "1966-10-01",
+        "chiyoda": "1969-12-20",
+        "hanzomon": "1989-01-26"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111289713"
+    },
+    {
+      "name": "神保町",
+      "opened": {
+        "mita": "1972-06-30",
+        "hanzomon": "1989-01-26",
+        "shinjuku": "1980-03-16"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111255552"
+    },
+    {
+      "name": "春日",
+      "opened": {
+        "mita": "1972-06-30",
+        "oedo": "2000-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110924289"
+    },
+    {
+      "name": "涩谷",
+      "opened": {
+        "ginza": "1938-12-20",
+        "hanzomon": "1978-08-01",
+        "fukutoshin": "2008-06-14"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=112169434"
+    },
+    {
+      "name": "表参道",
+      "opened": {
+        "ginza": "1938-11-18",
+        "chiyoda": "1972-10-20",
+        "hanzomon": "1978-08-01"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111916411"
+    },
+    {
+      "name": "青山一丁目",
+      "opened": {
+        "ginza": "1938-11-18",
+        "hanzomon": "1978-08-01",
+        "oedo": "2000-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111703677"
+    },
+    {
+      "name": "赤坂见附",
+      "opened": {
+        "ginza": "1938-11-18",
+        "marunouchi": "1959-03-15"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=112242138"
+    },
+    {
+      "name": "溜池山王",
+      "opened": {
+        "ginza": "1997-09-30",
+        "namboku": "1997-09-30"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110944078"
+    },
+    {
+      "name": "新桥",
+      "opened": {
+        "ginza": null,
+        "asakusa": "1963-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111878806",
+      "note": "车站条目的历史里没有找到银座线自己的日期"
+    },
+    {
+      "name": "银座",
+      "opened": {
+        "ginza": "1934-03-03",
+        "marunouchi": "1957-12-15",
+        "hibiya": "1964-08-29"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111997973"
+    },
+    {
+      "name": "日本桥",
+      "opened": {
+        "ginza": "1932-12-24",
+        "tozai": "1967-09-14",
+        "asakusa": "1963-02-28"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111300606"
+    },
+    {
+      "name": "三越前",
+      "opened": {
+        "ginza": "1932-04-29",
+        "hanzomon": "1989-01-26"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110674631"
+    },
+    {
+      "name": "上野",
+      "opened": {
+        "ginza": "1927-12-30",
+        "hibiya": "1961-03-28"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=112218147"
+    },
+    {
+      "name": "浅草",
+      "opened": {
+        "ginza": "1927-12-30",
+        "asakusa": "1960-12-04"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=112264039"
+    },
+    {
+      "name": "中野坂上",
+      "opened": {
+        "marunouchi": "1961-02-08",
+        "marunouchi-branch": "1961-02-08",
+        "oedo": "1997-12-19"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110650720"
+    },
+    {
+      "name": "新宿",
+      "opened": {
+        "marunouchi": "1959-03-15",
+        "shinjuku": "1980-03-16",
+        "oedo": "1997-12-19"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=112243063"
+    },
+    {
+      "name": "新宿三丁目",
+      "opened": {
+        "marunouchi": "1959-03-15",
+        "fukutoshin": "2008-06-14",
+        "shinjuku": "1980-03-16"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111812092"
+    },
+    {
+      "name": "四谷",
+      "opened": {
+        "marunouchi": "1959-03-15",
+        "namboku": "1996-03-26"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111483311"
+    },
+    {
+      "name": "国会议事堂前",
+      "opened": {
+        "marunouchi": "1959-03-15",
+        "chiyoda": "1972-10-20"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111935800"
+    },
+    {
+      "name": "霞关",
+      "opened": {
+        "marunouchi": "1958-10-15",
+        "hibiya": "1964-03-25",
+        "chiyoda": "1971-03-20"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111959610"
+    },
+    {
+      "name": "本乡三丁目",
+      "opened": {
+        "marunouchi": "1954-01-20",
+        "oedo": "2000-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111861401"
+    },
+    {
+      "name": "后乐园",
+      "opened": {
+        "marunouchi": "1954-01-20",
+        "namboku": "1996-03-26"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110660684"
+    },
+    {
+      "name": "池袋",
+      "opened": {
+        "marunouchi": "1954-01-20",
+        "yurakucho": "1974-10-30",
+        "fukutoshin": "1994-12-07"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=112169432"
+    },
+    {
+      "name": "六本木",
+      "opened": {
+        "hibiya": "1964-03-25",
+        "oedo": "2000-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111861385"
+    },
+    {
+      "name": "东银座",
+      "opened": {
+        "hibiya": "1963-02-28",
+        "asakusa": "1963-02-28"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111030908"
+    },
+    {
+      "name": "茅场町",
+      "opened": {
+        "hibiya": "1963-02-28",
+        "tozai": "1967-09-14"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111311755"
+    },
+    {
+      "name": "人形町",
+      "opened": {
+        "hibiya": "1962-05-31",
+        "asakusa": "1962-09-30"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=112268928"
+    },
+    {
+      "name": "北千住",
+      "opened": {
+        "hibiya": "1962-05-31",
+        "chiyoda": "1969-12-20"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111876300"
+    },
+    {
+      "name": "饭田桥",
+      "opened": {
+        "tozai": "1964-12-23",
+        "yurakucho": "1974-10-30",
+        "namboku": "1996-03-26",
+        "oedo": "2000-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111032947"
+    },
+    {
+      "name": "九段下",
+      "opened": {
+        "tozai": "1964-12-23",
+        "hanzomon": "1989-01-26",
+        "shinjuku": "1980-03-16"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111861374"
+    },
+    {
+      "name": "门前仲町",
+      "opened": {
+        "tozai": "1967-09-14",
+        "oedo": "2000-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111314415"
+    },
+    {
+      "name": "明治神宫前〈原宿〉",
+      "opened": {
+        "chiyoda": "1972-10-20",
+        "fukutoshin": "2008-06-14"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111905278"
+    },
+    {
+      "name": "和光市",
+      "opened": {
+        "yurakucho": "1987-08-25",
+        "fukutoshin": "1987-08-25"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111729007"
+    },
+    {
+      "name": "地下铁成增",
+      "opened": {
+        "yurakucho": "1983-06-24",
+        "fukutoshin": "1983-06-24"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=112172362"
+    },
+    {
+      "name": "地下铁赤冢",
+      "opened": {
+        "yurakucho": "1983-06-24",
+        "fukutoshin": "1983-06-24"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111115540"
+    },
+    {
+      "name": "平和台",
+      "opened": {
+        "yurakucho": "1983-06-24",
+        "fukutoshin": "1983-06-24"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111112909"
+    },
+    {
+      "name": "冰川台",
+      "opened": {
+        "yurakucho": "1983-06-24",
+        "fukutoshin": "1983-06-24"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111766280"
+    },
+    {
+      "name": "小竹向原",
+      "opened": {
+        "yurakucho": "1983-06-24",
+        "fukutoshin": "1983-06-24"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111110552"
+    },
+    {
+      "name": "千川",
+      "opened": {
+        "yurakucho": "1983-06-24",
+        "fukutoshin": "2008-06-14"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111092521"
+    },
+    {
+      "name": "要町",
+      "opened": {
+        "yurakucho": "1983-06-24",
+        "fukutoshin": "2008-06-14"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111089184"
+    },
+    {
+      "name": "市谷",
+      "opened": {
+        "yurakucho": "1974-10-30",
+        "namboku": "1996-03-26",
+        "shinjuku": "1980-03-16"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=112156591"
+    },
+    {
+      "name": "永田町",
+      "opened": {
+        "yurakucho": "1974-10-30",
+        "hanzomon": "1979-09-21",
+        "namboku": "1997-09-30"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110940016"
+    },
+    {
+      "name": "月岛",
+      "opened": {
+        "yurakucho": "1988-06-08",
+        "oedo": "2000-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111921536"
+    },
+    {
+      "name": "清澄白河",
+      "opened": {
+        "hanzomon": "2003-03-19",
+        "oedo": "2000-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110661422"
+    },
+    {
+      "name": "住吉",
+      "opened": {
+        "hanzomon": "2003-03-19",
+        "shinjuku": "1978-12-21"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110811321"
+    },
+    {
+      "name": "押上",
+      "opened": {
+        "hanzomon": "2003-03-19",
+        "asakusa": "1960-12-04"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=111877425"
+    },
+    {
+      "name": "麻布十番",
+      "opened": {
+        "namboku": "2000-09-26",
+        "oedo": "2000-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110672513"
+    },
+    {
+      "name": "东新宿",
+      "opened": {
+        "fukutoshin": "2008-06-14",
+        "oedo": "2000-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=112156912"
+    },
+    {
+      "name": "大门",
+      "opened": {
+        "asakusa": "1964-10-01",
+        "oedo": "2000-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110661672"
+    },
+    {
+      "name": "藏前",
+      "opened": {
+        "asakusa": "1960-12-04",
+        "oedo": "2000-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110661336"
+    },
+    {
+      "name": "森下",
+      "opened": {
+        "shinjuku": "1978-12-21",
+        "oedo": "2000-12-12"
+      },
+      "source": "ja-stations",
+      "page": "https://ja.wikipedia.org/w/index.php?oldid=110661383"
+    }
+  ],
+  "lineOrder": [
+    "ginza",
+    "marunouchi",
+    "marunouchi-branch",
+    "hibiya",
+    "tozai",
+    "chiyoda",
+    "yurakucho",
+    "hanzomon",
+    "namboku",
+    "fukutoshin",
+    "asakusa",
+    "mita",
+    "shinjuku",
+    "oedo"
+  ],
+  "cutoff": "资料截至 2026 年 12 月 25 日。只做东京地下铁和都营自己的线，每条线开到自己的端点站为止；和东急、东武、西武、小田急、京王、京急、京成、JR 等线直通的车没有做，快速、急行这类越站的车也没有做。东京的地标还没有资料，画面里没有画",
+  "lines": {
+    "mita": {
+      "name": {
+        "zh": "都营三田线",
+        "en": "Toei Mita Line",
+        "local": "都営三田線"
+      },
+      "ref": "I",
+      "names": [
+        {
+          "local": "目黒",
+          "zh": "目黑",
+          "en": "Meguro",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "白金台",
+          "zh": "白金台",
+          "en": "Shirokanedai",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "白金高輪",
+          "zh": "白金高轮",
+          "en": "Shirokane-takanawa",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "三田",
+          "zh": "三田",
+          "en": "Mita",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "芝公園",
+          "zh": "芝公园",
+          "en": "Shibakoen",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "御成門",
+          "zh": "御成门",
+          "en": "Onarimon",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "内幸町",
+          "zh": "内幸町",
+          "en": "Uchisaiwaicho",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "日比谷",
+          "zh": "日比谷",
+          "en": "Hibiya",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "大手町",
+          "zh": "大手町",
+          "en": "Otemachi",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "神保町",
+          "zh": "神保町",
+          "en": "Jimbocho",
+          "level": "inferred",
+          "source": "toei-zh",
+          "note": "译名，推定：没有看到这一站的官方中文写法，照官方其他站的办法把日文汉字写成简体"
+        },
+        {
+          "local": "水道橋",
+          "zh": "水道桥",
+          "en": "Suidobashi",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "春日",
+          "zh": "春日",
+          "en": "Kasuga",
+          "level": "inferred",
+          "source": "toei-zh",
+          "note": "译名，推定：没有看到这一站的官方中文写法，照官方其他站的办法把日文汉字写成简体"
+        },
+        {
+          "local": "白山",
+          "zh": "白山",
+          "en": "Hakusan",
+          "level": "inferred",
+          "source": "toei-zh",
+          "note": "译名，推定：没有看到这一站的官方中文写法，照官方其他站的办法把日文汉字写成简体"
+        },
+        {
+          "local": "千石",
+          "zh": "千石",
+          "en": "Sengoku",
+          "level": "inferred",
+          "source": "toei-zh",
+          "note": "译名，推定：没有看到这一站的官方中文写法，照官方其他站的办法把日文汉字写成简体"
+        },
+        {
+          "local": "巣鴨",
+          "zh": "巢鸭",
+          "en": "Sugamo",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "西巣鴨",
+          "zh": "西巢鸭",
+          "en": "Nishi-sugamo",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "新板橋",
+          "zh": "新板桥",
+          "en": "Shin-itabashi",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "板橋区役所前",
+          "zh": "板桥区政府前",
+          "en": "Itabashi-kuyakushomae",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first",
+          "note": "官方中文没有沿用“区役所”，写作“区政府”"
+        },
+        {
+          "local": "板橋本町",
+          "zh": "板桥本町",
+          "en": "Itabashihoncho",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "本蓮沼",
+          "zh": "本莲沼",
+          "en": "Motohasunuma",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "志村坂上",
+          "zh": "志村坂上",
+          "en": "Shimura-sakaue",
+          "level": "inferred",
+          "source": "toei-zh",
+          "note": "译名，推定：没有看到这一站的官方中文写法，照官方其他站的办法把日文汉字写成简体"
+        },
+        {
+          "local": "志村三丁目",
+          "zh": "志村三丁目",
+          "en": "Shimura-sanchome",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "蓮根",
+          "zh": "莲根",
+          "en": "Hasune",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "西台",
+          "zh": "西台",
+          "en": "Nishidai",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "高島平",
+          "zh": "高岛平",
+          "en": "Takashimadaira",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first"
+        },
+        {
+          "local": "新高島平",
+          "zh": "新高岛平",
+          "en": "Shin-takashimadaira",
+          "level": "inferred",
+          "source": "toei-zh",
+          "note": "译名，推定：没有看到这一站的官方中文写法，照官方其他站的办法把日文汉字写成简体"
+        },
+        {
+          "local": "西高島平",
+          "zh": "西高岛平",
+          "en": "Nishi-takashimadaira",
+          "level": "public",
+          "source": "toei-zh",
+          "hand": "first",
+          "nodes": [
+            2467422033,
+            7791605926
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "kind": "through",
+          "what": "目黑往南直通东急线。这里只开都营自己的目黑到西高岛平，到目黑为止",
+          "source": "toei-run",
+          "note": "都营的表写相互直通的对方是東急線；车再往前还会进别家的线，也没有做"
+        }
+      ],
+      "caps": [
+        {
+          "kind": "curve",
+          "between": [
+            "志村坂上",
+            "志村三丁目"
+          ],
+          "value": 60,
+          "level": "public",
+          "source": "ja-mita",
+          "hand": "second",
+          "note": "条目写这段 S 弯最急处半径 298 米、限 60。弯在哪里照地图轨道推，套在最急的弯上"
+        },
+        {
+          "kind": "curve",
+          "between": [
+            "志村三丁目",
+            "蓮根"
+          ],
+          "value": 50,
+          "level": "public",
+          "source": "ja-mita",
+          "hand": "second",
+          "note": "条目写这段 S 弯最急处半径 211 米、限 50。弯在哪里照地图轨道推，套在最急的弯上"
+        },
+        {
+          "kind": "curve",
+          "between": [
+            "蓮根",
+            "西台"
+          ],
+          "value": 40,
+          "level": "public",
+          "source": "ja-mita",
+          "hand": "second",
+          "note": "条目写这段 S 弯最急处半径 162 米、限 40。弯在哪里照地图轨道推，套在最急的弯上"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "巣鴨",
+            "西巣鴨",
+            "新板橋",
+            "板橋区役所前",
+            "板橋本町",
+            "本蓮沼",
+            "志村坂上",
+            "志村三丁目",
+            "蓮根",
+            "西台",
+            "高島平"
+          ],
+          "value": "1968-12-27",
+          "level": "public",
+          "source": "ja-mita",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "日比谷",
+            "大手町",
+            "神保町",
+            "水道橋",
+            "春日",
+            "白山",
+            "千石"
+          ],
+          "value": "1972-06-30",
+          "level": "public",
+          "source": "ja-mita",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "三田",
+            "芝公園",
+            "御成門",
+            "内幸町"
+          ],
+          "value": "1973-11-27",
+          "level": "public",
+          "source": "ja-mita",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "新高島平",
+            "西高島平"
+          ],
+          "value": "1976-05-06",
+          "level": "public",
+          "source": "ja-mita",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "目黒",
+            "白金台",
+            "白金高輪"
+          ],
+          "value": "2000-09-26",
+          "level": "public",
+          "source": "ja-mita",
+          "hand": "second",
+          "note": "目黑到三田。三田站自己 1973 年就开了"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "目黒",
+          "白金台",
+          "白金高輪",
+          "三田",
+          "芝公園",
+          "御成門",
+          "内幸町",
+          "日比谷",
+          "大手町",
+          "神保町",
+          "水道橋",
+          "春日",
+          "白山",
+          "千石",
+          "巣鴨",
+          "西巣鴨",
+          "新板橋",
+          "板橋区役所前",
+          "板橋本町",
+          "本蓮沼",
+          "志村坂上",
+          "志村三丁目",
+          "蓮根",
+          "西台",
+          "高島平",
+          "新高島平",
+          "西高島平"
+        ],
+        "level": "public",
+        "source": "toei-km",
+        "hand": "first"
+      },
+      "gaugeMm": {
+        "value": 1067,
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "design",
+        "note": "日本铁路惯例靠左。地图上对向的轨道在右边，岛式开右、侧式开左也相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-mita",
+        "hand": "second",
+        "note": "全线复线。白金高轮、高岛平等站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 26.5,
+        "level": "public",
+        "source": "toei-line",
+        "hand": "first",
+        "note": "营业里程，其中地上 5.1 km。目黑到白金高轮 2.3 km 的设施是东京地下铁的，都营在上面开车"
+      },
+      "stationsKm": {
+        "value": 26.5,
+        "level": "public",
+        "source": "toei-km",
+        "hand": "first",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 75,
+        "level": "public",
+        "source": "toei-run",
+        "hand": "first",
+        "note": "都营公布的全线最高速度。日文条目写目黑到白金高轮一段是 80"
+      },
+      "block": {
+        "value": "车内信号闭塞",
+        "level": "public",
+        "source": "ja-mita",
+        "hand": "second"
+      },
+      "signalSystem": {
+        "value": "ATC / ATO",
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "cabSignal": {
+        "value": true,
+        "level": "public",
+        "source": "ja-mita",
+        "hand": "second",
+        "note": "闭塞方式写作车内信号闭塞式"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "ja-mita",
+        "hand": "second",
+        "note": "2000-09-22 起一人乘务，没有列车长"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-mita",
+        "note": "条目写平时由 ATO 自动驾驶、有一名司机，没有写等级，按此推为 GoA2"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-mita",
+        "note": "没有查到纵断面。条目只说最陡 35‰"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "公开写明的几处写在 caps，其余没有查到。没查到的用 metro-limits.json 按弯道推定的值"
+      }
+    },
+    "ginza": {
+      "name": {
+        "zh": "银座线",
+        "en": "Ginza Line",
+        "local": "東京メトロ銀座線"
+      },
+      "ref": "G",
+      "names": [
+        {
+          "local": "渋谷",
+          "kana": "しぶや",
+          "zh": "涩谷",
+          "en": "Shibuya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "表参道",
+          "kana": "おもてさんどう",
+          "zh": "表参道",
+          "en": "Omote-sando",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "外苑前",
+          "kana": "がいえんまえ",
+          "zh": "外苑前",
+          "en": "Gaiemmae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "青山一丁目",
+          "kana": "あおやまいっちょうめ",
+          "zh": "青山一丁目",
+          "en": "Aoyama-itchome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "赤坂見附",
+          "kana": "あかさかみつけ",
+          "zh": "赤坂见附",
+          "en": "Akasaka-mitsuke",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "溜池山王",
+          "kana": "ためいけさんのう",
+          "zh": "溜池山王",
+          "en": "Tameike-sanno",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "虎ノ門",
+          "kana": "とらのもん",
+          "zh": "虎之门",
+          "en": "Toranomon",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "新橋",
+          "kana": "しんばし",
+          "zh": "新桥",
+          "en": "Shimbashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "銀座",
+          "kana": "ぎんざ",
+          "zh": "银座",
+          "en": "Ginza",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "京橋",
+          "kana": "きょうばし",
+          "zh": "京桥",
+          "en": "Kyobashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "日本橋",
+          "kana": "にほんばし",
+          "zh": "日本桥",
+          "en": "Nihombashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "三越前",
+          "kana": "みつこしまえ",
+          "zh": "三越前",
+          "en": "Mitsukoshimae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "神田",
+          "kana": "かんだ",
+          "zh": "神田",
+          "en": "Kanda",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "末広町",
+          "kana": "すえひろちょう",
+          "zh": "末广町",
+          "en": "Suehirocho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "上野広小路",
+          "kana": "うえのひろこうじ",
+          "zh": "上野广小路",
+          "en": "Ueno-hirokoji",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "上野",
+          "kana": "うえの",
+          "zh": "上野",
+          "en": "Ueno",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "稲荷町",
+          "kana": "いなりちょう",
+          "zh": "稻荷町",
+          "en": "Inaricho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "田原町",
+          "kana": "たわらまち",
+          "zh": "田原町",
+          "en": "Tawaramachi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        },
+        {
+          "local": "浅草",
+          "kana": "あさくさ",
+          "zh": "浅草",
+          "en": "Asakusa",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-ginza"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "上野",
+            "稲荷町",
+            "田原町",
+            "浅草"
+          ],
+          "value": "1927-12-30",
+          "level": "public",
+          "source": "ja-ginza",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "末広町",
+            "上野広小路"
+          ],
+          "value": "1930-01-01",
+          "level": "public",
+          "source": "ja-ginza",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "神田"
+          ],
+          "value": "1931-11-21",
+          "level": "public",
+          "source": "ja-ginza",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "三越前"
+          ],
+          "value": "1932-04-29",
+          "level": "public",
+          "source": "ja-ginza",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "京橋",
+            "日本橋"
+          ],
+          "value": "1932-12-24",
+          "level": "public",
+          "source": "ja-ginza",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "銀座"
+          ],
+          "value": "1934-03-03",
+          "level": "public",
+          "source": "ja-ginza",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "新橋"
+          ],
+          "value": "1934-06-21",
+          "level": "public",
+          "source": "ja-ginza",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "表参道",
+            "外苑前",
+            "青山一丁目",
+            "赤坂見附",
+            "虎ノ門"
+          ],
+          "value": "1938-11-18",
+          "level": "public",
+          "source": "ja-ginza",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "渋谷"
+          ],
+          "value": "1938-12-20",
+          "level": "public",
+          "source": "ja-ginza",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "溜池山王"
+          ],
+          "value": "1997-09-30",
+          "level": "public",
+          "source": "ja-ginza",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "渋谷",
+          "表参道",
+          "外苑前",
+          "青山一丁目",
+          "赤坂見附",
+          "溜池山王",
+          "虎ノ門",
+          "新橋",
+          "銀座",
+          "京橋",
+          "日本橋",
+          "三越前",
+          "神田",
+          "末広町",
+          "上野広小路",
+          "上野",
+          "稲荷町",
+          "田原町",
+          "浅草"
+        ],
+        "level": "public",
+        "source": "ja-ginza",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "ja-ginza",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "日本铁路惯例靠左。地图上对向轨道在行车方向的右边，也相符。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-ginza",
+        "hand": "second",
+        "note": "全线复线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 14.2,
+        "level": "public",
+        "source": "ja-ginza",
+        "hand": "second",
+        "note": "营业里程"
+      },
+      "caps": [
+        {
+          "kind": "track",
+          "between": [
+            "表参道",
+            "外苑前"
+          ],
+          "ways": [
+            1427490460
+          ],
+          "value": 50,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "青山一丁目",
+            "赤坂見附"
+          ],
+          "ways": [
+            1427490459
+          ],
+          "value": 55,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "青山一丁目",
+            "赤坂見附"
+          ],
+          "ways": [
+            663518295
+          ],
+          "value": 45,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "赤坂見附",
+            "溜池山王"
+          ],
+          "ways": [
+            861031358
+          ],
+          "value": 35,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "赤坂見附",
+            "溜池山王"
+          ],
+          "ways": [
+            1427490455
+          ],
+          "value": 55,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "溜池山王",
+            "虎ノ門"
+          ],
+          "ways": [
+            1427490454,
+            1427490453,
+            1427490450
+          ],
+          "value": 55,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "溜池山王",
+            "虎ノ門"
+          ],
+          "ways": [
+            845115193
+          ],
+          "value": 50,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "虎ノ門",
+            "新橋"
+          ],
+          "ways": [
+            665655226,
+            1427490448
+          ],
+          "value": 45,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "新橋",
+            "銀座"
+          ],
+          "ways": [
+            1427490449
+          ],
+          "value": 45,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "日本橋",
+            "三越前"
+          ],
+          "ways": [
+            1427490443
+          ],
+          "value": 45,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "神田",
+            "末広町"
+          ],
+          "ways": [
+            1427490439
+          ],
+          "value": 55,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "上野広小路",
+            "上野"
+          ],
+          "ways": [
+            1427490438,
+            893592855
+          ],
+          "value": 35,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "上野",
+            "稲荷町"
+          ],
+          "ways": [
+            1427490437
+          ],
+          "value": 35,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "田原町",
+            "浅草"
+          ],
+          "ways": [
+            1427490436
+          ],
+          "value": 40,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "田原町",
+            "浅草"
+          ],
+          "ways": [
+            893055112
+          ],
+          "value": 35,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "浅草",
+            "田原町"
+          ],
+          "ways": [
+            24878671
+          ],
+          "value": 35,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "浅草",
+            "田原町"
+          ],
+          "ways": [
+            1427490432
+          ],
+          "value": 55,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "稲荷町",
+            "上野"
+          ],
+          "ways": [
+            1427490431
+          ],
+          "value": 35,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "上野",
+            "上野広小路"
+          ],
+          "ways": [
+            893592856,
+            1427490430
+          ],
+          "value": 35,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "末広町",
+            "神田"
+          ],
+          "ways": [
+            1427490429
+          ],
+          "value": 55,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "三越前",
+            "日本橋"
+          ],
+          "ways": [
+            1427490426
+          ],
+          "value": 45,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "銀座",
+            "新橋"
+          ],
+          "ways": [
+            665655230
+          ],
+          "value": 45,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "虎ノ門",
+            "溜池山王"
+          ],
+          "ways": [
+            1427490420
+          ],
+          "value": 50,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "虎ノ門",
+            "溜池山王"
+          ],
+          "ways": [
+            1427490419
+          ],
+          "value": 55,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "溜池山王",
+            "赤坂見附"
+          ],
+          "ways": [
+            662624471
+          ],
+          "value": 60,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "溜池山王",
+            "赤坂見附"
+          ],
+          "ways": [
+            1427490417
+          ],
+          "value": 45,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "赤坂見附",
+            "青山一丁目"
+          ],
+          "ways": [
+            663518282,
+            1427490415
+          ],
+          "value": 55,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "外苑前",
+            "表参道"
+          ],
+          "ways": [
+            1427490413
+          ],
+          "value": 50,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        }
+      ],
+      "stationsKm": {
+        "value": 14.2,
+        "level": "public",
+        "source": "ja-ginza",
+        "hand": "second",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 65,
+        "level": "public",
+        "source": "ja-ginza",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "速度控制式（新 CS-ATC）",
+        "level": "public",
+        "source": "ja-ginza",
+        "hand": "second"
+      },
+      "signalSystem": {
+        "value": "新 CS-ATC / TASC",
+        "level": "public",
+        "source": "ja-ginza",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": true,
+        "level": "public",
+        "source": "ja-ginza",
+        "hand": "second",
+        "note": "ATC 把允许的速度显示在车上"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "ja-ginza",
+        "hand": "second",
+        "note": "2026-06-27 起全线一人乘务"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "ja-ginza",
+        "note": "条目的保安装置只有新 CS-ATC 和自动停站，没有 ATO；一人乘务，车上仍有司机，推为 GoA1"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-ginza",
+        "note": "没有查到纵断面。条目只说最陡 33 ‰"
+      },
+      "sectionLimits": {
+        "value": "公开地图的轨道上写了一部分，逐段写在 caps",
+        "level": "inferred",
+        "source": "osm-limits",
+        "note": "地图是大家画的，没有另找到公开表核对。没有写的地方由弯道推定"
+      }
+    },
+    "marunouchi": {
+      "name": {
+        "zh": "丸之内线",
+        "en": "Marunouchi Line",
+        "local": "東京メトロ丸ノ内線"
+      },
+      "ref": "M",
+      "names": [
+        {
+          "local": "荻窪",
+          "kana": "おぎくぼ",
+          "zh": "荻洼",
+          "en": "Ogikubo",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "南阿佐ケ谷",
+          "kana": "みなみあさがや",
+          "zh": "南阿佐谷",
+          "en": "Minami-asagaya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "新高円寺",
+          "kana": "しんこうえんじ",
+          "zh": "新高圆寺",
+          "en": "Shin-koenji",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "東高円寺",
+          "kana": "ひがしこうえんじ",
+          "zh": "东高圆寺",
+          "en": "Higashi-koenji",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "新中野",
+          "kana": "しんなかの",
+          "zh": "新中野",
+          "en": "Shin-nakano",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "中野坂上",
+          "kana": "なかのさかうえ",
+          "zh": "中野坂上",
+          "en": "Nakano-sakaue",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "西新宿",
+          "kana": "にししんじゅく",
+          "zh": "西新宿",
+          "en": "Nishi-shinjuku",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "新宿",
+          "kana": "しんじゅく",
+          "zh": "新宿",
+          "en": "Shinjuku",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "新宿三丁目",
+          "kana": "しんじゅくさんちょうめ",
+          "zh": "新宿三丁目",
+          "en": "Shinjuku-sanchome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "新宿御苑前",
+          "kana": "しんじゅくぎょえんまえ",
+          "zh": "新宿御苑前",
+          "en": "Shinjuku-gyoemmae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "四谷三丁目",
+          "kana": "よつやさんちょうめ",
+          "zh": "四谷三丁目",
+          "en": "Yotsuya-sanchome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "四ツ谷",
+          "kana": "よつや",
+          "zh": "四谷",
+          "en": "Yotsuya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "赤坂見附",
+          "kana": "あかさかみつけ",
+          "zh": "赤坂见附",
+          "en": "Akasaka-mitsuke",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "国会議事堂前",
+          "kana": "こっかいぎじどうまえ",
+          "zh": "国会议事堂前",
+          "en": "Kokkai-gijidomae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "霞ケ関",
+          "kana": "かすみがせき",
+          "zh": "霞关",
+          "en": "Kasumigaseki",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "銀座",
+          "kana": "ぎんざ",
+          "zh": "银座",
+          "en": "Ginza",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "東京",
+          "kana": "とうきょう",
+          "zh": "东京",
+          "en": "Tokyo",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "大手町",
+          "kana": "おおてまち",
+          "zh": "大手町",
+          "en": "Otemachi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "淡路町",
+          "kana": "あわじちょう",
+          "zh": "淡路町",
+          "en": "Awajicho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "御茶ノ水",
+          "kana": "おちゃのみず",
+          "zh": "御茶之水",
+          "en": "Ochanomizu",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "本郷三丁目",
+          "kana": "ほんごうさんちょうめ",
+          "zh": "本乡三丁目",
+          "en": "Hongo-sanchome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "後楽園",
+          "kana": "こうらくえん",
+          "zh": "后乐园",
+          "en": "Korakuen",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "茗荷谷",
+          "kana": "みょうがだに",
+          "zh": "茗荷谷",
+          "en": "Myogadani",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "新大塚",
+          "kana": "しんおおつか",
+          "zh": "新大冢",
+          "en": "Shin-otsuka",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "池袋",
+          "kana": "いけぶくろ",
+          "zh": "池袋",
+          "en": "Ikebukuro",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "through",
+          "what": "本线和方南町支线之间的直通车",
+          "source": "ja-marunouchi",
+          "note": "支线另列成 marunouchi-branch"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "御茶ノ水",
+            "本郷三丁目",
+            "後楽園",
+            "茗荷谷",
+            "新大塚",
+            "池袋"
+          ],
+          "value": "1954-01-20",
+          "level": "public",
+          "source": "ja-marunouchi",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "淡路町"
+          ],
+          "value": "1956-03-20",
+          "level": "public",
+          "source": "ja-marunouchi",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "東京",
+            "大手町"
+          ],
+          "value": "1956-07-20",
+          "level": "public",
+          "source": "ja-marunouchi",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "銀座"
+          ],
+          "value": "1957-12-15",
+          "level": "public",
+          "source": "ja-marunouchi",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "霞ケ関"
+          ],
+          "value": "1958-10-15",
+          "level": "public",
+          "source": "ja-marunouchi",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "新宿",
+            "新宿三丁目",
+            "新宿御苑前",
+            "四谷三丁目",
+            "四ツ谷",
+            "赤坂見附",
+            "国会議事堂前"
+          ],
+          "value": "1959-03-15",
+          "level": "public",
+          "source": "ja-marunouchi",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "新中野",
+            "中野坂上"
+          ],
+          "value": "1961-02-08",
+          "level": "public",
+          "source": "ja-marunouchi",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "南阿佐ケ谷",
+            "新高円寺"
+          ],
+          "value": "1961-11-01",
+          "level": "public",
+          "source": "ja-marunouchi",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "荻窪"
+          ],
+          "value": "1962-01-23",
+          "level": "public",
+          "source": "ja-marunouchi",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "東高円寺"
+          ],
+          "value": "1964-09-18",
+          "level": "public",
+          "source": "ja-marunouchi",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "西新宿"
+          ],
+          "value": "1996-05-28",
+          "level": "public",
+          "source": "ja-marunouchi",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "荻窪",
+          "南阿佐ケ谷",
+          "新高円寺",
+          "東高円寺",
+          "新中野",
+          "中野坂上",
+          "西新宿",
+          "新宿",
+          "新宿三丁目",
+          "新宿御苑前",
+          "四谷三丁目",
+          "四ツ谷",
+          "赤坂見附",
+          "国会議事堂前",
+          "霞ケ関",
+          "銀座",
+          "東京",
+          "大手町",
+          "淡路町",
+          "御茶ノ水",
+          "本郷三丁目",
+          "後楽園",
+          "茗荷谷",
+          "新大塚",
+          "池袋"
+        ],
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "日本铁路惯例靠左。地图上对向轨道在行车方向的右边，也相符。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second",
+        "note": "全线复线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 24.2,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second",
+        "note": "本线。连支线共 27.4 km"
+      },
+      "stationsKm": {
+        "value": 24.2,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 75,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second",
+        "note": "CBTC"
+      },
+      "signalSystem": {
+        "value": "CBTC / ATO",
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-marunouchi",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-marunouchi",
+        "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-marunouchi",
+        "note": "没有查到纵断面。条目只说最陡 35 ‰"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "marunouchi-branch": {
+      "name": {
+        "zh": "丸之内线方南町支线",
+        "en": "Marunouchi Line Honancho Branch",
+        "local": "東京メトロ丸ノ内線（方南町支線）"
+      },
+      "ref": "Mb",
+      "names": [
+        {
+          "local": "方南町",
+          "kana": "ほうなんちょう",
+          "zh": "方南町",
+          "en": "Honancho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "中野富士見町",
+          "kana": "なかのふじみちょう",
+          "zh": "中野富士见町",
+          "en": "Nakano-fujimicho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "中野新橋",
+          "kana": "なかのしんばし",
+          "zh": "中野新桥",
+          "en": "Nakano-shimbashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        },
+        {
+          "local": "中野坂上",
+          "kana": "なかのさかうえ",
+          "zh": "中野坂上",
+          "en": "Nakano-sakaue",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-marunouchi"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "through",
+          "what": "方南町到中野坂上再往池袋的直通车",
+          "source": "ja-marunouchi",
+          "note": "这里开到中野坂上为止"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "中野富士見町",
+            "中野新橋",
+            "中野坂上"
+          ],
+          "value": "1961-02-08",
+          "level": "public",
+          "source": "ja-marunouchi",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "方南町"
+          ],
+          "value": "1962-03-23",
+          "level": "public",
+          "source": "ja-marunouchi",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "方南町",
+          "中野富士見町",
+          "中野新橋",
+          "中野坂上"
+        ],
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second",
+        "note": "官方把它算在丸之内线里，不单算一条。单列是因为它是一条岔出去的线"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "日本铁路惯例靠左。地图上对向轨道在行车方向的右边，也相符。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second",
+        "note": "全线复线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 3.2,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second",
+        "note": "支线"
+      },
+      "stationsKm": {
+        "value": 3.2,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 65,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second",
+        "note": "CBTC"
+      },
+      "signalSystem": {
+        "value": "CBTC / ATO",
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-marunouchi",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-marunouchi",
+        "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-marunouchi",
+        "note": "没有查到纵断面。条目只说最陡 35 ‰"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "hibiya": {
+      "name": {
+        "zh": "日比谷线",
+        "en": "Hibiya Line",
+        "local": "東京メトロ日比谷線"
+      },
+      "ref": "H",
+      "names": [
+        {
+          "local": "中目黒",
+          "kana": "なかめぐろ",
+          "zh": "中目黑",
+          "en": "Naka-meguro",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "恵比寿",
+          "kana": "えびす",
+          "zh": "惠比寿",
+          "en": "Ebisu",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "広尾",
+          "kana": "ひろお",
+          "zh": "广尾",
+          "en": "Hiro-o",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "六本木",
+          "kana": "ろっぽんぎ",
+          "zh": "六本木",
+          "en": "Roppongi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "神谷町",
+          "kana": "かみやちょう",
+          "zh": "神谷町",
+          "en": "Kamiyacho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "虎ノ門ヒルズ",
+          "kana": "とらのもんひるず",
+          "zh": "虎之门Hills",
+          "en": "Toranomon Hills",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "霞ケ関",
+          "kana": "かすみがせき",
+          "zh": "霞关",
+          "en": "Kasumigaseki",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "日比谷",
+          "kana": "ひびや",
+          "zh": "日比谷",
+          "en": "Hibiya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "銀座",
+          "kana": "ぎんざ",
+          "zh": "银座",
+          "en": "Ginza",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "東銀座",
+          "kana": "ひがしぎんざ",
+          "zh": "东银座",
+          "en": "Higashi-ginza",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "築地",
+          "kana": "つきじ",
+          "zh": "筑地",
+          "en": "Tsukiji",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "八丁堀",
+          "kana": "はっちょうぼり",
+          "zh": "八丁堀",
+          "en": "Hatchobori",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "茅場町",
+          "kana": "かやばちょう",
+          "zh": "茅场町",
+          "en": "Kayabacho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "人形町",
+          "kana": "にんぎょうちょう",
+          "zh": "人形町",
+          "en": "Ningyocho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "小伝馬町",
+          "kana": "こでんまちょう",
+          "zh": "小传马町",
+          "en": "Kodemmacho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "秋葉原",
+          "kana": "あきはばら",
+          "zh": "秋叶原",
+          "en": "Akihabara",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "仲御徒町",
+          "kana": "なかおかちまち",
+          "zh": "仲御徒町",
+          "en": "Naka-okachimachi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "上野",
+          "kana": "うえの",
+          "zh": "上野",
+          "en": "Ueno",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "入谷",
+          "kana": "いりや",
+          "zh": "入谷",
+          "en": "Iriya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "三ノ輪",
+          "kana": "みのわ",
+          "zh": "三之轮",
+          "en": "Minowa",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "南千住",
+          "kana": "みなみせんじゅ",
+          "zh": "南千住",
+          "en": "Minami-senju",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        },
+        {
+          "local": "北千住",
+          "kana": "きたせんじゅ",
+          "zh": "北千住",
+          "en": "Kita-senju",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hibiya"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "through",
+          "what": "北千住往东武伊势崎线、日光线",
+          "source": "ja-hibiya",
+          "note": "这是实际有的直通列车，这里开到本线自己的端点站为止"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "仲御徒町",
+            "上野",
+            "入谷",
+            "三ノ輪",
+            "南千住"
+          ],
+          "value": "1961-03-28",
+          "level": "public",
+          "source": "ja-hibiya",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "人形町",
+            "小伝馬町",
+            "秋葉原",
+            "北千住"
+          ],
+          "value": "1962-05-31",
+          "level": "public",
+          "source": "ja-hibiya",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "東銀座",
+            "築地",
+            "八丁堀",
+            "茅場町"
+          ],
+          "value": "1963-02-28",
+          "level": "public",
+          "source": "ja-hibiya",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "恵比寿",
+            "広尾",
+            "六本木",
+            "神谷町",
+            "霞ケ関"
+          ],
+          "value": "1964-03-25",
+          "level": "public",
+          "source": "ja-hibiya",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "中目黒"
+          ],
+          "value": "1964-07-22",
+          "level": "public",
+          "source": "ja-hibiya",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "日比谷",
+            "銀座"
+          ],
+          "value": "1964-08-29",
+          "level": "public",
+          "source": "ja-hibiya",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "虎ノ門ヒルズ"
+          ],
+          "value": "2020-06-06",
+          "level": "public",
+          "source": "ja-hibiya",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "中目黒",
+          "恵比寿",
+          "広尾",
+          "六本木",
+          "神谷町",
+          "虎ノ門ヒルズ",
+          "霞ケ関",
+          "日比谷",
+          "銀座",
+          "東銀座",
+          "築地",
+          "八丁堀",
+          "茅場町",
+          "人形町",
+          "小伝馬町",
+          "秋葉原",
+          "仲御徒町",
+          "上野",
+          "入谷",
+          "三ノ輪",
+          "南千住",
+          "北千住"
+        ],
+        "level": "public",
+        "source": "ja-hibiya",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1067,
+        "level": "public",
+        "source": "ja-hibiya",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "日本铁路惯例靠左。地图上对向轨道在行车方向的右边，也相符。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-hibiya",
+        "hand": "second",
+        "note": "全线复线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 20.3,
+        "level": "public",
+        "source": "ja-hibiya",
+        "hand": "second",
+        "note": "营业里程"
+      },
+      "stationsKm": {
+        "value": 20.3,
+        "level": "public",
+        "source": "ja-hibiya",
+        "hand": "second",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ja-hibiya",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "速度控制式（新 CS-ATC）",
+        "level": "public",
+        "source": "ja-hibiya",
+        "hand": "second"
+      },
+      "signalSystem": {
+        "value": "新 CS-ATC / ATO",
+        "level": "public",
+        "source": "ja-hibiya",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": true,
+        "level": "public",
+        "source": "ja-hibiya",
+        "hand": "second",
+        "note": "ATC 把允许的速度显示在车上"
+      },
+      "crew": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-hibiya",
+        "hand": "second",
+        "note": "司机和车长"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-hibiya",
+        "note": "条目写 2020 年 3 月 28 日统一成 20 米车的同时开始 ATO 运行，车上有司机和车长，没有写等级，推为 GoA2"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-hibiya",
+        "note": "没有查到纵断面。条目只说最陡 39 ‰"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "tozai": {
+      "name": {
+        "zh": "东西线",
+        "en": "Tozai Line",
+        "local": "東京メトロ東西線"
+      },
+      "ref": "T",
+      "names": [
+        {
+          "local": "中野",
+          "kana": "なかの",
+          "zh": "中野",
+          "en": "Nakano",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "落合",
+          "kana": "おちあい",
+          "zh": "落合",
+          "en": "Ochiai",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "高田馬場",
+          "kana": "たかだのばば",
+          "zh": "高田马场",
+          "en": "Takadanobaba",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "早稲田",
+          "kana": "わせだ",
+          "zh": "早稻田",
+          "en": "Waseda",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "神楽坂",
+          "kana": "かぐらざか",
+          "zh": "神乐坂",
+          "en": "Kagurazaka",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "飯田橋",
+          "kana": "いいだばし",
+          "zh": "饭田桥",
+          "en": "Iidabashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "九段下",
+          "kana": "くだんした",
+          "zh": "九段下",
+          "en": "Kudanshita",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "竹橋",
+          "kana": "たけばし",
+          "zh": "竹桥",
+          "en": "Takebashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "大手町",
+          "kana": "おおてまち",
+          "zh": "大手町",
+          "en": "Otemachi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "日本橋",
+          "kana": "にほんばし",
+          "zh": "日本桥",
+          "en": "Nihombashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "茅場町",
+          "kana": "かやばちょう",
+          "zh": "茅场町",
+          "en": "Kayabacho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "門前仲町",
+          "kana": "もんぜんなかちょう",
+          "zh": "门前仲町",
+          "en": "Monzen-nakacho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "木場",
+          "kana": "きば",
+          "zh": "木场",
+          "en": "Kiba",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "東陽町",
+          "kana": "とうようちょう",
+          "zh": "东阳町",
+          "en": "Toyocho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "南砂町",
+          "kana": "みなみすなまち",
+          "zh": "南砂町",
+          "en": "Minami-sunamachi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "西葛西",
+          "kana": "にしかさい",
+          "zh": "西葛西",
+          "en": "Nishi-kasai",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "葛西",
+          "kana": "かさい",
+          "zh": "葛西",
+          "en": "Kasai",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "浦安",
+          "kana": "うらやす",
+          "zh": "浦安",
+          "en": "Urayasu",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "南行徳",
+          "kana": "みなみぎょうとく",
+          "zh": "南行德",
+          "en": "Minami-gyotoku",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "行徳",
+          "kana": "ぎょうとく",
+          "zh": "行德",
+          "en": "Gyotoku",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "妙典",
+          "kana": "みょうでん",
+          "zh": "妙典",
+          "en": "Myoden",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "原木中山",
+          "kana": "ばらきなかやま",
+          "zh": "原木中山",
+          "en": "Baraki-nakayama",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        },
+        {
+          "local": "西船橋",
+          "kana": "にしふなばし",
+          "zh": "西船桥",
+          "en": "Nishi-funabashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-tozai"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "express",
+          "what": "快速和通勤快速，在东阳町以东越站",
+          "source": "ja-tozai",
+          "note": "只做了每站都停的普通车"
+        },
+        {
+          "kind": "through",
+          "what": "中野往 JR 中央线到三鹰；西船桥往 JR 总武线到津田沼、往东叶高速线",
+          "source": "ja-tozai",
+          "note": "这是实际有的直通列车，这里开到本线自己的端点站为止"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "高田馬場",
+            "早稲田",
+            "神楽坂",
+            "飯田橋",
+            "九段下"
+          ],
+          "value": "1964-12-23",
+          "level": "public",
+          "source": "ja-tozai",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "中野",
+            "落合",
+            "竹橋"
+          ],
+          "value": "1966-03-16",
+          "level": "public",
+          "source": "ja-tozai",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "大手町"
+          ],
+          "value": "1966-10-01",
+          "level": "public",
+          "source": "ja-tozai",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "日本橋",
+            "茅場町",
+            "門前仲町",
+            "木場",
+            "東陽町"
+          ],
+          "value": "1967-09-14",
+          "level": "public",
+          "source": "ja-tozai",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "南砂町",
+            "葛西",
+            "浦安",
+            "行徳",
+            "原木中山",
+            "西船橋"
+          ],
+          "value": "1969-03-29",
+          "level": "public",
+          "source": "ja-tozai",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "西葛西"
+          ],
+          "value": "1979-10-01",
+          "level": "public",
+          "source": "ja-tozai",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "南行徳"
+          ],
+          "value": "1981-03-27",
+          "level": "public",
+          "source": "ja-tozai",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "妙典"
+          ],
+          "value": "2000-01-22",
+          "level": "public",
+          "source": "ja-tozai",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "中野",
+          "落合",
+          "高田馬場",
+          "早稲田",
+          "神楽坂",
+          "飯田橋",
+          "九段下",
+          "竹橋",
+          "大手町",
+          "日本橋",
+          "茅場町",
+          "門前仲町",
+          "木場",
+          "東陽町",
+          "南砂町",
+          "西葛西",
+          "葛西",
+          "浦安",
+          "南行徳",
+          "行徳",
+          "妙典",
+          "原木中山",
+          "西船橋"
+        ],
+        "level": "public",
+        "source": "ja-tozai",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1067,
+        "level": "public",
+        "source": "ja-tozai",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "日本铁路惯例靠左。地图上对向轨道在行车方向的右边，也相符。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-tozai",
+        "hand": "second",
+        "note": "全线复线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 30.8,
+        "level": "public",
+        "source": "ja-tozai",
+        "hand": "second",
+        "note": "营业里程"
+      },
+      "caps": [
+        {
+          "kind": "section",
+          "between": [
+            "浦安",
+            "妙典"
+          ],
+          "value": 100,
+          "level": "public",
+          "source": "ja-tozai",
+          "hand": "second",
+          "note": "条目写能开到 100 的只有浦安到妙典。从哪里算起没写，按车头停在两站的位置"
+        },
+        {
+          "kind": "section",
+          "between": [
+            "中野",
+            "西船橋"
+          ],
+          "value": 80,
+          "level": "public",
+          "source": "ja-tozai",
+          "hand": "second",
+          "note": "条目写地下区间最高 80。哪一段在地下照地图轨道标签，是推定",
+          "only": "underground"
+        },
+        {
+          "kind": "section",
+          "between": [
+            "中野",
+            "浦安"
+          ],
+          "value": 95,
+          "level": "inferred",
+          "source": "design",
+          "note": "条目说只有浦安到妙典能到 100，别处开不到，但没写开到多少。取不到 100 的最大一档 95，真实的可能更低"
+        },
+        {
+          "kind": "section",
+          "between": [
+            "妙典",
+            "西船橋"
+          ],
+          "value": 95,
+          "level": "inferred",
+          "source": "design",
+          "note": "同上，妙典到西船桥这一头"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "中野",
+            "落合"
+          ],
+          "ways": [
+            215609375,
+            1565065348,
+            1021357033
+          ],
+          "value": 80,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "落合",
+            "中野"
+          ],
+          "ways": [
+            1565065315,
+            638607981,
+            215609364
+          ],
+          "value": 80,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        }
+      ],
+      "stationsKm": {
+        "value": 30.8,
+        "level": "public",
+        "source": "ja-tozai",
+        "hand": "second",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "ja-tozai",
+        "hand": "second",
+        "note": "条目写只有浦安到妙典之间能开到 100，地下区间最高 80，见 caps"
+      },
+      "block": {
+        "value": "速度控制式（新 CS-ATC）",
+        "level": "public",
+        "source": "ja-tozai",
+        "hand": "second"
+      },
+      "signalSystem": {
+        "value": "新 CS-ATC（数字式）",
+        "level": "public",
+        "source": "ja-tozai",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": true,
+        "level": "public",
+        "source": "ja-tozai",
+        "hand": "second",
+        "note": "ATC 把允许的速度显示在车上"
+      },
+      "crew": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-tozai",
+        "note": "条目没有写一人乘务，同一家运营方已改一人乘务的线都写明了，推为司机和车长两人"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "ja-tozai",
+        "note": "条目写有 ATC，没有写平时自动驾驶，推为 GoA1"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-tozai",
+        "note": "没有查到纵断面。条目只说最陡 40 ‰"
+      },
+      "sectionLimits": {
+        "value": "公开写明的几处和地图轨道上写的一部分，都写在 caps",
+        "level": "inferred",
+        "source": "osm-limits",
+        "note": "条目写明的照条目。地图是大家画的，没有另找到公开表核对。都没有写的地方由弯道推定"
+      }
+    },
+    "chiyoda": {
+      "name": {
+        "zh": "千代田线",
+        "en": "Chiyoda Line",
+        "local": "東京メトロ千代田線"
+      },
+      "ref": "C",
+      "names": [
+        {
+          "local": "代々木上原",
+          "kana": "よよぎうえはら",
+          "zh": "代代木上原",
+          "en": "Yoyogi-uehara",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "代々木公園",
+          "kana": "よよぎこうえん",
+          "zh": "代代木公园",
+          "en": "Yoyogi-koen",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "明治神宮前〈原宿〉",
+          "kana": "めいじじんぐうまえ",
+          "zh": "明治神宫前〈原宿〉",
+          "en": "Meiji-jingumae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda",
+          "note": "英文副站名 Harajuku 没有放进英文名"
+        },
+        {
+          "local": "表参道",
+          "kana": "おもてさんどう",
+          "zh": "表参道",
+          "en": "Omote-sando",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "乃木坂",
+          "kana": "のぎざか",
+          "zh": "乃木坂",
+          "en": "Nogizaka",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "赤坂",
+          "kana": "あかさか",
+          "zh": "赤坂",
+          "en": "Akasaka",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "国会議事堂前",
+          "kana": "こっかいぎじどうまえ",
+          "zh": "国会议事堂前",
+          "en": "Kokkai-gijidomae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "霞ケ関",
+          "kana": "かすみがせき",
+          "zh": "霞关",
+          "en": "Kasumigaseki",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "日比谷",
+          "kana": "ひびや",
+          "zh": "日比谷",
+          "en": "Hibiya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "二重橋前〈丸の内〉",
+          "kana": "にじゅうばしまえ",
+          "zh": "二重桥前〈丸之内〉",
+          "en": "Nijubashimae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda",
+          "note": "英文副站名 Marunouchi 没有放进英文名"
+        },
+        {
+          "local": "大手町",
+          "kana": "おおてまち",
+          "zh": "大手町",
+          "en": "Otemachi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "新御茶ノ水",
+          "kana": "しんおちゃのみず",
+          "zh": "新御茶之水",
+          "en": "Shin-ochanomizu",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "湯島",
+          "kana": "ゆしま",
+          "zh": "汤岛",
+          "en": "Yushima",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "根津",
+          "kana": "ねづ",
+          "zh": "根津",
+          "en": "Nezu",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "千駄木",
+          "kana": "せんだぎ",
+          "zh": "千駄木",
+          "en": "Sendagi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "西日暮里",
+          "kana": "にしにっぽり",
+          "zh": "西日暮里",
+          "en": "Nishi-nippori",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "町屋",
+          "kana": "まちや",
+          "zh": "町屋",
+          "en": "Machiya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "北千住",
+          "kana": "きたせんじゅ",
+          "zh": "北千住",
+          "en": "Kita-senju",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "綾瀬",
+          "kana": "あやせ",
+          "zh": "绫濑",
+          "en": "Ayase",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        },
+        {
+          "local": "北綾瀬",
+          "kana": "きたあやせ",
+          "zh": "北绫濑",
+          "en": "Kita-ayase",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-chiyoda"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "through",
+          "what": "绫濑往 JR 常磐线到取手；代代木上原往小田急线",
+          "source": "ja-chiyoda",
+          "note": "这是实际有的直通列车，这里开到本线自己的端点站为止"
+        },
+        {
+          "kind": "short",
+          "what": "绫濑到北绫濑的 3 节区间车，和只开到绫濑的车",
+          "source": "ja-chiyoda",
+          "note": "全程车不是每班都到北绫濑，多数在绫濑转往常磐线或折返"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "大手町",
+            "新御茶ノ水",
+            "湯島",
+            "根津",
+            "千駄木",
+            "西日暮里",
+            "町屋",
+            "北千住"
+          ],
+          "value": "1969-12-20",
+          "level": "public",
+          "source": "ja-chiyoda",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "霞ケ関",
+            "日比谷",
+            "二重橋前〈丸の内〉"
+          ],
+          "value": "1971-03-20",
+          "level": "public",
+          "source": "ja-chiyoda",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "綾瀬"
+          ],
+          "value": "1971-04-20",
+          "level": "public",
+          "source": "ja-chiyoda",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "代々木公園",
+            "明治神宮前〈原宿〉",
+            "表参道",
+            "乃木坂",
+            "赤坂",
+            "国会議事堂前"
+          ],
+          "value": "1972-10-20",
+          "level": "public",
+          "source": "ja-chiyoda",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "代々木上原"
+          ],
+          "value": "1978-03-31",
+          "level": "public",
+          "source": "ja-chiyoda",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "北綾瀬"
+          ],
+          "value": "1979-12-20",
+          "level": "public",
+          "source": "ja-chiyoda",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "代々木上原",
+          "代々木公園",
+          "明治神宮前〈原宿〉",
+          "表参道",
+          "乃木坂",
+          "赤坂",
+          "国会議事堂前",
+          "霞ケ関",
+          "日比谷",
+          "二重橋前〈丸の内〉",
+          "大手町",
+          "新御茶ノ水",
+          "湯島",
+          "根津",
+          "千駄木",
+          "西日暮里",
+          "町屋",
+          "北千住",
+          "綾瀬",
+          "北綾瀬"
+        ],
+        "level": "public",
+        "source": "ja-chiyoda",
+        "hand": "second",
+        "note": "全程到北绫濑的车 2019-03-16 起有，不是每班都到。绫濑到北绫濑原是支线"
+      },
+      "gaugeMm": {
+        "value": 1067,
+        "level": "public",
+        "source": "ja-chiyoda",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "日本铁路惯例靠左。地图上对向轨道在行车方向的右边，也相符。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-chiyoda",
+        "hand": "second",
+        "note": "全线复线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 24.0,
+        "level": "public",
+        "source": "ja-chiyoda",
+        "hand": "second",
+        "note": "含绫濑到北绫濑的支线 2.1 km"
+      },
+      "caps": [
+        {
+          "kind": "section",
+          "between": [
+            "綾瀬",
+            "北綾瀬"
+          ],
+          "value": 60,
+          "level": "public",
+          "source": "ja-chiyoda",
+          "hand": "second",
+          "note": "条目写绫濑到北绫濑 60，绫濑到代代木上原 80。按车头停在两站的位置分"
+        },
+        {
+          "kind": "section",
+          "between": [
+            "代々木上原",
+            "綾瀬"
+          ],
+          "value": 80,
+          "level": "public",
+          "source": "ja-chiyoda",
+          "hand": "second",
+          "note": "条目写绫濑到代代木上原 80"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "二重橋前〈丸の内〉",
+            "大手町"
+          ],
+          "ways": [
+            663031652
+          ],
+          "value": 65,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        },
+        {
+          "kind": "track",
+          "between": [
+            "大手町",
+            "二重橋前〈丸の内〉"
+          ],
+          "ways": [
+            847193642
+          ],
+          "value": 65,
+          "level": "inferred",
+          "source": "osm-limits",
+          "note": "照抄地图轨道上的标签，只套在这几段轨道上"
+        }
+      ],
+      "stationsKm": {
+        "value": 24.0,
+        "level": "public",
+        "source": "ja-chiyoda",
+        "hand": "second",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ja-chiyoda",
+        "hand": "second",
+        "note": "绫濑到北绫濑最高 60，见 caps"
+      },
+      "block": {
+        "value": "车内信号闭塞",
+        "level": "public",
+        "source": "ja-chiyoda",
+        "hand": "second"
+      },
+      "signalSystem": {
+        "value": "新 CS-ATC / ATO",
+        "level": "public",
+        "source": "ja-chiyoda",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": true,
+        "level": "public",
+        "source": "ja-chiyoda",
+        "hand": "second",
+        "note": "ATC 把允许的速度显示在车上"
+      },
+      "crew": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-chiyoda",
+        "note": "条目写绫濑到北绫濑的 3 节区间车是一人乘务，别的车没有写，推为司机和车长两人"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-chiyoda",
+        "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-chiyoda",
+        "note": "没有查到纵断面。条目只说最陡 35 ‰"
+      },
+      "sectionLimits": {
+        "value": "公开写明的几处和地图轨道上写的一部分，都写在 caps",
+        "level": "inferred",
+        "source": "osm-limits",
+        "note": "条目写明的照条目。地图是大家画的，没有另找到公开表核对。都没有写的地方由弯道推定"
+      }
+    },
+    "yurakucho": {
+      "name": {
+        "zh": "有乐町线",
+        "en": "Yurakucho Line",
+        "local": "東京メトロ有楽町線"
+      },
+      "ref": "Y",
+      "names": [
+        {
+          "local": "和光市",
+          "kana": "わこうし",
+          "zh": "和光市",
+          "en": "Wakoshi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "地下鉄成増",
+          "kana": "ちかてつなります",
+          "zh": "地下铁成增",
+          "en": "Chikatetsu-narimasu",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "地下鉄赤塚",
+          "kana": "ちかてつあかつか",
+          "zh": "地下铁赤冢",
+          "en": "Chikatetsu-akatsuka",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "平和台",
+          "kana": "へいわだい",
+          "zh": "平和台",
+          "en": "Heiwadai",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "氷川台",
+          "kana": "ひかわだい",
+          "zh": "冰川台",
+          "en": "Hikawadai",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "小竹向原",
+          "kana": "こたけむかいはら",
+          "zh": "小竹向原",
+          "en": "Kotake-mukaihara",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "千川",
+          "kana": "せんかわ",
+          "zh": "千川",
+          "en": "Senkawa",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "要町",
+          "kana": "かなめちょう",
+          "zh": "要町",
+          "en": "Kanamecho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "池袋",
+          "kana": "いけぶくろ",
+          "zh": "池袋",
+          "en": "Ikebukuro",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "東池袋",
+          "kana": "ひがしいけぶくろ",
+          "zh": "东池袋",
+          "en": "Higashi-ikebukuro",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "護国寺",
+          "kana": "ごこくじ",
+          "zh": "护国寺",
+          "en": "Gokokuji",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "江戸川橋",
+          "kana": "えどがわばし",
+          "zh": "江户川桥",
+          "en": "Edogawabashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "飯田橋",
+          "kana": "いいだばし",
+          "zh": "饭田桥",
+          "en": "Iidabashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "市ケ谷",
+          "kana": "いちがや",
+          "zh": "市谷",
+          "en": "Ichigaya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "麹町",
+          "kana": "こうじまち",
+          "zh": "麹町",
+          "en": "Kojimachi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "永田町",
+          "kana": "ながたちょう",
+          "zh": "永田町",
+          "en": "Nagatacho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "桜田門",
+          "kana": "さくらだもん",
+          "zh": "樱田门",
+          "en": "Sakuradamon",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "有楽町",
+          "kana": "ゆうらくちょう",
+          "zh": "有乐町",
+          "en": "Yurakucho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "銀座一丁目",
+          "kana": "ぎんざいっちょうめ",
+          "zh": "银座一丁目",
+          "en": "Ginza-itchome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "新富町",
+          "kana": "しんとみちょう",
+          "zh": "新富町",
+          "en": "Shintomicho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "月島",
+          "kana": "つきしま",
+          "zh": "月岛",
+          "en": "Tsukishima",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "豊洲",
+          "kana": "とよす",
+          "zh": "丰洲",
+          "en": "Toyosu",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "辰巳",
+          "kana": "たつみ",
+          "zh": "辰巳",
+          "en": "Tatsumi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        },
+        {
+          "local": "新木場",
+          "kana": "しんきば",
+          "zh": "新木场",
+          "en": "Shin-kiba",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-yurakucho"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "through",
+          "what": "和光市往东武东上线；小竹向原往西武有乐町线、池袋线",
+          "source": "ja-yurakucho",
+          "note": "这是实际有的直通列车，这里开到本线自己的端点站为止"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "池袋",
+            "東池袋",
+            "護国寺",
+            "江戸川橋",
+            "飯田橋",
+            "市ケ谷",
+            "麹町",
+            "永田町",
+            "桜田門",
+            "有楽町",
+            "銀座一丁目"
+          ],
+          "value": "1974-10-30",
+          "level": "public",
+          "source": "ja-yurakucho",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "新富町"
+          ],
+          "value": "1980-03-27",
+          "level": "public",
+          "source": "ja-yurakucho",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "地下鉄成増",
+            "地下鉄赤塚",
+            "平和台",
+            "氷川台",
+            "小竹向原",
+            "千川",
+            "要町"
+          ],
+          "value": "1983-06-24",
+          "level": "public",
+          "source": "ja-yurakucho",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "和光市"
+          ],
+          "value": "1987-08-25",
+          "level": "public",
+          "source": "ja-yurakucho",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "月島",
+            "豊洲",
+            "辰巳",
+            "新木場"
+          ],
+          "value": "1988-06-08",
+          "level": "public",
+          "source": "ja-yurakucho",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "和光市",
+          "地下鉄成増",
+          "地下鉄赤塚",
+          "平和台",
+          "氷川台",
+          "小竹向原",
+          "千川",
+          "要町",
+          "池袋",
+          "東池袋",
+          "護国寺",
+          "江戸川橋",
+          "飯田橋",
+          "市ケ谷",
+          "麹町",
+          "永田町",
+          "桜田門",
+          "有楽町",
+          "銀座一丁目",
+          "新富町",
+          "月島",
+          "豊洲",
+          "辰巳",
+          "新木場"
+        ],
+        "level": "public",
+        "source": "ja-yurakucho",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1067,
+        "level": "public",
+        "source": "ja-yurakucho",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "日本铁路惯例靠左。地图上对向轨道在行车方向的右边，也相符。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-yurakucho",
+        "hand": "second",
+        "note": "全线复线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 28.3,
+        "level": "public",
+        "source": "ja-yurakucho",
+        "hand": "second",
+        "note": "营业里程"
+      },
+      "stationsKm": {
+        "value": 28.3,
+        "level": "public",
+        "source": "ja-yurakucho",
+        "hand": "second",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ja-yurakucho",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "速度控制式（新 CS-ATC）",
+        "level": "public",
+        "source": "ja-yurakucho",
+        "hand": "second"
+      },
+      "signalSystem": {
+        "value": "新 CS-ATC / ATO",
+        "level": "public",
+        "source": "ja-yurakucho",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": true,
+        "level": "public",
+        "source": "ja-yurakucho",
+        "hand": "second",
+        "note": "ATC 把允许的速度显示在车上"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "ja-yurakucho",
+        "hand": "second",
+        "note": "S-TRAIN 有车长，没有收"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-yurakucho",
+        "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-yurakucho",
+        "note": "没有查到纵断面。条目只说最陡 35 ‰"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "hanzomon": {
+      "name": {
+        "zh": "半藏门线",
+        "en": "Hanzomon Line",
+        "local": "東京メトロ半蔵門線"
+      },
+      "ref": "Z",
+      "names": [
+        {
+          "local": "渋谷",
+          "kana": "しぶや",
+          "zh": "涩谷",
+          "en": "Shibuya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon"
+        },
+        {
+          "local": "表参道",
+          "kana": "おもてさんどう",
+          "zh": "表参道",
+          "en": "Omote-sando",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon"
+        },
+        {
+          "local": "青山一丁目",
+          "kana": "あおやまいっちょうめ",
+          "zh": "青山一丁目",
+          "en": "Aoyama-itchome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon"
+        },
+        {
+          "local": "永田町",
+          "kana": "ながたちょう",
+          "zh": "永田町",
+          "en": "Nagatacho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon"
+        },
+        {
+          "local": "半蔵門",
+          "kana": "はんぞうもん",
+          "zh": "半藏门",
+          "en": "Hanzomon",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon"
+        },
+        {
+          "local": "九段下",
+          "kana": "くだんした",
+          "zh": "九段下",
+          "en": "Kudanshita",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon"
+        },
+        {
+          "local": "神保町",
+          "kana": "じんぼうちょう",
+          "zh": "神保町",
+          "en": "Jimbocho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon"
+        },
+        {
+          "local": "大手町",
+          "kana": "おおてまち",
+          "zh": "大手町",
+          "en": "Otemachi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon"
+        },
+        {
+          "local": "三越前",
+          "kana": "みつこしまえ",
+          "zh": "三越前",
+          "en": "Mitsukoshimae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon"
+        },
+        {
+          "local": "水天宮前",
+          "kana": "すいてんぐうまえ",
+          "zh": "水天宫前",
+          "en": "Suitengumae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon"
+        },
+        {
+          "local": "清澄白河",
+          "kana": "きよすみしらかわ",
+          "zh": "清澄白河",
+          "en": "Kiyosumi-shirakawa",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon"
+        },
+        {
+          "local": "住吉",
+          "kana": "すみよし",
+          "zh": "住吉",
+          "en": "Sumiyoshi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon"
+        },
+        {
+          "local": "錦糸町",
+          "kana": "きんしちょう",
+          "zh": "锦糸町",
+          "en": "Kinshicho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon"
+        },
+        {
+          "local": "押上〈スカイツリー前〉",
+          "kana": "おしあげ",
+          "zh": "押上",
+          "en": "Oshiage",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-hanzomon",
+          "note": "副站名 スカイツリー前（SKYTREE）没有放进中文名和英文名"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "through",
+          "what": "涩谷往东急田园都市线；押上往东武伊势崎线、日光线",
+          "source": "ja-hanzomon",
+          "note": "这是实际有的直通列车，这里开到本线自己的端点站为止"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "渋谷",
+            "表参道",
+            "青山一丁目"
+          ],
+          "value": "1978-08-01",
+          "level": "public",
+          "source": "ja-hanzomon",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "永田町"
+          ],
+          "value": "1979-09-21",
+          "level": "public",
+          "source": "ja-hanzomon",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "半蔵門"
+          ],
+          "value": "1982-12-09",
+          "level": "public",
+          "source": "ja-hanzomon",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "九段下",
+            "神保町",
+            "大手町",
+            "三越前"
+          ],
+          "value": "1989-01-26",
+          "level": "public",
+          "source": "ja-hanzomon",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "水天宮前"
+          ],
+          "value": "1990-11-28",
+          "level": "public",
+          "source": "ja-hanzomon",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "清澄白河",
+            "住吉",
+            "錦糸町",
+            "押上〈スカイツリー前〉"
+          ],
+          "value": "2003-03-19",
+          "level": "public",
+          "source": "ja-hanzomon",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "渋谷",
+          "表参道",
+          "青山一丁目",
+          "永田町",
+          "半蔵門",
+          "九段下",
+          "神保町",
+          "大手町",
+          "三越前",
+          "水天宮前",
+          "清澄白河",
+          "住吉",
+          "錦糸町",
+          "押上〈スカイツリー前〉"
+        ],
+        "level": "public",
+        "source": "ja-hanzomon",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1067,
+        "level": "public",
+        "source": "ja-hanzomon",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "日本铁路惯例靠左。地图上对向轨道在行车方向的右边，也相符。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-hanzomon",
+        "hand": "second",
+        "note": "全线复线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 16.8,
+        "level": "public",
+        "source": "ja-hanzomon",
+        "hand": "second",
+        "note": "营业里程"
+      },
+      "stationsKm": {
+        "value": 16.8,
+        "level": "public",
+        "source": "ja-hanzomon",
+        "hand": "second",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ja-hanzomon",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "车内信号闭塞",
+        "level": "public",
+        "source": "ja-hanzomon",
+        "hand": "second"
+      },
+      "signalSystem": {
+        "value": "新 CS-ATC",
+        "level": "public",
+        "source": "ja-hanzomon",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": true,
+        "level": "public",
+        "source": "ja-hanzomon",
+        "hand": "second",
+        "note": "ATC 把允许的速度显示在车上"
+      },
+      "crew": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-hanzomon",
+        "note": "条目没有写一人乘务，同一家运营方已改一人乘务的线都写明了，推为司机和车长两人"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "ja-hanzomon",
+        "note": "条目写有 ATC，没有写平时自动驾驶，推为 GoA1"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-hanzomon",
+        "note": "没有查到纵断面。条目只说最陡 35 ‰"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "namboku": {
+      "name": {
+        "zh": "南北线",
+        "en": "Namboku Line",
+        "local": "東京メトロ南北線"
+      },
+      "ref": "N",
+      "names": [
+        {
+          "local": "目黒",
+          "kana": "めぐろ",
+          "zh": "目黑",
+          "en": "Meguro",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "白金台",
+          "kana": "しろかねだい",
+          "zh": "白金台",
+          "en": "Shirokanedai",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "白金高輪",
+          "kana": "しろかねたかなわ",
+          "zh": "白金高轮",
+          "en": "Shirokane-takanawa",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "麻布十番",
+          "kana": "あざぶじゅうばん",
+          "zh": "麻布十番",
+          "en": "Azabu-juban",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "六本木一丁目",
+          "kana": "ろっぽんぎいっちょうめ",
+          "zh": "六本木一丁目",
+          "en": "Roppongi-itchome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "溜池山王",
+          "kana": "ためいけさんのう",
+          "zh": "溜池山王",
+          "en": "Tameike-sanno",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "永田町",
+          "kana": "ながたちょう",
+          "zh": "永田町",
+          "en": "Nagatacho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "四ツ谷",
+          "kana": "よつや",
+          "zh": "四谷",
+          "en": "Yotsuya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "市ケ谷",
+          "kana": "いちがや",
+          "zh": "市谷",
+          "en": "Ichigaya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku",
+          "nodes": [
+            2329712819,
+            6265977793
+          ]
+        },
+        {
+          "local": "飯田橋",
+          "kana": "いいだばし",
+          "zh": "饭田桥",
+          "en": "Iidabashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "後楽園",
+          "kana": "こうらくえん",
+          "zh": "后乐园",
+          "en": "Korakuen",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "東大前",
+          "kana": "とうだいまえ",
+          "zh": "东大前",
+          "en": "Todaimae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "本駒込",
+          "kana": "ほんこまごめ",
+          "zh": "本驹込",
+          "en": "Hon-komagome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "駒込",
+          "kana": "こまごめ",
+          "zh": "驹込",
+          "en": "Komagome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "西ケ原",
+          "kana": "にしがはら",
+          "zh": "西原",
+          "en": "Nishigahara",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku",
+          "nodes": [
+            5406704874,
+            7947359036
+          ]
+        },
+        {
+          "local": "王子",
+          "kana": "おうじ",
+          "zh": "王子",
+          "en": "Oji",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "王子神谷",
+          "kana": "おうじかみや",
+          "zh": "王子神谷",
+          "en": "Oji-kamiya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "志茂",
+          "kana": "しも",
+          "zh": "志茂",
+          "en": "Shimo",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        },
+        {
+          "local": "赤羽岩淵",
+          "kana": "あかばねいわぶち",
+          "zh": "赤羽岩渊",
+          "en": "Akabane-iwabuchi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-namboku"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "through",
+          "what": "目黑往东急目黑线；赤羽岩渊往埼玉高速铁道",
+          "source": "ja-namboku",
+          "note": "这是实际有的直通列车，这里开到本线自己的端点站为止"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "駒込",
+            "西ケ原",
+            "王子",
+            "王子神谷",
+            "志茂",
+            "赤羽岩淵"
+          ],
+          "value": "1991-11-29",
+          "level": "public",
+          "source": "ja-namboku",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "四ツ谷",
+            "市ケ谷",
+            "飯田橋",
+            "後楽園",
+            "東大前",
+            "本駒込"
+          ],
+          "value": "1996-03-26",
+          "level": "public",
+          "source": "ja-namboku",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "溜池山王",
+            "永田町"
+          ],
+          "value": "1997-09-30",
+          "level": "public",
+          "source": "ja-namboku",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "目黒",
+            "白金台",
+            "白金高輪",
+            "麻布十番",
+            "六本木一丁目"
+          ],
+          "value": "2000-09-26",
+          "level": "public",
+          "source": "ja-namboku",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "目黒",
+          "白金台",
+          "白金高輪",
+          "麻布十番",
+          "六本木一丁目",
+          "溜池山王",
+          "永田町",
+          "四ツ谷",
+          "市ケ谷",
+          "飯田橋",
+          "後楽園",
+          "東大前",
+          "本駒込",
+          "駒込",
+          "西ケ原",
+          "王子",
+          "王子神谷",
+          "志茂",
+          "赤羽岩淵"
+        ],
+        "level": "public",
+        "source": "ja-namboku",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1067,
+        "level": "public",
+        "source": "ja-namboku",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "日本铁路惯例靠左。地图上对向轨道在行车方向的右边，也相符。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-namboku",
+        "hand": "second",
+        "note": "全线复线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 21.3,
+        "level": "public",
+        "source": "ja-namboku",
+        "hand": "second",
+        "note": "营业里程"
+      },
+      "stationsKm": {
+        "value": 21.3,
+        "level": "public",
+        "source": "ja-namboku",
+        "hand": "second",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ja-namboku",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "速度控制式（新 CS-ATC）",
+        "level": "public",
+        "source": "ja-namboku",
+        "hand": "second"
+      },
+      "signalSystem": {
+        "value": "新 CS-ATC / ATO",
+        "level": "public",
+        "source": "ja-namboku",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": true,
+        "level": "public",
+        "source": "ja-namboku",
+        "hand": "second",
+        "note": "ATC 把允许的速度显示在车上"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "ja-namboku",
+        "hand": "second"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-namboku",
+        "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-namboku",
+        "note": "没有查到纵断面。条目只说最陡 35 ‰"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "fukutoshin": {
+      "name": {
+        "zh": "副都心线",
+        "en": "Fukutoshin Line",
+        "local": "東京メトロ副都心線"
+      },
+      "ref": "F",
+      "names": [
+        {
+          "local": "和光市",
+          "kana": "わこうし",
+          "zh": "和光市",
+          "en": "Wakoshi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "地下鉄成増",
+          "kana": "ちかてつなります",
+          "zh": "地下铁成增",
+          "en": "Chikatetsu-narimasu",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "地下鉄赤塚",
+          "kana": "ちかてつあかつか",
+          "zh": "地下铁赤冢",
+          "en": "Chikatetsu-akatsuka",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "平和台",
+          "kana": "へいわだい",
+          "zh": "平和台",
+          "en": "Heiwadai",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "氷川台",
+          "kana": "ひかわだい",
+          "zh": "冰川台",
+          "en": "Hikawadai",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "小竹向原",
+          "kana": "こたけむかいはら",
+          "zh": "小竹向原",
+          "en": "Kotake-mukaihara",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "千川",
+          "kana": "せんかわ",
+          "zh": "千川",
+          "en": "Senkawa",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "要町",
+          "kana": "かなめちょう",
+          "zh": "要町",
+          "en": "Kanamecho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "池袋",
+          "kana": "いけぶくろ",
+          "zh": "池袋",
+          "en": "Ikebukuro",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "雑司が谷",
+          "kana": "ぞうしがや",
+          "zh": "杂司谷",
+          "en": "Zoshigaya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "西早稲田",
+          "kana": "にしわせだ",
+          "zh": "西早稻田",
+          "en": "Nishi-waseda",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "東新宿",
+          "kana": "ひがししんじゅく",
+          "zh": "东新宿",
+          "en": "Higashi-shinjuku",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "新宿三丁目",
+          "kana": "しんじゅくさんちょうめ",
+          "zh": "新宿三丁目",
+          "en": "Shinjuku-sanchome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "北参道",
+          "kana": "きたさんどう",
+          "zh": "北参道",
+          "en": "Kita-sando",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        },
+        {
+          "local": "明治神宮前〈原宿〉",
+          "kana": "めいじじんぐうまえ",
+          "zh": "明治神宫前〈原宿〉",
+          "en": "Meiji-jingumae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin",
+          "note": "英文副站名 Harajuku 没有放进英文名"
+        },
+        {
+          "local": "渋谷",
+          "kana": "しぶや",
+          "zh": "涩谷",
+          "en": "Shibuya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-fukutoshin"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "express",
+          "what": "急行和通勤急行，在部分站越过各站停车的车",
+          "source": "ja-fukutoshin",
+          "note": "只做了每站都停的车"
+        },
+        {
+          "kind": "through",
+          "what": "和光市往东武东上线；小竹向原往西武线；涩谷往东急东横线",
+          "source": "ja-fukutoshin",
+          "note": "这是实际有的直通列车，这里开到本线自己的端点站为止"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "地下鉄成増",
+            "地下鉄赤塚",
+            "平和台",
+            "氷川台",
+            "小竹向原"
+          ],
+          "value": "1983-06-24",
+          "level": "public",
+          "source": "ja-fukutoshin",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "和光市"
+          ],
+          "value": "1987-08-25",
+          "level": "public",
+          "source": "ja-fukutoshin",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "池袋"
+          ],
+          "value": "1994-12-07",
+          "level": "public",
+          "source": "ja-fukutoshin",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "千川",
+            "要町",
+            "雑司が谷",
+            "西早稲田",
+            "東新宿",
+            "新宿三丁目",
+            "北参道",
+            "明治神宮前〈原宿〉",
+            "渋谷"
+          ],
+          "value": "2008-06-14",
+          "level": "public",
+          "source": "ja-fukutoshin",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "和光市",
+          "地下鉄成増",
+          "地下鉄赤塚",
+          "平和台",
+          "氷川台",
+          "小竹向原",
+          "千川",
+          "要町",
+          "池袋",
+          "雑司が谷",
+          "西早稲田",
+          "東新宿",
+          "新宿三丁目",
+          "北参道",
+          "明治神宮前〈原宿〉",
+          "渋谷"
+        ],
+        "level": "public",
+        "source": "ja-fukutoshin",
+        "hand": "second",
+        "note": "和光市到小竹向原 6 站和有乐町线共用设施"
+      },
+      "gaugeMm": {
+        "value": 1067,
+        "level": "public",
+        "source": "ja-fukutoshin",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "日本铁路惯例靠左。地图上对向轨道在行车方向的右边，也相符。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-fukutoshin",
+        "hand": "second",
+        "note": "全线复线。车站多出来的股道没有收。小竹向原到池袋和有乐町线并行，是四线"
+      },
+      "lengthKm": {
+        "value": 20.2,
+        "level": "public",
+        "source": "ja-fukutoshin",
+        "hand": "second",
+        "note": "和光市到涩谷的运行里程。官方线路只算小竹向原到涩谷 11.9 km，和光市到小竹向原算有乐町线"
+      },
+      "stationsKm": {
+        "value": 20.2,
+        "level": "public",
+        "source": "ja-fukutoshin",
+        "hand": "second",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ja-fukutoshin",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "速度控制式（新 CS-ATC）",
+        "level": "public",
+        "source": "ja-fukutoshin",
+        "hand": "second"
+      },
+      "signalSystem": {
+        "value": "新 CS-ATC / ATO",
+        "level": "public",
+        "source": "ja-fukutoshin",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": true,
+        "level": "public",
+        "source": "ja-fukutoshin",
+        "hand": "second",
+        "note": "ATC 把允许的速度显示在车上"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "ja-fukutoshin",
+        "hand": "second"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-fukutoshin",
+        "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-fukutoshin",
+        "note": "没有查到纵断面。条目只说最陡 40 ‰"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "asakusa": {
+      "name": {
+        "zh": "都营浅草线",
+        "en": "Toei Asakusa Line",
+        "local": "都営浅草線"
+      },
+      "ref": "A",
+      "names": [
+        {
+          "local": "西馬込",
+          "kana": "にしまごめ",
+          "zh": "西马込",
+          "en": "Nishi-magome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "馬込",
+          "kana": "まごめ",
+          "zh": "马込",
+          "en": "Magome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "中延",
+          "kana": "なかのぶ",
+          "zh": "中延",
+          "en": "Nakanobu",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "戸越",
+          "kana": "とごし",
+          "zh": "户越",
+          "en": "Togoshi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "五反田",
+          "kana": "ごたんだ",
+          "zh": "五反田",
+          "en": "Gotanda",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "高輪台",
+          "kana": "たかなわだい",
+          "zh": "高轮台",
+          "en": "Takanawadai",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "泉岳寺",
+          "kana": "せんがくじ",
+          "zh": "泉岳寺",
+          "en": "Sengakuji",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "三田",
+          "kana": "みた",
+          "zh": "三田",
+          "en": "Mita",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "大門",
+          "kana": "だいもん",
+          "zh": "大门",
+          "en": "Daimon",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "新橋",
+          "kana": "しんばし",
+          "zh": "新桥",
+          "en": "Shimbashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "東銀座",
+          "kana": "ひがしぎんざ",
+          "zh": "东银座",
+          "en": "Higashi-ginza",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "宝町",
+          "kana": "たからちょう",
+          "zh": "宝町",
+          "en": "Takaracho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "日本橋",
+          "kana": "にほんばし",
+          "zh": "日本桥",
+          "en": "Nihombashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "人形町",
+          "kana": "にんぎょうちょう",
+          "zh": "人形町",
+          "en": "Ningyocho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "東日本橋",
+          "kana": "ひがしにほんばし",
+          "zh": "东日本桥",
+          "en": "Higashi-nihombashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "浅草橋",
+          "kana": "あさくさばし",
+          "zh": "浅草桥",
+          "en": "Asakusabashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "蔵前",
+          "kana": "くらまえ",
+          "zh": "藏前",
+          "en": "Kuramae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "浅草",
+          "kana": "あさくさ",
+          "zh": "浅草",
+          "en": "Asakusa",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "本所吾妻橋",
+          "kana": "ほんじょあづまばし",
+          "zh": "本所吾妻桥",
+          "en": "Honjo-azumabashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        },
+        {
+          "local": "押上",
+          "kana": "おしあげ",
+          "zh": "押上",
+          "en": "Oshiage",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-asakusa"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "through",
+          "what": "泉岳寺往京急线；押上往京成、北总、芝山线",
+          "source": "toei-run",
+          "note": "这是实际有的直通列车，这里开到本线自己的端点站为止"
+        },
+        {
+          "kind": "express",
+          "what": "机场快特，在部分站越站",
+          "source": "toei-run",
+          "note": "只做了每站都停的车"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "浅草橋",
+            "蔵前",
+            "浅草",
+            "本所吾妻橋",
+            "押上"
+          ],
+          "value": "1960-12-04",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "東日本橋"
+          ],
+          "value": "1962-05-31",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "人形町"
+          ],
+          "value": "1962-09-30",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "東銀座",
+            "宝町",
+            "日本橋"
+          ],
+          "value": "1963-02-28",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "新橋"
+          ],
+          "value": "1963-12-12",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "大門"
+          ],
+          "value": "1964-10-01",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "泉岳寺",
+            "三田"
+          ],
+          "value": "1968-06-21",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "西馬込",
+            "馬込",
+            "中延",
+            "戸越",
+            "五反田",
+            "高輪台"
+          ],
+          "value": "1968-11-15",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "西馬込",
+          "馬込",
+          "中延",
+          "戸越",
+          "五反田",
+          "高輪台",
+          "泉岳寺",
+          "三田",
+          "大門",
+          "新橋",
+          "東銀座",
+          "宝町",
+          "日本橋",
+          "人形町",
+          "東日本橋",
+          "浅草橋",
+          "蔵前",
+          "浅草",
+          "本所吾妻橋",
+          "押上"
+        ],
+        "level": "public",
+        "source": "toei-km",
+        "hand": "first"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "日本铁路惯例靠左。地图上对向轨道在行车方向的右边，也相符。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-asakusa",
+        "hand": "second",
+        "note": "全线复线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 18.3,
+        "level": "public",
+        "source": "toei-line",
+        "hand": "first",
+        "note": "营业里程"
+      },
+      "stationsKm": {
+        "value": 18.3,
+        "level": "public",
+        "source": "toei-km",
+        "hand": "first",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "toei-run",
+        "hand": "first",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "自动闭塞",
+        "level": "public",
+        "source": "ja-asakusa",
+        "hand": "second"
+      },
+      "signalSystem": {
+        "value": "C-ATS",
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-asakusa",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-asakusa",
+        "note": "条目没有写一人乘务，同一家运营方已改一人乘务的线都写明了，推为司机和车长两人"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "ja-asakusa",
+        "note": "司机手动驾驶，C-ATS 连续查速度，推为 GoA1"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-asakusa",
+        "note": "没有查到纵断面。条目只说最陡 35 ‰"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "shinjuku": {
+      "name": {
+        "zh": "都营新宿线",
+        "en": "Toei Shinjuku Line",
+        "local": "都営新宿線"
+      },
+      "ref": "S",
+      "names": [
+        {
+          "local": "新宿",
+          "kana": "しんじゅく",
+          "zh": "新宿",
+          "en": "Shinjuku",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku",
+          "nodes": [
+            2251504616,
+            6281908902
+          ]
+        },
+        {
+          "local": "新宿三丁目",
+          "kana": "しんじゅくさんちょうめ",
+          "zh": "新宿三丁目",
+          "en": "Shinjuku-sanchome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "曙橋",
+          "kana": "あけぼのばし",
+          "zh": "曙桥",
+          "en": "Akebonobashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "市ヶ谷",
+          "kana": "いちがや",
+          "zh": "市谷",
+          "en": "Ichigaya",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku",
+          "note": "同一座站在有乐町线条目里的写法"
+        },
+        {
+          "local": "九段下",
+          "kana": "くだんした",
+          "zh": "九段下",
+          "en": "Kudanshita",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "神保町",
+          "kana": "じんぼうちょう",
+          "zh": "神保町",
+          "en": "Jimbocho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "小川町",
+          "kana": "おがわまち",
+          "zh": "小川町",
+          "en": "Ogawamachi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "岩本町",
+          "kana": "いわもとちょう",
+          "zh": "岩本町",
+          "en": "Iwamotocho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "馬喰横山",
+          "kana": "ばくろよこやま",
+          "zh": "马喰横山",
+          "en": "Bakuro-yokoyama",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "浜町",
+          "kana": "はまちょう",
+          "zh": "浜町",
+          "en": "Hamacho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "森下",
+          "kana": "もりした",
+          "zh": "森下",
+          "en": "Morishita",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "菊川",
+          "kana": "きくかわ",
+          "zh": "菊川",
+          "en": "Kikukawa",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "住吉",
+          "kana": "すみよし",
+          "zh": "住吉",
+          "en": "Sumiyoshi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "西大島",
+          "kana": "にしおおじま",
+          "zh": "西大岛",
+          "en": "Nishi-ojima",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "大島",
+          "kana": "おおじま",
+          "zh": "大岛",
+          "en": "Ojima",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "東大島",
+          "kana": "ひがしおおじま",
+          "zh": "东大岛",
+          "en": "Higashi-ojima",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "船堀",
+          "kana": "ふなぼり",
+          "zh": "船堀",
+          "en": "Funabori",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "一之江",
+          "kana": "いちのえ",
+          "zh": "一之江",
+          "en": "Ichinoe",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "瑞江",
+          "kana": "みずえ",
+          "zh": "瑞江",
+          "en": "Mizue",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "篠崎",
+          "kana": "しのざき",
+          "zh": "篠崎",
+          "en": "Shinozaki",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        },
+        {
+          "local": "本八幡",
+          "kana": "もとやわた",
+          "zh": "本八幡",
+          "en": "Motoyawata",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-shinjuku"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "express",
+          "what": "急行，在部分站越站",
+          "source": "toei-run",
+          "note": "只做了每站都停的车"
+        },
+        {
+          "kind": "through",
+          "what": "新宿往京王线",
+          "source": "toei-run",
+          "note": "这是实际有的直通列车，这里开到本线自己的端点站为止"
+        }
+      ],
+      "caps": [
+        {
+          "kind": "approach",
+          "between": [
+            "新宿",
+            "本八幡"
+          ],
+          "value": 55,
+          "level": "public",
+          "source": "ja-shinjuku",
+          "hand": "second",
+          "note": "条目写进站时 55。从哪里降没写，按车头进站台那一刻算，也就是停车位置往回一趟车长，是推定"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "岩本町",
+            "馬喰横山",
+            "浜町",
+            "森下",
+            "菊川",
+            "住吉",
+            "西大島",
+            "大島",
+            "東大島"
+          ],
+          "value": "1978-12-21",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "新宿",
+            "新宿三丁目",
+            "曙橋",
+            "市ヶ谷",
+            "九段下",
+            "神保町",
+            "小川町"
+          ],
+          "value": "1980-03-16",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "船堀"
+          ],
+          "value": "1983-12-23",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "一之江",
+            "瑞江",
+            "篠崎"
+          ],
+          "value": "1986-09-14",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "本八幡"
+          ],
+          "value": "1989-03-19",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "新宿",
+          "新宿三丁目",
+          "曙橋",
+          "市ヶ谷",
+          "九段下",
+          "神保町",
+          "小川町",
+          "岩本町",
+          "馬喰横山",
+          "浜町",
+          "森下",
+          "菊川",
+          "住吉",
+          "西大島",
+          "大島",
+          "東大島",
+          "船堀",
+          "一之江",
+          "瑞江",
+          "篠崎",
+          "本八幡"
+        ],
+        "level": "public",
+        "source": "toei-km",
+        "hand": "first"
+      },
+      "gaugeMm": {
+        "value": 1372,
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "日本铁路惯例靠左。地图上对向轨道在行车方向的右边，也相符。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-shinjuku",
+        "hand": "second",
+        "note": "全线复线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 23.5,
+        "level": "public",
+        "source": "toei-line",
+        "hand": "first",
+        "note": "营业里程"
+      },
+      "stationsKm": {
+        "value": 23.5,
+        "level": "public",
+        "source": "toei-km",
+        "hand": "first",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 75,
+        "level": "public",
+        "source": "toei-run",
+        "hand": "first",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "车内信号闭塞",
+        "level": "public",
+        "source": "ja-shinjuku",
+        "hand": "second"
+      },
+      "signalSystem": {
+        "value": "ATC",
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "cabSignal": {
+        "value": true,
+        "level": "public",
+        "source": "ja-shinjuku",
+        "hand": "second",
+        "note": "ATC 把允许的速度显示在车上"
+      },
+      "crew": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-shinjuku",
+        "note": "条目没有写一人乘务，同一家运营方已改一人乘务的线都写明了，推为司机和车长两人"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "ja-shinjuku",
+        "note": "条目写有 ATC，没有写平时自动驾驶，推为 GoA1"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-shinjuku",
+        "note": "没有查到纵断面。条目只说最陡 35 ‰"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "公开写明的几处写在 caps，其余没有查到。没查到的用 metro-limits.json 按弯道推定的值"
+      }
+    },
+    "oedo": {
+      "name": {
+        "zh": "都营大江户线",
+        "en": "Toei Oedo Line",
+        "local": "都営大江戸線"
+      },
+      "ref": "E",
+      "names": [
+        {
+          "local": "都庁前",
+          "kana": "とちょうまえ",
+          "zh": "都厅前",
+          "en": "Tochomae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "新宿西口",
+          "kana": "しんじゅくにしぐち",
+          "zh": "新宿西口",
+          "en": "Shinjuku-nishiguchi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "東新宿",
+          "kana": "ひがししんじゅく",
+          "zh": "东新宿",
+          "en": "Higashi-shinjuku",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "若松河田",
+          "kana": "わかまつかわだ",
+          "zh": "若松河田",
+          "en": "Wakamatsu-kawada",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "牛込柳町",
+          "kana": "うしごめやなぎちょう",
+          "zh": "牛込柳町",
+          "en": "Ushigome-yanagicho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "牛込神楽坂",
+          "kana": "うしごめかぐらざか",
+          "zh": "牛込神乐坂",
+          "en": "Ushigome-kagurazaka",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "飯田橋",
+          "kana": "いいだばし",
+          "zh": "饭田桥",
+          "en": "Iidabashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "春日",
+          "kana": "かすが",
+          "zh": "春日",
+          "en": "Kasuga",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "本郷三丁目",
+          "kana": "ほんごうさんちょうめ",
+          "zh": "本乡三丁目",
+          "en": "Hongo-sanchome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "上野御徒町",
+          "kana": "うえのおかちまち",
+          "zh": "上野御徒町",
+          "en": "Ueno-okachimachi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "新御徒町",
+          "kana": "しんおかちまち",
+          "zh": "新御徒町",
+          "en": "Shin-okachimachi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "蔵前",
+          "kana": "くらまえ",
+          "zh": "藏前",
+          "en": "Kuramae",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "両国",
+          "kana": "りょうごく",
+          "zh": "两国",
+          "en": "Ryogoku",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "森下",
+          "kana": "もりした",
+          "zh": "森下",
+          "en": "Morishita",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "清澄白河",
+          "kana": "きよすみしらかわ",
+          "zh": "清澄白河",
+          "en": "Kiyosumi-shirakawa",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "門前仲町",
+          "kana": "もんぜんなかちょう",
+          "zh": "门前仲町",
+          "en": "Monzen-nakacho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "月島",
+          "kana": "つきしま",
+          "zh": "月岛",
+          "en": "Tsukishima",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "勝どき",
+          "kana": "かちどき",
+          "zh": "胜哄",
+          "en": "Kachidoki",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "築地市場",
+          "kana": "つきじしじょう",
+          "zh": "筑地市场",
+          "en": "Tsukijishijo",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "汐留",
+          "kana": "しおどめ",
+          "zh": "汐留",
+          "en": "Shiodome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "大門",
+          "kana": "だいもん",
+          "zh": "大门",
+          "en": "Daimon",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "赤羽橋",
+          "kana": "あかばねばし",
+          "zh": "赤羽桥",
+          "en": "Akabanebashi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "麻布十番",
+          "kana": "あざぶじゅうばん",
+          "zh": "麻布十番",
+          "en": "Azabu-juban",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "六本木",
+          "kana": "ろっぽんぎ",
+          "zh": "六本木",
+          "en": "Roppongi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "青山一丁目",
+          "kana": "あおやまいっちょうめ",
+          "zh": "青山一丁目",
+          "en": "Aoyama-itchome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "国立競技場",
+          "kana": "こくりつきょうぎじょう",
+          "zh": "国立竞技场",
+          "en": "Kokuritsu-kyogijo",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "代々木",
+          "kana": "よよぎ",
+          "zh": "代代木",
+          "en": "Yoyogi",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "新宿",
+          "kana": "しんじゅく",
+          "zh": "新宿",
+          "en": "Shinjuku",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "西新宿五丁目",
+          "kana": "にししんじゅくごちょうめ",
+          "zh": "西新宿五丁目",
+          "en": "Nishi-shinjuku-gochome",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "中野坂上",
+          "kana": "なかのさかうえ",
+          "zh": "中野坂上",
+          "en": "Nakano-sakaue",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "東中野",
+          "kana": "ひがしなかの",
+          "zh": "东中野",
+          "en": "Higashi-nakano",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "中井",
+          "kana": "なかい",
+          "zh": "中井",
+          "en": "Nakai",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "落合南長崎",
+          "kana": "おちあいみなみながさき",
+          "zh": "落合南长崎",
+          "en": "Ochiai-minami-nagasaki",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "新江古田",
+          "kana": "しんえごた",
+          "zh": "新江古田",
+          "en": "Shin-egota",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "練馬",
+          "kana": "ねりま",
+          "zh": "练马",
+          "en": "Nerima",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "豊島園",
+          "kana": "としまえん",
+          "zh": "丰岛园",
+          "en": "Toshimaen",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "練馬春日町",
+          "kana": "ねりまかすがちょう",
+          "zh": "练马春日町",
+          "en": "Nerima-kasugacho",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        },
+        {
+          "local": "光が丘",
+          "kana": "ひかりがおか",
+          "zh": "光丘",
+          "en": "Hikarigaoka",
+          "level": "public",
+          "hand": "second",
+          "source": "zh-oedo"
+        }
+      ],
+      "twice": [
+        {
+          "station": "都庁前",
+          "source": "ja-oedo",
+          "note": "线路是“6”字形，不是环线：从都厅前出发绕一圈回到都厅前，再往光丘。两次停的是同一座站里两座不同的站台，靠光丘那座另给一个编号，站名不变，站数仍算一座",
+          "apart": [
+            6203689868,
+            6203614394
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "練馬",
+            "豊島園",
+            "練馬春日町",
+            "光が丘"
+          ],
+          "value": "1991-12-10",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "都庁前",
+            "新宿",
+            "西新宿五丁目",
+            "中野坂上",
+            "東中野",
+            "中井",
+            "落合南長崎",
+            "新江古田"
+          ],
+          "value": "1997-12-19",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "国立競技場",
+            "代々木"
+          ],
+          "value": "2000-04-20",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "新宿西口",
+            "東新宿",
+            "若松河田",
+            "牛込柳町",
+            "牛込神楽坂",
+            "飯田橋",
+            "春日",
+            "本郷三丁目",
+            "上野御徒町",
+            "新御徒町",
+            "蔵前",
+            "両国",
+            "森下",
+            "清澄白河",
+            "門前仲町",
+            "月島",
+            "勝どき",
+            "築地市場",
+            "大門",
+            "赤羽橋",
+            "麻布十番",
+            "六本木",
+            "青山一丁目"
+          ],
+          "value": "2000-12-12",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        },
+        {
+          "stations": [
+            "汐留"
+          ],
+          "value": "2002-11-02",
+          "level": "public",
+          "source": "toei-open",
+          "hand": "first"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "都庁前",
+          "新宿西口",
+          "東新宿",
+          "若松河田",
+          "牛込柳町",
+          "牛込神楽坂",
+          "飯田橋",
+          "春日",
+          "本郷三丁目",
+          "上野御徒町",
+          "新御徒町",
+          "蔵前",
+          "両国",
+          "森下",
+          "清澄白河",
+          "門前仲町",
+          "月島",
+          "勝どき",
+          "築地市場",
+          "汐留",
+          "大門",
+          "赤羽橋",
+          "麻布十番",
+          "六本木",
+          "青山一丁目",
+          "国立競技場",
+          "代々木",
+          "新宿",
+          "都庁前",
+          "西新宿五丁目",
+          "中野坂上",
+          "東中野",
+          "中井",
+          "落合南長崎",
+          "新江古田",
+          "練馬",
+          "豊島園",
+          "練馬春日町",
+          "光が丘"
+        ],
+        "level": "public",
+        "source": "toei-km",
+        "hand": "first",
+        "note": "“6”字形，都厅前停两次，官方算 38 站"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "runningSide": {
+        "value": "left",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "日本铁路惯例靠左。地图上对向轨道在行车方向的右边，也相符。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "public",
+        "source": "ja-oedo",
+        "hand": "second",
+        "note": "全线复线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 40.7,
+        "level": "public",
+        "source": "toei-line",
+        "hand": "first",
+        "note": "营业里程，从都厅前绕一圈再到光丘"
+      },
+      "stationsKm": {
+        "value": 40.7,
+        "level": "public",
+        "source": "toei-km",
+        "hand": "first",
+        "note": "逐段站间里程相加"
+      },
+      "maxSpeedKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "toei-run",
+        "hand": "first",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "车内信号闭塞",
+        "level": "public",
+        "source": "ja-oedo",
+        "hand": "second"
+      },
+      "signalSystem": {
+        "value": "ATC / ATO",
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "cabSignal": {
+        "value": true,
+        "level": "public",
+        "source": "ja-oedo",
+        "hand": "second",
+        "note": "ATC 把允许的速度显示在车上"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "ja-oedo",
+        "hand": "second",
+        "note": "开业起就是一人乘务"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ja-oedo",
+        "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "ja-oedo",
+        "note": "没有查到纵断面。条目只说最陡 50 ‰"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    }
+  }
+}

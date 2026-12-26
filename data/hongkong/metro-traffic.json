@@ -1,0 +1,33 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "平日的平均间隔，秒，来自运营方网页的班次表。null 是没查到。",
+  "sources": {
+    "mtr-freq": {
+      "title": "Train Service — Average Train Frequency",
+      "publisher": "MTR Corporation",
+      "url": "https://www.mtr.com.hk/en/customer/services/train_service_index.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "各线平日早高峰、晚高峰、平峰的平均间隔",
+      "licence": "运营方网页，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "unknown": {},
+  "lines": {
+    "twl": {"hours": [7, 9.5, 17, 20], "level": "public", "kind": "average", "source": "mtr-freq", "date": "2026-12-25 看到的网页，生效日期没有写", "zones": [{"between": ["tsuen-wan", "central"], "am": 126, "flat": 255, "pm": 126, "other": null}], "note": "网页写范围的取中间。高峰的钟点没有写，按 7 点到 9 点半、17 点到 20 点；早晚写“最长 12 分钟”，没有收"},
+    "ktl": {"hours": [7, 9.5, 17, 20], "level": "public", "kind": "average", "source": "mtr-freq", "date": "2026-12-25 看到的网页，生效日期没有写", "zones": [{"between": ["whampoa", "ho-man-tin"], "am": 258, "flat": 255, "pm": 276, "other": null}, {"between": ["ho-man-tin", "tiu-keng-leng"], "am": 126, "flat": 255, "pm": 138, "other": null}], "note": "网页写范围的取中间。高峰的钟点没有写，按 7 点到 9 点半、17 点到 20 点；早晚写“最长 12 分钟”，没有收"},
+    "isl": {"hours": [7, 9.5, 17, 20], "level": "public", "kind": "average", "source": "mtr-freq", "date": "2026-12-25 看到的网页，生效日期没有写", "zones": [{"between": ["kennedy-town", "chai-wan"], "am": 114, "flat": 258, "pm": 126, "other": null}], "note": "网页写范围的取中间。高峰的钟点没有写，按 7 点到 9 点半、17 点到 20 点；早晚写“最长 12 分钟”，没有收"},
+    "tkl": {"hours": [7, 9.5, 17, 20], "level": "public", "kind": "average", "source": "mtr-freq", "date": "2026-12-25 看到的网页，生效日期没有写", "zones": [{"between": ["north-point", "po-lam"], "am": 195, "flat": 315, "pm": 195, "other": null}], "note": "高峰写 2.5 和 4 分钟相间。网页写范围的取中间。高峰的钟点没有写，按 7 点到 9 点半、17 点到 20 点；早晚写“最长 12 分钟”，没有收"},
+    "tkb": {"hours": [7, 9.5, 17, 20], "level": "public", "kind": "average", "source": "mtr-freq", "date": "2026-12-25 看到的网页，生效日期没有写", "zones": [{"between": ["north-point", "tiu-keng-leng"], "am": 402, "flat": null, "pm": 402, "other": null}, {"between": ["tiu-keng-leng", "lohas-park"], "am": 402, "flat": 690, "pm": 402, "other": null}], "note": "平峰只在调景岭和康城之间开，9 到 14 分钟。网页写范围的取中间。高峰的钟点没有写，按 7 点到 9 点半、17 点到 20 点；早晚写“最长 12 分钟”，没有收"},
+    "tcl": {"hours": [7, 9.5, 17, 20], "level": "public", "kind": "average", "source": "mtr-freq", "date": "2026-12-25 看到的网页，生效日期没有写", "zones": [{"between": ["hong-kong", "tsing-yi"], "am": 210, "flat": 510, "pm": 240, "other": null}, {"between": ["tsing-yi", "tung-chung"], "am": 420, "flat": 510, "pm": 390, "other": null}], "note": "网页写范围的取中间。高峰的钟点没有写，按 7 点到 9 点半、17 点到 20 点；早晚写“最长 12 分钟”，没有收"},
+    "ael": {"hours": [7, 9.5, 17, 20], "level": "public", "kind": "average", "source": "mtr-freq", "date": "2026-12-25 看到的网页，生效日期没有写", "zones": [{"between": ["hong-kong", "asiaworld-expo"], "am": 600, "flat": 600, "pm": 600, "other": null}], "note": "网页写范围的取中间。高峰的钟点没有写，按 7 点到 9 点半、17 点到 20 点；早晚写“最长 12 分钟”，没有收"},
+    "drl": {"hours": [7, 9.5, 17, 20], "level": "public", "kind": "average", "source": "mtr-freq", "date": "2026-12-25 看到的网页，生效日期没有写", "zones": [{"between": ["sunny-bay", "disneyland-resort"], "am": 300, "flat": 600, "pm": 300, "other": null}], "note": "乐园不开门时 10 到 20 分钟。网页写范围的取中间。高峰的钟点没有写，按 7 点到 9 点半、17 点到 20 点；早晚写“最长 12 分钟”，没有收"},
+    "sil": {"hours": [7, 9.5, 17, 20], "level": "public", "kind": "average", "source": "mtr-freq", "date": "2026-12-25 看到的网页，生效日期没有写", "zones": [{"between": ["admiralty", "south-horizons"], "am": 198, "flat": 375, "pm": 198, "other": null}], "note": "网页写范围的取中间。高峰的钟点没有写，按 7 点到 9 点半、17 点到 20 点；早晚写“最长 12 分钟”，没有收"},
+    "eal": {"hours": [7, 9.5, 17, 20], "level": "public", "kind": "average", "source": "mtr-freq", "date": "2026-12-25 看到的网页，生效日期没有写", "zones": [{"between": ["admiralty", "sheung-shui"], "am": 300, "flat": 420, "pm": 285, "other": null}, {"between": ["sheung-shui", "lo-wu"], "am": 300, "flat": 420, "pm": 285, "other": null}], "note": "只数罗湖的车；金钟到上水连落马洲的车在内，早高峰 2.7 到 5.5 分钟、平峰 4 到 8 分钟。网页写范围的取中间。高峰的钟点没有写，按 7 点到 9 点半、17 点到 20 点；早晚写“最长 12 分钟”，没有收"},
+    "elm": {"hours": [7, 9.5, 17, 20], "level": "public", "kind": "average", "source": "mtr-freq", "date": "2026-12-25 看到的网页，生效日期没有写", "zones": [{"between": ["admiralty", "lok-ma-chau"], "am": 690, "flat": 660, "pm": 489, "other": null}], "note": "只数落马洲的车。网页写范围的取中间。高峰的钟点没有写，按 7 点到 9 点半、17 点到 20 点；早晚写“最长 12 分钟”，没有收"},
+    "tml": {"hours": [7, 9.5, 17, 20], "level": "public", "kind": "average", "source": "mtr-freq", "date": "2026-12-25 看到的网页，生效日期没有写", "zones": [{"between": ["wu-kai-sha", "tuen-mun"], "am": 171, "flat": 390, "pm": 201, "other": null}], "note": "网页写范围的取中间。高峰的钟点没有写，按 7 点到 9 点半、17 点到 20 点；早晚写“最长 12 分钟”，没有收"}
+  }
+}

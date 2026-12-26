@@ -1,0 +1,783 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，别的车型写在 remark 里，没有另列。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-br": {
+      "title": "文湖線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96214171",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-r": {
+      "title": "淡水信義線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96204484",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-rx": {
+      "title": "新北投支線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96119261",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-g": {
+      "title": "松山新店線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96214207",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-o": {
+      "title": "中和新蘆線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96214215",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-bl": {
+      "title": "板南線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96204505",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-c381": {
+      "title": "Taipei Metro C381",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388482355",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "C381 的编组、尺寸、最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-c371": {
+      "title": "Taipei Metro C371",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1371773088",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "C371 和三节的支线车 的编组、尺寸、最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-c321": {
+      "title": "Taipei Metro C321",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388921817",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "C321 的编组、尺寸、最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-apm": {
+      "title": "Innovia APM 256",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1376613915",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "文湖线的胶轮车 的编组、尺寸、最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "C381": {},
+    "C371": {},
+    "C321": {},
+    "APM 256": {}
+  },
+  "fleets": {
+    "r-c381": {
+      "line": "r",
+      "remark": "线上还有 C301、C371",
+      "type": {
+        "value": "C381",
+        "level": "public",
+        "source": "car-c381",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-c381",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-c381",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 141.42,
+        "level": "public",
+        "source": "car-c381",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.18,
+        "level": "public",
+        "source": "car-c381",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.585,
+        "level": "public",
+        "source": "car-c381",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-c381",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-r",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c381",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c381",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-c381",
+        "hand": "second"
+      }
+    },
+    "rx-c371": {
+      "line": "rx",
+      "type": {
+        "value": "C371",
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-c371",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 70.5,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.18,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.585,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 25,
+        "level": "public",
+        "source": "wiki-rx",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      }
+    },
+    "g-c371": {
+      "line": "g",
+      "remark": "线上还有 C381",
+      "type": {
+        "value": "C371",
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-c371",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 141,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.18,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.585,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-g",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      }
+    },
+    "gx-c371": {
+      "line": "gx",
+      "type": {
+        "value": "C371",
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-c371",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 70.5,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.18,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.585,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 65,
+        "level": "inferred",
+        "source": "car-c371",
+        "note": "线路条目写 80，车型条目写这条支线 65，没有定论，取低的"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      }
+    },
+    "o-c371": {
+      "line": "o",
+      "remark": "这条线都用 C371",
+      "type": {
+        "value": "C371",
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-c371",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 141,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.18,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.585,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-o",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      }
+    },
+    "ol-c371": {
+      "line": "ol",
+      "remark": "这条线都用 C371",
+      "type": {
+        "value": "C371",
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-c371",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 141,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.18,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.585,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-o",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-c371",
+        "hand": "second"
+      }
+    },
+    "bl-c321": {
+      "line": "bl",
+      "remark": "线上还有 C341、C381",
+      "type": {
+        "value": "C321",
+        "level": "public",
+        "source": "car-c321",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-c321",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-c321",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 141,
+        "level": "public",
+        "source": "car-c321",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.18,
+        "level": "public",
+        "source": "car-c321",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.585,
+        "level": "public",
+        "source": "car-c321",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-c321",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-bl",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c321",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-c321",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-c321",
+        "hand": "second"
+      }
+    },
+    "br-apm-256": {
+      "line": "br",
+      "remark": "线上还有 VAL 256，2010 年改了信号以后继续开",
+      "type": {
+        "value": "APM 256",
+        "level": "public",
+        "source": "car-apm",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-apm",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "car-apm",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 55.12,
+        "level": "public",
+        "source": "car-apm",
+        "hand": "second",
+        "note": "每节 13.78 m，四节相加"
+      },
+      "widthM": {
+        "value": 2.54,
+        "level": "public",
+        "source": "car-apm",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.53,
+        "level": "public",
+        "source": "car-apm",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "car-apm",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-br",
+        "hand": "second",
+        "note": "线路最高速度"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-apm",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-apm",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 2.35,
+        "level": "public",
+        "source": "car-apm",
+        "hand": "second"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-br",
+        "hand": "second"
+      }
+    }
+  },
+  "routes": {
+    "r-guangci-fengtian-temple-to-tamsui": "r-c381",
+    "r-tamsui-to-guangci-fengtian-temple": "r-c381",
+    "r-guangci-fengtian-temple-to-beitou": "r-c381",
+    "r-beitou-to-guangci-fengtian-temple": "r-c381",
+    "rx-beitou-to-xinbeitou": "rx-c371",
+    "rx-xinbeitou-to-beitou": "rx-c371",
+    "g-xindian-to-songshan": "g-c371",
+    "g-songshan-to-xindian": "g-c371",
+    "g-taipower-building-to-songshan": "g-c371",
+    "g-songshan-to-taipower-building": "g-c371",
+    "gx-qizhang-to-xiaobitan": "gx-c371",
+    "gx-xiaobitan-to-qizhang": "gx-c371",
+    "o-nanshijiao-to-huilong": "o-c371",
+    "o-huilong-to-nanshijiao": "o-c371",
+    "ol-nanshijiao-to-luzhou": "ol-c371",
+    "ol-luzhou-to-nanshijiao": "ol-c371",
+    "bl-dingpu-to-taipei-nangang-exhibition-center": "bl-c321",
+    "bl-taipei-nangang-exhibition-center-to-dingpu": "bl-c321",
+    "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center": "bl-c321",
+    "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital": "bl-c321",
+    "br-taipei-zoo-to-taipei-nangang-exhibition-center": "br-apm-256",
+    "br-taipei-nangang-exhibition-center-to-taipei-zoo": "br-apm-256"
+  },
+  "services": {}
+}

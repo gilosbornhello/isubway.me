@@ -1,10 +1,11 @@
 // 由事实子集构建全网：交路、站序、线形、换线点和逐线诊断。对不上就抛错，不补线、不猜站。
 import { createProjection, packLine, unpackLine, type Geo, type Pair } from '../src/line/shanghai-geo.ts'
 import {
-  UNKNOWN_FIELDS, type Finding, type MetroLine, type MetroRoute, type MetroStation, type NameGroup, type OtherService, type PackHead, type RoutePass, type RouteStop, type ShanghaiNetwork, type Structure, type Track,
+  UNKNOWN_FIELDS, type Berth, type Finding, type MetroLine, type MetroRoute, type MetroStation, type NameGroup, type OtherService, type PackHead, type RoutePass, type RouteStop, type ShanghaiNetwork, type StationTrack, type Structure, type Track,
 } from '../src/line/shanghai-schema.ts'
 import type { Name, Sources } from '../src/line/schema.ts'
 import { amendmentsOf, centreOf, evidenceKey, evidenceSources, footBetween, NO_CORRECTIONS, type AddStop, type Applied } from './shanghai-corrections.ts'
+import { createBerths, OSM_BERTHS, type Berths } from './shanghai-berths.ts'
 import { ANNOUNCED, CORRECTIONS, DRIVABLE, ENGLISH_TYPOS, INFERRED_ENGLISH, SOURCES, SUSPECTED } from './shanghai-facts.ts'
 import { decodeGeo, type SourceElement, type SourceFile } from './shanghai-source.ts'
 
@@ -128,9 +129,7 @@ class Builder {
       for (const [index, node] of marks) if (!nodeAt.has(node)) nodeAt.set(node, base + index)
       end = must(marks.at(-1), '')[1]
     }
-    const along = [0]
-    for (let i = 1; i < points.length; i++) along.push(must(along[i - 1], '') + distance(must(points[i - 1], ''), must(points[i], '')))
-    return { points, along, nodeAt }
+    return { points, along: alongOf(points), nodeAt }
   }
 }
 
@@ -201,17 +200,44 @@ function buildRoute(b: Builder, relation: SourceElement, line: string, { records
     if (!loop) throw new Error(`${label} 的起讫标签 ${tag} 与首末站 ${station.name.zh} 不同`)
     if (tag !== first?.name.zh) b.findings.push({ route: null, line, kind: 'loop-start', note: `${label}：关系标签写起点 ${tag}，成员从 ${first?.name.zh} 开始。环线不影响闭合，按成员顺序` })
   }
-  const gaps = stops.map((s, i) => (i + 1 < stops.length ? must(stops[i + 1], '').m : loop ? lengthM : NaN) - s.m).filter(Number.isFinite)
-  const segments = along.slice(1).map((m, i) => m - must(along[i], ''))
-  const turn = sharpestTurn(points), longestM = Math.max(...segments), limitM = line === 'maglev' ? MAGLEV_JUMP_M : METRO_JUMP_M
-  if (turn.deg > OUTLIER_TURN_DEG) throw new Error(`${label} 里程 ${turn.atM.toFixed(0)} m 处折角 ${turn.deg.toFixed(0)}°，疑似离群点`)
-  if (longestM > limitM) throw new Error(`${label} 有 ${longestM.toFixed(0)} m 没有折点，疑似跨越跳线`)
   return {
     id: loop ? `${line}-${loop}` : `${line}-${slug(first?.name.en ?? '')}-to-${slug(last?.name.en ?? '')}`,
     line, relation: relation.id, name: { zh: label, en: tags['name:en'] ?? label }, loop, opposite: '',
     tracks: ways.map((id) => b.track(id)), stops, passes, lengthM,
-    checks: { spacingMinM: round(Math.min(...gaps), 1), spacingMaxM: round(Math.max(...gaps), 1), longestSegmentM: round(longestM, 1), sharpestTurnDeg: round(turn.deg, 1), oppositeStopMaxM: 0 },
+    checks: checksOf(label, line, points, stops, lengthM, loop !== null),
   }
+}
+
+function checksOf(label: string, line: string, points: readonly Pair[], stops: readonly RouteStop[], lengthM: number, isLoop: boolean): MetroRoute['checks'] {
+  const along = alongOf(points), gaps = stops.map((s, i) => (i + 1 < stops.length ? must(stops[i + 1], '').m : isLoop ? lengthM : NaN) - s.m).filter(Number.isFinite)
+  const segments = along.slice(1).map((m, i) => m - must(along[i], ''))
+  const turn = sharpestTurn(points), longestM = Math.max(...segments), limitM = line === 'maglev' ? MAGLEV_JUMP_M : METRO_JUMP_M
+  if (turn.deg > OUTLIER_TURN_DEG) throw new Error(`${label} 里程 ${turn.atM.toFixed(0)} m 处折角 ${turn.deg.toFixed(0)}°，疑似离群点`)
+  if (longestM > limitM) throw new Error(`${label} 有 ${longestM.toFixed(0)} m 没有折点，疑似跨越跳线`)
+  return { spacingMinM: round(Math.min(...gaps), 1), spacingMaxM: round(Math.max(...gaps), 1), longestSegmentM: round(longestM, 1), sharpestTurnDeg: round(turn.deg, 1), oppositeStopMaxM: 0 }
+}
+
+/** 把登记过的停靠换到该停的那一股。原来的轨道都留着，下标不变 */
+function applyBerths(b: Builder, routes: MetroRoute[], berths: Berths): { berths: Berth[]; stationTracks: StationTrack[] } {
+  const { apply, yard } = createBerths(berths, { tracks: b.tracks, toCm: b.toCm, structureOf, nameOf: (id) => must(b.stations.get(id), id).name.zh })
+  const unknown = berths.file.records.find(({ relation }) => !routes.some((route) => route.relation === relation))
+  if (unknown) throw new Error(`${unknown.id}：没有关系 ${unknown.relation}`)
+  const moved = routes.flatMap((route) => {
+    const made = apply(route, (stop) => stopPosition(b, route, stop))
+    if (!made) return []
+    const check = (path: Pick<MetroRoute, 'tracks' | 'stops' | 'lengthM'>) => checksOf(route.id, route.line, pointsOf(b, path), path.stops, path.lengthM, route.loop !== null)
+    if (made.through) check(made.through)
+    Object.assign(route, made.path, made.through && { through: made.through }, { checks: check(made.path) })
+    return made.berths
+  })
+  // 一股轨道的每一小段都在某条中线上，就是那条中线走的这一股；两股可能在道岔处共用一个点，只看点会认错
+  const linksOf = (points: readonly Pair[]) => points.slice(1).map((p, i) => [String(p), String(points[i])].sort().join('|'))
+  const paths = routes.filter(({ id }) => moved.some(({ route }) => id === route || routes.some((own) => own.id === route && own.line === id.split('-')[0]))).flatMap((route) => [{ route: route.id, path: 'main' as const, links: new Set(linksOf(pointsOf(b, route))) }, ...(route.through ? [{ route: route.id, path: 'through' as const, links: new Set(linksOf(pointsOf(b, route.through))) }] : [])])
+  const stationTracks = yard().map(({ name, track }): StationTrack => {
+    const links = linksOf(unpackLine(track.points)), station = must(moved.find(({ station }) => b.stations.get(station)?.name.zh === name), name).station
+    return { station, ...track, usedBy: paths.filter((path) => links.every((link) => path.links.has(link))).map(({ route, path }) => ({ route, path })) }
+  })
+  return { berths: moved, stationTracks }
 }
 
 function pairOpposites(b: Builder, routes: MetroRoute[]): void {
@@ -235,6 +261,7 @@ function positionOf(b: Builder, node: number): Pair {
   if (!known) positions.set(b, known = new Map())
   if (known.size === 0) {
     for (const track of b.tracks) {
+      if (track.part) continue // 折点的下标是按整段记的
       const points = unpackLine(track.points)
       for (const [index, id] of b.find('way', track.way).marks ?? []) known.set(id, must(points[index], ''))
     }
@@ -242,10 +269,17 @@ function positionOf(b: Builder, node: number): Pair {
   return must(known.get(node), `找不到节点 ${node}`)
 }
 
+const pointsOf = (b: Builder, { tracks }: Pick<MetroRoute, 'tracks'>): Pair[] => tracks.flatMap((i, k) => unpackLine(must(b.tracks[i], '').points).slice(k === 0 ? 0 : 1))
+function alongOf(points: readonly Pair[]): number[] {
+  const along = [0]
+  for (let i = 1; i < points.length; i++) along.push(must(along[i - 1], '') + distance(must(points[i - 1], ''), must(points[i], '')))
+  return along
+}
+
 /** 推定的停靠位置没有节点，按里程在线上取 */
 function stopPosition(b: Builder, route: MetroRoute, { node, m }: RouteStop): Pair {
   if (node !== null) return positionOf(b, node)
-  const { points, along } = b.chain(route.tracks.map((i) => must(b.tracks[i], '').way), route.id)
+  const points = pointsOf(b, route), along = alongOf(points)
   const i = along.findIndex((at) => at >= m), p = must(points[i - 1], route.id), q = must(points[i], route.id), fromM = must(along[i - 1], '')
   const t = (m - fromM) / (must(along[i], '') - fromM)
   return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]
@@ -300,15 +334,17 @@ function review(b: Builder, routes: readonly MetroRoute[]): void {
     }
   }
   for (const track of b.tracks) {
-    const { tags } = b.find('way', track.way)
-    const route = must(routes.find((r) => r.tracks.some((i) => b.tracks[i] === track)), '')
+    if (track.part) continue // 换上去的一段不在线路快照里
+    const { tags } = b.find('way', track.way), route = must(routes.find((r) => r.tracks.some((i) => b.tracks[i]?.way === track.way)), '')
     if (Number(track.layerTag ?? 0) < LOWEST_LAYER) add(route, 'odd-layer', `way/${track.way} 的 layer=${track.layerTag} 不合常理，未采用为深度`)
     if (tags['fixme']) add(route, 'mapper-doubt', `way/${track.way} 的绘制者注明：${tags['fixme']}`)
   }
 }
 
+const berthSources = ({ evidence: { snapshot } }: Berths): Sources => ({ [OSM_BERTHS]: { title: 'OpenStreetMap：站线、渡线和接轨点（Geofabrik 上海提取包）', url: 'https://download.geofabrik.de/asia/china/shanghai.html', caveat: `数据截至 ${snapshot.osmBase}，不代表实时；SHA-256 ${snapshot.sha256.slice(0, 16)}…`, accessed: snapshot.osmBase } })
+
 /** 不给 applied 就是原图事实；给了才套用停靠站纠错 */
-export function buildNetwork(source: SourceFile, origin: Geo, head: Omit<PackHead, 'hash' | 'origin' | 'sources'>, applied: Applied = NO_CORRECTIONS): NetworkDraft {
+export function buildNetwork(source: SourceFile, origin: Geo, head: Omit<PackHead, 'hash' | 'origin' | 'sources'>, applied: Applied = NO_CORRECTIONS, berths?: Berths): NetworkDraft {
   const b = new Builder(source, origin)
   const relations = new Map(source.elements.filter((e) => e.type === 'relation').map((e) => [e.id, e]))
   const lineOf = (tags: Record<string, string>) => LINE_IDS[tags['ref'] ?? ''] ?? must(tags['ref'], '关系没有线路号')
@@ -320,6 +356,7 @@ export function buildNetwork(source: SourceFile, origin: Geo, head: Omit<PackHea
     return tags['ref'] === '1' && [tags['from'], tags['to']].includes('上海火车站') ? 'short' : null
   }
   const routes = sorted.filter((r) => kindOf(r) === null).map((r) => buildRoute(b, r, lineOf(r.tags), applied))
+  const moved = berths ? applyBerths(b, routes, berths) : null
   pairOpposites(b, routes)
   review(b, routes)
   const otherServices = sorted.flatMap((r): OtherService[] => {
@@ -336,12 +373,12 @@ export function buildNetwork(source: SourceFile, origin: Geo, head: Omit<PackHea
   const solved = new Set(applied.records.map((r) => r.id))
   const doubts = SUSPECTED.map(({ finding, resolvedBy, resolution }): Finding => (solved.has(resolvedBy) ? { ...finding, kind: 'missing-station-resolved', note: resolution } : finding))
   const { osmBase, query } = source.snapshot
-  const sources: Sources = { 'osm-metro': { title: 'OpenStreetMap 线路关系（Overpass 快照）', url: 'https://www.openstreetmap.org/', caveat: `数据截至 ${osmBase}，不代表实时；查询：${query}`, accessed: osmBase.slice(0, 10) }, ...SOURCES, ...evidenceSources(applied), ...applied.sources }
+  const sources: Sources = { 'osm-metro': { title: 'OpenStreetMap 线路关系（Overpass 快照）', url: 'https://www.openstreetmap.org/', caveat: `数据截至 ${osmBase}，不代表实时；查询：${query}`, accessed: osmBase.slice(0, 10) }, ...SOURCES, ...evidenceSources(applied), ...applied.sources, ...(berths && { ...berthSources(berths), ...berths.file.sources }) }
   return {
     schema: 'itrain.shanghai-network/1', ...head, origin: { lat: origin.lat, lon: origin.lon }, sources,
     lines: lines.filter((l) => l.mode !== 'maglev'), separateLines: lines.filter((l) => l.mode === 'maglev'),
     stations: [...b.stations.values()], routes, tracks: b.tracks, nameGroups: buildNameGroups(b, routes),
-    otherServices, corrections: b.corrections, amendments: amendmentsOf(applied.records, routes), findings: [...b.findings, ...doubts],
+    otherServices, corrections: b.corrections, amendments: amendmentsOf(applied.records, routes), ...moved, findings: [...b.findings, ...doubts],
     unknowns: Object.fromEntries(UNKNOWN_FIELDS.map((key) => [key, { value: null, level: 'unknown', source: 'sh01-design', note: '本次资料没有' }])) as ShanghaiNetwork['unknowns'], // 键来自同一张表
     drivable: DRIVABLE,
   }

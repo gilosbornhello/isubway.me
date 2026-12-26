@@ -1,6 +1,6 @@
 import { finish, type Finish } from './materials.ts'
 import type { Hall } from './station-hall.ts'
-import { shade, type Kit } from './station-pen.ts'
+import { shade, type Kit, type Spot } from './station-pen.ts'
 import { speckle, type Paint } from './station-walls.ts'
 
 // 站外的景：地下站路面上的出入口、绿化屋顶；高架站旁的银杏、樱花、栾树和石库门式拱廊；站台端部的小棚。
@@ -11,27 +11,42 @@ const TRUNK = finish(0x6e5a48, 0.9)
 const TREES = {
   ginkgo: { crown: finish(0xd9a92b, 0.9), tip: finish(0xeac14c, 0.9), highM: 9.5, wideM: 2.1 },
   cherry: { crown: finish(0xe7b3c2, 0.9), tip: finish(0xf3d2da, 0.9), highM: 6, wideM: 2.9 },
-  goldenrain: { crown: finish(0x7f9148, 0.9), tip: finish(0xc3694f, 0.9), highM: 16.5, wideM: 3.6 },
+  goldenrain: { crown: finish(0x7f9148, 0.9), tip: finish(0xc3694f, 0.9), highM: 15.6, wideM: 3.6 },
 } as const satisfies Record<string, Tree>
 const GRASS = finish(0x7f9a62, 0.95), LEAF = finish(0x5f8050, 0.95)
 
-/** 一棵树：树干加上下两团六边的树冠 */
-function drawTree(kit: Kit, m: number, lateral: number, footM: number, size: number, { crown, tip, highM, wideM }: Tree): void {
-  const high = highM * size, wide = wideM * size
-  kit.post(m, lateral, [footM, footM + high * 0.45], 0.16, TRUNK, 4)
-  const puff = (low: number, top: number, r: number, own: Finish, turn: number) => {
-    // 腰上一圈大、肩上一圈小，看着是圆的
-    const ring = (wideM: number, t: number) => Array.from({ length: 6 }, (_, i) => { const a = Math.PI * (i + turn) / 3; return [m + Math.cos(a) * wideM, lateral + Math.sin(a) * wideM, footM + low + (top - low) * t] as const }), waist = ring(r, 0.42), shoulder = ring(r * 0.72, 0.82)
-    waist.forEach((p, i) => {
-      const j = (i + 1) % 6, q = waist[j], s = shoulder[i], t = shoulder[j]
-      if (!q || !s || !t) return
-      kit.face(p, q, [m, lateral, footM + low], [m, lateral, footM + low], shade(own, 0.72))
-      kit.face(p, q, t, s, shade(own, 0.86 + 0.08 * (i % 2)))
-      kit.face(s, t, [m, lateral, footM + top], [m, lateral, footM + top], own)
-    })
+/** 树冠一团：绕一圈几个点，三层各在多高、多宽。每点再按位置进出一点，才不像切出来的球 */
+const PUFF_SIDES = 6, PUFF_ROWS = [[0.16, 0.62], [0.46, 1], [0.8, 0.72]] as const
+/** 一排超过这么多棵，每棵少一根枝、少一团叶：车站的面数有上限 */
+const MANY_TREES = 14
+/** 一棵树：树干分出几根主枝，枝头各托一团不规整的花叶，顶上再补两团 */
+function drawTree(kit: Kit, m: number, lateral: number, footM: number, size: number, { crown, tip, highM, wideM }: Tree, limbs: number): void {
+  const high = highM * size, wide = wideM * size, seed = Math.round(m * 7 + lateral * 3), roll = (i: number) => speckle(seed + i * 13, 7 + i % 5), forkM = footM + high * 0.32
+  kit.post(m, lateral, [footM, forkM + high * 0.08], 0.024 * high, TRUNK, 5)
+  const puff = (i: number, at: number, side: number, y: number, r: number, tall: number) => {
+    const own = y - footM > high * 0.62 ? tip : crown, low: Spot = [at, side, y - tall * 0.5], top: Spot = [at, side, y + tall * 0.52]
+    const rows = PUFF_ROWS.map(([t, wider], row) => Array.from({ length: PUFF_SIDES }, (_, k): Spot => {
+      const a = 2 * Math.PI * (k + roll(i) + row * 0.5) / PUFF_SIDES, out = r * wider * (0.78 + 0.44 * roll(i * 31 + k * 5 + row))
+      return [at + Math.cos(a) * out, side + Math.sin(a) * out, y + tall * (t - 0.5) + r * 0.16 * (roll(i * 17 + k + row * 9) - 0.5)]
+    }))
+    const [foot = [], waist = [], shoulder = []] = rows
+    for (let k = 0; k < PUFF_SIDES; k++) {
+      // 深浅只分四档，颜色种类才有限
+      const j = (k + 1) % PUFF_SIDES, dapple = 0.92 + 0.04 * Math.floor(roll(i * 7 + k) * 4), [a, b, c, d, e, f] = [foot[k], foot[j], waist[k], waist[j], shoulder[k], shoulder[j]]
+      if (!a || !b || !c || !d || !e || !f) return
+      kit.face(a, b, d, c, shade(own, 0.76 * dapple))
+      kit.face(c, d, f, e, shade(own, 0.94 * dapple))
+      // 底和顶两瓣并一块，省一半
+      const after = [foot[(k + 2) % PUFF_SIDES], shoulder[(k + 2) % PUFF_SIDES]]
+      if (k % 2 === 0 && after[0] && after[1]) { kit.face(a, b, after[0], low, shade(own, 0.64)); kit.face(e, f, after[1], top, shade(own, 1.02)) }
+    }
   }
-  puff(high * 0.24, high * 0.8, wide, crown, 0)
-  puff(high * 0.5, high, wide * 0.72, tip, 0.5)
+  for (let i = 0; i < limbs; i++) {
+    const a = 2 * Math.PI * (i + 0.6 * roll(i + 40)) / limbs, out = wide * (0.5 + 0.18 * roll(i + 50)), y = footM + high * (0.5 + 0.16 * roll(i + 60)), at = m + Math.cos(a) * out, side = lateral + Math.sin(a) * out
+    kit.rod([m, lateral, forkM], [at, side, y], 0.012 * high, TRUNK)
+    puff(i, at, side, y + high * 0.05, wide * (0.44 + 0.1 * roll(i + 70)) * (limbs > 3 ? 1 : 1.2), high * 0.34)
+  }
+  for (const [i, k] of limbs > 3 ? [[5, -1], [6, 1]] as const : [[5, 0]] as const) puff(i, m + k * wide * 0.24, lateral - k * wide * 0.16, footM + high * (0.76 + 0.05 * roll(i)), wide * 0.5, high * 0.4)
 }
 
 export function drawSights(kit: Kit, hall: Hall, paint: Paint): void {
@@ -39,11 +54,11 @@ export function drawSights(kit: Kit, hall: Hall, paint: Paint): void {
   /** 站台、轨道往这一边最远伸到哪，再让开一点 */
   const outM = (k: -1 | 1): number => k * (Math.max(5, k * (hall.trackM ?? 0) + 2.9, k * (hall.bypassM ?? 0), k * (hall.across?.side ?? 0) * (hall.across?.farM ?? 0), ...hall.sides.map(({ side, farM }) => k * side * farM)) + 4.6), leftM = outM(-1), rightM = outM(1)
   for (const kind of ['ginkgo', 'cherry', 'goldenrain'] as const) if (sights.includes(kind)) {
-    const everyM = kind === 'ginkgo' ? 7 : 8.5, count = Math.floor(lengthM / everyM)
+    const everyM = kind === 'ginkgo' ? 7 : 8.5, count = Math.floor(lengthM / everyM), limbs = count > MANY_TREES ? 3 : 4
     for (let i = 0; i < count; i++) {
       const m = hall.fromM + (i + 0.5) * everyM, size = 0.86 + 0.28 * speckle(i, 3)
       // 右边靠车头的一段空着，跟车镜头从那里看过来
-      for (const [at, isShown] of [[leftM, isLeft || i % 2 === 0], [rightM, m < hall.stopM - lengthM * 0.5]] as const) if (isShown) drawTree(kit, m, at + 0.8 * (speckle(i, 5) - 0.5), hall.footAt(m), size, TREES[kind])
+      for (const [at, isShown] of [[leftM, isLeft || i % 2 === 0], [rightM, m < hall.stopM - lengthM * 0.5]] as const) if (isShown) drawTree(kit, m, at + 0.8 * (speckle(i, 5) - 0.5), hall.footAt(m), size, TREES[kind], limbs)
     }
   }
   if (sights.includes('arcade')) drawArcade(kit, hall, leftM - 1, paint)

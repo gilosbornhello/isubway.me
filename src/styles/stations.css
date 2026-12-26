@@ -51,6 +51,8 @@ dialog.station-card { width: min(760px, 94vw); max-height: 92vh; margin: auto; p
 .strip-list > div { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2px 8px; align-items: center; min-width: 116px; padding: 8px 14px; }
 .strip-list > div + div { border-left: 1px solid var(--rule); }
 .strip-list dt { color: var(--quiet); font-size: 13px; }
+.strip-list > .strip-note { position: absolute; left: 0; top: 100%; display: grid; grid-template-columns: auto 1fr; min-width: 0; padding: 5px 14px 7px; border: 0; border-radius: 0 0 4px 4px; background: inherit; font-size: 13px; }
+.strip-list > .strip-note[hidden] { display: none; }
 .strip-list .strip-level { grid-column: 2; grid-row: 1; justify-self: start; }
 .strip-value { grid-column: 1 / 3; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* 供电没有定论的线在下面多一整行。不参与定宽，太窄就折行 */

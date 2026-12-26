@@ -28,7 +28,7 @@
 
 /* 那句话原来写的是滚轮。正在搭城市时说的是进度，不换 */
 .is-touch .zoom:not([data-state='loading'], [data-state='failed']) .zoom-hint { font-size: 0; }
-.is-touch .zoom:not([data-state='loading'], [data-state='failed']) .zoom-hint::after { content: '两指并拢，看车外和上海'; font-size: 13px; }
+.is-touch .zoom:not([data-state='loading'], [data-state='failed']) .zoom-hint::after { content: attr(data-touch); font-size: 13px; }
 /* 按键说明是给键盘的，触屏上的按钮自己写着字 */
 .is-touch .metro-keys { display: none; }
 .is-touch.metro-stage .key-releaseEmergency { display: none; }
@@ -53,12 +53,20 @@
   .menu .touch-key { min-height: 46px; font-size: 15px; }
   .menu .touch-emergency { width: 70px; height: 70px; min-height: 70px; font-size: 14px; }
   .touch-end { display: none; }
+  /* 四个字要放在圆里 */
+  :root[data-large-text='true'] .menu .touch-emergency { font-size: 15px; }
   /* 手机横屏放不下一排：远近用两指，只留回驾驶室；提示不能压台面，挪到滑杆右边 */
   .is-touch .zoom-card { min-width: 0; }
   .hud.is-touch .zoom-tool:not(.is-main, .sight-names) { display: none; }
   .is-touch .zoom-hint { left: calc(max(8px, 50% - 75.9cqh - 26px) + 58px); top: 84px; }
   /* 右上角是限速牌，左边是远近滑杆，字幕放在两者中间 */
   .hud.metro-stage.is-touch .hud-caption { left: auto; right: 190px; max-width: calc(100% - 330px); transform: none; }
+  /* 看车外：署名两行贴着窗底，要一直看得见。字幕从它上面往上长，夹在远近滑杆和限速牌之间，字小一号才放得下最长的报站。类名写三遍是为了压过上面和小台那几条的位置 */
+  .hud.is-touch.is-touch.is-touch:has(.hud-desk.is-outside) .hud-caption { left: auto; right: 176px; top: auto; bottom: 46px; max-width: calc(100% - 300px); padding: 4px 12px; font-size: 15px; line-height: 1.4; transform: none; }
+  /* 有自动运行的小台时再给字幕腾地方：小台自己写着车速，拉杆上写着手柄，车速小窗就先收起，小台顶上去 */
+  .hud.is-touch:has(.hud-desk.is-outside):has(.metro-pilot:not([hidden])) .zoom-card { display: none; }
+  .hud.is-touch:has(.hud-desk.is-outside) .metro-pilot { top: 6px; padding: 4px 10px; row-gap: 2px; }
+  .hud.is-touch:has(.hud-desk.is-outside) :is(.metro-pilot-note, .metro-pilot kbd) { display: none; }
   /* 选线页太矮：下半截压成三行，把地方让给车站列表 */
   .metro-panel { padding: 6px 10px; }
   .metro-stations .atlas-stops { min-height: 0; }
@@ -70,9 +78,12 @@
   .metro-go .metro-summary { grid-area: 3 / 1 / 4 / 4; }
   .metro-picking-row .card-link { margin-block: -11px; }
   /* 资料条排成两行，放在字幕的位置；字幕这时让到下面 */
-  .hud.is-touch .strip-list { left: auto; right: 176px; top: 8px; display: grid; grid-template-columns: auto auto; max-width: calc(100% - 264px); transform: none; }
+  .hud.is-touch .strip-list { left: 8px; right: 176px; top: 8px; display: grid; grid-template-columns: auto auto; width: auto; max-width: 400px; max-height: calc(100% - 16px); overflow-y: auto; transform: none; pointer-events: auto; touch-action: pan-y; }
+  /* 远近滑杆先让开，资料条宽了才矮得下来，不压署名和提示栏。两指照样能拉 */
+  .hud.is-touch:has(.strip-list:not([hidden])) .zoom-strip { display: none; }
   .hud.is-touch .strip-list[hidden] { display: none; }
   .hud.is-touch .strip-list > div { padding: 3px 8px; border: 0; }
+  .hud.is-touch .strip-list > .strip-note { position: static; grid-column: 1 / -1; gap: 0 6px; padding: 2px 6px 3px; line-height: 1.3; }
   .hud.is-touch .strip-list dt { white-space: nowrap; }
   .hud.is-touch .strip-value { font-size: 14px; white-space: normal; }
   .hud.is-touch .strip-list > .strip-power { grid-column: 1 / -1; padding-block: 1px 3px; }
@@ -80,12 +91,44 @@
   /* 多了供电那一行就到字幕的位置了，看的时候先不显示字幕 */
   .hud.is-touch:has(.strip-list:not([hidden]) > .strip-power:not([hidden])) .hud-caption { display: none; }
   .hud.is-touch:has(.strip-list:not([hidden])) .hud-caption { top: 112px; }
-  .hud.is-touch:has(.hud-desk.is-outside) .strip-list { top: 62px; }
+  .hud.is-touch:has(.hud-desk.is-outside) .strip-list { top: 70px; max-height: calc(100% - 78px); }
+  /* 手柄在拉杆上写着，看资料条时车速小窗只留车速，矮到资料条上面 */
+  .hud.is-touch:has(.hud-desk.is-outside):has(.strip-list:not([hidden])) .zoom-handle { display: none; }
+  /* 供电没有定论的线再多三行，车速小窗和地标名按钮也先收起 */
+  .hud.is-touch:has(.hud-desk.is-outside):has(.strip-power:not([hidden])) .strip-list { top: 8px; max-height: calc(100% - 16px); }
+  .hud.is-touch:has(.hud-desk.is-outside):has(.strip-list:not([hidden]) > .strip-power:not([hidden])) :is(.zoom-card, .sight-names) { display: none; }
   .hud.is-touch:has(.hud-desk.is-outside):has(.strip-list:not([hidden])) .hud-caption { top: 168px; }
+  /* 多了对向轨道一行，字幕再往下让就压着操作台：看资料条时先不显示，底下的提示还在 */
+  .hud.is-touch:has(.strip-list:not([hidden]) > .strip-note:not([hidden])) .hud-caption { display: none; }
 }
 /* 再窄的手机：看资料条时先不显示字幕，车外两块各让一点 */
 @media (max-height: 500px) and (max-width: 800px) {
   .hud.is-touch:has(.strip-list:not([hidden])) :is(.hud-caption, .zoom-hint) { display: none; }
-  .is-touch .zoom-card { padding: 6px; }
+  .is-touch .zoom-card { left: calc(max(8px, 50% - 75.9cqh - 26px) + 58px); padding: 6px; }
+  .is-touch .zoom-tools { right: 6px; }
+  .hud.is-touch.is-touch.is-touch:has(.hud-desk.is-outside) .hud-caption { max-width: calc(100% - 264px); }
   .menu .is-touch .zoom-tool { padding: 0 4px; }
+}
+/* 最宽的几种手机也要，844 宽时还差几个像素 */
+@media (max-height: 500px) and (max-width: 950px) {
+  /* 三站大字号：按钮变宽，车速小窗就收窄、限速换行。手柄在拉杆上写着，这里不再写 */
+  :root[data-large-text='true'] .hud.is-touch:not(.metro-stage) {
+    & .zoom-card { max-width: 160px; }
+    & .zoom-place { font-size: 16px; line-height: 1.25; }
+    & .zoom-numbers { flex-wrap: wrap; gap: 0 10px; }
+    & .zoom-speed { font-size: 30px; line-height: 1.15; }
+    & .zoom-limit { font-size: 16px; line-height: 1.3; }
+    & .zoom-handle { display: none; }
+  }
+}
+/* 最窄的手机：看车外只留「回驾驶室」，隐藏地标名在选线页和漫游页也有；小台收紧，不碰限速牌 */
+@media (max-height: 500px) and (max-width: 700px) {
+  /* 资料条里有同一个限速，看的时候限速牌先收起，资料条才够宽 */
+  .hud.is-touch .strip-list, .hud.is-touch:has(.hud-desk.is-outside) .strip-list { right: 92px; top: 8px; max-height: calc(100% - 16px); }
+  .hud.is-touch:has(.strip-list:not([hidden])) :is(.metro-limit, .zoom-card) { display: none; }
+  .hud.is-touch .zoom-tool.sight-names { display: none; }
+  :is(.hud.is-touch, .hud.is-touch:has(.hud-desk.is-outside)) .metro-pilot { left: calc(max(8px, 50% - 75.9cqh - 26px) + 58px); padding: 4px 6px; column-gap: 6px; }
+  .hud.is-touch .metro-pilot .metro-pilot-main.metro-pilot-main { padding: 0 8px; font-size: 16px; }
+  .hud.is-touch .metro-pilot button { padding: 0 8px; }
+  .hud.is-touch .metro-pilot-who { gap: 8px; }
 }

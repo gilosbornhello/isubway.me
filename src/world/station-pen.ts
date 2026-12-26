@@ -1,7 +1,8 @@
 import { Color, Vector3 } from 'three'
 import type { Range, Section, TrackFrame } from './frame.ts'
 import { finish, type Finish } from './materials.ts'
-import type { Corner, Pen } from './track-mesh.ts'
+import { SLACK_M } from './rail-view.ts'
+import { MERGED_M, unbent, type Corner, type Pen } from './track-mesh.ts'
 
 // 画车站用的几样工具。坐标都是「沿线里程、往右多远、离轨面多高」。
 // 材质两面都画、法线自己翻，所以不讲究正反面；各个面深浅不同，没有影子也分得出层次。
@@ -52,8 +53,18 @@ export function createKit(pen: Pen, frame: TrackFrame): Kit {
     pen(corner(a, pa), corner(b, pb), corner(c, pc), corner(d, pd), own)
   }
   const cutsOf = ({ fromM, toM }: Range, stepM: number) => { const count = Math.max(1, Math.ceil((toM - fromM) / stepM - 1e-6)); return Array.from({ length: count + 1 }, (_, i) => fromM + (toM - fromM) * i / count) }
+  const straightened = (all: readonly number[], lineAt: (m: number) => Profile): number[] => {
+    if (all.length < 3) return [...all]
+    const known = new Map(all.map((m) => [m, lineAt(m).map(([l, h]) => place([m, l, h]))] as const))
+    return [all[0] ?? 0, ...unbent(all, (a, b, own) => b - a <= MERGED_M + 1e-6 && Math.floor(a / 1200) === Math.floor((b - 1e-6) / 1200) && (known.get(own) ?? []).every((at, i) => {
+      const p = known.get(a)?.[i], q = known.get(b)?.[i], t = (own - a) / (b - a)
+      return p !== undefined && q !== undefined && at.every((v, k) => Math.abs((p[k] ?? 0) + ((q[k] ?? 0) - (p[k] ?? 0)) * t - v) < SLACK_M)
+    }))]
+  }
   const sheet: Kit['sheet'] = (range, profile, faces, stepM = STEP_M) => {
-    const cuts = cutsOf(range, stepM), lineAt = (m: number) => (typeof profile === 'function' ? profile(m) : profile)
+    const lineAt = (m: number) => (typeof profile === 'function' ? profile(m) : profile)
+    // 直道上几段并成一段。里程每 1200 m 回一次零，跨过去的不并，不然着色器算出的里程会倒着走
+    const cuts = straightened(cutsOf(range, stepM), lineAt)
     for (let k = 1; k < cuts.length; k++) {
       const m = cuts[k - 1] ?? 0, n = cuts[k] ?? 0, near = lineAt(m), far = lineAt(n)
       for (let i = 1; i < near.length; i++) {

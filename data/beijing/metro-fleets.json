@@ -1,0 +1,2599 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.2.0",
+  "note": "每条线一种代表列车。topKmh 是全线或这型车的最高速度，不是任何一段的限速。房山线取一期的 BJD01 型，4 动 2 拖。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "data/beijing/README.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-fangshan": {
+      "title": "北京地铁房山线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E6%88%BF%E5%B1%B1%E7%BA%BF&oldid=96102108",
+      "date": "2026-12-14",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、历史和车站列表。站表逐站写了站台形式、开门方向、里程和开通日期。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-bjd01": {
+      "title": "北京地铁BJD01型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94231565",
+      "date": "2026-09-07",
+      "accessed": "2026-12-25",
+      "scope": "BJD01 型的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "book-b": {
+      "title": "《城市轨道交通车辆应用技术》第 13 章 3.1 基本技术条件",
+      "publisher": "QQ 阅读",
+      "url": "https://m.inf.qq.com/read/1023727312/13",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "各型车的通用尺寸和每侧车门数，不是这批车的资料",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "book-a": {
+      "title": "《城市轨道交通车辆应用技术》第 13 章 3.1 基本技术条件",
+      "publisher": "QQ 阅读",
+      "url": "https://m.inf.qq.com/read/1023727312/13",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "A 型车的通用尺寸和每侧车门数，不是这批车的资料",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "car-dkz5": {
+      "title": "北京地铁DKZ5型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96213187",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "这型车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-dkz13": {
+      "title": "北京地铁DKZ13型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94231618",
+      "date": "2026-09-07",
+      "accessed": "2026-12-25",
+      "scope": "这型车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-dkz15": {
+      "title": "北京地铁DKZ15型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94933731",
+      "date": "2026-10-11",
+      "accessed": "2026-12-25",
+      "scope": "这型车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-dkz16": {
+      "title": "北京地铁DKZ16型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93743821",
+      "date": "2026-08-02",
+      "accessed": "2026-12-25",
+      "scope": "这型车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-dkz31": {
+      "title": "北京地铁DKZ31型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92573221",
+      "date": "2026-05-07",
+      "accessed": "2026-12-25",
+      "scope": "这型车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-dkz33": {
+      "title": "北京地铁DKZ33型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92573243",
+      "date": "2026-05-07",
+      "accessed": "2026-12-25",
+      "scope": "这型车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-dkz53": {
+      "title": "北京地铁DKZ53 / SFM18型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92573374",
+      "date": "2026-05-07",
+      "accessed": "2026-12-25",
+      "scope": "这型车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-dkz76": {
+      "title": "北京地铁DKZ76型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=91727813",
+      "date": "2026-03-01",
+      "accessed": "2026-12-25",
+      "scope": "这型车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-dkz93": {
+      "title": "北京地铁DKZ93 / SFM40型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94231711",
+      "date": "2026-09-07",
+      "accessed": "2026-12-25",
+      "scope": "这型车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-sfm04": {
+      "title": "北京地铁SFM04型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93523373",
+      "date": "2026-07-17",
+      "accessed": "2026-12-25",
+      "scope": "这型车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-sfm05": {
+      "title": "北京地铁SFM05型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94231810",
+      "date": "2026-09-07",
+      "accessed": "2026-12-25",
+      "scope": "这型车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-sfm12": {
+      "title": "北京地铁SFM12型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96019869",
+      "date": "2026-12-07",
+      "accessed": "2026-12-25",
+      "scope": "这型车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-zbm15": {
+      "title": "北京地铁ZBM15型电动车组",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94432213",
+      "date": "2026-09-18",
+      "accessed": "2026-12-25",
+      "scope": "这型车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "crrc-d": {
+      "title": "时速160公里市域D型列车",
+      "publisher": "中车四方（制造厂）",
+      "url": "https://www.crrcgc.cc/sfgf/2025-07/29/article_2025072914023538055.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "时速 160 公里市域 D 型车每侧车门数，没有点名大兴机场线",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "crrc-xj": {
+      "title": "北京西郊线有轨电车",
+      "publisher": "中车大连（制造厂）",
+      "url": "https://www.crrcgc.cc/dl/2017-03/13/article_C3EC771150CA4F7BBD285C08962FEFDA.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "西郊线有轨电车的最高速度和供电",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "fgw-3": {
+      "title": "三条轨道交通 本月动车调试",
+      "publisher": "北京市发展和改革委员会",
+      "url": "https://fgw.beijing.gov.cn/gzdt/fgzs/mtbdx/bzwlxw/201912/t20191221_1394709.htm",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "2017 年动车调试时的燕房线、S1 线、西郊线里程、编组和车速",
+      "licence": "政府网站，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "gov-fao": {
+      "title": "“十四五”时期交通建设成效显著 轨道网络运营总里程居全国第一 北京“八站两场”枢纽格局成型",
+      "publisher": "北京市人民政府（北京日报，京投公司在发布会上说）",
+      "url": "https://www.beijing.gov.cn/ywdt/yaowen/202511/t20251121_4290581.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "市政府发布会：3、12、17、19 号线、燕房线、大兴机场线是全自动运行",
+      "licence": "政府网站，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "jtw-3": {
+      "title": "12月30日早班车起轨道交通燕房线、S1线、西郊线开通试运营",
+      "publisher": "北京市交通委员会",
+      "url": "https://jtw.beijing.gov.cn/xxgk/xwfbh/201912/t20191209_1007565.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "2017-12-30 开通的燕房线、S1 线、西郊线：里程、编组和车门",
+      "licence": "政府网站，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "shanghai-fleets": {
+      "title": "上海 16 号线代表列车（6 节 A 型、120 km/h）",
+      "publisher": "本项目，出处见 data/shanghai/metro-fleets.json",
+      "url": "data/shanghai/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "拿来类推，不是北京的车",
+      "licence": "本项目整理的事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "vb-s1": {
+      "title": "S1线磁浮年底石景山“贴地飞行” 全程10公里15分钟跑完",
+      "publisher": "北京旅游网（北京晚报）",
+      "url": "https://www.visitbeijing.com.cn/article/47QrtwOLYDH",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "S1 线列车每侧车门数",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-1": {
+      "title": "北京地铁1号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%811%E5%8F%B7%E7%BA%BF&oldid=96185921",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2": {
+      "title": "北京地铁2号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%812%E5%8F%B7%E7%BA%BF&oldid=95548425",
+      "date": "2026-11-12",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3": {
+      "title": "北京地铁3号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%813%E5%8F%B7%E7%BA%BF&oldid=95674209",
+      "date": "2026-11-18",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4": {
+      "title": "北京地铁4号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%814%E5%8F%B7%E7%BA%BF&oldid=95548665",
+      "date": "2026-11-12",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5": {
+      "title": "北京地铁5号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%815%E5%8F%B7%E7%BA%BF&oldid=95482503",
+      "date": "2026-11-09",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6": {
+      "title": "北京地铁6号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%816%E5%8F%B7%E7%BA%BF&oldid=96224435",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-7": {
+      "title": "北京地铁7号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%817%E5%8F%B7%E7%BA%BF&oldid=95232464",
+      "date": "2026-10-24",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8": {
+      "title": "北京地铁8号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%818%E5%8F%B7%E7%BA%BF&oldid=95764054",
+      "date": "2026-11-22",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-9": {
+      "title": "北京地铁9号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%819%E5%8F%B7%E7%BA%BF&oldid=94231537",
+      "date": "2026-09-07",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-10": {
+      "title": "北京地铁10号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8110%E5%8F%B7%E7%BA%BF&oldid=95337586",
+      "date": "2026-10-30",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-11": {
+      "title": "北京地铁11号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8111%E5%8F%B7%E7%BA%BF&oldid=95434129",
+      "date": "2026-11-06",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-12": {
+      "title": "北京地铁12号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8112%E5%8F%B7%E7%BA%BF&oldid=95548792",
+      "date": "2026-11-12",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-13": {
+      "title": "北京地铁13号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8113%E5%8F%B7%E7%BA%BF&oldid=96009523",
+      "date": "2026-12-07",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-14": {
+      "title": "北京地铁14号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8114%E5%8F%B7%E7%BA%BF&oldid=96224423",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-15": {
+      "title": "北京地铁15号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8115%E5%8F%B7%E7%BA%BF&oldid=94231146",
+      "date": "2026-09-07",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-16": {
+      "title": "北京地铁16号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8116%E5%8F%B7%E7%BA%BF&oldid=93901598",
+      "date": "2026-08-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-17": {
+      "title": "北京地铁17号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8117%E5%8F%B7%E7%BA%BF&oldid=94965265",
+      "date": "2026-10-12",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-18": {
+      "title": "北京地铁18号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8118%E5%8F%B7%E7%BA%BF&oldid=94231222",
+      "date": "2026-09-07",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-19": {
+      "title": "北京地铁19号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8119%E5%8F%B7%E7%BA%BF&oldid=95764116",
+      "date": "2026-11-22",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-changping": {
+      "title": "北京地铁昌平线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E6%98%8C%E5%B9%B3%E7%BA%BF&oldid=96059271",
+      "date": "2026-12-11",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-daxing-airport": {
+      "title": "北京地铁大兴机场线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96130254",
+      "date": "2026-12-17",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-s1": {
+      "title": "北京地铁S1线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81S1%E7%BA%BF&oldid=94294456",
+      "date": "2026-09-11",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-xijiao": {
+      "title": "北京地铁西郊线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E8%A5%BF%E9%83%8A%E7%BA%BF&oldid=95671160",
+      "date": "2026-11-18",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-yanfang": {
+      "title": "北京地铁燕房线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E7%87%95%E6%88%BF%E7%BA%BF&oldid=95263470",
+      "date": "2026-10-25",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-yizhuang": {
+      "title": "北京地铁亦庄线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E4%BA%A6%E5%BA%84%E7%BA%BF&oldid=95264697",
+      "date": "2026-10-25",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "B": {},
+    "A": {},
+    "D": {},
+    "maglev": {},
+    "LRV": {}
+  },
+  "fleets": {
+    "fangshan-6b": {
+      "line": "fangshan",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-fangshan",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-bjd01",
+        "hand": "second",
+        "note": "交流旋转电机，经联轴节带动车轮"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-fangshan",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 115,
+        "level": "inferred",
+        "source": "wiki-bjd01",
+        "note": "两节头车各 19.5 m、四节中间车各 19 m 相加。车钩处的空隙没有查到，没有算进去，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wiki-bjd01",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-bjd01",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-bjd01",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-bjd01",
+        "hand": "second",
+        "note": "运营最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-bjd01",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-bjd01",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "wiki-bjd01",
+        "hand": "second"
+      }
+    },
+    "1-6b": {
+      "line": "1",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-sfm04",
+        "hand": "second",
+        "note": "代表列车取 SFM04 型；条目写准 B 型，按 B 型写"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.65,
+        "level": "public",
+        "source": "car-sfm04",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-sfm04",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.51,
+        "level": "public",
+        "source": "car-sfm04",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.8333,
+        "level": "public",
+        "source": "car-sfm04",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-sfm04",
+        "hand": "second",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.1944,
+        "level": "public",
+        "source": "car-sfm04",
+        "hand": "second",
+        "raw": {
+          "value": 4.3,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "2-6b": {
+      "line": "2",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-dkz16",
+        "hand": "second",
+        "note": "代表列车取 DKZ16 型；线路条目写准 B 型，车型条目归作 C 型，宽 2.8 m，按 B 型写"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.92,
+        "level": "public",
+        "source": "car-dkz16",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-dkz16",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.51,
+        "level": "public",
+        "source": "car-dkz16",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-dkz16",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-dkz16",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.19,
+        "level": "public",
+        "source": "car-dkz16",
+        "hand": "second"
+      }
+    },
+    "4-6b": {
+      "line": "4",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-sfm05",
+        "hand": "second",
+        "note": "代表列车取 SFM05 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.88,
+        "level": "public",
+        "source": "car-sfm05",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-sfm05",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-sfm05",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-sfm05",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "car-sfm05",
+        "note": "资料只保证起动加速度到这个车速，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-sfm05",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "car-sfm05",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      }
+    },
+    "5-6b": {
+      "line": "5",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-dkz13",
+        "hand": "second",
+        "note": "代表列车取 DKZ13 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 115,
+        "level": "inferred",
+        "source": "car-dkz13",
+        "note": "两节头车各 19.5 m、四节中间车各 19 m 相加。车钩处的空隙没有查到，没有算进去，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-dkz13",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-dkz13",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-dkz13",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-dkz13",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.19,
+        "level": "public",
+        "source": "car-dkz13",
+        "hand": "second"
+      }
+    },
+    "6-8b": {
+      "line": "6",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 153,
+        "level": "inferred",
+        "source": "wiki-6",
+        "note": "两节头车各 19.5 m、六节中间车各 19 m 相加。车钩处的空隙没有查到，没有算进去，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.1944,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "raw": {
+          "value": 4.3,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "7-8b": {
+      "line": "7",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 153,
+        "level": "inferred",
+        "source": "wiki-7",
+        "note": "两节头车各 19.5 m、六节中间车各 19 m 相加。车钩处的空隙没有查到，没有算进去，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      }
+    },
+    "8-6b": {
+      "line": "8",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-sfm12",
+        "hand": "second",
+        "note": "代表列车取 SFM12 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 115,
+        "level": "inferred",
+        "source": "car-sfm12",
+        "note": "两节头车各 19.5 m、四节中间车各 19 m 相加。车钩处的空隙没有查到，没有算进去，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-sfm12",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-sfm12",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-sfm12",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-sfm12",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "car-sfm12",
+        "hand": "second"
+      }
+    },
+    "9-6b": {
+      "line": "9",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-dkz33",
+        "hand": "second",
+        "note": "代表列车取 DKZ33 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 115,
+        "level": "inferred",
+        "source": "car-dkz33",
+        "note": "两节头车各 19.5 m、四节中间车各 19 m 相加。车钩处的空隙没有查到，没有算进去，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-dkz33",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-dkz33",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.8333,
+        "level": "public",
+        "source": "car-dkz33",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-dkz33",
+        "hand": "second",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.1944,
+        "level": "public",
+        "source": "car-dkz33",
+        "hand": "second",
+        "raw": {
+          "value": 4.3,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "10-6b": {
+      "line": "10",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-dkz15",
+        "hand": "second",
+        "note": "代表列车取 DKZ15 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.36,
+        "level": "public",
+        "source": "car-dkz15",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-dkz15",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-dkz15",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-dkz15",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-dkz15",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "car-dkz15",
+        "hand": "second"
+      }
+    },
+    "3-4a": {
+      "line": "3",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "可以两列连挂，这里只开一列"
+      },
+      "lengthM": {
+        "value": 90.92,
+        "level": "inferred",
+        "source": "wiki-11",
+        "note": "没有查到这批车的数，按北京 11 号线同为 4 节 A 型的车，由每节车长相加"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "wiki-11",
+        "note": "没有查到这批车的数，按北京 11 号线同为 4 节 A 型的车"
+      },
+      "heightM": {
+        "value": 3.842,
+        "level": "inferred",
+        "source": "wiki-11",
+        "note": "没有查到这批车的数，按北京 11 号线同为 4 节 A 型的车"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-11",
+        "note": "没有查到这批车的数，按北京 11 号线同为 4 节 A 型的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-11",
+        "note": "没有查到这批车的数，按北京 11 号线同为 4 节 A 型的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "wiki-11",
+        "note": "没有查到这批车的数，按北京 11 号线同为 4 节 A 型的车"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "gov-fao",
+        "hand": "first"
+      }
+    },
+    "11-4a": {
+      "line": "11",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 90.92,
+        "level": "inferred",
+        "source": "wiki-11",
+        "note": "两节头车各 23.58 m、两节中间车各 21.88 m 相加。车钩处的空隙没有查到，没有算进去，实际略长"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.842,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      }
+    },
+    "12-4a": {
+      "line": "12",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second",
+        "note": "可以两列连挂，这里只开一列"
+      },
+      "lengthM": {
+        "value": 90.92,
+        "level": "inferred",
+        "source": "wiki-11",
+        "note": "没有查到这批车的数，按北京 11 号线同为 4 节 A 型的车，由每节车长相加"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "wiki-11",
+        "note": "没有查到这批车的数，按北京 11 号线同为 4 节 A 型的车"
+      },
+      "heightM": {
+        "value": 3.842,
+        "level": "inferred",
+        "source": "wiki-11",
+        "note": "没有查到这批车的数，按北京 11 号线同为 4 节 A 型的车"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-11",
+        "note": "没有查到这批车的数，按北京 11 号线同为 4 节 A 型的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-11",
+        "note": "没有查到这批车的数，按北京 11 号线同为 4 节 A 型的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "wiki-11",
+        "note": "没有查到这批车的数，按北京 11 号线同为 4 节 A 型的车"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "gov-fao",
+        "hand": "first"
+      }
+    },
+    "13-6b": {
+      "line": "13",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-dkz5",
+        "hand": "second",
+        "note": "代表列车取 DKZ5 型；条目写准 B 型，按 B 型写"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-13",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.12,
+        "level": "public",
+        "source": "car-dkz5",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-dkz5",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.695,
+        "level": "public",
+        "source": "car-dkz5",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-13",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-dkz5",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-dkz5",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.19,
+        "level": "public",
+        "source": "car-dkz5",
+        "hand": "second"
+      }
+    },
+    "14-6a": {
+      "line": "14",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "car-dkz53",
+        "hand": "second",
+        "note": "代表列车取 DKZ53 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-14",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 139.98,
+        "level": "public",
+        "source": "car-dkz53",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "car-dkz53",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.842,
+        "level": "public",
+        "source": "car-dkz53",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-14",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-dkz53",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 36,
+        "level": "inferred",
+        "source": "car-dkz53",
+        "note": "资料只保证起动加速度到这个车速，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-dkz53",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "car-dkz53",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      }
+    },
+    "15-6b": {
+      "line": "15",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-dkz31",
+        "hand": "second",
+        "note": "代表列车取 DKZ31 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-15",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 115,
+        "level": "inferred",
+        "source": "car-dkz31",
+        "note": "两节头车各 19.5 m、四节中间车各 19 m 相加。车钩处的空隙没有查到，没有算进去，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-dkz31",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-dkz31",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-15",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-dkz31",
+        "hand": "second",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-dkz31",
+        "hand": "second",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.1944,
+        "level": "public",
+        "source": "car-dkz31",
+        "hand": "second",
+        "raw": {
+          "value": 4.3,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "16-8a": {
+      "line": "16",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "car-dkz93",
+        "hand": "second",
+        "note": "代表列车取 DKZ93 型"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 185.68,
+        "level": "public",
+        "source": "car-dkz93",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "car-dkz93",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.842,
+        "level": "public",
+        "source": "car-dkz93",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-dkz93",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-dkz93",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "car-dkz93",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      }
+    },
+    "17-8a": {
+      "line": "17",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-17",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-17",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 185.68,
+        "level": "public",
+        "source": "wiki-17",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-17",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.842,
+        "level": "public",
+        "source": "wiki-17",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-17",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-17",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-17",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "wiki-17",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "gov-fao",
+        "hand": "first"
+      }
+    },
+    "18-6b": {
+      "line": "18",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-18",
+        "hand": "second",
+        "note": "条目写准 B 型，按 B 型写"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-18",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 115,
+        "level": "inferred",
+        "source": "wiki-changping",
+        "note": "没有查到这批车的数，按北京昌平线同为 6 节 B 型、4 动 2 拖的车"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-zbm15",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "public",
+        "source": "car-zbm15",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "wiki-18",
+        "note": "两份资料写 80 和 100，没有定论，先取低的"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-changping",
+        "note": "没有查到这批车的数，按北京昌平线同为 6 节 B 型、4 动 2 拖的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-changping",
+        "note": "没有查到这批车的数，按北京昌平线同为 6 节 B 型、4 动 2 拖的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "wiki-changping",
+        "note": "没有查到这批车的数，按北京昌平线同为 6 节 B 型、4 动 2 拖的车"
+      }
+    },
+    "19-8a": {
+      "line": "19",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 185.68,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.842,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "gov-fao",
+        "hand": "first"
+      }
+    },
+    "changping-6b": {
+      "line": "changping",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-changping",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-changping",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 115,
+        "level": "public",
+        "source": "wiki-changping",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wiki-changping",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-changping",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-changping",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "wiki-changping",
+        "hand": "second",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "wiki-changping",
+        "hand": "second",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.1944,
+        "level": "public",
+        "source": "wiki-changping",
+        "hand": "second",
+        "raw": {
+          "value": 4.3,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "yizhuang-6b": {
+      "line": "yizhuang",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-yizhuang",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-yizhuang",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 115,
+        "level": "inferred",
+        "source": "wiki-yizhuang",
+        "note": "两节头车各 19.5 m、四节中间车各 19 m 相加。车钩处的空隙没有查到，没有算进去，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wiki-yizhuang",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-yizhuang",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-yizhuang",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.8333,
+        "level": "public",
+        "source": "wiki-yizhuang",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "wiki-yizhuang",
+        "hand": "second",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.1944,
+        "level": "public",
+        "source": "wiki-yizhuang",
+        "hand": "second",
+        "raw": {
+          "value": 4.3,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "yanfang-4b": {
+      "line": "yanfang",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-dkz76",
+        "hand": "second",
+        "note": "代表列车取 DKZ76 型"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-yanfang",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 78.32,
+        "level": "public",
+        "source": "car-dkz76",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-dkz76",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-dkz76",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-dkz76",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "fgw-3",
+        "hand": "first",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-dkz76",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 36,
+        "level": "inferred",
+        "source": "car-dkz76",
+        "note": "资料只保证起动加速度到这个车速，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-dkz76",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "car-dkz76",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "gov-fao",
+        "hand": "first"
+      }
+    },
+    "daxing-airport-8d": {
+      "line": "daxing-airport",
+      "type": {
+        "value": "D",
+        "level": "public",
+        "source": "wiki-daxing-airport",
+        "hand": "second",
+        "note": "市域 D 型，交流供电"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-daxing-airport",
+        "hand": "second",
+        "note": "客流少的时候开 4 节的，这里取 8 节"
+      },
+      "lengthM": {
+        "value": 183.92,
+        "level": "public",
+        "source": "wiki-daxing-airport",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.3,
+        "level": "public",
+        "source": "wiki-daxing-airport",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.86,
+        "level": "public",
+        "source": "wiki-daxing-airport",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "inferred",
+        "source": "crrc-d",
+        "note": "每节每侧。制造厂同类车的产品页写普通车 2 个门、行李车 4 个，没有点名这条线"
+      },
+      "topKmh": {
+        "value": 160,
+        "level": "public",
+        "source": "wiki-daxing-airport",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线最高 120 km/h 的车，那里也是推定。这批车开得更快，起步可能没有这么猛"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线最高 120 km/h 的车，那里也是推定。这批车开得更快，起步可能没有这么猛"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线最高 120 km/h 的车，那里也是推定。这批车开得更快，起步可能没有这么猛"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线最高 120 km/h 的车，那里也是推定。这批车开得更快，起步可能没有这么猛"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "gov-fao",
+        "hand": "first"
+      }
+    },
+    "s1-6m": {
+      "line": "s1",
+      "type": {
+        "value": "maglev",
+        "level": "public",
+        "source": "wiki-s1",
+        "hand": "second",
+        "note": "中低速磁浮"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "fgw-3",
+        "hand": "first"
+      },
+      "lengthM": {
+        "value": 89.6,
+        "level": "public",
+        "source": "fgw-3",
+        "hand": "first"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "vb-s1",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "fgw-3",
+        "hand": "first",
+        "note": "设计最高速度"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      }
+    },
+    "xijiao-5m": {
+      "line": "xijiao",
+      "type": {
+        "value": "LRV",
+        "level": "public",
+        "source": "wiki-xijiao",
+        "hand": "second",
+        "note": "低地板有轨电车，五个模块"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "jtw-3",
+        "hand": "first",
+        "note": "五个模块连成一列"
+      },
+      "lengthM": {
+        "value": 32.35,
+        "level": "public",
+        "source": "jtw-3",
+        "hand": "first"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取有轨电车的一般值，只为能开"
+      },
+      "heightM": {
+        "value": 3.5,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取有轨电车的一般值，只为能开"
+      },
+      "doorsPerCar": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "jtw-3",
+        "note": "整列每侧 6 个门，平均到 5 个模块"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "crrc-xj",
+        "hand": "first",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取有轨电车的一般值，只为能开"
+      },
+      "fullForceToKmh": {
+        "value": 30,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取有轨电车的一般值，只为能开"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取有轨电车的一般值，只为能开"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取有轨电车的一般值，只为能开"
+      }
+    }
+  },
+  "routes": {
+    "fangshan-dongguantou-south-to-yancun-east": "fangshan-6b",
+    "fangshan-yancun-east-to-dongguantou-south": "fangshan-6b",
+    "1-pingguoyuan-to-universal-resort": "1-6b",
+    "1-universal-resort-to-pingguoyuan": "1-6b",
+    "2-outer": "2-6b",
+    "2-inner": "2-6b",
+    "4-anheqiaobei-to-tiangongyuan": "4-6b",
+    "4-tiangongyuan-to-anheqiaobei": "4-6b",
+    "5-tiantongyuan-north-to-songjiazhuang": "5-6b",
+    "5-songjiazhuang-to-tiantongyuan-north": "5-6b",
+    "6-jinanqiao-to-luyang": "6-8b",
+    "6-luyang-to-jinanqiao": "6-8b",
+    "7-beijing-west-railway-station-to-universal-resort": "7-8b",
+    "7-universal-resort-to-beijing-west-railway-station": "7-8b",
+    "8-zhuxinzhuang-to-yinghai": "8-6b",
+    "8-yinghai-to-zhuxinzhuang": "8-6b",
+    "9-national-library-to-guogongzhuang": "9-6b",
+    "9-guogongzhuang-to-national-library": "9-6b",
+    "10-inner": "10-6b",
+    "10-outer": "10-6b",
+    "3-dongsi-shitiao-to-dongbabei": "3-4a",
+    "3-dongbabei-to-dongsi-shitiao": "3-4a",
+    "11-moshikou-to-shougang-park": "11-4a",
+    "11-shougang-park-to-moshikou": "11-4a",
+    "12-sijiqing-qiao-to-dongbabei": "12-4a",
+    "12-dongbabei-to-sijiqing-qiao": "12-4a",
+    "13-xizhimen-to-dongzhimen": "13-6b",
+    "13-dongzhimen-to-xizhimen": "13-6b",
+    "14-zhangguozhuang-to-shangezhuang": "14-6a",
+    "14-shangezhuang-to-zhangguozhuang": "14-6a",
+    "15-qinghua-donglu-xikou-to-fengbo": "15-6b",
+    "15-fengbo-to-qinghua-donglu-xikou": "15-6b",
+    "16-beianhe-to-wanpingcheng": "16-8a",
+    "16-wanpingcheng-to-beianhe": "16-8a",
+    "17-future-science-city-north-to-jiahuihu": "17-8a",
+    "17-jiahuihu-to-future-science-city-north": "17-8a",
+    "18-malianwa-to-tiantongyuandong": "18-6b",
+    "18-tiantongyuandong-to-malianwa": "18-6b",
+    "19-mudanyuan-to-xingong": "19-8a",
+    "19-xingong-to-mudanyuan": "19-8a",
+    "changping-changping-xishankou-to-jimenqiao": "changping-6b",
+    "changping-jimenqiao-to-changping-xishankou": "changping-6b",
+    "yizhuang-songjiazhuang-to-yizhuang-railway-station": "yizhuang-6b",
+    "yizhuang-yizhuang-railway-station-to-songjiazhuang": "yizhuang-6b",
+    "yanfang-yancun-east-to-yanshan": "yanfang-4b",
+    "yanfang-yanshan-to-yancun-east": "yanfang-4b",
+    "daxing-airport-caoqiao-to-daxing-airport": "daxing-airport-8d",
+    "daxing-airport-daxing-airport-to-caoqiao": "daxing-airport-8d",
+    "s1-pingguoyuan-to-shichang": "s1-6m",
+    "s1-shichang-to-pingguoyuan": "s1-6m",
+    "xijiao-bagou-to-fragrant-hills": "xijiao-5m",
+    "xijiao-fragrant-hills-to-bagou": "xijiao-5m"
+  },
+  "services": {}
+}

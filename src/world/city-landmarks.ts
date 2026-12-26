@@ -1,6 +1,11 @@
 import type { BufferGeometry } from 'three'
+import type { Rgb } from './city-geometry.ts'
 import type { Landmark } from '../line/shanghai-schema.ts'
-import { BRICK, GLASS, GOLD, Pen, polygon, rectangle, ROSE, SLATE, STEEL, steps, STONE, WARM, WHITE, type Outline } from './city-landmarks-pen.ts'
+import { BRICK, GLASS, GOLD, Pen, type Skin, polygon, rectangle, ROSE, SLATE, STEEL, steps, STONE, WARM, WHITE, type Outline } from './city-landmarks-pen.ts'
+
+import { drawCentral, drawIndoor, drawSouth } from './sight-halls.ts'
+import { drawBowl, eightyThousand } from './sight-hongkou.ts'
+import { brick, curtain, film, sized, tiles, windows } from './sight-skin.ts'
 
 // 地标的轮廓。位置和五处高度来自资料；外形全部是照常见印象搭的示意形体，没有高度资料的，高度也是示意。
 // 不用外来模型。坐标 x 东、y 上、z 南，单位 m。
@@ -9,10 +14,13 @@ export interface LandmarkPlace { readonly id: string; readonly name: string; rea
 
 /** 没有高度资料时用的示意高度，m */
 const SKETCH_TOP_M: Readonly<Record<string, number>> = {
-  'grand-gateway': 225, 'metro-city': 48, 'shanghai-stadium': 62, 'shanghai-indoor-stadium': 33, 'jingan-temple': 42, 'exhibition-center': 104,
-  'symphony-hall': 18, 'grand-theatre': 40, 'shanghai-museum': 29, 'science-museum': 38, 'astronomy-museum': 23, 'shanghai-centre': 165, 'railway-station': 26, 'south-railway-station': 42,
+  'grand-gateway': 225, 'metro-city': 48, 'shanghai-stadium': 70.6, 'shanghai-indoor-stadium': 33, 'jingan-temple': 42, 'exhibition-center': 104,
+  'symphony-hall': 18, 'grand-theatre': 40, 'shanghai-museum': 29, 'science-museum': 38, 'astronomy-museum': 23, 'shanghai-centre': 165, 'railway-station': 26, 'south-railway-station': 47,
   'hongqiao-railway-station': 40, 'hongqiao-airport': 30, 'pudong-airport': 40,
 }
+
+/** 没有单独指定面的，按颜色配 */
+const DRESS: ReadonlyMap<Rgb, Skin> = new Map<Rgb, Skin>([[GLASS, curtain()], [STEEL, curtain()], [STONE, windows()], [WARM, windows()], [WHITE, sized(film(), 3, 4)], [ROSE, sized(film(), 3, 3)], [GOLD, sized(tiles(), 1.2, 1)], [SLATE, tiles()], [BRICK, brick()]])
 
 type Draw = (pen: Pen, topM: number) => void
 const DRAWINGS: Readonly<Record<string, Draw>> = {
@@ -83,26 +91,8 @@ const DRAWINGS: Readonly<Record<string, Draw>> = {
     pen.box(16, 0, 62, 54, 0, 34, STONE)
     pen.ball(topM / 2 - 2, topM / 2 + 1, GLASS, -22, 0)
   },
-  'shanghai-stadium'(pen, topM) {
-    // 马鞍形屋顶：东西高、南北低，中间露天
-    const ring = (r: number, lift: (a: number) => number, thickM: number) => {
-      const count = 40
-      for (let i = 0; i < count; i++) {
-        const [a, b] = [i, i + 1].map((k) => k / count * 2 * Math.PI) as [number, number]
-        const at = (angle: number, radius: number) => [radius * Math.cos(angle), radius * Math.sin(angle) * 0.92] as const
-        const outline: Outline = [at(a, r), at(b, r), at(b, r + thickM), at(a, r + thickM)], top = lift((a + b) / 2)
-        const mx = (outline[0]?.[0] ?? 0) / 2 + (outline[2]?.[0] ?? 0) / 2, mz = (outline[0]?.[1] ?? 0) / 2 + (outline[2]?.[1] ?? 0) / 2
-        const { x, z } = pen
-        pen.x += mx; pen.z += mz
-        const own = outline.map(([px, pz]) => [px - mx, pz - mz] as const)
-        pen.loft([{ y: Math.max(0, top - (r < 100 ? 5 : top)), outline: own }, { y: top, outline: own }], r < 100 ? WHITE : STONE)
-        pen.x = x; pen.z = z
-      }
-    }
-    ring(108, () => 24, 22)
-    ring(78, (a) => topM * (0.72 + 0.28 * Math.cos(a) ** 2), 48)
-  },
-  'shanghai-indoor-stadium'(pen, topM) { pen.turn([[52, 0], [52, topM * 0.55], [60, topM * 0.68], [58, topM * 0.8], [30, topM * 0.97], [0.1, topM]], WHITE, 36) },
+  'shanghai-stadium'(pen, topM) { drawBowl(pen, eightyThousand(topM)) },
+  'shanghai-indoor-stadium': drawIndoor,
   'jingan-temple'(pen, topM) {
     const roof = (x: number, z: number, wide: number, deep: number, y: number, high: number) => pen.loft([{ y, outline: rectangle(wide * 1.25, deep * 1.25) }, { y: y + high * 0.35, outline: rectangle(wide * 0.8, deep * 0.8) }, { y: y + high, outline: rectangle(wide * 0.6, 0.6) }].map((l) => ({ ...l, outline: l.outline.map(([a, b]) => [a + x, b + z] as const) })), GOLD)
     pen.box(0, 0, 60, 74, 0, 8, STONE)
@@ -126,7 +116,8 @@ const DRAWINGS: Readonly<Record<string, Draw>> = {
   },
   'astronomy-museum'(pen, topM) { pen.turn([[62, 0], [58, 9], [40, 16], [0.1, 18]], WHITE, 36); pen.ball(topM / 2, topM / 2, STEEL, 30, 14) },
   'shanghai-centre'(pen, topM) { pen.box(0, 10, 100, 60, 0, 28, STONE); pen.box(0, -8, 34, 30, 0, topM, STONE); for (const x of [-42, 42]) pen.box(x, 0, 24, 30, 0, topM * 0.68, STONE) },
-  'south-railway-station'(pen, topM) { pen.turn([[118, 0], [118, 14], [138, 19], [132, 23], [60, topM * 0.88], [0.1, topM]], WHITE, 48) },
+  'south-railway-station': drawSouth,
+  'railway-station': drawCentral,
   'hongqiao-railway-station'(pen, topM) { pen.box(0, 0, 190, 330, 0, topM * 0.6, STONE); pen.box(0, 0, 130, 240, topM * 0.6, topM, GLASS) },
   'hongqiao-airport'(pen, topM) { pen.box(0, 0, 90, 320, 0, topM * 0.7, STONE); pen.box(0, 0, 60, 180, topM * 0.7, topM, GLASS) },
   'pudong-airport'(pen, topM) {
@@ -135,7 +126,7 @@ const DRAWINGS: Readonly<Record<string, Draw>> = {
       const at = (y: number, west: number, east: number) => ({ y, outline: ([[west, -190], [east, -190], [east, 190], [west, 190]] as const).map(([a, b]) => [a * side, b] as const) })
       const { x } = pen
       pen.x += side * 210
-      pen.loft([at(0, -45, 45), at(topM * 0.55, -52, 52), at(topM, -14, 8)], WHITE)
+      pen.loft([at(0, -45, 45), at(topM * 0.55, -52, 52)], GLASS); pen.loft([at(topM * 0.55, -55, 55), at(topM * 0.6, -55, 55), at(topM, -14, 8)], WHITE)
       pen.x = x
     }
   },
@@ -143,17 +134,19 @@ const DRAWINGS: Readonly<Record<string, Draw>> = {
 const plain: Draw = (pen, topM) => { pen.box(0, 0, 84, 56, 0, topM * 0.72, STONE); pen.box(0, 0, 60, 38, topM * 0.72, topM, GLASS) }
 
 /** more 接着用同一支笔画别的地标，并进同一个形体，不多一次绘制 */
-export function buildLandmarks(landmarks: readonly Landmark[], more?: (pen: Pen) => readonly LandmarkPlace[]): { geometry: BufferGeometry; places: LandmarkPlace[] } {
+export function buildLandmarks(landmarks: readonly Landmark[], more?: (pen: Pen) => readonly LandmarkPlace[]): { geometry: BufferGeometry; places: LandmarkPlace[]; pen: Pen } {
   const pen = new Pen()
+  pen.dress = DRESS
   const places = landmarks.flatMap(({ id, name, at, heightM }): LandmarkPlace[] => {
     if (!at) return []
     pen.x = at[0] / 100
     pen.z = -at[1] / 100
+    pen.seed = (pen.x * 0.0137 % 1 + 1) % 1
     const place = { x: pen.x, z: pen.z }, topM = heightM.value ?? SKETCH_TOP_M[id] ?? 24
     ;(DRAWINGS[id] ?? plain)(pen, topM)
     return [{ id, name: name.zh, ...place, topM, isHeightKnown: heightM.value !== null }]
   })
   pen.x = pen.z = 0
   if (more) places.push(...more(pen))
-  return { geometry: pen.build(), places }
+  return { geometry: pen.build(), places, pen }
 }

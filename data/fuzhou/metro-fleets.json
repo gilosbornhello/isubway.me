@@ -1,0 +1,612 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，都是中车唐山造的。1、2、4、5 号线是 6 节 B 型车，6 号线是 4 节 B 型车，滨海快线是 4 节市域 A 型车。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "fz-1car": {
+      "title": "福州地铁168辆订单：唐车公司中标！",
+      "publisher": "中车唐山机车车辆有限公司",
+      "url": "https://www.crrcgc.cc/ts/2013-09/11/article_E93014ADF3D6476D889DE24B552F3E7B.html",
+      "date": "2013-09-11",
+      "accessed": "2026-12-25",
+      "scope": "1 号线车：B 型，4 动 2 拖 6 节，最高 80 km/h，接触网受电",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "fz-2car": {
+      "title": "地铁2号线迎来首列车 车头似笑脸主打“榕城绿”",
+      "publisher": "央广网（福州日报）",
+      "url": "http://www.cnr.cn/fj/tp/20180316/t20180316_524167266.shtml",
+      "date": "2018-03-16",
+      "accessed": "2026-12-25",
+      "scope": "2 号线车：4 动 2 拖 6 节，最高 80 km/h，中车唐山造",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "fz-4car": {
+      "title": "官宣8月底！福州地铁4号线列车准备出发",
+      "publisher": "中国中车（澎湃号）",
+      "url": "https://m.thepaper.cn/newsDetail_forward_24109073",
+      "date": "2023-08-03",
+      "accessed": "2026-12-25",
+      "scope": "4 号线车：6 节 B2 型，最高 80 km/h，中车唐山造；全自动运行，按最高等级 GoA4 试运行",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "fz-5car": {
+      "title": "全程仅需40分钟 福州地铁5号线（一期）首通段开始空载试运行",
+      "publisher": "人民网福建频道",
+      "url": "http://m.people.cn/n4/2021/1219/c1142-15354827.html",
+      "date": "2021-12-19",
+      "accessed": "2026-12-25",
+      "scope": "5 号线车：6 节 B 型，最高 80 km/h",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "fz-6open": {
+      "title": "迈入地铁“四线”时代！福州地铁6号线开通初期运营",
+      "publisher": "中国中车（澎湃号）",
+      "url": "https://m.thepaper.cn/baijiahao_19682536",
+      "date": "2022-08-30",
+      "accessed": "2026-12-25",
+      "scope": "莲花、壶井两站暂缓开通，跳站不停；6 号线车 4 节 B 型，3 动 1 拖，最高 100 km/h，中车唐山造",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "fz-f1": {
+      "title": "刚刚，滨海快线载客运营！市中心至机场半小时可达",
+      "publisher": "东南网",
+      "url": "http://fjnews.fjsen.com/wap/2025-09/29/content_32050202.htm",
+      "date": "2025-09-29",
+      "accessed": "2026-12-25",
+      "scope": "滨海快线全长约 62.4 km，4 节市域 A 型车，最高 140 km/h；直达快车、大站快车、普通列车混跑，普通列车停所有在开的站",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "fz-fan": {
+      "title": "福州地铁1号线唐山B型列车",
+      "publisher": "福州交通百科（爱好者维基）",
+      "url": "https://fztransportwiki.miraheze.org/wiki/福州地铁1号线唐山B型列车?oldid=12101",
+      "date": "2026-10-01",
+      "accessed": "2026-12-25",
+      "scope": "1 号线车：中间车 19000×2870×3800 mm，头车 21330×2870×3800 mm。爱好者整理的资料",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "gb-7928": {
+      "title": "GB/T 7928-2003《地铁车辆通用技术条件》第 6.12、6.13 条",
+      "publisher": "国家标准，转载页",
+      "url": "https://m.book118.com/html/2019/0829/8041105016002045.shtm",
+      "date": "2003-12-05",
+      "accessed": "2026-12-25",
+      "scope": "没有特殊要求时的下限：0 到 40 km/h 平均加速度 0.83，常用制动 1.0，紧急制动 1.2。只见转载，不是某一条线的车",
+      "licence": "标准文本，没有写开放许可，只引用数值",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-1": {
+      "title": "福州地铁1号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96131192",
+      "date": "2026-12-17",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2": {
+      "title": "福州地铁2号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96131202",
+      "date": "2026-12-17",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4": {
+      "title": "福州地铁4号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96131210",
+      "date": "2026-12-17",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5": {
+      "title": "福州地铁5号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96131216",
+      "date": "2026-12-17",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6": {
+      "title": "福州地铁6号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96131227",
+      "date": "2026-12-17",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-F1": {
+      "title": "福州地铁滨海快线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96131238",
+      "date": "2026-12-17",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "B": {},
+    "市域A": {}
+  },
+  "fleets": {
+    "1-6b": {
+      "line": "1",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "fz-1car",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "fz-1car",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.66,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "头车 21.33 m 两节、中间车 19 m 4 节相加，车钩空当没有算。爱好者资料写的，没有查到厂家的说法"
+      },
+      "widthM": {
+        "value": 2.87,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "爱好者资料写的，没有查到厂家的说法"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "爱好者资料写的，没有查到厂家的说法"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "2-6b": {
+      "line": "2",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "fz-2car",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "fz-2car",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.66,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "头车 21.33 m 两节、中间车 19 m 4 节相加，车钩空当没有算。没有查到这批车的数，按本市 1 号线同厂的 B 型车"
+      },
+      "widthM": {
+        "value": 2.87,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "没有查到这批车的数，按本市 1 号线同厂的 B 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "没有查到这批车的数，按本市 1 号线同厂的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "4-6b": {
+      "line": "4",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "fz-4car",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "fz-4car",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.66,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "头车 21.33 m 两节、中间车 19 m 4 节相加，车钩空当没有算。没有查到这批车的数，按本市 1 号线同厂的 B 型车"
+      },
+      "widthM": {
+        "value": 2.87,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "没有查到这批车的数，按本市 1 号线同厂的 B 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "没有查到这批车的数，按本市 1 号线同厂的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "fz-4car",
+        "hand": "second"
+      }
+    },
+    "5-6b": {
+      "line": "5",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "fz-5car",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "fz-5car",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.66,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "头车 21.33 m 两节、中间车 19 m 4 节相加，车钩空当没有算。没有查到这批车的数，按本市 1 号线同厂的 B 型车"
+      },
+      "widthM": {
+        "value": 2.87,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "没有查到这批车的数，按本市 1 号线同厂的 B 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "没有查到这批车的数，按本市 1 号线同厂的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "6-4b": {
+      "line": "6",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "fz-6open",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "fz-6open",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 80.66,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "头车 21.33 m 两节、中间车 19 m 2 节相加，车钩空当没有算。没有查到这批车的数，按本市 1 号线同厂的 B 型车"
+      },
+      "widthM": {
+        "value": 2.87,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "没有查到这批车的数，按本市 1 号线同厂的 B 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "fz-fan",
+        "note": "没有查到这批车的数，按本市 1 号线同厂的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "f1-4市域a": {
+      "line": "F1",
+      "type": {
+        "value": "市域A",
+        "level": "public",
+        "source": "fz-f1",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "fz-f1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 88,
+        "level": "inferred",
+        "source": "wiki-F1",
+        "note": "条目写单节基本车长 22 米，4 节相加，头车多出来的没有算"
+      },
+      "widthM": {
+        "value": 3.09,
+        "level": "public",
+        "source": "wiki-F1",
+        "hand": "second",
+        "note": "条目写最大车宽"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按 A 型车的通用尺寸"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-F1",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 140,
+        "level": "public",
+        "source": "wiki-F1",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    }
+  },
+  "routes": {
+    "1-xiangfeng-to-sanjiangkou": "1-6b",
+    "1-sanjiangkou-to-xiangfeng": "1-6b",
+    "2-suyang-to-yangli": "2-6b",
+    "2-yangli-to-suyang": "2-6b",
+    "4-banzhou-to-difengjiang": "4-6b",
+    "4-difengjiang-to-banzhou": "4-6b",
+    "5-jingxi-houyu-to-fuzhou-south-railway-station": "5-6b",
+    "5-fuzhou-south-railway-station-to-jingxi-houyu": "5-6b",
+    "6-pandun-to-shibakongzha": "6-4b",
+    "6-shibakongzha-to-pandun": "6-4b",
+    "6-pandun-to-wanshou": "6-4b",
+    "6-wanshou-to-pandun": "6-4b",
+    "F1-fuzhou-railway-station-to-wenling": "f1-4市域a",
+    "F1-wenling-to-fuzhou-railway-station": "f1-4市域a"
+  },
+  "services": {}
+}

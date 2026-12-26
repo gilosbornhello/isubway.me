@@ -20,7 +20,7 @@ const PAD_M = 90
 const SCAN_M = 3
 /** 桁架的竖杆从桥头数起，两头都要量到，哪怕窗口只碰到一头。大桥不到 440 m，再往外量这么远一定够 */
 const TRUSS_PAD_M = 600
-const COVERS = 4, ROOMS = 2, ROOFS = 4
+const COVERS = 4, ROOMS = 2, ROOFS = 4, BERTHS = 2
 /** 不用的格子放到这么远，着色器里永远够不到 */
 const NOWHERE_M = 1e6
 
@@ -28,7 +28,7 @@ export interface LitRoom extends Range { readonly tint: readonly [number, number
 export interface LitRoof extends Range { readonly leftM: number; readonly rightM: number }
 export interface TrussSpan extends Range { readonly panelM: number }
 /** 里程都是这条交路自己的 */
-export interface RideLights { readonly covered: readonly Range[]; readonly rooms: readonly LitRoom[]; readonly roofs: readonly LitRoof[]; readonly trusses: readonly TrussSpan[] }
+export interface RideLights { readonly covered: readonly Range[]; readonly rooms: readonly LitRoom[]; readonly roofs: readonly LitRoof[]; readonly trusses: readonly TrussSpan[]; /** 露天的站台从哪里到哪里，夜里整座都有灯，不只站棚底下 */ readonly berths: readonly Range[] }
 
 // ---- 哪里有什么 ----
 
@@ -78,7 +78,7 @@ export function lightsAlong(path: ExteriorPath, { fromM, toM }: Range): RideLigh
   const { frame, groundY, carries, trussPanelM, stopsM, lapM, looks } = path, range = { fromM: fromM - PAD_M, toM: toM + PAD_M }, { behindM, aheadM } = reachOf(path)
   const covered = spansWhere(range, (m) => groundY - frame.at(m).y > 1.2 && !isTrough(path, m)), isUnder = (m: number) => covered.some((own) => m > own.fromM && m < own.toM)
   const trusses = carries && trussPanelM ? spansWhere({ fromM: range.fromM - TRUSS_PAD_M, toM: range.toM + TRUSS_PAD_M },(m) => carries(frame.at(m)), TRUSS_PAD_M).map((span) => ({ ...span, panelM: trussPanelM })) : []
-  const rooms: LitRoom[] = path.halls.map(({ fromM: from, toM: to }) => ({ fromM: from, toM: to, tint: NEUTRAL, laterals: [-4.35, -8.45] })), roofs: LitRoof[] = []
+  const rooms: LitRoom[] = path.halls.map(({ fromM: from, toM: to }) => ({ fromM: from, toM: to, tint: NEUTRAL, laterals: [-4.35, -8.45] })), roofs: LitRoof[] = [], berths: Range[] = []
   stopsM.forEach((own, index) => {
     // 环线上每圈各有一个停车点
     for (let lap = lapM ? Math.ceil((range.fromM - aheadM - own) / lapM) : 0; ; lap++) {
@@ -87,12 +87,14 @@ export function lightsAlong(path: ExteriorPath, { fromM, toM }: Range): RideLigh
         const hall = looks?.[index]?.design ? hallOf(path, index, stopM) : null, { level, tint: [r, g, b] } = roomLevel(hall?.design.style)
         const [near, far = near] = hall?.sides.map(({ side, nearM, farM }) => side * (nearM + farM) / 2) ?? [-4.3, 4.3]
         if (hall ? hall.isUnder : isUnder((span.fromM + span.toM) / 2)) rooms.push({ ...span, tint: [r * level, g * level, b * level], laterals: [near ?? -4.3, far ?? 4.3] })
-        else if (hall && !hall.isNarrow) for (const { side, nearM, farM, roof } of hall.sides) if (roof.toM > roof.fromM) roofs.push({ ...roof, leftM: side < 0 ? -farM - 0.3 : nearM + 1.2, rightM: side < 0 ? -nearM - 1.2 : farM + 0.3 })
+        else berths.push(span)
+        // 对面那座站台的棚也有灯
+        if (hall && !hall.isUnder && !hall.isNarrow) for (const { side, nearM, farM, roof } of [...hall.sides, ...(hall.across ? [hall.across] : [])]) if (roof.toM > roof.fromM) roofs.push({ ...roof, leftM: side < 0 ? -farM - 0.3 : nearM + 1.2, rightM: side < 0 ? -nearM - 1.2 : farM + 0.3 })
       }
       if (!lapM || span.fromM > range.toM) break
     }
   })
-  return { covered, rooms, roofs, trusses }
+  return { covered, rooms, roofs, trusses, berths }
 }
 
 // ---- 算式：每条在下面的着色器里都有同样的一份 ----
@@ -171,6 +173,8 @@ export interface RideLight {
   readonly cab: LampUniforms
   /** 眼睛那里有几分日光，大桥的桁架里略暗 */
   readonly eyeSky: number
+  /** 减少闪烁开着 */
+  readonly isSteady: boolean
   update(moment: RideMoment): void
   toCab(cabFromWorld: Matrix4, eyeM: number): void
   setSteady(isSteady: boolean): void
@@ -181,17 +185,17 @@ export function createRideLight(): RideLight {
   const lamps = createLampUniforms(), cab = createLampUniforms(lamps)
   const uniforms = {
     covers: { value: Array.from({ length: COVERS }, () => new Vector2(NOWHERE_M, NOWHERE_M)) }, rooms: { value: Array.from({ length: ROOMS }, () => new Vector4(NOWHERE_M, NOWHERE_M, 0, 0)) }, roomTint: { value: Array.from({ length: ROOMS }, () => new Vector3()) },
-    roofs: { value: Array.from({ length: ROOFS }, () => new Vector4(NOWHERE_M, NOWHERE_M, 0, 0)) }, truss: { value: new Vector4(NOWHERE_M, NOWHERE_M, 1, 0) },
+    roofs: { value: Array.from({ length: ROOFS }, () => new Vector4(NOWHERE_M, NOWHERE_M, 0, 0)) }, berths: { value: Array.from({ length: BERTHS }, () => new Vector2(NOWHERE_M, NOWHERE_M)) }, truss: { value: new Vector4(NOWHERE_M, NOWHERE_M, 1, 0) },
     headAt: { value: new Vector3() }, headTo: { value: new Vector3(0, 0, -1) }, frontM: { value: 0 }, frontAt: { value: new Vector3() }, lampPhaseM: { value: 0 }, steady: lamps.lampSteady,
   }
-  let here: RideLights = { covered: [], rooms: [], roofs: [], trusses: [] }, key = '', keyPath: ExteriorPath | null = null, isSteady = false, eyeSky = 1
+  let here: RideLights = { covered: [], rooms: [], roofs: [], trusses: [], berths: [] }, key = '', keyPath: ExteriorPath | null = null, isSteady = false, eyeSky = 1
   const places = new Map<number, readonly [number, number, number]>(), awayFrom = (m: number) => ({ fromM, toM }: Range) => Math.max(fromM - m, m - toM, 0)
   const nearest = <T extends Range>(list: readonly T[], m: number): T[] => { const away = awayFrom(m); return [...list].sort((a, b) => away(a) - away(b)) }
   /** 离车头多远；无穷远的换成够不到的大数 */
   const ahead = (m: number, frontM: number): number => Math.max(-NOWHERE_M, Math.min(NOWHERE_M, m - frontM))
 
   function setSpans(frontM: number): void {
-    const { covered, rooms, roofs, trusses } = here, inOrder = nearest(covered, frontM), halls = nearest(rooms, frontM), shades = nearest(roofs, frontM), [truss] = trusses
+    const { covered, rooms, roofs, trusses, berths } = here, inOrder = nearest(covered, frontM), halls = nearest(rooms, frontM), shades = nearest(roofs, frontM), [truss] = trusses
     uniforms.covers.value.forEach((spot, i) => { const own = inOrder[i]; spot.set(own ? ahead(own.fromM, frontM) : NOWHERE_M, own ? ahead(own.toM, frontM) : NOWHERE_M) })
     uniforms.rooms.value.forEach((spot, i) => {
       const own = halls[i]
@@ -199,6 +203,8 @@ export function createRideLight(): RideLight {
       uniforms.roomTint.value[i]?.set(...own?.tint ?? [0, 0, 0])
     })
     uniforms.roofs.value.forEach((spot, i) => { const own = shades[i]; if (own) spot.set(ahead(own.fromM, frontM), ahead(own.toM, frontM), own.leftM, own.rightM); else spot.set(NOWHERE_M, NOWHERE_M, 0, 0) })
+    const stops = nearest(berths, frontM)
+    uniforms.berths.value.forEach((spot, i) => { const own = stops[i]; spot.set(own ? ahead(own.fromM, frontM) : NOWHERE_M, own ? ahead(own.toM, frontM) : NOWHERE_M) })
     if (truss) uniforms.truss.value.set(ahead(truss.fromM, frontM), ahead(truss.toM, frontM), truss.panelM, 0)
     else uniforms.truss.value.set(NOWHERE_M, NOWHERE_M, 1, 0)
   }
@@ -235,6 +241,7 @@ export function createRideLight(): RideLight {
   return {
     uniforms, lamps, cab,
     get eyeSky() { return eyeSky },
+    get isSteady() { return isSteady },
     update({ path, frontM, origin, isCab, speedMs }) {
       // 哪里有洞不必每帧重找，挪出 30 m 再看一次
       const cell = Math.floor(frontM / 30), nextKey = `${cell} ${isCab}`

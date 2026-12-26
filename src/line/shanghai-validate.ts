@@ -1,13 +1,14 @@
 // 上海数据包的校验。先查结构和来源，都对了再查拓扑和里程；哈希由 shanghai-load.ts 查。
 import { LEVELS } from './schema.ts'
 import { unpackLine } from './shanghai-geo.ts'
-import { UNKNOWN_FIELDS, type MetroRoute, type ShanghaiCity, type ShanghaiCorridor, type ShanghaiNetwork } from './shanghai-schema.ts'
+import { UNKNOWN_FIELDS, type MetroNetwork, type MetroRoute, type ShanghaiCity, type ShanghaiCorridor } from './shanghai-schema.ts'
 
 export const SHANGHAI_RULES = ['shape', 'attribution', 'provenance', 'reference', 'connectivity', 'mileage', 'bounds', 'count'] as const
 export interface ShanghaiProblem { rule: (typeof SHANGHAI_RULES)[number]; path: string; message: string }
 
-const LINE_COUNT = 19
-const ROUTE_COUNT = 44
+/** 除上海以外的城市，线网该是什么样 */
+export interface NetworkWant { /** 清单里写的条数。生成清单以前还没有，写 null */ readonly counts: { readonly lines: number; readonly routes: number } | null; /** 轨道不是从 OpenStreetMap 来的才写 */ readonly attribution?: string }
+const SHANGHAI_COUNTS = { lines: 19, routes: 44 } as const
 /** 崇明以东到花桥以西都在此范围内 */
 const MAX_COORDINATE_M = 100_000
 const LENGTH_TOLERANCE_M = 0.02
@@ -32,18 +33,19 @@ const isAmendment = record({
   id: isText, kind: isText, line: isText, name: isName, level: isText, note: isText, undoWhen: isText, evidence: listOf(isText, 1),
   routes: listOf(record({ route: isText, m: isNumber, neighbours: listOf(isText, 2), stopsBefore: isNumber, stopsAfter: isNumber, spacingBeforeM: listOf(isNumber, 1), spacingAfterM: listOf(isNumber, 1) }), 1),
 })
+const isThrough = record({ services: listOf(isText, 1), lengthM: isNumber, tracks: listOf(Number.isInteger, 1), stops: listOf(isStop, 2) })
 const LINE = record({ id: isText, name: isName, mode: isText, colour: isObject, stations: listOf(isText, 2), routes: listOf(isText, 1) })
 const NETWORK: Record<string, Check> = {
   lines: listOf(LINE, 1), separateLines: listOf(LINE),
   stations: listOf(record({ id: isText, line: isText, name: isName, aliases: listOf(isText) }), 2),
-  routes: listOf(record({ id: isText, line: isText, opposite: isText, relation: isNumber, name: isName, loop: orNull(isText), lengthM: isNumber, tracks: listOf(Number.isInteger, 1), stops: listOf(isStop, 2), passes: listOf(isPass) }), 1),
+  routes: listOf(record({ through: (v) => v === undefined || isThrough(v), id: isText, line: isText, opposite: isText, relation: isNumber, name: isName, loop: orNull(isText), lengthM: isNumber, tracks: listOf(Number.isInteger, 1), stops: listOf(isStop, 2), passes: listOf(isPass) }), 1),
   amendments: listOf(isAmendment),
   tracks: listOf(record({ way: isNumber, structure: isText, points: isPath }), 1),
   nameGroups: listOf(record({ name: isText, stations: listOf(isText, 2), spreadM: isNumber })),
   unknowns: record(Object.fromEntries(UNKNOWN_FIELDS.map((key) => [key, isObject]))),
   drivable: listOf(record({ route: isText, pack: isText, fromStation: isText, toStation: isText })),
-  sampleLink: record({ route: isText, pack: isText, pairs: listOf(listOf(isNumber, 2), 2) }),
 }
+const isSampleLink = record({ route: isText, pack: isText, pairs: listOf(listOf(isNumber, 2), 2) })
 const PATHS = listOf(record({ points: isPath }))
 const CITY: Record<string, Check> = {
   rivers: listOf(record({ id: isText, name: isName, points: isPath, widthM: isObject }), 1), coast: PATHS, expressways: PATHS, parks: PATHS,
@@ -55,12 +57,12 @@ const CORRIDOR: Record<string, Check> = {
   buildings: record({ kinds: listOf(isText, 1), typicalLevels: listOf(isNumber, 1), storeyM: isNumber, names: isObject, rows: listOf(isBuilding, 1), note: isText }),
 }
 
-function inspect(raw: unknown, schema: string, checks: Record<string, Check>): ShanghaiProblem[] {
+function inspect(raw: unknown, schema: string, checks: Record<string, Check>, attribution?: string): ShanghaiProblem[] {
   if (!isObject(raw)) return [{ rule: 'shape', path: '', message: '不是对象' }]
   const problems: ShanghaiProblem[] = []
   if (raw['schema'] !== schema) problems.push({ rule: 'shape', path: 'schema', message: `应为 ${schema}` })
   for (const [key, check] of Object.entries({ ...HEAD, ...checks })) if (!check(raw[key])) problems.push({ rule: 'shape', path: key, message: '缺失或格式不对' })
-  if (!/OpenStreetMap contributors/.test(String(raw['attribution']))) problems.push({ rule: 'attribution', path: 'attribution', message: '必须署名 OpenStreetMap contributors' })
+  if (attribution === undefined ? !/OpenStreetMap contributors/.test(String(raw['attribution'])) : raw['attribution'] !== attribution) problems.push({ rule: 'attribution', path: 'attribution', message: `必须署名 ${attribution ?? 'OpenStreetMap contributors'}` })
   checkProvenance(raw, isObject(raw['sources']) ? raw['sources'] : {}, '', problems)
   return problems
 }
@@ -81,11 +83,11 @@ function checkProvenance(node: unknown, sources: Fields, path: string, problems:
 function checkPaths(paths: readonly { points: number[] }[], path: string, problems: ShanghaiProblem[]): void {
   paths.forEach(({ points }, i) => {
     const far = unpackLine(points).some((p) => p.some((v) => Math.abs(v) > MAX_COORDINATE_M * 100))
-    if (far) problems.push({ rule: 'bounds', path: `${path}[${i}]`, message: '坐标超出上海范围' })
+    if (far) problems.push({ rule: 'bounds', path: `${path}[${i}]`, message: '坐标超出范围' })
   })
 }
 
-function checkRoute(net: ShanghaiNetwork, route: MetroRoute, stations: ReadonlySet<string>, problems: ShanghaiProblem[]): void {
+function checkRoute(net: MetroNetwork, route: MetroRoute, stations: ReadonlySet<string>, problems: ShanghaiProblem[]): void {
   const add = (rule: ShanghaiProblem['rule'], message: string) => problems.push({ rule, path: route.id, message })
   if (!net.routes.some((r) => r.id === route.opposite && r.opposite === route.id)) add('reference', `对向交路 ${route.opposite} 不存在或不互指`)
   for (const { station } of route.stops) if (!stations.has(station)) add('reference', `没有车站 ${station}`)
@@ -116,7 +118,7 @@ function checkRoute(net: ShanghaiNetwork, route: MetroRoute, stations: ReadonlyS
   }
 }
 
-function checkAmendments(net: ShanghaiNetwork, problems: ShanghaiProblem[]): void {
+function checkAmendments(net: MetroNetwork, problems: ShanghaiProblem[]): void {
   for (const { id, evidence, routes } of net.amendments) {
     for (const key of evidence) if (!Object.hasOwn(net.sources, key)) problems.push({ rule: 'reference', path: id, message: `依据 ${key} 没有登记` })
     for (const { route: name, stopsAfter } of routes) {
@@ -127,19 +129,28 @@ function checkAmendments(net: ShanghaiNetwork, problems: ShanghaiProblem[]): voi
   }
 }
 
-export function validateNetwork(raw: unknown): ShanghaiProblem[] {
-  const problems = inspect(raw, 'itrain.shanghai-network/1', NETWORK)
+/** 不给 want 就是上海：格式名、条数、三站对照表都不许少 */
+export function validateNetwork(raw: unknown, want: NetworkWant | null = null): ShanghaiProblem[] {
+  const problems = want === null
+    ? inspect(raw, 'itrain.shanghai-network/1', { ...NETWORK, sampleLink: isSampleLink })
+    : inspect(raw, 'itrain.city-network/1', { ...NETWORK, sampleLink: (link) => link === undefined || isSampleLink(link) }, want.attribution)
   if (problems.length > 0) return problems
-  const net = raw as ShanghaiNetwork // 上面已逐项核对结构
+  const net = raw as MetroNetwork // 上面已逐项核对结构
   const stations = new Set(net.stations.map((s) => s.id)), routeIds = new Set(net.routes.map((r) => r.id))
   checkPaths(net.tracks, 'tracks', problems)
-  for (const route of net.routes) checkRoute(net, route, stations, problems)
+  for (const route of net.routes) {
+    checkRoute(net, route, stations, problems)
+    const { through } = route
+    if (!through) continue
+    checkRoute(net, { ...route, ...through }, stations, problems)
+    if (through.stops.map(({ station }) => station).join() !== route.stops.map(({ station }) => station).join()) problems.push({ rule: 'reference', path: route.id, message: '两条中线的车站次序不同' })
+  }
   for (const line of [...net.lines, ...net.separateLines]) {
     for (const id of [...line.stations, ...line.routes]) if (!stations.has(id) && !routeIds.has(id)) problems.push({ rule: 'reference', path: line.id, message: `没有 ${id}` })
   }
   checkAmendments(net, problems)
-  const main = net.lines.flatMap((l) => l.routes).length
-  if (net.lines.length !== LINE_COUNT || main !== ROUTE_COUNT) problems.push({ rule: 'count', path: 'lines', message: `应为 ${LINE_COUNT} 条线 ${ROUTE_COUNT} 条交路，得到 ${net.lines.length}、${main}` })
+  const main = new Set(net.lines.flatMap((l) => l.routes)).size, counts = want === null ? SHANGHAI_COUNTS : want.counts
+  if (counts && (net.lines.length !== counts.lines || main !== counts.routes)) problems.push({ rule: 'count', path: 'lines', message: `应为 ${counts.lines} 条线 ${counts.routes} 条交路，得到 ${net.lines.length}、${main}` })
   return problems
 }
 

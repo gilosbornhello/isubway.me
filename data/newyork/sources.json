@@ -1,0 +1,830 @@
+{
+ "schema": "itrain.sources/1",
+ "attribution": "MTA 开放数据，data.ny.gov",
+ "license": "OPEN NY 使用条款",
+ "licenseUrl": "https://data.ny.gov/download/77gx-ii52/application%2Fpdf",
+ "copyrightUrl": "https://data.ny.gov/d/dyuj-5if7",
+ "cutoff": "资料截至 2026 年 12 月 25 日。只做工作日白天的走法：深夜和周末改走别的路、多停或少停几站的没有做；只在高峰往一个方向开的快车和 Z 线，这里两个方向都能开。现行时刻表里，往法拉盛的 7 号线因为施工不停 52 街和 69 街，这里照常停。PATH 不是纽约地铁，没有做。纽约的地标还没有资料，画面里没有画",
+ "more": [
+  {
+   "scope": "开门侧：多数站在车的哪一侧开门，是在公开地图上量站台位置得来的。限速：caps 里来源是 map-cap 的，和 metro-limits.json 里标 map-cap 的，是地图轨道上写的，按位置套过来。等级都是推定，坐标没有搬进来",
+   "attribution": "© OpenStreetMap contributors",
+   "license": "ODbL 1.0",
+   "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "dataUrl": "https://www.openstreetmap.org/copyright"
+  }
+ ],
+ "credits": [
+  {
+   "what": "沿线的楼、路、用地、水面和街具",
+   "name": "OpenStreetMap",
+   "author": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "Open Data Commons Open Database License (ODbL 1.0)",
+   "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "changes": "只取沿线，化简过，补了推定的宽度、高度和用途"
+  }
+ ],
+ "sources": [
+  {
+   "title": "2015 Street Tree Census - Tree Data",
+   "publisher": "NYC Open Data，纽约市公园局",
+   "url": "https://data.cityofnewyork.us/Environment/2015-Street-Tree-Census-Tree-Data/uvpi-gqnh",
+   "note": "活着的行道树按树种计数：二球悬铃木 87014、无刺皂荚 64263、豆梨 58931、沼生栎 53185、挪威槭 34189、小叶椴 29742、樱 29279、榉树 29258、银杏 21024、国槐 19338、红花槭 17246、美国红梣 16251、美洲椴 13530、银白槭 12277、北美红栎 8400、银毛椴 7995、美国榆 7975、紫叶李 6879、双色栎 6598、榔榆 5345",
+   "checked": "2026-12-25",
+   "published": "2017-10-04",
+   "used": [
+    "树和作物"
+   ]
+  },
+  {
+   "title": "本项目按常见样子的推定",
+   "publisher": "isubway.me",
+   "url": "data/README.md",
+   "note": "高矮、冠幅、树干、颜色和没有查到比例的配比。只有夏天的颜色，全年按夏天画",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "树和作物"
+   ]
+  },
+  {
+   "title": "本项目推定",
+   "publisher": "isubway.me",
+   "url": "docs/07-城市包格式.md",
+   "note": "没有查到资料、为了能玩而定，可以整项替换",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "开门侧",
+    "声音",
+    "车站造型",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Signaling of the New York City Subway",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1387430234",
+   "note": "7 号线 CBTC 和自动运行。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "R62A (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1384886170",
+   "note": "R62A 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "R142 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1384885406",
+   "note": "R142 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "R62 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1386938518",
+   "note": "R62 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "R188 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391513492",
+   "note": "R188 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-14",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "R211 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1389150550",
+   "note": "R211 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "R179 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1387417440",
+   "note": "R179 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "MTA 2050: Modernizing Signals, Making Service More Reliable",
+   "publisher": "MTA（Railway Age 存的副本）",
+   "url": "https://www.railwayage.com/wp-content/uploads/2026/11/MTA-2050-Modernizing-Signals-Making-Service-More-Reliable.pdf",
+   "note": "哪几段已经装好 CBTC、哪几段在做。没有写自动化等级",
+   "checked": "2026-12-25",
+   "published": "2026-11",
+   "used": [
+    "各线驾驶室和开法",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "R160 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390751519",
+   "note": "R160 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "R68 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391774957",
+   "note": "R68 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "R143 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388234517",
+   "note": "R143 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "OpenStreetMap 站台位置：按两个方向的轨道量出站台在车的哪一侧",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "note": "各车次有方向的线路关系。只用来看站台在哪一侧，坐标没有搬进来",
+   "checked": "2026-12-25",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Mets–Willets Point station (IRT Flushing Line)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390342963",
+   "note": "站台、开门侧和开通日期。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-08",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Queensboro Plaza station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1387417319",
+   "note": "上下两层站台怎么停、开哪侧。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "英文维基百科：纽约各车站条目，一站一页",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/wiki/Category:New_York_City_Subway_stations",
+   "note": "逐站的开通日期、站台和股道。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "开门侧",
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "本项目推定",
+   "publisher": "isubway.me",
+   "url": "data/newyork/README.md",
+   "note": "没有查到资料、为了能玩而定，可以整项替换",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "A Division (New York City Subway)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390186014",
+   "note": "A 分部的车有多宽。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Template:NYCS const",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391838764",
+   "note": "各车次平时配什么车。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "List of New York City Subway services",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1348106920",
+   "note": "各车次什么时候开、怎么开。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "R142A (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1379628307",
+   "note": "R142A 的尺寸、车速、加减速度和配在哪条线。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-11",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "List of New York City Subway stations 和各站条目",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/wiki/List_of_New_York_City_Subway_stations",
+   "note": "逐站的站台形式和开通日期。没有固定版本号。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "The Design of Subways (1918)",
+   "publisher": "nycsubway.org 转载",
+   "url": "https://www.nycsubway.org/wiki/The_Design_of_Subways_(1918)",
+   "note": "纽约地铁早年的设计办法：超高 S = G·V²/32.2R，按时速 30 英里算，最大 6.5 英寸，更小的半径要减速。今天的数没有查到",
+   "checked": "2026-12-25",
+   "published": "1918",
+   "used": [
+    "全网限速",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Subway Speeds on the Rise as MTA Expands Limits on Some Tracks",
+   "publisher": "THE CITY",
+   "url": "https://www.thecityreporter.nyc/2021/03/15/subway-speed-rise-on-mta-train-tracks/",
+   "note": "2020 年几段的限速提高到多少。报道引用运营方的说法或内部通告，不是运营方自己的网页",
+   "checked": "2026-12-25",
+   "published": "2021-03-15",
+   "used": [
+    "全网限速",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "MTA Will Raise Speed Limit On Several Queens Subway Lines",
+   "publisher": "Queens Daily Eagle",
+   "url": "https://queenseagle.com/all/2019/1/23/mta-will-raise-speed-limit-on-several-queens-subway-lines",
+   "note": "皇后区几段的限速提高到多少。报道引用运营方的说法或内部通告，不是运营方自己的网页",
+   "checked": "2026-12-25",
+   "published": "2019-01-23",
+   "used": [
+    "全网限速",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "OpenStreetMap 轨道上的 maxspeed，按位置套到 MTA 的股道上",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "note": "BBBike 纽约城市包里地铁线路关系的轨道。横向 4 米以内、方向一致才套，坐标没有搬进来。单位是英里每小时。没有带单位的不用。大家画的地图，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-19",
+   "used": [
+    "全网限速",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "MTA Ups Speed Limit at Once Slowest Subway Stop",
+   "publisher": "NY1",
+   "url": "https://ny1.com/nyc/all-boroughs/news/2019/01/18/mta-ups-speed-limit-at-once-slowest-subway-stop",
+   "note": "市政府站的限速从 6 英里提高到 15 英里。报道引用运营方的说法或内部通告，不是运营方自己的网页",
+   "checked": "2026-12-25",
+   "published": "2019-01-18",
+   "used": [
+    "全网限速",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "本城线网包：轨道走向",
+   "publisher": "MTA 开放数据，data.ny.gov",
+   "url": "data/newyork/network.json",
+   "note": "地图折线，半径只能估计",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "全网限速"
+   ]
+  },
+  {
+   "title": "本城车辆配置：代表列车的车速上限",
+   "publisher": "isubway.me",
+   "url": "data/newyork/metro-fleets.json",
+   "note": "全线最高速度，不是区间限速",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "全网限速"
+   ]
+  },
+  {
+   "title": "Subway FAQ: Facts and Figures",
+   "publisher": "nycsubway.org",
+   "url": "https://www.nycsubway.org/wiki/Subway_FAQ:_Facts_and_Figures",
+   "note": "轨距和供电。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "本项目线网包：站序、方向、轨道、分层、换线点",
+   "publisher": "isubway.me",
+   "url": "data/newyork/network.json",
+   "note": "由地图数据改编，见 network.json 的来源",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "首页短程"
+   ]
+  },
+  {
+   "title": "New York City Subway static GTFS",
+   "publisher": "Metropolitan Transportation Authority",
+   "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip",
+   "note": "工作日每趟车在每座站的到发时刻，只取算出来的间隔和首末班车。没有算临时改线",
+   "checked": "2026-12-25",
+   "published": "2026-10-28 版，2026-11-01 至 2027-05-15 有效",
+   "used": [
+    "行车间隔",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Subway Service Guide, October 2019",
+   "publisher": "Metropolitan Transportation Authority",
+   "url": "https://new.mta.info/sites/default/files/2019-10/service_guide_web_Oct19.pdf",
+   "note": "高峰、平峰、晚间从几点到几点。由搜索服务转述，没有直接打开原件",
+   "checked": "2026-12-25",
+   "published": "2019-10",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "MTA DOS Track Linear Referencing System (LRS)，2026-05-12 版",
+   "url": "https://data.ny.gov/d/dyuj-5if7",
+   "checked": "2026-12-25",
+   "note": "数据截至 2026-05-12，不代表实时；SHA-256 f92c4fdca9e7da03289a3a52562271b25e8ed498b0e5b75a895a0eec26836365",
+   "used": [
+    "全网线路",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "本项目推定与说明",
+   "url": "docs/07-城市包格式.md",
+   "note": "理由见该文件和各项说明",
+   "checked": "2026-12-25",
+   "used": [
+    "全网线路"
+   ]
+  },
+  {
+   "title": "本城线网包：站序、分层、位置",
+   "url": "data/newyork/network.json",
+   "checked": "2026-12-25",
+   "used": [
+    "沿线街景"
+   ]
+  },
+  {
+   "title": "本项目的示意约定，和上海同一套",
+   "url": "data/shanghai/street-scenes.md",
+   "checked": "2026-12-25",
+   "used": [
+    "沿线街景"
+   ]
+  },
+  {
+   "title": "纽约市交通局 31 街改造说明，2026 年 4 月，第 7、9 页横断面",
+   "url": "https://www.nyc.gov/html/dot/downloads/pdf/31-st-northern-blvd-20-ave-apr2026.pdf",
+   "checked": "2026-12-25",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "纽约市交通局 White Plains Road 拥堵走廊研究，2013 年 3 月，第 11 至 13 页",
+   "url": "https://nyc.gov/html/dot/downloads/pdf/white-plains-rd.pdf",
+   "checked": "2026-12-25",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "纽约市规划局 Cromwell-Jerome 交通研究，2016 年",
+   "url": "https://www.nyc.gov/assets/planning/download/pdf/plans-studies/cromwell-jerome/report-082016.pdf",
+   "checked": "2026-12-25",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "纽约市规划局 Bronx 东西走廊研究",
+   "url": "https://www.nyc.gov/assets/planning/download/pdf/plans/transportation/bxew_pt2.pdf",
+   "checked": "2026-12-25",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "纽约市交通局 Broadway（布鲁克林）拥堵走廊研究，2015 年 12 月，第 16 页",
+   "url": "https://nyc.gov/html/dot/downloads/pdf/broadway-dec2015.pdf",
+   "checked": "2026-12-25",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "维基共享资源，各条高架线的桥下照片分类（Underside of the …），这里给的是 7 号线那一类",
+   "url": "https://commons.wikimedia.org/wiki/Category:Underside_of_the_IRT_Flushing_Line",
+   "checked": "2026-12-25",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "NYC Street Design Manual 第三版，材料章",
+   "url": "https://www.nycstreetdesign.info/sites/default/files/2020-03/Materials_SDM_v3_2020_0.pdf",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "NYC Street Design Manual，坡道提示面",
+   "url": "https://www.nycstreetdesign.info/index.php/node/987",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "纽约市交通局信号灯规范",
+   "url": "https://www.nyc.gov/html/dot/downloads/pdf/nycdot-traffic-signal-specifications.pdf",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "纽约市公路标准图",
+   "url": "https://nyc.gov/assets/ddc/downloads/publications/infrastructure/hwy_std_constr_details_100701.pdf",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "纽约州交通局 TSMI 16-05，醒目斑马线",
+   "url": "https://dot.ny.gov/document/tsmi-16-05",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "纽约市地标委员会 Rowhouse Manual",
+   "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/lp_rhmanual.pdf",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "维基百科 Tenement",
+   "url": "https://en.wikipedia.org/wiki/Tenement",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "维基百科 Fire escape",
+   "url": "https://en.wikipedia.org/wiki/Fire_escape",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "维基百科 Water tower",
+   "url": "https://en.wikipedia.org/wiki/Water_tower",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "维基百科 Brownstone",
+   "url": "https://en.wikipedia.org/wiki/Brownstone",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "Griest，Design of Steel Elevated Railways（Engineering News 1915-05-20），nycsubway.org 转录",
+   "url": "https://www.nycsubway.org/wiki/Chapter_13._Design_of_Steel_Elevated_Railways",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "Griest，Ornamental Concrete Elevated Railway（Engineering News 1915-11-11）",
+   "url": "https://jonroma.net/media/rail/articles/engineering-news/Ornamental%20Concrete%20Elevated%20Railway%2C%20New%20York%20City.%20Engineering%20News.%201915-11-11.pdf",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "MTA Subway Stations，Structure 一栏",
+   "url": "https://data.ny.gov/d/39hk-dx4f",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "ICRI Concrete Repair Bulletin 2015-11，Culver Line Viaduct",
+   "url": "https://icri.org/wp-content/uploads/2023/12/CRBNovDec15_CulverLineViaduc.pdf",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "维基百科 IND Rockaway Line",
+   "url": "https://en.wikipedia.org/wiki/IND_Rockaway_Line",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "维基百科 Street signs in New York City",
+   "url": "https://en.wikipedia.org/wiki/Street_signs_in_New_York_City",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "维基百科 Taxis of New York City",
+   "url": "https://en.wikipedia.org/wiki/Taxis_of_New_York_City",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "本项目的推定：没有查到逐项的统计，按上面几份资料的描述取整，只求看着像",
+   "url": "data/newyork/street-style.json",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "OpenStreetMap 纽约提取包",
+   "publisher": "BBBike.org",
+   "url": "https://download.bbbike.org/osm/bbbike/NewYork/NewYork.osm.pbf",
+   "note": "沿线的楼、路、用地、水面、街具，以及旁边美铁、长岛铁路、大都会北方铁路和货运铁路的股道、道岔、站台，都从这里来。内容截至 2026-12-19。线网不从这里来",
+   "checked": "2026-12-25",
+   "published": "2026-12-19",
+   "used": [
+    "沿线街道"
+   ]
+  },
+  {
+   "title": "NYC Street Centerline（CSCL），数据集 inkn-q76z",
+   "publisher": "纽约市科技与创新办公室",
+   "url": "https://data.cityofnewyork.us/d/inkn-q76z",
+   "note": "表里没有逐段写宽度是哪年量的。宽度是英尺整数，乘 0.3048，再落到 0.25 米一档",
+   "checked": "2026-12-25",
+   "published": "2026-12-20",
+   "used": [
+    "沿线街道"
+   ]
+  },
+  {
+   "title": "MTA Subway Paths",
+   "publisher": "Metropolitan Transportation Authority／data.ny.gov",
+   "url": "https://data.ny.gov/d/tdmq-asac",
+   "note": "各站之间沿线路径的里程，只到 0.1 英里",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "MTA Subway Stations",
+   "publisher": "Metropolitan Transportation Authority／data.ny.gov",
+   "url": "https://data.ny.gov/d/39hk-dx4f",
+   "note": "站名、站序编号、车站中心坐标、地下还是高架",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "7 (New York City Subway service)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1389822541",
+   "note": "慢车、快车怎么开，施工期怎么停。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-05",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "IRT Flushing Line",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391053259",
+   "note": "线路历史、股道数、信号和各段开通日期。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-12",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "New York City Subway",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390200931",
+   "note": "乘务怎么分工。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-08",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "纽约地铁 7 号线各站条目",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/wiki/纽约地铁车站列表",
+   "note": "只作译名参考。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Cypress Hills station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390342276",
+   "note": "站西边两个急弯要慢到多少。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-08",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "List of New York City Subway stations",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1389433608",
+   "note": "每条线每座站的开通日期，和车站条目对着看。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "One-person operation",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391005939",
+   "note": "哪些车次司机一人值乘。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "St. George Terminal",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390204856",
+   "note": "斯塔滕岛铁路圣乔治站的开通日期和站台。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-08",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "MTA DOS Track Linear Referencing System (LRS)",
+   "publisher": "Metropolitan Transportation Authority／data.ny.gov",
+   "url": "https://data.ny.gov/d/dyuj-5if7",
+   "note": "2026-12-25 取用。股道编号和线形，看停的是外侧、里面还是中间股道",
+   "checked": "2026-12-25",
+   "published": "2026-05-12",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "纽约各地铁站的中文条目标题",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/wiki/纽约地铁车站列表",
+   "note": "只作译名参考。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Z Subway Line Map",
+   "publisher": "MTA",
+   "url": "https://www.mta.info/maps/subway-line-maps/z-line",
+   "note": "Z 停哪几站",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "QNS：牙买加中心站改名的报道",
+   "publisher": "QNS",
+   "url": "https://qns.com/2026/10/mta-york-college-jamaica-center/",
+   "note": "牙买加中心站的现行站名",
+   "checked": "2026-12-25",
+   "published": "2026-10",
+   "used": [
+    "城市资料"
+   ]
+  }
+ ]
+}

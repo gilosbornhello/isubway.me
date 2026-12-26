@@ -6,6 +6,8 @@
 .metro .hud-window { cursor: grab; touch-action: none; }
 .metro .hud-window:active { cursor: grabbing; }
 .metro:not(.is-driving) .zoom-strip { left: 16px; }
+/* 窗口窄了就换行，不钻到面板底下，也不压缩放条 */
+.metro:not(.is-driving) .zoom-tools { left: 76px; flex-wrap: wrap; justify-content: flex-end; }
 
 /* ---- 选车 ---- */
 .metro-panel { display: grid; grid-template: auto minmax(0, 1fr) auto / 272px minmax(0, 1fr); gap: 12px 16px; min-height: 0; padding: 16px; border-right: 1px solid var(--rule); }
@@ -108,4 +110,38 @@
   .metro-distance { min-width: 72px; }
   .metro-bar { margin: 3px 0 6px; }
   .metro-before, .metro-after, .metro-count { font-size: 13px; }
+}
+/* 矮窗口的选线页：标题只占左边一栏，车站列表从最上面开始，多露一两站 */
+@media (max-height: 720px) {
+  .metro-panel > .atlas-head { grid-area: 1 / 1; }
+  .metro-panel > .metro-stations { grid-area: 1 / 2 / 3 / 3; }
+  .metro-panel > .metro-go { grid-row: 3; row-gap: 2px; }
+}
+/* 手机横屏：开往哪里和下一站一定写全，别的让位。大字号连再下一站也收起 */
+@media (max-height: 500px) and (max-width: 950px) {
+  .metro-top { grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr) auto; }
+  .metro-line { grid-column: 1; }
+  .metro-now { grid-column: 3; }
+  .metro-after { grid-column: 4; }
+  .metro-count { grid-column: 5; }
+  .metro-before, :root[data-large-text='true'] .metro-after { display: none; }
+
+  /* 驾驶室里，最高多快、平时怎么开另起一行写全，通过哪站跟在后面。看车外时窗口要留给字幕，只留原来那一行 */
+  .metro:not(:has(.hud-desk.is-outside)) .metro-extra { flex-wrap: wrap; gap: 0 12px; margin-top: 2px; }
+  .metro:not(:has(.hud-desk.is-outside)) .metro-extra::before { content: ''; flex: 1 0 100%; order: 1; }
+  .metro-extra :is(.metro-wayline, .metro-passing) { font-size: 12px; line-height: 1.4; }
+  .metro-extra .metro-wayline { flex: none; order: 2; }
+  .metro:has(.hud-desk.is-outside) .metro-wayline { display: none; }
+  .metro-passing { flex: 1 1 100px; order: 3; text-align: right; }
+
+  /* 选线页：五颗线路钮各 44 宽 */
+  .metro-panel { grid-template-columns: 236px minmax(0, 1fr); }
+  .menu .metro-pick :focus-visible { outline-offset: -3px; }
+  .menu .metro-panel .metro-pick :is(.atlas-route, .menu-link) { min-height: 44px; min-width: 44px; }
+}
+/* 再窄一点又是大字号：第几站也收起，下面的进度条还看得出 */
+@media (max-height: 500px) and (max-width: 800px) { :root[data-large-text='true'] .metro-count { display: none; } }
+@media (max-width: 900px) {
+  .metro:not(.is-driving) .zoom-tools { right: 8px; gap: 4px; }
+  .menu .metro:not(.is-driving) .zoom-tool, .menu.metro:not(.is-driving) .zoom-tool { padding: 0 9px; font-size: 14px; }
 }

@@ -1,0 +1,1750 @@
+{
+ "schema": "itrain.sources/1",
+ "attribution": "© OpenStreetMap contributors",
+ "license": "Open Data Commons Open Database License (ODbL 1.0)",
+ "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+ "copyrightUrl": "https://www.openstreetmap.org/copyright",
+ "credits": [
+  {
+   "what": "沿线的楼、路、用地、水面和街具",
+   "name": "OpenStreetMap",
+   "author": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "via": "Overture Maps Foundation 和 Geofabrik",
+   "license": "Open Data Commons Open Database License (ODbL 1.0)",
+   "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "changes": "只取沿线，化简过，补了推定的宽度、高度和用途"
+  },
+  {
+   "what": "部分楼房外框",
+   "name": "A First High-quality Vector Data of Buildings in East Asian Countries Based on a Comprehensive Large-scale Mapping Framework",
+   "url": "https://doi.org/10.5281/zenodo.8174931",
+   "author": "Qian Shi 等",
+   "via": "Overture Maps Foundation",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "changes": "只取沿线，化简过，去掉了压着路和轨道的"
+  },
+  {
+   "what": "部分农田、树林和草地",
+   "name": "ESA WorldCover 2020 地表分类",
+   "url": "https://esa-worldcover.org/",
+   "author": "© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
+   "via": "Overture Maps Foundation",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "changes": "只取没人画用地的地方，化简过，去掉了碎块"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Copernicus DEM GLO-90（2021 版）",
+   "publisher": "DLR e.V.、Airbus Defence and Space GmbH，由欧洲联盟和欧洲航天局经 Copernicus 提供",
+   "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+   "note": "地表高程，90 m 一格，树和楼会抬高；只用来推山脚海拔，原件不入库。produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90",
+   "checked": "2026-12-25",
+   "published": "2021",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "Geofabrik 广东分区包 261224",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "note": "志愿者绘制的地图，数据到 2026-12-24T21:21:14Z；位置、外框、山的高程，和一部分楼高、层数",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "List of tallest buildings in Shenzhen",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?title=List_of_tallest_buildings_in_Shenzhen&oldid=1389380680",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-03",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "深圳摩天大楼列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E6%91%A9%E5%A4%A9%E5%A4%A7%E6%A5%BC%E5%88%97%E8%A1%A8&oldid=95216592",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-10-22",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "平安金融中心",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%B3%E5%AE%89%E9%87%91%E8%9E%8D%E4%B8%AD%E5%BF%83&oldid=96145991",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "京基100",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E4%BA%AC%E5%9F%BA100&oldid=96148270",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "信興廣場",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E4%BF%A1%E8%88%88%E5%BB%A3%E5%A0%B4&oldid=95649439",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-11-17",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "賽格廣場",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E8%B3%BD%E6%A0%BC%E5%BB%A3%E5%A0%B4&oldid=95649609",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-11-17",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "深圳国际贸易中心大厦",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9B%BD%E9%99%85%E8%B4%B8%E6%98%93%E4%B8%AD%E5%BF%83%E5%A4%A7%E5%8E%A6&oldid=95674861",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-11-18",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "中國華潤大廈",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%AD%E5%9C%8B%E8%8F%AF%E6%BD%A4%E5%A4%A7%E5%BB%88&oldid=96061127",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-11",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "騰訊濱海大廈",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E9%A8%B0%E8%A8%8A%E6%BF%B1%E6%B5%B7%E5%A4%A7%E5%BB%88&oldid=96179650",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-21",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "深圳湾体育中心",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E6%B9%BE%E4%BD%93%E8%82%B2%E4%B8%AD%E5%BF%83&oldid=95898384",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-11-29",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "深业上城",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E4%B8%9A%E4%B8%8A%E5%9F%8E&oldid=94371885",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-09-15",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "市民中心 (深圳)",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B8%82%E6%B0%91%E4%B8%AD%E5%BF%83_(%E6%B7%B1%E5%9C%B3)&oldid=93515115",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-07-17",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "深圳北站",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%8C%97%E7%AB%99&oldid=95556526",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-11-12",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "深圳大运中心",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%A4%A7%E8%BF%90%E4%B8%AD%E5%BF%83&oldid=94639085",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-09-29",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "湾区之光",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B9%BE%E5%8C%BA%E4%B9%8B%E5%85%89&oldid=96118016",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-16",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "世界之窗 (深圳)",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%96%E7%95%8C%E4%B9%8B%E7%AA%97_(%E6%B7%B1%E5%9C%B3)&oldid=95499525",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-11-10",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "Eiffel Tower replicas and derivatives",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?title=Eiffel_Tower_replicas_and_derivatives&oldid=1391100660",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-12",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "深圳宝安国际机场",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%AE%9D%E5%AE%89%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA&oldid=96148720",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "深圳国际会展中心",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9B%BD%E9%99%85%E4%BC%9A%E5%B1%95%E4%B8%AD%E5%BF%83&oldid=96117875",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-16",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "梧桐山",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%A2%A7%E6%A1%90%E5%B1%B1&oldid=96074952",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-12",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "深圳湾公路大桥资料便览",
+   "publisher": "香港路政署",
+   "url": "https://www.hyd.gov.hk/sc/information_corner/hyd_factsheets/doc/C_Shenzhen_Bay_Bridge.pdf",
+   "note": "只引用主跨、塔高和拉索对数",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "深圳灣公路大橋",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E7%81%A3%E5%85%AC%E8%B7%AF%E5%A4%A7%E6%A9%8B&oldid=95690486",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-11-19",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "深中大橋",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E4%B8%AD%E5%A4%A7%E6%A9%8B&oldid=94710896",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-10-02",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "基于古树分布密度的我国城市绿化主要树种选择研究——以京沪穗深杭“五大城市”为例",
+   "publisher": "《树木医学》2025 年第 2 卷第 3 期",
+   "url": "https://cjournal.hep.com.cn/2097-5279/CN/PDF/Y2025/V2/I3/30",
+   "note": "表 4、表 5 古树株数，表 8 各城主要绿化树种和地位",
+   "checked": "2026-12-25",
+   "published": "2025-07",
+   "used": [
+    "树和作物"
+   ]
+  },
+  {
+   "title": "《城市道路绿化设计规范》DB4403/T 640—2025",
+   "publisher": "深圳市市场监督管理局",
+   "url": "https://www.sz.gov.cn/attachment/1/1596/1596109/12241966.pdf",
+   "note": "第 5.3.5 条：行道树以抗风的常绿乔木为主，慎用棕榈类；附录 B 树种表",
+   "checked": "2026-12-25",
+   "published": "2025-06-20",
+   "used": [
+    "树和作物"
+   ]
+  },
+  {
+   "title": "2024 年深圳市特色花景林荫道名单",
+   "publisher": "深圳市城市管理和综合执法局",
+   "url": "https://cgj.sz.gov.cn/attachment/1/1548/1548434/12005385.pdf",
+   "note": "8 条路的行道树：美丽异木棉 3 条，另有红花羊蹄甲、凤凰木、腊肠树、木棉和桃花心木等",
+   "checked": "2026-12-25",
+   "published": "2024",
+   "used": [
+    "树和作物"
+   ]
+  },
+  {
+   "title": "深圳花城建设：29 个新建公园植物应用现状、频度与群落配置探讨",
+   "publisher": "PenJing8 转载",
+   "url": "https://m.penjing8.com/yuanlin/1/2795.html",
+   "note": "开花乔木最多；不开花的里秋枫、朴树、榕树、人面子和小叶榄仁用得多",
+   "checked": "2026-12-25",
+   "published": "2023-11-10",
+   "used": [
+    "树和作物"
+   ]
+  },
+  {
+   "title": "深圳市 2025 年国民经济和社会发展统计公报",
+   "publisher": "深圳市人民政府公报",
+   "url": "https://www.sz.gov.cn/zfgb/2026/gb1416/content/post_12848555.html",
+   "note": "农作物播种 16.49 万亩，其中蔬菜 13.85 万亩；水果 4.96 万亩",
+   "checked": "2026-12-25",
+   "published": "2026-06-15",
+   "used": [
+    "树和作物"
+   ]
+  },
+  {
+   "title": "本项目按常见样子的推定",
+   "publisher": "isubway.me",
+   "url": "data/README.md",
+   "note": "高矮、冠幅、树干、颜色和没有查到比例的配比。只有夏天的颜色，全年按夏天画",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "树和作物"
+   ]
+  },
+  {
+   "title": "本项目推定",
+   "publisher": "isubway.me",
+   "url": "docs/07-城市包格式.md",
+   "note": "没有查到资料、为了能玩而定，可以整项替换",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "开门侧",
+    "声音",
+    "车站造型",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁1号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%811%E5%8F%B7%E7%BA%BF&oldid=94763782",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-05",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁2号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%812%E5%8F%B7%E7%BA%BF&oldid=94763482",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-05",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁",
+   "publisher": "中文维基百科",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%81&oldid=96138524",
+   "note": "全网线路和列车总表。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁3号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%813%E5%8F%B7%E7%BA%BF&oldid=96217148",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁 3 号线信号系统改造论文（DOI 10.13879/j.issn.1000-7458.2025-01.24184）",
+   "publisher": "国家科技文献检索页（期刊论文摘要）",
+   "url": "https://search.napstic.cn/literature/periodical/010tdtxxh202501012",
+   "note": "只看了检索页的题名和摘要：3 号线由 CITYFLO 650 改造为 TRANAVI 型 CBTC",
+   "checked": "2026-12-25",
+   "published": "2025-01",
+   "used": [
+    "各线驾驶室和开法",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁4号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%814%E5%8F%B7%E7%BA%BF&oldid=95168216",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-19",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁5号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%815%E5%8F%B7%E7%BA%BF&oldid=95954346",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-02",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁6号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%816%E5%8F%B7%E7%BA%BF&oldid=95441088",
+   "note": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-11-07",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁7号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%817%E5%8F%B7%E7%BA%BF&oldid=96217125",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁8号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%818%E5%8F%B7%E7%BA%BF&oldid=95168475",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-19",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁9号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%819%E5%8F%B7%E7%BA%BF&oldid=92308479",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-04-17",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁10号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%8110%E5%8F%B7%E7%BA%BF&oldid=95168261",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-19",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁11号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%8111%E5%8F%B7%E7%BA%BF&oldid=96217153",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁12号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%8112%E5%8F%B7%E7%BA%BF&oldid=94763486",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-05",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "港铁（深圳）13号线线路介绍",
+   "publisher": "港铁（深圳）",
+   "url": "https://www.mtrsz.com.cn/frontend/default/src/channel/route_introduction_13line.html",
+   "note": "13 号线里程和自动化等级",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地鐵13號線",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%90%B513%E8%99%9F%E7%B7%9A&oldid=96217138",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "政府在线：13 号线相关通报",
+   "publisher": "深圳市人民政府",
+   "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12866204.html",
+   "note": "13 号线编组和最高速度",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "我国土木工程领域科创最高荣誉！深圳地铁14号线工程斩获詹天佑奖",
+   "publisher": "深圳新闻网",
+   "url": "http://www.sznews.com/news/content/2026-09/22/content_32177678.htm",
+   "note": "14 号线的里程、最高速度和自动化等级",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁14号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%8114%E5%8F%B7%E7%BA%BF&oldid=94763690",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-05",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁16号线开通报道",
+   "publisher": "科技日报 / 人民网",
+   "url": "http://finance.people.com.cn/n1/2022/1229/c1004-32596040.html",
+   "note": "16 号线的自动化等级",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁16号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%8116%E5%8F%B7%E7%BA%BF&oldid=94763632",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-05",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳首条无人驾驶地铁线路试运行 计划年底开通",
+   "publisher": "中国新闻网",
+   "url": "http://www.chinanews.com.cn/m/sh/2021/11-23/9614778.shtml",
+   "note": "20 号线无人驾驶",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地鐵20號線",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%90%B520%E8%99%9F%E7%B7%9A&oldid=94994475",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-13",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳光明：三站一线串联生态人文美景",
+   "publisher": "宝安日报 / 全国党媒信息公共平台",
+   "url": "https://www.hubpd.com/hubpd/rss/uc/index.html?contentId=864691128459372137",
+   "note": "6 号线支线二期列车按 GoA4 设计",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁6号线支线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%816%E5%8F%B7%E7%BA%BF%E6%94%AF%E7%BA%BF&oldid=93226047",
+   "note": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-06-27",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Science Museum station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1363441820",
+   "note": "科学馆站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-07-10",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Tongxinling station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1354129328",
+   "note": "通新岭站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-05-14",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Sports Center station (Shenzhen Metro)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1353055936",
+   "note": "体育中心站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-05-07",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Bagualing station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1363964707",
+   "note": "八卦岭站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-07-13",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Yinhu station (Shenzhen Metro)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1372991580",
+   "note": "银湖站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-09-03",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Hanling station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1353055676",
+   "note": "翰岭站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-05-07",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Meilinguan station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1353056526",
+   "note": "梅林关站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-05-07",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Shenzhen North railway station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392924169",
+   "note": "深圳北站站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-23",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Hongshan station (Shenzhen Metro)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1363133577",
+   "note": "红山站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-07-08",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Shangfen station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1353056581",
+   "note": "上芬站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-05-07",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Yuanfen station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1353056632",
+   "note": "元芬站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-05-07",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Yangtai Mountain East station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1365450656",
+   "note": "阳台山东站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-07-22",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Guantian station (Shenzhen Metro)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1363131525",
+   "note": "官田站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-07-08",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Shangwu station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1363648638",
+   "note": "上屋站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-07-11",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Changzhen station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1307349435",
+   "note": "长圳站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2025-08-23",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Fenghuang Town station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1368917146",
+   "note": "凤凰城站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-08-11",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Guangming Street station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1365450185",
+   "note": "光明大街站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-07-22",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Guangming station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1363588637",
+   "note": "光明站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-07-11",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Science Park station (Shenzhen Metro)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1363145905",
+   "note": "科学公园站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-07-08",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Loucun station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1334392096",
+   "note": "楼村站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-01-23",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Honghuashan station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1305686522",
+   "note": "红花山站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2025-08-13",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Gongming Square station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1364360386",
+   "note": "公明广场站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-07-16",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Heshuikou station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1334414973",
+   "note": "合水口站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-01-23",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Shutianpu station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1334391572",
+   "note": "薯田埔站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-01-23",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Songgang Park station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1365449875",
+   "note": "松岗公园站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-07-22",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Xitou station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1353055436",
+   "note": "溪头站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-05-07",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "Songgang station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1357882956",
+   "note": "松岗站条目里写的开门侧，两个方向相同。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-06-05",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "中文维基百科：深圳地铁各车站条目，一站一页",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/wiki/Category:%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%81%E8%BD%A6%E7%AB%99",
+   "note": "车站条目里写的开门侧、站台图和开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "每条的 page 里有修订号",
+   "used": [
+    "开门侧",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "英文维基百科：深圳地铁各车站条目，一站一页",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/wiki/Category:Shenzhen_Metro_stations",
+   "note": "车站条目里写的站台形式和开门侧，用来核对。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "每条的 page 里有修订号",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "笋岗站（深圳交通百科）",
+   "publisher": "深圳交通百科 Fandom",
+   "url": "https://sztrans.fandom.com/wiki/%E7%AC%8B%E5%B2%97%E7%AB%99",
+   "note": "7 号线笋岗站两个方向各开哪一侧",
+   "checked": "2026-12-25",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "OpenStreetMap 站台位置，按有方向的线路量出在车的哪一侧",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "note": "地图没有写左右，是本项目量的。底图画错，量出来也会错",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "罗湖北站（深圳交通百科）",
+   "publisher": "深圳交通百科 Fandom",
+   "url": "https://sztrans.fandom.com/wiki/%E7%BD%97%E6%B9%96%E5%8C%97%E7%AB%99",
+   "note": "14 号线罗湖北站走两座岛式站台的内侧",
+   "checked": "2026-12-25",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "本项目推定",
+   "publisher": "isubway.me",
+   "url": "data/shenzhen/README.md",
+   "note": "没有查到资料、为了能玩而定，可以整项替换",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "《城市轨道交通车辆应用技术》第 13 章 3.1 基本技术条件",
+   "publisher": "QQ 阅读",
+   "url": "https://m.inf.qq.com/read/1023727312/13",
+   "note": "A 型车的通用尺寸和每侧车门数，不是这批车的资料",
+   "checked": "2026-12-25",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "上海 11 号线代表列车（同为 6 节 A 型、最高 100 km/h）",
+   "publisher": "本项目，出处见 data/shanghai/metro-fleets.json",
+   "url": "data/shanghai/metro-fleets.json",
+   "note": "拿来类推，不是深圳的车",
+   "checked": "2026-12-25",
+   "published": "2026-12-23",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "北京房山线 BJD01 型（6 节 B 型、4 动 2 拖、100 km/h）",
+   "publisher": "本项目，出处见 data/beijing/metro-fleets.json",
+   "url": "data/beijing/metro-fleets.json",
+   "note": "拿来类推，不是深圳的车",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "上海同类代表列车：4 号线（6 节 A 型、80）、14 号线（8 节 A 型、80）、11 号线（6 节 A 型、100）、16 号线（6 节 A 型、120）",
+   "publisher": "本项目，出处见 data/shanghai/metro-fleets.json",
+   "url": "data/shanghai/metro-fleets.json",
+   "note": "拿来类推，不是深圳的车",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Template:深圳地铁6号线车站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%816%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96144336",
+   "note": "站表里的车站次序和站台形式。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地铁1号线车站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%811%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96143921",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地鐵2號線車站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%90%B52%E8%99%9F%E7%B7%9A%E8%BB%8A%E7%AB%99%E5%88%97%E8%A1%A8&oldid=94763729",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-05",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地铁3号线车站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%813%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=94699437",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-02",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地铁8号线车站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%818%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=92399224",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-04-24",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地铁4号线车站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%814%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=94699444",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-02",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地铁5号线车站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%815%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96143904",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地铁6号线支线车站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%816%E5%8F%B7%E7%BA%BF%E6%94%AF%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=94699613",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-02",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地铁7号线车站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%817%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=93466223",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-07-15",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地铁9号线车站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%819%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96144284",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地鐵10號線車站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%90%B510%E8%99%9F%E7%B7%9A%E8%BB%8A%E7%AB%99%E5%88%97%E8%A1%A8&oldid=94763551",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-05",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地铁11号线车站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%8111%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96143941",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地鐵12號線車站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%90%B512%E8%99%9F%E7%B7%9A%E8%BB%8A%E7%AB%99%E5%88%97%E8%A1%A8&oldid=94703008",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-02",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地鐵13號線車站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%90%B513%E8%99%9F%E7%B7%9A%E8%BB%8A%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96017585",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-07",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地鐵14號線車站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%90%B514%E8%99%9F%E7%B7%9A%E8%BB%8A%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96017624",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-07",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地鐵16號線車站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%90%B516%E8%99%9F%E7%B7%9A%E8%BB%8A%E7%AB%99%E5%88%97%E8%A1%A8&oldid=94703013",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-02",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "Template:深圳地铁20号线车站列表",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%8120%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=94703058",
+   "note": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-02",
+   "used": [
+    "站台形式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "北京市地方标准 DB11/T 995-2025《城市轨道交通工程设计标准》第 4.3 节条文说明：曲线限速 V = ((h + h0)·R / 11.8)^½ = 3.9·R^½，h = 120 mm，h0 = 61 mm",
+   "publisher": "北京市规划和自然资源委员会",
+   "url": "https://ghzrzyw.beijing.gov.cn/biaozhunguanli/bz/szjgdjt/202002/P020250807363674527804.pdf",
+   "note": "北京的标准，写的是设计时怎样由半径算限速，不是上海任何一段的限速。车速超过 100 km/h 的线它允许超高 150 mm，这里没有采用",
+   "checked": "2026-12-24",
+   "published": "2025-06-25",
+   "used": [
+    "全网限速",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "GB 50157-2013《地铁设计规范》第 7.2.3 条：最大超高 120 mm，未被平衡超高不宜大于 61 mm",
+   "publisher": "条文转载页，非正式出版物",
+   "url": "https://m.tpy119.com/30-0-1974-1.html",
+   "note": "全国通用的设计上限，只见转载，待核正式文本。实际每条弯道设了多少超高未知",
+   "checked": "2026-12-24",
+   "published": "网页未注明",
+   "used": [
+    "全网限速",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "OpenStreetMap 轨道上的限速标签",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "note": "6 号线深圳北站到上芬写了 80 和 60。长圳到凤凰城写的 40 待核，没有用",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "全网限速",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "本城线网包：轨道走向",
+   "publisher": "OpenStreetMap contributors, ODbL 1.0",
+   "url": "data/shenzhen/network.json",
+   "note": "地图折线，半径只能估计",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "全网限速"
+   ]
+  },
+  {
+   "title": "本城车辆配置：代表列车的车速上限",
+   "publisher": "isubway.me",
+   "url": "data/shenzhen/metro-fleets.json",
+   "note": "全线最高速度，不是区间限速",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "全网限速"
+   ]
+  },
+  {
+   "title": "OpenStreetMap 轨道和线路关系的标签",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "note": "轨道上标的供电方式和电压，线路关系里登记的快车和小交路",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "本项目线网包：站序、方向、轨道、分层、换线点",
+   "publisher": "isubway.me",
+   "url": "data/shenzhen/network.json",
+   "note": "由地图数据改编，见 network.json 的来源",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "首页短程"
+   ]
+  },
+  {
+   "title": "深圳地铁几点开始到停运？",
+   "publisher": "澎湃号·深圳都市圈",
+   "url": "https://m.thepaper.cn/newsDetail_forward_30141433",
+   "note": "各线工作日高峰、平峰间隔和各站首末班车，转抄车站张贴的时刻表",
+   "checked": "2026-12-25",
+   "published": "2025-02-13",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "深圳地铁 6 条线路高峰时段行车间隔再压缩",
+   "publisher": "深圳市交通运输局",
+   "url": "https://jtys.sz.gov.cn/ydmh/jtzx/zyhy_1510/content/post_12255029.html",
+   "note": "3、6、9、10、11、14 号线新图的高峰最小间隔",
+   "checked": "2026-12-25",
+   "published": "2025-06",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "加开列车，压缩间隔！深圳地铁 6 条线路高峰时段运能提升",
+   "publisher": "腾讯新闻",
+   "url": "https://news.qq.com/rain/a/20250627A02AZ200",
+   "note": "6、9、11、14 号线新图各区段的间隔",
+   "checked": "2026-12-25",
+   "published": "2025-06-27",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "深圳地铁 1 号线行车间隔",
+   "publisher": "深圳本地宝",
+   "url": "https://m.bendibao.com/show885617.html",
+   "note": "1 号线工作日各时段的间隔。由搜索服务转述，原页没有打开",
+   "checked": "2026-12-25",
+   "published": "2026-03",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "深圳地铁开启暑运模式，多条线路压缩行车间隔",
+   "publisher": "21 财经",
+   "url": "https://m.21jingji.com/article/20260706/herald/85dba678bbcf51ed92efa3f67ceb4b19.html",
+   "note": "2、5、6 号线支线、8、11 号线新图的间隔；1、7、9、10 号线平峰运能各加多少",
+   "checked": "2026-12-25",
+   "published": "2026-07-06",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "2026 暑运深圳 10 条地铁线路加密班次",
+   "publisher": "深圳本地宝",
+   "url": "http://sz.bendibao.com/jt/202676/1007325.htm",
+   "note": "5 号线早晚高峰大小交路的间隔。由搜索服务转述，原页没有打开",
+   "checked": "2026-12-25",
+   "published": "2026-07-06",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "提质增效，深圳地铁部分线路拉长行车间隔并适时停开扶梯",
+   "publisher": "腾讯新闻",
+   "url": "https://news.qq.com/rain/a/20260113A06UP100",
+   "note": "16、20 号线高峰、平峰的间隔，转登深圳地铁的运营公告",
+   "checked": "2026-12-25",
+   "published": "2026-01-13",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "地铁 13 号线二期北延段 6 月 28 日开通运营",
+   "publisher": "深圳市交通运输局",
+   "url": "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/cxtx/content/post_12867343.html",
+   "note": "13 号线工作日高峰、平峰的间隔。由搜索服务转述，没有直接打开原页",
+   "checked": "2026-12-25",
+   "published": "2026-06-28",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "深圳地铁1号线（第 94763782 版）",
+   "publisher": "中文维基百科",
+   "url": "https://zh.wikipedia.org/wiki/深圳地铁1号线",
+   "note": "区间车到哪里、全程车几分钟一趟",
+   "checked": "2026-12-25",
+   "published": "2026-10-05",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "深圳地铁3号线（第 96217148 版）",
+   "publisher": "中文维基百科",
+   "url": "https://zh.wikipedia.org/wiki/深圳地铁3号线",
+   "note": "早晚高峰的钟点，两个方向各几分钟一趟",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "深圳地铁4号线（第 95168216 版）",
+   "publisher": "中文维基百科",
+   "url": "https://zh.wikipedia.org/wiki/深圳地铁4号线",
+   "note": "各时段的间隔",
+   "checked": "2026-12-25",
+   "published": "2026-10-19",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "深圳地铁10号线（第 95168261 版）",
+   "publisher": "中文维基百科",
+   "url": "https://zh.wikipedia.org/wiki/深圳地铁10号线",
+   "note": "区间车到哪里、全程车几分钟一趟",
+   "checked": "2026-12-25",
+   "published": "2026-10-19",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "Geofabrik 广东分区包 261224",
+   "url": "https://download.geofabrik.de/asia/china/guangdong/guangdong-261224.osm.pbf",
+   "checked": "2026-12-25",
+   "note": "数据截至 2026-12-24T21:21:14Z，不代表实时；SHA-256 e643417e49b54743983c033d6e70b34a75bdf6862440f80aa607908b6df53b24",
+   "used": [
+    "全网线路",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "本项目推定与说明",
+   "url": "docs/07-城市包格式.md",
+   "note": "理由见该文件和各项说明",
+   "checked": "2026-12-25",
+   "used": [
+    "全网线路"
+   ]
+  },
+  {
+   "title": "Geofabrik 广东分区包 261224：站内其余股道",
+   "url": "https://download.geofabrik.de/asia/china/guangdong/guangdong-261224.osm.pbf",
+   "note": "中线照抄地图，数据截至 2026-12-24T21:21:14Z；算不算本站的股道是推定，地图没画的不补；SHA-256 e643417e49b54743983c033d6e70b34a75bdf6862440f80aa607908b6df53b24",
+   "checked": "2026-12-25",
+   "used": [
+    "全网线路"
+   ]
+  },
+  {
+   "title": "本城线网包：站序、分层、位置",
+   "url": "data/shenzhen/network.json",
+   "checked": "2026-12-25",
+   "used": [
+    "沿线街景"
+   ]
+  },
+  {
+   "title": "本项目的示意约定，和上海同一套",
+   "url": "data/shanghai/street-scenes.md",
+   "checked": "2026-12-25",
+   "used": [
+    "沿线街景"
+   ]
+  },
+  {
+   "title": "深圳市城中村楼栋属性统计（澎湃号，房谱科技）",
+   "url": "https://m.thepaper.cn/newsDetail_forward_24793081",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "本项目的推定：没有查到逐项的统计，按常见的样子取整，只求看着像",
+   "url": "data/shenzhen/street-style.json",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "本项目推定",
+   "publisher": "本项目",
+   "url": "tools/city-rise.ts",
+   "note": "由 metro-fleets.json 的车长、network.json 的轨道和 streets/ 的道路算出",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "轨道高低"
+   ]
+  },
+  {
+   "title": "Overture 交通图层",
+   "publisher": "OpenStreetMap 贡献者；Overture Maps Foundation，2026-12-16.0 版",
+   "url": "https://docs.overturemaps.org/attribution/",
+   "note": "道路、桥隧、叠放次序、单行，以及地铁轨道。TomTom 的 648 段等级不明，没有用。没有车道数",
+   "checked": "2026-12-25",
+   "published": "2026-11-29",
+   "used": [
+    "沿线街道"
+   ]
+  },
+  {
+   "title": "Overture 基础图层",
+   "publisher": "OpenStreetMap 贡献者；Overture Maps Foundation，2026-12-16.0 版",
+   "url": "https://docs.overturemaps.org/attribution/",
+   "note": "用地、绿地、水面、信号灯、过街、公交站、树和地铁站点。没有地铁出入口",
+   "checked": "2026-12-25",
+   "published": "2026-11-29",
+   "used": [
+    "沿线街道"
+   ]
+  },
+  {
+   "title": "Overture 建筑图层里来自 OpenStreetMap 的部分",
+   "publisher": "OpenStreetMap 贡献者；Overture Maps Foundation，2026-12-16.0 版",
+   "url": "https://docs.overturemaps.org/attribution/",
+   "note": "人画的楼",
+   "checked": "2026-12-25",
+   "published": "2026-11-29",
+   "used": [
+    "沿线街道"
+   ]
+  },
+  {
+   "title": "OpenStreetMap 广东提取包",
+   "publisher": "Geofabrik GmbH",
+   "url": "https://download.geofabrik.de/asia/china/guangdong/guangdong-261224.osm.pbf",
+   "note": "只补 Overture 没有的车道数、环岛和地铁出入口",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "沿线街道"
+   ]
+  },
+  {
+   "title": "A First High-quality Vector Data of Buildings in East Asian Countries Based on a Comprehensive Large-scale Mapping Framework",
+   "publisher": "Qian Shi 等，Zenodo；经 Overture Maps Foundation 2026-12-16.0 版取得",
+   "url": "https://doi.org/10.5281/zenodo.8174931",
+   "note": "CC BY 4.0。机器从影像上认出来的楼房外框，只补 OpenStreetMap 没画楼的地方；本项目化简过，并去掉了压着路和轨道的，等级一律是推定",
+   "checked": "2026-12-25",
+   "published": "2026-12-16",
+   "used": [
+    "沿线街道"
+   ]
+  },
+  {
+   "title": "ESA WorldCover 2020 地表分类",
+   "publisher": "ESA WorldCover consortium；经 Overture Maps Foundation 2026-12-16.0 版取得",
+   "url": "https://esa-worldcover.org/",
+   "note": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林和草地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。是 2020 年的样子",
+   "checked": "2026-12-25",
+   "published": "2020-12-31",
+   "used": [
+    "沿线街道"
+   ]
+  },
+  {
+   "title": "深圳市地铁集团有限公司、港铁轨道交通（深圳）有限公司：企业信息与各线沿途站点",
+   "publisher": "深圳市交通运输局",
+   "url": "https://jtys.sz.gov.cn/zwgk/ggqsydw/dt/index.html",
+   "note": "只取 6 号线的站序。官网证书过期，没有直接打开原页，正文取自搜索引擎的缓存，已和中文维基站表逐站比对，27 站都相同",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "GB 50157-2013《地铁设计规范》第 1.0.13、3.3.1 条",
+   "publisher": "条文转载页，非正式出版物",
+   "url": "https://www.gb-gbt.com/PDF/Chinese.aspx/GB50157-2013",
+   "note": "全国通用的设计规定：标准轨距、双线、右侧行车。不是对这条线的确认",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "港铁（深圳）公司概况",
+   "publisher": "港铁（深圳）",
+   "url": "https://www.mtrsz.com.cn/frontend/default/src/channel/company_overview.html",
+   "note": "4 号线里程",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "3 号线半程末班车终到站调整",
+   "publisher": "深圳地铁官方微博",
+   "url": "https://m.weibo.cn/detail/5319188760756900",
+   "note": "2026-07-12 起每日 23:00 后坪地六联站开出的半程车，终到站由华新改为塘坑",
+   "checked": "2026-12-25",
+   "published": "2026-07-10",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "6号线首班车提早发车啦",
+   "publisher": "深圳市交通运输局（深圳政府在线）",
+   "url": "https://www.sz.gov.cn/ztfw/jtly/wyk_184755/content/post_12816725.html",
+   "note": "3 号线坪地六联站开出的半程末班车：23:00 至 23:30，约 10 分钟一班，当时开到华新",
+   "checked": "2026-12-25",
+   "published": "2026-06-01",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "深圳地铁3号线新工作日列车运行图",
+   "publisher": "深圳本地宝转载深圳地铁",
+   "url": "https://m.bendibao.com/show951862.html",
+   "note": "工作日早高峰最密的区段由双龙—华新延长到双龙—福保。转载，不是运营方自己的网页",
+   "checked": "2026-12-25",
+   "published": "2023-11-29",
+   "used": [
+    "城市资料"
+   ]
+  }
+ ]
+}

@@ -1,3 +1,4 @@
+import { cityLines, cityLineWord, cityName, isShanghai, shortOf } from '../line/city-facts.ts'
 import type { AdviceCode, Medal, ScoreItem, SimOptions } from '../core/index.ts'
 import type { ReasonDetail } from '../core/score.ts'
 import type { Structure } from '../line/shanghai-schema.ts'
@@ -89,6 +90,9 @@ function cabWith(keyOf: (action: DeskKey) => string | null) {
   }
 }
 
+/** 上海有轻轨；北京连磁浮和有轨电车一起数 */
+const linesOf = (): string => `${cityLines()} 条${cityLineWord()}${isShanghai() ? '和轻轨' : ''}`
+
 export const text = {
   difficulty: {
     easy: { name: '体验', note: '停准后自动开门，结算给星' },
@@ -121,18 +125,21 @@ export const text = {
     data: '站序、里程、速度码档位来自公开资料。坡度、弯道半径、各段限速为推定。',
     distanceSource: (title: string) => `站距由公开里程相减，里程见「${title}」。`,
     map: (attribution: string) => `线形由地图数据拟合，© ${attribution}。`,
+    /** 没有三站任务的城，页脚只说全网资料的底细 */
+    cityData: (attribution: string) => `站序、里程和车辆来自公开资料，线路走向来自地图数据，${attribution}。限速按弯道半径推定，坡度没有查到，按平路开。`,
     safety: '这是游戏。现实中不要进入轨道和驾驶室。',
     sources: '资料来源',
   },
   /** 首页上全网的部分 */
   home: {
-    title: '上海轨道交通',
-    lead: '19 条地铁和轻轨，坐进驾驶室自己开。',
+    get title() { return `${cityName()}轨道交通` },
+    get lead() { return `${linesOf()}，坐进驾驶室自己开。` },
+    cities: { city: '城市 ', change: ' · 换城', label: (name: string) => `换城市，现在是${name}`, title: '选一座城', close: '关闭' }, cityMissing: '没有这座城市，先打开上海。',
     rides: '选一条线，马上发车',
     hint: '每条线备了一小段，点一个就直接开。先指着看看从哪开到哪。',
     path: (stations: readonly string[]) => stations.join(' → '),
     km: (km: number) => `${km.toFixed(1)} km`,
-    toward: (station: string) => `到${station}`,
+    toward: (station: string) => `到${/^[\w]/.test(station) ? ' ' : ''}${station}`,
     rideLabel: (name: string, stations: readonly string[], title: string) => `${name}，${stations.join('到')}，${title}`,
     trial: '三站挑战 · 另有计分',
   },
@@ -197,8 +204,9 @@ export const text = {
   zoom: {
     labels: { slider: '镜头远近', nearer: '拉近', farther: '拉远' },
     /** 滑杆停在哪里，给读屏软件 */
-    place: (value: number) => (value < 0.03 ? '驾驶室' : value < 0.3 ? '列车' : value < 0.55 ? '街区' : value < 0.85 ? '市区' : '全上海'),
-    hint: '滚轮往后，看车外和上海',
+    place: (value: number) => (value < 0.03 ? '驾驶室' : value < 0.3 ? '列车' : value < 0.55 ? '街区' : value < 0.85 ? '市区' : `全${cityName()}`),
+    get hint() { return `滚轮往后，看车外和${cityName()}` },
+    get touchHint() { return `两指并拢，看车外和${cityName()}` },
     loading: (progress: number) => (progress > 0 ? `正在搭城市 ${Math.round(progress * 100)}%` : '正在读城市资料'),
     failed: '城市资料没有读到，再拉一次重试',
     home: '回驾驶室 0', whole: '看全城', flat: '等轴', reset: '复位角度',
@@ -210,16 +218,19 @@ export const text = {
     speed: (kmh: number) => `${kmh} km/h`,
     handle: (percent: string) => `手柄 ${percent}`,
     schematic: '沿途街景、埋深、桥墩、多数楼高和绿化为示意，地面是揭开给你看的。',
-    license: (name: string) => (name.includes('ODbL') ? 'ODbL 许可' : name),
+    sources: '资料来源',
   },
 
   atlas: {
-    title: '上海全网',
-    entry: '上海全网',
-    entryNote: '19 条地铁和轻轨，坐车看；磁浮单列',
+    pictureStuck: '画面没能恢复。请重新载入，再进来就好，这里没有要保存的东西。', reload: '重新载入',
+    get title() { return `${cityName()}全网` },
+    get entry() { return `${cityName()}全网` },
+    get entryNote() { return `${linesOf()}，坐车看${isShanghai() ? '；磁浮单列' : ''}` },
     exit: '回开始页',
     choose: '选线和站',
-    legend: '19 条线都能漫游，带黄点的有一段能自己开。虚线框的磁浮只看资料。',
+    /** 小屏上收起来的两块 */
+    openLines: '选线', openMore: '更多',
+    get legend() { return isShanghai() ? '19 条线都能漫游，带黄点的有一段能自己开。虚线框的磁浮只看资料。' : `${cityLines()} 条线都能漫游。` },
     separateLine: (name: string) => `${name}，单列，只看资料`,
     /** 全网图上的标注 */
     separateSpot: (name: string) => `${name} · 单列`,
@@ -234,7 +245,8 @@ export const text = {
       unknown: '列车、站台、车速和开行时间，这份资料里都没有，所以不画也不猜。全网图上的灰线是它的实际走向。',
     },
     /** 小方块上的字：几号线只写数字 */
-    short: (id: string, name: string) => (/^\d+$/.test(id) ? id : name.replace('线', '')),
+    /** 有自己名字的支线只写支线名：14 号线知识城支线是“知识城支线” */
+    short: (id: string, name: string) => shortOf(id) ?? (/^\d+$/.test(id) ? id : /^\d+ 号线(.{2,}支线)$/.exec(name)?.[1] ?? name.replace('线', '')),
     drivableLine: (name: string) => `${name}，有一段可以自己开`,
     canDrive: '这里只看不开。下面这一段能自己开，整条线到全网驾驶开。',
     roamOnly: '这里只看不开。想自己开，到全网驾驶选这条线。',
@@ -262,7 +274,7 @@ export const text = {
     train: '漫游列车',
     /** 三维画面里站台牌子上的字 */
     board: { toward: (station: string) => `往 ${station}`, loop: { inner: '内圈', outer: '外圈' }, last: '本方向终点', note: '示意站台', sideUnknown: '站台位置未知' },
-    loading: (progress: number) => (progress > 0 ? `正在搭上海 ${Math.round(progress * 100)}%` : '正在读全网资料'),
+    loading: (progress: number) => (progress > 0 ? `正在搭${cityName()} ${Math.round(progress * 100)}%` : '正在读全网资料'),
     failed: '全网资料没有读到。',
     retry: '再读一次',
   },
@@ -271,6 +283,9 @@ export const text = {
     title: '全网驾驶',
     entry: '全网驾驶',
     entryNote: '任选线路、方向和起讫站',
+    /** 上海以外的城，选线页上每条线都说 */
+    cityBasis: '坡度没有查到，按平路开。限速按弯道半径推定。司机台是示意，不是这批车的样子。',
+    viewOnly: (reason: string) => `先只能看：${reason}`,
     exit: '返回首页',
     /** 首页和链接指定的短程 */
     ride: {
@@ -290,21 +305,23 @@ export const text = {
     /** 供电方式几份资料对不上时，选线页和资料条都写这一句 */
     power: {
       doubt: ({ papers, areAssessments, drawn }: { readonly papers: number; readonly areAssessments: boolean; readonly drawn: 'catenary' | 'third-rail' | 'guide-rail' }) => `供电方式未知：${['零', '一', '两', '三', '四', '五'][papers] ?? papers}份${areAssessments ? '环评' : '资料'}说法不一，画面按${{ catenary: '架空接触网', 'third-rail': '接触轨', 'guide-rail': '导向梁供电轨' }[drawn]}示意`,
+      /** 画法里没有逐处资料的部分。导向轨没有这样的话 */
+      parts: { catenary: { name: '接触网', says: '支柱间距和悬挂都是示意' }, 'third-rail': { name: '第三轨', says: '在哪一侧、在哪里断开都是示意' } },
     },
     doors: {
       choose: '自己选开门侧', chooseNote: '左边按 Q，右边按 E。不选就一键开对',
       opens: { left: '开左门', right: '开右门', both: '两侧都开' }, key: { left: '按 Q', right: '按 E' }, eitherKey: '按 Q 或 E',
       marks: { left: '左门', right: '右门', both: '两侧', unknown: '未知' }, unknownShort: '开门侧未知',
-      unknown: (why: string) => `开门侧未知（${why}）`,
+      unknown: (why: string) => `开门侧未知（${why}）`, bothDrawn: '两边站台都是示意',
       doubts: { variable: '看停哪个站台', unstated: '站表没写', conflict: '几份资料对不上', absent: '没有登记' },
       nextStop: (side: string) => `下一站${side}`,
       tally: (left: number, right: number, both: number) => ([[left, '开左门'], [right, '开右门'], [both, '两侧都开']] as const).filter(([count]) => count > 0).map(([count, side]) => `${count} 站${side}`).join('，'),
       tallyUnknown: (count: number) => `${count} 站没有说清，两个键都能开`,
-      cited: (publisher: string, isSecondHand: boolean) => `依据${publisher}${isSecondHand ? '（二手）' : ''}`,
-      basis: '开门依据', basisTitle: (line: string) => `${line}：各站开门侧`,
-      caveat: '左右按行车方向。左右来自维基百科的站表，不是运营方确认，遇到临时调整会不同。站台号和开哪侧门是两回事，不互相推。',
+      cited: (publisher: string, isSecondHand: boolean) => `依据${/^\w/.test(publisher) ? ' ' : ''}${publisher}${isSecondHand ? '（二手）' : ''}`,
+      single: '只有这一个来源', basis: '开门依据', basisTitle: (line: string) => `${line}：各站开门侧`,
+      caveat: '左右按行车方向。左右来自维基百科的站表，不是运营方确认，遇到临时调整会不同。站台号和开哪侧门是两回事，除标推定的以外，不互相推。',
       levels: { public: '公开', inferred: '推定', unknown: '未知' },
-      source: (number: number) => `来源 ${number}`, platform: (value: string, number: number) => `${value} 号站台，来源 ${number}`,
+      source: (numbers: string) => `来源 ${numbers}`, platform: (value: string, number: number) => `${value} 号站台，来源 ${number}`,
       sources: '来源', scope: (scope: string) => `适用范围：${scope}`,
     },
     styles: {
@@ -313,20 +330,21 @@ export const text = {
       people: '站台上的人是虚构的，人数、站位和走法都是推定。他们只在画面里，不影响停站时间和成绩。',
       inferred: '推定', own: '自拟', cite: (limit: string, number: number) => `${limit}；来源 ${number}`,
       rest: (count: number) => (count > 0 ? `${count} 站没有找到造型资料，按站名固定挑一种普通样子，每次来都一样。` : '这一趟每座站都登记过。'),
+      bothSides: (names: string, isIsland: boolean) => `${names}：开门侧未知，两边站台都是示意。${isIsland ? '资料写的是岛式，和画面对不上。' : ''}`,
       sources: '来源', scope: (scope: string) => `适用范围：${scope}`,
     },
     fleet: {
-      size: ({ lengthM, widthM, doorsPerCar, topKmh }: { readonly lengthM: number; readonly widthM: number; readonly doorsPerCar: number; readonly topKmh: number }) => `全长 ${lengthM} m，宽 ${widthM} m，每节每侧 ${doorsPerCar} 个门，上限 ${topKmh} km/h`,
+      size: ({ lengthM, widthM, doorsPerCar, topKmh }: { readonly lengthM: number; readonly widthM: number; readonly doorsPerCar: number; readonly topKmh: number }) => `全长 ${lengthM} m，宽 ${widthM} m，每节每侧${Number.isInteger(doorsPerCar) ? '' : '平均'} ${doorsPerCar} 个门，上限 ${topKmh} km/h`,
       driverless: '平时全自动运行，这里让你手动开',
       inferred: (names: string) => `推定：${names}`, allPublic: '这几项都有公开资料',
       basis: '车辆依据', basisTitle: (line: string, fleet: string) => `${line}：${fleet}`,
       caveat: '这是从某个工程或某批车里挑的一个代表，不表示这条线现在只有这种车。车速上限是车型或工程指标，不是哪一段的限速。',
       facts: { type: '车型', cars: '节数', lengthM: '全长', widthM: '车宽', doorsPerCar: '车门', topKmh: '车速上限', heightM: '车高', startAccelMs2: '起步加速', fullForceToKmh: '满力到', serviceBrakeMs2: '常用制动', emergencyBrakeMs2: '紧急制动', automation: '自动运行' },
       value: (name: string, value: string | number): string => {
-        if (name === 'type') return value === 'APM' ? '胶轮导向小车' : `${value} 型`
+        if (name === 'type') return ({ APM: '胶轮导向小车', L: '直线电机车', LRV: '有轨电车', maglev: '磁浮车' } as Readonly<Record<string, string>>)[value] ?? `${value} 型`
         if (name === 'automation') return `${value === 'GoA3' ? '全自动但有人值守' : '全自动'}（${value}），手动开是游戏设定`
         if (name === 'cars') return `${value} 节`
-        if (name === 'doorsPerCar') return `每节每侧 ${value} 个`
+        if (name === 'doorsPerCar') return `每节每侧${Number.isInteger(value) ? '' : '平均'} ${value} 个`
         return `${value} ${name.endsWith('Kmh') ? 'km/h' : name.endsWith('Ms2') ? 'm/s²' : 'm'}`
       },
       levels: { public: '公开', inferred: '推定' },
@@ -367,6 +385,8 @@ export const text = {
       open: '停准了。按 Q 开门。',
       openEasy: { left: '停准了，站台在左边。按 Q 开门。', right: '停准了，站台在右边。按 Q 开门。', both: '停准了，两边都是站台。按 Q 开两侧的门。', unknown: '停准了。开门侧没有资料，按 Q 开门。' },
       openChosen: { left: '停准了，站台在左边。按 Q 开左门。', right: '停准了，站台在右边。按 E 开右门。', both: '停准了，两边都是站台。按 Q 或 E，两侧一起开。', unknown: '停准了。开门侧没有资料，按 Q 或 E 都行。' },
+      /** 刚关好门、还没开走又按开门 */
+      justClosed: '这一站的门已经关好，不能再开。',
       wrongSide: { left: '这边没有站台，门没开。站台在左边，按 Q 开左门。', right: '这边没有站台，门没开。站台在右边，按 E 开右门。', both: '两边都是站台，按 Q 或 E 都行。' },
       short: (m: number) => `离停车点还有 ${m.toFixed(1)} m。按住 F 慢速往前对位。`,
       over: (m: number) => `停过了 ${m.toFixed(1)} m。按住 F 慢慢退回来。`,
@@ -391,7 +411,7 @@ export const text = {
       title: '已暂停', interrupted: '刚才离开了页面，车和手柄都停住了。手柄已回零。',
       resume: '继续', section: '从上一站重新发车', trip: '从头再开', choose: '选线', exit: '返回首页',
       where: (station: string, distance: string) => `下一站 ${station}，还有 ${distance}`, standing: (station: string) => `停在 ${station}`,
-      note: '全网驾驶不计成绩，也不动三站任务的记录。',
+      get note() { return `轻松开不计成绩，开过哪里记在司机手册里。${isShanghai() ? '不动三站任务的记录。' : ''}` },
       picture: { title: '画面中断了', lost: '画面中断了，车已停住，正在恢复。', stuck: '画面没能恢复。请重新载入，这一趟要从头开。', back: '画面恢复了，车还在原来的地方。', reload: '重新载入' },
     },
     end: {
@@ -399,9 +419,9 @@ export const text = {
       lap: (station: string) => `绕完一圈，回到${station}`,
       done: (stops: number, km: number, time: string) => `停了 ${stops} 站，开了 ${km.toFixed(1)} km，用时 ${time}。`,
       skipped: (names: string) => `没有停的站：${names}。`,
-      onward: '从这一站接着开', reverse: '反方向开', again: '这趟再开一次', choose: '回全网选线', transfer: '在这里换一条线：',
+      onward: '从这一站接着开', reverse: '反方向开', again: '这趟再开一次', choose: '回全网选线', back: '回练习和值守', transfer: '在这里换一条线：',
     },
-    loading: (progress: number) => (progress > 0 ? `正在搭上海 ${Math.round(progress * 100)}%` : '正在读全网资料'),
+    loading: (progress: number) => (progress > 0 ? `正在搭${cityName()} ${Math.round(progress * 100)}%` : '正在读全网资料'),
   },
 
   /** 报站，字幕和合成语音同一句。自己写的说法，不照任何线路的广播词 */
@@ -517,6 +537,8 @@ export const text = {
     retry: '重试',
     crashed: '出了点问题。',
     copyError: '复制错误信息',
+    noPicture: '这个浏览器用不了 WebGL 2，画不出三维画面，所以现在开不了车，也看不了全网。',
+    noPictureTry: '可以换新一点的浏览器，或者在浏览器设置里打开图形加速，再点「重试」。车站介绍不用三维画面，现在就能看。',
     contextLost: '画面中断了，正在恢复。10 秒后还没好，请刷新页面。',
   },
 } as const

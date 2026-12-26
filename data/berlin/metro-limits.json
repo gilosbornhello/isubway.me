@@ -1,0 +1,78 @@
+{
+  "schema": "itrain.city-limits/1",
+  "version": "0.1.0",
+  "note": "分段限速，由 tools/city-build.ts 从 network.json 的轨道走向按弯道半径推出，全部是推定，不是这条线的真实限速。算法和上海同一套，见 data/shanghai/metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，null 是没有弯道限制，取代表列车的车速上限。没有查到这条线的设计最小半径，所以没有兜底，地图折线粗的地方可能偏低。超高和系数借新加坡陆路交通管理局 2010 年的设计标准，取绝对上限。柏林各线实际设了多少没有查到，老线弯很急，真实限速可能更低。",
+  "sources": {
+    "lta-cdc": {
+      "title": "Civil Design Criteria for Road and Rail Transit Systems E/GD/09/106/A1",
+      "publisher": "Land Transport Authority（新加坡）",
+      "url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/civil_standards/pdf/DC_EGD09106A1_Overall.pdf",
+      "date": "2010-02",
+      "accessed": "2026-12-25",
+      "scope": "新加坡的线路设计标准，借来推柏林的弯道",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public"
+    },
+    "network": {
+      "title": "本城线网包：轨道走向",
+      "publisher": "OpenStreetMap contributors, ODbL 1.0",
+      "url": "data/berlin/network.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "地图折线，半径只能估计",
+      "licence": "ODbL 1.0",
+      "level": "public"
+    },
+    "fleets": {
+      "title": "本城车辆配置：代表列车的车速上限",
+      "publisher": "isubway.me",
+      "url": "data/berlin/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "全线最高速度，不是区间限速",
+      "licence": "本项目整理的事实",
+      "level": "inferred"
+    }
+  },
+  "method": {
+    "stepM": 10,
+    "windowM": 120,
+    "cantMm": 150,
+    "cantDeficiencyMm": 110,
+    "cantFactor": 11.82,
+    "roundKmh": 5,
+    "minLowM": 200,
+    "minHighM": 300,
+    "level": "inferred",
+    "source": "lta-cdc"
+  },
+  "network": "b288ff088ec77dbeaaa4f9219783c0b7cab2091892c504b34baa115e9ad71ce9",
+  "routes": {
+  "u1-warschauer-stra-e-to-uhlandstra-e": {"topKmh":60,"lengthM":8890.5,"rows":[[460,60,null],[660,50,127],[8890.5,60,null]]},
+  "u1-uhlandstra-e-to-warschauer-stra-e": {"topKmh":60,"lengthM":8871.97,"rows":[[2210,60,null],[2410,55,161],[8190,60,null],[8390,50,128],[8871.97,60,null]]},
+  "u2-pankow-to-ruhleben": {"topKmh":70,"lengthM":20687.51,"rows":[[4160,70,null],[4760,60,171],[5240,50,121],[5750,45,102],[6240,70,null],[6440,55,163],[7540,70,null],[7860,55,145],[8560,70,null],[8770,60,176],[10180,70,null],[10390,50,135],[12940,70,null],[13150,60,176],[14290,70,null],[14490,55,141],[20350,70,null],[20687.51,65,213]]},
+  "u2-ruhleben-to-pankow": {"topKmh":70,"lengthM":20732.7,"rows":[[340,65,210],[1110,70,null],[1320,65,216],[6190,70,null],[6390,55,139],[7540,70,null],[7750,60,171],[10260,70,null],[10470,50,135],[11930,70,null],[12140,60,172],[12770,70,null],[13100,55,138],[14230,70,null],[14440,60,174],[14920,70,null],[15480,45,104],[16130,50,121],[16560,60,168],[20732.7,70,null]]},
+  "u3-warschauer-stra-e-to-krumme-lanke": {"topKmh":60,"lengthM":18826.41,"rows":[[460,60,null],[660,50,127],[7810,60,null],[8010,45,109],[8850,60,null],[9050,50,137],[18826.41,60,null]]},
+  "u3-krumme-lanke-to-warschauer-stra-e": {"topKmh":60,"lengthM":18819.05,"rows":[[9750,60,null],[9950,55,143],[10750,60,null],[10950,45,110],[12150,60,null],[12360,55,161],[18140,60,null],[18340,50,128],[18819.05,60,null]]},
+  "u4-nollendorfplatz-to-innsbrucker-platz": {"topKmh":60,"lengthM":2906.57,"rows":[[880,60,null],[1080,55,156],[2906.57,60,null]]},
+  "u4-innsbrucker-platz-to-nollendorfplatz": {"topKmh":60,"lengthM":2891.47,"rows":[[1800,60,null],[2010,55,156],[2891.47,60,null]]},
+  "u5-h-now-to-hauptbahnhof": {"topKmh":70,"lengthM":22048.84,"rows":[[9600,70,null],[9800,65,194],[18060,70,null],[18270,55,153],[22048.84,70,null]]},
+  "u5-hauptbahnhof-to-h-now": {"topKmh":70,"lengthM":22123.35,"rows":[[3770,70,null],[3980,55,151],[12280,70,null],[12480,65,201],[22123.35,70,null]]},
+  "u6-kurt-schumacher-platz-to-alt-mariendorf": {"topKmh":70,"lengthM":15694.22,"rows":[[15694.22,70,null]]},
+  "u6-alt-mariendorf-to-kurt-schumacher-platz": {"topKmh":70,"lengthM":15698.82,"rows":[[15698.82,70,null]]},
+  "u7-rathaus-spandau-to-rudow": {"topKmh":70,"lengthM":31711.32,"rows":[[18280,70,null],[18600,65,220],[18830,45,104],[31711.32,70,null]]},
+  "u7-rudow-to-rathaus-spandau": {"topKmh":70,"lengthM":31728.56,"rows":[[12840,70,null],[13070,45,103],[13350,65,209],[31728.56,70,null]]},
+  "u8-wittenau-to-hermannstra-e": {"topKmh":70,"lengthM":18159.3,"rows":[[4190,70,null],[4400,50,124],[10430,70,null],[10850,65,192],[11160,60,171],[11740,70,null],[12140,55,151],[13660,70,null],[13870,50,118],[15660,70,null],[15870,60,182],[18159.3,70,null]]},
+  "u8-hermannstra-e-to-wittenau": {"topKmh":70,"lengthM":18216.35,"rows":[[4180,70,null],[4400,50,114],[5930,70,null],[6260,55,157],[6870,70,null],[7180,60,169],[7660,65,195],[13660,70,null],[13870,50,127],[15400,70,null],[15610,65,221],[18216.35,70,null]]},
+  "u9-osloer-stra-e-to-rathaus-steglitz": {"topKmh":70,"lengthM":12460.55,"rows":[[12460.55,70,null]]},
+  "u9-rathaus-steglitz-to-osloer-stra-e": {"topKmh":70,"lengthM":12451.1,"rows":[[12451.1,70,null]]},
+  "u1-nollendorfplatz-to-uhlandstra-e": {"topKmh":60,"lengthM":2298.85,"rows":[[2298.85,60,null]]},
+  "u1-uhlandstra-e-to-nollendorfplatz": {"topKmh":60,"lengthM":2290.04,"rows":[[2290.04,60,null]]},
+  "u2-pankow-to-theodor-heuss-platz": {"topKmh":70,"lengthM":17949.13,"rows":[[4160,70,null],[4760,60,171],[5240,50,121],[5750,45,102],[6240,70,null],[6440,55,163],[7540,70,null],[7860,55,145],[8560,70,null],[8770,60,176],[10180,70,null],[10390,50,135],[12940,70,null],[13150,60,176],[14290,70,null],[14490,55,141],[17949.13,70,null]]},
+  "u2-theodor-heuss-platz-to-pankow": {"topKmh":70,"lengthM":17888.05,"rows":[[3340,70,null],[3550,55,138],[4690,70,null],[4900,60,170],[7420,70,null],[7620,50,135],[9090,70,null],[9290,60,171],[9920,70,null],[10250,55,138],[11380,70,null],[11590,60,174],[12070,70,null],[12630,45,104],[13290,50,121],[13660,60,169],[17888.05,70,null]]},
+  "u5-kaulsdorf-nord-to-hauptbahnhof": {"topKmh":70,"lengthM":18120.36,"rows":[[5670,70,null],[5870,65,195],[14130,70,null],[14340,55,153],[18120.36,70,null]]},
+  "u5-hauptbahnhof-to-kaulsdorf-nord": {"topKmh":70,"lengthM":18114.59,"rows":[[3770,70,null],[3980,55,151],[12280,70,null],[12480,65,201],[18114.59,70,null]]},
+  "u8-paracelsus-bad-to-hermannstra-e": {"topKmh":70,"lengthM":14863.94,"rows":[[890,70,null],[1100,50,124],[7140,70,null],[7560,65,193],[7870,60,171],[8450,70,null],[8840,55,151],[10370,70,null],[10580,50,118],[12370,70,null],[12570,60,182],[14863.94,70,null]]},
+  "u8-hermannstra-e-to-paracelsus-bad": {"topKmh":70,"lengthM":14813.58,"rows":[[4180,70,null],[4400,50,114],[5930,70,null],[6260,55,157],[6870,70,null],[7180,60,169],[7660,65,195],[13660,70,null],[13870,50,127],[14813.58,70,null]]}
+  }
+}

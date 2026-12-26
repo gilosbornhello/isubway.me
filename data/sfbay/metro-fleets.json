@@ -1,0 +1,448 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "各条线都用 D、E 型车代表。topKmh 是全网最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-net": {
+      "title": "Bay Area Rapid Transit",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389935441",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "最高速度、供电、信号、司机、编组。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-cars": {
+      "title": "Bay Area Rapid Transit rolling stock",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392745131",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "D、E 型车：尺寸、车门、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "D/E": {}
+  },
+  "fleets": {
+    "orange-d-e": {
+      "line": "orange",
+      "remark": "头尾是 D 型，中间是 E 型。老车 2024 年已经退下来",
+      "type": {
+        "value": "D/E",
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最短四节、最长十节，各条线平时开几节没有查到，按最长的算"
+      },
+      "lengthM": {
+        "value": 213.36,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 70 英尺（21.34 m），十节相加。网络条目写十节 710 英尺，那是老车"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "10.5 英尺"
+      },
+      "heightM": {
+        "value": 3.2,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "条目只写了老的 A、B 型车，照它推"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 125,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "条目写 80 英里（128.7 km/h），限速按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.34,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "每秒 3 英里每小时，换算。条目只写了老的 A、B 型车，照它推"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "老车能把起步加速度保持到 31 英里。条目只写了老的 A、B 型车，照它推"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.34,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "全常用制动每秒 3 英里每小时，换算。条目只写了老的 A、B 型车，照它推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动稍大"
+      }
+    },
+    "yellow-d-e": {
+      "line": "yellow",
+      "remark": "头尾是 D 型，中间是 E 型。老车 2024 年已经退下来",
+      "type": {
+        "value": "D/E",
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最短四节、最长十节，各条线平时开几节没有查到，按最长的算"
+      },
+      "lengthM": {
+        "value": 213.36,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 70 英尺（21.34 m），十节相加。网络条目写十节 710 英尺，那是老车"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "10.5 英尺"
+      },
+      "heightM": {
+        "value": 3.2,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "条目只写了老的 A、B 型车，照它推"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 125,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "条目写 80 英里（128.7 km/h），限速按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.34,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "每秒 3 英里每小时，换算。条目只写了老的 A、B 型车，照它推"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "老车能把起步加速度保持到 31 英里。条目只写了老的 A、B 型车，照它推"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.34,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "全常用制动每秒 3 英里每小时，换算。条目只写了老的 A、B 型车，照它推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动稍大"
+      }
+    },
+    "green-d-e": {
+      "line": "green",
+      "remark": "头尾是 D 型，中间是 E 型。老车 2024 年已经退下来",
+      "type": {
+        "value": "D/E",
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最短四节、最长十节，各条线平时开几节没有查到，按最长的算"
+      },
+      "lengthM": {
+        "value": 213.36,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 70 英尺（21.34 m），十节相加。网络条目写十节 710 英尺，那是老车"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "10.5 英尺"
+      },
+      "heightM": {
+        "value": 3.2,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "条目只写了老的 A、B 型车，照它推"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 125,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "条目写 80 英里（128.7 km/h），限速按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.34,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "每秒 3 英里每小时，换算。条目只写了老的 A、B 型车，照它推"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "老车能把起步加速度保持到 31 英里。条目只写了老的 A、B 型车，照它推"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.34,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "全常用制动每秒 3 英里每小时，换算。条目只写了老的 A、B 型车，照它推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动稍大"
+      }
+    },
+    "red-d-e": {
+      "line": "red",
+      "remark": "头尾是 D 型，中间是 E 型。老车 2024 年已经退下来",
+      "type": {
+        "value": "D/E",
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最短四节、最长十节，各条线平时开几节没有查到，按最长的算"
+      },
+      "lengthM": {
+        "value": 213.36,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 70 英尺（21.34 m），十节相加。网络条目写十节 710 英尺，那是老车"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "10.5 英尺"
+      },
+      "heightM": {
+        "value": 3.2,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "条目只写了老的 A、B 型车，照它推"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 125,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "条目写 80 英里（128.7 km/h），限速按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.34,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "每秒 3 英里每小时，换算。条目只写了老的 A、B 型车，照它推"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "老车能把起步加速度保持到 31 英里。条目只写了老的 A、B 型车，照它推"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.34,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "全常用制动每秒 3 英里每小时，换算。条目只写了老的 A、B 型车，照它推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动稍大"
+      }
+    },
+    "blue-d-e": {
+      "line": "blue",
+      "remark": "头尾是 D 型，中间是 E 型。老车 2024 年已经退下来",
+      "type": {
+        "value": "D/E",
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最短四节、最长十节，各条线平时开几节没有查到，按最长的算"
+      },
+      "lengthM": {
+        "value": 213.36,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 70 英尺（21.34 m），十节相加。网络条目写十节 710 英尺，那是老车"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "10.5 英尺"
+      },
+      "heightM": {
+        "value": 3.2,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "条目只写了老的 A、B 型车，照它推"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 125,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "条目写 80 英里（128.7 km/h），限速按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.34,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "每秒 3 英里每小时，换算。条目只写了老的 A、B 型车，照它推"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "老车能把起步加速度保持到 31 英里。条目只写了老的 A、B 型车，照它推"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.34,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "全常用制动每秒 3 英里每小时，换算。条目只写了老的 A、B 型车，照它推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动稍大"
+      }
+    }
+  },
+  "routes": {
+    "orange-richmond-to-berryessa-north-san-jos": "orange-d-e",
+    "orange-berryessa-north-san-jos-to-richmond": "orange-d-e",
+    "yellow-pittsburg-bay-point-to-san-francisco-international-airport": "yellow-d-e",
+    "yellow-san-francisco-international-airport-to-pittsburg-bay-point": "yellow-d-e",
+    "green-berryessa-north-san-jos-to-daly-city": "green-d-e",
+    "green-daly-city-to-berryessa-north-san-jos": "green-d-e",
+    "red-richmond-to-san-francisco-international-airport": "red-d-e",
+    "red-san-francisco-international-airport-to-richmond": "red-d-e",
+    "blue-dublin-pleasanton-to-daly-city": "blue-d-e",
+    "blue-daly-city-to-dublin-pleasanton": "blue-d-e"
+  },
+  "services": {}
+}

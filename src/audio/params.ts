@@ -1,6 +1,7 @@
 // 驾驶状态 → 声音参数。规则见 docs/02 第 12 节。全是算式，不碰 Web Audio，三站和全网共用。
 
 /** 声音要听的一刻。两种仿真各自换成这个样子再送来，不看画面 */
+export type Notice = 'held' | 'released' | 'blocked' | 'ahead'
 export interface SoundMoment {
   /** 仿真的钟，暂停时不走 */
   readonly timeS: number
@@ -17,6 +18,10 @@ export interface SoundMoment {
   /** 1 为全开 */
   readonly doorProgress: number
   readonly alarm: 'overspeed' | 'emergency' | null
+  /** 路上的事，换成别的一件时响一短声。三站任务没有 */
+  readonly notice?: Notice | null
+  /** 正在错车：几分、两车合起来多快。三站任务没有 */
+  readonly passing?: { readonly share: number; readonly closingMs: number } | null
   /** 到终点、越站、没在开车：什么都不响 */
   readonly isOver: boolean
 }
@@ -82,18 +87,20 @@ export function soundOf(now: SoundMoment, train: TrainSound = STEEL_TRAIN): Soun
   const { cover, room, away } = now, dry = 1 - clamp(away / 0.4)
   /** 长车同时压着轨道的轮子多 */
   const weight = Math.sqrt(train.cars / 8)
+  /** 错车时对面的风和轮轨声，越快越响，远看时一起变小 */
+  const gust = now.passing ? now.passing.share * clamp(now.passing.closingMs / 40) : 0
   return {
     motorLevel: live * force * (isBraking ? 0.16 : 0.2), motorHz, motorCutHz: isBraking ? 420 : 2600,
     inverterLevel: live * force * (isBraking ? 0.02 : 0.1), inverterHz: inverterHzOf(kmh, motorHz, train) * (isBraking ? 0.5 : 1),
     // 没有洞壁和站台挡回来，露天要轻一些
-    rollLevel: live * weight * mix(0.76, 1, Math.max(cover, room)) * (train.isTyred ? 0.5 : 0.9) * fast ** 1.2, rollHz: (train.isTyred ? 75 : 115) + (train.isTyred ? 6 : 10) * speed,
+    rollLevel: live * weight * mix(0.76, 1, Math.max(cover, room)) * (train.isTyred ? 0.5 : 0.9) * fast ** 1.2 + live * 0.3 * gust, rollHz: (train.isTyred ? 75 : 115) + (train.isTyred ? 6 : 10) * speed,
     beatHz: speed / train.carLengthM,
     bridgeLevel: live * weight * now.viaduct * (1 - cover) * 0.55 * fast,
     squealLevel: train.isTyred || speed <= SQUEAL.overMs || bend <= SQUEAL.overCurvature ? 0 : live * 0.09 * mix(0.25, 1, ramp(SQUEAL.overCurvature, SQUEAL.fullCurvature, bend)) * ramp(SQUEAL.overMs - 2, 16, speed),
     squealHz: 2200 + 800 * clamp(fast),
     frictionLevel: live * 0.5 * pressure * Math.min(1, speed / RUB_FADE_MS),
     // 站里留一点底噪，停着也不是真空；露天的风更轻、更亮
-    airLevel: live * (mix(0.1, 0.3, cover * (1 - 0.6 * room)) * fast ** 1.5 + 0.012 * room), airHz: mix(850, 380, cover * (1 - room)),
+    airLevel: live * (mix(0.1, 0.3, cover * (1 - 0.6 * room)) * fast ** 1.5 + 0.012 * room + 0.34 * gust), airHz: mix(850, 380, cover * (1 - room)) + 500 * gust,
     slideLevel: live * (now.door === 'opening' || (now.door === 'closing' && now.doorProgress < 1) ? 0.16 : 0),
     alarmLevel: live * (now.alarm === 'emergency' ? 0.16 : now.alarm === 'overspeed' && now.timeS * BEEP.perS % 1 < BEEP.share ? 0.13 : 0), alarmHz: now.alarm === 'emergency' ? 620 : 880,
     tunnelWet: 0.5 * cover * (1 - room) * dry, stationWet: room * mix(0.18, 0.6, cover) * dry,

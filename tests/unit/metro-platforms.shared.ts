@@ -6,10 +6,11 @@ import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { createTrackHeights } from '../../src/world/city-heights.ts'
 import { berthOf, createRoutePath, type ExteriorPath } from '../../src/world/exterior.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 // 看三维站台画在哪里：两个站台测试共用。
 export const network = JSON.parse(readFileSync(new URL('../../data/shanghai/network.json', import.meta.url), 'utf8')) as ShanghaiNetwork
-export const routes = createShanghaiRoutes(network), heights = createTrackHeights(network)
+export const routes = createShanghaiRoutes(network), heights = createTrackHeights(network, readRise('shanghai'))
 export const berthAt = (id: string) => berthOf(shapeOf(fleetOf(id)))
 /** 按资料给每一站的侧 */
 export const sided = (id: string): ExteriorPath => createRoutePath(routes.route(id), heights.along(id), berthAt(id), routes.route(id).info.stops.map(({ station }) => ({ side: doorOf(id, station).side })))

@@ -1,7 +1,7 @@
 import '../styles/metro-auto.css'
-import { aimOf, type AutoAim, type AutoAsk, type AutoPlan } from '../core/metro-auto.ts'
+import { aimOf, type AutoAim, type AutoAsk, type AutoLimit, type AutoPlan } from '../core/metro-auto.ts'
 import type { MetroRules, MetroSnapshot } from '../core/metro.ts'
-import { AUTO_PLAY, lineCabOf, shapeOfTrain, trainOf, trainsOf, wayOf, type Train } from '../line/metro-cabs.ts'
+import { AUTO_PLAY, autoLevelOf, lineCabOf, shapeOfTrain, trainOf, trainsOf, wayOf, type Train } from '../line/metro-cabs.ts'
 import type { TripPlan } from '../line/metro-drive.ts'
 import { rulesOf } from '../line/metro-fleet.ts'
 import { limitsOf, tripLimits } from '../line/metro-limits.ts'
@@ -47,6 +47,14 @@ export interface AutoMoment {
   /** 系统在开时说的话和该亮的键；玩家在开时为 null，照手动的提示 */
   readonly guide: { readonly line: string; readonly isAsking: boolean; readonly asks: AutoAsk | null } | null
 }
+export interface AutoHow {
+  /** 会变的限速，不给就一直是推定的那一份 */
+  readonly live?: (() => readonly AutoLimit[]) | undefined
+  /** 值守：总是系统开，车门由人看 */
+  readonly isDuty?: boolean
+  /** 按时刻表开时几步关门，见 AutoPlan */
+  readonly closeAtTick?: readonly number[]
+}
 export interface AutoDesk {
   trainOf(route: string): Train
   /** 画这条线的车和驾驶室要用的 */
@@ -55,7 +63,10 @@ export interface AutoDesk {
   /** 选线页照这条交路重写 */
   show(route: RouteGeometry): void
   /** 准备一趟。手动开时没有自动司机。逐段限速照这条交路的推定限速 */
-  begin(route: RouteGeometry, plan: TripPlan): AutoPilot | undefined
+  begin(route: RouteGeometry, plan: TripPlan, how?: AutoHow): AutoPilot | undefined
+  /** 现在选的开法和车。接着开上次那趟时照存的换回去 */
+  readonly isUsual: boolean
+  restore(isUsual: boolean, train: string): void
   /** 每画一次叫一次 */
   update(now: MetroSnapshot): AutoMoment
   /** 到终点时说明这一趟是谁开的。全是玩家自己开的为 null，照常算 */
@@ -73,6 +84,9 @@ export interface AutoDesk {
 /** 系统在开时，台面上该亮的只有要玩家按的门键 */
 export const readyFor = (ready: readonly DeskAction[], ask: AutoAsk | null): DeskAction[] =>
   ready.filter((action) => (ask === 'open' && (action === 'openLeft' || action === 'openRight')) || (ask === 'close' && action === 'close'))
+
+/** 这条线、这列车用哪一种驾驶台 */
+export const cabStyleFor = (line: string, { fleet }: Train): CabStyle | undefined => { const kind: CabStyleKind = lineCabOf(line).cab.value; return cabStyleOf(kind, fleet.type === 'C') }
 
 export function createAutoDesk({ root, page, window: view, nameOf, lineNameOf, onTrain, onUsual, isLive, bindings, say }: AutoDeskOptions): AutoDesk {
   let isUsual = false, train: string | null = null, shown: RouteGeometry | null = null, closeNow: (() => void) | null = null
@@ -130,17 +144,19 @@ export function createAutoDesk({ root, page, window: view, nameOf, lineNameOf, o
   return {
     trainOf: chosen,
     shapeOf: (route) => shapeOfTrain(chosen(route.id), route.info.line),
-    cabOf(route) { const kind: CabStyleKind = lineCabOf(route.info.line).cab.value; return cabStyleOf(kind, chosen(route.id).fleet.type === 'C') },
+    cabOf: (route) => cabStyleFor(route.info.line, chosen(route.id)),
     show(route) {
       shown = route
       basisPart.prefetch()
       redraw()
     },
-    begin(route, plan) {
+    get isUsual() { return isUsual },
+    restore(next, id) { isUsual = next; train = id; onUsual(next); redraw() },
+    begin(route, plan, { live, isDuty = false, closeAtTick } = {}) {
       closeCard()
-      const { fleet } = chosen(route.id), rules: MetroRules = rulesOf(fleet), level = lineCabOf(route.info.line).way.value
-      const auto: AutoPlan = { level, rules, play: AUTO_PLAY, stops: plan.stations.length, lengthM: fleet.lengthM, limits: tripLimits(limitsOf(route.id), plan, route.loop) }
-      const pilot = isUsual ? createAutoPilot(auto) : null
+      const { fleet } = chosen(route.id), rules: MetroRules = rulesOf(fleet), level = isDuty ? 'GoA3' : autoLevelOf(route.info.line)
+      const fixed = tripLimits(limitsOf(route.id), plan, route.loop), auto: AutoPlan = { level, rules, play: AUTO_PLAY, stops: plan.stations.length, lengthM: fleet.lengthM, get limits() { return live ? live() : fixed }, ...(closeAtTick && { closeAtTick }) }
+      const pilot = isUsual || isDuty ? createAutoPilot(auto) : null
       trip = { pilot, auto, plan, route, wasOn: pilot !== null }
       line.textContent = wayLine(route.info.line, fleet)
       return pilot ?? undefined

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { RIDES } from '../../src/line/metro-rides.ts'
+import { rides } from '../../src/line/metro-rides.ts'
 import { createCityMask } from '../../src/line/shanghai-mask.ts'
 import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import type { ShanghaiCity, ShanghaiCorridor, ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
@@ -11,6 +11,9 @@ import { carsNear, closestOn, createStreetPlan, pointOn, type Street } from '../
 import type { Block } from '../../src/world/city-blocks.ts'
 import { createTrackHeights } from '../../src/world/city-heights.ts'
 import { levelled, openTracks } from '../../src/world/city-viaducts.ts'
+import { readRise } from '../../tools/city-rise.ts'
+
+const RIDES = rides()
 
 // 沿途街道的走向：贴着轨道两侧、不压轨不下水不穿公园、上下行同一条；车流只沿车道走，时间不动车就不动。
 
@@ -84,7 +87,7 @@ test('车都在自己的车道里，同车道不追尾；时间不动车不动�
 })
 
 test('并排的两条轨道，谁的桥面也不盖住另一条的道床', () => {
-  const tracks = openTracks(network, createTrackHeights(network)), decks = levelled(tracks), CELL = 50, cells = new Map<string, { x: number; y: number; z: number; deckY: number; own: number }[]>()
+  const tracks = openTracks(network, createTrackHeights(network, readRise('shanghai'))), decks = levelled(tracks), CELL = 50, cells = new Map<string, { x: number; y: number; z: number; deckY: number; own: number }[]>()
   tracks.forEach((line, own) => line.forEach((p, i) => { const key = `${Math.floor(p.x / CELL)},${Math.floor(p.z / CELL)}`; cells.set(key, [...(cells.get(key) ?? []), { ...p, deckY: decks[own]?.[i]?.y ?? NaN, own }]) }))
   let pairs = 0
   // 桥面低轨面 0.72 m，近景的道床低 0.42 m：两条轨道高差要小于 0.3 m。差 2.5 m 以上是上下交叉，不算并排

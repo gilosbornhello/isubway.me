@@ -17,6 +17,8 @@ export interface Track extends Provenance {
   way: number; structure: Structure
   /** 原始叠放标签，只供核对 */
   layerTag: string | null
+  /** 只走这段轨道的一部分：从第几个折点到第几个，倒着写就是逆着地图的方向走。整段的不写 */
+  part?: [from: number, to: number]
   points: number[]
 }
 
@@ -29,12 +31,14 @@ export interface MetroStation {
   aliases: string[]
 }
 
-/** 快照没有停靠点、由站中心推定出来的停靠位置 */
+/** 快照没有停靠点、由站中心或旁边那一股的停靠点推定出来的停靠位置 */
 export interface PlacedStop extends Provenance {
-  /** 站中心在 OpenStreetMap 的编号；它不是停靠点 */
+  /** 站中心或旁边那一股停靠点在 OpenStreetMap 的编号；它不在这条轨道上 */
   centre: string
-  /** 站中心到轨道的距离 */
+  /** 它到轨道的距离 */
   offsetM: number
+  /** 位置没有定论，这条线先只能看。由工具标，不手写 */
+  unsettled?: true
 }
 export interface RouteStop {
   station: string
@@ -50,6 +54,26 @@ export interface RouteChecks {
   /** 同一站两个方向停靠点的最大距离 */
   oppositeStopMaxM: number
 }
+/** 大站车、直达车在几座站走的股道和站站停的车不同，另有一条中线。车站次序相同，里程各算各的 */
+export interface ThroughPath { services: ('express' | 'direct')[]; tracks: number[]; stops: RouteStop[]; lengthM: number }
+/** 停在线路关系没有画的那一股。登记在 berths.json，里程照这种走法的中线算 */
+export interface Berth extends Provenance {
+  id: string; route: string; station: string
+  /** main 是默认的中线，through 是大站车、直达车的 */
+  path: 'main' | 'through'
+  /** 侧向过岔的几段和限速，推定 */
+  turnouts: Provenance & { kmh: number; spans: [fromM: number, toM: number][] }
+  evidence: string[]; undoWhen: string
+}
+/** 换过股道的车站里，道岔之间的每一股。车停一股，另外几股也得看得见。只有中线，道岔和尖轨没有资料 */
+export interface StationTrack extends Provenance {
+  station: string; way: number; structure: Structure
+  /** 起止节点。折点下标见 part，一律照地图的方向 */
+  nodes: [from: number, to: number]; part: [from: number, to: number]
+  points: number[]
+  /** 哪些交路的中线走这一股。空的是没有交路走，股道照样在 */
+  usedBy: { route: string; path: 'main' | 'through' }[]
+}
 export interface MetroRoute {
   id: string; line: string; relation: number; name: Name
   loop: 'inner' | 'outer' | null
@@ -59,7 +83,14 @@ export interface MetroRoute {
   /** 环线不重复首站，回到起点的里程就是 lengthM */
   stops: RouteStop[]
   passes: RoutePass[]
+  /** 从多少米到多少米只有两头的点，真是直的还是地图没画，未知。画面按连线走，资料条不说是直线 */
+  unshaped?: [fromM: number, toM: number][]
+  /** 从多少米到多少米，地图把两个方向画在同一条轨道上，实际有两股。第二股在哪里不知道，不要拿这一股去推 */
+  drawnAsOne?: [fromM: number, toM: number][]
+  /** 本线只有对向停、这个方向开过不停或不经过的站 */
+  skips?: string[]
   lengthM: number
+  through?: ThroughPath
   checks: RouteChecks
 }
 
@@ -89,11 +120,12 @@ export const UNKNOWN_FIELDS = [
   'doorSide', 'platformType', 'platformLengthM', 'depthM', 'elevationM', 'gradient', 'speedLimitKmh', 'signalling', 'vehicle', 'timetable', 'inStationTransfer',
 ] as const
 
-export interface ShanghaiNetwork extends PackHead {
-  schema: 'itrain.shanghai-network/1'
-  /** 首版的 19 条线 */
+/** 一座城的线网，各城相同 */
+export interface MetroNetwork extends PackHead {
+  schema: 'itrain.shanghai-network/1' | 'itrain.city-network/1'
+  /** 能开、能看的线。上海是首版的 19 条 */
   lines: MetroLine[]
-  /** 单列，不计入 19 条 */
+  /** 单列，不计入上面的条数 */
   separateLines: MetroLine[]
   stations: MetroStation[]
   routes: MetroRoute[]
@@ -104,6 +136,10 @@ export interface ShanghaiNetwork extends PackHead {
   corrections: Correction[]
   /** 停靠站更正 */
   amendments: Amendment[]
+  /** 换了股道的停靠。没有登记的城市不写 */
+  berths?: Berth[]
+  /** 换过股道的车站里的全部股道。画本线和对向以外的几股用 */
+  stationTracks?: StationTrack[]
   findings: Finding[]
   /** 对全部交路都成立的缺项。有它们在，交路只能漫游，不能当完整驾驶 */
   unknowns: Record<(typeof UNKNOWN_FIELDS)[number], Sourced<null>>
@@ -113,8 +149,15 @@ export interface ShanghaiNetwork extends PackHead {
    * pairs 为 [驾驶里程, 交路里程]，取自同一批地图折点，站对站。
    * 驾驶线形是另行拟合的：maxLateralM 为它离地图线的最大横向距离，maxAlongM 为同一里程沿线方向的最大错位。
    */
-  sampleLink: { route: string; pack: string; pairs: [lineM: number, routeM: number][]; maxLateralM: number; maxAlongM: number }
+  sampleLink?: { route: string; pack: string; pairs: [lineM: number, routeM: number][]; maxLateralM: number; maxAlongM: number }
 }
+/** 三站样板只在上海，对照表一定有 */
+export interface ShanghaiNetwork extends MetroNetwork {
+  schema: 'itrain.shanghai-network/1'
+  sampleLink: NonNullable<MetroNetwork['sampleLink']>
+}
+
+export const hasSampleLink = (network: MetroNetwork): network is ShanghaiNetwork => network.sampleLink !== undefined
 
 /** 折线，点为厘米整数，packLine 压缩；用 shanghai-city.ts 的 pathPoints 展开成三维坐标 */
 export interface River {

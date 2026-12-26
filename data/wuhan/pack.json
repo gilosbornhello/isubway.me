@@ -1,0 +1,4415 @@
+{
+  "schema": "itrain.city-pack/1",
+  "id": "wuhan",
+  "version": "0.1.0",
+  "status": "draft",
+  "name": {
+    "zh": "武汉",
+    "en": "Wuhan"
+  },
+  "timeZone": "Asia/Shanghai",
+  "origin": {
+    "lat": 30.58,
+    "lon": 114.3,
+    "metresPerDegree": {
+      "lat": 110862.3,
+      "lon": 95920.2
+    }
+  },
+  "roadSide": {
+    "value": "right",
+    "level": "inferred",
+    "source": "design",
+    "note": "中国大陆道路靠右行车，是常识，没有另找条文"
+  },
+  "sources": {
+    "bili-wh": {
+      "title": "武汉城轨所有线路列车对应期数和牵引",
+      "publisher": "更高级的GoAx，哔哩哔哩",
+      "url": "https://www.bilibili.com/opus/780745486042660932",
+      "date": "2026-11-03",
+      "accessed": "2026-12-25",
+      "scope": "爱好者整理的各线信号和自动化等级，只当线索",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "casco-12": {
+      "title": "卡斯柯中标武汉12号线",
+      "publisher": "卡斯柯信号有限公司",
+      "url": "https://www.casco.com.cn/news/detail.aspx?id=4341",
+      "date": "2023-09-04",
+      "accessed": "2026-12-25",
+      "scope": "12 号线信号系统由卡斯柯供货，全自动运行，等级 GoA4。没有写型号",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "casco-888": {
+      "title": "Urbalis 888—GoA4级全自动运行系统",
+      "publisher": "卡斯柯信号有限公司",
+      "url": "https://www.casco.com.cn/products/details_urbalis888.aspx",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "产品页的线路清单里有武汉 12 号线",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "cj-goa": {
+      "title": "武汉地铁5号线将取消驾驶室 真正实现全自动运行",
+      "publisher": "长江日报，荆楚网转载",
+      "url": "http://wh.cnhubei.com/yw/201708/t3878150.shtml",
+      "date": "2017-08-04",
+      "accessed": "2026-12-25",
+      "scope": "武汉地铁集团说已运营线路都是 GoA3，年底开的 8 号线也是 GoA3，阳逻线介于 GoA3 与 GoA4 之间；文中解释 GoA3 是列车自动运行、车上有列车员",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "gb-50157": {
+      "title": "GB 50157-2013《地铁设计规范》第 1.0.13、3.3.1 条",
+      "publisher": "条文转载页，非正式出版物",
+      "url": "https://www.gb-gbt.com/PDF/Chinese.aspx/GB50157-2013",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "全国通用的设计规定：标准轨距、双线、右侧行车。不是对这条线的确认",
+      "licence": "标准文本，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "osm-tags": {
+      "title": "OpenStreetMap 轨道和线路关系的标签",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "线路关系里写的线号、颜色、起讫",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wh-5": {
+      "title": "确定了！这3条地铁年内开通",
+      "publisher": "武汉市城乡建设局",
+      "url": "https://www.wuhan.gov.cn/zwgk/xxgk/zdjsxm/ssqk/202111/t20211109_1829762.shtml",
+      "date": "2021-11-09",
+      "accessed": "2026-12-25",
+      "scope": "5 号线全自动运行，等级 GoA4，列车没有传统的驾驶室。原页没有打开，取自网站自己的搜索页",
+      "licence": "政府网站，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wh-5en": {
+      "title": "武汉轨道交通5号线（日文维基百科条目，Weblio 转载）",
+      "publisher": "Weblio",
+      "url": "https://www.weblio.jp/content/%E6%AD%A6%E6%BC%A2%E8%BB%8C%E9%81%93%E4%BA%A4%E9%80%9A5%E5%8F%B7%E7%B7%9A",
+      "date": "2026-07-13",
+      "accessed": "2026-12-25",
+      "scope": "5 号线站表写武汉站东广场的英文名是 East Square of Wuhan Railway Station",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wh-12d": {
+      "title": "12号线全线开通运营首日，市民体验从汉口4分钟直达青山",
+      "publisher": "武汉市人民政府网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202610/t20261030_2870666.shtml",
+      "date": "2026-10-30",
+      "accessed": "2026-12-25",
+      "scope": "内环顺时针，外环逆时针，跑一圈约 96 分钟。原页没有打开，取自网站自己的搜索页",
+      "licence": "政府网站，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wh-12l": {
+      "title": "武汉地铁12号线全线贯通运营",
+      "publisher": "湖北省发展和改革委员会",
+      "url": "https://fgw.hubei.gov.cn/fbjd/xxgkml/jgzn/nsjg/tlb/gzdt/202610/t20261030_6045898.shtml",
+      "date": "2026-10-30",
+      "accessed": "2026-12-25",
+      "scope": "12 号线全长 59.9 公里、37 座站；阳逻线和 12 号线连接线贯通",
+      "licence": "政府网站，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-1": {
+      "title": "武汉地铁1号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115053",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-1-stations": {
+      "title": "Template:武汉地铁车站列表/1：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316086",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2": {
+      "title": "武汉地铁2号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115071",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2-stations": {
+      "title": "Template:武汉地铁车站列表/2：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316911",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3": {
+      "title": "武汉地铁3号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115079",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3-stations": {
+      "title": "Template:武汉地铁车站列表/3：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316100",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4": {
+      "title": "武汉地铁4号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115092",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4-stations": {
+      "title": "Template:武汉地铁车站列表/4：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316125",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5": {
+      "title": "武汉地铁5号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115106",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5-stations": {
+      "title": "Template:武汉地铁车站列表/5：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316138",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6": {
+      "title": "武汉地铁6号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96155879",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6-stations": {
+      "title": "Template:武汉地铁车站列表/6：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316145",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-7": {
+      "title": "武汉地铁7号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96155878",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-7-stations": {
+      "title": "Template:武汉地铁车站列表/7：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95942509",
+      "date": "2026-12-01",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8": {
+      "title": "武汉地铁8号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96155875",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8-stations": {
+      "title": "Template:武汉地铁车站列表/8：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316155",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-11": {
+      "title": "武汉地铁11号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96114998",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-11-stations": {
+      "title": "Template:武汉地铁车站列表/11：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93940535",
+      "date": "2026-08-18",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-12": {
+      "title": "武汉地铁12号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115024",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-12-stations": {
+      "title": "Template:武汉地铁车站列表/12：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316893",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-16": {
+      "title": "武汉地铁16号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93507536",
+      "date": "2026-07-16",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-16-stations": {
+      "title": "Template:武汉地铁车站列表/16：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92788107",
+      "date": "2026-05-25",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-19": {
+      "title": "武汉地铁19号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115043",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-19-stations": {
+      "title": "Template:武汉地铁车站列表/19：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94839847",
+      "date": "2026-10-08",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-21": {
+      "title": "武汉地铁21号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95942325",
+      "date": "2026-12-01",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-21-stations": {
+      "title": "Template:武汉地铁车站列表/21：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95942318",
+      "date": "2026-12-01",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-city": {
+      "title": "武汉地铁",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96116110",
+      "date": "2026-12-16",
+      "accessed": "2026-12-25",
+      "scope": "总表里各线的里程、编组和最高速度，以及车辆一节和车辆配属表。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-stations": {
+      "title": "中文维基百科：武汉地铁各车站条目，一站一页",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/wiki/Category:%E6%AD%A6%E6%B1%89%E5%9C%B0%E9%93%81%E8%BD%A6%E7%AB%99",
+      "date": "每条的 page 里有修订号",
+      "accessed": "2026-12-25",
+      "scope": "车站条目里的站台图、站台说明、英文站名和开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "extract": {
+    "title": "OpenStreetMap 全球文件 261221，只按编号取了武汉这几条线的关系、轨道、站台和点，拼成一个小文件",
+    "url": "https://osm-planet-us-west-2.s3.us-west-2.amazonaws.com/planet/pbf/2026/planet-261221.osm.pbf",
+    "file": "wuhan-261221.osm.pbf",
+    "bytes": 93182,
+    "sha256": "c5a0aca5aa6577586999307a30db618ed38ac32afd0f414efb71a742800ed619",
+    "dataUntil": "2026-12-21T01:00:04Z",
+    "accessed": "2026-12-25",
+    "licence": "ODbL 1.0，© OpenStreetMap contributors",
+    "level": "public",
+    "relations": [
+      8309086,
+      444615,
+      5454751,
+      9592189,
+      6768161,
+      9588291,
+      5454752,
+      9633081,
+      13647960,
+      13647961,
+      6768163,
+      9617429,
+      6768164,
+      9617426,
+      6768162,
+      7964883,
+      7683819,
+      9633133,
+      20622642,
+      20629061,
+      13648362,
+      13648361,
+      16890960,
+      16890959,
+      9765655,
+      9765659
+    ]
+  },
+  "curve": {
+    "cantMm": {
+      "value": 120,
+      "level": "public",
+      "source": "gb-50157",
+      "hand": "second",
+      "note": "只见条文转载"
+    },
+    "deficiencyMm": {
+      "value": 61,
+      "level": "public",
+      "source": "gb-50157",
+      "hand": "second",
+      "note": "只见条文转载"
+    },
+    "factor": {
+      "value": 11.8,
+      "level": "public",
+      "source": "bj-995",
+      "hand": "first",
+      "note": "标准轨距，两条钢轨中心相距按 1500 mm"
+    },
+    "sources": {
+      "bj-995": {
+        "title": "北京市地方标准 DB11/T 995-2025《城市轨道交通工程设计标准》第 4.3 节条文说明：曲线限速 V = ((h + h0)·R / 11.8)^½ = 3.9·R^½，h = 120 mm，h0 = 61 mm",
+        "publisher": "北京市规划和自然资源委员会",
+        "url": "https://ghzrzyw.beijing.gov.cn/biaozhunguanli/bz/szjgdjt/202002/P020250807363674527804.pdf",
+        "date": "2025-06-25",
+        "accessed": "2026-12-24",
+        "scope": "北京的标准，写的是设计时怎样由半径算限速，不是上海任何一段的限速。车速超过 100 km/h 的线它允许超高 150 mm，这里没有采用",
+        "licence": "标准文本，没有写开放许可，只引用公式",
+        "level": "public",
+        "reuse": "facts"
+      },
+      "gb-50157": {
+        "title": "GB 50157-2013《地铁设计规范》第 7.2.3 条：最大超高 120 mm，未被平衡超高不宜大于 61 mm",
+        "publisher": "条文转载页，非正式出版物",
+        "url": "https://m.tpy119.com/30-0-1974-1.html",
+        "date": "网页未注明",
+        "accessed": "2026-12-24",
+        "scope": "全国通用的设计上限，只见转载，待核正式文本。实际每条弯道设了多少超高未知",
+        "licence": "标准文本，没有写开放许可，只引用数值",
+        "level": "public",
+        "reuse": "facts"
+      }
+    }
+  },
+  "corrections": [
+    {
+      "element": "node/5216469238",
+      "tag": "name:en",
+      "from": "Qiaokou",
+      "value": "Qiaokou Road",
+      "source": "wiki-1-stations",
+      "note": "地图少写了 Road，按条目补"
+    },
+    {
+      "element": "relation/8309086",
+      "tag": "from",
+      "from": null,
+      "value": "径河",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "relation/8309086",
+      "tag": "to",
+      "from": null,
+      "value": "汉口北",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "node/6494736574",
+      "tag": "name:en",
+      "from": "Qiaokou",
+      "value": "Qiaokou Road",
+      "source": "wiki-1-stations",
+      "note": "地图少写了 Road，按条目补"
+    },
+    {
+      "element": "relation/444615",
+      "tag": "from",
+      "from": null,
+      "value": "汉口北",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "relation/444615",
+      "tag": "to",
+      "from": null,
+      "value": "径河",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "node/5165635629",
+      "tag": "name",
+      "from": "航空總部",
+      "value": "航空总部",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/11128937973",
+      "tag": "name",
+      "from": "宋家崗",
+      "value": "宋家岗",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/5216576666",
+      "tag": "name",
+      "from": "宏图大道站",
+      "value": "宏图大道",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/11313894964",
+      "tag": "name",
+      "from": "王家墩东站",
+      "value": "王家墩东",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/11313894962",
+      "tag": "name",
+      "from": "青年路站",
+      "value": "青年路",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/11313894960",
+      "tag": "name",
+      "from": "中山公园站",
+      "value": "中山公园",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/11313894959",
+      "tag": "name",
+      "from": "循礼门站",
+      "value": "循礼门",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/8059820630",
+      "tag": "name",
+      "from": "中南路站",
+      "value": "中南路",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/8059820630",
+      "tag": "name:zh",
+      "from": "中南路站",
+      "value": "中南路",
+      "source": "wiki-2-stations",
+      "note": "和站表写法不同，按站表"
+    },
+    {
+      "element": "node/2398956491",
+      "tag": "name",
+      "from": "广埠屯站",
+      "value": "广埠屯",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/2398956491",
+      "tag": "name:zh",
+      "from": "广埠屯站",
+      "value": "广埠屯",
+      "source": "wiki-2-stations",
+      "note": "和站表写法不同，按站表"
+    },
+    {
+      "element": "relation/5454751",
+      "tag": "from",
+      "from": null,
+      "value": "天河机场",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "relation/5454751",
+      "tag": "to",
+      "from": null,
+      "value": "佛祖岭",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "node/11313894953",
+      "tag": "name",
+      "from": "广埠屯站",
+      "value": "广埠屯",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/11313894953",
+      "tag": "name:zh",
+      "from": "广埠屯站",
+      "value": "广埠屯",
+      "source": "wiki-2-stations",
+      "note": "和站表写法不同，按站表"
+    },
+    {
+      "element": "node/1406768660",
+      "tag": "name",
+      "from": "中南路站",
+      "value": "中南路",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/1406768660",
+      "tag": "name:zh",
+      "from": "中南路站",
+      "value": "中南路",
+      "source": "wiki-2-stations",
+      "note": "和站表写法不同，按站表"
+    },
+    {
+      "element": "node/5216469235",
+      "tag": "name",
+      "from": "循礼门站",
+      "value": "循礼门",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/1887922177",
+      "tag": "name",
+      "from": "中山公园站",
+      "value": "中山公园",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/1880385820",
+      "tag": "name",
+      "from": "青年路站",
+      "value": "青年路",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/1880385681",
+      "tag": "name",
+      "from": "王家墩东站",
+      "value": "王家墩东",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/9315764366",
+      "tag": "name",
+      "from": "宏图大道站",
+      "value": "宏图大道",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/4054079313",
+      "tag": "name",
+      "from": "宋家崗",
+      "value": "宋家岗",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/8340409987",
+      "tag": "name",
+      "from": "航空總部",
+      "value": "航空总部",
+      "source": "wiki-2-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/9592189",
+      "tag": "from",
+      "from": null,
+      "value": "佛祖岭",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "relation/9592189",
+      "tag": "to",
+      "from": null,
+      "value": "天河机场",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "node/11323032589",
+      "tag": "name",
+      "from": "龍陽村",
+      "value": "龙阳村",
+      "source": "wiki-3-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/10293195973",
+      "tag": "name",
+      "from": "宗关站",
+      "value": "宗关",
+      "source": "wiki-3-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/10292740263",
+      "tag": "name",
+      "from": "雲飛路",
+      "value": "云飞路",
+      "source": "wiki-3-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/10281965626",
+      "tag": "name",
+      "from": "惠濟二路",
+      "value": "惠济二路",
+      "source": "wiki-3-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/11375962796",
+      "tag": "name",
+      "from": "羅家莊",
+      "value": "罗家庄",
+      "source": "wiki-3-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/6217855644",
+      "tag": "name",
+      "from": "宏图大道站",
+      "value": "宏图大道",
+      "source": "wiki-3-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/6768161",
+      "tag": "to",
+      "from": "宏图大道站",
+      "value": "宏图大道",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "node/5935564074",
+      "tag": "name",
+      "from": "宏图大道站",
+      "value": "宏图大道",
+      "source": "wiki-3-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/11375962797",
+      "tag": "name",
+      "from": "羅家莊",
+      "value": "罗家庄",
+      "source": "wiki-3-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/11375962795",
+      "tag": "name",
+      "from": "惠濟二路",
+      "value": "惠济二路",
+      "source": "wiki-3-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/11375962792",
+      "tag": "name",
+      "from": "雲飛路",
+      "value": "云飞路",
+      "source": "wiki-3-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/5165701913",
+      "tag": "name",
+      "from": "宗关站",
+      "value": "宗关",
+      "source": "wiki-3-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/11375962784",
+      "tag": "name",
+      "from": "龍陽村",
+      "value": "龙阳村",
+      "source": "wiki-3-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/9588291",
+      "tag": "from",
+      "from": "宏图大道站",
+      "value": "宏图大道",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "node/3541570165",
+      "tag": "name",
+      "from": "孟家铺站",
+      "value": "孟家铺",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/5227950201",
+      "tag": "name",
+      "from": "永安堂站",
+      "value": "永安堂",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/1460811753",
+      "tag": "name",
+      "from": "玉龙路站",
+      "value": "玉龙路",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/1460811726",
+      "tag": "name",
+      "from": "十里铺站",
+      "value": "十里铺",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/5227950213",
+      "tag": "name",
+      "from": "七里庙站",
+      "value": "七里庙",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/5227950218",
+      "tag": "name",
+      "from": "五里墩站",
+      "value": "五里墩",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/5227950227",
+      "tag": "name",
+      "from": "钟家村站",
+      "value": "钟家村",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/3279442517",
+      "tag": "name",
+      "from": "拦江路站",
+      "value": "拦江路",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/3279442506",
+      "tag": "name",
+      "from": "首义路站",
+      "value": "首义路",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/8059820629",
+      "tag": "name",
+      "from": "中南路站E出口",
+      "value": "中南路",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/8059820629",
+      "tag": "name:zh",
+      "from": "中南路站E出口",
+      "value": "中南路",
+      "source": "wiki-4-stations",
+      "note": "和站表写法不同，按站表"
+    },
+    {
+      "element": "node/2398956481",
+      "tag": "name",
+      "from": "中南路站",
+      "value": "中南路",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/2398956481",
+      "tag": "name:zh",
+      "from": "中南路站",
+      "value": "中南路",
+      "source": "wiki-4-stations",
+      "note": "和站表写法不同，按站表"
+    },
+    {
+      "element": "node/9721974337",
+      "tag": "name",
+      "from": "首义路站",
+      "value": "首义路",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/9721974318",
+      "tag": "name",
+      "from": "拦江路站",
+      "value": "拦江路",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/9721957710",
+      "tag": "name",
+      "from": "钟家村站",
+      "value": "钟家村",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/9721957687",
+      "tag": "name",
+      "from": "五里墩站",
+      "value": "五里墩",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/9721957682",
+      "tag": "name",
+      "from": "七里庙站",
+      "value": "七里庙",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/9721957679",
+      "tag": "name",
+      "from": "十里铺站",
+      "value": "十里铺",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/9721957674",
+      "tag": "name",
+      "from": "玉龙路站",
+      "value": "玉龙路",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/9169118428",
+      "tag": "name",
+      "from": "永安堂站",
+      "value": "永安堂",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/5227950176",
+      "tag": "name",
+      "from": "孟家铺站",
+      "value": "孟家铺",
+      "source": "wiki-4-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/9394704088",
+      "tag": "name:en",
+      "from": null,
+      "value": "Baisha 6th Road",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9394704086",
+      "tag": "name:en",
+      "from": null,
+      "value": "Zhangjiawan",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9397102176",
+      "tag": "name:en",
+      "from": null,
+      "value": "Fenghuocun",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9397102145",
+      "tag": "name:en",
+      "from": null,
+      "value": "Bapu Street",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9397102193",
+      "tag": "name:en",
+      "from": null,
+      "value": "Pengliuyang",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9397128718",
+      "tag": "name:en",
+      "from": null,
+      "value": "Simenkou & Yellow Crane Tower",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9397102202",
+      "tag": "name:en",
+      "from": null,
+      "value": "Tanhualin & Wushengmen",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9397102160",
+      "tag": "name:en",
+      "from": null,
+      "value": "Sancenglou",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9397102161",
+      "tag": "name:en",
+      "from": null,
+      "value": "Sanjiao Road",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9397102215",
+      "tag": "name:en",
+      "from": null,
+      "value": "Yangyuan & Tiesiyuan",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9397102216",
+      "tag": "name:en",
+      "from": null,
+      "value": "Yujiatou",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9394698848",
+      "tag": "name:en",
+      "from": null,
+      "value": "Jianshe 2nd Road",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9394698840",
+      "tag": "name:en",
+      "from": null,
+      "value": "Heping Park",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9394698858",
+      "tag": "name:en",
+      "from": null,
+      "value": "Honggangcheng",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9392495342",
+      "tag": "name:en",
+      "from": null,
+      "value": "Qingyiju",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9392495360",
+      "tag": "name:en",
+      "from": null,
+      "value": "Gongrencun",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9392495328",
+      "tag": "name:en",
+      "from": null,
+      "value": "Wugang",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9392495341",
+      "tag": "name:en",
+      "from": null,
+      "value": "Changqian",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9392495366",
+      "tag": "name:en",
+      "from": "Wuhan Railway Station",
+      "value": "East Square of Wuhan Railway Station",
+      "source": "wh-5en",
+      "note": "地图写成和 4 号线武汉火车站一样的英文名，那是两座站，按 5 号线站表"
+    },
+    {
+      "element": "node/5937631138",
+      "tag": "name:en",
+      "from": "Wuhan Railway Station",
+      "value": "East Square of Wuhan Railway Station",
+      "source": "wh-5en",
+      "note": "地图写成和 4 号线武汉火车站一样的英文名，那是两座站，按 5 号线站表"
+    },
+    {
+      "element": "node/5937631154",
+      "tag": "name:en",
+      "from": null,
+      "value": "Changqian",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/5937631167",
+      "tag": "name:en",
+      "from": null,
+      "value": "Wugang",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/5937631177",
+      "tag": "name:en",
+      "from": null,
+      "value": "Gongrencun",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/5937634489",
+      "tag": "name:en",
+      "from": null,
+      "value": "Qingyiju",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/5937634498",
+      "tag": "name:en",
+      "from": null,
+      "value": "Honggangcheng",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9394698849",
+      "tag": "name:en",
+      "from": null,
+      "value": "Heping Park",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9394698833",
+      "tag": "name:en",
+      "from": null,
+      "value": "Jianshe 2nd Road",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/5937634516",
+      "tag": "name:en",
+      "from": null,
+      "value": "Yujiatou",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/5937634520",
+      "tag": "name:en",
+      "from": null,
+      "value": "Yangyuan & Tiesiyuan",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/5937634527",
+      "tag": "name:en",
+      "from": null,
+      "value": "Sanjiao Road",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/5937634533",
+      "tag": "name:en",
+      "from": null,
+      "value": "Sancenglou",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/5937634541",
+      "tag": "name:en",
+      "from": null,
+      "value": "Tanhualin & Wushengmen",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/5937634548",
+      "tag": "name:en",
+      "from": null,
+      "value": "Simenkou & Yellow Crane Tower",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/5937634556",
+      "tag": "name:en",
+      "from": null,
+      "value": "Pengliuyang",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/5937634564",
+      "tag": "name:en",
+      "from": null,
+      "value": "Bapu Street",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/5937634568",
+      "tag": "name:en",
+      "from": null,
+      "value": "Fenghuocun",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9394704087",
+      "tag": "name:en",
+      "from": null,
+      "value": "Zhangjiawan",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9394704085",
+      "tag": "name:en",
+      "from": null,
+      "value": "Baisha 6th Road",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/6604944709",
+      "tag": "name",
+      "from": "钟家村站",
+      "value": "钟家村",
+      "source": "wiki-6-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/6604944709",
+      "tag": "name:zh",
+      "from": "钟家村站",
+      "value": "钟家村",
+      "source": "wiki-6-stations",
+      "note": "和站表写法不同，按站表"
+    },
+    {
+      "element": "node/9401906200",
+      "tag": "name",
+      "from": "钟家村站",
+      "value": "钟家村",
+      "source": "wiki-6-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/9401906200",
+      "tag": "name:zh",
+      "from": "钟家村站",
+      "value": "钟家村",
+      "source": "wiki-6-stations",
+      "note": "和站表写法不同，按站表"
+    },
+    {
+      "element": "node/12219912214",
+      "tag": "name:en",
+      "from": null,
+      "value": "Huangpi Square",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/12219912216",
+      "tag": "name:en",
+      "from": null,
+      "value": "Baitai Road",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/12219912217",
+      "tag": "name:en",
+      "from": null,
+      "value": "Qingzicun (Rail Transit Industry Innovation Base)",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/9559866485",
+      "tag": "name",
+      "from": "王家墩东站",
+      "value": "王家墩东",
+      "source": "wiki-7-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/9559866485",
+      "tag": "name:zh",
+      "from": "王家墩东站",
+      "value": "王家墩东",
+      "source": "wiki-7-stations",
+      "note": "和站表写法不同，按站表"
+    },
+    {
+      "element": "node/10293307180",
+      "tag": "name",
+      "from": "王家墩东站",
+      "value": "王家墩东",
+      "source": "wiki-7-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/12219912219",
+      "tag": "name:en",
+      "from": null,
+      "value": "Qingzicun (Rail Transit Industry Innovation Base)",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/12219912218",
+      "tag": "name:en",
+      "from": null,
+      "value": "Baitai Road",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/12219912215",
+      "tag": "name:en",
+      "from": null,
+      "value": "Huangpi Square",
+      "source": "zh-stations",
+      "note": "地图漏写英文名，按车站条目补"
+    },
+    {
+      "element": "node/14344291638",
+      "tag": "name",
+      "from": "十里铺站",
+      "value": "十里铺",
+      "source": "wiki-12-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/20622642",
+      "tag": "name",
+      "from": "武汉地铁12号线",
+      "value": "武汉地铁12号线外环",
+      "source": "wh-12d",
+      "note": "地图两条关系同名，英文名里用箭头分方向。公开写内环顺时针，外环逆时针"
+    },
+    {
+      "element": "relation/20622642",
+      "tag": "stops:order",
+      "from": null,
+      "value": "track",
+      "source": "osm-tags",
+      "note": "地图列了全部 37 座站，只是末尾没有把头一站再写一遍；轨道首尾相接，按轨道的先后排"
+    },
+    {
+      "element": "node/14344291639",
+      "tag": "name",
+      "from": "十里铺站",
+      "value": "十里铺",
+      "source": "wiki-12-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/20629061",
+      "tag": "name",
+      "from": "武汉地铁12号线",
+      "value": "武汉地铁12号线内环",
+      "source": "wh-12d",
+      "note": "地图两条关系同名，英文名里用箭头分方向。公开写内环顺时针，外环逆时针"
+    },
+    {
+      "element": "relation/20629061",
+      "tag": "stops:order",
+      "from": null,
+      "value": "track",
+      "source": "osm-tags",
+      "note": "地图列了全部 37 座站，只是末尾没有把头一站再写一遍；轨道首尾相接，按轨道的先后排"
+    },
+    {
+      "element": "node/10296591906",
+      "tag": "name",
+      "from": "紗帽",
+      "value": "纱帽",
+      "source": "wiki-16-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/10296591908",
+      "tag": "name",
+      "from": "通航機場",
+      "value": "通航机场",
+      "source": "wiki-16-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/13648362",
+      "tag": "to",
+      "from": "通航機場",
+      "value": "通航机场",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "node/10296591907",
+      "tag": "name",
+      "from": "通航機場",
+      "value": "通航机场",
+      "source": "wiki-16-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "node/10254828438",
+      "tag": "name",
+      "from": "紗帽",
+      "value": "纱帽",
+      "source": "wiki-16-stations",
+      "note": "站名写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/13648361",
+      "tag": "from",
+      "from": "通航機場",
+      "value": "通航机场",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "node/11462208673",
+      "tag": "name:en",
+      "from": "West Square of Wuhan Railway Station",
+      "value": "Guanggu 5th Road",
+      "source": "osm-tags",
+      "note": "弯撇号换成直的，或同一座站几处写法不同，统一成一种"
+    },
+    {
+      "element": "relation/16890960",
+      "tag": "name",
+      "from": "武汉地铁19号线: 新月溪公园 → 武汉站西广场",
+      "value": "武汉地铁19号线: 武汉站西广场 → 新月溪公园",
+      "source": "osm-tags",
+      "note": "地图上这条线两条关系的名字写反了，和自己的停靠点次序相反，按停靠点"
+    },
+    {
+      "element": "node/11462208672",
+      "tag": "name:en",
+      "from": "West Square of Wuhan Railway Station",
+      "value": "Guanggu 5th Road",
+      "source": "osm-tags",
+      "note": "弯撇号换成直的，或同一座站几处写法不同，统一成一种"
+    },
+    {
+      "element": "relation/16890959",
+      "tag": "name",
+      "from": "武汉地铁19号线: 武汉站西广场 → 新月溪公园",
+      "value": "武汉地铁19号线: 新月溪公园 → 武汉站西广场",
+      "source": "osm-tags",
+      "note": "地图上这条线两条关系的名字写反了，和自己的停靠点次序相反，按停靠点"
+    },
+    {
+      "element": "node/11328812431",
+      "tag": "name:en",
+      "from": "Yangluo Develoment Zone",
+      "value": "Yangluo Development Zone",
+      "source": "zh-stations",
+      "note": "地图拼错，写成 Develoment，按标准拼写"
+    },
+    {
+      "element": "node/5305315527",
+      "tag": "name:en",
+      "from": "Yangluo Develoment Zone",
+      "value": "Yangluo Development Zone",
+      "source": "zh-stations",
+      "note": "地图拼错，写成 Develoment，按标准拼写"
+    }
+  ],
+  "transfers": [
+    {
+      "name": "码头潭公园",
+      "opened": {
+        "1": "2017-12-26",
+        "6": "2021-12-26"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=93514522"
+    },
+    {
+      "name": "宗关",
+      "opened": {
+        "1": "2004-07-28",
+        "3": "2015-12-28"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512454"
+    },
+    {
+      "name": "循礼门",
+      "opened": {
+        "1": "2004-07-28",
+        "2": "2012-12-28"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=93477432"
+    },
+    {
+      "name": "大智路",
+      "opened": {
+        "1": "2004-07-28",
+        "6": "2016-12-28"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512550"
+    },
+    {
+      "name": "三阳路",
+      "opened": {
+        "1": "2004-07-28",
+        "7": "2018-10-01"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=93477083"
+    },
+    {
+      "name": "黄浦路",
+      "opened": {
+        "1": "2004-07-28",
+        "8": "2017-12-26"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512513"
+    },
+    {
+      "name": "丹水池",
+      "opened": {
+        "1": "2010-07-29",
+        "12": "2026-10-29"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=95318071"
+    },
+    {
+      "name": "新荣",
+      "opened": {
+        "1": "2010-07-29",
+        "21": "2017-12-26"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=95787928"
+    },
+    {
+      "name": "巨龙大道",
+      "opened": {
+        "2": "2016-12-28",
+        "7": "2022-12-30"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512748"
+    },
+    {
+      "name": "宏图大道",
+      "opened": {
+        "2": "2016-12-28",
+        "3": "2015-12-28",
+        "8": "2017-12-26"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92533847"
+    },
+    {
+      "name": "常青花园",
+      "opened": {
+        "2": "2012-12-28",
+        "6": "2016-12-28"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=93514743"
+    },
+    {
+      "name": "范湖",
+      "opened": {
+        "2": "2012-12-28",
+        "3": "2015-12-28"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512503"
+    },
+    {
+      "name": "王家墩东",
+      "opened": {
+        "2": "2012-12-28",
+        "7": "2018-10-01"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=94769314"
+    },
+    {
+      "name": "江汉路",
+      "opened": {
+        "2": "2012-12-28",
+        "6": "2016-12-28"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512495"
+    },
+    {
+      "name": "积玉桥",
+      "opened": {
+        "2": "2012-12-28",
+        "5": "2021-12-26"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512493"
+    },
+    {
+      "name": "螃蟹岬",
+      "opened": {
+        "2": "2012-12-28",
+        "7": "2018-10-01"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512488"
+    },
+    {
+      "name": "洪山广场",
+      "opened": {
+        "2": "2012-12-28",
+        "4": "2013-12-28"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512486"
+    },
+    {
+      "name": "中南路",
+      "opened": {
+        "2": "2012-12-28",
+        "4": "2013-12-28"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512484"
+    },
+    {
+      "name": "街道口",
+      "opened": {
+        "2": "2012-12-28",
+        "8": "2021-01-02"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512480"
+    },
+    {
+      "name": "虎泉",
+      "opened": {
+        "2": "2012-12-28",
+        "11": "2024-12-27"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=93476131"
+    },
+    {
+      "name": "光谷广场",
+      "opened": {
+        "2": "2012-12-28",
+        "11": "2024-12-27"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=94840887"
+    },
+    {
+      "name": "武汉东站",
+      "opened": {
+        "2": "2019-02-19",
+        "11": "2018-10-01"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=96155916"
+    },
+    {
+      "name": "东风公司",
+      "opened": {
+        "3": "2015-12-28",
+        "6": "2016-12-28"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512706"
+    },
+    {
+      "name": "王家湾",
+      "opened": {
+        "3": "2015-12-28",
+        "4": "2014-12-28"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512581"
+    },
+    {
+      "name": "双墩",
+      "opened": {
+        "3": "2015-12-28",
+        "12": "2026-10-29"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=95317893"
+    },
+    {
+      "name": "武汉商务区",
+      "opened": {
+        "3": "2015-12-28",
+        "7": "2018-10-01"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512640"
+    },
+    {
+      "name": "香港路",
+      "opened": {
+        "3": "2015-12-28",
+        "6": "2016-12-28",
+        "7": "2018-10-01"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=93408716"
+    },
+    {
+      "name": "赵家条",
+      "opened": {
+        "3": "2015-12-28",
+        "8": "2017-12-26"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512638"
+    },
+    {
+      "name": "兴业路",
+      "opened": {
+        "3": "2015-12-28",
+        "12": "2026-10-29"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=95318051"
+    },
+    {
+      "name": "后湖大道",
+      "opened": {
+        "3": "2015-12-28",
+        "21": "2017-12-26"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=95315604"
+    },
+    {
+      "name": "十里铺",
+      "opened": {
+        "4": "2014-12-28",
+        "12": "2026-10-29"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=95317858"
+    },
+    {
+      "name": "钟家村",
+      "opened": {
+        "4": "2014-12-28",
+        "6": "2016-12-28"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512585"
+    },
+    {
+      "name": "复兴路",
+      "opened": {
+        "4": "2014-12-28",
+        "5": "2021-12-26"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512617"
+    },
+    {
+      "name": "武昌火车站",
+      "opened": {
+        "4": "2013-12-28",
+        "7": "2018-10-01"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=96113646"
+    },
+    {
+      "name": "岳家嘴",
+      "opened": {
+        "4": "2013-12-28",
+        "8": "2017-12-26"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512604"
+    },
+    {
+      "name": "园林路",
+      "opened": {
+        "4": "2013-12-28",
+        "12": "2026-05-01"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=93476159"
+    },
+    {
+      "name": "光霞",
+      "opened": {
+        "5": "2021-12-26",
+        "12": "2026-05-01"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92538387"
+    },
+    {
+      "name": "徐家棚",
+      "opened": {
+        "5": "2021-12-26",
+        "7": "2018-10-01",
+        "8": "2017-12-26"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512634"
+    },
+    {
+      "name": "科普公园",
+      "opened": {
+        "5": "2021-12-26",
+        "12": "2026-10-29"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=95317258"
+    },
+    {
+      "name": "园博园北",
+      "opened": {
+        "6": "2016-12-28",
+        "7": "2018-10-01"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512647"
+    },
+    {
+      "name": "石桥",
+      "opened": {
+        "6": "2016-12-28",
+        "12": "2026-10-29"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=95318043"
+    },
+    {
+      "name": "国博中心南",
+      "opened": {
+        "6": "2016-12-28",
+        "12": "2026-05-01",
+        "16": "2021-12-26"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92538372"
+    },
+    {
+      "name": "老关村",
+      "opened": {
+        "6": "2016-12-28",
+        "16": "2021-12-26"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512779"
+    },
+    {
+      "name": "野芷湖",
+      "opened": {
+        "7": "2018-10-01",
+        "8": "2019-11-06"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512649"
+    },
+    {
+      "name": "中一路",
+      "opened": {
+        "8": "2017-12-26",
+        "12": "2026-10-29",
+        "21": "2026-10-29"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=95318109"
+    },
+    {
+      "name": "汪家墩",
+      "opened": {
+        "8": "2017-12-26",
+        "12": "2026-05-01"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=96171926"
+    },
+    {
+      "name": "马房山",
+      "opened": {
+        "8": "2021-01-02",
+        "11": "2024-12-27"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=92512955"
+    },
+    {
+      "name": "武昌站东广场",
+      "opened": {
+        "11": "2024-12-27",
+        "12": "2026-05-01"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=96113651"
+    },
+    {
+      "name": "光谷五路",
+      "opened": {
+        "11": "2018-10-01",
+        "19": "2023-12-30"
+      },
+      "source": "zh-stations",
+      "page": "https://zh.wikipedia.org/w/index.php?oldid=94057984"
+    }
+  ],
+  "lines": {
+    "1": {
+      "name": {
+        "zh": "1 号线",
+        "en": "Line 1"
+      },
+      "openings": [
+        {
+          "stations": [
+            "宗关",
+            "硚口路",
+            "崇仁路",
+            "利济北路",
+            "友谊路",
+            "循礼门",
+            "大智路",
+            "三阳路",
+            "黄浦路"
+          ],
+          "value": "2004-07-28",
+          "level": "public",
+          "source": "wiki-1-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "太平洋"
+          ],
+          "value": "2006-04-08",
+          "level": "public",
+          "source": "wiki-1-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "东吴大道",
+            "五环大道",
+            "额头湾",
+            "舵落口",
+            "古田一路",
+            "古田二路",
+            "古田三路",
+            "古田四路",
+            "汉西一路",
+            "头道街",
+            "二七路",
+            "徐州新村",
+            "丹水池",
+            "新荣",
+            "堤角"
+          ],
+          "value": "2010-07-29",
+          "level": "public",
+          "source": "wiki-1-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "滕子岗",
+            "滠口新城",
+            "汉口北"
+          ],
+          "value": "2014-05-28",
+          "level": "public",
+          "source": "wiki-1-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "竹叶海"
+          ],
+          "value": "2014-09-17",
+          "level": "public",
+          "source": "wiki-1-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "径河",
+            "三店",
+            "码头潭公园"
+          ],
+          "value": "2017-12-26",
+          "level": "public",
+          "source": "wiki-1-stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "径河",
+          "三店",
+          "码头潭公园",
+          "东吴大道",
+          "五环大道",
+          "额头湾",
+          "竹叶海",
+          "舵落口",
+          "古田一路",
+          "古田二路",
+          "古田三路",
+          "古田四路",
+          "汉西一路",
+          "宗关",
+          "太平洋",
+          "硚口路",
+          "崇仁路",
+          "利济北路",
+          "友谊路",
+          "循礼门",
+          "大智路",
+          "三阳路",
+          "黄浦路",
+          "头道街",
+          "二七路",
+          "徐州新村",
+          "丹水池",
+          "新荣",
+          "堤角",
+          "滕子岗",
+          "滠口新城",
+          "汉口北"
+        ],
+        "level": "public",
+        "source": "wiki-1-stations",
+        "hand": "second",
+        "note": "和地图上的停靠点逐站相同。车门改站台门和信号更新预计 2027 年底前做完，之后重查"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "设计规范规定双线右侧行车，没有找到专门说这条线的资料。地图上对向轨道在行车方向的左边，与此相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "按规范的双线，地图上两个方向各一条正线。车站配线没有收"
+      },
+      "lengthKm": {
+        "value": 37.936,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "stationsKm": {
+        "value": 37.936,
+        "level": "public",
+        "source": "wiki-1-stations",
+        "hand": "second",
+        "note": "站表里首末站之间的累计里程，站表没有注明从哪里来"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "条目写 CBTC 移动自动闭塞"
+      },
+      "signalSystem": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-1",
+        "note": "同一条目两处写法不同：正文写 SelTrac S40，信息框写 SelTrac IS，没有定论。两种是同一个产品系列。信号正在改造，卡斯柯 2024 年中标，换成车车通信的 TACS，条目写预计 2027 年 12 月底前完工，之后重查",
+        "claims": [
+          {
+            "value": "SelTrac S40",
+            "source": "wiki-1",
+            "note": "条目正文，说的是 2004 年开通时"
+          },
+          {
+            "value": "SelTrac IS",
+            "source": "wiki-1",
+            "note": "条目信息框"
+          }
+        ]
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到平时驾驶室里几个人"
+      },
+      "automation": {
+        "value": null,
+        "level": "unknown",
+        "source": "cj-goa",
+        "note": "两份资料说法不同，没有定论",
+        "claims": [
+          {
+            "value": 3,
+            "source": "cj-goa",
+            "note": "长江日报 2017-08-03 引武汉地铁集团，写已运营线路的自动化运行程度均为 GoA3"
+          },
+          {
+            "value": 2,
+            "source": "bili-wh",
+            "note": "爱好者整理，只当线索"
+          }
+        ]
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "2": {
+      "name": {
+        "zh": "2 号线",
+        "en": "Line 2"
+      },
+      "services": [
+        {
+          "kind": "short",
+          "value": [
+            "金银潭",
+            "武汉东站"
+          ],
+          "level": "public",
+          "source": "wiki-2",
+          "hand": "second",
+          "note": "和全程车一比一"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "金银潭",
+            "常青花园",
+            "长港路",
+            "汉口火车站",
+            "范湖",
+            "王家墩东",
+            "青年路",
+            "中山公园",
+            "循礼门",
+            "江汉路",
+            "积玉桥",
+            "螃蟹岬",
+            "小龟山",
+            "洪山广场",
+            "中南路",
+            "宝通寺",
+            "街道口",
+            "广埠屯",
+            "虎泉",
+            "杨家湾",
+            "光谷广场"
+          ],
+          "value": "2012-12-28",
+          "level": "public",
+          "source": "wiki-2-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "天河机场",
+            "航空总部",
+            "宋家岗",
+            "巨龙大道",
+            "盘龙城",
+            "宏图大道",
+            "常青城"
+          ],
+          "value": "2016-12-28",
+          "level": "public",
+          "source": "wiki-2-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "珞雄路",
+            "华中科技大学",
+            "光谷大道",
+            "佳园路",
+            "武汉东站",
+            "黄龙山路",
+            "金融港北",
+            "秀湖",
+            "藏龙东街",
+            "佛祖岭"
+          ],
+          "value": "2019-02-19",
+          "level": "public",
+          "source": "wiki-2-stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "天河机场",
+          "航空总部",
+          "宋家岗",
+          "巨龙大道",
+          "盘龙城",
+          "宏图大道",
+          "常青城",
+          "金银潭",
+          "常青花园",
+          "长港路",
+          "汉口火车站",
+          "范湖",
+          "王家墩东",
+          "青年路",
+          "中山公园",
+          "循礼门",
+          "江汉路",
+          "积玉桥",
+          "螃蟹岬",
+          "小龟山",
+          "洪山广场",
+          "中南路",
+          "宝通寺",
+          "街道口",
+          "广埠屯",
+          "虎泉",
+          "杨家湾",
+          "光谷广场",
+          "珞雄路",
+          "华中科技大学",
+          "光谷大道",
+          "佳园路",
+          "武汉东站",
+          "黄龙山路",
+          "金融港北",
+          "秀湖",
+          "藏龙东街",
+          "佛祖岭"
+        ],
+        "level": "public",
+        "source": "wiki-2-stations",
+        "hand": "second",
+        "note": "和地图上的停靠点逐站相同"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "设计规范规定双线右侧行车，没有找到专门说这条线的资料。地图上对向轨道在行车方向的左边，与此相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "按规范的双线，地图上两个方向各一条正线。车站配线没有收"
+      },
+      "lengthKm": {
+        "value": 60.304,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "stationsKm": {
+        "value": 60.304,
+        "level": "public",
+        "source": "wiki-2-stations",
+        "hand": "second",
+        "note": "站表里首末站之间的累计里程，站表没有注明从哪里来"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "条目写 CBTC 移动自动闭塞"
+      },
+      "signalSystem": {
+        "value": "卡斯柯 Urbalis 888",
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到平时驾驶室里几个人"
+      },
+      "automation": {
+        "value": 3,
+        "level": "public",
+        "source": "cj-goa",
+        "hand": "second",
+        "note": "长江日报 2017-08-03 引武汉地铁集团，写已运营线路的自动化运行程度均为 GoA3。只有这一处报道，城市条目的车辆配属表也写 GoA3。车上平时有没有司机没有查到"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "3": {
+      "name": {
+        "zh": "3 号线",
+        "en": "Line 3"
+      },
+      "openings": [
+        {
+          "stations": [
+            "沌阳大道",
+            "东风公司",
+            "体育中心",
+            "三角湖",
+            "汉阳客运站",
+            "四新大道",
+            "陶家岭",
+            "龙阳村",
+            "王家湾",
+            "宗关",
+            "双墩",
+            "武汉商务区",
+            "云飞路",
+            "范湖",
+            "菱角湖",
+            "香港路",
+            "惠济二路",
+            "赵家条",
+            "罗家庄",
+            "二七小路",
+            "兴业路",
+            "后湖大道",
+            "市民之家",
+            "宏图大道"
+          ],
+          "value": "2015-12-28",
+          "level": "public",
+          "source": "wiki-3-stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "沌阳大道",
+          "东风公司",
+          "体育中心",
+          "三角湖",
+          "汉阳客运站",
+          "四新大道",
+          "陶家岭",
+          "龙阳村",
+          "王家湾",
+          "宗关",
+          "双墩",
+          "武汉商务区",
+          "云飞路",
+          "范湖",
+          "菱角湖",
+          "香港路",
+          "惠济二路",
+          "赵家条",
+          "罗家庄",
+          "二七小路",
+          "兴业路",
+          "后湖大道",
+          "市民之家",
+          "宏图大道"
+        ],
+        "level": "public",
+        "source": "wiki-3-stations",
+        "hand": "second",
+        "note": "和地图上的停靠点逐站相同。文岭到车城南路截至 12-25 没有开，之后重查"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "设计规范规定双线右侧行车，没有找到专门说这条线的资料。地图上对向轨道在行车方向的左边，与此相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "按规范的双线，地图上两个方向各一条正线。车站配线没有收"
+      },
+      "lengthKm": {
+        "value": 29.66,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "stationsKm": {
+        "value": 29.66,
+        "level": "public",
+        "source": "wiki-3-stations",
+        "hand": "second",
+        "note": "站表里首末站之间的累计里程，站表没有注明从哪里来"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "条目写 CBTC 移动自动闭塞"
+      },
+      "signalSystem": {
+        "value": "SelTrac CBTC",
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到平时驾驶室里几个人"
+      },
+      "automation": {
+        "value": 3,
+        "level": "public",
+        "source": "cj-goa",
+        "hand": "second",
+        "note": "长江日报 2017-08-03 引武汉地铁集团，写已运营线路的自动化运行程度均为 GoA3。只有这一处报道，城市条目的车辆配属表也写 GoA3。车上平时有没有司机没有查到"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "4": {
+      "name": {
+        "zh": "4 号线",
+        "en": "Line 4"
+      },
+      "services": [
+        {
+          "kind": "short",
+          "value": [
+            "玉龙路",
+            "武汉火车站"
+          ],
+          "level": "public",
+          "source": "wiki-4",
+          "hand": "second",
+          "note": "和全程车一比一"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "武昌火车站",
+            "梅苑小区",
+            "中南路",
+            "洪山广场",
+            "楚河汉街",
+            "青鱼嘴",
+            "东亭",
+            "岳家嘴",
+            "铁机路",
+            "罗家港",
+            "园林路",
+            "仁和路",
+            "工业四路",
+            "杨春湖",
+            "武汉火车站"
+          ],
+          "value": "2013-12-28",
+          "level": "public",
+          "source": "wiki-4-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "黄金口",
+            "孟家铺",
+            "永安堂",
+            "玉龙路",
+            "王家湾",
+            "十里铺",
+            "七里庙",
+            "五里墩",
+            "汉阳火车站",
+            "钟家村",
+            "拦江路",
+            "复兴路",
+            "首义路"
+          ],
+          "value": "2014-12-28",
+          "level": "public",
+          "source": "wiki-4-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "柏林",
+            "新庙村",
+            "临嶂大道",
+            "蔡甸广场",
+            "凤凰路",
+            "新农",
+            "知音",
+            "集贤",
+            "新天"
+          ],
+          "value": "2019-09-25",
+          "level": "public",
+          "source": "wiki-4-stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "柏林",
+          "新庙村",
+          "临嶂大道",
+          "蔡甸广场",
+          "凤凰路",
+          "新农",
+          "知音",
+          "集贤",
+          "新天",
+          "黄金口",
+          "孟家铺",
+          "永安堂",
+          "玉龙路",
+          "王家湾",
+          "十里铺",
+          "七里庙",
+          "五里墩",
+          "汉阳火车站",
+          "钟家村",
+          "拦江路",
+          "复兴路",
+          "首义路",
+          "武昌火车站",
+          "梅苑小区",
+          "中南路",
+          "洪山广场",
+          "楚河汉街",
+          "青鱼嘴",
+          "东亭",
+          "岳家嘴",
+          "铁机路",
+          "罗家港",
+          "园林路",
+          "仁和路",
+          "工业四路",
+          "杨春湖",
+          "武汉火车站"
+        ],
+        "level": "public",
+        "source": "wiki-4-stations",
+        "hand": "second",
+        "note": "和地图上的停靠点逐站相同"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "设计规范规定双线右侧行车，没有找到专门说这条线的资料。地图上对向轨道在行车方向的左边，与此相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "按规范的双线，地图上两个方向各一条正线。车站配线没有收"
+      },
+      "lengthKm": {
+        "value": 49.693,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "stationsKm": {
+        "value": 49.693,
+        "level": "public",
+        "source": "wiki-4-stations",
+        "hand": "second",
+        "note": "站表里首末站之间的累计里程，站表没有注明从哪里来"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second",
+        "note": "条目写 CBTC 移动自动闭塞"
+      },
+      "signalSystem": {
+        "value": "卡斯柯 Urbalis 888",
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到平时驾驶室里几个人"
+      },
+      "automation": {
+        "value": 3,
+        "level": "public",
+        "source": "cj-goa",
+        "hand": "second",
+        "note": "长江日报 2017-08-03 引武汉地铁集团，写已运营线路的自动化运行程度均为 GoA3。只有这一处报道，城市条目的车辆配属表也写 GoA3。车上平时有没有司机没有查到"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "5": {
+      "name": {
+        "zh": "5 号线",
+        "en": "Line 5"
+      },
+      "openings": [
+        {
+          "stations": [
+            "中医药大学",
+            "白沙六路",
+            "光霞",
+            "张家湾",
+            "烽火村",
+            "八铺街",
+            "复兴路",
+            "彭刘杨",
+            "司门口黄鹤楼",
+            "昙华林武胜门",
+            "积玉桥",
+            "三层楼",
+            "三角路",
+            "徐家棚",
+            "杨园铁四院",
+            "余家头",
+            "科普公园",
+            "建设二路",
+            "和平公园",
+            "红钢城",
+            "青宜居",
+            "工人村",
+            "武钢",
+            "厂前",
+            "武汉站东广场"
+          ],
+          "value": "2021-12-26",
+          "level": "public",
+          "source": "wiki-5-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "红霞",
+            "黄家湖（武科大）"
+          ],
+          "value": "2023-12-01",
+          "level": "public",
+          "source": "wiki-5-stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "红霞",
+          "黄家湖（武科大）",
+          "中医药大学",
+          "白沙六路",
+          "光霞",
+          "张家湾",
+          "烽火村",
+          "八铺街",
+          "复兴路",
+          "彭刘杨",
+          "司门口黄鹤楼",
+          "昙华林武胜门",
+          "积玉桥",
+          "三层楼",
+          "三角路",
+          "徐家棚",
+          "杨园铁四院",
+          "余家头",
+          "科普公园",
+          "建设二路",
+          "和平公园",
+          "红钢城",
+          "青宜居",
+          "工人村",
+          "武钢",
+          "厂前",
+          "武汉站东广场"
+        ],
+        "level": "public",
+        "source": "wiki-5-stations",
+        "hand": "second",
+        "note": "和地图上的停靠点逐站相同"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "设计规范规定双线右侧行车，没有找到专门说这条线的资料。地图上对向轨道在行车方向的左边，与此相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "按规范的双线，地图上两个方向各一条正线。车站配线没有收"
+      },
+      "lengthKm": {
+        "value": 37.216,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "stationsKm": {
+        "value": 37.216,
+        "level": "public",
+        "source": "wiki-5-stations",
+        "hand": "second",
+        "note": "站表里首末站之间的累计里程，站表没有注明从哪里来"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second",
+        "note": "条目写 CBTC 移动自动闭塞"
+      },
+      "signalSystem": {
+        "value": "北京交控科技",
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "全自动运行，车上有没有人值守没有查到"
+      },
+      "automation": {
+        "value": 4,
+        "level": "public",
+        "source": "wh-5",
+        "hand": "first"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "6": {
+      "name": {
+        "zh": "6 号线",
+        "en": "Line 6"
+      },
+      "openings": [
+        {
+          "stations": [
+            "金银湖公园",
+            "金银湖",
+            "园博园北",
+            "轻工大学",
+            "常青花园",
+            "杨汊湖",
+            "石桥",
+            "唐家墩",
+            "三眼桥",
+            "香港路",
+            "苗栗路",
+            "大智路",
+            "江汉路",
+            "六渡桥",
+            "汉正街",
+            "武胜路",
+            "琴台",
+            "钟家村",
+            "马鹦路",
+            "建港",
+            "前进村",
+            "国博中心北",
+            "国博中心南",
+            "老关村",
+            "江城大道",
+            "车城东路",
+            "东风公司"
+          ],
+          "value": "2016-12-28",
+          "level": "public",
+          "source": "wiki-6-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "新城十一路",
+            "码头潭公园",
+            "五环体育中心",
+            "二雅路",
+            "海口三路"
+          ],
+          "value": "2021-12-26",
+          "level": "public",
+          "source": "wiki-6-stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "新城十一路",
+          "码头潭公园",
+          "五环体育中心",
+          "二雅路",
+          "海口三路",
+          "金银湖公园",
+          "金银湖",
+          "园博园北",
+          "轻工大学",
+          "常青花园",
+          "杨汊湖",
+          "石桥",
+          "唐家墩",
+          "三眼桥",
+          "香港路",
+          "苗栗路",
+          "大智路",
+          "江汉路",
+          "六渡桥",
+          "汉正街",
+          "武胜路",
+          "琴台",
+          "钟家村",
+          "马鹦路",
+          "建港",
+          "前进村",
+          "国博中心北",
+          "国博中心南",
+          "老关村",
+          "江城大道",
+          "车城东路",
+          "东风公司"
+        ],
+        "level": "public",
+        "source": "wiki-6-stations",
+        "hand": "second",
+        "note": "和地图上的停靠点逐站相同。江汉大学、博艺路没有开，之后重查"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "设计规范规定双线右侧行车，没有找到专门说这条线的资料。地图上对向轨道在行车方向的左边，与此相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "按规范的双线，地图上两个方向各一条正线。车站配线没有收"
+      },
+      "lengthKm": {
+        "value": 42.537,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "stationsKm": {
+        "value": 42.537,
+        "level": "public",
+        "source": "wiki-6-stations",
+        "hand": "second",
+        "note": "站表里首末站之间的累计里程，站表没有注明从哪里来"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "条目写 CBTC 移动自动闭塞"
+      },
+      "signalSystem": {
+        "value": "卡斯柯 Urbalis 888",
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到平时驾驶室里几个人"
+      },
+      "automation": {
+        "value": 3,
+        "level": "public",
+        "source": "cj-goa",
+        "hand": "second",
+        "note": "长江日报 2017-08-03 引武汉地铁集团，写已运营线路的自动化运行程度均为 GoA3。只有这一处报道，城市条目的车辆配属表也写 GoA3。车上平时有没有司机没有查到"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "7": {
+      "name": {
+        "zh": "7 号线",
+        "en": "Line 7"
+      },
+      "services": [
+        {
+          "kind": "short",
+          "value": [
+            "巨龙大道",
+            "板桥"
+          ],
+          "level": "public",
+          "source": "wiki-7",
+          "hand": "second",
+          "note": "平日开，和全程车一比一"
+        },
+        {
+          "kind": "short",
+          "value": [
+            "巨龙大道",
+            "青龙山地铁小镇"
+          ],
+          "level": "public",
+          "source": "wiki-7",
+          "hand": "second",
+          "note": "周末和节假日开，和全程车一比一"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "园博园北",
+            "园博园",
+            "常码头",
+            "武汉商务区",
+            "王家墩东",
+            "取水楼",
+            "香港路",
+            "三阳路",
+            "徐家棚",
+            "湖北大学",
+            "新河街",
+            "螃蟹岬",
+            "小东门",
+            "武昌火车站",
+            "瑞安街",
+            "建安街",
+            "湖工大",
+            "板桥",
+            "野芷湖"
+          ],
+          "value": "2018-10-01",
+          "level": "public",
+          "source": "wiki-7-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "新路村",
+            "大花岭",
+            "江夏客厅",
+            "谭鑫培公园",
+            "北华街",
+            "纸坊大街",
+            "青龙山地铁小镇"
+          ],
+          "value": "2018-12-28",
+          "level": "public",
+          "source": "wiki-7-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "横店",
+            "裕福路",
+            "天阳大道",
+            "腾龙大道",
+            "巨龙大道",
+            "汤云海路",
+            "马池"
+          ],
+          "value": "2022-12-30",
+          "level": "public",
+          "source": "wiki-7-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "黄陂广场",
+            "百泰路",
+            "青仔村"
+          ],
+          "value": "2024-10-01",
+          "level": "public",
+          "source": "wiki-7-stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "黄陂广场",
+          "百泰路",
+          "青仔村",
+          "横店",
+          "裕福路",
+          "天阳大道",
+          "腾龙大道",
+          "巨龙大道",
+          "汤云海路",
+          "马池",
+          "园博园北",
+          "园博园",
+          "常码头",
+          "武汉商务区",
+          "王家墩东",
+          "取水楼",
+          "香港路",
+          "三阳路",
+          "徐家棚",
+          "湖北大学",
+          "新河街",
+          "螃蟹岬",
+          "小东门",
+          "武昌火车站",
+          "瑞安街",
+          "建安街",
+          "湖工大",
+          "板桥",
+          "野芷湖",
+          "新路村",
+          "大花岭",
+          "江夏客厅",
+          "谭鑫培公园",
+          "北华街",
+          "纸坊大街",
+          "青龙山地铁小镇"
+        ],
+        "level": "public",
+        "source": "wiki-7-stations",
+        "hand": "second",
+        "note": "和地图上的停靠点逐站相同。余彭塆是预留站，没有开"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "设计规范规定双线右侧行车，没有找到专门说这条线的资料。地图上对向轨道在行车方向的左边，与此相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "按规范的双线，地图上两个方向各一条正线。车站配线没有收"
+      },
+      "lengthKm": {
+        "value": 83.012,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "stationsKm": {
+        "value": 83.012,
+        "level": "public",
+        "source": "wiki-7-stations",
+        "hand": "second",
+        "note": "站表里首末站之间的累计里程，站表没有注明从哪里来"
+      },
+      "maxSpeedKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second",
+        "note": "条目写 CBTC 移动自动闭塞"
+      },
+      "signalSystem": {
+        "value": "SelTrac CBTC",
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到平时驾驶室里几个人"
+      },
+      "automation": {
+        "value": 3,
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "城市条目的车辆配属表写 GoA3。2017 年那篇引武汉地铁集团的报道早于这条线开通，管不到，没有别的可靠资料印证，写推定。车上平时有没有司机没有查到"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "8": {
+      "name": {
+        "zh": "8 号线",
+        "en": "Line 8"
+      },
+      "openings": [
+        {
+          "stations": [
+            "金潭路",
+            "宏图大道",
+            "塔子湖",
+            "中一路",
+            "竹叶山",
+            "赵家条",
+            "黄浦路",
+            "徐家棚",
+            "徐东",
+            "汪家墩",
+            "岳家嘴",
+            "梨园"
+          ],
+          "value": "2017-12-26",
+          "level": "public",
+          "source": "wiki-8-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "野芷湖",
+            "黄家湖地铁小镇",
+            "军运村"
+          ],
+          "value": "2019-11-06",
+          "level": "public",
+          "source": "wiki-8-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "省博湖北日报",
+            "中南医院",
+            "水果湖",
+            "洪山路",
+            "小洪山",
+            "街道口",
+            "马房山",
+            "文治街",
+            "文昌路",
+            "省农科院",
+            "马湖"
+          ],
+          "value": "2021-01-02",
+          "level": "public",
+          "source": "wiki-8-stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "金潭路",
+          "宏图大道",
+          "塔子湖",
+          "中一路",
+          "竹叶山",
+          "赵家条",
+          "黄浦路",
+          "徐家棚",
+          "徐东",
+          "汪家墩",
+          "岳家嘴",
+          "梨园",
+          "省博湖北日报",
+          "中南医院",
+          "水果湖",
+          "洪山路",
+          "小洪山",
+          "街道口",
+          "马房山",
+          "文治街",
+          "文昌路",
+          "省农科院",
+          "马湖",
+          "野芷湖",
+          "黄家湖地铁小镇",
+          "军运村"
+        ],
+        "level": "public",
+        "source": "wiki-8-stations",
+        "hand": "second",
+        "note": "和地图上的停靠点逐站相同"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "设计规范规定双线右侧行车，没有找到专门说这条线的资料。地图上对向轨道在行车方向的左边，与此相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "按规范的双线，地图上两个方向各一条正线。车站配线没有收"
+      },
+      "lengthKm": {
+        "value": 38.197,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "stationsKm": {
+        "value": 38.197,
+        "level": "public",
+        "source": "wiki-8-stations",
+        "hand": "second",
+        "note": "站表里首末站之间的累计里程，站表没有注明从哪里来"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second",
+        "note": "条目写 CBTC 移动自动闭塞"
+      },
+      "signalSystem": {
+        "value": "卡斯柯 Urbalis 888",
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到平时驾驶室里几个人"
+      },
+      "automation": {
+        "value": 3,
+        "level": "public",
+        "source": "cj-goa",
+        "hand": "second",
+        "note": "长江日报 2017-08-03 引武汉地铁集团，写已运营线路的自动化运行程度均为 GoA3，年底开通的 8 号线也是 GoA3。只有这一处报道，城市条目的车辆配属表也写 GoA3。车上平时有没有司机没有查到"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "11": {
+      "name": {
+        "zh": "11 号线",
+        "en": "Line 11"
+      },
+      "missing": [
+        {
+          "kind": "short",
+          "what": "深夜有一部分车只跑武汉东站到葛店南站",
+          "source": "wiki-11",
+          "note": "从几点开始、开几班没有写"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "武汉东站",
+            "湖口",
+            "光谷同济医院",
+            "光谷生物园",
+            "光谷四路",
+            "光谷五路",
+            "光谷六路",
+            "豹澥",
+            "光谷七路",
+            "长岭山",
+            "未来一路",
+            "未来三路",
+            "左岭"
+          ],
+          "value": "2018-10-01",
+          "level": "public",
+          "source": "wiki-11-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "葛店南站"
+          ],
+          "value": "2021-01-02",
+          "level": "public",
+          "source": "wiki-11-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "江安路",
+            "紫阳湖",
+            "武昌站东广场",
+            "丁字桥",
+            "马房山",
+            "虎泉",
+            "武汉体育学院",
+            "光谷广场",
+            "关山大道"
+          ],
+          "value": "2024-12-27",
+          "level": "public",
+          "source": "wiki-11-stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "江安路",
+          "紫阳湖",
+          "武昌站东广场",
+          "丁字桥",
+          "马房山",
+          "虎泉",
+          "武汉体育学院",
+          "光谷广场",
+          "关山大道",
+          "武汉东站",
+          "湖口",
+          "光谷同济医院",
+          "光谷生物园",
+          "光谷四路",
+          "光谷五路",
+          "光谷六路",
+          "豹澥",
+          "光谷七路",
+          "长岭山",
+          "未来一路",
+          "未来三路",
+          "左岭",
+          "葛店南站"
+        ],
+        "level": "public",
+        "source": "wiki-11-stations",
+        "hand": "second",
+        "note": "和地图上的停靠点逐站相同。葛店南站在鄂州，全线都收。江安路往西截至 12-25 没有开，之后重查"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "设计规范规定双线右侧行车，没有找到专门说这条线的资料。地图上对向轨道在行车方向的左边，与此相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "按规范的双线，地图上两个方向各一条正线。车站配线没有收"
+      },
+      "lengthKm": {
+        "value": 39.363,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "lengthBetween": {
+        "tailM": 1264,
+        "source": "wiki-11-stations",
+        "note": "站表从江安路数到葛店南站的累计里程也是 39.363 km，所以公开里程说的是首末站之间。地图在江安路外还接着画了 1264 m 尾轨，不算在里面"
+      },
+      "stationsKm": {
+        "value": 39.363,
+        "level": "public",
+        "source": "wiki-11-stations",
+        "hand": "second",
+        "note": "站表里首末站之间的累计里程，站表没有注明从哪里来"
+      },
+      "maxSpeedKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second",
+        "note": "条目写 CBTC 移动自动闭塞"
+      },
+      "signalSystem": {
+        "value": "SelTrac CBTC",
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到平时驾驶室里几个人"
+      },
+      "automation": {
+        "value": 3,
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "城市条目的车辆配属表写 GoA3。2017 年那篇引武汉地铁集团的报道早于这条线开通，管不到，没有别的可靠资料印证，写推定。车上平时有没有司机没有查到"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "12": {
+      "name": {
+        "zh": "12 号线",
+        "en": "Line 12"
+      },
+      "openings": [
+        {
+          "stations": [
+            "墨水湖公园",
+            "港口村",
+            "芳草路",
+            "四新中路",
+            "四新南路",
+            "国博新城",
+            "国博中心南",
+            "夹套河",
+            "市农科院",
+            "光霞",
+            "省农科院南",
+            "楚祥大道",
+            "富安街",
+            "瑞安街东",
+            "武昌站东广场",
+            "十五中",
+            "何家垅",
+            "公正路",
+            "秦园中路",
+            "汪家墩",
+            "团结大道",
+            "园林路",
+            "钢都花园"
+          ],
+          "value": "2026-05-01",
+          "level": "public",
+          "source": "wiki-12-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "汉口站北广场",
+            "华安里",
+            "汉西路北",
+            "双墩",
+            "汉西路南",
+            "汉钢",
+            "十里铺",
+            "科普公园",
+            "丹水池",
+            "百步亭",
+            "兴业路",
+            "后湖四路",
+            "中一路",
+            "石桥"
+          ],
+          "value": "2026-10-29",
+          "level": "public",
+          "source": "wiki-12-stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "汉口站北广场",
+          "华安里",
+          "汉西路北",
+          "双墩",
+          "汉西路南",
+          "汉钢",
+          "十里铺",
+          "墨水湖公园",
+          "港口村",
+          "芳草路",
+          "四新中路",
+          "四新南路",
+          "国博新城",
+          "国博中心南",
+          "夹套河",
+          "市农科院",
+          "光霞",
+          "省农科院南",
+          "楚祥大道",
+          "富安街",
+          "瑞安街东",
+          "武昌站东广场",
+          "十五中",
+          "何家垅",
+          "公正路",
+          "秦园中路",
+          "汪家墩",
+          "团结大道",
+          "园林路",
+          "钢都花园",
+          "科普公园",
+          "丹水池",
+          "百步亭",
+          "兴业路",
+          "后湖四路",
+          "中一路",
+          "石桥"
+        ],
+        "level": "public",
+        "source": "wiki-12-stations",
+        "hand": "second",
+        "note": "和地图上的停靠点逐站相同，从汉口站北广场数起，外环方向。内环顺时针，外环逆时针"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "设计规范规定双线右侧行车，没有找到专门说这条线的资料。地图上对向轨道在行车方向的左边，与此相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "按规范的双线，地图上两个方向各一条正线。车站配线没有收"
+      },
+      "lengthKm": {
+        "value": 59.9,
+        "level": "public",
+        "source": "wh-12l",
+        "hand": "second"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-12-stations",
+        "note": "站表没有写首末站之间的累计里程"
+      },
+      "maxSpeedKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second",
+        "note": "条目信息框写移动闭塞"
+      },
+      "signalSystem": {
+        "value": "卡斯柯 Urbalis 888",
+        "level": "public",
+        "source": "casco-888",
+        "hand": "second",
+        "note": "中标消息（casco-12）写由卡斯柯供货，没有写型号；型号照厂家产品页的线路清单"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "全自动运行，车上有没有人值守没有查到"
+      },
+      "automation": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second",
+        "note": "湖北省政府网站也写全自动驾驶，能自动唤醒、运行、折返"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "16": {
+      "name": {
+        "zh": "16 号线",
+        "en": "Line 16"
+      },
+      "openings": [
+        {
+          "stations": [
+            "国博中心南",
+            "老关村",
+            "南太子湖",
+            "沌口",
+            "小军山",
+            "枫林",
+            "大军山",
+            "桂子湖",
+            "马影河",
+            "协子河",
+            "湾湖",
+            "周家河"
+          ],
+          "value": "2021-12-26",
+          "level": "public",
+          "source": "wiki-16-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "纱帽",
+            "通航机场"
+          ],
+          "value": "2022-12-30",
+          "level": "public",
+          "source": "wiki-16-stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "国博中心南",
+          "老关村",
+          "南太子湖",
+          "沌口",
+          "小军山",
+          "枫林",
+          "大军山",
+          "桂子湖",
+          "马影河",
+          "协子河",
+          "湾湖",
+          "周家河",
+          "纱帽",
+          "通航机场"
+        ],
+        "level": "public",
+        "source": "wiki-16-stations",
+        "hand": "second",
+        "note": "和地图上的停靠点逐站相同"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "设计规范规定双线右侧行车，没有找到专门说这条线的资料。地图上对向轨道在行车方向的左边，与此相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "按规范的双线，地图上两个方向各一条正线。车站配线没有收"
+      },
+      "lengthKm": {
+        "value": 36.458,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "stationsKm": {
+        "value": 36.458,
+        "level": "public",
+        "source": "wiki-16-stations",
+        "hand": "second",
+        "note": "站表里首末站之间的累计里程，站表没有注明从哪里来"
+      },
+      "maxSpeedKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second",
+        "note": "条目写 CBTC 移动自动闭塞"
+      },
+      "signalSystem": {
+        "value": "卡斯柯 Urbalis 888",
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到平时驾驶室里几个人"
+      },
+      "automation": {
+        "value": 3,
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "城市条目的车辆配属表写 GoA3。2017 年那篇引武汉地铁集团的报道早于这条线开通，管不到，没有别的可靠资料印证，写推定。车上平时有没有司机没有查到"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "19": {
+      "name": {
+        "zh": "19 号线",
+        "en": "Line 19"
+      },
+      "openings": [
+        {
+          "stations": [
+            "武汉站西广场",
+            "武东",
+            "鼓架山",
+            "花山新城",
+            "花山河",
+            "光谷五路",
+            "新月溪公园"
+          ],
+          "value": "2023-12-30",
+          "level": "public",
+          "source": "wiki-19-stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "武汉站西广场",
+          "武东",
+          "鼓架山",
+          "花山新城",
+          "花山河",
+          "光谷五路",
+          "新月溪公园"
+        ],
+        "level": "public",
+        "source": "wiki-19-stations",
+        "hand": "second",
+        "note": "和地图上的停靠点逐站相同。新月溪公园往南没有开，之后重查"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "设计规范规定双线右侧行车，没有找到专门说这条线的资料。地图上对向轨道在行车方向的左边，与此相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "按规范的双线，地图上两个方向各一条正线。车站配线没有收"
+      },
+      "lengthKm": {
+        "value": 22.686,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-19-stations",
+        "note": "站表首末站之间写 22.686 km，地图量得 23.09 km，差 1% 以上，所以不采用。原因未知"
+      },
+      "maxSpeedKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-19",
+        "note": "条目没有写闭塞方式"
+      },
+      "signalSystem": {
+        "value": "卡斯柯 Urbalis 888",
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到平时驾驶室里几个人"
+      },
+      "automation": {
+        "value": 3,
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "城市条目的车辆配属表写 GoA3。2017 年那篇引武汉地铁集团的报道早于这条线开通，管不到，没有别的可靠资料印证，写推定。车上平时有没有司机没有查到"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "21": {
+      "name": {
+        "zh": "阳逻线（21 号线）",
+        "en": "Yangluo Line (Line 21)"
+      },
+      "openings": [
+        {
+          "stations": [
+            "后湖大道",
+            "百步亭花园路",
+            "新荣",
+            "幸福湾",
+            "朱家河",
+            "谌家矶",
+            "青龙",
+            "高车",
+            "武湖",
+            "沙口",
+            "军民村",
+            "武生院",
+            "阳逻",
+            "阳逻开发区",
+            "施岗",
+            "金台"
+          ],
+          "value": "2017-12-26",
+          "level": "public",
+          "source": "wiki-21-stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "中一路",
+            "新春"
+          ],
+          "value": "2026-10-29",
+          "level": "public",
+          "source": "wiki-21-stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "中一路",
+          "新春",
+          "后湖大道",
+          "百步亭花园路",
+          "新荣",
+          "幸福湾",
+          "朱家河",
+          "谌家矶",
+          "青龙",
+          "高车",
+          "武湖",
+          "沙口",
+          "军民村",
+          "武生院",
+          "阳逻",
+          "阳逻开发区",
+          "施岗",
+          "金台"
+        ],
+        "level": "public",
+        "source": "wiki-21-stations",
+        "hand": "second",
+        "note": "和地图上的停靠点逐站相同。科创港还没有开，之后重查"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-21",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "设计规范规定双线右侧行车，没有找到专门说这条线的资料。地图上对向轨道在行车方向的左边，与此相符"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "gb-50157",
+        "note": "按规范的双线，地图上两个方向各一条正线。车站配线没有收"
+      },
+      "lengthKm": {
+        "value": 37.695,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-21-stations",
+        "note": "站表没有写首末站之间的累计里程"
+      },
+      "maxSpeedKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-21",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "block": {
+        "value": "移动闭塞",
+        "level": "public",
+        "source": "wiki-21",
+        "hand": "second",
+        "note": "条目写 CBTC 移动自动闭塞"
+      },
+      "signalSystem": {
+        "value": "卡斯柯 Urbalis 888",
+        "level": "public",
+        "source": "wiki-21",
+        "hand": "second"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到平时驾驶室里几个人"
+      },
+      "automation": {
+        "value": null,
+        "level": "unknown",
+        "source": "cj-goa",
+        "note": "城市条目的车辆配属表写 GoA3；长江日报 2017-08-03 引武汉地铁集团，写阳逻线介于 GoA3 与 GoA4 之间。两说不同，没有定论"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    }
+  }
+}

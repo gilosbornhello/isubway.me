@@ -16,7 +16,8 @@ export interface Part<T> {
   prefetch(): void
 }
 
-export function createPart<T>(name: string, read: () => Promise<T>): Part<T> {
+/** 名字里有城市的给函数，要显示时才定 */
+export function createPart<T>(name: string | (() => string), read: () => Promise<T>): Part<T> {
   let ready: T | null = null, loading: Promise<T> | null = null
   function load(): Promise<T> {
     loading ??= read().then((module) => (ready = module), (error: unknown) => {
@@ -25,7 +26,7 @@ export function createPart<T>(name: string, read: () => Promise<T>): Part<T> {
     })
     return loading
   }
-  return { name, get ready() { return ready }, load, prefetch() { load().catch(() => undefined) } }
+  return { get name() { return typeof name === 'string' ? name : name() }, get ready() { return ready }, load, prefetch() { load().catch(() => undefined) } }
 }
 
 export interface PartActions {

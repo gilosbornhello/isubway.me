@@ -117,7 +117,9 @@ function createVoices(context: BaseAudioContext, { white, pink, tunnel, station 
   const airBand = filter('lowpass', 520), airGain = gain()
   chain(rumble, airBand, airGain, outTo(ambience))
   const chime = tone({ frequency: 620 }), chimeGain = gain(), alarm = tone({ frequency: 880 }), alarmGain = gain(), signals = outTo(alerts)
+  const note = tone({ type: 'triangle', frequency: 400 }), noteGain = gain()
   chain(chime, chimeGain, signals)
+  chain(note, noteGain, signals)
   chain(alarm, alarmGain, signals)
 
   const targets = new Map<AudioParam, number>()
@@ -133,17 +135,19 @@ function createVoices(context: BaseAudioContext, { white, pink, tunnel, station 
     param.setTargetAtTime(0, atS + holdS, decayS)
   }
   /** 自拟的两音提示：关门是高低来回三遍，开门是低高一遍。只为分得清，不成曲调，也不照任何线路 */
-  function ring(tones: readonly number[]): void {
-    chimeGain.gain.cancelScheduledValues(context.currentTime)
+  function ring(tones: readonly number[], voice: OscillatorNode = chime, level: GainNode = chimeGain, waitS = 0.01): void {
+    level.gain.cancelScheduledValues(context.currentTime)
     tones.forEach((hz, i) => {
-      const atS = context.currentTime + 0.01 + i * 0.24
-      chime.frequency.setValueAtTime(hz, atS) // 上一声已经收完，换频率听不见
-      hit(chimeGain, 0.12, 0.008, 0.13, 0.016, atS)
+      const atS = context.currentTime + waitS + i * 0.24
+      voice.frequency.setValueAtTime(hz, atS) // 上一声已经收完，换频率听不见
+      hit(level, 0.12, 0.008, 0.13, 0.016, atS)
     })
   }
   const PLAY: Readonly<Record<Cue, () => void>> = {
     closeChime: () => ring([730, 580, 730, 580, 730, 580]), openChime: () => ring([580, 730]),
     lock: () => hit(thumpGain, 0.8, 0.003, 0.03, 0.05), openStop: () => hit(thumpGain, 0.3, 0.006, 0.03, 0.06),
+    // 路上的事，自拟，都很短：扣车平着两声，放行往上走，夹门低低三声，前车往下走。夹门时开门的提示正在响，等它响完
+    held: () => ring([400, 400], note, noteGain), released: () => ring([400, 640], note, noteGain), blocked: () => ring([320, 320, 320], note, noteGain, 0.6), ahead: () => ring([500, 370], note, noteGain),
     release: () => hit(releaseGain, 0.16, 0.02, 0.12, 0.09), // 连收尾约 400 毫秒
   }
 

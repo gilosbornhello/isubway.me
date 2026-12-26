@@ -1,5 +1,6 @@
 // 校验 data/ 下全部线路包和车辆包，打印验收要看的数值。任一不通过就抛错，以非零码退出。
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { deviation, MAX_DEVIATION_M } from '../src/line/fit.ts'
 import { loadLine, loadVehicle } from '../src/line/load.ts'
 import { doorOf, doorSourceOf, stationFormOf } from '../src/line/metro-doors.ts'
@@ -11,8 +12,11 @@ import { unpackResearch } from '../src/line/station-facts-load.ts'
 import { createStationFacts, writtenStations } from '../src/line/station-facts.ts'
 import { createStationStyles } from '../src/line/station-styles.ts'
 import { codeDrops } from '../src/line/validate.ts'
+import { checkCity, isCityPack } from './city-packs.ts'
+import { riseText } from './city-rise.ts'
 import { formatResearch, packResearch, readResearch, researchStations, RESEARCH_FILE } from './station-research.ts'
-import { formatSources, readPacks, sourceListOf, SOURCES_FILE } from './station-sources.ts'
+import { checkStreets } from './street-check.ts'
+import { citySourcesFile, formatSources, readCityPacks, readPacks, sourceCities, sourceListOf, SOURCES_FILE } from './station-sources.ts'
 
 const lines = new URL('../data/lines/', import.meta.url)
 const vehicles = new URL('../data/vehicles/', import.meta.url)
@@ -52,6 +56,12 @@ for (const name of vehicleNames) {
   console.log(`车辆 ${vehicle.id}：等级 ${countLevels(vehicle)}，哈希 ${vehicle.hash}`)
 }
 checkStations()
+for (const city of readdirSync(new URL('../data/', import.meta.url))) {
+  const config = new URL(`../data/${city}/streets/source.json`, import.meta.url)
+  if (existsSync(config)) console.log(await checkStreets(fileURLToPath(config)))
+}
+for (const city of readdirSync(new URL('../data/', import.meta.url)).filter(isCityPack)) console.log(await checkCity(city))
+if (readFileSync(new URL('../data/shanghai/track-rise.json', import.meta.url), 'utf8') !== riseText('shanghai')) throw new Error('shanghai/track-rise.json 与重算结果不同，请运行 node --import tsx tools/city-rise.ts shanghai')
 console.log('数据包全部通过')
 
 /** 车站卡：写好的、逐站查来的都要有来源，全部车站都拼得出卡片，来源总表是最新的 */
@@ -72,5 +82,6 @@ function checkStations(): void {
   if (!existsSync(RESEARCH_FILE) || readFileSync(RESEARCH_FILE, 'utf8') !== formatResearch(slim)) throw new Error('逐站资料的精简版过期，运行 node --import tsx tools/station-research.ts')
   const list = sourceListOf(readPacks())
   if (!existsSync(SOURCES_FILE) || readFileSync(SOURCES_FILE, 'utf8') !== formatSources(list)) throw new Error('来源总表过期，运行 node --import tsx tools/station-sources.ts')
+  for (const city of sourceCities()) if (!existsSync(citySourcesFile(city)) || readFileSync(citySourcesFile(city), 'utf8') !== formatSources(sourceListOf(readCityPacks(city), city))) throw new Error(`${city} 的来源总表过期，运行 node --import tsx tools/station-sources.ts`)
   console.log(`车站卡：${all.length} 站，写好 ${packs.length} 份，逐站查来 ${Object.keys(slim.stations).length} 站，来源 ${list.sources.length} 份`)
 }

@@ -1,0 +1,1176 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车。型号、节数、最高速度和大部分车体尺寸有公开资料；起动、制动没有查到各线自己的数，按厂家公开的平台指标或国家标准推定，不套上海的车。10、15 号线 4 节和 6 节混跑，这里取 6 节。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "book-a": {
+      "title": "《城市轨道交通车辆应用技术》第 13 章 3.1 基本技术条件",
+      "publisher": "QQ 阅读",
+      "url": "https://m.inf.qq.com/read/1023727312/13",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "各型车的通用尺寸和每侧车门数，不是这批车的资料",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "gb-7928": {
+      "title": "GB/T 7928-2003《地铁车辆通用技术条件》第 6.12、6.13 条",
+      "publisher": "国家标准，转载页",
+      "url": "https://m.book118.com/html/2019/0829/8041105016002045.shtm",
+      "date": "2003-12-05",
+      "accessed": "2026-12-25",
+      "scope": "没有特殊要求时的下限：0 到 40 km/h 平均加速度 0.83，常用制动 1.0，紧急制动 1.2。只见转载，不是某一条线的车",
+      "licence": "标准文本，没有写开放许可，只引用数值",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-1": {
+      "title": "西安地铁1号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92513740",
+      "date": "2026-05-03",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2": {
+      "title": "西安地铁2号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92513705",
+      "date": "2026-05-03",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3": {
+      "title": "西安地铁3号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93309013",
+      "date": "2026-07-04",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4": {
+      "title": "西安地铁4号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92513777",
+      "date": "2026-05-03",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5": {
+      "title": "西安地铁5号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94527880",
+      "date": "2026-09-24",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6": {
+      "title": "西安地铁6号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94527870",
+      "date": "2026-09-24",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8": {
+      "title": "西安地铁8号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95337619",
+      "date": "2026-10-30",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-9": {
+      "title": "西安地铁9号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92513900",
+      "date": "2026-05-03",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-10": {
+      "title": "西安地铁10号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92514026",
+      "date": "2026-05-03",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-14": {
+      "title": "西安地铁14号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95433775",
+      "date": "2026-11-06",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-15": {
+      "title": "西安地铁15号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92514027",
+      "date": "2026-05-03",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-16": {
+      "title": "西安地铁16号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93176265",
+      "date": "2026-06-23",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "xa-1c": {
+      "title": "西安地铁1号线车辆",
+      "publisher": "中车大连机车车辆有限公司",
+      "url": "https://www.crrcgc.cc/dl/2016-05/03/article_EB0B9C6B6A5A4DA8A803CD4D1308495B.html",
+      "date": "2016-05-03",
+      "accessed": "2026-12-25",
+      "scope": "1 号线车：B2 型，每节车体长 19 m、宽 2.8 m、高 3.8 m，直流 1500 V 架空接触网，最高 80 km/h",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "xa-2c": {
+      "title": "Metro Car for Line 2 of Xi'an",
+      "publisher": "中国中车",
+      "url": "https://www.crrcgc.cc/en/2016-08/01/article_9BF26E1866A343B6AC3FD3BF1025893E.html",
+      "date": "2016-08-01",
+      "accessed": "2026-12-25",
+      "scope": "2 号线车：3 动 3 拖，每节动车 19 m、拖车 19.5 m，宽 2.8 m，高 3.8 m，最高 80 km/h",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "xa-3c": {
+      "title": "西安地铁3号线",
+      "publisher": "中车大连机车车辆有限公司",
+      "url": "https://www.crrcgc.cc/dl/2017-03/10/article_44041E0676E54067AFBCC8A254068F31.html",
+      "date": "2017-03-10",
+      "accessed": "2026-12-25",
+      "scope": "3 号线车：6 节，每节车体长 19 m、宽 2.8 m、高 3.8 m",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "xa-4": {
+      "title": "西安地铁四号线12月26日上午10时开通试运营",
+      "publisher": "西部网",
+      "url": "http://news.cnwest.com/bwyc/a/2018/12/25/17604640.html",
+      "date": "2018-12-25",
+      "accessed": "2026-12-25",
+      "scope": "4 号线车：6 节 B2 型，每节长 19 m、宽 2.8 m、高 3.8 m；西安站当时不停",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "xa-8": {
+      "title": "西安地铁8号线首两列车惊艳亮相",
+      "publisher": "中车大连机车车辆有限公司",
+      "url": "https://www.crrcgc.cc/dl/2024-01/05/article_DB204CC849D8479D9305C969CA2D63A3.html",
+      "date": "2023-12-11",
+      "accessed": "2026-12-25",
+      "scope": "8 号线车：6 节 A 型，全长 140 m，宽 3 m，最高 80 km/h，按 GoA4 设计",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "xa-8n": {
+      "title": "地铁8号线首列车厢已抵达西安 35座车站主体结构封顶",
+      "publisher": "新华网陕西",
+      "url": "http://www.sn.news.cn/20231207/8f20560512f94cd68ad3b78042843791/c.html",
+      "date": "2023-12-07",
+      "accessed": "2026-12-25",
+      "scope": "8 号线车每节长 22.8 m、宽 3.0 m、高 3.8 m",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "xa-10s": {
+      "title": "西安地铁10号线一期今日开通运营",
+      "publisher": "西部网",
+      "url": "http://m.cnwest.com/sxxw/a/2024/09/26/22800401.html",
+      "date": "2024-09-26",
+      "accessed": "2026-12-25",
+      "scope": "中国通号给 10 号线做 GoA4 级全自动驾驶信号系统",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "xa-14": {
+      "title": "地铁14号线顺利通过安全评估",
+      "publisher": "西安日报，中共西安市委员会网站",
+      "url": "http://www.xasw.gov.cn/info/1008/3253.htm",
+      "date": "2021-06-05",
+      "accessed": "2026-12-25",
+      "scope": "14 号线车：6 节 B 型，每节长 19 m、宽 2.8 m、高 3.8 m，最高 100 km/h，直流 1500 V 架空接触网",
+      "licence": "政府网站，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "xa-15": {
+      "title": "西安地铁15号线（一期）全程票价5元",
+      "publisher": "陕西日报",
+      "url": "https://esb.sxdaily.com.cn/pc/content/202512/28/content_928487.html",
+      "date": "2025-12-28",
+      "accessed": "2026-12-25",
+      "scope": "15 号线：GoA4 全自动运行，A 型车，4 节和 6 节混跑，最高 100 km/h，全天单一交路",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "xa-569": {
+      "title": "速看⇒12月28日！西安地铁三线齐发！",
+      "publisher": "澎湃新闻（澎湃陕西）",
+      "url": "https://m.thepaper.cn/newsDetail_forward_10537583",
+      "date": "2020-12-25",
+      "accessed": "2026-12-25",
+      "scope": "5、6、9 号线车：6 节 B2 型，每节长约 19 m、宽约 2.8 m、高约 3.8 m",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "classes": {
+    "B": {},
+    "A": {}
+  },
+  "fleets": {
+    "1-6b": {
+      "line": "1",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 114,
+        "level": "inferred",
+        "source": "xa-1c",
+        "note": "资料写每节 19 m，6 节相加。车钩和头车多出来的没有算，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "xa-1c",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "xa-1c",
+        "hand": "first"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "2-6b": {
+      "line": "2",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 115.5,
+        "level": "inferred",
+        "source": "xa-2c",
+        "note": "资料写动车每节 19 m、拖车每节 19.5 m，3 动 3 拖相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "xa-2c",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "xa-2c",
+        "hand": "first"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "3-6b": {
+      "line": "3",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 114,
+        "level": "inferred",
+        "source": "xa-3c",
+        "note": "资料写每节 19 m，6 节相加。车钩和头车多出来的没有算，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "xa-3c",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "xa-3c",
+        "hand": "first"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "4-6b": {
+      "line": "4",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 114,
+        "level": "inferred",
+        "source": "xa-4",
+        "note": "资料写每节 19 m，6 节相加。车钩和头车多出来的没有算，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "xa-4",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "xa-4",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "5-6b": {
+      "line": "5",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 114,
+        "level": "inferred",
+        "source": "xa-569",
+        "note": "资料写每节 19 m，6 节相加。车钩和头车多出来的没有算，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "xa-569",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "xa-569",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "6-6b": {
+      "line": "6",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 114,
+        "level": "inferred",
+        "source": "xa-569",
+        "note": "资料写每节 19 m，6 节相加。车钩和头车多出来的没有算，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "xa-569",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "xa-569",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "8-6a": {
+      "line": "8",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "public",
+        "source": "xa-8",
+        "hand": "first"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "xa-8",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "xa-8n",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "xa-8",
+        "hand": "first"
+      }
+    },
+    "9-6b": {
+      "line": "9",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 114,
+        "level": "inferred",
+        "source": "xa-569",
+        "note": "资料写每节 19 m，6 节相加。车钩和头车多出来的没有算，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "xa-569",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "xa-569",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "10-6b": {
+      "line": "10",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second",
+        "note": "4 节和 6 节混跑，代表列车取 6 节"
+      },
+      "lengthM": {
+        "value": 114,
+        "level": "inferred",
+        "source": "xa-14",
+        "note": "没有查到这批车的数，按西安 14 号线同是最高 100 km/h 的 B 型车每节 19 m，6 节相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "xa-14",
+        "note": "没有查到这批车的数，按西安 14 号线同是最高 100 km/h 的 B 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "xa-14",
+        "note": "没有查到这批车的数，按西安 14 号线同是最高 100 km/h 的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "xa-10s",
+        "hand": "second"
+      }
+    },
+    "14-6b": {
+      "line": "14",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-14",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-14",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 114,
+        "level": "inferred",
+        "source": "xa-14",
+        "note": "资料写每节 19 m，6 节相加。车钩和头车多出来的没有算，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "xa-14",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "xa-14",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-14",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "15-6a": {
+      "line": "15",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-15",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-15",
+        "hand": "second",
+        "note": "4 节和 6 节混跑，代表列车取 6 节"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "xa-8",
+        "note": "没有查到这批车的数，按西安 8 号线 6 节 A 型车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "xa-8",
+        "note": "没有查到这批车的数，按西安 8 号线的 A 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "xa-8n",
+        "note": "没有查到这批车的数，按西安 8 号线的 A 型车"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-15",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "xa-15",
+        "hand": "second"
+      }
+    },
+    "16-6b": {
+      "line": "16",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 114,
+        "level": "inferred",
+        "source": "xa-14",
+        "note": "没有查到这批车的数，按西安 14 号线同是最高 100 km/h 的 B 型车每节 19 m，6 节相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "xa-14",
+        "note": "没有查到这批车的数，按西安 14 号线同是最高 100 km/h 的 B 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "xa-14",
+        "note": "没有查到这批车的数，按西安 14 号线同是最高 100 km/h 的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second"
+      }
+    }
+  },
+  "routes": {
+    "1-xianyang-west-railway-station-to-fangzhicheng": "1-6b",
+    "1-fangzhicheng-to-xianyang-west-railway-station": "1-6b",
+    "2-caotan-to-changninggong": "2-6b",
+    "2-changninggong-to-caotan": "2-6b",
+    "3-yuhuazhai-to-baoshuiqu": "3-6b",
+    "3-baoshuiqu-to-yuhuazhai": "3-6b",
+    "3-yuhuazhai-to-xianghuwan": "3-6b",
+    "3-xianghuwan-to-yuhuazhai": "3-6b",
+    "4-xian-north-railway-station-to-hangtianxincheng": "4-6b",
+    "4-hangtianxincheng-to-xian-north-railway-station": "4-6b",
+    "5-chuangxingang-to-xian-east-railway-station": "5-6b",
+    "5-xian-east-railway-station-to-chuangxingang": "5-6b",
+    "5-epang-palace-south-to-xian-east-railway-station": "5-6b",
+    "5-xian-east-railway-station-to-epang-palace-south": "5-6b",
+    "6-xian-south-railway-station-to-fangzhicheng": "6-6b",
+    "6-fangzhicheng-to-xian-south-railway-station": "6-6b",
+    "6-xian-south-railway-station-to-northwestern-polytechnical-university": "6-6b",
+    "6-northwestern-polytechnical-university-to-xian-south-railway-station": "6-6b",
+    "8-outer": "8-6a",
+    "8-inner": "8-6a",
+    "9-fangzhicheng-to-qinling-west": "9-6b",
+    "9-qinling-west-to-fangzhicheng": "9-6b",
+    "10-jingshangcun-to-zhaohuiguangchang": "10-6b",
+    "10-zhaohuiguangchang-to-jingshangcun": "10-6b",
+    "14-airport-west-t1-t2-t3-to-heshao": "14-6b",
+    "14-heshao-to-airport-west-t1-t2-t3": "14-6b",
+    "15-xiliu-to-dongzhaoyu": "15-6a",
+    "15-dongzhaoyu-to-xiliu": "15-6a",
+    "16-qinchuangyuanzhongxin-to-shijingli": "16-6b",
+    "16-shijingli-to-qinchuangyuanzhongxin": "16-6b"
+  },
+  "services": {}
+}

@@ -1,0 +1,3783 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.2.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "osm-platform": {
+      "title": "OpenStreetMap 站台位置：按两个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "各车次有方向的线路关系。只用来看站台在哪一侧，坐标没有搬进来",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-mets": {
+      "title": "Mets–Willets Point station (IRT Flushing Line)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390342963",
+      "date": "2026-12-08",
+      "accessed": "2026-12-25",
+      "scope": "站台、开门侧和开通日期。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-queensboro": {
+      "title": "Queensboro Plaza station",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1387417319",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "上下两层站台怎么停、开哪侧。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-pages": {
+      "title": "英文维基百科：纽约各车站条目，一站一页",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Category:New_York_City_Subway_stations",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站的开通日期、站台和股道。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "7": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7-flushing-main-st-to-34-st-hudson-yards",
+          "7-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7/111-st",
+          "7/103-st-corona-plaza",
+          "7/90-st-elmhurst-av",
+          "7/82-st-jackson-hts",
+          "7/74-st-broadway",
+          "7/court-sq",
+          "7/hunters-point-av",
+          "7/vernon-blvd-jackson-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7-flushing-main-st-to-34-st-hudson-yards",
+          "7-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7/junction-blvd",
+          "7/grand-central-42-st",
+          "7/5-av",
+          "7/times-sq-42-st",
+          "7/34-st-hudson-yards"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料。到 2027 年施工期间往法拉盛方向不停，这里写平时",
+        "routes": [
+          "7-flushing-main-st-to-34-st-hudson-yards",
+          "7-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7/69-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料。到 2027 年施工期间往法拉盛方向不停，这里写平时",
+        "routes": [
+          "7-flushing-main-st-to-34-st-hudson-yards",
+          "7-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7/52-st"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料。到 2027 年施工期间两个方向都停往曼哈顿的站台，这里写平时",
+        "routes": [
+          "7-flushing-main-st-to-34-st-hudson-yards",
+          "7-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7/61-st-woodside"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料。到 2027 年施工期间往法拉盛方向改走中间股道，这里写平时",
+        "routes": [
+          "7-flushing-main-st-to-34-st-hudson-yards",
+          "7-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7/46-st-bliss-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料。到 2027 年施工期间往法拉盛方向改走中间股道，这里写平时",
+        "routes": [
+          "7-flushing-main-st-to-34-st-hudson-yards",
+          "7-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7/40-st-lowery-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料。到 2027 年施工期间往法拉盛方向改走中间股道，这里写平时",
+        "routes": [
+          "7-flushing-main-st-to-34-st-hudson-yards",
+          "7-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7/33-st-rawson-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7-flushing-main-st-to-34-st-hudson-yards"
+        ],
+        "stations": [
+          "7/mets-willets-point"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-mets",
+        "note": "有比赛或活动时另开右边",
+        "routes": [
+          "7-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7/mets-willets-point"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-queensboro",
+        "routes": [
+          "7-flushing-main-st-to-34-st-hudson-yards"
+        ],
+        "stations": [
+          "7/queensboro-plaza"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-queensboro",
+        "routes": [
+          "7-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7/queensboro-plaza"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "osm-platform",
+        "note": "终点站三股道两座岛，停哪股道就开哪边，平时怎么停没有写",
+        "routes": [
+          "7-flushing-main-st-to-34-st-hudson-yards",
+          "7-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7/flushing-main-st"
+        ]
+      }
+    ],
+    "a": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "a-inwood-207-st-to-ozone-park-lefferts-blvd",
+          "a-ozone-park-lefferts-blvd-to-inwood-207-st"
+        ],
+        "stations": [
+          "a/inwood-207-st",
+          "a/175-st",
+          "a/168-st",
+          "a/34-st-penn-station-8-av",
+          "a/chambers-st-8-av",
+          "a/fulton-st-manhattan",
+          "a/high-st",
+          "a/grant-av",
+          "a/ozone-park-lefferts-blvd"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "a-inwood-207-st-to-ozone-park-lefferts-blvd",
+          "a-ozone-park-lefferts-blvd-to-inwood-207-st"
+        ],
+        "stations": [
+          "a/dyckman-st-8-av",
+          "a/190-st",
+          "a/181-st-8-av",
+          "a/125-st-8-av",
+          "a/42-st-port-authority-bus-terminal",
+          "a/14-st-8-av",
+          "a/w-4-st-wash-sq",
+          "a/canal-st-8-av",
+          "a/jay-st-metrotech",
+          "a/nostrand-av-fulton",
+          "a/utica-av",
+          "a/broadway-junction",
+          "a/euclid-av",
+          "a/80-st",
+          "a/88-st",
+          "a/rockaway-blvd",
+          "a/104-st-liberty",
+          "a/111-st-liberty"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "a-inwood-207-st-to-ozone-park-lefferts-blvd"
+        ],
+        "stations": [
+          "a/145-st-8-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "a-ozone-park-lefferts-blvd-to-inwood-207-st"
+        ],
+        "stations": [
+          "a/59-st-columbus-circle"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "a-inwood-207-st-to-ozone-park-lefferts-blvd"
+        ],
+        "stations": [
+          "a/59-st-columbus-circle"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-pages",
+        "note": "条目写 A、C 两个方向都用同一对站台的外面一边，开左边；地图量得也一样",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1381784036",
+        "routes": [
+          "a-inwood-207-st-to-ozone-park-lefferts-blvd",
+          "a-ozone-park-lefferts-blvd-to-inwood-207-st"
+        ],
+        "stations": [
+          "a/hoyt-schermerhorn-sts"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写上层四股道两座岛式站台、停里面股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1393177638",
+        "routes": [
+          "a-ozone-park-lefferts-blvd-to-inwood-207-st"
+        ],
+        "stations": [
+          "a/145-st-8-av"
+        ]
+      }
+    ],
+    "af": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "af-inwood-207-st-to-far-rockaway-mott-av",
+          "af-far-rockaway-mott-av-to-inwood-207-st"
+        ],
+        "stations": [
+          "af/inwood-207-st",
+          "af/175-st",
+          "af/168-st",
+          "af/34-st-penn-station-8-av",
+          "af/chambers-st-8-av",
+          "af/fulton-st-manhattan",
+          "af/high-st",
+          "af/grant-av",
+          "af/far-rockaway-mott-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "af-inwood-207-st-to-far-rockaway-mott-av",
+          "af-far-rockaway-mott-av-to-inwood-207-st"
+        ],
+        "stations": [
+          "af/dyckman-st-8-av",
+          "af/190-st",
+          "af/181-st-8-av",
+          "af/125-st-8-av",
+          "af/42-st-port-authority-bus-terminal",
+          "af/14-st-8-av",
+          "af/w-4-st-wash-sq",
+          "af/canal-st-8-av",
+          "af/jay-st-metrotech",
+          "af/nostrand-av-fulton",
+          "af/utica-av",
+          "af/broadway-junction",
+          "af/euclid-av",
+          "af/80-st",
+          "af/88-st",
+          "af/rockaway-blvd",
+          "af/aqueduct-n-conduit-av",
+          "af/howard-beach-jfk-airport",
+          "af/broad-channel",
+          "af/beach-67-st",
+          "af/beach-60-st",
+          "af/beach-44-st",
+          "af/beach-36-st",
+          "af/beach-25-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "af-inwood-207-st-to-far-rockaway-mott-av"
+        ],
+        "stations": [
+          "af/145-st-8-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "af-far-rockaway-mott-av-to-inwood-207-st"
+        ],
+        "stations": [
+          "af/59-st-columbus-circle"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "af-inwood-207-st-to-far-rockaway-mott-av"
+        ],
+        "stations": [
+          "af/59-st-columbus-circle"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-pages",
+        "note": "条目写 A、C 两个方向都用同一对站台的外面一边，开左边；地图量得也一样",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1381784036",
+        "routes": [
+          "af-inwood-207-st-to-far-rockaway-mott-av",
+          "af-far-rockaway-mott-av-to-inwood-207-st"
+        ],
+        "stations": [
+          "af/hoyt-schermerhorn-sts"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写上层四股道两座岛式站台、停里面股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1393177638",
+        "routes": [
+          "af-far-rockaway-mott-av-to-inwood-207-st"
+        ],
+        "stations": [
+          "af/145-st-8-av"
+        ]
+      }
+    ],
+    "c": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座岛式站台、停里面股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1391595509",
+        "routes": [
+          "c-168-st-to-euclid-av"
+        ],
+        "stations": [
+          "c/168-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "c-168-st-to-euclid-av",
+          "c-euclid-av-to-168-st"
+        ],
+        "stations": [
+          "c/163-st-amsterdam-av",
+          "c/155-st-8-av",
+          "c/135-st-8-av",
+          "c/116-st-8-av",
+          "c/cathedral-pkwy-110-st-8-av",
+          "c/34-st-penn-station-8-av",
+          "c/spring-st-8-av",
+          "c/jay-st-metrotech",
+          "c/lafayette-av",
+          "c/clinton-washington-avs-fulton",
+          "c/franklin-av",
+          "c/nostrand-av-fulton",
+          "c/kingston-throop-avs",
+          "c/ralph-av",
+          "c/rockaway-av-fulton",
+          "c/liberty-av",
+          "c/van-siclen-av-fulton",
+          "c/shepherd-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "c-168-st-to-euclid-av"
+        ],
+        "stations": [
+          "c/103-st-8-av",
+          "c/96-st-8-av",
+          "c/86-st-8-av",
+          "c/81-st-museum-of-natural-history",
+          "c/72-st-8-av",
+          "c/50-st-8-av",
+          "c/23-st-8-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "c-euclid-av-to-168-st"
+        ],
+        "stations": [
+          "c/168-st",
+          "c/canal-st-8-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "c-168-st-to-euclid-av",
+          "c-euclid-av-to-168-st"
+        ],
+        "stations": [
+          "c/145-st-8-av",
+          "c/125-st-8-av",
+          "c/42-st-port-authority-bus-terminal",
+          "c/14-st-8-av",
+          "c/w-4-st-wash-sq",
+          "c/chambers-st-8-av",
+          "c/fulton-st-manhattan",
+          "c/high-st",
+          "c/utica-av",
+          "c/broadway-junction"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "c-168-st-to-euclid-av"
+        ],
+        "stations": [
+          "c/canal-st-8-av",
+          "c/euclid-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "c-euclid-av-to-168-st"
+        ],
+        "stations": [
+          "c/103-st-8-av",
+          "c/96-st-8-av",
+          "c/86-st-8-av",
+          "c/81-st-museum-of-natural-history",
+          "c/72-st-8-av",
+          "c/59-st-columbus-circle"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "c-168-st-to-euclid-av"
+        ],
+        "stations": [
+          "c/59-st-columbus-circle"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-pages",
+        "note": "条目写 A、C 两个方向都用同一对站台的外面一边，开左边；地图量得也一样",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1381784036",
+        "routes": [
+          "c-168-st-to-euclid-av",
+          "c-euclid-av-to-168-st"
+        ],
+        "stations": [
+          "c/hoyt-schermerhorn-sts"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写上层两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390344789",
+        "routes": [
+          "c-euclid-av-to-168-st"
+        ],
+        "stations": [
+          "c/50-st-8-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390346139",
+        "routes": [
+          "c-euclid-av-to-168-st"
+        ],
+        "stations": [
+          "c/23-st-8-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座岛式站台、停外侧股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390346717",
+        "routes": [
+          "c-euclid-av-to-168-st"
+        ],
+        "stations": [
+          "c/euclid-av"
+        ]
+      }
+    ],
+    "e": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "e-jamaica-center-york-college-to-world-trade-center",
+          "e-world-trade-center-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "e/jamaica-center-york-college",
+          "e/sutphin-blvd-archer-av-jfk-airport",
+          "e/jamaica-van-wyck",
+          "e/lexington-av-53-st",
+          "e/42-st-port-authority-bus-terminal",
+          "e/14-st-8-av",
+          "e/w-4-st-wash-sq",
+          "e/canal-st-8-av",
+          "e/world-trade-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "e-jamaica-center-york-college-to-world-trade-center"
+        ],
+        "stations": [
+          "e/5-av-53-st",
+          "e/7-av-53-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "e-jamaica-center-york-college-to-world-trade-center",
+          "e-world-trade-center-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "e/kew-gardens-union-tpke",
+          "e/forest-hills-71-av",
+          "e/queens-plaza",
+          "e/court-sq-23-st",
+          "e/50-st-8-av",
+          "e/34-st-penn-station-8-av",
+          "e/spring-st-8-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "e-jamaica-center-york-college-to-world-trade-center"
+        ],
+        "stations": [
+          "e/23-st-8-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "e-world-trade-center-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "e/5-av-53-st",
+          "e/7-av-53-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "e-jamaica-center-york-college-to-world-trade-center",
+          "e-world-trade-center-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "e/jackson-hts-roosevelt-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390346139",
+        "routes": [
+          "e-world-trade-center-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "e/23-st-8-av"
+        ]
+      }
+    ],
+    "b": [
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "en-pages",
+        "note": "停中间那股道，两边都有站台，平时开哪边没有写",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1392182229",
+        "routes": [
+          "b-bedford-park-blvd-to-brighton-beach",
+          "b-brighton-beach-to-bedford-park-blvd"
+        ],
+        "stations": [
+          "b/bedford-park-blvd"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "b-bedford-park-blvd-to-brighton-beach",
+          "b-brighton-beach-to-bedford-park-blvd"
+        ],
+        "stations": [
+          "b/kingsbridge-rd-concourse",
+          "b/fordham-rd-concourse",
+          "b/tremont-av",
+          "b/145-st-concourse",
+          "b/125-st-8-av",
+          "b/dekalb-av-4-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "b-bedford-park-blvd-to-brighton-beach"
+        ],
+        "stations": [
+          "b/7-av-53-st",
+          "b/47-50-sts-rockefeller-ctr"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "b-brighton-beach-to-bedford-park-blvd"
+        ],
+        "stations": [
+          "b/103-st-8-av",
+          "b/96-st-8-av",
+          "b/86-st-8-av",
+          "b/81-st-museum-of-natural-history",
+          "b/72-st-8-av",
+          "b/59-st-columbus-circle"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "b-bedford-park-blvd-to-brighton-beach",
+          "b-brighton-beach-to-bedford-park-blvd"
+        ],
+        "stations": [
+          "b/182-183-sts",
+          "b/174-175-sts",
+          "b/170-st-concourse",
+          "b/167-st-concourse",
+          "b/161-st-yankee-stadium",
+          "b/155-st-concourse",
+          "b/135-st-8-av",
+          "b/116-st-8-av",
+          "b/cathedral-pkwy-110-st-8-av",
+          "b/42-st-bryant-pk",
+          "b/w-4-st-wash-sq",
+          "b/broadway-lafayette-st",
+          "b/grand-st-6-av",
+          "b/7-av-brighton",
+          "b/prospect-park",
+          "b/church-av-brighton",
+          "b/newkirk-plaza",
+          "b/kings-hwy-brighton"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "b-bedford-park-blvd-to-brighton-beach"
+        ],
+        "stations": [
+          "b/103-st-8-av",
+          "b/96-st-8-av",
+          "b/86-st-8-av",
+          "b/81-st-museum-of-natural-history",
+          "b/72-st-8-av",
+          "b/brighton-beach"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "b-brighton-beach-to-bedford-park-blvd"
+        ],
+        "stations": [
+          "b/7-av-53-st",
+          "b/47-50-sts-rockefeller-ctr",
+          "b/sheepshead-bay"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "b-bedford-park-blvd-to-brighton-beach"
+        ],
+        "stations": [
+          "b/59-st-columbus-circle"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "b-bedford-park-blvd-to-brighton-beach",
+          "b-brighton-beach-to-bedford-park-blvd"
+        ],
+        "stations": [
+          "b/atlantic-av-barclays-ctr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "b-bedford-park-blvd-to-brighton-beach",
+          "b-brighton-beach-to-bedford-park-blvd"
+        ],
+        "stations": [
+          "b/34-st-herald-sq"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座岛式站台、停里面股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390344246",
+        "routes": [
+          "b-bedford-park-blvd-to-brighton-beach"
+        ],
+        "stations": [
+          "b/sheepshead-bay"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座岛式站台、停里面股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390343792",
+        "routes": [
+          "b-brighton-beach-to-bedford-park-blvd"
+        ],
+        "stations": [
+          "b/brighton-beach"
+        ]
+      }
+    ],
+    "d": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "d-norwood-205-st-to-coney-island-stillwell-av",
+          "d-coney-island-stillwell-av-to-norwood-205-st"
+        ],
+        "stations": [
+          "d/norwood-205-st",
+          "d/bedford-park-blvd",
+          "d/kingsbridge-rd-concourse",
+          "d/fordham-rd-concourse",
+          "d/tremont-av",
+          "d/145-st-concourse",
+          "d/9-av",
+          "d/62-st",
+          "d/bay-pkwy-west-end",
+          "d/coney-island-stillwell-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "d-norwood-205-st-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "d/7-av-53-st",
+          "d/47-50-sts-rockefeller-ctr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "d-norwood-205-st-to-coney-island-stillwell-av",
+          "d-coney-island-stillwell-av-to-norwood-205-st"
+        ],
+        "stations": [
+          "d/182-183-sts",
+          "d/174-175-sts",
+          "d/170-st-concourse",
+          "d/167-st-concourse",
+          "d/161-st-yankee-stadium",
+          "d/155-st-concourse",
+          "d/125-st-8-av",
+          "d/42-st-bryant-pk",
+          "d/w-4-st-wash-sq",
+          "d/broadway-lafayette-st",
+          "d/grand-st-6-av",
+          "d/atlantic-av-barclays-ctr",
+          "d/36-st-4-av",
+          "d/fort-hamilton-pkwy-west-end",
+          "d/50-st-west-end",
+          "d/55-st",
+          "d/71-st",
+          "d/79-st-west-end",
+          "d/18-av-west-end",
+          "d/20-av-west-end",
+          "d/25-av",
+          "d/bay-50-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "d-coney-island-stillwell-av-to-norwood-205-st"
+        ],
+        "stations": [
+          "d/59-st-columbus-circle",
+          "d/7-av-53-st",
+          "d/47-50-sts-rockefeller-ctr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "d-norwood-205-st-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "d/59-st-columbus-circle"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "d-norwood-205-st-to-coney-island-stillwell-av",
+          "d-coney-island-stillwell-av-to-norwood-205-st"
+        ],
+        "stations": [
+          "d/34-st-herald-sq"
+        ]
+      }
+    ],
+    "f": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座岛式站台、停外侧股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1386803661",
+        "routes": [
+          "f-jamaica-179-st-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "f/jamaica-179-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "f-jamaica-179-st-to-coney-island-stillwell-av",
+          "f-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "f/169-st",
+          "f/sutphin-blvd",
+          "f/briarwood",
+          "f/75-av",
+          "f/forest-hills-71-av",
+          "f/queens-plaza",
+          "f/court-sq-23-st",
+          "f/delancey-st-essex-st",
+          "f/bergen-st-culver",
+          "f/carroll-st",
+          "f/smith-9-sts",
+          "f/4-av-9-st",
+          "f/fort-hamilton-pkwy-culver",
+          "f/ditmas-av",
+          "f/avenue-i",
+          "f/bay-pkwy-culver",
+          "f/avenue-n",
+          "f/avenue-p",
+          "f/avenue-u-culver",
+          "f/avenue-x",
+          "f/w-8-st-ny-aquarium"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "f-jamaica-179-st-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "f/47-50-sts-rockefeller-ctr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "f-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "f/5-av-53-st"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "f-jamaica-179-st-to-coney-island-stillwell-av",
+          "f-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "f/parsons-blvd",
+          "f/kew-gardens-union-tpke",
+          "f/lexington-av-53-st",
+          "f/42-st-bryant-pk",
+          "f/w-4-st-wash-sq",
+          "f/broadway-lafayette-st",
+          "f/2-av",
+          "f/east-broadway",
+          "f/york-st",
+          "f/jay-st-metrotech",
+          "f/7-av-culver",
+          "f/15-st-prospect-park",
+          "f/church-av-culver",
+          "f/18-av-culver",
+          "f/kings-hwy-culver",
+          "f/neptune-av",
+          "f/coney-island-stillwell-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "f-jamaica-179-st-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "f/5-av-53-st"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "f-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "f/jamaica-179-st",
+          "f/47-50-sts-rockefeller-ctr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "f-jamaica-179-st-to-coney-island-stillwell-av",
+          "f-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "f/jackson-hts-roosevelt-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "f-jamaica-179-st-to-coney-island-stillwell-av",
+          "f-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "f/34-st-herald-sq"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390345875",
+        "routes": [
+          "f-jamaica-179-st-to-coney-island-stillwell-av",
+          "f-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "f/23-st-6-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-pages",
+        "note": "条目写两个方向的侧式站台都在车的左边；地图量得也一样",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390342366",
+        "routes": [
+          "f-jamaica-179-st-to-coney-island-stillwell-av",
+          "f-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "f/14-st-6-av-7-av"
+        ]
+      }
+    ],
+    "fx": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座岛式站台、停外侧股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1386803661",
+        "routes": [
+          "fx-jamaica-179-st-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "fx/jamaica-179-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "fx-jamaica-179-st-to-coney-island-stillwell-av",
+          "fx-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "fx/169-st",
+          "fx/sutphin-blvd",
+          "fx/briarwood",
+          "fx/75-av",
+          "fx/forest-hills-71-av",
+          "fx/queens-plaza",
+          "fx/court-sq-23-st",
+          "fx/delancey-st-essex-st",
+          "fx/7-av-culver",
+          "fx/church-av-culver",
+          "fx/ditmas-av",
+          "fx/avenue-i",
+          "fx/bay-pkwy-culver",
+          "fx/avenue-n",
+          "fx/avenue-p",
+          "fx/avenue-u-culver",
+          "fx/avenue-x",
+          "fx/w-8-st-ny-aquarium"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "fx-jamaica-179-st-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "fx/47-50-sts-rockefeller-ctr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "fx-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "fx/5-av-53-st"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "fx-jamaica-179-st-to-coney-island-stillwell-av",
+          "fx-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "fx/parsons-blvd",
+          "fx/kew-gardens-union-tpke",
+          "fx/lexington-av-53-st",
+          "fx/42-st-bryant-pk",
+          "fx/w-4-st-wash-sq",
+          "fx/broadway-lafayette-st",
+          "fx/2-av",
+          "fx/east-broadway",
+          "fx/york-st",
+          "fx/jay-st-metrotech",
+          "fx/18-av-culver",
+          "fx/kings-hwy-culver",
+          "fx/neptune-av",
+          "fx/coney-island-stillwell-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "fx-jamaica-179-st-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "fx/5-av-53-st"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "fx-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "fx/jamaica-179-st",
+          "fx/47-50-sts-rockefeller-ctr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "fx-jamaica-179-st-to-coney-island-stillwell-av",
+          "fx-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "fx/jackson-hts-roosevelt-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "fx-jamaica-179-st-to-coney-island-stillwell-av",
+          "fx-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "fx/34-st-herald-sq"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390345875",
+        "routes": [
+          "fx-jamaica-179-st-to-coney-island-stillwell-av",
+          "fx-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "fx/23-st-6-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-pages",
+        "note": "条目写两个方向的侧式站台都在车的左边；地图量得也一样",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390342366",
+        "routes": [
+          "fx-jamaica-179-st-to-coney-island-stillwell-av",
+          "fx-coney-island-stillwell-av-to-jamaica-179-st"
+        ],
+        "stations": [
+          "fx/14-st-6-av-7-av"
+        ]
+      }
+    ],
+    "m": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座岛式站台、停外侧股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1387388127",
+        "routes": [
+          "m-forest-hills-71-av-to-middle-village-metropolitan-av"
+        ],
+        "stations": [
+          "m/forest-hills-71-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "m-forest-hills-71-av-to-middle-village-metropolitan-av",
+          "m-middle-village-metropolitan-av-to-forest-hills-71-av"
+        ],
+        "stations": [
+          "m/67-av",
+          "m/63-dr-rego-park",
+          "m/woodhaven-blvd-queens-blvd",
+          "m/grand-av-newtown",
+          "m/elmhurst-av",
+          "m/65-st",
+          "m/northern-blvd",
+          "m/46-st",
+          "m/steinway-st",
+          "m/36-st-queens-blvd",
+          "m/21-st-queensbridge",
+          "m/roosevelt-island",
+          "m/marcy-av",
+          "m/hewes-st",
+          "m/lorimer-st-jamaica",
+          "m/flushing-av-jamaica",
+          "m/central-av",
+          "m/knickerbocker-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "m-forest-hills-71-av-to-middle-village-metropolitan-av"
+        ],
+        "stations": [
+          "m/lexington-av-63-st",
+          "m/47-50-sts-rockefeller-ctr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "m-middle-village-metropolitan-av-to-forest-hills-71-av"
+        ],
+        "stations": [
+          "m/delancey-st-essex-st"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "m-forest-hills-71-av-to-middle-village-metropolitan-av",
+          "m-middle-village-metropolitan-av-to-forest-hills-71-av"
+        ],
+        "stations": [
+          "m/jackson-hts-roosevelt-av",
+          "m/34-st-herald-sq"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "m-forest-hills-71-av-to-middle-village-metropolitan-av",
+          "m-middle-village-metropolitan-av-to-forest-hills-71-av"
+        ],
+        "stations": [
+          "m/57-st",
+          "m/42-st-bryant-pk",
+          "m/w-4-st-wash-sq",
+          "m/broadway-lafayette-st",
+          "m/myrtle-av",
+          "m/myrtle-wyckoff-avs",
+          "m/seneca-av",
+          "m/forest-av",
+          "m/fresh-pond-rd",
+          "m/middle-village-metropolitan-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "m-forest-hills-71-av-to-middle-village-metropolitan-av"
+        ],
+        "stations": [
+          "m/delancey-st-essex-st"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "m-middle-village-metropolitan-av-to-forest-hills-71-av"
+        ],
+        "stations": [
+          "m/forest-hills-71-av",
+          "m/lexington-av-63-st",
+          "m/47-50-sts-rockefeller-ctr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390345875",
+        "routes": [
+          "m-forest-hills-71-av-to-middle-village-metropolitan-av",
+          "m-middle-village-metropolitan-av-to-forest-hills-71-av"
+        ],
+        "stations": [
+          "m/23-st-6-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-pages",
+        "note": "条目写两个方向的侧式站台都在车的左边；地图量得也一样",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390342366",
+        "routes": [
+          "m-forest-hills-71-av-to-middle-village-metropolitan-av",
+          "m-middle-village-metropolitan-av-to-forest-hills-71-av"
+        ],
+        "stations": [
+          "m/14-st-6-av-7-av"
+        ]
+      }
+    ],
+    "g": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "g-court-sq-to-church-av-culver",
+          "g-church-av-culver-to-court-sq"
+        ],
+        "stations": [
+          "g/court-sq",
+          "g/21-st",
+          "g/bedford-nostrand-avs",
+          "g/7-av-culver",
+          "g/15-st-prospect-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "g-court-sq-to-church-av-culver"
+        ],
+        "stations": [
+          "g/church-av-culver"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "g-court-sq-to-church-av-culver",
+          "g-church-av-culver-to-court-sq"
+        ],
+        "stations": [
+          "g/greenpoint-av",
+          "g/nassau-av",
+          "g/broadway-crosstown",
+          "g/flushing-av-crosstown",
+          "g/myrtle-willoughby-avs",
+          "g/classon-av",
+          "g/clinton-washington-avs-crosstown",
+          "g/fulton-st-crosstown",
+          "g/hoyt-schermerhorn-sts",
+          "g/bergen-st-culver",
+          "g/carroll-st",
+          "g/smith-9-sts",
+          "g/4-av-9-st",
+          "g/fort-hamilton-pkwy-culver"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "g-court-sq-to-church-av-culver"
+        ],
+        "stations": [
+          "g/metropolitan-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390346066",
+        "routes": [
+          "g-church-av-culver-to-court-sq"
+        ],
+        "stations": [
+          "g/metropolitan-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座岛式站台、停外侧股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390348878",
+        "routes": [
+          "g-church-av-culver-to-court-sq"
+        ],
+        "stations": [
+          "g/church-av-culver"
+        ]
+      }
+    ],
+    "j": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "j-jamaica-center-york-college-to-broad-st",
+          "j-broad-st-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "j/jamaica-center-york-college",
+          "j/sutphin-blvd-archer-av-jfk-airport",
+          "j/crescent-st",
+          "j/norwood-av",
+          "j/cleveland-st",
+          "j/van-siclen-av-jamaica",
+          "j/alabama-av",
+          "j/broadway-junction",
+          "j/myrtle-av",
+          "j/bowery",
+          "j/canal-st-broadway-lexington",
+          "j/chambers-st-jamaica"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "j-jamaica-center-york-college-to-broad-st",
+          "j-broad-st-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "j/121-st",
+          "j/111-st-jamaica",
+          "j/104-st-jamaica",
+          "j/woodhaven-blvd-jamaica",
+          "j/85-st-forest-pkwy",
+          "j/75-st-elderts-ln",
+          "j/cypress-hills",
+          "j/chauncey-st",
+          "j/halsey-st-jamaica",
+          "j/gates-av",
+          "j/kosciuszko-st",
+          "j/flushing-av-jamaica",
+          "j/lorimer-st-jamaica",
+          "j/hewes-st",
+          "j/marcy-av",
+          "j/delancey-st-essex-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "j-jamaica-center-york-college-to-broad-st"
+        ],
+        "stations": [
+          "j/broad-st"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "en-pages",
+        "note": "两层各一座侧式站台。条目写站台在股道左边，地图上往南的站台在右边，对不上",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1387388867",
+        "routes": [
+          "j-jamaica-center-york-college-to-broad-st"
+        ],
+        "stations": [
+          "j/fulton-st-manhattan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量得在左边，条目也写站台在股道左边。没有直接写开哪侧",
+        "routes": [
+          "j-broad-st-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "j/fulton-st-manhattan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390342622",
+        "routes": [
+          "j-broad-st-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "j/broad-st"
+        ]
+      }
+    ],
+    "z": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "z-jamaica-center-york-college-to-broad-st",
+          "z-broad-st-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "z/jamaica-center-york-college",
+          "z/sutphin-blvd-archer-av-jfk-airport",
+          "z/crescent-st",
+          "z/alabama-av",
+          "z/broadway-junction",
+          "z/bowery",
+          "z/canal-st-broadway-lexington",
+          "z/chambers-st-jamaica"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "z-jamaica-center-york-college-to-broad-st"
+        ],
+        "stations": [
+          "z/broad-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "z-jamaica-center-york-college-to-broad-st",
+          "z-broad-st-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "z/woodhaven-blvd-jamaica",
+          "z/marcy-av",
+          "z/delancey-st-essex-st"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "en-pages",
+        "note": "停中间那股道，两边都有站台，平时开哪边没有写",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390349851",
+        "routes": [
+          "z-jamaica-center-york-college-to-broad-st",
+          "z-broad-st-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "z/myrtle-av"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "en-pages",
+        "note": "两层各一座侧式站台。条目写站台在股道左边，地图上往南的站台在右边，对不上",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1387388867",
+        "routes": [
+          "z-jamaica-center-york-college-to-broad-st"
+        ],
+        "stations": [
+          "z/fulton-st-manhattan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量得在左边，条目也写站台在股道左边。没有直接写开哪侧",
+        "routes": [
+          "z-broad-st-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "z/fulton-st-manhattan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390342622",
+        "routes": [
+          "z-broad-st-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "z/broad-st"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料。量的是停同一股道的 J 线",
+        "routes": [
+          "z-jamaica-center-york-college-to-broad-st",
+          "z-broad-st-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "z/norwood-av",
+          "z/van-siclen-av-jamaica"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料。量的是停同一股道的 J 线",
+        "routes": [
+          "z-jamaica-center-york-college-to-broad-st",
+          "z-broad-st-to-jamaica-center-york-college"
+        ],
+        "stations": [
+          "z/121-st",
+          "z/104-st-jamaica",
+          "z/75-st-elderts-ln",
+          "z/chauncey-st",
+          "z/gates-av"
+        ]
+      }
+    ],
+    "l": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "l-8-av-canarsie-to-canarsie-rockaway-pkwy",
+          "l-canarsie-rockaway-pkwy-to-8-av-canarsie"
+        ],
+        "stations": [
+          "l/8-av-canarsie",
+          "l/6-av",
+          "l/14-st-union-sq",
+          "l/bedford-av",
+          "l/myrtle-wyckoff-avs",
+          "l/atlantic-av",
+          "l/east-105-st",
+          "l/canarsie-rockaway-pkwy"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "l-canarsie-rockaway-pkwy-to-8-av-canarsie"
+        ],
+        "stations": [
+          "l/wilson-av",
+          "l/broadway-junction"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "l-8-av-canarsie-to-canarsie-rockaway-pkwy",
+          "l-canarsie-rockaway-pkwy-to-8-av-canarsie"
+        ],
+        "stations": [
+          "l/3-av",
+          "l/1-av",
+          "l/lorimer-st-canarsie",
+          "l/graham-av",
+          "l/grand-st-canarsie",
+          "l/montrose-av",
+          "l/morgan-av",
+          "l/jefferson-st",
+          "l/dekalb-av-canarsie",
+          "l/halsey-st-canarsie",
+          "l/bushwick-av-aberdeen-st",
+          "l/sutter-av",
+          "l/livonia-av",
+          "l/new-lots-av-canarsie"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "l-8-av-canarsie-to-canarsie-rockaway-pkwy"
+        ],
+        "stations": [
+          "l/wilson-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写往南用一座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390345660",
+        "routes": [
+          "l-8-av-canarsie-to-canarsie-rockaway-pkwy"
+        ],
+        "stations": [
+          "l/broadway-junction"
+        ]
+      }
+    ],
+    "n": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "n-astoria-ditmars-blvd-to-coney-island-stillwell-av",
+          "n-coney-island-stillwell-av-to-astoria-ditmars-blvd"
+        ],
+        "stations": [
+          "n/astoria-ditmars-blvd",
+          "n/astoria-blvd",
+          "n/lexington-av-59-st",
+          "n/57-st-7-av",
+          "n/times-sq-42-st",
+          "n/coney-island-stillwell-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "n-astoria-ditmars-blvd-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "n/queensboro-plaza"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "n-astoria-ditmars-blvd-to-coney-island-stillwell-av",
+          "n-coney-island-stillwell-av-to-astoria-ditmars-blvd"
+        ],
+        "stations": [
+          "n/30-av",
+          "n/broadway-astoria",
+          "n/36-av",
+          "n/39-av-dutch-kills",
+          "n/5-av-59-st",
+          "n/49-st",
+          "n/canal-st-broadway-lexington",
+          "n/atlantic-av-barclays-ctr",
+          "n/36-st-4-av",
+          "n/59-st-4-av",
+          "n/8-av-sea-beach",
+          "n/fort-hamilton-pkwy-sea-beach",
+          "n/new-utrecht-av",
+          "n/20-av-sea-beach",
+          "n/kings-hwy-sea-beach",
+          "n/avenue-u-sea-beach",
+          "n/86-st-sea-beach"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "n-astoria-ditmars-blvd-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "n/bay-pkwy-sea-beach"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "n-coney-island-stillwell-av-to-astoria-ditmars-blvd"
+        ],
+        "stations": [
+          "n/queensboro-plaza",
+          "n/14-st-union-sq",
+          "n/18-av-sea-beach"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "n-astoria-ditmars-blvd-to-coney-island-stillwell-av",
+          "n-coney-island-stillwell-av-to-astoria-ditmars-blvd"
+        ],
+        "stations": [
+          "n/34-st-herald-sq"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "n-astoria-ditmars-blvd-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "n/18-av-sea-beach"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "n-coney-island-stillwell-av-to-astoria-ditmars-blvd"
+        ],
+        "stations": [
+          "n/bay-pkwy-sea-beach"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座岛式站台、停里面股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1391593576",
+        "routes": [
+          "n-astoria-ditmars-blvd-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "n/14-st-union-sq"
+        ]
+      }
+    ],
+    "q": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "q-96-st-second-av-to-coney-island-stillwell-av",
+          "q-coney-island-stillwell-av-to-96-st-second-av"
+        ],
+        "stations": [
+          "q/96-st-second-av",
+          "q/86-st-second-av",
+          "q/72-st-second-av",
+          "q/dekalb-av-4-av",
+          "q/church-av-brighton",
+          "q/newkirk-plaza",
+          "q/kings-hwy-brighton",
+          "q/sheepshead-bay",
+          "q/brighton-beach",
+          "q/ocean-pkwy",
+          "q/coney-island-stillwell-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "q-96-st-second-av-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "q/lexington-av-63-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "q-96-st-second-av-to-coney-island-stillwell-av",
+          "q-coney-island-stillwell-av-to-96-st-second-av"
+        ],
+        "stations": [
+          "q/57-st-7-av",
+          "q/times-sq-42-st",
+          "q/canal-st-broadway-lexington",
+          "q/7-av-brighton",
+          "q/prospect-park",
+          "q/parkside-av",
+          "q/beverley-rd",
+          "q/cortelyou-rd",
+          "q/avenue-h",
+          "q/avenue-j",
+          "q/avenue-m",
+          "q/avenue-u-brighton",
+          "q/neck-rd",
+          "q/w-8-st-ny-aquarium"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "q-coney-island-stillwell-av-to-96-st-second-av"
+        ],
+        "stations": [
+          "q/lexington-av-63-st",
+          "q/14-st-union-sq"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "q-96-st-second-av-to-coney-island-stillwell-av",
+          "q-coney-island-stillwell-av-to-96-st-second-av"
+        ],
+        "stations": [
+          "q/34-st-herald-sq"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座岛式站台、停里面股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1391593576",
+        "routes": [
+          "q-96-st-second-av-to-coney-island-stillwell-av"
+        ],
+        "stations": [
+          "q/14-st-union-sq"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "q-96-st-second-av-to-coney-island-stillwell-av",
+          "q-coney-island-stillwell-av-to-96-st-second-av"
+        ],
+        "stations": [
+          "q/atlantic-av-barclays-ctr"
+        ]
+      }
+    ],
+    "r": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座岛式站台、停外侧股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1387388127",
+        "routes": [
+          "r-forest-hills-71-av-to-bay-ridge-95-st"
+        ],
+        "stations": [
+          "r/forest-hills-71-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "r-forest-hills-71-av-to-bay-ridge-95-st",
+          "r-bay-ridge-95-st-to-forest-hills-71-av"
+        ],
+        "stations": [
+          "r/67-av",
+          "r/63-dr-rego-park",
+          "r/woodhaven-blvd-queens-blvd",
+          "r/grand-av-newtown",
+          "r/elmhurst-av",
+          "r/65-st",
+          "r/northern-blvd",
+          "r/46-st",
+          "r/steinway-st",
+          "r/36-st-queens-blvd",
+          "r/5-av-59-st",
+          "r/49-st",
+          "r/28-st-broadway",
+          "r/23-st-broadway",
+          "r/8-st-nyu",
+          "r/prince-st",
+          "r/canal-st-broadway-lexington",
+          "r/cortlandt-st",
+          "r/rector-st-broadway",
+          "r/dekalb-av-4-av",
+          "r/union-st",
+          "r/4-av-9-st",
+          "r/prospect-av-4-av",
+          "r/25-st",
+          "r/45-st",
+          "r/53-st",
+          "r/bay-ridge-av",
+          "r/77-st-4-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "r-forest-hills-71-av-to-bay-ridge-95-st",
+          "r-bay-ridge-95-st-to-forest-hills-71-av"
+        ],
+        "stations": [
+          "r/jackson-hts-roosevelt-av",
+          "r/34-st-herald-sq"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "r-forest-hills-71-av-to-bay-ridge-95-st",
+          "r-bay-ridge-95-st-to-forest-hills-71-av"
+        ],
+        "stations": [
+          "r/queens-plaza",
+          "r/lexington-av-59-st",
+          "r/57-st-7-av",
+          "r/times-sq-42-st",
+          "r/14-st-union-sq",
+          "r/city-hall",
+          "r/whitehall-st-south-ferry",
+          "r/court-st",
+          "r/jay-st-metrotech",
+          "r/atlantic-av-barclays-ctr",
+          "r/36-st-4-av",
+          "r/59-st-4-av",
+          "r/86-st-4-av",
+          "r/bay-ridge-95-st"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "r-bay-ridge-95-st-to-forest-hills-71-av"
+        ],
+        "stations": [
+          "r/forest-hills-71-av"
+        ]
+      }
+    ],
+    "w": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "w-astoria-ditmars-blvd-to-whitehall-st-south-ferry",
+          "w-whitehall-st-south-ferry-to-astoria-ditmars-blvd"
+        ],
+        "stations": [
+          "w/astoria-ditmars-blvd",
+          "w/astoria-blvd",
+          "w/lexington-av-59-st",
+          "w/57-st-7-av",
+          "w/times-sq-42-st",
+          "w/14-st-union-sq",
+          "w/city-hall"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "w-astoria-ditmars-blvd-to-whitehall-st-south-ferry"
+        ],
+        "stations": [
+          "w/queensboro-plaza"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "w-astoria-ditmars-blvd-to-whitehall-st-south-ferry",
+          "w-whitehall-st-south-ferry-to-astoria-ditmars-blvd"
+        ],
+        "stations": [
+          "w/30-av",
+          "w/broadway-astoria",
+          "w/36-av",
+          "w/39-av-dutch-kills",
+          "w/5-av-59-st",
+          "w/49-st",
+          "w/28-st-broadway",
+          "w/23-st-broadway",
+          "w/8-st-nyu",
+          "w/prince-st",
+          "w/canal-st-broadway-lexington",
+          "w/cortlandt-st",
+          "w/rector-st-broadway"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "w-whitehall-st-south-ferry-to-astoria-ditmars-blvd"
+        ],
+        "stations": [
+          "w/queensboro-plaza"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "w-astoria-ditmars-blvd-to-whitehall-st-south-ferry",
+          "w-whitehall-st-south-ferry-to-astoria-ditmars-blvd"
+        ],
+        "stations": [
+          "w/34-st-herald-sq"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "en-pages",
+        "note": "三股道两座岛式站台，W 线在这里折返，停哪股道、开哪边没有写",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1387287220",
+        "routes": [
+          "w-astoria-ditmars-blvd-to-whitehall-st-south-ferry",
+          "w-whitehall-st-south-ferry-to-astoria-ditmars-blvd"
+        ],
+        "stations": [
+          "w/whitehall-st-south-ferry"
+        ]
+      }
+    ],
+    "gs": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "gs-times-sq-42-st-to-grand-central-42-st",
+          "gs-grand-central-42-st-to-times-sq-42-st"
+        ],
+        "stations": [
+          "gs/times-sq-42-st",
+          "gs/grand-central-42-st"
+        ]
+      }
+    ],
+    "fs": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "fs-franklin-av-to-prospect-park"
+        ],
+        "stations": [
+          "fs/franklin-av",
+          "fs/park-pl",
+          "fs/prospect-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "fs-franklin-av-to-prospect-park",
+          "fs-prospect-park-to-franklin-av"
+        ],
+        "stations": [
+          "fs/botanic-garden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "fs-prospect-park-to-franklin-av"
+        ],
+        "stations": [
+          "fs/franklin-av",
+          "fs/park-pl",
+          "fs/prospect-park"
+        ]
+      }
+    ],
+    "h": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390347500",
+        "routes": [
+          "h-broad-channel-to-rockaway-park-beach-116-st"
+        ],
+        "stations": [
+          "h/broad-channel"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "h-broad-channel-to-rockaway-park-beach-116-st",
+          "h-rockaway-park-beach-116-st-to-broad-channel"
+        ],
+        "stations": [
+          "h/beach-90-st",
+          "h/beach-98-st",
+          "h/beach-105-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "h-rockaway-park-beach-116-st-to-broad-channel"
+        ],
+        "stations": [
+          "h/broad-channel"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "h-broad-channel-to-rockaway-park-beach-116-st",
+          "h-rockaway-park-beach-116-st-to-broad-channel"
+        ],
+        "stations": [
+          "h/rockaway-park-beach-116-st"
+        ]
+      }
+    ],
+    "1": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "1-van-cortlandt-park-242-st-to-south-ferry",
+          "1-south-ferry-to-van-cortlandt-park-242-st"
+        ],
+        "stations": [
+          "1/van-cortlandt-park-242-st",
+          "1/96-st-bway-7-av",
+          "1/72-st-bway-7-av",
+          "1/times-sq-42-st",
+          "1/14-st-6-av-7-av",
+          "1/chambers-st-bway-7-av",
+          "1/south-ferry"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "1-van-cortlandt-park-242-st-to-south-ferry",
+          "1-south-ferry-to-van-cortlandt-park-242-st"
+        ],
+        "stations": [
+          "1/238-st",
+          "1/231-st",
+          "1/marble-hill-225-st",
+          "1/215-st",
+          "1/207-st",
+          "1/dyckman-st-bway-7-av",
+          "1/191-st",
+          "1/181-st-bway-7-av",
+          "1/168-st-washington-hts",
+          "1/157-st",
+          "1/145-st-bway-7-av",
+          "1/137-st-city-college",
+          "1/125-st-bway-7-av",
+          "1/116-st-columbia-university",
+          "1/cathedral-pkwy-110-st-bway-7-av",
+          "1/103-st-bway-7-av",
+          "1/86-st-bway-7-av",
+          "1/79-st-bway-7-av",
+          "1/66-st-lincoln-center",
+          "1/50-st-bway-7-av",
+          "1/34-st-penn-station-bway-7-av",
+          "1/28-st-bway-7-av",
+          "1/23-st-bway-7-av",
+          "1/18-st",
+          "1/christopher-st-stonewall",
+          "1/houston-st",
+          "1/canal-st-bway-7-av",
+          "1/franklin-st",
+          "1/wtc-cortlandt",
+          "1/rector-st-bway-7-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "1-van-cortlandt-park-242-st-to-south-ferry",
+          "1-south-ferry-to-van-cortlandt-park-242-st"
+        ],
+        "stations": [
+          "1/59-st-columbus-circle"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "2-wakefield-241-st-to-flatbush-av-brooklyn-college",
+          "2-flatbush-av-brooklyn-college-to-wakefield-241-st"
+        ],
+        "stations": [
+          "2/wakefield-241-st",
+          "2/gun-hill-rd-white-plains-rd",
+          "2/110-st-malcolm-x-plaza",
+          "2/34-st-penn-station-bway-7-av",
+          "2/park-place",
+          "2/fulton-st-manhattan",
+          "2/wall-st-clark",
+          "2/clark-st",
+          "2/nevins-st",
+          "2/grand-army-plaza",
+          "2/franklin-av-medgar-evers-college"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "2-wakefield-241-st-to-flatbush-av-brooklyn-college",
+          "2-flatbush-av-brooklyn-college-to-wakefield-241-st"
+        ],
+        "stations": [
+          "2/nereid-av",
+          "2/233-st",
+          "2/225-st",
+          "2/219-st",
+          "2/burke-av",
+          "2/allerton-av",
+          "2/pelham-pkwy-white-plains-rd",
+          "2/bronx-park-east",
+          "2/west-farms-sq-e-tremont-av",
+          "2/174-st",
+          "2/freeman-st",
+          "2/simpson-st",
+          "2/intervale-av",
+          "2/prospect-av-white-plains-rd",
+          "2/jackson-av",
+          "2/3-av-149-st",
+          "2/149-st-hostos",
+          "2/135-st-lenox",
+          "2/125-st-lenox",
+          "2/96-st-bway-7-av",
+          "2/72-st-bway-7-av",
+          "2/times-sq-42-st",
+          "2/14-st-6-av-7-av",
+          "2/chambers-st-bway-7-av",
+          "2/hoyt-st",
+          "2/atlantic-av-barclays-ctr",
+          "2/bergen-st-eastern-pkwy",
+          "2/eastern-pkwy-brooklyn-museum",
+          "2/sterling-st",
+          "2/winthrop-st",
+          "2/church-av-nostrand",
+          "2/beverly-rd",
+          "2/newkirk-av-little-haiti",
+          "2/flatbush-av-brooklyn-college"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "2-wakefield-241-st-to-flatbush-av-brooklyn-college"
+        ],
+        "stations": [
+          "2/borough-hall"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座岛式站台、停外侧股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1391590136",
+        "routes": [
+          "2-wakefield-241-st-to-flatbush-av-brooklyn-college",
+          "2-flatbush-av-brooklyn-college-to-wakefield-241-st"
+        ],
+        "stations": [
+          "2/e-180-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390346596",
+        "routes": [
+          "2-wakefield-241-st-to-flatbush-av-brooklyn-college",
+          "2-flatbush-av-brooklyn-college-to-wakefield-241-st"
+        ],
+        "stations": [
+          "2/116-st-lenox"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写一座岛式站台。地图上站台画在外面，和条目、股道数据都不合，没有采用，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1381757884",
+        "routes": [
+          "2-wakefield-241-st-to-flatbush-av-brooklyn-college",
+          "2-flatbush-av-brooklyn-college-to-wakefield-241-st"
+        ],
+        "stations": [
+          "2/president-st-medgar-evers-college"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "两层各一座侧式站台。条目写站台都在股道的西南边，往北就是左边；地图量得也一样",
+        "routes": [
+          "2-flatbush-av-brooklyn-college-to-wakefield-241-st"
+        ],
+        "stations": [
+          "2/borough-hall"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "3-harlem-148-st-to-new-lots-av-new-lots",
+          "3-new-lots-av-new-lots-to-harlem-148-st"
+        ],
+        "stations": [
+          "3/harlem-148-st",
+          "3/110-st-malcolm-x-plaza",
+          "3/34-st-penn-station-bway-7-av",
+          "3/park-place",
+          "3/fulton-st-manhattan",
+          "3/wall-st-clark",
+          "3/clark-st",
+          "3/nevins-st",
+          "3/grand-army-plaza",
+          "3/franklin-av-medgar-evers-college",
+          "3/new-lots-av-new-lots"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "3-harlem-148-st-to-new-lots-av-new-lots"
+        ],
+        "stations": [
+          "3/crown-hts-utica-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "3-new-lots-av-new-lots-to-harlem-148-st"
+        ],
+        "stations": [
+          "3/nostrand-av-eastern-pkwy",
+          "3/kingston-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "3-harlem-148-st-to-new-lots-av-new-lots",
+          "3-new-lots-av-new-lots-to-harlem-148-st"
+        ],
+        "stations": [
+          "3/145-st-lenox",
+          "3/135-st-lenox",
+          "3/125-st-lenox",
+          "3/96-st-bway-7-av",
+          "3/72-st-bway-7-av",
+          "3/times-sq-42-st",
+          "3/14-st-6-av-7-av",
+          "3/chambers-st-bway-7-av",
+          "3/hoyt-st",
+          "3/atlantic-av-barclays-ctr",
+          "3/bergen-st-eastern-pkwy",
+          "3/eastern-pkwy-brooklyn-museum",
+          "3/sutter-av-rutland-rd",
+          "3/saratoga-av",
+          "3/rockaway-av-new-lots",
+          "3/junius-st",
+          "3/pennsylvania-av",
+          "3/van-siclen-av-new-lots"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "3-harlem-148-st-to-new-lots-av-new-lots"
+        ],
+        "stations": [
+          "3/borough-hall",
+          "3/nostrand-av-eastern-pkwy",
+          "3/kingston-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "3-new-lots-av-new-lots-to-harlem-148-st"
+        ],
+        "stations": [
+          "3/crown-hts-utica-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390346596",
+        "routes": [
+          "3-harlem-148-st-to-new-lots-av-new-lots",
+          "3-new-lots-av-new-lots-to-harlem-148-st"
+        ],
+        "stations": [
+          "3/116-st-lenox"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "两层各一座侧式站台。条目写站台都在股道的西南边，往北就是左边；地图量得也一样",
+        "routes": [
+          "3-new-lots-av-new-lots-to-harlem-148-st"
+        ],
+        "stations": [
+          "3/borough-hall"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "4-woodlawn-to-crown-hts-utica-av",
+          "4-crown-hts-utica-av-to-woodlawn"
+        ],
+        "stations": [
+          "4/woodlawn",
+          "4/burnside-av",
+          "4/149-st-hostos",
+          "4/atlantic-av-barclays-ctr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "4-woodlawn-to-crown-hts-utica-av",
+          "4-crown-hts-utica-av-to-woodlawn"
+        ],
+        "stations": [
+          "4/mosholu-pkwy",
+          "4/bedford-park-blvd-lehman-college",
+          "4/kingsbridge-rd-jerome",
+          "4/fordham-rd-jerome",
+          "4/183-st",
+          "4/176-st",
+          "4/mt-eden-av",
+          "4/170-st-jerome",
+          "4/167-st-jerome",
+          "4/161-st-yankee-stadium",
+          "4/138-st-grand-concourse",
+          "4/86-st-lexington",
+          "4/59-st-lexington",
+          "4/14-st-union-sq",
+          "4/brooklyn-bridge-city-hall",
+          "4/borough-hall",
+          "4/nevins-st",
+          "4/franklin-av-medgar-evers-college"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "4-woodlawn-to-crown-hts-utica-av"
+        ],
+        "stations": [
+          "4/grand-central-42-st",
+          "4/crown-hts-utica-av"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-pages",
+        "note": "条目写上下层都开左边",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1387372288",
+        "routes": [
+          "4-woodlawn-to-crown-hts-utica-av",
+          "4-crown-hts-utica-av-to-woodlawn"
+        ],
+        "stations": [
+          "4/125-st-lexington"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1387388867",
+        "routes": [
+          "4-woodlawn-to-crown-hts-utica-av",
+          "4-crown-hts-utica-av-to-woodlawn"
+        ],
+        "stations": [
+          "4/fulton-st-manhattan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1391590091",
+        "routes": [
+          "4-woodlawn-to-crown-hts-utica-av",
+          "4-crown-hts-utica-av-to-woodlawn"
+        ],
+        "stations": [
+          "4/wall-st-lexington"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写往南停岛式站台，它在股道东边，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1391590101",
+        "routes": [
+          "4-woodlawn-to-crown-hts-utica-av"
+        ],
+        "stations": [
+          "4/bowling-green"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "4-crown-hts-utica-av-to-woodlawn"
+        ],
+        "stations": [
+          "4/grand-central-42-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写往北停另一座侧式站台，岛式那边有围栏，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1391590101",
+        "routes": [
+          "4-crown-hts-utica-av-to-woodlawn"
+        ],
+        "stations": [
+          "4/bowling-green"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写下层一座岛式站台，西边慢车、东边快车；4 线停东边那股，往北，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1387388990",
+        "routes": [
+          "4-crown-hts-utica-av-to-woodlawn"
+        ],
+        "stations": [
+          "4/crown-hts-utica-av"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "5-eastchester-dyre-av-to-flatbush-av-brooklyn-college",
+          "5-flatbush-av-brooklyn-college-to-eastchester-dyre-av"
+        ],
+        "stations": [
+          "5/eastchester-dyre-av",
+          "5/pelham-pkwy-dyre",
+          "5/atlantic-av-barclays-ctr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "5-eastchester-dyre-av-to-flatbush-av-brooklyn-college",
+          "5-flatbush-av-brooklyn-college-to-eastchester-dyre-av"
+        ],
+        "stations": [
+          "5/baychester-av",
+          "5/gun-hill-rd-dyre",
+          "5/morris-park",
+          "5/west-farms-sq-e-tremont-av",
+          "5/174-st",
+          "5/freeman-st",
+          "5/simpson-st",
+          "5/intervale-av",
+          "5/prospect-av-white-plains-rd",
+          "5/jackson-av",
+          "5/3-av-149-st",
+          "5/149-st-hostos",
+          "5/138-st-grand-concourse",
+          "5/86-st-lexington",
+          "5/59-st-lexington",
+          "5/14-st-union-sq",
+          "5/brooklyn-bridge-city-hall",
+          "5/borough-hall",
+          "5/nevins-st",
+          "5/franklin-av-medgar-evers-college",
+          "5/sterling-st",
+          "5/winthrop-st",
+          "5/church-av-nostrand",
+          "5/beverly-rd",
+          "5/newkirk-av-little-haiti",
+          "5/flatbush-av-brooklyn-college"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "5-eastchester-dyre-av-to-flatbush-av-brooklyn-college"
+        ],
+        "stations": [
+          "5/grand-central-42-st"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座岛式站台、停外侧股道，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1391590136",
+        "routes": [
+          "5-eastchester-dyre-av-to-flatbush-av-brooklyn-college",
+          "5-flatbush-av-brooklyn-college-to-eastchester-dyre-av"
+        ],
+        "stations": [
+          "5/e-180-st"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-pages",
+        "note": "条目写上下层都开左边",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1387372288",
+        "routes": [
+          "5-eastchester-dyre-av-to-flatbush-av-brooklyn-college",
+          "5-flatbush-av-brooklyn-college-to-eastchester-dyre-av"
+        ],
+        "stations": [
+          "5/125-st-lexington"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1387388867",
+        "routes": [
+          "5-eastchester-dyre-av-to-flatbush-av-brooklyn-college",
+          "5-flatbush-av-brooklyn-college-to-eastchester-dyre-av"
+        ],
+        "stations": [
+          "5/fulton-st-manhattan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写两座侧式站台，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1391590091",
+        "routes": [
+          "5-eastchester-dyre-av-to-flatbush-av-brooklyn-college",
+          "5-flatbush-av-brooklyn-college-to-eastchester-dyre-av"
+        ],
+        "stations": [
+          "5/wall-st-lexington"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写往南停岛式站台，它在股道东边，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1391590101",
+        "routes": [
+          "5-eastchester-dyre-av-to-flatbush-av-brooklyn-college"
+        ],
+        "stations": [
+          "5/bowling-green"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写一座岛式站台。地图上站台画在外面，和条目、股道数据都不合，没有采用，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1381757884",
+        "routes": [
+          "5-eastchester-dyre-av-to-flatbush-av-brooklyn-college",
+          "5-flatbush-av-brooklyn-college-to-eastchester-dyre-av"
+        ],
+        "stations": [
+          "5/president-st-medgar-evers-college"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，上下几层的站台叠在一起，不很清楚；按站台形式和停的股道推，也是这一边",
+        "routes": [
+          "5-flatbush-av-brooklyn-college-to-eastchester-dyre-av"
+        ],
+        "stations": [
+          "5/grand-central-42-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-pages",
+        "note": "地图上量不清。车站条目写往北停另一座侧式站台，岛式那边有围栏，靠右行车，按此推",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1391590101",
+        "routes": [
+          "5-flatbush-av-brooklyn-college-to-eastchester-dyre-av"
+        ],
+        "stations": [
+          "5/bowling-green"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "6-pelham-bay-park-to-brooklyn-bridge-city-hall",
+          "6-brooklyn-bridge-city-hall-to-pelham-bay-park"
+        ],
+        "stations": [
+          "6/pelham-bay-park",
+          "6/parkchester",
+          "6/hunts-point-av",
+          "6/3-av-138-st",
+          "6/grand-central-42-st",
+          "6/14-st-union-sq",
+          "6/brooklyn-bridge-city-hall"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "6-pelham-bay-park-to-brooklyn-bridge-city-hall",
+          "6-brooklyn-bridge-city-hall-to-pelham-bay-park"
+        ],
+        "stations": [
+          "6/buhre-av",
+          "6/middletown-rd",
+          "6/westchester-sq-e-tremont-av",
+          "6/zerega-av",
+          "6/castle-hill-av",
+          "6/st-lawrence-av",
+          "6/morrison-av-soundview",
+          "6/elder-av",
+          "6/whitlock-av",
+          "6/longwood-av",
+          "6/e-149-st",
+          "6/e-143-st-st-marys-st",
+          "6/cypress-av",
+          "6/brook-av",
+          "6/125-st-lexington",
+          "6/116-st-lexington",
+          "6/110-st",
+          "6/103-st-lexington",
+          "6/96-st-lexington",
+          "6/86-st-lexington",
+          "6/77-st-lexington",
+          "6/68-st-hunter-college",
+          "6/59-st-lexington",
+          "6/51-st",
+          "6/33-st",
+          "6/28-st-lexington",
+          "6/23-st-baruch-college",
+          "6/astor-pl",
+          "6/bleecker-st",
+          "6/spring-st-lexington",
+          "6/canal-st-broadway-lexington"
+        ]
+      }
+    ],
+    "6x": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "6x-pelham-bay-park-to-brooklyn-bridge-city-hall",
+          "6x-brooklyn-bridge-city-hall-to-pelham-bay-park"
+        ],
+        "stations": [
+          "6x/pelham-bay-park",
+          "6x/grand-central-42-st",
+          "6x/14-st-union-sq",
+          "6x/brooklyn-bridge-city-hall"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "6x-pelham-bay-park-to-brooklyn-bridge-city-hall",
+          "6x-brooklyn-bridge-city-hall-to-pelham-bay-park"
+        ],
+        "stations": [
+          "6x/buhre-av",
+          "6x/middletown-rd",
+          "6x/westchester-sq-e-tremont-av",
+          "6x/zerega-av",
+          "6x/castle-hill-av",
+          "6x/116-st-lexington",
+          "6x/110-st",
+          "6x/103-st-lexington",
+          "6x/96-st-lexington",
+          "6x/86-st-lexington",
+          "6x/77-st-lexington",
+          "6x/68-st-hunter-college",
+          "6x/59-st-lexington",
+          "6x/51-st",
+          "6x/33-st",
+          "6x/28-st-lexington",
+          "6x/23-st-baruch-college",
+          "6x/astor-pl",
+          "6x/bleecker-st",
+          "6x/spring-st-lexington",
+          "6x/canal-st-broadway-lexington"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "en-pages",
+        "note": "停中间那股道，两边都有站台，平时开哪边没有写",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390344276",
+        "routes": [
+          "6x-pelham-bay-park-to-brooklyn-bridge-city-hall",
+          "6x-brooklyn-bridge-city-hall-to-pelham-bay-park"
+        ],
+        "stations": [
+          "6x/parkchester"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "en-pages",
+        "note": "停中间那股道，两边都有站台，平时开哪边没有写",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1392701691",
+        "routes": [
+          "6x-pelham-bay-park-to-brooklyn-bridge-city-hall",
+          "6x-brooklyn-bridge-city-hall-to-pelham-bay-park"
+        ],
+        "stations": [
+          "6x/hunts-point-av"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "en-pages",
+        "note": "停中间那股道，两边都有站台，平时开哪边没有写",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390344053",
+        "routes": [
+          "6x-pelham-bay-park-to-brooklyn-bridge-city-hall",
+          "6x-brooklyn-bridge-city-hall-to-pelham-bay-park"
+        ],
+        "stations": [
+          "6x/3-av-138-st"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-pages",
+        "note": "条目写开右边",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1387372288",
+        "routes": [
+          "6x-pelham-bay-park-to-brooklyn-bridge-city-hall",
+          "6x-brooklyn-bridge-city-hall-to-pelham-bay-park"
+        ],
+        "stations": [
+          "6x/125-st-lexington"
+        ]
+      }
+    ],
+    "7x": [
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "osm-platform",
+        "note": "终点站三股道两座岛，停哪股道就开哪边，平时怎么停没有写",
+        "routes": [
+          "7x-flushing-main-st-to-34-st-hudson-yards",
+          "7x-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7x/flushing-main-st"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7x-flushing-main-st-to-34-st-hudson-yards"
+        ],
+        "stations": [
+          "7x/mets-willets-point"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7x-flushing-main-st-to-34-st-hudson-yards",
+          "7x-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7x/grand-central-42-st",
+          "7x/5-av",
+          "7x/times-sq-42-st",
+          "7x/34-st-hudson-yards"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7x-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7x/queensboro-plaza"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "en-pages",
+        "note": "停中间那股道，两边都有站台，平时开哪边没有写",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390349353",
+        "routes": [
+          "7x-flushing-main-st-to-34-st-hudson-yards",
+          "7x-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7x/junction-blvd"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "en-pages",
+        "note": "停中间那股道，两边都有站台，平时开哪边没有写",
+        "page": "https://en.wikipedia.org/w/index.php?oldid=1390342722",
+        "routes": [
+          "7x-flushing-main-st-to-34-st-hudson-yards",
+          "7x-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7x/61-st-woodside"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7x-flushing-main-st-to-34-st-hudson-yards"
+        ],
+        "stations": [
+          "7x/queensboro-plaza"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7x-flushing-main-st-to-34-st-hudson-yards",
+          "7x-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7x/court-sq",
+          "7x/hunters-point-av",
+          "7x/vernon-blvd-jackson-av"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7x-34-st-hudson-yards-to-flushing-main-st"
+        ],
+        "stations": [
+          "7x/mets-willets-point"
+        ]
+      }
+    ],
+    "si": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "si-st-george-to-tottenville",
+          "si-tottenville-to-st-george"
+        ],
+        "stations": [
+          "si/st-george",
+          "si/tompkinsville",
+          "si/stapleton",
+          "si/grasmere",
+          "si/bay-terrace",
+          "si/tottenville"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "si-st-george-to-tottenville",
+          "si-tottenville-to-st-george"
+        ],
+        "stations": [
+          "si/clifton",
+          "si/old-town",
+          "si/dongan-hills",
+          "si/jefferson-av",
+          "si/grant-city",
+          "si/new-dorp",
+          "si/oakwood-heights",
+          "si/great-kills",
+          "si/eltingville",
+          "si/annadale",
+          "si/huguenot",
+          "si/princes-bay",
+          "si/pleasant-plains",
+          "si/richmond-valley",
+          "si/arthur-kill"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

@@ -7,11 +7,12 @@ import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { createTrackHeights } from '../../src/world/city-heights.ts'
 import { createRoutePath, type ExteriorPath } from '../../src/world/exterior.ts'
 import { createRideLight, lightsAlong, trussShade, type RideLight } from '../../src/world/ride-light.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 // 整条线一段段扫：日光和送进着色器的每个量都得是有限的数。有一个不是，后期处理就会把整张画面弄黑。
 
 const network = JSON.parse(readFileSync(new URL('../../data/shanghai/network.json', import.meta.url), 'utf8')) as ShanghaiNetwork
-const routes = createShanghaiRoutes(network), bridge = createRiverBridge(routes) ?? assert.fail('没有桥'), heights = createTrackHeights(network), { size } = bridge
+const routes = createShanghaiRoutes(network), bridge = createRiverBridge(routes) ?? assert.fail('没有桥'), heights = createTrackHeights(network, readRise('shanghai')), { size } = bridge
 const pathOf = (id: string): ExteriorPath => ({ ...createRoutePath(routes.route(id), heights.along(id)), carries: bridge.carries, trussPanelM: size.lengthM / size.panels })
 const LINE_5 = ['5-xinzhuang-to-fengxian-xincheng', '5-fengxian-xincheng-to-xinzhuang'] as const
 /** 离桥头这么近的地方一米一步 */

@@ -1,4 +1,6 @@
 import config from '../../data/shanghai/metro-power.json'
+import { isFormat, perCity } from './city-facts.ts'
+import { guidewayProblems, type Guideway } from './guideway.ts'
 import type { FleetSource } from './metro-fleet.ts'
 
 // 各线正线怎么供电：头顶的接触网、旁边的第三轨、导向梁里的供电轨。资料在 metro-power.json，这里只查，不画。
@@ -15,10 +17,12 @@ export interface PowerFact {
   /** 另外几份说法相同的来源 */
   readonly also?: readonly string[]
   readonly claims?: readonly PowerClaim[]
+  /** 不是普通两条钢轨的才写，尺寸逐项带等级 */
+  readonly guideway?: Guideway
 }
 interface RawConfig { readonly sources: Readonly<Record<string, FleetSource>>; readonly lines: Readonly<Record<string, PowerFact>> }
 // JSON 里的字符串推不出字面量类型。内容由 powerProblems 逐项核对，见 metro-power.test.ts
-const raw = config as unknown as RawConfig
+const power = perCity('metro-power', config, (raw) => raw as RawConfig)
 
 const KINDS: readonly unknown[] = ['catenary', 'third-rail', 'guide-rail']
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -27,7 +31,7 @@ const listOf = (value: unknown): readonly unknown[] => (Array.isArray(value) ? v
 
 /** 逐项检查，返回问题。每条线恰好一条；没有定论的至少并列两种说法 */
 export function powerProblems(data: unknown, lines: readonly { readonly id: string }[]): string[] {
-  if (!isRecord(data) || data.schema !== 'itrain.shanghai-power/1' || !isRecord(data.sources) || !isRecord(data.lines)) return ['格式不对']
+  if (!isRecord(data) || !isFormat(data.schema, 'power') || !isRecord(data.sources) || !isRecord(data.lines)) return ['格式不对']
   const { sources, lines: facts } = data, problems: string[] = [], isKnown = (id: unknown): boolean => isText(id) && Object.hasOwn(sources, id)
   for (const [id, source] of Object.entries(sources)) for (const key of ['title', 'publisher', 'url', 'date', 'scope']) if (!isRecord(source) || !isText(source[key])) problems.push(`来源 ${id} 缺 ${key}`)
   for (const id of Object.keys(facts)) if (!lines.some((line) => line.id === id)) problems.push(`没有线路 ${id}`)
@@ -38,14 +42,15 @@ export function powerProblems(data: unknown, lines: readonly { readonly id: stri
     const claims = listOf(fact.claims).filter(isRecord), said = new Set(claims.map(({ value }) => value))
     if (!claims.every(({ value, source }) => KINDS.includes(value) && isKnown(source))) problems.push(`${id} 并列的说法不对`)
     if (fact.value === null ? fact.level !== 'unknown' || said.size < 2 : fact.level !== 'public' || !KINDS.includes(fact.value) || claims.length > 0) problems.push(`${id} 的供电方式或等级不对`)
+    problems.push(...guidewayProblems(id, fact.guideway, isKnown))
   }
   return problems
 }
 
 /** 这条线的供电方式。没有登记的是 null */
-export const powerOf = (line: string): PowerFact | null => (Object.hasOwn(raw.lines, line) ? raw.lines[line] ?? null : null)
+export const powerOf = (line: string): PowerFact | null => { const { lines } = power(); return Object.hasOwn(lines, line) ? lines[line] ?? null : null }
 export function powerSourceOf(id: string): FleetSource {
-  const source = raw.sources[id]
+  const source = power().sources[id]
   if (!source) throw new Error(`没有来源 ${id}`)
   return source
 }

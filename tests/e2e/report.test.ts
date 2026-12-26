@@ -63,7 +63,7 @@ describe('挑错和到站页', { concurrency: 2 }, () => {
     await click(page, '导出 JSON')
     const text = readFileSync(await (await waiting).path(), 'utf8'), { reports } = JSON.parse(text) as { reports: Record<string, unknown>[] }
     assert.deepEqual([reports.length, reports[0]?.note, reports[0]?.category, reports[0]?.lineId], [1, HTML, 'curve', 'shanghai-3'])
-    assert.deepEqual(Object.keys(reports[0] ?? {}).sort(), ['category', 'clockS', 'evidence', 'lineHash', 'lineId', 'madeAt', 'note', 'place', 'screenshot', 'speedMs', 'x'])
+    assert.deepEqual(Object.keys(reports[0] ?? {}).sort(), ['category', 'city', 'clockS', 'evidence', 'lineHash', 'lineId', 'madeAt', 'note', 'place', 'screenshot', 'speedMs', 'x'])
     await click(page, '删除')
     assert.equal(await page.locator('.report-list li').count(), 1, '要按两次')
     await click(page, '再按一次就删掉')

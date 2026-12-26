@@ -1,0 +1,73 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "平日的行车间隔，秒。hours 是早高峰起止、晚高峰起止，7 点到 9 点、17 点到 19 点半。",
+  "sources": {
+    "wiki-r": {
+      "title": "淡水信義線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96204484",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-g": {
+      "title": "松山新店線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96214207",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-o": {
+      "title": "中和新蘆線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96214215",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-bl": {
+      "title": "板南線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96204505",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "trtc-headway": {
+      "title": "臺北捷運路線發車班距頻率",
+      "publisher": "臺北大眾捷運股份有限公司",
+      "url": "https://data.gov.tw/dataset/131736",
+      "date": "2022-08-27，一部分 2024-10-23 更新",
+      "accessed": "2026-12-25",
+      "scope": "各线各交路平日、假日分时段的发车间隔，写的是一个范围",
+      "licence": "政府資料開放授權條款第1版",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "unknown": {},
+  "lines": {
+    "br": {"hours": [7, 9, 17, 19.5], "level": "public", "kind": "average", "source": "trtc-headway", "date": "2022-08-27 更新的表", "zones": [{"between": ["taipei-zoo", "taipei-nangang-exhibition-center"], "am": 180, "flat": 420, "pm": 180, "other": null}], "note": "高峰 2 到 4 分钟，平峰 4 到 10 分钟，取中间。"},
+    "r": {"hours": [7, 9, 17, 19.5], "level": "public", "kind": "average", "source": "wiki-r", "date": "2026-12-25 看到的条目", "zones": [{"between": ["guangci-fengtian-temple", "beitou"], "am": 180, "flat": 270, "pm": 180, "other": null}, {"between": ["beitou", "tamsui"], "am": 360, "flat": 540, "pm": 360, "other": null}], "note": "高峰全程约 6 分钟、广慈/奉天宫到北投约 3 分钟；平峰 8 到 10 分钟、重叠段 4 到 5 分钟。官方写的是范围，取中间。另有开放资料《臺北捷運路線發車班距頻率》按交路分写，两份对得上。"},
+    "rx": {"hours": [7, 9, 17, 19.5], "level": "public", "kind": "average", "source": "trtc-headway", "date": "2022-08-27 更新的表", "zones": [{"between": ["beitou", "xinbeitou"], "am": 450, "flat": 600, "pm": 450, "other": null}], "note": "高峰 7 到 8 分钟，平峰 10 分钟，取中间。早高峰从 6 点半算起。"},
+    "g": {"hours": [7, 9, 17, 19.5], "level": "public", "kind": "average", "source": "wiki-g", "date": "2026-12-25 看到的条目", "zones": [{"between": ["xindian", "taipower-building"], "am": 300, "flat": 420, "pm": 300, "other": null}, {"between": ["taipower-building", "songshan"], "am": 180, "flat": 420, "pm": 180, "other": null}], "note": "高峰台电大楼以北约 3 分钟、以南约 4 到 6 分钟；平峰 6 到 8 分钟。官方写的是范围，取中间。另有开放资料《臺北捷運路線發車班距頻率》按交路分写，两份对得上。"},
+    "gx": {"hours": [7, 9, 17, 19.5], "level": "public", "kind": "average", "source": "trtc-headway", "date": "2022-08-27 更新的表", "zones": [{"between": ["qizhang", "xiaobitan"], "am": 960, "flat": 960, "pm": 960, "other": null}], "note": "全天 12 到 20 分钟，取中间。"},
+    "o": {"hours": [7, 9, 17, 19.5], "level": "public", "kind": "average", "source": "wiki-o", "date": "2026-12-25 看到的条目", "zones": [{"between": ["nanshijiao", "huilong"], "am": 360, "flat": 570, "pm": 360, "other": null}], "note": "只数往回龙的车。南势角到大桥头两个方向的车合起来，高峰约 3 分钟、平峰 4 分半到 5 分钟。官方写的是范围，取中间。另有开放资料《臺北捷運路線發車班距頻率》按交路分写，两份对得上。"},
+    "ol": {"hours": [7, 9, 17, 19.5], "level": "public", "kind": "average", "source": "wiki-o", "date": "2026-12-25 看到的条目", "zones": [{"between": ["nanshijiao", "luzhou"], "am": 360, "flat": 570, "pm": 360, "other": null}], "note": "只数往芦洲的车。南势角到大桥头两个方向的车合起来，高峰约 3 分钟、平峰 4 分半到 5 分钟。官方写的是范围，取中间。另有开放资料《臺北捷運路線發車班距頻率》按交路分写，两份对得上。"},
+    "bl": {"hours": [7, 9, 17, 19.5], "level": "public", "kind": "average", "source": "wiki-bl", "date": "2026-12-25 看到的条目", "zones": [{"between": ["dingpu", "far-eastern-hospital"], "am": 330, "flat": 570, "pm": 330, "other": null}, {"between": ["far-eastern-hospital", "taipei-nangang-exhibition-center"], "am": 165, "flat": 285, "pm": 165, "other": null}], "note": "高峰 5 到 6 分钟、重叠段 2 分半到 3 分钟；平峰 9 到 10 分钟、重叠段 4 分半到 5 分钟。板桥往昆阳早上 7:40 到 8:40 有加开，约 2 分 15 秒，没有另写。官方写的是范围，取中间。另有开放资料《臺北捷運路線發車班距頻率》按交路分写，两份对得上。"}
+  }
+}

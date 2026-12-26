@@ -1,0 +1,2546 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "1.0.0",
+  "note": "每条线一种代表列车。topKmh 是全线或这型车的最高速度，不是任何一段的限速。4、5、6 号线是直线电机车，18、22 号线是市域车，APM 线是胶轮车，各用各自的数；没有公开数的由广州同级别的车推定，不套上海的车。4 号线取首批 L1 型。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "data/guangzhou/README.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "gzmtr-train": {
+      "title": "四号线列车介绍（网页存档）",
+      "publisher": "广州地铁集团有限公司",
+      "url": "https://web.archive.org/web/20211108055828/https://cs.gzmtr.com/website/lcjs-line5.html",
+      "date": "2013-12-24",
+      "accessed": "2026-12-25",
+      "scope": "运营方自己的介绍：4 节、约 71 m、宽 2.8 m、每节每侧 3 门、90 km/h、直线电机",
+      "licence": "运营方网页，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-l1": {
+      "title": "廣州地鐵四號線列車",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95424913",
+      "date": "2026-11-06",
+      "accessed": "2026-12-25",
+      "scope": "L1 型车的尺寸、起动加速度和减速度，条目注明取自 2006 年《都市快轨交通》的车辆论文和运营方介绍。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "beijing-fleets": {
+      "title": "北京大兴机场线代表列车（8 节市域 D 型、160 km/h）",
+      "publisher": "本项目，出处见 data/beijing/metro-fleets.json",
+      "url": "data/beijing/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "拿来类推车高，不是广州的车",
+      "licence": "本项目整理的事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "book-a": {
+      "title": "《城市轨道交通车辆应用技术》第 13 章 3.1 基本技术条件",
+      "publisher": "QQ 阅读",
+      "url": "https://m.inf.qq.com/read/1023727312/13",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "各型车的通用尺寸和每侧车门数，不是这批车的资料",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "car-11": {
+      "title": "廣州地鐵十一號線列車",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95424903",
+      "date": "2026-11-06",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-12": {
+      "title": "广州地铁十二号线列车",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95401283",
+      "date": "2026-11-04",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-a1": {
+      "title": "廣州地鐵一號線列車",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95575562",
+      "date": "2026-11-13",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-a2": {
+      "title": "廣州地鐵長客-龐巴迪Movia 456列車",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95951733",
+      "date": "2026-12-02",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-a4": {
+      "title": "廣州地鐵二八號線列車",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95424877",
+      "date": "2026-11-06",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-a5": {
+      "title": "廣州地鐵一二八號線增購列車",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95424845",
+      "date": "2026-11-06",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-a7": {
+      "title": "广州地铁十三号线列车",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93877117",
+      "date": "2026-08-13",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-apm": {
+      "title": "广州地铁INNOVIA APM 100列车",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95758933",
+      "date": "2026-11-22",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-b1": {
+      "title": "廣州地鐵三號線列車",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95424870",
+      "date": "2026-11-06",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-b2": {
+      "title": "广州地铁三号线北延段／增购列车",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95401182",
+      "date": "2026-11-04",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-b5": {
+      "title": "廣州地鐵七號線列車",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92699916",
+      "date": "2026-05-18",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-b6": {
+      "title": "廣州地鐵九號線列車",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95424876",
+      "date": "2026-11-06",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-b7": {
+      "title": "廣州地鐵十四號線／二十一號線列車",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95424906",
+      "date": "2026-11-06",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-b13": {
+      "title": "广州地铁十号线列车",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95401286",
+      "date": "2026-11-04",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-d1": {
+      "title": "广州地铁十八号线／二十二号线列车",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92697446",
+      "date": "2026-05-17",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-f2": {
+      "title": "佛山地铁二号线列车",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93089627",
+      "date": "2026-06-16",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-gf": {
+      "title": "廣佛地鐵列車",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95424223",
+      "date": "2026-11-06",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-l2": {
+      "title": "廣州地鐵五號線列車",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95424880",
+      "date": "2026-11-06",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-l2ext": {
+      "title": "廣州地鐵五號線東延段列車",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95424901",
+      "date": "2026-11-06",
+      "accessed": "2026-12-25",
+      "scope": "5 号线东延段列车（L7 型）每节每侧 3 门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-l3": {
+      "title": "广州地铁六号线列车",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93020295",
+      "date": "2026-06-11",
+      "accessed": "2026-12-25",
+      "scope": "这型车的编组、尺寸、最高速度，有的还写了起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "cnr-f3": {
+      "title": "全线贯通了！69.5公里南北纵贯，佛山地铁3号线彻底告别分段运营",
+      "publisher": "佛山+ / 央广网",
+      "url": "https://www.cnr.cn/gd/guangdongyaowen/20260618/t20260618_527667022.shtml",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "佛山 3 号线贯通：里程、全自动运行",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "fs-f3": {
+      "title": "佛山地铁3号线6月18日全线通车（佛山市政府网微博）",
+      "publisher": "佛山市政府网",
+      "url": "https://m.weibo.cn/detail/5310461369123668",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "佛山 3 号线最高速度",
+      "licence": "政府网站，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "gov-1230": {
+      "title": "广州地铁22号线后通段开通 大幅缩短广州西部与南部的时空距离",
+      "publisher": "广州市人民政府",
+      "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10615489.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "22 号线的里程和最高速度",
+      "licence": "政府网站，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "gzmtr-apm": {
+      "title": "地铁列车简历 | APM线",
+      "publisher": "广州地铁（搜狐号）",
+      "url": "https://www.sohu.com/a/125537636_391252",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "APM 线列车：每节每侧 2 组门",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "nd-spd": {
+      "title": "广州地铁16条线路的最高时速，看看你搭的那趟车跑多快",
+      "publisher": "南方都市报",
+      "url": "https://m.mp.oeeee.com/a/BAAFRD000020221209747524.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "各线最高速度，稿子写资料来自运营方",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "nf-f2": {
+      "title": "佛山地铁二号线首列车下线，实现佛山车佛山造",
+      "publisher": "南方日报 / 南方+",
+      "url": "http://static.nfapp.southcn.com/content/201906/27/c2359104.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "佛山 2 号线列车的最高速度",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-1": {
+      "title": "广州地铁1号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%811%E5%8F%B7%E7%BA%BF&oldid=96054706",
+      "date": "2026-12-06",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2": {
+      "title": "广州地铁2号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%812%E5%8F%B7%E7%BA%BF&oldid=95942644",
+      "date": "2026-09-16",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3": {
+      "title": "广州地铁3号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%813%E5%8F%B7%E7%BA%BF&oldid=95953836",
+      "date": "2026-12-09",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5": {
+      "title": "广州地铁5号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%815%E5%8F%B7%E7%BA%BF&oldid=95965599",
+      "date": "2026-09-16",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6": {
+      "title": "广州地铁6号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%816%E5%8F%B7%E7%BA%BF&oldid=95401067",
+      "date": "2026-09-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-7": {
+      "title": "广州地铁7号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%817%E5%8F%B7%E7%BA%BF&oldid=92988716",
+      "date": "2026-07-11",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8": {
+      "title": "广州地铁8号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%818%E5%8F%B7%E7%BA%BF&oldid=95724053",
+      "date": "2026-09-16",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-9": {
+      "title": "广州地铁9号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%819%E5%8F%B7%E7%BA%BF&oldid=95404822",
+      "date": "2026-07-08",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-10": {
+      "title": "广州地铁10号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8110%E5%8F%B7%E7%BA%BF&oldid=95400554",
+      "date": "2026-11-10",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-11": {
+      "title": "广州地铁11号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8111%E5%8F%B7%E7%BA%BF&oldid=95928612",
+      "date": "2026-12-07",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-12": {
+      "title": "广州地铁12号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8112%E5%8F%B7%E7%BA%BF&oldid=96147464",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-13": {
+      "title": "广州地铁13号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8113%E5%8F%B7%E7%BA%BF&oldid=96146901",
+      "date": "2026-12-17",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-14": {
+      "title": "广州地铁14号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8114%E5%8F%B7%E7%BA%BF&oldid=95402333",
+      "date": "2026-07-30",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-18": {
+      "title": "广州地铁18号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8118%E5%8F%B7%E7%BA%BF&oldid=95724103",
+      "date": "2026-09-16",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-21": {
+      "title": "广州地铁21号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8121%E5%8F%B7%E7%BA%BF&oldid=95402364",
+      "date": "2026-12-18",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-22": {
+      "title": "广州地铁22号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8122%E5%8F%B7%E7%BA%BF&oldid=96148895",
+      "date": "2026-11-10",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-apm": {
+      "title": "珠江新城旅客自动输送系统",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E7%8F%A0%E6%B1%9F%E6%96%B0%E5%9F%8E%E6%97%85%E5%AE%A2%E8%87%AA%E5%8A%A8%E8%BE%93%E9%80%81%E7%B3%BB%E7%BB%9F&oldid=95595218",
+      "date": "2026-11-10",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-c801": {
+      "title": "Bombardier Innovia APM 100 C801",
+      "publisher": "英文维基百科编者（Wikiwand 镜像）",
+      "url": "https://wikiwand.com/EN/Bombardier_Innovia_APM_100_C801",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "同一系列、别的城市用的车的起动加速度和减速度，不是广州这批车",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-f2": {
+      "title": "佛山地铁2号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E4%BD%9B%E5%B1%B1%E5%9C%B0%E9%93%812%E5%8F%B7%E7%BA%BF&oldid=95610332",
+      "date": "2026-07-08",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-f3": {
+      "title": "佛山地铁3号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E4%BD%9B%E5%B1%B1%E5%9C%B0%E9%93%813%E5%8F%B7%E7%BA%BF&oldid=94018874",
+      "date": "2026-12-09",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-gf": {
+      "title": "广佛地铁",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%B9%BF%E4%BD%9B%E5%9C%B0%E9%93%81&oldid=95338393",
+      "date": "2026-07-08",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ww-apm": {
+      "title": "广州地铁INNOVIA APM 100列车",
+      "publisher": "Wikiwand（中文维基镜像）",
+      "url": "https://www.wikiwand.com/zh-cn/%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%81INNOVIA_APM_100%E5%88%97%E8%BD%A6",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "APM 线列车的自动化等级",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "L": {},
+    "A": {},
+    "B": {},
+    "D": {},
+    "APM": {}
+  },
+  "fleets": {
+    "4-4l": {
+      "line": "4",
+      "type": {
+        "value": "L",
+        "level": "public",
+        "source": "gzmtr-train",
+        "hand": "first"
+      },
+      "motor": {
+        "value": "linear",
+        "level": "public",
+        "source": "gzmtr-train",
+        "hand": "first",
+        "note": "推力来自车上电机和轨道中间感应板之间的电磁力。运营方写明牵引和电制动与轮轨黏着无关；空气制动仍靠轮轨，雨天紧急制动会不会变长没有查到"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "gzmtr-train",
+        "hand": "first"
+      },
+      "lengthM": {
+        "value": 71.64,
+        "level": "public",
+        "source": "wiki-l1",
+        "hand": "second",
+        "note": "运营方写约 71 m"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "gzmtr-train",
+        "hand": "first",
+        "note": "地板处，腰部 2.89 m"
+      },
+      "heightM": {
+        "value": 3.625,
+        "level": "public",
+        "source": "wiki-l1",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "gzmtr-train",
+        "hand": "first",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 90,
+        "level": "public",
+        "source": "gzmtr-train",
+        "hand": "first",
+        "note": "最高运行速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-l1",
+        "hand": "second",
+        "note": "0 到 35 km/h 的指标。指标写“不低于”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 35,
+        "level": "inferred",
+        "source": "wiki-l1",
+        "note": "没有查到推力曲线。公开的起动加速度只保证到 35 km/h，按过了 35 开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-l1",
+        "hand": "second",
+        "note": "指标写“不低于”，取下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "wiki-l1",
+        "hand": "second",
+        "note": "指标写“不低于”，取下限"
+      }
+    },
+    "1-6a": {
+      "line": "1",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "car-a1",
+        "hand": "second",
+        "note": "代表列车取 A1 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 139.98,
+        "level": "public",
+        "source": "car-a1",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "car-a1",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-a1",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-a1",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 35,
+        "level": "inferred",
+        "source": "car-a1",
+        "note": "公开的起动加速度只保证到 35 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-a1",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "car-a1",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      }
+    },
+    "2-6a": {
+      "line": "2",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "car-a4",
+        "hand": "second",
+        "note": "代表列车取 A4 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "public",
+        "source": "car-a4",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "car-a4",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-a4",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-a4",
+        "hand": "second",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "car-a5",
+        "note": "没有查到牵引曲线，按同线增购车 A5 型写明的 0 到 40 km/h"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-a4",
+        "hand": "second",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.1944,
+        "level": "public",
+        "source": "car-a4",
+        "hand": "second",
+        "raw": {
+          "value": 4.3,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "3-6b": {
+      "line": "3",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-b2",
+        "hand": "second",
+        "note": "代表列车取 B2 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 119.88,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "六节各 19.98 m 相加。车钩处的空隙没有查到，实际可能略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-b2",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-b2",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.88,
+        "level": "public",
+        "source": "car-b2",
+        "hand": "second",
+        "note": "条目也写成 3.2 km/h/s"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "car-b1",
+        "note": "没有查到牵引曲线，按同线首批车 B1 型写明的 0 到 50 km/h"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-b2",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-b2",
+        "hand": "second"
+      }
+    },
+    "3b-6b": {
+      "line": "3b",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-b2",
+        "hand": "second",
+        "note": "代表列车取 B2 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 119.88,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "六节各 19.98 m 相加。车钩处的空隙没有查到，实际可能略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-b2",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-b2",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.88,
+        "level": "public",
+        "source": "car-b2",
+        "hand": "second",
+        "note": "条目也写成 3.2 km/h/s"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "car-b1",
+        "note": "没有查到牵引曲线，按同线首批车 B1 型写明的 0 到 50 km/h"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-b2",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-b2",
+        "hand": "second"
+      }
+    },
+    "5-6l": {
+      "line": "5",
+      "type": {
+        "value": "L",
+        "level": "public",
+        "source": "car-l2",
+        "hand": "second",
+        "note": "代表列车取 L2 型"
+      },
+      "motor": {
+        "value": "linear",
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second",
+        "note": "推力来自车上电机和轨道中间感应板之间的电磁力"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 107,
+        "level": "public",
+        "source": "car-l2",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-l2",
+        "hand": "second",
+        "note": "地板处，腰部 2.89 m"
+      },
+      "heightM": {
+        "value": 3.625,
+        "level": "public",
+        "source": "car-l2",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-l2ext",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 90,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-l2",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 35,
+        "level": "inferred",
+        "source": "car-l2",
+        "note": "公开的起动加速度只保证到 35 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-l2",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-l2",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限",
+        "raw": {
+          "value": 4.68,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "6-4l": {
+      "line": "6",
+      "type": {
+        "value": "L",
+        "level": "public",
+        "source": "car-l3",
+        "hand": "second",
+        "note": "代表列车取 L3 型"
+      },
+      "motor": {
+        "value": "linear",
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "推力来自车上电机和轨道中间感应板之间的电磁力"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 71.64,
+        "level": "public",
+        "source": "car-l3",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-l3",
+        "hand": "second",
+        "note": "地板处，腰部 2.89 m"
+      },
+      "heightM": {
+        "value": 3.65,
+        "level": "public",
+        "source": "car-l3",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-l3",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 90,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-l3",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 35,
+        "level": "inferred",
+        "source": "car-l3",
+        "note": "公开的起动加速度只保证到 35 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-l3",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-l3",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限",
+        "raw": {
+          "value": 4.68,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "7-6b": {
+      "line": "7",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-b5",
+        "hand": "second",
+        "note": "代表列车取 B5 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 119,
+        "level": "public",
+        "source": "car-b5",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-b5",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.825,
+        "level": "public",
+        "source": "car-b5",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-b5",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-b5",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 35,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "公开的起动加速度只保证到 35 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-b5",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "car-b5",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限",
+        "raw": {
+          "value": 4.32,
+          "unit": "km/h/s"
+        }
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      }
+    },
+    "8-6a": {
+      "line": "8",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "car-a2",
+        "hand": "second",
+        "note": "代表列车取 A2 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 139.98,
+        "level": "public",
+        "source": "car-a2",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.074,
+        "level": "public",
+        "source": "car-a2",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-a2",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "car-a2",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-a2",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 35,
+        "level": "inferred",
+        "source": "car-a2",
+        "note": "公开的起动加速度只保证到 35 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-a2",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "car-a2",
+        "hand": "second"
+      }
+    },
+    "9-6b": {
+      "line": "9",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-b6",
+        "hand": "second",
+        "note": "代表列车取 B6 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 119,
+        "level": "public",
+        "source": "car-b6",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-b6",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-b6",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-b6",
+        "hand": "second",
+        "note": "0 到 50 km/h"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "car-b6",
+        "note": "公开的起动加速度只保证到 50 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.92,
+        "level": "public",
+        "source": "car-b6",
+        "hand": "second",
+        "note": "91 km/h 到 3 km/h；120 km/h 起制动是 0.88"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B2 型、最高 120 km/h 的 3 号线车"
+      }
+    },
+    "10-6b": {
+      "line": "10",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-b13",
+        "hand": "second",
+        "note": "代表列车取 B13 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 119,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B2 型、80 km/h 的 7 号线车"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B2 型、80 km/h 的 7 号线车"
+      },
+      "heightM": {
+        "value": 3.825,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B2 型、80 km/h 的 7 号线车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B2 型、80 km/h 的 7 号线车"
+      },
+      "fullForceToKmh": {
+        "value": 35,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B2 型、80 km/h 的 7 号线车"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B2 型、80 km/h 的 7 号线车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B2 型、80 km/h 的 7 号线车"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second"
+      }
+    },
+    "11-8a": {
+      "line": "11",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "car-11",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 185.6,
+        "level": "public",
+        "source": "car-11",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.09,
+        "level": "public",
+        "source": "car-11",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.83,
+        "level": "public",
+        "source": "car-11",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-a7",
+        "note": "条目只写 0 到 80 km/h 平均不低于 0.65。起步的数按同为 8 节 A 型的 13 号线车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "car-a5",
+        "note": "没有查到牵引曲线，按 2 号线增购车 A5 型写明的 0 到 40 km/h"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-11",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "car-a7",
+        "note": "没有查到这批车的数，按同为 8 节 A 型的 13 号线车"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second"
+      }
+    },
+    "12w-6a": {
+      "line": "12w",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "car-12",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "public",
+        "source": "car-12",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.09,
+        "level": "public",
+        "source": "car-12",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.84,
+        "level": "public",
+        "source": "car-12",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-a5",
+        "note": "条目只写 0 到 80 km/h 平均不低于 0.65。起步的数按同为 6 节 A 型的 2 号线增购车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "car-a5",
+        "note": "没有查到牵引曲线，按 2 号线增购车 A5 型写明的 0 到 40 km/h"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-12",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "car-a5",
+        "note": "没有查到这批车的数，按同为 6 节 A 型的 2 号线增购车"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second"
+      }
+    },
+    "12e-6a": {
+      "line": "12e",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "car-12",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "public",
+        "source": "car-12",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.09,
+        "level": "public",
+        "source": "car-12",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.84,
+        "level": "public",
+        "source": "car-12",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-a5",
+        "note": "条目只写 0 到 80 km/h 平均不低于 0.65。起步的数按同为 6 节 A 型的 2 号线增购车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "car-a5",
+        "note": "没有查到牵引曲线，按 2 号线增购车 A5 型写明的 0 到 40 km/h"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-12",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "car-a5",
+        "note": "没有查到这批车的数，按同为 6 节 A 型的 2 号线增购车"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second"
+      }
+    },
+    "13-8a": {
+      "line": "13",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "car-a7",
+        "hand": "second",
+        "note": "代表列车取 A7 型"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-13",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 185.6,
+        "level": "public",
+        "source": "car-a7",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "car-a7",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.85,
+        "level": "public",
+        "source": "car-a7",
+        "hand": "second",
+        "note": "条目写不高于"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "car-a7",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-a7",
+        "hand": "second",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "car-a5",
+        "note": "没有查到牵引曲线，按 2 号线增购车 A5 型写明的 0 到 40 km/h"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-a7",
+        "hand": "second",
+        "raw": {
+          "value": 3.6,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "car-a7",
+        "hand": "second",
+        "raw": {
+          "value": 4.32,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "14-6b": {
+      "line": "14",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-14",
+        "hand": "second",
+        "note": "代表列车取 B7 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-14",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 119.88,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-b7",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "car-b6",
+        "note": "没有查到牵引曲线，按同为最高 120 km/h 的 9 号线车写明的 0 到 50 km/h"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      }
+    },
+    "14b-6b": {
+      "line": "14b",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-14",
+        "hand": "second",
+        "note": "代表列车取 B7 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-14",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 119.88,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-b7",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "car-b6",
+        "note": "没有查到牵引曲线，按同为最高 120 km/h 的 9 号线车写明的 0 到 50 km/h"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      }
+    },
+    "18-8d": {
+      "line": "18",
+      "type": {
+        "value": "D",
+        "level": "public",
+        "source": "car-d1",
+        "hand": "second",
+        "note": "代表列车取 D1 型"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-18",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 160.8,
+        "level": "inferred",
+        "source": "car-d1",
+        "note": "条目只写每节 20.1 m，八节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 3.3,
+        "level": "public",
+        "source": "car-d1",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.86,
+        "level": "inferred",
+        "source": "beijing-fleets",
+        "note": "没有查到车高，按北京大兴机场线同为 8 节市域 D 型的车"
+      },
+      "doorsPerCar": {
+        "value": 3.75,
+        "level": "inferred",
+        "source": "car-d1",
+        "note": "条目写头车每侧 3 门、中间车每侧 4 门，这里是平均数"
+      },
+      "topKmh": {
+        "value": 160,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.88,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按广州 3 号线 120 km/h 的车。这批车开得更快，起步可能没有这么猛"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "car-b1",
+        "note": "没有查到这批车的数，按广州 3 号线 120 km/h 的车。这批车开得更快，起步可能没有这么猛"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按广州 3 号线 120 km/h 的车。这批车开得更快，起步可能没有这么猛"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按广州 3 号线 120 km/h 的车。这批车开得更快，起步可能没有这么猛"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "wiki-18",
+        "hand": "second"
+      }
+    },
+    "21-6b": {
+      "line": "21",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-21",
+        "hand": "second",
+        "note": "代表列车取 B8 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-21",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 119.88,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-b7",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "car-b6",
+        "note": "没有查到牵引曲线，按同为最高 120 km/h 的 9 号线车写明的 0 到 50 km/h"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按同为 6 节 B 型、最高 120 km/h 的 3 号线车"
+      }
+    },
+    "22-8d": {
+      "line": "22",
+      "type": {
+        "value": "D",
+        "level": "public",
+        "source": "car-d1",
+        "hand": "second",
+        "note": "代表列车取 D2 型"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-22",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 160.8,
+        "level": "inferred",
+        "source": "car-d1",
+        "note": "条目只写每节 20.1 m，八节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 3.3,
+        "level": "public",
+        "source": "car-d1",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.86,
+        "level": "inferred",
+        "source": "beijing-fleets",
+        "note": "没有查到车高，按北京大兴机场线同为 8 节市域 D 型的车"
+      },
+      "doorsPerCar": {
+        "value": 3.75,
+        "level": "inferred",
+        "source": "car-d1",
+        "note": "条目写头车每侧 3 门、中间车每侧 4 门，这里是平均数"
+      },
+      "topKmh": {
+        "value": 160,
+        "level": "public",
+        "source": "gov-1230",
+        "hand": "first",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.88,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按广州 3 号线 120 km/h 的车。这批车开得更快，起步可能没有这么猛"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "car-b1",
+        "note": "没有查到这批车的数，按广州 3 号线 120 km/h 的车。这批车开得更快，起步可能没有这么猛"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按广州 3 号线 120 km/h 的车。这批车开得更快，起步可能没有这么猛"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-b2",
+        "note": "没有查到这批车的数，按广州 3 号线 120 km/h 的车。这批车开得更快，起步可能没有这么猛"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "wiki-22",
+        "hand": "second"
+      }
+    },
+    "apm-2apm": {
+      "line": "apm",
+      "type": {
+        "value": "APM",
+        "level": "public",
+        "source": "car-apm",
+        "hand": "second",
+        "note": "代表列车取 CX-100 型，胶轮"
+      },
+      "cars": {
+        "value": 2,
+        "level": "public",
+        "source": "wiki-apm",
+        "hand": "second",
+        "note": "站台按 3 节预留，现在开 2 节"
+      },
+      "lengthM": {
+        "value": 25.5,
+        "level": "inferred",
+        "source": "car-apm",
+        "note": "两节各 12.75 m 相加，没有算两节之间的空隙"
+      },
+      "widthM": {
+        "value": 2.845,
+        "level": "public",
+        "source": "car-apm",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.578,
+        "level": "public",
+        "source": "car-apm",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "gzmtr-apm",
+        "hand": "first",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 60,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-c801",
+        "note": "没有查到广州这批车的数，按同一系列的新加坡 C801 型"
+      },
+      "fullForceToKmh": {
+        "value": 30,
+        "level": "inferred",
+        "source": "wiki-c801",
+        "note": "没有查到牵引曲线。最高只有 60 km/h，取一半推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "wiki-c801",
+        "note": "没有查到广州这批车的数，按同一系列的新加坡 C801 型"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "wiki-c801",
+        "note": "没有查到广州这批车的数，按同一系列的新加坡 C801 型"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "ww-apm",
+        "hand": "second"
+      }
+    },
+    "gf-4b": {
+      "line": "gf",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-gf",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-gf",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 77.14,
+        "level": "public",
+        "source": "car-gf",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-gf",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.79,
+        "level": "public",
+        "source": "car-gf",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-gf",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "nd-spd",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 B2 型、80 km/h 的 7 号线车"
+      },
+      "fullForceToKmh": {
+        "value": 35,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 B2 型、80 km/h 的 7 号线车"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 B2 型、80 km/h 的 7 号线车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "car-gf",
+        "hand": "second",
+        "note": "资料写“不低于”，取下限"
+      }
+    },
+    "f2-6b": {
+      "line": "f2",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "car-f2",
+        "hand": "second",
+        "note": "代表列车取 SFM53 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-f2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 120,
+        "level": "public",
+        "source": "car-f2",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "public",
+        "source": "car-f2",
+        "hand": "second",
+        "note": "条目写“约”"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-f2",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "nf-f2",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B 型的广州 7 号线车"
+      },
+      "fullForceToKmh": {
+        "value": 35,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B 型的广州 7 号线车"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B 型的广州 7 号线车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B 型的广州 7 号线车"
+      }
+    },
+    "f3-6b": {
+      "line": "f3",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-f3",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-f3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 120,
+        "level": "inferred",
+        "source": "car-f2",
+        "note": "没有查到这批车的数，按条目说外观相近、同为 6 节 B 型的佛山 2 号线车"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "inferred",
+        "source": "car-f2",
+        "note": "没有查到这批车的数，按条目说外观相近、同为 6 节 B 型的佛山 2 号线车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "car-f2",
+        "note": "没有查到这批车的数，按条目说外观相近、同为 6 节 B 型的佛山 2 号线车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "fs-f3",
+        "hand": "first",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B 型的广州 7 号线车"
+      },
+      "fullForceToKmh": {
+        "value": 35,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B 型的广州 7 号线车"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B 型的广州 7 号线车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "car-b5",
+        "note": "没有查到这批车的数，按同为 6 节 B 型的广州 7 号线车"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "cnr-f3",
+        "note": "报道写全自动运行，没有写几级，按全自动推为 GoA4"
+      }
+    }
+  },
+  "routes": {
+    "4-huangcun-to-nansha-passenger-port": "4-4l",
+    "4-nansha-passenger-port-to-huangcun": "4-4l",
+    "1-xilang-to-guangzhou-east-railway-station": "1-6a",
+    "1-guangzhou-east-railway-station-to-xilang": "1-6a",
+    "2-guangzhou-south-railway-station-to-jiahewanggang": "2-6a",
+    "2-jiahewanggang-to-guangzhou-south-railway-station": "2-6a",
+    "2-jiangtai-road-to-jiahewanggang": "2-6a",
+    "2-jiahewanggang-to-jiangtai-road": "2-6a",
+    "3-haibang-to-airport-north": "3-6b",
+    "3-airport-north-to-haibang": "3-6b",
+    "3-panyu-square-to-airport-north": "3-6b",
+    "3-airport-north-to-panyu-square": "3-6b",
+    "3-dashi-to-airport-north": "3-6b",
+    "3-airport-north-to-dashi": "3-6b",
+    "3-tiyu-xilu-to-tonghe": "3-6b",
+    "3-tonghe-to-tiyu-xilu": "3-6b",
+    "3b-haibang-to-tianhe-coach-terminal": "3b-6b",
+    "3b-tianhe-coach-terminal-to-haibang": "3b-6b",
+    "3b-panyu-square-to-tianhe-coach-terminal": "3b-6b",
+    "3b-tianhe-coach-terminal-to-panyu-square": "3b-6b",
+    "3b-dashi-to-tianhe-coach-terminal": "3b-6b",
+    "3b-tianhe-coach-terminal-to-dashi": "3b-6b",
+    "5-jiaokou-to-huangpu-new-port": "5-6l",
+    "5-huangpu-new-port-to-jiaokou": "5-6l",
+    "5-jiaokou-to-wenchong": "5-6l",
+    "5-wenchong-to-jiaokou": "5-6l",
+    "6-xunfenggang-to-xiangxue": "6-4l",
+    "6-xiangxue-to-xunfenggang": "6-4l",
+    "6-xunfenggang-to-huangbei": "6-4l",
+    "6-huangbei-to-xunfenggang": "6-4l",
+    "7-meidi-dadao-to-yanshan": "7-6b",
+    "7-yanshan-to-meidi-dadao": "7-6b",
+    "8-jiaoxin-to-wanshengwei": "8-6a",
+    "8-wanshengwei-to-jiaoxin": "8-6a",
+    "8-julong-to-wanshengwei": "8-6a",
+    "8-wanshengwei-to-julong": "8-6a",
+    "9-feieling-to-gaozeng": "9-6b",
+    "9-gaozeng-to-feieling": "9-6b",
+    "10-xilang-to-yangji-east": "10-6b",
+    "10-yangji-east-to-xilang": "10-6b",
+    "11-outer": "11-8a",
+    "11-inner": "11-8a",
+    "12w-xunfenggang-to-guangzhou-gymnasium": "12w-6a",
+    "12w-guangzhou-gymnasium-to-xunfenggang": "12w-6a",
+    "12e-ersha-island-to-higher-education-mega-center-south": "12e-6a",
+    "12e-higher-education-mega-center-south-to-ersha-island": "12e-6a",
+    "13-tianhe-park-to-xinsha": "13-8a",
+    "13-xinsha-to-tianhe-park": "13-8a",
+    "14-lejia-road-to-dongfeng": "14-6b",
+    "14-dongfeng-to-lejia-road": "14-6b",
+    "14-lejia-road-to-xialiang": "14-6b",
+    "14-xialiang-to-lejia-road": "14-6b",
+    "14-lejia-road-to-taiping": "14-6b",
+    "14-taiping-to-lejia-road": "14-6b",
+    "14b-xinhe-to-zhenlong": "14b-6b",
+    "14b-zhenlong-to-xinhe": "14b-6b",
+    "18-wanqingsha-to-xiancun": "18-8d",
+    "18-xiancun-to-wanqingsha": "18-8d",
+    "21-tianhe-park-to-zengcheng-square": "21-6b",
+    "21-zengcheng-square-to-tianhe-park": "21-6b",
+    "21-tianhe-park-to-shuixi": "21-6b",
+    "21-shuixi-to-tianhe-park": "21-6b",
+    "22-panyu-square-to-fangcun": "22-8d",
+    "22-fangcun-to-panyu-square": "22-8d",
+    "apm-canton-tower-to-linhexi": "apm-2apm",
+    "apm-linhexi-to-canton-tower": "apm-2apm",
+    "gf-xincheng-dong-to-lijiao": "gf-4b",
+    "gf-lijiao-to-xincheng-dong": "gf-4b",
+    "gf-lanshi-to-lijiao": "gf-4b",
+    "gf-lijiao-to-lanshi": "gf-4b",
+    "gf-pujun-beilu-to-lijiao": "gf-4b",
+    "gf-lijiao-to-pujun-beilu": "gf-4b",
+    "f2-nanzhuang-to-guangzhou-south-railway-station": "f2-6b",
+    "f2-guangzhou-south-railway-station-to-nanzhuang": "f2-6b",
+    "f3-shunde-college-railway-station-to-foshan-university": "f3-6b",
+    "f3-foshan-university-to-shunde-college-railway-station": "f3-6b",
+    "f3-shunde-college-railway-station-to-foshan-west-railway-station": "f3-6b",
+    "f3-foshan-west-railway-station-to-shunde-college-railway-station": "f3-6b"
+  },
+  "services": {}
+}

@@ -86,9 +86,9 @@ export function createLabelLayer(): LabelLayer {
   }
 }
 
-export interface Credit { readonly attribution: string; readonly copyrightUrl: string; readonly license: string; readonly licenseUrl: string }
-/** 用到地图数据就必须显示，点了才打开，平时不连外部。lead 是写在前面的说明 */
-export function createCredit(lead: string = text.zoom.schematic): { readonly node: HTMLElement; set(credit: Credit): void } {
+export interface Credit { readonly attribution: string; readonly copyrightUrl: string; /** 线网以外另有一家的，挨着写 */ readonly more?: readonly Pick<Credit, 'attribution' | 'copyrightUrl'>[] }
+/** 用到地图数据就必须显示，点了才打开，平时不连外部。许可和其余几家在「资料来源」里。lead 是写在前面的说明 */
+export function createCredit(onSources: () => void, lead: string = text.zoom.schematic): { readonly node: HTMLElement; set(credit: Credit): void } {
   const node = el('p', 'zoom-credit')
   keepToItself(node)
   const link = (label: string, url: string) => {
@@ -98,10 +98,15 @@ export function createCredit(lead: string = text.zoom.schematic): { readonly nod
     a.rel = 'noopener noreferrer'
     return a
   }
+  // 夹在一行小字里，用链接不用按钮：按钮要 44 像素高，这一行就撑开了
+  const sources = el('a', 'zoom-sources', text.zoom.sources)
+  sources.href = '#'
+  sources.setAttribute('aria-haspopup', 'dialog')
+  sources.addEventListener('click', (event) => { event.preventDefault(); onSources() })
   return {
     node,
-    set({ attribution, copyrightUrl, license, licenseUrl }) {
-      node.replaceChildren(...(lead ? [lead, ' '] : []), link(attribution, copyrightUrl), ' · ', link(text.zoom.license(license), licenseUrl))
+    set({ attribution, copyrightUrl, more = [] }) {
+      node.replaceChildren(...(lead ? [el('span', 'zoom-lead', `${lead} `)] : []), link(attribution, copyrightUrl), ...more.flatMap((own) => [' · ', link(own.attribution, own.copyrightUrl)]), ' · ', sources)
     },
   }
 }
@@ -113,6 +118,8 @@ export interface DriveZoomActions extends ZoomActions {
   readonly onWhole: () => void
   readonly onReset: () => void
   readonly onFlat: () => void
+  /** 点了角上的「资料来源」 */
+  readonly onSources: () => void
 }
 export interface ZoomView { readonly value: number; readonly target: number; readonly isFlat: boolean; readonly isOutside: boolean; readonly state: ZoomState; /** 0..1 */ readonly progress: number }
 export interface DriveZoom {
@@ -127,9 +134,10 @@ export interface DriveZoom {
 const FINE_WITHIN_M = 50
 
 export function openZoom(host: HTMLElement, { stations }: { readonly stations: readonly string[] }, actions: DriveZoomActions): DriveZoom {
-  const slider = createZoomSlider(actions), labels = createLabelLayer(), credit = createCredit(), words = text.zoom
+  const slider = createZoomSlider(actions), labels = createLabelLayer(), credit = createCredit(actions.onSources), words = text.zoom
   const hint = el('p', 'zoom-hint', words.hint)
   hint.setAttribute('role', 'status')
+  hint.dataset.touch = words.touchHint // 触屏上由 touch.css 换成这一句
   const flat = button(words.flat, 'zoom-tool', actions.onFlat)
   const tools = el('div', 'zoom-tools', button(words.home, 'zoom-tool is-main', actions.onHome), button(words.whole, 'zoom-tool', actions.onWhole), flat, sightNamesButton(), button(words.reset, 'zoom-tool', actions.onReset))
   keepToItself(tools)

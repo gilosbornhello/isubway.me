@@ -2,10 +2,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, test } from 'node:test'
 import type { Page } from 'playwright'
-import { RIDES } from '../../src/line/metro-rides.ts'
+import { rides } from '../../src/line/metro-rides.ts'
 import { checkLayout } from './drive.layout.ts'
 import { frames, look } from './metro.app.ts'
 import { arriveInCab, click, home, ride, useSite, zoomOf } from './metro-rides.app.ts'
+
+const RIDES = rides()
 
 // 首页：全网在第一眼，19 条线一处看全、点一个就开，三站挑战照旧。生产构建、真 Chrome、真鼠标和键盘。
 

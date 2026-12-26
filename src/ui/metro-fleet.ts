@@ -11,6 +11,9 @@ const SHOWN: readonly FactName[] = ['type', 'cars', 'lengthM', 'widthM', 'doorsP
 const ALL: readonly FactName[] = [...SHOWN, 'heightM', 'startAccelMs2', 'fullForceToKmh', 'serviceBrakeMs2', 'emergencyBrakeMs2', 'automation']
 const factOf = (facts: FleetFacts, name: FactName): Fact<string | number> | undefined => facts[name]
 
+/** 开车时最上面那条写的车。节数是推定的，在节数后面标出来 */
+export const trainName = ({ name, facts }: Fleet): string => (facts.cars.level === 'inferred' ? name.replace(/ 节 ?/, ` 节（${words.levels.inferred}）`) : name)
+
 export interface FleetCard { readonly node: HTMLElement; show(fleet: Fleet): void }
 export function createFleetCard(onBasis: () => void): FleetCard {
   const name = el('strong', ''), size = el('span', ''), auto = el('span', 'metro-auto', words.driverless), inferred = el('span', 'metro-inferred')

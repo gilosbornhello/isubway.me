@@ -2,7 +2,7 @@ import type { DoorDoubt, DoorSide } from './metro-doors.ts'
 import type { ServiceId } from './metro-fleet.ts'
 import { STATION_FIELDS, type Name, type Provenance, type StationFact, type StationField, type StationPack } from './schema.ts'
 import { createShanghaiRoutes, type ShanghaiRoutes } from './shanghai-route.ts'
-import type { MetroRoute, ShanghaiNetwork, Structure } from './shanghai-schema.ts'
+import type { MetroNetwork, MetroRoute, Structure } from './shanghai-schema.ts'
 import { formOf } from './station-form.ts'
 import type { StyleFact } from './station-styles.ts'
 
@@ -51,7 +51,7 @@ export type DoorBook = Pick<typeof import('./metro-doors.ts'), 'doorOf' | 'doorS
 
 export interface StationFactsOptions {
   /** 不给就只有写好的几站 */
-  readonly whole?: { readonly network: ShanghaiNetwork; readonly doors: DoorBook } | null
+  readonly whole?: { readonly network: MetroNetwork; readonly doors: DoorBook } | null
   /** 车站造型的依据，和这份依据的核对日期 */
   readonly styles?: { factOf(station: string): StyleFact | null; readonly checked: string } | null
   /** 前面的优先 */
@@ -132,7 +132,7 @@ export function createStationFacts({ whole = null, styles = null, written }: Sta
 interface Auto { has(id: string): boolean; nameOf(id: string): Name | undefined; nameEnOf(id: string): CardFact; factsOf(id: string): CardFact[] }
 type Say = Pick<CardFact, 'value' | 'level'> & { readonly source: CardSource | null; readonly checked: string | null; readonly note?: string | null; readonly scope?: string | null }
 
-function createAuto(network: ShanghaiNetwork, doors: DoorBook, styles: StationFactsOptions['styles']): Auto {
+function createAuto(network: MetroNetwork, doors: DoorBook, styles: StationFactsOptions['styles']): Auto {
   const stations = new Map(network.stations.map((station) => [station.id, station])), routes = createShanghaiRoutes(network)
   const cite = (key: string): Pick<Say, 'source' | 'checked'> => {
     const own = network.sources[key]
@@ -193,14 +193,14 @@ function doorRows(id: string, own: readonly MetroRoute[], { doorOf, servicesOf }
   })
 }
 function doorFacts(id: string, own: readonly MetroRoute[], stations: Stations, doors: DoorBook): CardFact[] {
-  const rows = doorRows(id, own, doors), isSame = rows.every(({ side }) => side === rows[0]?.side)
+  const rows = doorRows(id, own, doors), isSame = rows.every(({ side, fact }) => side === rows[0]?.side && fact.claims === rows[0]?.fact.claims)
   return (isSame ? rows.slice(0, 1) : rows).map(({ info, service, side, fact }) => {
     const source = fact.source === null ? null : doors.doorSourceOf(fact.source), scope = isSame ? null : `${towardOf(info, stations)}${service === null ? '' : `，${service}`}`
     if (side === null || !source) return unknownOf('doorSide', fact.note ?? DOOR_DOUBTS[fact.why ?? 'absent'], scope)
     const [, seen] = /^(\S+) 访问$/.exec(source.date) ?? []
     return {
-      field: 'doorSide' as const, scope, value: side, level: fact.level, note: fact.note ?? (isSame && rows.length > 1 ? '按行车方向，各个方向都一样' : '按行车方向'),
-      source: { title: source.title, publisher: source.publisher, url: source.url, caveat: source.scope, published: seen ? null : source.date }, checked: seen ?? DOORS_CHECKED,
+      field: 'doorSide' as const, scope, value: side, level: fact.level, note: (fact.note ?? (isSame && rows.length > 1 ? '按行车方向，各个方向都一样' : '按行车方向')) + (fact.also ? `；另有 ${fact.also.length} 份资料也这样写` : ''),
+      source: { title: source.title, publisher: source.publisher, url: source.url, caveat: source.scope, published: seen ? null : source.date }, checked: seen ?? source.accessed ?? DOORS_CHECKED,
     }
   })
 }
@@ -214,7 +214,7 @@ function featureFacts(id: string, styles: StationFactsOptions['styles'], { stati
   const form = stationFormOf(id), style = styles?.factOf(id), out: CardFact[] = []
   if (form?.note !== undefined) {
     const source = doorSourceOf(form.source)
-    out.push({ field: 'feature', scope: null, value: form.note, level: 'public', note: null, source: { title: source.title, publisher: source.publisher, url: source.url, caveat: source.scope, published: source.date }, checked: DOORS_CHECKED })
+    out.push({ field: 'feature', scope: null, value: form.note, level: 'public', note: null, source: { title: source.title, publisher: source.publisher, url: source.url, caveat: source.scope, published: source.date }, checked: source.accessed ?? DOORS_CHECKED })
   }
   if (styles && style) {
     const { basis, limit, source } = style

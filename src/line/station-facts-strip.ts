@@ -14,6 +14,8 @@ export interface StripReading {
   /** 上坡为正，千分 */
   readonly gradient: StripItem<number>
   readonly bend: StripItem<Bend>
+  /** 旁边画着国铁股道。unwritten：其中有地图没写接触网的。没有就不给 */
+  readonly mainRail?: 'written' | 'unwritten' | null
 }
 /** 某个里程的限速和它的等级。没有资料就是 null */
 export type LimitAt = (m: number) => { readonly kmh: number; readonly level: Exclude<StripLevel, 'unknown'> } | null
@@ -40,13 +42,13 @@ const STRAIGHT_M = 3000
 /** 折线量出来的半径误差大，取整到这么多 */
 const ROUND_M = 50
 
-/** 全网驾驶：里程和半径由地图轨道量出，都是推定。坡度没有资料；限速由 limitAt 给，不给就是未知 */
+/** 全网驾驶：里程和半径由地图轨道量出，都是推定。坡度没有资料；限速由 limitAt 给，不给就是未知。地图没画线形的那几段，半径也是未知 */
 export function stripOfRoute({ poseAt, lengthM, loop, info }: Pick<RouteGeometry, 'poseAt' | 'lengthM' | 'loop' | 'info'>, m: number, limitAt: LimitAt | null = null): StripReading {
   const inside = (at: number): number => (loop ? at : Math.max(0, Math.min(lengthM, at))), from = inside(m - REACH_M), to = inside(m + REACH_M), startM = info.stops[0]?.m ?? 0
   const perM = to > from ? (poseAt(to).headingRad - poseAt(from).headingRad) / (to - from) : 0, radiusM = perM === 0 ? Infinity : 1 / Math.abs(perM), limit = limitAt?.(m) ?? null
   const gone = poseAt(inside(m)).m - startM
   return {
     from: 'route', mileageM: known(loop && gone < 0 ? gone + lengthM : gone, 'inferred'), limitKmh: limit ? known(limit.kmh, limit.level) : UNKNOWN, gradient: UNKNOWN,
-    bend: known(radiusM > STRAIGHT_M ? { radiusM: null, hand: null, isEasing: false } : { radiusM: Math.max(ROUND_M, Math.round(radiusM / ROUND_M) * ROUND_M), hand: perM > 0 ? 'right' as const : 'left' as const, isEasing: false }, 'inferred'),
+    bend: info.unshaped?.some(([fromM, toM]) => m >= fromM && m <= toM) ? UNKNOWN : known(radiusM > STRAIGHT_M ? { radiusM: null, hand: null, isEasing: false } : { radiusM: Math.max(ROUND_M, Math.round(radiusM / ROUND_M) * ROUND_M), hand: perM > 0 ? 'right' as const : 'left' as const, isEasing: false }, 'inferred'),
   }
 }

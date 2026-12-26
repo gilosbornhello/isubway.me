@@ -72,6 +72,8 @@ export interface Loft {
   readonly tileM?: number
   /** 每个点各取灯影。默认整条取中心处的，细小构件不会跨过灯影图的接缝 */
   readonly isLitByPoint?: boolean
+  /** 给了就把几段并成一段，只要中间每个点离直线不到这么远。直道上一大片面只剩几块 */
+  readonly slackM?: number
 }
 
 /** 2.5 m 一段，在最小半径 323 m 处离弧线 2.4 mm */
@@ -87,7 +89,7 @@ export function loft(pen: Pen, frame: TrackFrame, range: Range, halls: readonly 
 }
 
 function loftPart(pen: Pen, frame: TrackFrame, part: Range, isHall: boolean, shape: Loft): void {
-  const { outline, finishes, stepM = LOFT_STEP_M, onTrack = false, isRound = false, tileM = GRAIN_TILE_M, isLitByPoint = false } = shape
+  const { outline, finishes, stepM = LOFT_STEP_M, onTrack = false, isRound = false, tileM = GRAIN_TILE_M, isLitByPoint = false, slackM } = shape
   const cut = (m: number) => {
     const section = frame.at(m), place = onTrack ? section.placeOnTrack : section.place
     const points = typeof outline === 'function' ? outline(m) : outline
@@ -106,8 +108,9 @@ function loftPart(pen: Pen, frame: TrackFrame, part: Range, isHall: boolean, sha
     })
   }
   let near = cut(part.fromM)
-  for (const m of [...ticks(part, stepM).filter((tick) => tick > part.fromM), part.toM]) {
-    const far = cut(m)
+  const every = [...ticks(part, stepM).filter((tick) => tick > part.fromM), part.toM].map((m) => ({ m, at: cut(m) })), first = { m: part.fromM, at: near }
+  const kept = slackM === undefined ? every : unbent([first, ...every], (a, b, own) => b.m - a.m <= MERGED_M + 1e-6 && own.at.every(({ at }, i) => { const p = a.at[i]?.at, q = b.at[i]?.at; return p !== undefined && q !== undefined && offLine(at, p, q, (own.m - a.m) / (b.m - a.m)) < slackM }))
+  for (const { at: far } of kept) {
     for (let i = 0; i + 1 < near.length; i++) {
       const a = near[i], b = near[i + 1], c = far[i + 1], d = far[i], face = finishes[i] ?? finishes.at(-1)
       const na = a?.normals[1], nb = b?.normals[0], nc = c?.normals[0], nd = d?.normals[1]
@@ -115,6 +118,27 @@ function loftPart(pen: Pen, frame: TrackFrame, part: Range, isHall: boolean, sha
     }
     near = far
   }
+}
+
+const offLine = (at: Vec3, a: Vec3, b: Vec3, t: number): number => Math.hypot(a[0] + (b[0] - a[0]) * t - at[0], a[1] + (b[1] - a[1]) * t - at[1], a[2] + (b[2] - a[2]) * t - at[2])
+/** 并出来的一段最长多少。再长省不了几块面，顶点太稀也不好查对 */
+export const MERGED_M = 24
+/** 从头往后走，能并就并，返回留下的断面（不含第一个）。isOn：own 是不是落在 a、b 的连线上 */
+export function unbent<T>(cuts: readonly T[], isOn: (a: T, b: T, own: T) => boolean): T[] {
+  const out: T[] = []
+  let from = 0
+  while (from < cuts.length - 1) {
+    let to = from + 1
+    const a = cuts[from]
+    for (; a !== undefined && to + 1 < cuts.length; to++) {
+      const b = cuts[to + 1]
+      if (b === undefined || !cuts.slice(from + 1, to + 1).every((own) => isOn(a, b, own))) break
+    }
+    const kept = cuts[to]
+    if (kept !== undefined) out.push(kept)
+    from = to
+  }
+  return out
 }
 
 const minus = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]

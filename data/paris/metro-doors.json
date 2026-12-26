@@ -1,0 +1,1199 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "stations": {
+      "title": "Catégorie:Station du métro de Paris",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/wiki/Cat%C3%A9gorie:Station_du_m%C3%A9tro_de_Paris",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里写的站台形式和启用日期。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "l1": [
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写侧式站台，靠右行车应开右，地图量出来站台在左边，没有定论",
+        "routes": [
+          "l1-la-d-fense-to-ch-teau-de-vincennes",
+          "l1-ch-teau-de-vincennes-to-la-d-fense"
+        ],
+        "stations": [
+          "l1/la-d-fense"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "l1-la-d-fense-to-ch-teau-de-vincennes",
+          "l1-ch-teau-de-vincennes-to-la-d-fense"
+        ],
+        "stations": [
+          "l1/esplanade-de-la-d-fense"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l1-la-d-fense-to-ch-teau-de-vincennes",
+          "l1-ch-teau-de-vincennes-to-la-d-fense"
+        ],
+        "stations": [
+          "l1/pont-de-neuilly",
+          "l1/les-sablons",
+          "l1/argentine",
+          "l1/charles-de-gaulle-toile",
+          "l1/george-v",
+          "l1/franklin-d-roosevelt",
+          "l1/champs-lys-es-clemenceau",
+          "l1/concorde",
+          "l1/tuileries",
+          "l1/palais-royal-mus-e-du-louvre",
+          "l1/louvre-rivoli",
+          "l1/ch-telet",
+          "l1/h-tel-de-ville",
+          "l1/saint-paul",
+          "l1/bastille",
+          "l1/reuilly-diderot",
+          "l1/nation",
+          "l1/saint-mand",
+          "l1/b-rault"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写两个并排的半座站，每个两座站台，列车用外侧那股道；地图上站台也在两个方向的右边 1.6 米。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "l1-la-d-fense-to-ch-teau-de-vincennes",
+          "l1-ch-teau-de-vincennes-to-la-d-fense"
+        ],
+        "stations": [
+          "l1/porte-maillot"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l1-la-d-fense-to-ch-teau-de-vincennes",
+          "l1-ch-teau-de-vincennes-to-la-d-fense"
+        ],
+        "stations": [
+          "l1/gare-de-lyon",
+          "l1/ch-teau-de-vincennes"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "l1-la-d-fense-to-ch-teau-de-vincennes",
+          "l1-ch-teau-de-vincennes-to-la-d-fense"
+        ],
+        "stations": [
+          "l1/porte-de-vincennes"
+        ]
+      }
+    ],
+    "l2": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l2-porte-dauphine-to-nation",
+          "l2-nation-to-porte-dauphine"
+        ],
+        "stations": [
+          "l2/porte-dauphine"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l2-porte-dauphine-to-nation",
+          "l2-nation-to-porte-dauphine"
+        ],
+        "stations": [
+          "l2/victor-hugo",
+          "l2/charles-de-gaulle-toile",
+          "l2/ternes",
+          "l2/courcelles",
+          "l2/monceau",
+          "l2/villiers",
+          "l2/rome",
+          "l2/place-de-clichy",
+          "l2/blanche",
+          "l2/pigalle",
+          "l2/anvers",
+          "l2/barb-s-rochechouart",
+          "l2/la-chapelle",
+          "l2/stalingrad",
+          "l2/jaur-s",
+          "l2/colonel-fabien",
+          "l2/belleville",
+          "l2/couronnes",
+          "l2/m-nilmontant",
+          "l2/p-re-lachaise",
+          "l2/philippe-auguste",
+          "l2/alexandre-dumas",
+          "l2/avron"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l2-porte-dauphine-to-nation",
+          "l2-nation-to-porte-dauphine"
+        ],
+        "stations": [
+          "l2/nation"
+        ]
+      }
+    ],
+    "l3": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l3-pont-de-levallois-b-con-to-gallieni",
+          "l3-gallieni-to-pont-de-levallois-b-con"
+        ],
+        "stations": [
+          "l3/pont-de-levallois-b-con",
+          "l3/porte-de-champerret",
+          "l3/gallieni"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l3-pont-de-levallois-b-con-to-gallieni",
+          "l3-gallieni-to-pont-de-levallois-b-con"
+        ],
+        "stations": [
+          "l3/anatole-france",
+          "l3/louise-michel",
+          "l3/pereire",
+          "l3/wagram",
+          "l3/malesherbes",
+          "l3/villiers",
+          "l3/europe",
+          "l3/saint-lazare",
+          "l3/havre-caumartin",
+          "l3/op-ra",
+          "l3/quatre-septembre",
+          "l3/bourse",
+          "l3/sentier",
+          "l3/r-aumur-s-bastopol",
+          "l3/arts-et-m-tiers",
+          "l3/temple",
+          "l3/r-publique",
+          "l3/parmentier",
+          "l3/rue-saint-maur",
+          "l3/p-re-lachaise",
+          "l3/gambetta",
+          "l3/porte-de-bagnolet"
+        ]
+      }
+    ],
+    "l3bis": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l3bis-porte-des-lilas-to-gambetta",
+          "l3bis-gambetta-to-porte-des-lilas"
+        ],
+        "stations": [
+          "l3bis/porte-des-lilas",
+          "l3bis/saint-fargeau",
+          "l3bis/pelleport",
+          "l3bis/gambetta"
+        ]
+      }
+    ],
+    "l4": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l4-porte-de-clignancourt-to-bagneux-lucie-aubrac",
+          "l4-bagneux-lucie-aubrac-to-porte-de-clignancourt"
+        ],
+        "stations": [
+          "l4/porte-de-clignancourt",
+          "l4/simplon",
+          "l4/marcadet-poissonniers",
+          "l4/ch-teau-rouge",
+          "l4/barb-s-rochechouart",
+          "l4/gare-du-nord",
+          "l4/ch-teau-deau",
+          "l4/strasbourg-saint-denis",
+          "l4/r-aumur-s-bastopol",
+          "l4/tienne-marcel",
+          "l4/les-halles",
+          "l4/ch-telet",
+          "l4/cit",
+          "l4/saint-michel",
+          "l4/od-on",
+          "l4/saint-germain-des-pr-s",
+          "l4/saint-sulpice",
+          "l4/saint-placide",
+          "l4/montparnasse-bienven-e",
+          "l4/vavin",
+          "l4/raspail",
+          "l4/denfert-rochereau",
+          "l4/mouton-duvernet",
+          "l4/al-sia",
+          "l4/porte-dorl-ans",
+          "l4/mairie-de-montrouge",
+          "l4/barbara"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l4-porte-de-clignancourt-to-bagneux-lucie-aubrac",
+          "l4-bagneux-lucie-aubrac-to-porte-de-clignancourt"
+        ],
+        "stations": [
+          "l4/gare-de-lest",
+          "l4/bagneux-lucie-aubrac"
+        ]
+      }
+    ],
+    "l5": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l5-bobigny-pablo-picasso-to-place-ditalie",
+          "l5-place-ditalie-to-bobigny-pablo-picasso"
+        ],
+        "stations": [
+          "l5/bobigny-pablo-picasso",
+          "l5/porte-de-pantin",
+          "l5/gare-de-lest"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l5-bobigny-pablo-picasso-to-place-ditalie",
+          "l5-place-ditalie-to-bobigny-pablo-picasso"
+        ],
+        "stations": [
+          "l5/bobigny-pantin-raymond-queneau",
+          "l5/place-ditalie"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l5-bobigny-pablo-picasso-to-place-ditalie",
+          "l5-place-ditalie-to-bobigny-pablo-picasso"
+        ],
+        "stations": [
+          "l5/glise-de-pantin",
+          "l5/hoche",
+          "l5/ourcq",
+          "l5/laumi-re",
+          "l5/jaur-s",
+          "l5/stalingrad",
+          "l5/gare-du-nord",
+          "l5/jacques-bonsergent",
+          "l5/r-publique",
+          "l5/oberkampf",
+          "l5/richard-lenoir",
+          "l5/br-guet-sabin",
+          "l5/bastille",
+          "l5/quai-de-la-rap-e",
+          "l5/gare-dausterlitz",
+          "l5/saint-marcel",
+          "l5/campo-formio"
+        ]
+      }
+    ],
+    "l6": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l6-charles-de-gaulle-toile-to-nation",
+          "l6-nation-to-charles-de-gaulle-toile"
+        ],
+        "stations": [
+          "l6/charles-de-gaulle-toile",
+          "l6/boissi-re",
+          "l6/trocad-ro",
+          "l6/passy",
+          "l6/bir-hakeim",
+          "l6/dupleix",
+          "l6/la-motte-picquet-grenelle",
+          "l6/cambronne",
+          "l6/s-vres-lecourbe",
+          "l6/pasteur",
+          "l6/edgar-quinet",
+          "l6/raspail",
+          "l6/denfert-rochereau",
+          "l6/saint-jacques",
+          "l6/glaci-re",
+          "l6/corvisart",
+          "l6/place-ditalie",
+          "l6/nationale",
+          "l6/chevaleret",
+          "l6/quai-de-la-gare",
+          "l6/bercy",
+          "l6/dugommier",
+          "l6/daumesnil",
+          "l6/bel-air",
+          "l6/picpus"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l6-nation-to-charles-de-gaulle-toile"
+        ],
+        "stations": [
+          "l6/montparnasse-bienven-e"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l6-charles-de-gaulle-toile-to-nation",
+          "l6-nation-to-charles-de-gaulle-toile"
+        ],
+        "stations": [
+          "l6/kl-ber"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "l6-charles-de-gaulle-toile-to-nation"
+        ],
+        "stations": [
+          "l6/montparnasse-bienven-e"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l6-charles-de-gaulle-toile-to-nation",
+          "l6-nation-to-charles-de-gaulle-toile"
+        ],
+        "stations": [
+          "l6/nation"
+        ]
+      }
+    ],
+    "l7": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l7-la-courneuve-8-mai-1945-to-villejuif-louis-aragon",
+          "l7-villejuif-louis-aragon-to-la-courneuve-8-mai-1945"
+        ],
+        "stations": [
+          "l7/la-courneuve-8-mai-1945",
+          "l7/porte-de-la-villette",
+          "l7/louis-blanc",
+          "l7/gare-de-lest"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l7-la-courneuve-8-mai-1945-to-villejuif-louis-aragon",
+          "l7-villejuif-louis-aragon-to-la-courneuve-8-mai-1945"
+        ],
+        "stations": [
+          "l7/fort-daubervilliers",
+          "l7/aubervilliers-pantin-quatre-chemins",
+          "l7/corentin-cariou",
+          "l7/crim-e",
+          "l7/riquet",
+          "l7/stalingrad",
+          "l7/ch-teau-landon",
+          "l7/poissonni-re",
+          "l7/cadet",
+          "l7/le-peletier",
+          "l7/chauss-e-dantin-la-fayette",
+          "l7/op-ra",
+          "l7/pyramides",
+          "l7/palais-royal-mus-e-du-louvre",
+          "l7/pont-neuf",
+          "l7/ch-telet",
+          "l7/pont-marie",
+          "l7/sully-morland",
+          "l7/jussieu",
+          "l7/place-monge",
+          "l7/censier-daubenton",
+          "l7/les-gobelins",
+          "l7/place-ditalie",
+          "l7/tolbiac",
+          "l7/maison-blanche",
+          "l7/le-kremlin-bic-tre",
+          "l7/villejuif-l-o-lagrange",
+          "l7/villejuif-paul-vaillant-couturier",
+          "l7/villejuif-louis-aragon"
+        ]
+      }
+    ],
+    "l7bis": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l7bis-louis-blanc-to-pr-saint-gervais",
+          "l7bis-pr-saint-gervais-to-louis-blanc"
+        ],
+        "stations": [
+          "l7bis/louis-blanc"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l7bis-louis-blanc-to-pr-saint-gervais",
+          "l7bis-pr-saint-gervais-to-louis-blanc"
+        ],
+        "stations": [
+          "l7bis/jaur-s",
+          "l7bis/bolivar",
+          "l7bis/buttes-chaumont",
+          "l7bis/botzaris"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l7bis-louis-blanc-to-pr-saint-gervais",
+          "l7bis-pr-saint-gervais-to-louis-blanc"
+        ],
+        "stations": [
+          "l7bis/pr-saint-gervais"
+        ]
+      }
+    ],
+    "l8": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l8-balard-to-pointe-du-lac",
+          "l8-pointe-du-lac-to-balard"
+        ],
+        "stations": [
+          "l8/balard",
+          "l8/lourmel",
+          "l8/la-motte-picquet-grenelle",
+          "l8/porte-de-charenton",
+          "l8/maisons-alfort-les-juilliottes",
+          "l8/cr-teil-l-chat",
+          "l8/cr-teil-pr-fecture",
+          "l8/pointe-du-lac"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l8-balard-to-pointe-du-lac",
+          "l8-pointe-du-lac-to-balard"
+        ],
+        "stations": [
+          "l8/boucicaut",
+          "l8/f-lix-faure",
+          "l8/commerce",
+          "l8/cole-militaire",
+          "l8/la-tour-maubourg",
+          "l8/invalides",
+          "l8/concorde",
+          "l8/madeleine",
+          "l8/op-ra",
+          "l8/richelieu-drouot",
+          "l8/strasbourg-saint-denis",
+          "l8/r-publique",
+          "l8/filles-du-calvaire",
+          "l8/saint-s-bastien-froissart",
+          "l8/chemin-vert",
+          "l8/bastille",
+          "l8/ledru-rollin",
+          "l8/faidherbe-chaligny",
+          "l8/reuilly-diderot",
+          "l8/montgallet",
+          "l8/daumesnil",
+          "l8/michel-bizot",
+          "l8/porte-dor-e",
+          "l8/libert",
+          "l8/charenton-coles",
+          "l8/cole-v-t-rinaire-de-maisons-alfort",
+          "l8/maisons-alfort-stade"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写 8、9 号线上下两层，每层两股道、中间隔着一道墙，站台在两边，照靠右行车开右门。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "l8-balard-to-pointe-du-lac",
+          "l8-pointe-du-lac-to-balard"
+        ],
+        "stations": [
+          "l8/grands-boulevards",
+          "l8/bonne-nouvelle"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l8-balard-to-pointe-du-lac",
+          "l8-pointe-du-lac-to-balard"
+        ],
+        "stations": [
+          "l8/cr-teil-universit"
+        ]
+      }
+    ],
+    "l9": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l9-pont-de-s-vres-to-mairie-de-montreuil",
+          "l9-mairie-de-montreuil-to-pont-de-s-vres"
+        ],
+        "stations": [
+          "l9/pont-de-s-vres",
+          "l9/porte-de-saint-cloud",
+          "l9/porte-de-montreuil"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l9-pont-de-s-vres-to-mairie-de-montreuil",
+          "l9-mairie-de-montreuil-to-pont-de-s-vres"
+        ],
+        "stations": [
+          "l9/billancourt",
+          "l9/marcel-sembat",
+          "l9/exelmans",
+          "l9/michel-ange-molitor",
+          "l9/michel-ange-auteuil",
+          "l9/jasmin",
+          "l9/ranelagh",
+          "l9/la-muette",
+          "l9/rue-de-la-pompe",
+          "l9/trocad-ro",
+          "l9/i-na",
+          "l9/alma-marceau",
+          "l9/franklin-d-roosevelt",
+          "l9/saint-philippe-du-roule",
+          "l9/miromesnil",
+          "l9/saint-augustin",
+          "l9/havre-caumartin",
+          "l9/chauss-e-dantin-la-fayette",
+          "l9/richelieu-drouot",
+          "l9/strasbourg-saint-denis",
+          "l9/oberkampf",
+          "l9/saint-ambroise",
+          "l9/voltaire",
+          "l9/charonne",
+          "l9/rue-des-boulets",
+          "l9/nation",
+          "l9/buzenval",
+          "l9/mara-chers",
+          "l9/robespierre",
+          "l9/croix-de-chavaux",
+          "l9/mairie-de-montreuil"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写 8、9 号线上下两层，每层两股道、中间隔着一道墙，站台在两边，照靠右行车开右门。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "l9-pont-de-s-vres-to-mairie-de-montreuil",
+          "l9-mairie-de-montreuil-to-pont-de-s-vres"
+        ],
+        "stations": [
+          "l9/grands-boulevards",
+          "l9/bonne-nouvelle"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "条目只写 9 号线的两个半座站在 8 号线外侧，没有写站台在哪边；地图上左右两边都有站台，隔 1.4 到 3 米，两个方向对不上",
+        "routes": [
+          "l9-pont-de-s-vres-to-mairie-de-montreuil",
+          "l9-mairie-de-montreuil-to-pont-de-s-vres"
+        ],
+        "stations": [
+          "l9/r-publique"
+        ]
+      }
+    ],
+    "l10": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l10-boulogne-pont-de-saint-cloud-to-gare-dausterlitz",
+          "l10-gare-dausterlitz-to-boulogne-pont-de-saint-cloud"
+        ],
+        "stations": [
+          "l10/boulogne-pont-de-saint-cloud",
+          "l10/boulogne-jean-jaur-s"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l10-boulogne-pont-de-saint-cloud-to-gare-dausterlitz",
+          "l10-gare-dausterlitz-to-boulogne-pont-de-saint-cloud"
+        ],
+        "stations": [
+          "l10/javel-andr-citro-n",
+          "l10/charles-michels",
+          "l10/avenue-mile-zola",
+          "l10/s-gur",
+          "l10/duroc",
+          "l10/vaneau",
+          "l10/s-vres-babylone",
+          "l10/mabillon",
+          "l10/od-on",
+          "l10/cluny-la-sorbonne",
+          "l10/maubert-mutualit",
+          "l10/cardinal-lemoine",
+          "l10/jussieu",
+          "l10/gare-dausterlitz"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l10-boulogne-pont-de-saint-cloud-to-gare-dausterlitz",
+          "l10-gare-dausterlitz-to-boulogne-pont-de-saint-cloud"
+        ],
+        "stations": [
+          "l10/la-motte-picquet-grenelle"
+        ]
+      }
+    ],
+    "l11": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l11-ch-telet-to-rosny-bois-perrier",
+          "l11-rosny-bois-perrier-to-ch-telet"
+        ],
+        "stations": [
+          "l11/ch-telet",
+          "l11/porte-des-lilas"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l11-ch-telet-to-rosny-bois-perrier",
+          "l11-rosny-bois-perrier-to-ch-telet"
+        ],
+        "stations": [
+          "l11/h-tel-de-ville",
+          "l11/rambuteau",
+          "l11/arts-et-m-tiers",
+          "l11/r-publique",
+          "l11/goncourt",
+          "l11/belleville",
+          "l11/pyr-n-es",
+          "l11/jourdain",
+          "l11/t-l-graphe",
+          "l11/mairie-des-lilas",
+          "l11/serge-gainsbourg",
+          "l11/romainville-carnot",
+          "l11/montreuil-h-pital",
+          "l11/la-dhuys",
+          "l11/coteaux-beauclair",
+          "l11/rosny-bois-perrier"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l11-ch-telet-to-rosny-bois-perrier",
+          "l11-rosny-bois-perrier-to-ch-telet"
+        ],
+        "stations": [
+          "l11/place-des-f-tes"
+        ]
+      }
+    ],
+    "l12": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l12-mairie-daubervilliers-to-mairie-dissy",
+          "l12-mairie-dissy-to-mairie-daubervilliers"
+        ],
+        "stations": [
+          "l12/mairie-daubervilliers",
+          "l12/porte-de-versailles"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l12-mairie-daubervilliers-to-mairie-dissy",
+          "l12-mairie-dissy-to-mairie-daubervilliers"
+        ],
+        "stations": [
+          "l12/aim-c-saire",
+          "l12/front-populaire",
+          "l12/marx-dormoy",
+          "l12/marcadet-poissonniers",
+          "l12/jules-joffrin",
+          "l12/lamarck-caulaincourt",
+          "l12/abbesses",
+          "l12/pigalle",
+          "l12/saint-georges",
+          "l12/notre-dame-de-lorette",
+          "l12/trinit-destienne-dorves",
+          "l12/saint-lazare",
+          "l12/madeleine",
+          "l12/concorde",
+          "l12/assembl-e-nationale",
+          "l12/solf-rino",
+          "l12/rue-du-bac",
+          "l12/s-vres-babylone",
+          "l12/rennes",
+          "l12/notre-dame-des-champs",
+          "l12/montparnasse-bienven-e",
+          "l12/falgui-re",
+          "l12/pasteur",
+          "l12/volontaires",
+          "l12/vaugirard",
+          "l12/convention",
+          "l12/corentin-celton",
+          "l12/mairie-dissy"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l12-mairie-daubervilliers-to-mairie-dissy",
+          "l12-mairie-dissy-to-mairie-daubervilliers"
+        ],
+        "stations": [
+          "l12/porte-de-la-chapelle"
+        ]
+      }
+    ],
+    "l13": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l13-saint-denis-universit-to-ch-tillon-montrouge",
+          "l13-ch-tillon-montrouge-to-saint-denis-universit"
+        ],
+        "stations": [
+          "l13/saint-denis-universit",
+          "l13/basilique-de-saint-denis",
+          "l13/saint-denis-porte-de-paris",
+          "l13/mairie-de-saint-ouen",
+          "l13/garibaldi",
+          "l13/porte-de-saint-ouen",
+          "l13/guy-m-quet",
+          "l13/la-fourche",
+          "l13/place-de-clichy",
+          "l13/li-ge",
+          "l13/saint-lazare",
+          "l13/miromesnil",
+          "l13/champs-lys-es-clemenceau",
+          "l13/saint-fran-ois-xavier",
+          "l13/duroc",
+          "l13/ga-t",
+          "l13/pernety",
+          "l13/plaisance",
+          "l13/porte-de-vanves",
+          "l13/malakoff-plateau-de-vanves",
+          "l13/malakoff-rue-tienne-dolet"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l13-saint-denis-universit-to-ch-tillon-montrouge",
+          "l13-ch-tillon-montrouge-to-saint-denis-universit"
+        ],
+        "stations": [
+          "l13/carrefour-pleyel",
+          "l13/invalides",
+          "l13/varenne"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l13-saint-denis-universit-to-ch-tillon-montrouge"
+        ],
+        "stations": [
+          "l13/ch-tillon-montrouge"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "l13-saint-denis-universit-to-ch-tillon-montrouge",
+          "l13-ch-tillon-montrouge-to-saint-denis-universit"
+        ],
+        "stations": [
+          "l13/montparnasse-bienven-e"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "l13-ch-tillon-montrouge-to-saint-denis-universit"
+        ],
+        "stations": [
+          "l13/ch-tillon-montrouge"
+        ]
+      }
+    ],
+    "l13c": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l13c-les-courtilles-to-ch-tillon-montrouge",
+          "l13c-ch-tillon-montrouge-to-les-courtilles"
+        ],
+        "stations": [
+          "l13c/les-courtilles",
+          "l13c/les-agnettes",
+          "l13c/gabriel-p-ri",
+          "l13c/mairie-de-clichy",
+          "l13c/brochant",
+          "l13c/la-fourche",
+          "l13c/place-de-clichy",
+          "l13c/li-ge",
+          "l13c/saint-lazare",
+          "l13c/miromesnil",
+          "l13c/champs-lys-es-clemenceau",
+          "l13c/saint-fran-ois-xavier",
+          "l13c/duroc",
+          "l13c/montparnasse-bienven-e",
+          "l13c/ga-t",
+          "l13c/pernety",
+          "l13c/plaisance",
+          "l13c/porte-de-vanves",
+          "l13c/malakoff-plateau-de-vanves",
+          "l13c/malakoff-rue-tienne-dolet"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l13c-les-courtilles-to-ch-tillon-montrouge",
+          "l13c-ch-tillon-montrouge-to-les-courtilles"
+        ],
+        "stations": [
+          "l13c/porte-de-clichy",
+          "l13c/invalides",
+          "l13c/varenne",
+          "l13c/ch-tillon-montrouge"
+        ]
+      }
+    ],
+    "l14": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l14-saint-denis-pleyel-to-a-roport-dorly",
+          "l14-a-roport-dorly-to-saint-denis-pleyel"
+        ],
+        "stations": [
+          "l14/saint-denis-pleyel",
+          "l14/porte-de-clichy",
+          "l14/gare-de-lyon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l14-saint-denis-pleyel-to-a-roport-dorly",
+          "l14-a-roport-dorly-to-saint-denis-pleyel"
+        ],
+        "stations": [
+          "l14/mairie-de-saint-ouen",
+          "l14/saint-ouen",
+          "l14/saint-lazare",
+          "l14/madeleine",
+          "l14/pyramides",
+          "l14/ch-telet",
+          "l14/bercy",
+          "l14/cour-saint-milion",
+          "l14/biblioth-que-fran-ois-mitterrand",
+          "l14/olympiades",
+          "l14/maison-blanche",
+          "l14/h-pital-bic-tre",
+          "l14/villejuif-gustave-roussy",
+          "l14/lha-les-roses",
+          "l14/chevilly-larue",
+          "l14/thiais-orly",
+          "l14/a-roport-dorly"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l14-a-roport-dorly-to-saint-denis-pleyel"
+        ],
+        "stations": [
+          "l14/pont-cardinet"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "l14-saint-denis-pleyel-to-a-roport-dorly"
+        ],
+        "stations": [
+          "l14/pont-cardinet"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

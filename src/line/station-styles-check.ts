@@ -1,3 +1,4 @@
+import { isFormat } from './city-facts.ts'
 import type { Ride } from './metro-rides.ts'
 import type { ShanghaiNetwork } from './shanghai-schema.ts'
 import { POSTS, ROOFS, SIGHTS, WALLS } from './station-styles.ts'
@@ -26,7 +27,7 @@ function entryProblems(entry: Record<string, unknown>, name: string, sources: Re
 
 /** 逐项检查，返回问题。没有问题是空表 */
 export function styleProblems(data: unknown, { lines, stations }: Pick<ShanghaiNetwork, 'lines' | 'stations'>, rides: readonly Ride[]): string[] {
-  if (!isRecord(data) || data.schema !== 'itrain.shanghai-stations/1' || !isRecord(data.sources) || !isRecord(data.plain)) return ['格式不对']
+  if (!isRecord(data) || !isFormat(data.schema, 'stations') || !isRecord(data.sources) || !isRecord(data.plain)) return ['格式不对']
   const { sources, plain } = data, problems: string[] = [], known = new Map(stations.map((station) => [station.id, station])), shapes = new Map<string, string>()
   for (const [id, source] of Object.entries(sources)) for (const key of ['title', 'publisher', 'url', 'date', 'scope']) if (!isRecord(source) || !isText(source[key])) problems.push(`来源 ${id} 缺 ${key}`)
   for (const level of ['under', 'open']) {

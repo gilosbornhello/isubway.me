@@ -1,0 +1,1038 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "stations": {
+      "title": "Category:Washington Metro stations",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Category:Washington_Metro_stations",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里写的站台形式和启用日期。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "red": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "red-shady-grove-to-glenmont",
+          "red-glenmont-to-shady-grove"
+        ],
+        "stations": [
+          "red/shady-grove",
+          "red/rockville",
+          "red/twinbrook",
+          "red/grosvenor-strathmore",
+          "red/medical-center",
+          "red/bethesda",
+          "red/friendship-heights",
+          "red/tenleytown-au",
+          "red/van-ness-udc",
+          "red/cleveland-park",
+          "red/woodley-park",
+          "red/farragut-north",
+          "red/union-station",
+          "red/noma-gallaudet-u",
+          "red/rhode-island-avenue",
+          "red/brookland-cua",
+          "red/fort-totten",
+          "red/takoma",
+          "red/silver-spring",
+          "red/glenmont"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "red-glenmont-to-shady-grove"
+        ],
+        "stations": [
+          "red/north-bethesda"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "red-shady-grove-to-glenmont"
+        ],
+        "stations": [
+          "red/north-bethesda"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "red-shady-grove-to-glenmont",
+          "red-glenmont-to-shady-grove"
+        ],
+        "stations": [
+          "red/dupont-circle",
+          "red/judiciary-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "red-shady-grove-to-glenmont",
+          "red-glenmont-to-shady-grove"
+        ],
+        "stations": [
+          "red/metro-center",
+          "red/gallery-place"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "note": "条目写两条单线隧道各有自己的站台，中间有通道相连；地图上站台在两条隧道之间，两个方向都在左边 1.5 到 2 米。推定",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "red-shady-grove-to-glenmont",
+          "red-glenmont-to-shady-grove"
+        ],
+        "stations": [
+          "red/forest-glen",
+          "red/wheaton"
+        ]
+      }
+    ],
+    "blue": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "blue-franconia-springfield-to-downtown-largo",
+          "blue-downtown-largo-to-franconia-springfield"
+        ],
+        "stations": [
+          "blue/franconia-springfield",
+          "blue/van-dorn-street",
+          "blue/braddock-road",
+          "blue/foggy-bottom-gwu",
+          "blue/metro-center",
+          "blue/federal-triangle",
+          "blue/lenfant-plaza",
+          "blue/federal-center-sw",
+          "blue/capitol-south",
+          "blue/eastern-market",
+          "blue/potomac-avenue",
+          "blue/stadium-armory",
+          "blue/benning-road",
+          "blue/capitol-heights",
+          "blue/addison-road",
+          "blue/morgan-boulevard",
+          "blue/downtown-largo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "blue-franconia-springfield-to-downtown-largo"
+        ],
+        "stations": [
+          "blue/king-street-old-town"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "blue-downtown-largo-to-franconia-springfield"
+        ],
+        "stations": [
+          "blue/king-street-old-town"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "blue-franconia-springfield-to-downtown-largo"
+        ],
+        "stations": [
+          "blue/potomac-yard",
+          "blue/mcpherson-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "blue-franconia-springfield-to-downtown-largo",
+          "blue-downtown-largo-to-franconia-springfield"
+        ],
+        "stations": [
+          "blue/crystal-city",
+          "blue/pentagon-city",
+          "blue/arlington-cemetery",
+          "blue/farragut-west"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "blue-downtown-largo-to-franconia-springfield"
+        ],
+        "stations": [
+          "blue/potomac-yard",
+          "blue/mcpherson-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "blue-franconia-springfield-to-downtown-largo",
+          "blue-downtown-largo-to-franconia-springfield"
+        ],
+        "stations": [
+          "blue/smithsonian"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "blue-franconia-springfield-to-downtown-largo",
+          "blue-downtown-largo-to-franconia-springfield"
+        ],
+        "stations": [
+          "blue/ronald-reagan-washington-national-airport",
+          "blue/pentagon",
+          "blue/rosslyn"
+        ]
+      }
+    ],
+    "orange": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "orange-vienna-to-new-carrollton",
+          "orange-new-carrollton-to-vienna"
+        ],
+        "stations": [
+          "orange/vienna",
+          "orange/dunn-loring",
+          "orange/east-falls-church",
+          "orange/court-house",
+          "orange/foggy-bottom-gwu",
+          "orange/metro-center",
+          "orange/federal-triangle",
+          "orange/lenfant-plaza",
+          "orange/federal-center-sw",
+          "orange/capitol-south",
+          "orange/eastern-market",
+          "orange/potomac-avenue",
+          "orange/stadium-armory",
+          "orange/minnesota-avenue",
+          "orange/deanwood",
+          "orange/landover",
+          "orange/new-carrollton"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "orange-vienna-to-new-carrollton",
+          "orange-new-carrollton-to-vienna"
+        ],
+        "stations": [
+          "orange/west-falls-church",
+          "orange/rosslyn"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "orange-vienna-to-new-carrollton",
+          "orange-new-carrollton-to-vienna"
+        ],
+        "stations": [
+          "orange/ballston-mu",
+          "orange/virginia-square-gmu",
+          "orange/clarendon",
+          "orange/farragut-west"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "orange-vienna-to-new-carrollton"
+        ],
+        "stations": [
+          "orange/mcpherson-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "orange-new-carrollton-to-vienna"
+        ],
+        "stations": [
+          "orange/cheverly"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "orange-new-carrollton-to-vienna"
+        ],
+        "stations": [
+          "orange/mcpherson-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "orange-vienna-to-new-carrollton",
+          "orange-new-carrollton-to-vienna"
+        ],
+        "stations": [
+          "orange/smithsonian"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "orange-vienna-to-new-carrollton"
+        ],
+        "stations": [
+          "orange/cheverly"
+        ]
+      }
+    ],
+    "silver": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "silver-ashburn-to-downtown-largo",
+          "silver-downtown-largo-to-ashburn"
+        ],
+        "stations": [
+          "silver/ashburn",
+          "silver/loudoun-gateway",
+          "silver/washington-dulles-international-airport",
+          "silver/innovation-center",
+          "silver/herndon",
+          "silver/reston-town-center",
+          "silver/wiehle-reston-east",
+          "silver/spring-hill",
+          "silver/greensboro",
+          "silver/east-falls-church",
+          "silver/court-house",
+          "silver/foggy-bottom-gwu",
+          "silver/metro-center",
+          "silver/federal-triangle",
+          "silver/lenfant-plaza",
+          "silver/federal-center-sw",
+          "silver/capitol-south",
+          "silver/eastern-market",
+          "silver/potomac-avenue",
+          "silver/stadium-armory",
+          "silver/benning-road",
+          "silver/capitol-heights",
+          "silver/addison-road",
+          "silver/morgan-boulevard",
+          "silver/downtown-largo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "silver-downtown-largo-to-ashburn"
+        ],
+        "stations": [
+          "silver/mclean"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "silver-ashburn-to-downtown-largo",
+          "silver-downtown-largo-to-ashburn"
+        ],
+        "stations": [
+          "silver/tysons"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "silver-ashburn-to-downtown-largo"
+        ],
+        "stations": [
+          "silver/mclean"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "silver-ashburn-to-downtown-largo",
+          "silver-downtown-largo-to-ashburn"
+        ],
+        "stations": [
+          "silver/ballston-mu",
+          "silver/virginia-square-gmu",
+          "silver/clarendon",
+          "silver/farragut-west"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "silver-ashburn-to-downtown-largo"
+        ],
+        "stations": [
+          "silver/mcpherson-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "silver-ashburn-to-downtown-largo",
+          "silver-downtown-largo-to-ashburn"
+        ],
+        "stations": [
+          "silver/rosslyn"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "silver-downtown-largo-to-ashburn"
+        ],
+        "stations": [
+          "silver/mcpherson-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "silver-ashburn-to-downtown-largo",
+          "silver-downtown-largo-to-ashburn"
+        ],
+        "stations": [
+          "silver/smithsonian"
+        ]
+      }
+    ],
+    "silvernc": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "silvernc-ashburn-to-new-carrollton",
+          "silvernc-new-carrollton-to-ashburn"
+        ],
+        "stations": [
+          "silvernc/ashburn",
+          "silvernc/loudoun-gateway",
+          "silvernc/washington-dulles-international-airport",
+          "silvernc/innovation-center",
+          "silvernc/herndon",
+          "silvernc/reston-town-center",
+          "silvernc/wiehle-reston-east",
+          "silvernc/spring-hill",
+          "silvernc/greensboro",
+          "silvernc/east-falls-church",
+          "silvernc/court-house",
+          "silvernc/foggy-bottom-gwu",
+          "silvernc/metro-center",
+          "silvernc/federal-triangle",
+          "silvernc/lenfant-plaza",
+          "silvernc/federal-center-sw",
+          "silvernc/capitol-south",
+          "silvernc/eastern-market",
+          "silvernc/potomac-avenue",
+          "silvernc/stadium-armory",
+          "silvernc/minnesota-avenue",
+          "silvernc/deanwood",
+          "silvernc/landover",
+          "silvernc/new-carrollton"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "silvernc-new-carrollton-to-ashburn"
+        ],
+        "stations": [
+          "silvernc/mclean"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "silvernc-ashburn-to-new-carrollton",
+          "silvernc-new-carrollton-to-ashburn"
+        ],
+        "stations": [
+          "silvernc/tysons"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "silvernc-ashburn-to-new-carrollton"
+        ],
+        "stations": [
+          "silvernc/mclean"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "silvernc-ashburn-to-new-carrollton",
+          "silvernc-new-carrollton-to-ashburn"
+        ],
+        "stations": [
+          "silvernc/ballston-mu",
+          "silvernc/virginia-square-gmu",
+          "silvernc/clarendon",
+          "silvernc/farragut-west"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "silvernc-ashburn-to-new-carrollton"
+        ],
+        "stations": [
+          "silvernc/mcpherson-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "silvernc-new-carrollton-to-ashburn"
+        ],
+        "stations": [
+          "silvernc/cheverly"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "silvernc-ashburn-to-new-carrollton",
+          "silvernc-new-carrollton-to-ashburn"
+        ],
+        "stations": [
+          "silvernc/rosslyn"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "silvernc-new-carrollton-to-ashburn"
+        ],
+        "stations": [
+          "silvernc/mcpherson-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "silvernc-ashburn-to-new-carrollton",
+          "silvernc-new-carrollton-to-ashburn"
+        ],
+        "stations": [
+          "silvernc/smithsonian"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "silvernc-ashburn-to-new-carrollton"
+        ],
+        "stations": [
+          "silvernc/cheverly"
+        ]
+      }
+    ],
+    "yellow": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "yellow-huntington-to-greenbelt",
+          "yellow-huntington-to-mount-vernon-square",
+          "yellow-greenbelt-to-huntington",
+          "yellow-mount-vernon-square-to-huntington"
+        ],
+        "stations": [
+          "yellow/huntington",
+          "yellow/braddock-road",
+          "yellow/archives",
+          "yellow/gallery-place",
+          "yellow/mount-vernon-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "yellow-huntington-to-greenbelt",
+          "yellow-huntington-to-mount-vernon-square"
+        ],
+        "stations": [
+          "yellow/king-street-old-town"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "yellow-huntington-to-greenbelt",
+          "yellow-greenbelt-to-huntington"
+        ],
+        "stations": [
+          "yellow/shaw-howard-university",
+          "yellow/u-street",
+          "yellow/columbia-heights",
+          "yellow/georgia-avenue-petworth",
+          "yellow/fort-totten",
+          "yellow/college-park-university-of-maryland",
+          "yellow/greenbelt"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "yellow-huntington-to-greenbelt",
+          "yellow-huntington-to-mount-vernon-square"
+        ],
+        "stations": [
+          "yellow/eisenhower-avenue"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "yellow-greenbelt-to-huntington",
+          "yellow-mount-vernon-square-to-huntington"
+        ],
+        "stations": [
+          "yellow/potomac-yard"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "yellow-huntington-to-greenbelt",
+          "yellow-huntington-to-mount-vernon-square",
+          "yellow-greenbelt-to-huntington",
+          "yellow-mount-vernon-square-to-huntington"
+        ],
+        "stations": [
+          "yellow/lenfant-plaza"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "yellow-huntington-to-greenbelt",
+          "yellow-greenbelt-to-huntington"
+        ],
+        "stations": [
+          "yellow/west-hyattsville"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "yellow-greenbelt-to-huntington",
+          "yellow-mount-vernon-square-to-huntington"
+        ],
+        "stations": [
+          "yellow/eisenhower-avenue"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "yellow-huntington-to-greenbelt",
+          "yellow-huntington-to-mount-vernon-square"
+        ],
+        "stations": [
+          "yellow/potomac-yard"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "yellow-huntington-to-greenbelt",
+          "yellow-huntington-to-mount-vernon-square",
+          "yellow-greenbelt-to-huntington",
+          "yellow-mount-vernon-square-to-huntington"
+        ],
+        "stations": [
+          "yellow/crystal-city",
+          "yellow/pentagon-city"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "yellow-huntington-to-greenbelt",
+          "yellow-greenbelt-to-huntington"
+        ],
+        "stations": [
+          "yellow/hyattsville-crossing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "yellow-greenbelt-to-huntington",
+          "yellow-mount-vernon-square-to-huntington"
+        ],
+        "stations": [
+          "yellow/king-street-old-town"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "yellow-huntington-to-greenbelt",
+          "yellow-huntington-to-mount-vernon-square",
+          "yellow-greenbelt-to-huntington",
+          "yellow-mount-vernon-square-to-huntington"
+        ],
+        "stations": [
+          "yellow/ronald-reagan-washington-national-airport",
+          "yellow/pentagon"
+        ]
+      }
+    ],
+    "green": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "green-branch-avenue-to-greenbelt"
+        ],
+        "stations": [
+          "green/branch-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "green-branch-avenue-to-greenbelt",
+          "green-greenbelt-to-branch-avenue"
+        ],
+        "stations": [
+          "green/suitland",
+          "green/naylor-road",
+          "green/southern-avenue",
+          "green/congress-heights",
+          "green/navy-yard-ballpark",
+          "green/waterfront",
+          "green/archives",
+          "green/gallery-place",
+          "green/mount-vernon-square",
+          "green/shaw-howard-university",
+          "green/u-street",
+          "green/columbia-heights",
+          "green/georgia-avenue-petworth",
+          "green/fort-totten",
+          "green/college-park-university-of-maryland",
+          "green/greenbelt"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "green-greenbelt-to-branch-avenue"
+        ],
+        "stations": [
+          "green/branch-avenue"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "对不上：条目写一座岛式站台，该开左门；地图画了两座侧式站台，两个方向都在右边约 2 米",
+        "routes": [
+          "green-branch-avenue-to-greenbelt",
+          "green-greenbelt-to-branch-avenue"
+        ],
+        "stations": [
+          "green/anacostia"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "green-branch-avenue-to-greenbelt",
+          "green-greenbelt-to-branch-avenue"
+        ],
+        "stations": [
+          "green/lenfant-plaza",
+          "green/west-hyattsville"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "green-branch-avenue-to-greenbelt",
+          "green-greenbelt-to-branch-avenue"
+        ],
+        "stations": [
+          "green/hyattsville-crossing"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

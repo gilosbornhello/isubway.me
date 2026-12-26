@@ -1,0 +1,596 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，都是中车株洲造的 6 节 B 型车，第三轨受电。1、2 号线和支线用同一批车。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "gb-7928": {
+      "title": "GB/T 7928-2003《地铁车辆通用技术条件》第 6.12、6.13 条",
+      "publisher": "国家标准，转载页",
+      "url": "https://m.book118.com/html/2019/0829/8041105016002045.shtm",
+      "date": "2003-12-05",
+      "accessed": "2026-12-25",
+      "scope": "没有特殊要求时的下限：0 到 40 km/h 平均加速度 0.83，常用制动 1.0，紧急制动 1.2。只见转载，不是某一条线的车",
+      "licence": "标准文本，没有写开放许可，只引用数值",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "km-4car": {
+      "title": "昆明地铁4号线车厢长啥样？小布带你先睹为快",
+      "publisher": "昆明发布（今日头条）",
+      "url": "http://m.toutiao.com/group/6750880252752298499/",
+      "date": "2019-10-23",
+      "accessed": "2026-12-25",
+      "scope": "4 号线车：4 动 2 拖 6 节 B 型车，第三轨 DC1500V，中车株机造；并列出全线 29 座站，菊花村在大树营和菊华之间",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "km-4fast": {
+      "title": "昆明地铁4号线能否开行快慢车？官方回复",
+      "publisher": "昆明信息港",
+      "url": "https://m.kunming.cn/news/c/2025-02-14/13916167.shtml",
+      "date": "2025-02-14",
+      "accessed": "2026-12-25",
+      "scope": "市交通运输局回复：4 号线列车设计最高 100 km/h，区间实际最高 94 km/h",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "km-5car": {
+      "title": "昆明地铁5号线首列车辆进驻世博车辆基地",
+      "publisher": "昆明市城市交通研究所（转云南网）",
+      "url": "http://kmuti.km.org.cn/c/2021-11-29/4218156.shtml",
+      "date": "2021-11-29",
+      "accessed": "2026-12-25",
+      "scope": "5 号线全长约 26.45 km，22 座站；车 4 动 2 拖 6 节，最高 80 km/h，DC1500V 第三轨",
+      "licence": "政府网站，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "km-body": {
+      "title": "昆明地铁脱轨1死1伤现场：司机室凹陷 挡风玻璃全碎",
+      "publisher": "人民网（转云南网）",
+      "url": "http://www.people.com.cn/24hour/n/2013/0109/c25408-20144150.html",
+      "date": "2013-01-09",
+      "accessed": "2026-12-25",
+      "scope": "首期工程的车：南车株机造的 B 型车，6 节，每节宽 2.8 米、高 3.8 米、有效长度 19 米",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "km-emu": {
+      "title": "KML1",
+      "publisher": "慧伊创新科技（中国动车组网站）",
+      "url": "https://www.china-emu.cn/Trains/UrbanRails/Model/M-909-T.html",
+      "date": "2026-10-14",
+      "accessed": "2026-12-25",
+      "scope": "1 号线车：6 节 B 型车，头车体长 19.65 m，中间车钩中心距 19.52 m、车体长 19 m，每侧 4 个门，GoA2。爱好者整理的资料，别的线的车写的也是同一组尺寸",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "km-speed": {
+      "title": "42.4km/h 昆明地铁平均旅行速度全国排第三",
+      "publisher": "昆明信息港（春城晚报）",
+      "url": "https://m.kunming.cn/news/c/2020-01-09/12797401.shtml",
+      "date": "2020-01-09",
+      "accessed": "2026-12-25",
+      "scope": "1、2 号线首期最高 100 km/h，6 号线一期相同；3 号线 80；4 号线 100；5 号线 80。首期工程 1、2 号线贯通运营，等两条延长线建成后再拆开",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "classes": {
+    "B": {}
+  },
+  "fleets": {
+    "1-6b": {
+      "line": "1",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "km-body",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "km-body",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.38,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "头车 19.65 m 两节，中间车钩中心距 19.52 m 四节，相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "km-body",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "km-body",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "每节每侧。爱好者资料写的，也是 B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "km-speed",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "1b-6b": {
+      "line": "1b",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "km-body",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "km-body",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.38,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "头车 19.65 m 两节，中间车钩中心距 19.52 m 四节，相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "km-body",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "km-body",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "每节每侧。爱好者资料写的，也是 B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "km-speed",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "2-6b": {
+      "line": "2",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "km-body",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "km-body",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.38,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "头车 19.65 m 两节，中间车钩中心距 19.52 m 四节，相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "km-body",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "km-body",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "每节每侧。爱好者资料写的，也是 B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "km-speed",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "3-6b": {
+      "line": "3",
+      "type": {
+        "value": "B",
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "爱好者资料写 B 型车，没有查到官方说法"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "km-emu",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.38,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "头车 19.65 m 两节，中间车钩中心距 19.52 m 四节，相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "km-body",
+        "note": "没有查到这批车的可靠数，按本市首期工程同厂的 B 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "km-body",
+        "note": "没有查到这批车的可靠数，按本市首期工程同厂的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "每节每侧。爱好者资料写的，也是 B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "km-speed",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "4-6b": {
+      "line": "4",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "km-4car",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "km-4car",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.38,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "头车 19.65 m 两节，中间车钩中心距 19.52 m 四节，相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "km-body",
+        "note": "没有查到这批车的可靠数，按本市首期工程同厂的 B 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "km-body",
+        "note": "没有查到这批车的可靠数，按本市首期工程同厂的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "每节每侧。爱好者资料写的，也是 B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "km-speed",
+        "hand": "second",
+        "note": "设计最高速度。市交通运输局 2025 年回复写区间实际最高 94 km/h（km-4fast）"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "5-6b": {
+      "line": "5",
+      "type": {
+        "value": "B",
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "爱好者资料写 B 型车，没有查到官方说法"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "km-5car",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.38,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "头车 19.65 m 两节，中间车钩中心距 19.52 m 四节，相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "km-body",
+        "note": "没有查到这批车的可靠数，按本市首期工程同厂的 B 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "km-body",
+        "note": "没有查到这批车的可靠数，按本市首期工程同厂的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "每节每侧。爱好者资料写的，也是 B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "km-speed",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "6-6b": {
+      "line": "6",
+      "type": {
+        "value": "B",
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "爱好者资料写 B 型车，没有查到官方说法"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "km-emu",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.38,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "头车 19.65 m 两节，中间车钩中心距 19.52 m 四节，相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "km-body",
+        "note": "没有查到这批车的可靠数，按本市首期工程同厂的 B 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "km-body",
+        "note": "没有查到这批车的可靠数，按本市首期工程同厂的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "km-emu",
+        "note": "每节每侧。爱好者资料写的，也是 B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "km-speed",
+        "hand": "second",
+        "note": "报道写的是一期。二期（塘子巷到菊华）没有另写，按同一批车算"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    }
+  },
+  "routes": {
+    "1-south-ring-road-to-university-town-south": "1-6b",
+    "1-university-town-south-to-south-ring-road": "1-6b",
+    "1b-south-ring-road-to-kunming-south-railway-station": "1b-6b",
+    "1b-kunming-south-railway-station-to-south-ring-road": "1b-6b",
+    "2-south-ring-road-to-north-coach-station": "2-6b",
+    "2-north-coach-station-to-south-ring-road": "2-6b",
+    "3-western-hills-park-to-east-coach-station": "3-6b",
+    "3-east-coach-station-to-western-hills-park": "3-6b",
+    "4-kunming-south-railway-station-to-jinchuan-road": "4-6b",
+    "4-jinchuan-road-to-kunming-south-railway-station": "4-6b",
+    "5-baofeng-to-world-horti-expo-garden": "5-6b",
+    "5-world-horti-expo-garden-to-baofeng": "5-6b",
+    "6-kunming-airport-to-tangzixiang": "6-6b",
+    "6-tangzixiang-to-kunming-airport": "6-6b"
+  },
+  "services": {}
+}

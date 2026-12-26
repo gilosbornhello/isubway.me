@@ -45,6 +45,8 @@ export interface AutoPlan {
   readonly limits?: readonly AutoLimit[]
   /** 整列车长，有限速时才用 */
   readonly lengthM?: number
+  /** 按时刻表开：每一站到第几步才许系统自己关门。不给就上下客完了就关 */
+  readonly closeAtTick?: readonly number[]
 }
 export interface AutoState {
   readonly isOn: boolean
@@ -99,7 +101,7 @@ export function stepAuto(state: AutoState, now: MetroSnapshot, drive: number, is
   if (now.emergency) return wait({ ...fresh, isHeld: true, isGoing: false, isBraking: false, handle: Math.min(0, state.handle) })
   if (state.isHeld && isStill) return isDone === 'resume' || (level === 'GoA4' && isLate(state, play.recoverS)) ? wait({ ...fresh, isHeld: false, isGoing: door.state === 'closed' }) : wait({})
   if (door.state === 'open') {
-    const closes = isDone === 'close' || (level === 'GoA4' && door.boarded === 1 && !stop.isLast && isLate(state, play.dwellS))
+    const closes = isDone === 'close' || (level === 'GoA4' && door.boarded === 1 && !stop.isLast && isLate(state, play.dwellS) && now.tick >= (plan.closeAtTick?.[stop.index] ?? 0))
     const isWaiting = door.boarded === 1 && !closes
     return wait({ isGoing: false, isConfirmed: false, isBraking: false, ...(isWaiting ? {} : fresh) }, closes ? { door: 'close' } : {})
   }
@@ -131,7 +133,7 @@ interface Drop { readonly aheadM: number; readonly toMs: number }
 function dropsOf({ x, stop }: MetroSnapshot, { limits = [], play }: AutoPlan): Drop[] {
   // 滑过停车点一点，这一站仍算没停：刹停，再慢慢对准。真过了站，仿真会换成下一站
   const drops: Drop[] = [{ aheadM: Math.max(0, stop.distanceM), toMs: 0 }]
-  for (const { fromM, kmh } of limits) if (fromM > x && fromM - x <= LOOK_AHEAD_M) drops.push({ aheadM: fromM - x, toMs: Math.max(1, kmh / 3.6 - play.underMs) })
+  for (const { fromM, kmh } of limits) if (fromM > x && fromM - x <= LOOK_AHEAD_M) drops.push({ aheadM: fromM - x, toMs: kmh === 0 ? 0 : Math.max(1, kmh / 3.6 - play.underMs) })
   return drops
 }
 const brakeOf = ({ rules, play }: AutoPlan): number => Math.min(play.brakeMs2, rules.serviceBrakeMs2 * 0.8)
@@ -141,7 +143,7 @@ const curveMs = ({ aheadM, toMs }: Drop, brakeMs2: number): number => Math.sqrt(
 function ceilingMs({ x }: MetroSnapshot, { rules, play, limits = [], lengthM = 0 }: AutoPlan): number {
   let least = rules.topSpeedMs
   for (const { fromM, toM, kmh } of limits) if (fromM <= x && toM > x - lengthM) least = Math.min(least, kmh / 3.6)
-  return Math.max(1, least - play.underMs)
+  return least === 0 ? 0 : Math.max(1, least - play.underMs)
 }
 
 export interface AutoAim {

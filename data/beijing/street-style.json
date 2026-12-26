@@ -1,0 +1,45 @@
+{
+ "schema": "itrain.street-style/1",
+ "city": "beijing",
+ "status": "ready",
+ "base": "shanghai",
+ "note": "只写老城的灰砖坡顶房、沿街小店，和城里的红砖楼、涂料楼；别的照上海。老城按二环以内用八个圆去盖，边上略有出入。资料里有些胡同平房写成九米多高，是按层数推的，这里不改高度。",
+ "sources": {
+  "bj-repair": {
+   "title": "北京老城保护房屋修缮技术导则（2019 版）",
+   "url": "https://www.gov.cn/xinwen/2019-11/05/5448744/files/32357caba1574be5bf8492dc256d60ab.docx",
+   "licence": "只取事实",
+   "accessed": "2026-12-26",
+   "level": "public"
+  },
+  "bj-colour": {
+   "title": "北京市住宅外立面色彩设计导则",
+   "url": "https://ghzrzyw.beijing.gov.cn/biaozhunguanli/bzxg/202105/P020210531559871790410.pdf",
+   "licence": "只取事实",
+   "accessed": "2026-12-26",
+   "level": "public"
+  },
+  "project": {
+   "title": "本项目的推定：没有查到逐项的统计，按常见的样子取整，只求看着像",
+   "url": "data/beijing/street-style.json",
+   "licence": "本项目自拟",
+   "accessed": "2026-12-26",
+   "level": "inferred"
+  }
+ },
+ "buildings": {
+  "types": [
+   {"id": "courtyard", "uses": ["lane", "house", "shed", "other"], "heightM": [0, 11], "share": 0.86, "draw": "lane", "bayM": 3.2, "storeyM": 3.1, "groundM": 0, "wide": 0.56, "sill": 0.3, "tall": 0.5, "recessM": 0.12, "lit": 0.3, "parapetM": 0.3, "wear": 0.3, "walls": ["#8d8d88", "#97958f", "#83847f", "#a09d95", "#8a8781"], "trims": ["#6b3a30", "#44574a", "#5b5048", "#6b3a30"], "roofs": ["#75777a", "#6c6e70", "#7f8080"], "tops": ["gable"], "shops": false, "kit": ["door", "eave"], "roofKit": [], "level": "inferred", "source": "bj-repair", "note": "四合院的房子：青砖墙、合瓦坡顶、木门窗，土红和绿的油饰，出自修缮导则；开间和颜色的数是推的，屋顶多高跟着资料里的楼高走", "within": [[16400, -14600, 2300], [14900, -14900, 1900], [18200, -14900, 1900], [14700, -12600, 1900], [18300, -12600, 1900], [16400, -12300, 2300], [15000, -9800, 2100], [17700, -9800, 2100]]},
+   {"id": "hutong-shop", "uses": ["shop"], "heightM": [0, 10], "share": 0.7, "draw": "lane", "bayM": 3.3, "storeyM": 3.3, "groundM": 3.4, "wide": 0.55, "sill": 0.28, "tall": 0.52, "recessM": 0.12, "lit": 0.35, "parapetM": 0.4, "wear": 0.3, "walls": ["#8d8d88", "#97958f", "#83847f", "#a09d95", "#8a8781"], "trims": ["#6b3a30", "#5b5048"], "roofs": ["#75777a", "#6c6e70"], "tops": ["gable", "flat"], "shops": true, "kit": ["eave"], "roofKit": [], "level": "inferred", "source": "bj-repair", "note": "老城里一两层的沿街店，灰砖灰瓦；占几成是推的", "within": [[16400, -14600, 2300], [14900, -14900, 1900], [18200, -14900, 1900], [14700, -12600, 1900], [18300, -12600, 1900], [16400, -12300, 2300], [15000, -9800, 2100], [17700, -9800, 2100]]},
+   {"id": "red-brick", "uses": ["slab"], "heightM": [9, 22], "share": 0.28, "draw": "lane", "bayM": 3.3, "storeyM": 2.8, "groundM": 0, "wide": 0.5, "sill": 0.3, "tall": 0.5, "recessM": 0.12, "lit": 0.46, "parapetM": 0.9, "wear": 0.45, "walls": ["#9c6a5a", "#8f6456", "#a5776a", "#8a6154"], "trims": ["#c9c0ae", "#b9ada0"], "roofs": ["#aaa69c", "#9d9a92", "#b5b0a4"], "tops": ["flat"], "shops": false, "kit": ["cooler", "coping"], "roofKit": [], "level": "inferred", "source": "bj-colour", "note": "多层红砖住宅：导则里单独列着；占几成、颜色是推的"},
+   {"id": "painted-slab", "uses": ["slab"], "heightM": [9, 28], "share": 0.4, "draw": "house", "bayM": 3.3, "storeyM": 2.8, "groundM": 0, "wide": 0.52, "sill": 0.3, "tall": 0.5, "recessM": 0.14, "lit": 0.46, "parapetM": 1, "wear": 0.2, "walls": ["#d8c7a6", "#cdb692", "#d9d0bd", "#c4a68a", "#bfa892", "#cfc3b0"], "trims": ["#a8705a", "#efe9da", "#9b8f80"], "roofs": ["#aaa69c", "#9d9a92", "#b5b0a4"], "tops": ["flat"], "shops": false, "kit": ["cooler", "coping"], "roofKit": [], "level": "inferred", "source": "bj-colour", "note": "涂料外墙的多层住宅：主体用暖色、艳度中低，出自住宅外立面色彩导则；具体颜色和占几成是推的"}
+  ],
+  "wallKits": {
+   "door": {"pieces": [{"on": "0", "every": 11, "leastM": 5, "share": 0.7, "luck": 1, "kind": "door", "y": [0, 0.12], "w": [0, 1.5], "h": [0, 2.3], "d": 0.14, "pick": 0.05, "seenM": 140, "color": "#5e2a24"}, {"on": "0", "every": 11, "leastM": 5, "share": 0.7, "luck": 1, "y": [0, 2.45], "w": [0, 1.9], "h": [0, 0.24], "d": 0.3, "seenM": 160, "color": "#3f4a44"}], "level": "inferred", "source": "bj-repair", "note": "院门：门扇和一圈框，颜色按导则里的土红和黑；大小是推的"},
+   "eave": {"pieces": [{"on": "01", "leastM": 3, "y": [1, -0.24], "w": [1, 0.1], "h": [0, 0.18], "d": 0.4, "seenM": 140, "color": "#5d5148"}], "level": "inferred", "source": "bj-repair", "note": "檐口的一道椽头和连檐，出挑多少是推的"},
+   "cooler": {"pieces": [{"on": "01", "every": 0, "floors": [1, 0], "each": true, "share": 0.3, "luck": 4, "kind": "cooler", "x": [0.36, 0], "y": [0, 0.1], "w": [0, 0.8], "h": [0, 0.56], "d": 0.34, "seenM": 75, "color": "#dcdcd6"}], "level": "inferred", "source": "project", "note": "空调外机，几成有是推的"},
+   "coping": {"pieces": [{"on": "012", "leastM": 3, "y": [1, -0.12], "w": [1, 0.1], "h": [0, 0.18], "d": 0.14, "seenM": 150, "color": "trim"}], "level": "inferred", "source": "project", "note": "女儿墙压顶"}
+  },
+  "roofKits": {}
+ }
+}

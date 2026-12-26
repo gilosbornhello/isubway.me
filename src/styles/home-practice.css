@@ -1,0 +1,17 @@
+/* 首页横幅里「练习和值守」那一个，和几个入口的排法：全网驾驶、司机手册、练习和值守、全网漫游。
+   练习排第三、漫游排第四，都写死；第二格留给司机手册，它一来就自己排进去。小屏两行两列 */
+.menu .home-way.start-practice { align-self: center; border: 0; background: rgb(18 25 27 / 0.88); color: var(--text); }
+.menu .home-way.start-practice:hover { background: #1f2d30; color: var(--teal); }
+.home-ways:has(.start-practice) { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; }
+.start-practice { grid-area: 1 / 3; }
+.home-ways:has(.start-practice) .start-atlas { grid-area: 1 / 4; }
+@media (max-width: 1000px) {
+  .home-ways:has(.start-practice) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+  .start-practice { grid-area: 2 / 1; }
+  .home-ways:has(.start-practice) .start-atlas { grid-area: 2 / 2; }
+  .menu .home-ways:has(.start-practice) .home-way { align-self: stretch; padding: 4px 14px; }
+}
+@media (max-width: 560px) {
+  .menu .home-ways:has(.start-practice) .home-way { font-size: 16px; }
+  .menu .home-ways:has(.start-practice) .home-way span { font-size: 13px; }
+}

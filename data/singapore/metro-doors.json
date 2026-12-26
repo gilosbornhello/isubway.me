@@ -1,0 +1,1036 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠左行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-nsl": {
+      "title": "North–South Line (Singapore)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392553927",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "南北线：站序、里程、信号、供电、最高速度、车型。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-ewl": {
+      "title": "East–West Line (Singapore)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389942656",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "东西线和樟宜机场支线：站序、里程、信号、供电、最高速度、车型。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-nel": {
+      "title": "North East Line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1393081115",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "东北线：站序、里程、信号、供电、最高速度、车型。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-ccl": {
+      "title": "Circle Line (Singapore)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1393257829",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "环线和多美歌支线：站序、里程、信号、供电、最高速度、车型。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-dtl": {
+      "title": "Downtown Line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1393147321",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "滨海市区线：站序、里程、信号、供电、最高速度、车型。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-tel": {
+      "title": "Thomson–East Coast Line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1393059551",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "汤申-东海岸线：站序、里程、信号、供电、最高速度、车型。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-stations": {
+      "title": "Category:Mass Rapid Transit (Singapore) stations",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Category:Mass_Rapid_Transit_(Singapore)_stations",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目信息框里的站台形式和各线开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "nsl": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-nsl",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "nsl-jurong-east-to-marina-south-pier",
+          "nsl-marina-south-pier-to-jurong-east"
+        ],
+        "stations": [
+          "nsl/jurong-east"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-nsl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "nsl-jurong-east-to-marina-south-pier"
+        ],
+        "stations": [
+          "nsl/bukit-batok",
+          "nsl/bukit-gombak",
+          "nsl/woodlands"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-nsl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "nsl-marina-south-pier-to-jurong-east"
+        ],
+        "stations": [
+          "nsl/yew-tee",
+          "nsl/kranji",
+          "nsl/marsiling",
+          "nsl/admiralty"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-nsl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "nsl-jurong-east-to-marina-south-pier",
+          "nsl-marina-south-pier-to-jurong-east"
+        ],
+        "stations": [
+          "nsl/toa-payoh",
+          "nsl/novena",
+          "nsl/newton",
+          "nsl/orchard",
+          "nsl/somerset",
+          "nsl/dhoby-ghaut",
+          "nsl/marina-bay",
+          "nsl/marina-south-pier"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "nsl-marina-south-pier-to-jurong-east"
+        ],
+        "stations": [
+          "nsl/bukit-batok",
+          "nsl/bukit-gombak",
+          "nsl/woodlands"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "nsl-jurong-east-to-marina-south-pier",
+          "nsl-marina-south-pier-to-jurong-east"
+        ],
+        "stations": [
+          "nsl/choa-chu-kang",
+          "nsl/sembawang",
+          "nsl/yishun",
+          "nsl/khatib",
+          "nsl/yio-chu-kang",
+          "nsl/ang-mo-kio"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "nsl-jurong-east-to-marina-south-pier"
+        ],
+        "stations": [
+          "nsl/yew-tee",
+          "nsl/kranji",
+          "nsl/marsiling",
+          "nsl/admiralty"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "nsl-jurong-east-to-marina-south-pier",
+          "nsl-marina-south-pier-to-jurong-east"
+        ],
+        "stations": [
+          "nsl/canberra"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写南行另修了侧式站台，靠左行车开左侧",
+        "routes": [
+          "nsl-jurong-east-to-marina-south-pier"
+        ],
+        "stations": [
+          "nsl/bishan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写原来的岛式站台只留北行用，靠左行车开右侧。地图上站台也在右边 1.6 m",
+        "routes": [
+          "nsl-marina-south-pier-to-jurong-east"
+        ],
+        "stations": [
+          "nsl/bishan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-nsl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "nsl-jurong-east-to-marina-south-pier",
+          "nsl-marina-south-pier-to-jurong-east"
+        ],
+        "stations": [
+          "nsl/braddell"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写两条线在同一座岛式站台两边换乘。地图上同一层的东西线在左边 18.7 m，站台在两条线中间，所以开这一侧",
+        "routes": [
+          "nsl-jurong-east-to-marina-south-pier"
+        ],
+        "stations": [
+          "nsl/city-hall"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写两条线在同一座岛式站台两边换乘。地图上同一层的东西线在右边 19.3 m，站台在两条线中间，所以开这一侧",
+        "routes": [
+          "nsl-marina-south-pier-to-jurong-east"
+        ],
+        "stations": [
+          "nsl/city-hall"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写两条线在同一座岛式站台两边换乘。地图上同一层的东西线在右边 18.7 m，站台在两条线中间，所以开这一侧",
+        "routes": [
+          "nsl-jurong-east-to-marina-south-pier"
+        ],
+        "stations": [
+          "nsl/raffles-place"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写两条线在同一座岛式站台两边换乘。地图上同一层的东西线在左边 18.9 m，站台在两条线中间，所以开这一侧",
+        "routes": [
+          "nsl-marina-south-pier-to-jurong-east"
+        ],
+        "stations": [
+          "nsl/raffles-place"
+        ]
+      }
+    ],
+    "ewl": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-ewl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "ewl-pasir-ris-to-tuas-link",
+          "ewl-tuas-link-to-pasir-ris"
+        ],
+        "stations": [
+          "ewl/pasir-ris",
+          "ewl/tampines",
+          "ewl/lavender",
+          "ewl/bugis",
+          "ewl/tanjong-pagar",
+          "ewl/tiong-bahru",
+          "ewl/clementi",
+          "ewl/tuas-crescent",
+          "ewl/tuas-west-road",
+          "ewl/tuas-link"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-ewl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "ewl-pasir-ris-to-tuas-link"
+        ],
+        "stations": [
+          "ewl/simei",
+          "ewl/buona-vista"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-ewl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "ewl-tuas-link-to-pasir-ris"
+        ],
+        "stations": [
+          "ewl/queenstown",
+          "ewl/chinese-garden",
+          "ewl/boon-lay"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "ewl-tuas-link-to-pasir-ris"
+        ],
+        "stations": [
+          "ewl/simei",
+          "ewl/buona-vista"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "ewl-pasir-ris-to-tuas-link",
+          "ewl-tuas-link-to-pasir-ris"
+        ],
+        "stations": [
+          "ewl/bedok",
+          "ewl/kembangan",
+          "ewl/eunos",
+          "ewl/paya-lebar",
+          "ewl/aljunied",
+          "ewl/kallang",
+          "ewl/outram-park",
+          "ewl/redhill",
+          "ewl/commonwealth",
+          "ewl/lakeside",
+          "ewl/pioneer",
+          "ewl/joo-koon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "ewl-pasir-ris-to-tuas-link"
+        ],
+        "stations": [
+          "ewl/queenstown",
+          "ewl/chinese-garden",
+          "ewl/boon-lay"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-ewl",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "ewl-pasir-ris-to-tuas-link"
+        ],
+        "stations": [
+          "ewl/tanah-merah"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-ewl",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "ewl-tuas-link-to-pasir-ris"
+        ],
+        "stations": [
+          "ewl/jurong-east"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-ewl",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "ewl-pasir-ris-to-tuas-link",
+          "ewl-tuas-link-to-pasir-ris"
+        ],
+        "stations": [
+          "ewl/gul-circle"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "ewl-tuas-link-to-pasir-ris"
+        ],
+        "stations": [
+          "ewl/tanah-merah"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "ewl-pasir-ris-to-tuas-link"
+        ],
+        "stations": [
+          "ewl/jurong-east"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写两条线在同一座岛式站台两边换乘。地图上同一层的南北线在右边 19.3 m，站台在两条线中间，所以开这一侧",
+        "routes": [
+          "ewl-pasir-ris-to-tuas-link"
+        ],
+        "stations": [
+          "ewl/city-hall"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写两条线在同一座岛式站台两边换乘。地图上同一层的南北线在左边 18.7 m，站台在两条线中间，所以开这一侧",
+        "routes": [
+          "ewl-tuas-link-to-pasir-ris"
+        ],
+        "stations": [
+          "ewl/city-hall"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写两条线在同一座岛式站台两边换乘。地图上同一层的南北线在左边 18.7 m，站台在两条线中间，所以开这一侧",
+        "routes": [
+          "ewl-pasir-ris-to-tuas-link"
+        ],
+        "stations": [
+          "ewl/raffles-place"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写两条线在同一座岛式站台两边换乘。地图上同一层的南北线在右边 18.9 m，站台在两条线中间，所以开这一侧",
+        "routes": [
+          "ewl-tuas-link-to-pasir-ris"
+        ],
+        "stations": [
+          "ewl/raffles-place"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-ewl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "ewl-pasir-ris-to-tuas-link"
+        ],
+        "stations": [
+          "ewl/dover"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "ewl-tuas-link-to-pasir-ris"
+        ],
+        "stations": [
+          "ewl/dover"
+        ]
+      }
+    ],
+    "cgl": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-ewl",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "cgl-tanah-merah-to-changi-airport",
+          "cgl-changi-airport-to-tanah-merah"
+        ],
+        "stations": [
+          "cgl/tanah-merah"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-ewl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "cgl-tanah-merah-to-changi-airport",
+          "cgl-changi-airport-to-tanah-merah"
+        ],
+        "stations": [
+          "cgl/expo",
+          "cgl/changi-airport"
+        ]
+      }
+    ],
+    "nel": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-nel",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "nel-harbourfront-to-punggol-coast",
+          "nel-punggol-coast-to-harbourfront"
+        ],
+        "stations": [
+          "nel/harbourfront",
+          "nel/chinatown",
+          "nel/clarke-quay",
+          "nel/dhoby-ghaut",
+          "nel/little-india",
+          "nel/farrer-park",
+          "nel/boon-keng",
+          "nel/potong-pasir",
+          "nel/woodleigh",
+          "nel/serangoon",
+          "nel/kovan",
+          "nel/hougang",
+          "nel/buangkok",
+          "nel/sengkang",
+          "nel/punggol",
+          "nel/punggol-coast"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-nel",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "nel-harbourfront-to-punggol-coast"
+        ],
+        "stations": [
+          "nel/outram-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "nel-punggol-coast-to-harbourfront"
+        ],
+        "stations": [
+          "nel/outram-park"
+        ]
+      }
+    ],
+    "ccl": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-ccl",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "ccl-inner",
+          "ccl-outer"
+        ],
+        "stations": [
+          "ccl/promenade",
+          "ccl/prince-edward-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-ccl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "ccl-inner",
+          "ccl-outer"
+        ],
+        "stations": [
+          "ccl/nicoll-highway",
+          "ccl/stadium",
+          "ccl/mountbatten",
+          "ccl/dakota",
+          "ccl/macpherson",
+          "ccl/tai-seng",
+          "ccl/bartley",
+          "ccl/serangoon",
+          "ccl/bishan",
+          "ccl/marymount",
+          "ccl/caldecott",
+          "ccl/botanic-gardens",
+          "ccl/farrer-road",
+          "ccl/holland-village",
+          "ccl/buona-vista",
+          "ccl/one-north",
+          "ccl/kent-ridge",
+          "ccl/pasir-panjang",
+          "ccl/labrador-park",
+          "ccl/telok-blangah",
+          "ccl/harbourfront",
+          "ccl/keppel",
+          "ccl/cantonment",
+          "ccl/marina-bay"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "ccl-inner",
+          "ccl-outer"
+        ],
+        "stations": [
+          "ccl/paya-lebar",
+          "ccl/lorong-chuan",
+          "ccl/haw-par-villa"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写两条线在同一座岛式站台两边换乘。地图上同一层的滨海市区线在左边 16.9 m，站台在两条线中间，所以开这一侧",
+        "routes": [
+          "ccl-inner"
+        ],
+        "stations": [
+          "ccl/bayfront"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写两条线在同一座岛式站台两边换乘。地图上同一层的滨海市区线在右边 16.1 m，站台在两条线中间，所以开这一侧",
+        "routes": [
+          "ccl-outer"
+        ],
+        "stations": [
+          "ccl/bayfront"
+        ]
+      }
+    ],
+    "ccb": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-ccl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "ccb-dhoby-ghaut-to-prince-edward-road",
+          "ccb-dhoby-ghaut-to-stadium",
+          "ccb-prince-edward-road-to-dhoby-ghaut",
+          "ccb-stadium-to-dhoby-ghaut"
+        ],
+        "stations": [
+          "ccb/dhoby-ghaut",
+          "ccb/bras-basah",
+          "ccb/esplanade",
+          "ccb/nicoll-highway",
+          "ccb/stadium"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-ccl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "ccb-dhoby-ghaut-to-prince-edward-road",
+          "ccb-prince-edward-road-to-dhoby-ghaut"
+        ],
+        "stations": [
+          "ccb/mountbatten",
+          "ccb/dakota",
+          "ccb/macpherson",
+          "ccb/tai-seng",
+          "ccb/bartley",
+          "ccb/serangoon",
+          "ccb/bishan",
+          "ccb/marymount",
+          "ccb/caldecott",
+          "ccb/botanic-gardens",
+          "ccb/farrer-road",
+          "ccb/holland-village",
+          "ccb/buona-vista",
+          "ccb/one-north",
+          "ccb/kent-ridge",
+          "ccb/pasir-panjang",
+          "ccb/labrador-park",
+          "ccb/telok-blangah",
+          "ccb/harbourfront",
+          "ccb/keppel",
+          "ccb/cantonment"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-ccl",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "ccb-dhoby-ghaut-to-prince-edward-road",
+          "ccb-dhoby-ghaut-to-stadium",
+          "ccb-prince-edward-road-to-dhoby-ghaut",
+          "ccb-stadium-to-dhoby-ghaut"
+        ],
+        "stations": [
+          "ccb/promenade"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-ccl",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "ccb-dhoby-ghaut-to-prince-edward-road",
+          "ccb-prince-edward-road-to-dhoby-ghaut"
+        ],
+        "stations": [
+          "ccb/prince-edward-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "ccb-dhoby-ghaut-to-prince-edward-road",
+          "ccb-prince-edward-road-to-dhoby-ghaut"
+        ],
+        "stations": [
+          "ccb/paya-lebar",
+          "ccb/lorong-chuan",
+          "ccb/haw-par-villa"
+        ]
+      }
+    ],
+    "dtl": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-dtl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "dtl-bukit-panjang-to-expo",
+          "dtl-expo-to-bukit-panjang"
+        ],
+        "stations": [
+          "dtl/bukit-panjang",
+          "dtl/cashew",
+          "dtl/hillview",
+          "dtl/hume",
+          "dtl/beauty-world",
+          "dtl/king-albert-park",
+          "dtl/sixth-avenue",
+          "dtl/tan-kah-kee",
+          "dtl/botanic-gardens",
+          "dtl/newton",
+          "dtl/little-india",
+          "dtl/rochor",
+          "dtl/bugis",
+          "dtl/fort-canning",
+          "dtl/bencoolen",
+          "dtl/jalan-besar",
+          "dtl/bendemeer",
+          "dtl/geylang-bahru",
+          "dtl/mattar",
+          "dtl/ubi",
+          "dtl/kaki-bukit",
+          "dtl/bedok-north",
+          "dtl/bedok-reservoir",
+          "dtl/tampines-west",
+          "dtl/tampines",
+          "dtl/tampines-east",
+          "dtl/upper-changi",
+          "dtl/expo"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-dtl",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "dtl-bukit-panjang-to-expo",
+          "dtl-expo-to-bukit-panjang"
+        ],
+        "stations": [
+          "dtl/stevens",
+          "dtl/promenade",
+          "dtl/chinatown"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写两条线在同一座岛式站台两边换乘。地图上同一层的环线在左边 16.1 m，站台在两条线中间，所以开这一侧",
+        "routes": [
+          "dtl-bukit-panjang-to-expo"
+        ],
+        "stations": [
+          "dtl/bayfront"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "站点条目写两条线在同一座岛式站台两边换乘。地图上同一层的环线在右边 16.8 m，站台在两条线中间，所以开这一侧",
+        "routes": [
+          "dtl-expo-to-bukit-panjang"
+        ],
+        "stations": [
+          "dtl/bayfront"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-dtl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "dtl-bukit-panjang-to-expo",
+          "dtl-expo-to-bukit-panjang"
+        ],
+        "stations": [
+          "dtl/downtown",
+          "dtl/telok-ayer",
+          "dtl/macpherson"
+        ]
+      }
+    ],
+    "tel": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-tel",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "tel-woodlands-north-to-bayshore",
+          "tel-bayshore-to-woodlands-north"
+        ],
+        "stations": [
+          "tel/woodlands-north",
+          "tel/woodlands",
+          "tel/woodlands-south",
+          "tel/springleaf",
+          "tel/lentor",
+          "tel/mayflower",
+          "tel/bright-hill",
+          "tel/upper-thomson",
+          "tel/caldecott",
+          "tel/stevens",
+          "tel/orchard-boulevard",
+          "tel/orchard",
+          "tel/great-world",
+          "tel/havelock",
+          "tel/gardens-by-the-bay",
+          "tel/marine-parade",
+          "tel/marine-terrace",
+          "tel/siglap",
+          "tel/bayshore"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-tel",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "tel-woodlands-north-to-bayshore",
+          "tel-bayshore-to-woodlands-north"
+        ],
+        "stations": [
+          "tel/napier",
+          "tel/maxwell",
+          "tel/shenton-way",
+          "tel/marina-bay",
+          "tel/katong-park",
+          "tel/tanjong-katong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "tel-woodlands-north-to-bayshore",
+          "tel-bayshore-to-woodlands-north"
+        ],
+        "stations": [
+          "tel/outram-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-tel",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "tel-woodlands-north-to-bayshore",
+          "tel-bayshore-to-woodlands-north"
+        ],
+        "stations": [
+          "tel/tanjong-rhu"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

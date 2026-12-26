@@ -2,11 +2,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { createAutoPilot } from '../../src/app/metro-auto-run.ts'
+import type { AutoLevel } from '../../src/core/metro-auto.ts'
 import { createLimitWatch } from '../../src/app/metro-limits-run.ts'
 import { createMetroRun } from '../../src/app/metro-run.ts'
 import { limitAt, type SpeedLimit } from '../../src/core/metro-atc.ts'
 import type { MetroEvent, MetroRules } from '../../src/core/metro.ts'
-import { AUTO_PLAY, lineCabOf, trainsOf, type WayId } from '../../src/line/metro-cabs.ts'
+import { AUTO_PLAY, autoLevelOf, trainsOf } from '../../src/line/metro-cabs.ts'
 import { sidesOf, type DoorSide } from '../../src/line/metro-doors.ts'
 import { METRO_RULES, planTrip, type TripPlan } from '../../src/line/metro-drive.ts'
 import { rulesOf, servicesOf } from '../../src/line/metro-fleet.ts'
@@ -18,7 +19,7 @@ import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 const network = JSON.parse(readFileSync(new URL('../../data/shanghai/network.json', import.meta.url), 'utf8')) as ShanghaiNetwork
 const lineIds = new Set(network.lines.map(({ id }) => id)), routes = createShanghaiRoutes(network), drivable = network.routes.filter(({ line }) => lineIds.has(line))
 
-interface Given { readonly plan: TripPlan; readonly rules: MetroRules; readonly limits: readonly SpeedLimit[]; readonly lengthM: number; readonly level: WayId; readonly sides?: readonly (DoorSide | null)[] }
+interface Given { readonly plan: TripPlan; readonly rules: MetroRules; readonly limits: readonly SpeedLimit[]; readonly lengthM: number; readonly level: AutoLevel; readonly sides?: readonly (DoorSide | null)[] }
 function start({ plan, rules, limits, lengthM, level, sides }: Given) {
   const quiet = () => undefined, events: MetroEvent[] = [], seen = { mostOverKmh: -Infinity, topKmh: 0, isGuarded: false }
   const pilot = createAutoPilot({ level, rules, play: AUTO_PLAY, stops: plan.stations.length, limits, lengthM }), watch = createLimitWatch({ mode: 'limits', plan, limits, lengthM, rules })
@@ -43,7 +44,7 @@ test('44 条交路自动开完全程：不超推定限速，不触发防护，�
   let trips = 0
   for (const { id, line } of drivable) for (const { fleet } of trainsOf(id)) for (const service of servicesOf(id).length ? servicesOf(id) : [null]) {
     const route = routes.route(id), plan = planTrip(route, undefined, undefined, service?.stops), name = `${id} ${fleet.id} ${service?.id ?? ''}`
-    const { run, events, seen, to } = start({ plan, rules: rulesOf(fleet), limits: tripLimits(limitsOf(id), plan, route.loop), lengthM: fleet.lengthM, level: lineCabOf(line).way.value, sides: sidesOf(id, plan.stations, service?.id) })
+    const { run, events, seen, to } = start({ plan, rules: rulesOf(fleet), limits: tripLimits(limitsOf(id), plan, route.loop), lengthM: fleet.lengthM, level: autoLevelOf(line), sides: sidesOf(id, plan.stations, service?.id) })
     to(4 * 3600_000)
     assert.ok(run.now.finished, `${name} 没开完`)
     assert.ok(seen.mostOverKmh <= 0, `${name} 超了 ${seen.mostOverKmh}`)

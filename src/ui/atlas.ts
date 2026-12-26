@@ -1,3 +1,4 @@
+import { linesFor } from '../line/joined-lines.ts'
 import type { MetroLine, MetroRoute, ShanghaiNetwork, Structure } from '../line/shanghai-schema.ts'
 import { button, el, openDialog } from './start.ts'
 import { text } from './text.zh.ts'
@@ -22,6 +23,8 @@ export interface AtlasActions extends ZoomActions {
   /** 到全网驾驶去开正在看的这条交路 */
   readonly onMetro: () => void
   readonly onExit: () => void
+  /** 点了角上的「资料来源」 */
+  readonly onSources: () => void
 }
 /** 不能坐车漫游、只看资料的线 */
 export interface SeparateInfo {
@@ -75,7 +78,7 @@ const roundM = (m: number) => (m < 1000 ? words.metres(Math.round(m / 10) * 10) 
 export function openAtlas(root: HTMLElement, { network, separate, colourOf, rates, credit: credited }: AtlasOptions, actions: AtlasActions): AtlasView {
   const names = new Map(network.stations.map(({ id, name }) => [id, name.zh])), nameOf = (id: string) => names.get(id) ?? id
   const drivable = new Set(network.drivable.map(({ line }) => line)), { lines } = network
-  const slider = createZoomSlider(actions), labels = createLabelLayer(), credit = createCredit()
+  const slider = createZoomSlider(actions), labels = createLabelLayer(), credit = createCredit(actions.onSources)
   credit.set(credited)
   const write = (node: Element, value: string) => { if (node.textContent !== value) node.textContent = value }
 
@@ -83,7 +86,7 @@ export function openAtlas(root: HTMLElement, { network, separate, colourOf, rate
   const chips = new Map(lines.map((line) => [line.id, chipOf(line)]))
   /** 单列的线放在最后，虚线框，按下去只打开资料，不换掉正在漫游的线 */
   const asides = separate.map((info) => {
-    const chip = button(words.short(info.id, info.name), 'atlas-chip is-separate', () => openSeparate(page, info, credited))
+    const chip = button(words.short(info.id, info.name), 'atlas-chip is-separate', () => openSeparate(page, info, credited, actions.onSources))
     chip.setAttribute('aria-label', words.separateLine(info.name))
     chip.setAttribute('aria-haspopup', 'dialog')
     return chip
@@ -111,10 +114,13 @@ export function openAtlas(root: HTMLElement, { network, separate, colourOf, rate
   bar.setAttribute('aria-label', words.progress)
   const speeds = rates.map((rate) => { const node = button(words.rate(rate), 'atlas-rate', () => actions.onRate(rate)); return { rate, node } })
   const transfers = el('p', 'atlas-transfers')
+  // 小屏上左边那块和不常用的行车按钮收起来，这两个按钮打开。大屏不显示它们
+  const openLines = button(words.openLines, 'menu-secondary atlas-open-lines', () => toggle('lines')), openMore = button(words.openMore, 'menu-secondary atlas-open-more', () => toggle('more'))
   const ride = el('section', 'atlas-ride',
+    openLines,
     el('div', 'atlas-now', place, detail, transfers), bar,
     el('div', 'atlas-buttons', button(words.previous, 'menu-secondary', () => actions.onHop(-1)), play, button(words.following, 'menu-secondary', () => actions.onHop(1)),
-      el('div', 'atlas-rates', ...speeds.map(({ node }) => node))))
+      el('div', 'atlas-rates', ...speeds.map(({ node }) => node)), openMore))
   ride.setAttribute('aria-label', words.ride)
 
   // ---- 看法 ----
@@ -129,8 +135,19 @@ export function openAtlas(root: HTMLElement, { network, separate, colourOf, rate
   page.addEventListener('mousedown', (event) => { if (event.target instanceof Element && event.target.closest('button')) event.preventDefault() })
   root.append(page)
 
+  /** 两块一次只开一块，再按一次收起 */
+  let opened: 'lines' | 'more' | null = null
+  function toggle(part: 'lines' | 'more' | null): void {
+    opened = part === opened ? null : part
+    for (const [name, node] of [['lines', openLines], ['more', openMore]] as const) {
+      page.classList.toggle(`is-${name}`, opened === name)
+      node.setAttribute('aria-expanded', String(opened === name))
+    }
+    if (opened === 'lines') centreStop()
+  }
   let shownRoute = '', shownAt = '', shownTransfers = ''
   const rows = new Map<string, HTMLElement>()
+  toggle(null)
 
   /** 换了交路才重排左边 */
   function showRoute(route: MetroRoute): void {
@@ -139,8 +156,9 @@ export function openAtlas(root: HTMLElement, { network, separate, colourOf, rate
     shownAt = ''
     const line = lines.find(({ id }) => id === route.line), canDrive = drivable.has(route.line)
     page.style.setProperty('--line', colourOf(route.line))
-    for (const [id, chip] of chips) chip.setAttribute('aria-pressed', String(id === route.line))
-    write(title, line?.name.zh ?? route.line)
+    const joined = linesFor(network, route)
+    for (const [id, chip] of chips) chip.setAttribute('aria-pressed', String(joined.includes(id)))
+    write(title, joined.map((id) => lines.find((own) => own.id === id)?.name.zh ?? id).join('、'))
     metro.setAttribute('aria-label', words.toMetroLabel(line?.name.zh ?? route.line))
     write(grade, canDrive ? words.canDrive : words.roamOnly)
     drive.hidden = !canDrive
@@ -151,7 +169,7 @@ export function openAtlas(root: HTMLElement, { network, separate, colourOf, rate
     }))
     rows.clear()
     stops.replaceChildren(...route.stops.map(({ station }) => {
-      const node = button(nameOf(station), 'atlas-stop', () => actions.onStation(station))
+      const node = button(nameOf(station), 'atlas-stop', () => { actions.onStation(station); toggle(null) })
       rows.set(station, node)
       return el('li', '', node)
     }))
@@ -164,6 +182,11 @@ export function openAtlas(root: HTMLElement, { network, separate, colourOf, rate
     shownAt = station
     const row = rows.get(station)
     row?.setAttribute('aria-current', 'location')
+    centreStop()
+  }
+  /** 收起的时候量不到高矮，打开时再挪一次 */
+  function centreStop(): void {
+    const row = rows.get(shownAt)
     if (row) stops.scrollTop = row.offsetTop - stops.clientHeight / 2 + row.offsetHeight / 2
   }
 
@@ -203,8 +226,8 @@ export function openAtlas(root: HTMLElement, { network, separate, colourOf, rate
 }
 
 /** 单列线路的资料，盖在漫游页上，关掉就回到原处 */
-function openSeparate(page: HTMLElement, { name, betweenM, ends, structures, notes }: SeparateInfo, credited: Credit): void {
-  const credit = createCredit(''), of = words.separate
+function openSeparate(page: HTMLElement, { name, betweenM, ends, structures, notes }: SeparateInfo, credited: Credit, onSources: () => void): void {
+  const credit = createCredit(onSources, ''), of = words.separate
   credit.set(credited)
   const row = (term: string, value: string) => [el('dt', '', term), el('dd', '', value)]
   const close = openDialog(page, 'sources atlas-aside', name, [

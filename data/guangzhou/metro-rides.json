@@ -1,0 +1,529 @@
+{
+ "schema": "itrain.city-rides/1",
+ "version": "1.0.0",
+ "note": "首页上每条线一趟的示范短程，和练习用的几条线。选哪一段、标题怎么写是本项目定的，不是运营交路，也不是官方推荐。站名、方向、停站和里程取自 network.json，sights 由用例从资料核对。",
+ "sources": {
+  "network": {
+   "title": "本项目线网包：站序、方向、轨道、分层、换线点",
+   "publisher": "isubway.me",
+   "url": "data/guangzhou/network.json",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "由地图数据改编，见 network.json 的来源",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors",
+   "level": "public",
+   "reuse": "open"
+  }
+ },
+ "drills": [
+  "1",
+  "4",
+  "6",
+  "18",
+  "apm"
+ ],
+ "rides": [
+  {
+   "id": "1",
+   "name": "1 号线",
+   "colour": "#1f8f7d",
+   "route": "1-xilang-to-guangzhou-east-railway-station",
+   "from": "1/tianhe-sports-center",
+   "to": "1/guangzhou-east-railway-station",
+   "stations": [
+    "体育中心",
+    "广州东站"
+   ],
+   "passes": [],
+   "km": 1.9,
+   "title": "一路开到终点广州东站",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "广州东站是这个方向的终点"
+  },
+  {
+   "id": "2",
+   "name": "2 号线",
+   "colour": "#c4553b",
+   "route": "2-guangzhou-south-railway-station-to-jiahewanggang",
+   "from": "2/guangzhou-south-railway-station",
+   "to": "2/shibi",
+   "stations": [
+    "广州南站",
+    "石壁"
+   ],
+   "passes": [],
+   "km": 1,
+   "title": "从广州南站开出",
+   "sights": [
+    "origin",
+    "hub",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "广州南站是起点，能换 7、22 号线和佛山 2 号线"
+  },
+  {
+   "id": "3",
+   "name": "3 号线",
+   "colour": "#3c6fb4",
+   "route": "3-haibang-to-airport-north",
+   "from": "3/tiyu-xilu",
+   "to": "3/linhexi",
+   "stations": [
+    "体育西路",
+    "林和西"
+   ],
+   "passes": [],
+   "km": 1.2,
+   "title": "在体育西路分叉，往机场北",
+   "sights": [
+    "branch",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "3 号线在体育西路分成两股，这一股往机场北"
+  },
+  {
+   "id": "3b",
+   "name": "3 号线支线",
+   "colour": "#6a8fc4",
+   "route": "3b-haibang-to-tianhe-coach-terminal",
+   "from": "3b/tiyu-xilu",
+   "to": "3b/shipaiqiao",
+   "stations": [
+    "体育西路",
+    "石牌桥"
+   ],
+   "passes": [],
+   "km": 1.4,
+   "title": "在体育西路分叉，往天河客运站",
+   "sights": [
+    "branch",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "3 号线在体育西路分成两股，这一股往天河客运站"
+  },
+  {
+   "id": "4",
+   "name": "4 号线",
+   "colour": "#d08a1f",
+   "route": "4-huangcun-to-nansha-passenger-port",
+   "from": "4/huangge-auto-town",
+   "to": "4/huangge",
+   "stations": [
+    "黄阁汽车城",
+    "黄阁"
+   ],
+   "passes": [],
+   "km": 1.5,
+   "title": "直线电机车，在高架上开一段",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "这一段全是高架；4 号线用直线电机车"
+  },
+  {
+   "id": "5",
+   "name": "5 号线",
+   "colour": "#7a9a35",
+   "route": "5-jiaokou-to-huangpu-new-port",
+   "from": "5/tanwei",
+   "to": "5/zhongshanba",
+   "stations": [
+    "坦尾",
+    "中山八"
+   ],
+   "passes": [],
+   "km": 1.6,
+   "title": "从高架开进地下",
+   "sights": [
+    "descend"
+   ],
+   "source": "network",
+   "basis": "5 号线的坦尾在高架，中山八在地下，中间下坡进洞"
+  },
+  {
+   "id": "6",
+   "name": "6 号线",
+   "colour": "#9b4f86",
+   "route": "6-xunfenggang-to-xiangxue",
+   "from": "6/xunfenggang",
+   "to": "6/shabei",
+   "stations": [
+    "浔峰岗",
+    "横沙",
+    "沙贝"
+   ],
+   "passes": [],
+   "km": 1.6,
+   "title": "从起点在高架上连开两站",
+   "sights": [
+    "origin",
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "浔峰岗是起点，这一段全是高架"
+  },
+  {
+   "id": "7",
+   "name": "7 号线",
+   "colour": "#2f7fa3",
+   "route": "7-meidi-dadao-to-yanshan",
+   "from": "7/meidi-dadao",
+   "to": "7/beijiao-park",
+   "stations": [
+    "美的大道",
+    "北滘公园"
+   ],
+   "passes": [],
+   "km": 2.3,
+   "title": "从佛山的头一站开出",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "美的大道是起点，在佛山顺德"
+  },
+  {
+   "id": "8",
+   "name": "8 号线",
+   "colour": "#a8433f",
+   "route": "8-jiaoxin-to-wanshengwei",
+   "from": "8/pazhou",
+   "to": "8/wanshengwei",
+   "stations": [
+    "琶洲",
+    "万胜围"
+   ],
+   "passes": [],
+   "km": 1.8,
+   "title": "一路开到终点万胜围",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "万胜围是这个方向的终点"
+  },
+  {
+   "id": "9",
+   "name": "9 号线",
+   "colour": "#5f62b8",
+   "route": "9-feieling-to-gaozeng",
+   "from": "9/guangzhou-north-railway-station",
+   "to": "9/huachenglu",
+   "stations": [
+    "广州北站",
+    "花城路"
+   ],
+   "passes": [],
+   "km": 1.3,
+   "title": "从广州北站开出",
+   "sights": [
+    "underground"
+   ],
+   "source": "network",
+   "basis": "这一段全在地下"
+  },
+  {
+   "id": "10",
+   "name": "10 号线",
+   "colour": "#4f9a52",
+   "route": "10-xilang-to-yangji-east",
+   "from": "10/wuyangcun",
+   "to": "10/yangji-east",
+   "stations": [
+    "五羊邨",
+    "杨箕东"
+   ],
+   "passes": [],
+   "km": 0.8,
+   "title": "平时没有司机，开到终点杨箕东",
+   "sights": [
+    "driverless",
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "10 号线公开资料写全自动运行；杨箕东是这个方向的终点"
+  },
+  {
+   "id": "11",
+   "name": "11 号线",
+   "colour": "#b8622a",
+   "route": "11-outer",
+   "from": "11/guangzhou-east-railway-station",
+   "to": "11/shahe",
+   "stations": [
+    "广州东站",
+    "沙河"
+   ],
+   "passes": [],
+   "km": 1.4,
+   "title": "在环线上开一段",
+   "sights": [
+    "driverless",
+    "hub"
+   ],
+   "source": "network",
+   "basis": "11 号线是环线，公开资料写全自动运行；广州东站能换 1、3 号线"
+  },
+  {
+   "id": "12w",
+   "name": "12 号线西段",
+   "colour": "#3a5f78",
+   "route": "12w-xunfenggang-to-guangzhou-gymnasium",
+   "from": "12w/baiyun-culture-square",
+   "to": "12w/guangzhou-gymnasium",
+   "stations": [
+    "白云文化广场",
+    "广州体育馆"
+   ],
+   "passes": [],
+   "km": 1.7,
+   "title": "开到西段的终点",
+   "sights": [
+    "driverless",
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "12 号线中间还没有通，西段到广州体育馆；公开资料写全自动运行"
+  },
+  {
+   "id": "12e",
+   "name": "12 号线东段",
+   "colour": "#5b8299",
+   "route": "12e-ersha-island-to-higher-education-mega-center-south",
+   "from": "12e/ersha-island",
+   "to": "12e/chigang-pagoda",
+   "stations": [
+    "二沙岛",
+    "赤岗塔"
+   ],
+   "passes": [],
+   "km": 2.3,
+   "title": "从东段的起点开出",
+   "sights": [
+    "driverless",
+    "origin"
+   ],
+   "source": "network",
+   "basis": "12 号线中间还没有通，东段从二沙岛起；公开资料写全自动运行"
+  },
+  {
+   "id": "13",
+   "name": "13 号线",
+   "colour": "#c2587c",
+   "route": "13-tianhe-park-to-xinsha",
+   "from": "13/tianhe-park",
+   "to": "13/tangxia",
+   "stations": [
+    "天河公园",
+    "棠下"
+   ],
+   "passes": [],
+   "km": 2.1,
+   "title": "从天河公园开出，八节大车",
+   "sights": [
+    "origin",
+    "hub",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "天河公园是现在的起点，能换 11、21 号线；代表列车 8 节"
+  },
+  {
+   "id": "14",
+   "name": "14 号线",
+   "colour": "#6f7d2c",
+   "route": "14-lejia-road-to-dongfeng",
+   "from": "14/mali",
+   "to": "14/xinhe",
+   "stations": [
+    "马沥",
+    "新和"
+   ],
+   "passes": [],
+   "km": 2.7,
+   "title": "在郊外的高架上开",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "这一段全是高架"
+  },
+  {
+   "id": "14b",
+   "name": "14 号线知识城支线",
+   "colour": "#98a14e",
+   "route": "14b-xinhe-to-zhenlong",
+   "from": "14b/zhenlongbei",
+   "to": "14b/zhenlong",
+   "stations": [
+    "镇龙北",
+    "镇龙"
+   ],
+   "passes": [],
+   "km": 2,
+   "title": "开到支线的终点镇龙",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "镇龙是这个方向的终点"
+  },
+  {
+   "id": "18",
+   "name": "18 号线",
+   "colour": "#4a86c9",
+   "route": "18-wanqingsha-to-xiancun",
+   "from": "18/nancun-wanbo",
+   "to": "18/shaxi",
+   "stations": [
+    "南村万博",
+    "沙溪"
+   ],
+   "passes": [],
+   "km": 3.9,
+   "title": "最快能到 160 的快线",
+   "sights": [
+    "underground"
+   ],
+   "source": "network",
+   "basis": "代表列车和线路的最高速度都是 160 km/h，这一段未必跑得到"
+  },
+  {
+   "id": "21",
+   "name": "21 号线",
+   "colour": "#6b4c8f",
+   "route": "21-tianhe-park-to-zengcheng-square",
+   "from": "21/fenggang",
+   "to": "21/zhucun",
+   "stations": [
+    "凤岗",
+    "朱村"
+   ],
+   "passes": [],
+   "km": 3.3,
+   "title": "出洞，开上高架",
+   "sights": [
+    "climb"
+   ],
+   "source": "network",
+   "basis": "凤岗在地下，朱村在高架，中间出洞"
+  },
+  {
+   "id": "22",
+   "name": "22 号线",
+   "colour": "#b5703a",
+   "route": "22-panyu-square-to-fangcun",
+   "from": "22/xilang",
+   "to": "22/fangcun",
+   "stations": [
+    "西塱",
+    "芳村"
+   ],
+   "passes": [],
+   "km": 3.7,
+   "title": "开到终点芳村",
+   "sights": [
+    "terminus",
+    "hub",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "芳村是现在的终点；西塱能换 1、10 号线和广佛线"
+  },
+  {
+   "id": "apm",
+   "name": "APM 线",
+   "colour": "#2f94b5",
+   "route": "apm-canton-tower-to-linhexi",
+   "from": "apm/canton-tower",
+   "to": "apm/guangzhou-opera-house",
+   "stations": [
+    "广州塔",
+    "海心沙",
+    "大剧院"
+   ],
+   "passes": [],
+   "km": 1,
+   "title": "两节胶轮小车，平时没有司机",
+   "sights": [
+    "origin",
+    "driverless",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "广州塔是起点；公开资料写无人驾驶"
+  },
+  {
+   "id": "gf",
+   "name": "广佛线",
+   "colour": "#9c8a2e",
+   "route": "gf-xincheng-dong-to-lijiao",
+   "from": "gf/financial-hi-tech-zone",
+   "to": "gf/longxi",
+   "stations": [
+    "金融高新区",
+    "龙溪"
+   ],
+   "passes": [],
+   "km": 3.5,
+   "title": "从佛山开进广州",
+   "sights": [
+    "underground"
+   ],
+   "source": "network",
+   "basis": "金融高新区在佛山，龙溪在广州"
+  },
+  {
+   "id": "f2",
+   "name": "佛山 2 号线",
+   "colour": "#b0455f",
+   "route": "f2-nanzhuang-to-guangzhou-south-railway-station",
+   "from": "f2/xianchong",
+   "to": "f2/shizhou",
+   "stations": [
+    "仙涌",
+    "石洲"
+   ],
+   "passes": [],
+   "km": 2,
+   "title": "在佛山的高架上开",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "这一段全是高架"
+  },
+  {
+   "id": "f3",
+   "name": "佛山 3 号线",
+   "colour": "#54707c",
+   "route": "f3-shunde-college-railway-station-to-foshan-university",
+   "from": "f3/nanhai-university-town",
+   "to": "f3/foshan-university",
+   "stations": [
+    "南海大学城",
+    "佛山大学"
+   ],
+   "passes": [],
+   "km": 2.5,
+   "title": "出洞，开到终点佛山大学",
+   "sights": [
+    "climb",
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "南海大学城在地下，佛山大学在高架，也是这个方向的终点"
+  }
+ ]
+}

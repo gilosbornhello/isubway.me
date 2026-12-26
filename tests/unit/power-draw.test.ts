@@ -15,10 +15,11 @@ import { pantographCars } from '../../src/world/power-train.ts'
 import { hallsIn } from '../../src/world/station-hall.ts'
 import { layoutTrain } from '../../src/world/station.ts'
 import { styledPath } from './station-layout.shared.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 // 19 条线各自的供电画法与资料一致：接触网线有线有弓，第三轨线有轨有靴，浦江线的供电轨在导向梁里，互不混用。
 const network = JSON.parse(readFileSync(new URL('../../data/shanghai/network.json', import.meta.url), 'utf8')) as ShanghaiNetwork
-const routes = createShanghaiRoutes(network), heights = createTrackHeights(network)
+const routes = createShanghaiRoutes(network), heights = createTrackHeights(network, readRise('shanghai'))
 const isUnder = (id: string, m: number) => heights.along(id)(m) < -6
 type Side = 'left' | 'right' | 'both' | null
 function pathOf({ id, line, stops }: MetroRoute, side?: (i: number) => Side): ExteriorPath {

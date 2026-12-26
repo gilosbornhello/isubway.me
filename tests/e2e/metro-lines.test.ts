@@ -9,13 +9,14 @@ import { createTrackHeights } from '../../src/world/city-heights.ts'
 import { createRoutePath, isTrough } from '../../src/world/exterior-path.ts'
 import { labelFaults, openHome } from './city.app.ts'
 import { begin, enterMetro, frames, look, pick, pilot } from './metro.app.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 // 各种线路都用键盘真开一段：高架、环线、支线终点、下地坡道、浦江线、小窗口。几页同时开，互不相干。
 
 const SHOTS = process.env.OSSTACK_SCRATCH_ROOT ? `${process.env.OSSTACK_SCRATCH_ROOT}/metro-lines` : null
 // 数据包已由 data:check 校验
 const network = JSON.parse(readFileSync(new URL('../../data/shanghai/network.json', import.meta.url), 'utf8')) as ShanghaiNetwork
-const routes = createShanghaiRoutes(network), heights = createTrackHeights(network)
+const routes = createShanghaiRoutes(network), heights = createTrackHeights(network, readRise('shanghai'))
 const nameOf = (id: string | undefined): string => network.stations.find((station) => station.id === id)?.name.zh ?? assert.fail(`没有 ${id}`)
 /** 顺着走第一处下地的引道，和它前后两站 */
 function firstDescent(id: string) {

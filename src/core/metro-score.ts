@@ -23,6 +23,10 @@ export interface MetroTrip {
   readonly limits: readonly SpeedLimit[]
   /** 整列车长 */
   readonly lengthM: number
+  /** 会变的限速，记曲线用。不给就是 limits */
+  readonly live?: () => readonly SpeedLimit[]
+  /** 这一站前面被耽误了，准点不扣分 */
+  readonly isExcused?: (station: number) => boolean
 }
 /** 记到哪里了，重开区间时退回去 */
 export interface LogMark { readonly events: number; readonly samples: number; readonly a: number }
@@ -44,7 +48,7 @@ export interface MetroLog {
 const asCode = (kmh: number): CodeKmh => kmh as CodeKmh
 
 export function createMetroLog(trip: MetroTrip): MetroLog {
-  const { stations, stopsM, limits, lengthM } = trip, firstM = stopsM[0] ?? 0
+  const { stations, stopsM, limits, lengthM, live = () => limits } = trip, firstM = stopsM[0] ?? 0
   const events: SimEvent[] = [], samples: Sample[] = []
   let a = 0
   const arrivals = (station: number) => events.filter((event): event is SimEvent & { readonly type: 'arrived' } => event.type === 'arrived' && event.station === station)
@@ -66,6 +70,7 @@ export function createMetroLog(trip: MetroTrip): MetroLog {
       case 'doorRefused':
         if (event.reason === 'boarding') return [{ type: 'doorClosing', tick, station, early: true }]
         return event.reason === 'moving' || event.reason === 'wrongSide' ? [{ type: 'doorRefused', tick, station, request: 'openLeft', reason: event.reason }] : []
+      case 'doorBlocked': return []
       case 'endBrake': return [] // 紧急制动在 add 里统一记
     }
   }
@@ -85,7 +90,7 @@ export function createMetroLog(trip: MetroTrip): MetroLog {
       for (const event of list) events.push(...translate(event, now))
       // 停下的那一步没走完，算出来偏小，留着上一步的
       if (v !== 0 || before.v === 0) a = (v - before.v) / STEP_S
-      if (tick % SAMPLE_TICKS === 0) samples.push({ tick, x, v, a, handle, codeKmh: asCode(limitAt(limits, x, lengthM)) })
+      if (tick % SAMPLE_TICKS === 0) samples.push({ tick, x, v, a, handle, codeKmh: asCode(limitAt(live(), x, lengthM)) })
     },
   }
   return {
@@ -110,8 +115,9 @@ const SLACK_SHARE = 0.08
 /** 三站任务的区间约 110 秒，满分差 5 秒、零分差 30 秒。更长的区间按比例放宽 */
 const USUAL_RUN_S = 110
 
-/** 照限速理想驾驶要多久，秒。推定，不是时刻表 */
-export function idealRunS(fromM: number, toM: number, { limits, lengthM }: Pick<MetroTrip, 'limits' | 'lengthM'>, rules: MetroRules): number {
+/** 照限速理想驾驶，走到每一小段末尾用了多久。第一个是 0，最后一个就是全程 */
+export interface IdealRun { readonly fromM: number; readonly stepM: number; readonly atS: readonly number[] }
+export function idealRun(fromM: number, toM: number, { limits, lengthM }: Pick<MetroTrip, 'limits' | 'lengthM'>, rules: MetroRules): IdealRun {
   const count = Math.max(1, Math.ceil((toM - fromM) / IDEAL_STEP_M)), stepM = (toM - fromM) / count
   // 从后往前：到哪里最多能有多快，后面才刹得住
   const caps: number[] = [0]
@@ -121,15 +127,19 @@ export function idealRunS(fromM: number, toM: number, { limits, lengthM }: Pick<
   }
   caps.reverse()
   let v = 0, seconds = 0
+  const atS = [0]
   for (let i = 1; i <= count; i++) {
     const speed = v / rules.topSpeedMs, power = v > rules.fullForceToMs ? rules.fullForceToMs / v : 1
     const a = rules.startAccelMs2 * power - rules.rollingMs2 - rules.dragAtTopMs2 * speed * speed
     const next = Math.min(caps[i] ?? 0, Math.sqrt(v * v + 2 * a * stepM))
     seconds += 2 * stepM / (v + next)
+    atS.push(seconds)
     v = next
   }
-  return seconds
+  return { fromM, stepM, atS }
 }
+/** 照限速理想驾驶要多久，秒。推定，不是时刻表 */
+export const idealRunS = (fromM: number, toM: number, trip: Pick<MetroTrip, 'limits' | 'lengthM'>, rules: MetroRules): number => idealRun(fromM, toM, trip, rules).atS.at(-1) ?? 0
 /** 参考时分，整秒 */
 export const plannedRunS = (idealS: number): number => Math.round(idealS + Math.max(SLACK_S, idealS * SLACK_SHARE))
 
@@ -141,7 +151,7 @@ function scoreTrip(trip: MetroTrip, events: readonly SimEvent[], samples: readon
   const timetable = planned.map((runS, i) => {
     const departed = events.find((event) => event.type === 'departed' && event.station === i), arrived = events.filter((event) => event.type === 'arrived' && event.station === i + 1).at(-1)
     const tookS = departed && arrived ? (arrived.tick - departed.tick) * STEP_S : runS
-    return { from: `${i}`, to: `${i + 1}`, runS: tookS - (tookS - runS) / (scales[i] ?? 1) }
+    return { from: `${i}`, to: `${i + 1}`, runS: trip.isExcused?.(i + 1) ? tookS : tookS - (tookS - runS) / (scales[i] ?? 1) }
   })
   // 环线首尾是同一站，编号改用次序。名称等字段评分用不到
   const card = score(events, samples, { stations: stations.map((_, i) => ({ id: `${i}` })) as unknown as Parameters<typeof score>[2]['stations'], timetable, stopToleranceM: rules.alignM })

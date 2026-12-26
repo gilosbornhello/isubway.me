@@ -1,0 +1,1781 @@
+{
+ "schema": "itrain.city-cabs/1",
+ "version": "1.0.0",
+ "accessed": "2026-12-25",
+ "notes": [
+  "北京 各线的自动化等级、信号和最高速度取自 pack.json。",
+  "按钮叫法、操作次序、停站多久都是游戏约定，不是任何一条线的作业规程。",
+  "司机台和车头都没有查到，一律是示意，不是这批车的样子；没有描照片，没有用运营方的标志和涂装。"
+ ],
+ "levels": {
+  "official": "公开一手",
+  "secondary": "公开二手",
+  "inferred": "推定",
+  "unknown": "未知"
+ },
+ "sources": {
+  "design": {
+   "title": "本项目推定",
+   "publisher": "isubway.me",
+   "url": "docs/07-城市包格式.md",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "没有查到资料、为了能玩而定，可以整项替换",
+   "licence": "本项目",
+   "level": "inferred",
+   "reuse": "open"
+  },
+  "wiki-1": {
+   "title": "北京地铁1号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%811%E5%8F%B7%E7%BA%BF&oldid=96185921",
+   "date": "2026-12-21",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-2": {
+   "title": "北京地铁2号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%812%E5%8F%B7%E7%BA%BF&oldid=95548425",
+   "date": "2026-11-12",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "gov-fao": {
+   "title": "“十四五”时期交通建设成效显著 轨道网络运营总里程居全国第一 北京“八站两场”枢纽格局成型",
+   "publisher": "北京市人民政府（北京日报，京投公司在发布会上说）",
+   "url": "https://www.beijing.gov.cn/ywdt/yaowen/202511/t20251121_4290581.html",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "市政府发布会：3、12、17、19 号线、燕房线、大兴机场线是全自动运行",
+   "licence": "政府网站，没有写开放许可",
+   "level": "public",
+   "reuse": "facts"
+  },
+  "wiki-3": {
+   "title": "北京地铁3号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%813%E5%8F%B7%E7%BA%BF&oldid=95674209",
+   "date": "2026-11-18",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-4": {
+   "title": "北京地铁4号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%814%E5%8F%B7%E7%BA%BF&oldid=95548665",
+   "date": "2026-11-12",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-5": {
+   "title": "北京地铁5号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%815%E5%8F%B7%E7%BA%BF&oldid=95482503",
+   "date": "2026-11-09",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-6": {
+   "title": "北京地铁6号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%816%E5%8F%B7%E7%BA%BF&oldid=96224435",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-7": {
+   "title": "北京地铁7号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%817%E5%8F%B7%E7%BA%BF&oldid=95232464",
+   "date": "2026-10-24",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-8": {
+   "title": "北京地铁8号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%818%E5%8F%B7%E7%BA%BF&oldid=95764054",
+   "date": "2026-11-22",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-9": {
+   "title": "北京地铁9号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%819%E5%8F%B7%E7%BA%BF&oldid=94231537",
+   "date": "2026-09-07",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-10": {
+   "title": "北京地铁10号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8110%E5%8F%B7%E7%BA%BF&oldid=95337586",
+   "date": "2026-10-30",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-11": {
+   "title": "北京地铁11号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8111%E5%8F%B7%E7%BA%BF&oldid=95434129",
+   "date": "2026-11-06",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-12": {
+   "title": "北京地铁12号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8112%E5%8F%B7%E7%BA%BF&oldid=95548792",
+   "date": "2026-11-12",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "byd-13": {
+   "title": "遭遇雷雨天 地铁将降速",
+   "publisher": "北京青年报 / 人民网",
+   "url": "http://house.people.com.cn/n/2014/0630/c164220-25215512.html",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "13 号线平时自动驾驶、下雨转人工",
+   "licence": "新闻版权归原媒体，没有开放许可",
+   "level": "public",
+   "reuse": "facts"
+  },
+  "wiki-13": {
+   "title": "北京地铁13号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8113%E5%8F%B7%E7%BA%BF&oldid=96009523",
+   "date": "2026-12-07",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-14": {
+   "title": "北京地铁14号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8114%E5%8F%B7%E7%BA%BF&oldid=96224423",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-15": {
+   "title": "北京地铁15号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8115%E5%8F%B7%E7%BA%BF&oldid=94231146",
+   "date": "2026-09-07",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-16": {
+   "title": "北京地铁16号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8116%E5%8F%B7%E7%BA%BF&oldid=93901598",
+   "date": "2026-08-15",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-17": {
+   "title": "北京地铁17号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8117%E5%8F%B7%E7%BA%BF&oldid=94965265",
+   "date": "2026-10-12",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "emu-18": {
+   "title": "北京地铁18号线",
+   "publisher": "China-EMU",
+   "url": "https://www.china-emu.cn/UrbanRail/Line/detail-110018-show.html",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "18 号线的另一种最高速度和自动化等级",
+   "licence": "版权保护，没有开放许可",
+   "level": "public",
+   "reuse": "facts"
+  },
+  "wiki-18": {
+   "title": "北京地铁18号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8118%E5%8F%B7%E7%BA%BF&oldid=94231222",
+   "date": "2026-09-07",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-19": {
+   "title": "北京地铁19号线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%8119%E5%8F%B7%E7%BA%BF&oldid=95764116",
+   "date": "2026-11-22",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-fangshan": {
+   "title": "北京地铁房山线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E6%88%BF%E5%B1%B1%E7%BA%BF&oldid=96102108",
+   "date": "2026-12-14",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、历史和车站列表。站表逐站写了站台形式、开门方向、里程和开通日期。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-batong": {
+   "title": "北京地铁八通线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E5%85%AB%E9%80%9A%E7%BA%BF&oldid=96224395",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-daxing": {
+   "title": "北京地铁大兴线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E5%A4%A7%E5%85%B4%E7%BA%BF&oldid=94231976",
+   "date": "2026-09-07",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-changping": {
+   "title": "北京地铁昌平线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E6%98%8C%E5%B9%B3%E7%BA%BF&oldid=96059271",
+   "date": "2026-12-11",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-yizhuang": {
+   "title": "北京地铁亦庄线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E4%BA%A6%E5%BA%84%E7%BA%BF&oldid=95264697",
+   "date": "2026-10-25",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-yanfang": {
+   "title": "北京地铁燕房线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E7%87%95%E6%88%BF%E7%BA%BF&oldid=95263470",
+   "date": "2026-10-25",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "fgw-3": {
+   "title": "三条轨道交通 本月动车调试",
+   "publisher": "北京市发展和改革委员会",
+   "url": "https://fgw.beijing.gov.cn/gzdt/fgzs/mtbdx/bzwlxw/201912/t20191221_1394709.htm",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "2017 年动车调试时的燕房线、S1 线、西郊线里程、编组和车速",
+   "licence": "政府网站，没有写开放许可",
+   "level": "public",
+   "reuse": "facts"
+  },
+  "wiki-daxing-airport": {
+   "title": "北京地铁大兴机场线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=96130254",
+   "date": "2026-12-17",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-s1": {
+   "title": "北京地铁S1线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81S1%E7%BA%BF&oldid=94294456",
+   "date": "2026-09-11",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "wiki-xijiao": {
+   "title": "北京地铁西郊线",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%8C%97%E4%BA%AC%E5%9C%B0%E9%93%81%E8%A5%BF%E9%83%8A%E7%BA%BF&oldid=95671160",
+   "date": "2026-11-18",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "crrc-xj": {
+   "title": "北京西郊线有轨电车",
+   "publisher": "中车大连（制造厂）",
+   "url": "https://www.crrcgc.cc/dl/2017-03/13/article_C3EC771150CA4F7BBD285C08962FEFDA.html",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "西郊线有轨电车的最高速度和供电",
+   "licence": "版权保护，没有开放许可",
+   "level": "public",
+   "reuse": "facts"
+  }
+ },
+ "ways": {
+  "GoA1": {
+   "name": "司机自己开",
+   "short": "加速、刹车、开关门都由司机来",
+   "steps": {
+    "value": [
+     "自己推手柄加速、刹车，停准以后开门",
+     "上下客完关门，看清了再走",
+     "请系统代开时，按提示开门、关门、确认、发车"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "按钮叫法和次序是游戏约定，没有查到各线的作业规程"
+   },
+   "who": "这条线平时由司机自己开。系统代开是游戏设定，门和发车仍由你按。"
+  },
+  "GoA2": {
+   "name": "自动运行，司机值守",
+   "short": "司机关门发车，中间自动开",
+   "steps": {
+    "value": [
+     "车门关好后，看一眼，按“确认”",
+     "按“发车”，列车自己开、自己停",
+     "停稳后按“开门”，上下客完按“关门”"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "按钮叫法和次序是游戏约定，没有查到各线的作业规程"
+   },
+   "who": "你坐在司机的位置，管车门和发车。"
+  },
+  "GoA3": {
+   "name": "全自动，有人值守",
+   "short": "自己开、自己停，车上的人管车门和异常",
+   "steps": {
+    "value": [
+     "停稳后按“开门”，上下客完按“关门”",
+     "关好门，列车自己发车",
+     "有提示时按“确认”，列车才继续走"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "哪些事由车上的人做，没有查到这条线的规程。每趟固定安排一次车门提示，是游戏设定"
+   },
+   "who": "你是车上值守的人，管车门，也管突发情况。"
+  },
+  "GoA4": {
+   "name": "全自动，无人值守",
+   "short": "从开门到发车都由系统自己完成",
+   "steps": {
+    "value": [
+     "列车自己开门、关门、发车、停车",
+     "你可以看前方，也可以按 C 看车外",
+     "想自己开就按“接手”"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "停站多久、什么时候发车是游戏设定"
+   },
+   "who": "平时没有司机。你站在车头看它自己开。",
+   "manual": {
+    "value": "这条线平时没有司机。手动开是游戏设定。",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "unknown": {
+   "name": "自动化等级没有查到，先按有司机开",
+   "short": "司机关门发车，中间自动开",
+   "steps": {
+    "value": [
+     "车门关好后，看一眼，按“确认”",
+     "按“发车”，列车自己开、自己停",
+     "停稳后按“开门”，上下客完按“关门”"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "按钮叫法和次序是游戏约定，没有查到各线的作业规程"
+   },
+   "who": "你坐在司机的位置，管车门和发车。"
+  }
+ },
+ "cabs": {
+  "dial": {
+   "name": "双针速度表",
+   "note": "一根针指车速，一根针指允许速度",
+   "look": {
+    "value": "圆表盘，两根针",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "screen": {
+   "name": "屏幕速度表",
+   "note": "屏幕上有车速、目标速度和到停车点的距离",
+   "look": {
+    "value": "一块屏幕",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "lid": {
+   "name": "盖板操作台",
+   "note": "操作台平时盖着，接手后才打开",
+   "look": {
+    "value": "盖板收起操作台",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "open": {
+   "name": "开放车头，盖板操作台",
+   "note": "车头和车厢连着，没有单独的司机室",
+   "look": {
+    "value": "不隔出司机室，操作台盖着",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "view": {
+   "name": "观景车头",
+   "note": "没有驾驶台，前面是一整块大窗",
+   "look": {
+    "value": "大观景窗",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  }
+ },
+ "fronts": {
+  "upright": {
+   "name": "直立平脸",
+   "look": {
+    "value": "直立平脸",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "slant": {
+   "name": "上部后倾",
+   "look": {
+    "value": "上部后倾",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "blunt": {
+   "name": "窄身平脸",
+   "look": {
+    "value": "窄身平脸",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "glass": {
+   "name": "大前窗",
+   "look": {
+    "value": "大前窗",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "fast": {
+   "name": "斜面快车脸",
+   "look": {
+    "value": "斜面快车脸",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "view": {
+   "name": "整面观景窗",
+   "look": {
+    "value": "整面观景窗",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  }
+ },
+ "play": {
+  "dwellS": {
+   "value": 3,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "上下客完成后再等这么久才关门。真实停站时间未知"
+  },
+  "departS": {
+   "value": 2,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "关好门后隔这么久自己发车"
+  },
+  "recoverS": {
+   "value": 5,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "无人值守的线，紧急制动停稳后等这么久自己接着开"
+  },
+  "brakeMs2": {
+   "value": 0.7,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "自动进站用的减速度，留出余量，不用全力制动"
+  },
+  "underKmh": {
+   "value": 3,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "自动运行比上限低这么多，留出余量"
+  },
+  "handlePerStep": {
+   "value": 20,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "手柄每 20 毫秒最多动这么多，满格是 1000；接手和交还时不会跳"
+  }
+ },
+ "lines": {
+  "1": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "没有查到写明几级的资料。移动闭塞、有司机，按同类线路推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC（卡斯柯 Urbalis 888）",
+    "level": "secondary",
+    "sources": [
+     "wiki-1"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-1"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "2": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "没有查到写明几级的资料。移动闭塞、有司机，按同类线路推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC（卡斯柯 Urbalis 888）",
+    "level": "secondary",
+    "sources": [
+     "wiki-2"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-2"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "3": {
+   "way": {
+    "value": "GoA4",
+    "level": "official",
+    "sources": [
+     "gov-fao"
+    ]
+   },
+   "signal": {
+    "value": "CBTC（卡斯柯）",
+    "level": "secondary",
+    "sources": [
+     "wiki-3"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-3"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "lid",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "4": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "没有查到写明几级的资料。移动闭塞、有司机，按同类线路推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC（SelTrac MS）",
+    "level": "secondary",
+    "sources": [
+     "wiki-4"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-4"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "5": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "没有查到写明几级的资料。移动闭塞、有司机，按同类线路推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC（交控科技）",
+    "level": "secondary",
+    "sources": [
+     "wiki-5"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-5"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "6": {
+   "way": {
+    "value": "GoA2",
+    "level": "secondary",
+    "sources": [
+     "wiki-6"
+    ]
+   },
+   "signal": {
+    "value": "CBTC（卡斯柯 Urbalis 888）",
+    "level": "secondary",
+    "sources": [
+     "wiki-6"
+    ]
+   },
+   "topKmh": {
+    "value": 100,
+    "level": "secondary",
+    "sources": [
+     "wiki-6"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "slant",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "7": {
+   "way": {
+    "value": "GoA2",
+    "level": "secondary",
+    "sources": [
+     "wiki-7"
+    ]
+   },
+   "signal": {
+    "value": "CBTC（交控科技）",
+    "level": "secondary",
+    "sources": [
+     "wiki-7"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-7"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "8": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "没有查到写明几级的资料。移动闭塞、有司机，按同类线路推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC（中国通号 FZL300）",
+    "level": "secondary",
+    "sources": [
+     "wiki-8"
+    ],
+    "note": "2011 年 12 月以前是另一套"
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-8"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "9": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "没有查到写明几级的资料。移动闭塞、有司机，按同类线路推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC（卡斯柯 Urbalis 888）",
+    "level": "secondary",
+    "sources": [
+     "wiki-9"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-9"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "10": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "没有查到写明几级的资料。移动闭塞、有司机，按同类线路推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC（西门子 Trainguard MT）",
+    "level": "secondary",
+    "sources": [
+     "wiki-10"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-10"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "11": {
+   "way": {
+    "value": "unknown",
+    "level": "unknown",
+    "sources": [
+     "wiki-11"
+    ],
+    "note": "条目写列车装了 GoA4 的设备，官方列的全自动线里没有它，现在按几级运行没有查到。先按有司机开"
+   },
+   "signal": {
+    "value": "CBTC（交控科技）",
+    "level": "secondary",
+    "sources": [
+     "wiki-11"
+    ]
+   },
+   "topKmh": {
+    "value": 100,
+    "level": "secondary",
+    "sources": [
+     "wiki-11"
+    ],
+    "note": "全线最高速度，不是分段限速。同一条目的列车表写设计 100、运营最高 90"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "slant",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "12": {
+   "way": {
+    "value": "GoA4",
+    "level": "official",
+    "sources": [
+     "gov-fao"
+    ]
+   },
+   "signal": {
+    "value": "CBTC（中国通号）",
+    "level": "secondary",
+    "sources": [
+     "wiki-12"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-12"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "lid",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "13": {
+   "way": {
+    "value": "unknown",
+    "level": "unknown",
+    "sources": [
+     "byd-13"
+    ],
+    "note": "两份资料说法不同。先按有司机开"
+   },
+   "signal": {
+    "value": "西屋电气的自动闭塞设备",
+    "level": "secondary",
+    "sources": [
+     "wiki-13"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-13"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "14": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "没有查到写明几级的资料。移动闭塞、有司机，按同类线路推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC（交控科技）",
+    "level": "secondary",
+    "sources": [
+     "wiki-14"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-14"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "15": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "没有查到写明几级的资料。移动闭塞、有司机，按同类线路推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC（SPARCS）",
+    "level": "secondary",
+    "sources": [
+     "wiki-15"
+    ]
+   },
+   "topKmh": {
+    "value": 100,
+    "level": "secondary",
+    "sources": [
+     "wiki-15"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "slant",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "16": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "没有查到写明几级的资料。移动闭塞、有司机，按同类线路推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC（交控科技）",
+    "level": "secondary",
+    "sources": [
+     "wiki-16"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-16"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "17": {
+   "way": {
+    "value": "GoA4",
+    "level": "official",
+    "sources": [
+     "gov-fao"
+    ]
+   },
+   "signal": {
+    "value": "CBTC（交控科技）",
+    "level": "secondary",
+    "sources": [
+     "wiki-17"
+    ]
+   },
+   "topKmh": {
+    "value": 100,
+    "level": "secondary",
+    "sources": [
+     "wiki-17"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "lid",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "slant",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "18": {
+   "way": {
+    "value": "GoA2",
+    "level": "secondary",
+    "sources": [
+     "emu-18"
+    ]
+   },
+   "signal": {
+    "value": "CBTC（交控科技）",
+    "level": "secondary",
+    "sources": [
+     "wiki-18"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "inferred",
+    "sources": [
+     "design",
+     "wiki-18"
+    ],
+    "note": "两份资料说法不同：80 和 100 km/h。先照低的开"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "19": {
+   "way": {
+    "value": "GoA4",
+    "level": "official",
+    "sources": [
+     "gov-fao"
+    ]
+   },
+   "signal": {
+    "value": "CBTC（交控科技）",
+    "level": "secondary",
+    "sources": [
+     "wiki-19"
+    ]
+   },
+   "topKmh": {
+    "value": 100,
+    "level": "secondary",
+    "sources": [
+     "wiki-19"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "lid",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "slant",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "fangshan": {
+   "way": {
+    "value": "GoA2",
+    "level": "secondary",
+    "sources": [
+     "wiki-fangshan"
+    ]
+   },
+   "signal": {
+    "value": "卡斯柯 TRANAVI + Urbalis 888",
+    "level": "secondary",
+    "sources": [
+     "wiki-fangshan"
+    ]
+   },
+   "topKmh": {
+    "value": 100,
+    "level": "secondary",
+    "sources": [
+     "wiki-fangshan"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "slant",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "batong": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "没有查到写明几级的资料。移动闭塞、有司机，按同类线路推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC（卡斯柯 Urbalis 888）",
+    "level": "secondary",
+    "sources": [
+     "wiki-batong"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-batong"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "daxing": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "没有查到写明几级的资料。移动闭塞、有司机，按同类线路推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC（SelTrac MS）",
+    "level": "secondary",
+    "sources": [
+     "wiki-daxing"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-daxing"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "changping": {
+   "way": {
+    "value": "GoA2",
+    "level": "secondary",
+    "sources": [
+     "wiki-changping"
+    ]
+   },
+   "signal": {
+    "value": "CBTC（交控科技）",
+    "level": "secondary",
+    "sources": [
+     "wiki-changping"
+    ]
+   },
+   "topKmh": {
+    "value": 100,
+    "level": "secondary",
+    "sources": [
+     "wiki-changping"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "slant",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "yizhuang": {
+   "way": {
+    "value": "GoA2",
+    "level": "secondary",
+    "sources": [
+     "wiki-yizhuang"
+    ]
+   },
+   "signal": {
+    "value": "CBTC（交控科技）",
+    "level": "secondary",
+    "sources": [
+     "wiki-yizhuang"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "wiki-yizhuang"
+    ],
+    "note": "全线最高速度，不是分段限速。同一条目的列车表写设计 80、运营最高 75"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "yanfang": {
+   "way": {
+    "value": "GoA4",
+    "level": "official",
+    "sources": [
+     "gov-fao"
+    ]
+   },
+   "signal": {
+    "value": "CBTC（交控科技）",
+    "level": "secondary",
+    "sources": [
+     "wiki-yanfang"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "official",
+    "sources": [
+     "fgw-3"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "lid",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "daxing-airport": {
+   "way": {
+    "value": "GoA4",
+    "level": "official",
+    "sources": [
+     "gov-fao"
+    ]
+   },
+   "signal": {
+    "value": "CBTC（交控科技、卡斯柯）",
+    "level": "secondary",
+    "sources": [
+     "wiki-daxing-airport"
+    ]
+   },
+   "topKmh": {
+    "value": 160,
+    "level": "secondary",
+    "sources": [
+     "wiki-daxing-airport"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "lid",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "fast",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "s1": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "没有查到写明几级的资料。移动闭塞、有司机，按同类线路推为 GoA2"
+   },
+   "signal": {
+    "value": "中国通号 FZL200（环线通信）",
+    "level": "secondary",
+    "sources": [
+     "wiki-s1"
+    ]
+   },
+   "topKmh": {
+    "value": 100,
+    "level": "official",
+    "sources": [
+     "fgw-3"
+    ],
+    "note": "设计最高速度。实际运营限 70 还是 80，两份资料说法不同"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "slant",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "xijiao": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "wiki-xijiao"
+    ],
+    "note": "没有查到写明等级的资料。有轨电车由司机操纵手柄驾驶（条目写事故经过时提到司机和主控手柄），按司机自己开推为 GoA1"
+   },
+   "signal": {
+    "value": "未知",
+    "level": "unknown",
+    "sources": [
+     "wiki-xijiao"
+    ],
+    "note": "没有查到信号系统的型号"
+   },
+   "topKmh": {
+    "value": 70,
+    "level": "official",
+    "sources": [
+     "crrc-xj"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  }
+ },
+ "trains": {}
+}

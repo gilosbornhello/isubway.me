@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { RIDES } from '../../src/line/metro-rides.ts'
+import { rides } from '../../src/line/metro-rides.ts'
 import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { styleProblems } from '../../src/line/station-styles-check.ts'
 import { createStationStyles, loadStationStyles, type StationStyle } from '../../src/line/station-styles.ts'
+
+const RIDES = rides()
 
 // 车站造型的登记：19 条线首页短程各有认得出的站，出处和限制写清楚；别的站按站名推定，来回都一样。
 

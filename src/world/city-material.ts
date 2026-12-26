@@ -1,6 +1,7 @@
 import {
-  AddEquation, BackSide, CustomBlending, DoubleSide, OneFactor, OneMinusSrcAlphaFactor, ShaderMaterial, SrcAlphaFactor, Vector2, Vector3, Vector4, ZeroFactor, type IUniform, type ShaderMaterialParameters,
+  AddEquation, CustomBlending, DoubleSide, OneFactor, OneMinusSrcAlphaFactor, ShaderMaterial, SrcAlphaFactor, Vector2, Vector3, Vector4, ZeroFactor, type IUniform, type ShaderMaterialParameters,
 } from 'three'
+import { snowOn } from './snow.ts'
 
 // 城市材质的共用部分：冷的天光加一点暖的斜阳，远处化进天色。颜色直接按屏幕上的数值写，不再换算。
 // 所有材质共用一组参数，每帧只改一处。地面在 city-ground.ts，楼在 city-building.ts。
@@ -8,7 +9,7 @@ import {
 export const SLOT_POINTS = 32
 export const rgb = (hex: number): [number, number, number] => [(hex >> 16 & 255) / 255, (hex >> 8 & 255) / 255, (hex & 255) / 255]
 export const PALETTE = {
-  sky: 0x86a7bb, horizon: 0xdbe1e0, sea: 0x739aa8, river: 0x6b98a4, road: 0xe6e3da, street: 0xd9d5cb, deck: 0xcfccc4, shade: 0x8c9290,
+  sky: 0x86a7bb, horizon: 0xdbe1e0, sea: 0x5a736d, river: 0x6b98a4, road: 0xe6e3da, street: 0xd9d5cb, deck: 0xcfccc4,
 } as const
 
 export const color = (hex: number) => new Vector3(...rgb(hex))
@@ -23,34 +24,57 @@ export interface CityUniforms {
   readonly pxPerRad: { value: number }
   /** 剖口沿线的横线：x、z、半宽、朝向 */
   readonly slot: { value: Vector4[] }
+  /** 每道横线旁边的几股离本线多远，见 exterior-path.ts 的 SlotSpot */
+  readonly slotTracks: { value: Vector3[] }
   readonly slotBox: { value: Vector4 }
+  /** 给像素先筛一遍，见 city-slot.ts：剖口的走向（起点 x、z 和单位方向）；横向从多少到多少、纵向从多少起、每米几格；每一格要查哪几段 */
+  readonly slotLine: { value: Vector4 }
+  readonly slotReach: { value: Vector4 }
+  readonly slotSpan: { value: Vector2[] }
   /** 列车前、中、后三点。它上方的高架路面揭开，从车外才看得见车 */
   readonly cover: { value: Vector2[] }
   /** 从多高往上揭、往两边揭多宽。宽 0 是不揭 */
   readonly coverM: { value: Vector2 }
+  /** 地标的剖面：从多高往上剖，列车两边各剖多宽，见 city.ts 的 setCover */
+  readonly sightM: { value: Vector3 }
+  /** 夜里、阴天、地面湿，都是 0 至 1。0 时画面照旧 */
+  readonly night: { value: number }
+  readonly cloud: { value: number }
+  readonly wet: { value: number }
+  /** 下面五样由 green-daylight.ts 按 night、cloud 算好，别处只读：不发光的面乘多少、阳光和影子剩几成、天边和头顶的颜色 */
+  readonly daylight: { value: Vector3 }
+  readonly sunlight: { value: number }
+  readonly shadeK: { value: number }
+  readonly horizon: { value: Vector3 }
+  readonly zenith: { value: Vector3 }
 }
 export const createCityUniforms = (): CityUniforms => ({
   focusAt: { value: new Vector3() }, eyeAt: { value: new Vector3() }, hazeM: { value: new Vector2(2000, 9000) }, reachM: { value: 0 }, pxPerRad: { value: 1000 },
-  slot: { value: Array.from({ length: SLOT_POINTS }, () => new Vector4()) }, slotBox: { value: new Vector4(1, 1, -1, -1) },
-  cover: { value: Array.from({ length: 3 }, () => new Vector2()) }, coverM: { value: new Vector2() },
-  sun: { value: new Vector3(-0.52, 0.74, 0.43).normalize() }, horizon: { value: color(PALETTE.horizon) },
+  slot: { value: Array.from({ length: SLOT_POINTS }, () => new Vector4()) }, slotTracks: { value: Array.from({ length: SLOT_POINTS }, () => new Vector3()) }, slotBox: { value: new Vector4(1, 1, -1, -1) },
+  slotLine: { value: new Vector4(0, 0, 1, 0) }, slotReach: { value: new Vector4(1, -1, 0, 0) }, slotSpan: { value: Array.from({ length: SLOT_POINTS }, () => new Vector2(1, 0)) },
+  cover: { value: Array.from({ length: 3 }, () => new Vector2()) }, coverM: { value: new Vector2() }, sightM: { value: new Vector3() },
+  night: { value: 0 }, cloud: { value: 0 }, wet: { value: 0 },
+  sun: { value: new Vector3(-0.52, 0.74, 0.43).normalize() }, horizon: { value: color(PALETTE.horizon) }, zenith: { value: color(PALETTE.sky) },
+  daylight: { value: new Vector3(1, 1, 1) }, sunlight: { value: 1 }, shadeK: { value: 1 },
 })
 
 const HEAD = `
   uniform vec3 focusAt; uniform vec3 eyeAt; uniform vec2 hazeM; uniform float reachM; uniform float pxPerRad; uniform vec3 sun; uniform vec3 horizon;
+  uniform float night; uniform float cloud; uniform float wet; uniform vec3 daylight; uniform float sunlight; uniform float shadeK;
   uniform vec4 slot[${SLOT_POINTS}]; uniform vec4 slotBox;
   // 在 p 到 q 这条边左侧多远。宽度收成一点的边不算数
   float outOf(vec2 p, vec2 q, vec2 at) { vec2 d = q - p; float longM = length(d); return longM < 0.01 ? -1e5 : dot(at - p, vec2(d.y, -d.x)) / longM; }
   // 离剖口边还有多远，里面为负。先看外框，绝大多数地方不必逐段算
+  // 相邻两道横线围成一块，四条边和土壁上沿是同一组点，切口不会比土壁宽。接头搭一点，不留细缝
+  float gapOf(vec4 a, vec2 aside, vec4 b, vec2 bside, vec2 at) {
+    return max(max(outOf(a.xy - aside, b.xy - bside, at), outOf(b.xy + bside, a.xy + aside, at)), max(outOf(b.xy - bside, b.xy + bside, at), outOf(a.xy + aside, a.xy - aside, at)) - 0.02);
+  }
   float slotGap(vec2 at, float marginM) {
     if (at.x < slotBox.x - marginM || at.y < slotBox.y - marginM || at.x > slotBox.z + marginM || at.y > slotBox.w + marginM) return 1e5;
     float gap = 1e5; vec4 a = slot[0]; vec2 aside = vec2(cos(a.w), sin(a.w)) * a.z;
     for (int i = 1; i < ${SLOT_POINTS}; i++) {
       vec4 b = slot[i]; vec2 bside = vec2(cos(b.w), sin(b.w)) * b.z;
-      // 相邻两道横线围成一块，四条边和土壁上沿是同一组点，切口不会比土壁宽。接头搭一点，不留细缝
-      if (a.z > 0.0 || b.z > 0.0) gap = min(gap, max(
-        max(outOf(a.xy - aside, b.xy - bside, at), outOf(b.xy + bside, a.xy + aside, at)),
-        max(outOf(b.xy - bside, b.xy + bside, at), outOf(a.xy + aside, a.xy - aside, at)) - 0.02));
+      if (a.z > 0.0 || b.z > 0.0) gap = min(gap, gapOf(a, aside, b, bside, at));
       a = b; aside = bside;
     }
     return gap;
@@ -61,11 +85,26 @@ const VERTEX = `${HEAD}
 const FRAGMENT = `${HEAD}
   varying vec3 vAt; varying vec3 vSeen;
   // 逐像素算远近：地面只有两个大三角形，在顶点上算会处处都是雾
-  vec3 haze(vec3 c) { float t = clamp((length(vSeen) - hazeM.x) / (hazeM.y - hazeM.x), 0.0, 1.0); return mix(c, horizon, t * t * (3.0 - 2.0 * t)); }
+  vec3 hazeGlow(vec3 c) { float t = clamp((length(vSeen) - hazeM.x) / (hazeM.y - hazeM.x), 0.0, 1.0); return mix(c, horizon, t * t * (3.0 - 2.0 * t)); }
+  // 不发光的面用 haze，会随天色变暗；灯、亮着的窗自己发光，用 hazeGlow 或加在 haze 的结果上
+  vec3 haze(vec3 c) { return hazeGlow(c * daylight); }
   // 背阴面偏冷，向阳面偏暖
-  vec3 lit(vec3 c, vec3 n) { return c * (vec3(0.665, 0.685, 0.72) + vec3(0.4, 0.365, 0.3) * max(dot(n, sun), 0.0) + 0.08 * n.y); }
+  vec3 lit(vec3 c, vec3 n) { return c * (vec3(0.665, 0.685, 0.72) + vec3(0.4, 0.365, 0.3) * sunlight * max(dot(n, sun), 0.0) + 0.08 * n.y); }
   // 揭开的槽里没有地面
-  void openSlot() { if (slotGap(vAt.xz, 0.0) < 0.0) discard; }`
+  // 贴地的一层叠一层，每个像素都要问，所以先看横向够不够得着，再只查这一格里的一两段。答案与 slotGap(at, 0.0) < 0.0 相同
+  uniform vec4 slotLine; uniform vec4 slotReach; uniform vec2 slotSpan[${SLOT_POINTS}];
+  bool isInSlot(vec2 at) {
+    if (at.x < slotBox.x || at.y < slotBox.y || at.x > slotBox.z || at.y > slotBox.w) return false;
+    vec2 from = at - slotLine.xy; float asideM = dot(from, vec2(-slotLine.w, slotLine.z));
+    if (asideM < slotReach.x || asideM > slotReach.y) return false;
+    vec2 span = slotSpan[int(clamp((dot(from, slotLine.zw) - slotReach.z) * slotReach.w, 0.0, ${(SLOT_POINTS - 1).toFixed(1)}))];
+    for (int i = int(span.x); i <= int(span.y); i++) {
+      vec4 a = slot[i - 1], b = slot[i];
+      if ((a.z > 0.0 || b.z > 0.0) && gapOf(a, vec2(cos(a.w), sin(a.w)) * a.z, b, vec2(cos(b.w), sin(b.w)) * b.z, at) < 0.0) return true;
+    }
+    return false;
+  }
+  void openSlot() { if (isInSlot(vAt.xz)) discard; }`
 
 export const make = (uniforms: CityUniforms, vertex: string, fragment: string, options: ShaderMaterialParameters = {}, own: Record<string, IUniform> = {}): ShaderMaterial =>
   new ShaderMaterial({ vertexShader: VERTEX + vertex, fragmentShader: FRAGMENT + fragment, ...options, uniforms: { ...uniforms, ...own } })
@@ -75,13 +114,6 @@ export const FLAT: ShaderMaterialParameters = {
   blending: CustomBlending, blendEquation: AddEquation, blendSrc: SrcAlphaFactor, blendDst: OneMinusSrcAlphaFactor, blendSrcAlpha: ZeroFactor, blendDstAlpha: OneFactor,
 }
 
-/** 天空：整屏一张，按视线高低过渡 */
-export const skyMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uniforms, `
-  varying vec3 vRay;
-  void main() { vRay = position; vAt = position; vSeen = vec3(0.0); vec4 p = projectionMatrix * vec4(mat3(modelViewMatrix) * position, 1.0); gl_Position = p.xyww; }`, `
-  uniform vec3 zenith; varying vec3 vRay;
-  void main() { float up = max(normalize(vRay).y, 0.0); gl_FragColor = vec4(mix(horizon, zenith, 1.0 - exp(-up * 3.2)), 1.0); }`,
-{ side: BackSide, depthWrite: false, depthTest: false }, { zenith: { value: color(PALETTE.sky) } })
 /** 池塘一类的小水面，一种颜色 */
 export const areaMaterial =(uniforms: CityUniforms): ShaderMaterial => make(uniforms, `
   attribute vec3 color; varying vec3 vColor;
@@ -93,16 +125,35 @@ export const areaMaterial =(uniforms: CityUniforms): ShaderMaterial => make(unif
 export const OPEN_COVER = `
   uniform vec2 cover[3]; uniform vec2 coverM;
   float awayFrom(vec2 p, vec2 q) { vec2 d = q - p; return length(vAt.xz - p - d * clamp(dot(vAt.xz - p, d) / max(dot(d, d), 1e-4), 0.0, 1.0)); }
-  void openCover() { if (coverM.y > 0.0 && vAt.y > coverM.x && min(awayFrom(cover[0], cover[1]), awayFrom(cover[1], cover[2])) < coverM.y) discard; }`
+  void openCover(float y) { if (coverM.y > 0.0 && y > coverM.x && min(awayFrom(cover[0], cover[1]), awayFrom(cover[1], cover[2])) < coverM.y) discard; }
+  void openCover() { openCover(vAt.y); }`
+/** 地标用：站房罩着列车时，镜头这一侧的剖掉，另一侧留着，像建筑剖面图 */
+export const OPEN_SIGHT = `${OPEN_COVER}
+  uniform vec3 sightM;
+  void openSight() {
+    float a = awayFrom(cover[0], cover[1]), b = awayFrom(cover[1], cover[2]); vec2 d = a < b ? cover[1] - cover[0] : cover[2] - cover[1], o = vAt.xz - cover[1];
+    if (vAt.y > sightM.x && min(a, b) < (d.x * o.y > d.y * o.x ? sightM.y : sightM.z)) discard;
+  }`
+/** 剖口上露出的实心混凝土：桥面、护栏、桥墩同一种画法。rimM 是离切口边多远，边上一道深线 */
+export const CUT_FACE = `
+  vec3 cutFace(float rimM) {
+    float foot = max(length(dFdx(vAt)), length(dFdy(vAt))), cut = abs(fract((vAt.x + vAt.z + vAt.y) / 0.8) - 0.5) * 2.0;
+    vec3 c = vec3(0.83, 0.78, 0.69) * (1.0 - 0.2 * smoothstep(0.7, 0.86, cut) * (1.0 - smoothstep(0.1, 0.4, foot)));
+    return mix(vec3(0.3, 0.28, 0.26), c, smoothstep(0.1, 0.14 + foot, rimM));
+  }`
 /** 地标、桥面：每个顶点自带颜色 */
 export const solidMaterial = (uniforms: CityUniforms, isDeck = false): ShaderMaterial => make(uniforms, `
-  attribute vec3 color; varying vec3 vColor; varying vec3 vNormal;
-  void main() { vColor = color; vNormal = normal; put(position); }`, `
-  varying vec3 vColor; varying vec3 vNormal;
+  attribute vec3 color; varying vec3 vColor; varying vec3 vNormal;${isDeck ? ' attribute vec2 lane; varying vec2 vLane;' : ''}
+  void main() { vColor = color; vNormal = normal; ${isDeck ? 'vLane = lane; ' : ''}put(position); }`, `
+  varying vec3 vColor; varying vec3 vNormal;${isDeck ? ' varying vec2 vLane;' : ''}
   ${isDeck ? OPEN_COVER : ''}
   void main() {
     ${isDeck ? 'openCover();' : ''}
     vec3 n = normalize(vNormal), c = lit(vColor, n);
+    ${snowOn(isDeck ? 'step(0.7, n.y) * mix(0.9, 0.45, vLane.y * (1.0 - smoothstep(1.2, 1.5, abs(vLane.x))))' : 'step(0.6, n.y) * 0.9')}
+    ${isDeck ? `// 轨道桥：中间一条深色道床，栏板里侧一道阴影
+    float offM = abs(vLane.x), soft = fwidth(offM) + 0.02;
+    c *= 1.0 - vLane.y * (0.42 * (1.0 - smoothstep(1.3 - soft, 1.3 + soft, offM)) + 0.22 * smoothstep(2.1 - soft, 2.1 + soft, offM) * (1.0 - smoothstep(2.45 - soft, 2.45 + soft, offM)));` : ''}
     float storeys = vAt.y / 4.2, fine = 1.0 - smoothstep(0.15, 0.5, fwidth(storeys));
     c *= 1.0 - 0.1 * fine * (1.0 - abs(n.y)) * smoothstep(0.55, 0.7, abs(fract(storeys) - 0.5) * 2.0);
     gl_FragColor = vec4(haze(c), 1.0);

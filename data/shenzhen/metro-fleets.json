@@ -1,0 +1,1605 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "1.0.0",
+  "note": "每条线一种代表列车。节数、车型和最高速度有公开资料，其余多半没有查到，按同类车推定。topKmh 不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "data/shenzhen/README.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-6": {
+      "title": "深圳地铁6号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%816%E5%8F%B7%E7%BA%BF&oldid=95441088",
+      "date": "2026-11-07",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "book-a": {
+      "title": "《城市轨道交通车辆应用技术》第 13 章 3.1 基本技术条件",
+      "publisher": "QQ 阅读",
+      "url": "https://m.inf.qq.com/read/1023727312/13",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "A 型车的通用尺寸和每侧车门数，不是这批车的资料",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "shanghai-11": {
+      "title": "上海 11 号线代表列车（同为 6 节 A 型、最高 100 km/h）",
+      "publisher": "本项目，出处见 data/shanghai/metro-fleets.json",
+      "url": "data/shanghai/metro-fleets.json",
+      "date": "2026-12-23",
+      "accessed": "2026-12-25",
+      "scope": "拿来类推，不是深圳的车",
+      "licence": "本项目整理的事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "beijing-fleets": {
+      "title": "北京房山线 BJD01 型（6 节 B 型、4 动 2 拖、100 km/h）",
+      "publisher": "本项目，出处见 data/beijing/metro-fleets.json",
+      "url": "data/beijing/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "拿来类推，不是深圳的车",
+      "licence": "本项目整理的事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "book-b": {
+      "title": "《城市轨道交通车辆应用技术》第 13 章 3.1 基本技术条件",
+      "publisher": "QQ 阅读",
+      "url": "https://m.inf.qq.com/read/1023727312/13",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "B 型车的通用尺寸和每侧车门数，不是这批车的资料",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "shanghai-fleets": {
+      "title": "上海同类代表列车：4 号线（6 节 A 型、80）、14 号线（8 节 A 型、80）、11 号线（6 节 A 型、100）、16 号线（6 节 A 型、120）",
+      "publisher": "本项目，出处见 data/shanghai/metro-fleets.json",
+      "url": "data/shanghai/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "拿来类推，不是深圳的车",
+      "licence": "本项目整理的事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "wiki-1": {
+      "title": "深圳地铁1号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%811%E5%8F%B7%E7%BA%BF&oldid=94763782",
+      "date": "2026-10-05",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2": {
+      "title": "深圳地铁2号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%812%E5%8F%B7%E7%BA%BF&oldid=94763482",
+      "date": "2026-10-05",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3": {
+      "title": "深圳地铁3号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%813%E5%8F%B7%E7%BA%BF&oldid=96217148",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8": {
+      "title": "深圳地铁8号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%818%E5%8F%B7%E7%BA%BF&oldid=95168475",
+      "date": "2026-10-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-city": {
+      "title": "深圳地铁",
+      "publisher": "中文维基百科",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%81&oldid=96138524",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "全网线路和列车总表。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4": {
+      "title": "深圳地铁4号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%814%E5%8F%B7%E7%BA%BF&oldid=95168216",
+      "date": "2026-10-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5": {
+      "title": "深圳地铁5号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%815%E5%8F%B7%E7%BA%BF&oldid=95954346",
+      "date": "2026-12-02",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6b": {
+      "title": "深圳地铁6号线支线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%816%E5%8F%B7%E7%BA%BF%E6%94%AF%E7%BA%BF&oldid=93226047",
+      "date": "2026-06-27",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-7": {
+      "title": "深圳地铁7号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%817%E5%8F%B7%E7%BA%BF&oldid=96217125",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-9": {
+      "title": "深圳地铁9号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%819%E5%8F%B7%E7%BA%BF&oldid=92308479",
+      "date": "2026-04-17",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "gov-13": {
+      "title": "政府在线：13 号线相关通报",
+      "publisher": "深圳市人民政府",
+      "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12866204.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "13 号线编组和最高速度",
+      "licence": "政府网站，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "mtr-13": {
+      "title": "港铁（深圳）13号线线路介绍",
+      "publisher": "港铁（深圳）",
+      "url": "https://www.mtrsz.com.cn/frontend/default/src/channel/route_introduction_13line.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "13 号线里程和自动化等级",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-10": {
+      "title": "深圳地铁10号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%8110%E5%8F%B7%E7%BA%BF&oldid=95168261",
+      "date": "2026-10-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-11": {
+      "title": "深圳地铁11号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%8111%E5%8F%B7%E7%BA%BF&oldid=96217153",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-12": {
+      "title": "深圳地铁12号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%8112%E5%8F%B7%E7%BA%BF&oldid=94763486",
+      "date": "2026-10-05",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-13": {
+      "title": "深圳地鐵13號線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%90%B513%E8%99%9F%E7%B7%9A&oldid=96217138",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "n-14": {
+      "title": "我国土木工程领域科创最高荣誉！深圳地铁14号线工程斩获詹天佑奖",
+      "publisher": "深圳新闻网",
+      "url": "http://www.sznews.com/news/content/2026-09/22/content_32177678.htm",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "14 号线的里程、最高速度和自动化等级",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "n-16": {
+      "title": "深圳地铁16号线开通报道",
+      "publisher": "科技日报 / 人民网",
+      "url": "http://finance.people.com.cn/n1/2022/1229/c1004-32596040.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "16 号线的自动化等级",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "n-20": {
+      "title": "深圳首条无人驾驶地铁线路试运行 计划年底开通",
+      "publisher": "中国新闻网",
+      "url": "http://www.chinanews.com.cn/m/sh/2021/11-23/9614778.shtml",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "20 号线无人驾驶",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-14": {
+      "title": "深圳地铁14号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%8114%E5%8F%B7%E7%BA%BF&oldid=94763690",
+      "date": "2026-10-05",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-16": {
+      "title": "深圳地铁16号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%93%8116%E5%8F%B7%E7%BA%BF&oldid=94763632",
+      "date": "2026-10-05",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-20": {
+      "title": "深圳地鐵20號線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B7%B1%E5%9C%B3%E5%9C%B0%E9%90%B520%E8%99%9F%E7%B7%9A&oldid=94994475",
+      "date": "2026-10-13",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电、运营几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "A": {},
+    "B": {}
+  },
+  "fleets": {
+    "6-6a": {
+      "line": "6",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "shanghai-11",
+        "note": "没有查到这批车的数，按上海 11 号线同为 6 节 A 型、100 km/h 的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-11",
+        "note": "没有查到这批车的数，按上海 11 号线同为 6 节 A 型、100 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 45,
+        "level": "inferred",
+        "source": "shanghai-11",
+        "note": "没有查到这批车的数，按上海 11 号线同为 6 节 A 型、100 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-11",
+        "note": "没有查到这批车的数，按上海 11 号线同为 6 节 A 型、100 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-11",
+        "note": "没有查到这批车的数，按上海 11 号线同为 6 节 A 型、100 km/h 的车，那里也是推定"
+      }
+    },
+    "1-6a": {
+      "line": "1",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "条目写约 140 米"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      }
+    },
+    "2-6a": {
+      "line": "2",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "wiki-1",
+        "note": "没有查到这批车的数，按深圳 1 号线同为 6 节 A 型的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      }
+    },
+    "8-6a": {
+      "line": "8",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second",
+        "note": "条目写 4 节和 6 节两种，和 2 号线贯通开的是 6 节"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "wiki-1",
+        "note": "没有查到这批车的数，按深圳 1 号线同为 6 节 A 型的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      }
+    },
+    "3-6b": {
+      "line": "3",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 115,
+        "level": "inferred",
+        "source": "beijing-fleets",
+        "note": "没有查到这批车的数，按北京房山线同为 6 节 B 型的车"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "B 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "B 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "beijing-fleets",
+        "note": "没有查到这批车的数，按北京房山线同为 6 节 B 型、4 动 2 拖、100 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "beijing-fleets",
+        "note": "没有查到这批车的数，按北京房山线同为 6 节 B 型、4 动 2 拖、100 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "beijing-fleets",
+        "note": "没有查到这批车的数，按北京房山线同为 6 节 B 型、4 动 2 拖、100 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "beijing-fleets",
+        "note": "没有查到这批车的数，按北京房山线同为 6 节 B 型、4 动 2 拖、100 km/h 的车"
+      }
+    },
+    "4-6a": {
+      "line": "4",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "wiki-1",
+        "note": "没有查到这批车的数，按深圳 1 号线同为 6 节 A 型的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      }
+    },
+    "5-6a": {
+      "line": "5",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "wiki-1",
+        "note": "没有查到这批车的数，按深圳 1 号线同为 6 节 A 型的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      }
+    },
+    "6b-6b": {
+      "line": "6b",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-6b",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-6b",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 115,
+        "level": "inferred",
+        "source": "beijing-fleets",
+        "note": "没有查到这批车的数，按北京房山线同为 6 节 B 型的车"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "B 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "B 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "book-b",
+        "note": "每节每侧，B 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-6b",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车，那是 A 型"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车，那是 A 型，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车，那是 A 型"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车，那是 A 型"
+      }
+    },
+    "7-6a": {
+      "line": "7",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "wiki-1",
+        "note": "没有查到这批车的数，按深圳 1 号线同为 6 节 A 型的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      }
+    },
+    "9-6a": {
+      "line": "9",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "wiki-1",
+        "note": "没有查到这批车的数，按深圳 1 号线同为 6 节 A 型的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      }
+    },
+    "10-8a": {
+      "line": "10",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 185.6,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 14 号线同为 8 节 A 型的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 14 号线同为 8 节 A 型、80 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 14 号线同为 8 节 A 型、80 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 14 号线同为 8 节 A 型、80 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 14 号线同为 8 节 A 型、80 km/h 的车"
+      }
+    },
+    "11-8a": {
+      "line": "11",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 185.6,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 14 号线同为 8 节 A 型的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车"
+      }
+    },
+    "12-6a": {
+      "line": "12",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "wiki-1",
+        "note": "没有查到这批车的数，按深圳 1 号线同为 6 节 A 型的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second"
+      }
+    },
+    "13-8a": {
+      "line": "13",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-13",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "gov-13",
+        "hand": "first"
+      },
+      "lengthM": {
+        "value": 185.6,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 14 号线同为 8 节 A 型的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "gov-13",
+        "hand": "first",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 11 号线同为 A 型、100 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 45,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 11 号线同为 A 型、100 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 11 号线同为 A 型、100 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 11 号线同为 A 型、100 km/h 的车"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "mtr-13",
+        "hand": "first"
+      }
+    },
+    "14-8a": {
+      "line": "14",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-14",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-14",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 185.6,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 14 号线同为 8 节 A 型的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "n-14",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "n-14",
+        "hand": "second"
+      }
+    },
+    "16-6a": {
+      "line": "16",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "wiki-1",
+        "note": "没有查到这批车的数，按深圳 1 号线同为 6 节 A 型的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 4 号线同为 6 节 A 型、80 km/h 的车"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "n-16",
+        "hand": "second"
+      }
+    },
+    "20-8a": {
+      "line": "20",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-20",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-20",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 185.6,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 14 号线同为 8 节 A 型的车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用宽度"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "A 型车的通用高度"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-20",
+        "hand": "second",
+        "note": "全线最高速度，不是区间限速"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车"
+      },
+      "fullForceToKmh": {
+        "value": 50,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车，那里也是推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "shanghai-fleets",
+        "note": "没有查到这批车的数，按上海 16 号线同为 120 km/h 的车"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "n-20",
+        "hand": "second"
+      }
+    }
+  },
+  "routes": {
+    "6-science-museum-to-songgang": "6-6a",
+    "6-songgang-to-science-museum": "6-6a",
+    "1-luohu-to-airport-east": "1-6a",
+    "1-airport-east-to-luohu": "1-6a",
+    "1-luohu-to-xixiang": "1-6a",
+    "1-xixiang-to-luohu": "1-6a",
+    "2-chiwan-to-xichong": "2-6a",
+    "2-xichong-to-chiwan": "2-6a",
+    "2-wanxia-to-liantang": "2-6a",
+    "2-liantang-to-wanxia": "2-6a",
+    "8-shenwai-senior-campus-to-xichong": "8-6a",
+    "8-xichong-to-shenwai-senior-campus": "8-6a",
+    "3-futian-bonded-area-to-pingdi-liulian": "3-6b",
+    "3-pingdi-liulian-to-futian-bonded-area": "3-6b",
+    "3-huaxin-to-shuanglong": "3-6b",
+    "3-shuanglong-to-huaxin": "3-6b",
+    "3-yitian-to-tangkeng": "3-6b",
+    "3-tangkeng-to-yitian": "3-6b",
+    "4-futian-checkpoint-to-niuhu": "4-6a",
+    "4-niuhu-to-futian-checkpoint": "4-6a",
+    "5-chiwan-to-grand-theater": "5-6a",
+    "5-grand-theater-to-chiwan": "5-6a",
+    "6b-guangmingcheng-to-suat": "6b-6b",
+    "6b-suat-to-guangmingcheng": "6b-6b",
+    "7-szu-lihu-campus-to-taian": "7-6a",
+    "7-taian-to-szu-lihu-campus": "7-6a",
+    "9-qianwan-to-wenjin": "9-6a",
+    "9-wenjin-to-qianwan": "9-6a",
+    "10-shuangyong-street-to-futian-checkpoint": "10-8a",
+    "10-futian-checkpoint-to-shuangyong-street": "10-8a",
+    "11-bitou-to-hongling-south": "11-8a",
+    "11-hongling-south-to-bitou": "11-8a",
+    "12-zuopaotai-east-to-songgang": "12-6a",
+    "12-songgang-to-zuopaotai-east": "12-6a",
+    "13-shenzhen-bay-checkpoint-to-lisonglang": "13-8a",
+    "13-lisonglang-to-shenzhen-bay-checkpoint": "13-8a",
+    "13-houhai-to-deya-road": "13-8a",
+    "13-deya-road-to-houhai": "13-8a",
+    "14-gangxia-north-to-shatian": "14-8a",
+    "14-shatian-to-gangxia-north": "14-8a",
+    "14-gangxia-north-to-silian": "14-8a",
+    "14-silian-to-gangxia-north": "14-8a",
+    "14-gangxia-north-to-nanyue": "14-8a",
+    "14-nanyue-to-gangxia-north": "14-8a",
+    "16-yuanshan-xikeng-to-tianxin": "16-6a",
+    "16-tianxin-to-yuanshan-xikeng": "16-6a",
+    "20-convention-and-exhibition-city-to-airport-north": "20-8a",
+    "20-airport-north-to-convention-and-exhibition-city": "20-8a"
+  },
+  "services": {}
+}

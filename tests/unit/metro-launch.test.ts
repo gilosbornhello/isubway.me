@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { launchOf, withoutLaunch } from '../../src/app/launch.ts'
-import { RIDES } from '../../src/line/metro-rides.ts'
+import { rides } from '../../src/line/metro-rides.ts'
+
+const RIDES = rides()
 
 // 地址里的 ?ride=：只认登记过的写法，别的当没有；回首页时把它从地址里拿掉。
 

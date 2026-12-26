@@ -1,0 +1,38 @@
+{
+ "schema": "itrain.city-berths/1",
+ "note": "地图的线路关系和资料写的停车股道不一样时，这里逐条登记停哪一股，构建时把中线换过去。没有来源说明停哪一股的不登记，地图没画的股道不补。写法见 docs/07 和 data/shanghai/berths.md",
+ "sources": {
+  "zh-zhengxingwan": {
+   "title": "正兴湾站",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=93370021",
+   "accessed": "2026-12-25",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "caveat": "二手资料，不是运营方确认"
+  },
+  "osm-zhengxingwan": {
+   "title": "OpenStreetMap 轨道 1227149637、1227149638：正兴湾内侧两股",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1227149638",
+   "accessed": "2026-12-25",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors",
+   "level": "public",
+   "caveat": "内侧两股相距约 13 米，和外侧各隔约 15 米，中间放得下岛式站台。地图没有写哪一股停什么车"
+  },
+  "gb-50157-turnout": {
+   "title": "GB 50157-2013《地铁设计规范》第 6.2 节条文说明：9 号道岔侧向 35 km/h",
+   "url": "https://gf.cabr-fire.com/m/article-11359.htm",
+   "accessed": "2026-12-25",
+   "licence": "只引用事实",
+   "level": "public",
+   "caveat": "条文转载页。是规范里的数，不是这几处道岔的实际限速"
+  }
+ },
+ "records": [
+  {"id": "line19-zhengxingwan-south", "route": "19-jinxing-to-tianfu-international-airport-north", "station": "正兴湾", "track": "内侧股道", "level": "public", "side": "right", "source": "zh-zhengxingwan", "evidence": ["zh-zhengxingwan", "osm-zhengxingwan"], "after": 9024957018, "before": 9071111389, "path": [{"way": 1227149638, "from": 9024957018, "to": 9071111389}], "turnout": {"kmh": 35, "source": "gb-50157-turnout", "note": "地图上这两股顺着正线直过车站，两头的道岔都不走侧向，所以没有过岔限速，这是照地图的线形推的，没有配线图可对。道岔在哪里照地图，也是推定", "ways": []}, "note": "条目写车站是双岛式，各站都停的车用内侧两条股道，快车用外侧两条。地图的线路关系把车画在外侧两股，这里换到内侧，两座岛都在行车方向的右手边", "undoWhen": "地图的线路关系改到内侧两股以后，或条目改了停哪一股以后"},
+  {"id": "line19-zhengxingwan-north", "route": "19-tianfu-international-airport-north-to-jinxing", "station": "正兴湾", "track": "内侧股道", "level": "public", "side": "right", "source": "zh-zhengxingwan", "evidence": ["zh-zhengxingwan", "osm-zhengxingwan"], "after": 9071111384, "before": 9024957031, "path": [{"way": 1227149637, "from": 9071111384, "to": 9024957031}], "turnout": {"kmh": 35, "source": "gb-50157-turnout", "note": "地图上这两股顺着正线直过车站，两头的道岔都不走侧向，所以没有过岔限速，这是照地图的线形推的，没有配线图可对。道岔在哪里照地图，也是推定", "ways": []}, "note": "条目写车站是双岛式，各站都停的车用内侧两条股道，快车用外侧两条。地图的线路关系把车画在外侧两股，这里换到内侧，两座岛都在行车方向的右手边", "undoWhen": "地图的线路关系改到内侧两股以后，或条目改了停哪一股以后"},
+  {"id": "line19-zhengxingwan-short-south", "route": "19-jinxing-to-tianfu-railway-station", "station": "正兴湾", "track": "内侧股道", "level": "public", "side": "right", "source": "zh-zhengxingwan", "evidence": ["zh-zhengxingwan", "osm-zhengxingwan"], "after": 9024957018, "before": 9071111389, "path": [{"way": 1227149638, "from": 9024957018, "to": 9071111389}], "turnout": {"kmh": 35, "source": "gb-50157-turnout", "note": "地图上这两股顺着正线直过车站，两头的道岔都不走侧向，所以没有过岔限速，这是照地图的线形推的，没有配线图可对。道岔在哪里照地图，也是推定", "ways": []}, "note": "条目写车站是双岛式，各站都停的车用内侧两条股道，快车用外侧两条。地图的线路关系把车画在外侧两股，这里换到内侧，两座岛都在行车方向的右手边", "undoWhen": "地图的线路关系改到内侧两股以后，或条目改了停哪一股以后"},
+  {"id": "line19-zhengxingwan-short-north", "route": "19-tianfu-railway-station-to-jinxing", "station": "正兴湾", "track": "内侧股道", "level": "public", "side": "right", "source": "zh-zhengxingwan", "evidence": ["zh-zhengxingwan", "osm-zhengxingwan"], "after": 9071111384, "before": 9024957031, "path": [{"way": 1227149637, "from": 9071111384, "to": 9024957031}], "turnout": {"kmh": 35, "source": "gb-50157-turnout", "note": "地图上这两股顺着正线直过车站，两头的道岔都不走侧向，所以没有过岔限速，这是照地图的线形推的，没有配线图可对。道岔在哪里照地图，也是推定", "ways": []}, "note": "条目写车站是双岛式，各站都停的车用内侧两条股道，快车用外侧两条。地图的线路关系把车画在外侧两股，这里换到内侧，两座岛都在行车方向的右手边", "undoWhen": "地图的线路关系改到内侧两股以后，或条目改了停哪一股以后"}
+ ]
+}

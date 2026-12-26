@@ -1,0 +1,763 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠左行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "ja-stations": {
+      "title": "カテゴリ:Osaka Metroの鉄道駅",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/wiki/Category:Osaka_Metro%E3%81%AE%E9%89%84%E9%81%93%E9%A7%85",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目：罗马字、站台形式、中文条目名。各站各有条目，没有一一列出。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "mid": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "mid-esaka-to-nakamozu",
+          "mid-nakamozu-to-esaka"
+        ],
+        "stations": [
+          "mid/esaka",
+          "mid/higashimikuni"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "mid-esaka-to-nakamozu",
+          "mid-shin-osaka-to-tennoji",
+          "mid-nakamozu-to-esaka",
+          "mid-tennoji-to-shin-osaka"
+        ],
+        "stations": [
+          "mid/shin-osaka"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "mid-esaka-to-nakamozu",
+          "mid-shin-osaka-to-tennoji",
+          "mid-nakamozu-to-esaka",
+          "mid-tennoji-to-shin-osaka"
+        ],
+        "stations": [
+          "mid/nishinakajima-minamigata",
+          "mid/dobutsuen-mae"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "mid-esaka-to-nakamozu",
+          "mid-nakamozu-to-esaka"
+        ],
+        "stations": [
+          "mid/showacho",
+          "mid/nishitanabe",
+          "mid/nagai",
+          "mid/abiko"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "mid-esaka-to-nakamozu",
+          "mid-shin-osaka-to-tennoji",
+          "mid-nakamozu-to-esaka",
+          "mid-tennoji-to-shin-osaka"
+        ],
+        "stations": [
+          "mid/nakatsu",
+          "mid/umeda",
+          "mid/yodoyabashi",
+          "mid/hommachi",
+          "mid/shinsaibashi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "mid-esaka-to-nakamozu",
+          "mid-nakamozu-to-esaka"
+        ],
+        "stations": [
+          "mid/kitahanada",
+          "mid/shinkanaoka",
+          "mid/nakamozu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "条目写往中百舌鸟用原来的岛式站台，往梅田用线路西侧后加的站台，按靠左行车换成左右（111063556 版）",
+        "routes": [
+          "mid-esaka-to-nakamozu",
+          "mid-shin-osaka-to-tennoji"
+        ],
+        "stations": [
+          "mid/namba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "条目写往中百舌鸟用原来的岛式站台，往梅田用线路西侧后加的站台，按靠左行车换成左右（111063556 版）",
+        "routes": [
+          "mid-nakamozu-to-esaka",
+          "mid-tennoji-to-shin-osaka"
+        ],
+        "stations": [
+          "mid/namba"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "条目写两座岛式站台、御堂筋线在外侧夹着四桥线，按靠左行车换成左右（112139468 版）",
+        "routes": [
+          "mid-esaka-to-nakamozu",
+          "mid-shin-osaka-to-tennoji",
+          "mid-nakamozu-to-esaka",
+          "mid-tennoji-to-shin-osaka"
+        ],
+        "stations": [
+          "mid/daikokucho"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "条目写往中百舌鸟停单侧站台、往箕面萱野停岛式站台，按靠左行车换成左右（111863903 版）",
+        "routes": [
+          "mid-esaka-to-nakamozu"
+        ],
+        "stations": [
+          "mid/tennoji"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "ja-stations",
+        "note": "小交路在这里折返，这座站不止两股道，停哪股没有写",
+        "routes": [
+          "mid-shin-osaka-to-tennoji",
+          "mid-tennoji-to-shin-osaka"
+        ],
+        "stations": [
+          "mid/tennoji"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "条目写往中百舌鸟停单侧站台、往箕面萱野停岛式站台，按靠左行车换成左右（111863903 版）",
+        "routes": [
+          "mid-nakamozu-to-esaka"
+        ],
+        "stations": [
+          "mid/tennoji"
+        ]
+      }
+    ],
+    "tani": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "tani-dainichi-to-yao-minami",
+          "tani-yao-minami-to-dainichi"
+        ],
+        "stations": [
+          "tani/dainichi",
+          "tani/moriguchi",
+          "tani/taishibashi-imaichi",
+          "tani/sembayashi-omiya",
+          "tani/sekime-takadono",
+          "tani/noe-uchindai",
+          "tani/deto",
+          "tani/nagahara"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "tani-dainichi-to-yao-minami",
+          "tani-miyakojima-to-fuminosato",
+          "tani-miyakojima-to-kire-uriwari",
+          "tani-yao-minami-to-dainichi",
+          "tani-fuminosato-to-miyakojima",
+          "tani-kire-uriwari-to-miyakojima"
+        ],
+        "stations": [
+          "tani/miyakojima",
+          "tani/tenjimbashisuji-6-chome",
+          "tani/nakazakicho",
+          "tani/temmabashi",
+          "tani/tanimachi-6-chome",
+          "tani/abeno",
+          "tani/fuminosato"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "tani-dainichi-to-yao-minami",
+          "tani-miyakojima-to-kire-uriwari",
+          "tani-yao-minami-to-dainichi",
+          "tani-kire-uriwari-to-miyakojima"
+        ],
+        "stations": [
+          "tani/tanabe",
+          "tani/komagawa-nakano",
+          "tani/hirano",
+          "tani/kire-uriwari"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "tani-dainichi-to-yao-minami",
+          "tani-miyakojima-to-fuminosato",
+          "tani-miyakojima-to-kire-uriwari",
+          "tani-yao-minami-to-dainichi",
+          "tani-fuminosato-to-miyakojima",
+          "tani-kire-uriwari-to-miyakojima"
+        ],
+        "stations": [
+          "tani/higashi-umeda",
+          "tani/tanimachi-4-chome",
+          "tani/tanimachi-9-chome",
+          "tani/shitennoji-mae-yuhigaoka",
+          "tani/tennoji"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "ja-stations",
+        "note": "条目写往天王寺方向的车开右侧的门（111196754 版）",
+        "routes": [
+          "tani-dainichi-to-yao-minami",
+          "tani-miyakojima-to-fuminosato",
+          "tani-miyakojima-to-kire-uriwari"
+        ],
+        "stations": [
+          "tani/minamimorimachi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "ja-stations",
+        "note": "条目写 1997 年新站台启用以后，往大日的车改开左侧的门（111196754 版）",
+        "routes": [
+          "tani-yao-minami-to-dainichi",
+          "tani-fuminosato-to-miyakojima",
+          "tani-kire-uriwari-to-miyakojima"
+        ],
+        "stations": [
+          "tani/minamimorimachi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "tani-dainichi-to-yao-minami",
+          "tani-yao-minami-to-dainichi"
+        ],
+        "stations": [
+          "tani/yao-minami"
+        ]
+      }
+    ],
+    "yotsu": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "yotsu-nishi-umeda-to-suminoekoen",
+          "yotsu-nishi-umeda-to-kitakagaya",
+          "yotsu-suminoekoen-to-nishi-umeda",
+          "yotsu-kitakagaya-to-nishi-umeda"
+        ],
+        "stations": [
+          "yotsu/nishi-umeda",
+          "yotsu/higobashi",
+          "yotsu/yotsubashi",
+          "yotsu/namba",
+          "yotsu/tamade"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "yotsu-nishi-umeda-to-suminoekoen",
+          "yotsu-suminoekoen-to-nishi-umeda"
+        ],
+        "stations": [
+          "yotsu/suminoekoen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "yotsu-nishi-umeda-to-suminoekoen",
+          "yotsu-nishi-umeda-to-kitakagaya",
+          "yotsu-suminoekoen-to-nishi-umeda",
+          "yotsu-kitakagaya-to-nishi-umeda"
+        ],
+        "stations": [
+          "yotsu/hommachi",
+          "yotsu/hanazonocho",
+          "yotsu/kishinosato"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "条目写两座岛式站台、御堂筋线在外侧夹着四桥线，按靠左行车换成左右（112139468 版）",
+        "routes": [
+          "yotsu-nishi-umeda-to-suminoekoen",
+          "yotsu-nishi-umeda-to-kitakagaya",
+          "yotsu-suminoekoen-to-nishi-umeda",
+          "yotsu-kitakagaya-to-nishi-umeda"
+        ],
+        "stations": [
+          "yotsu/daikokucho"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "ja-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "yotsu-nishi-umeda-to-suminoekoen",
+          "yotsu-suminoekoen-to-nishi-umeda"
+        ],
+        "stations": [
+          "yotsu/kitakagaya"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "ja-stations",
+        "note": "小交路在这里折返，这座站不止两股道，停哪股没有写",
+        "routes": [
+          "yotsu-nishi-umeda-to-kitakagaya",
+          "yotsu-kitakagaya-to-nishi-umeda"
+        ],
+        "stations": [
+          "yotsu/kitakagaya"
+        ]
+      }
+    ],
+    "chuo": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "chuo-yumeshima-to-nagata",
+          "chuo-nagata-to-yumeshima"
+        ],
+        "stations": [
+          "chuo/yumeshima"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "chuo-yumeshima-to-nagata",
+          "chuo-cosmosquare-to-nagata",
+          "chuo-nagata-to-yumeshima",
+          "chuo-nagata-to-cosmosquare"
+        ],
+        "stations": [
+          "chuo/hommachi",
+          "chuo/sakaisuji-hommachi",
+          "chuo/midoribashi",
+          "chuo/takaida",
+          "chuo/nagata"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "chuo-yumeshima-to-nagata",
+          "chuo-cosmosquare-to-nagata",
+          "chuo-nagata-to-yumeshima",
+          "chuo-nagata-to-cosmosquare"
+        ],
+        "stations": [
+          "chuo/cosmosquare",
+          "chuo/osakako"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "chuo-yumeshima-to-nagata",
+          "chuo-cosmosquare-to-nagata",
+          "chuo-nagata-to-yumeshima",
+          "chuo-nagata-to-cosmosquare"
+        ],
+        "stations": [
+          "chuo/asashiobashi",
+          "chuo/bentencho",
+          "chuo/kujo",
+          "chuo/awaza",
+          "chuo/tanimachi-4-chome",
+          "chuo/fukaebashi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "条目写平时用 2、3 号股道，按同一座岛式站台的两边、靠左行车推（111622481 版）",
+        "routes": [
+          "chuo-yumeshima-to-nagata",
+          "chuo-cosmosquare-to-nagata",
+          "chuo-nagata-to-yumeshima",
+          "chuo-nagata-to-cosmosquare"
+        ],
+        "stations": [
+          "chuo/morinomiya"
+        ]
+      }
+    ],
+    "sen": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "sen-nodahanshin-to-minami-tatsumi",
+          "sen-minami-tatsumi-to-nodahanshin"
+        ],
+        "stations": [
+          "sen/nodahanshin",
+          "sen/tamagawa",
+          "sen/awaza",
+          "sen/nishinagahori"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "sen-nodahanshin-to-minami-tatsumi",
+          "sen-minami-tatsumi-to-nodahanshin"
+        ],
+        "stations": [
+          "sen/sakuragawa",
+          "sen/namba",
+          "sen/nippombashi",
+          "sen/tanimachi-9-chome",
+          "sen/tsuruhashi",
+          "sen/imazato",
+          "sen/shin-fukae",
+          "sen/shoji",
+          "sen/kita-tatsumi",
+          "sen/minami-tatsumi"
+        ]
+      }
+    ],
+    "sakai": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "sakai-tenjimbashisuji-6-chome-to-tengachaya",
+          "sakai-tengachaya-to-tenjimbashisuji-6-chome"
+        ],
+        "stations": [
+          "sakai/tenjimbashisuji-6-chome",
+          "sakai/kitahama",
+          "sakai/nagahoribashi",
+          "sakai/ebisucho",
+          "sakai/dobutsuen-mae"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "sakai-tenjimbashisuji-6-chome-to-tengachaya",
+          "sakai-tengachaya-to-tenjimbashisuji-6-chome"
+        ],
+        "stations": [
+          "sakai/ogimachi",
+          "sakai/minamimorimachi",
+          "sakai/sakaisuji-hommachi",
+          "sakai/nippombashi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "条目写平时的车停岛式站台的 2、3 号股道（112273026 版）",
+        "routes": [
+          "sakai-tenjimbashisuji-6-chome-to-tengachaya",
+          "sakai-tengachaya-to-tenjimbashisuji-6-chome"
+        ],
+        "stations": [
+          "sakai/tengachaya"
+        ]
+      }
+    ],
+    "naga": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "naga-taisho-to-kadoma-minami",
+          "naga-kadoma-minami-to-taisho"
+        ],
+        "stations": [
+          "naga/taisho",
+          "naga/dome-mae-chiyozaki",
+          "naga/nishinagahori",
+          "naga/nishiohashi",
+          "naga/shinsaibashi",
+          "naga/nagahoribashi",
+          "naga/matsuyamachi",
+          "naga/tanimachi-6-chome",
+          "naga/tamatsukuri",
+          "naga/morinomiya",
+          "naga/osaka-business-park",
+          "naga/kyobashi",
+          "naga/gamo-4-chome",
+          "naga/imafuku-tsurumi",
+          "naga/yokozutsumi",
+          "naga/tsurumi-ryokuchi",
+          "naga/kadoma-minami"
+        ]
+      }
+    ],
+    "ima": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "ima-itakano-to-imazato",
+          "ima-itakano-to-shimizu",
+          "ima-imazato-to-itakano",
+          "ima-shimizu-to-itakano"
+        ],
+        "stations": [
+          "ima/itakano",
+          "ima/zuiko-4-chome",
+          "ima/daido-toyosato",
+          "ima/taishibashi-imaichi",
+          "ima/shimizu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "ima-itakano-to-imazato",
+          "ima-imazato-to-itakano"
+        ],
+        "stations": [
+          "ima/shimmori-furuichi",
+          "ima/gamo-4-chome",
+          "ima/shigino",
+          "ima/midoribashi",
+          "ima/imazato"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "条目只写往井高野的车开左侧，说是全线中间站里唯一的，往今里的按开右侧推",
+        "routes": [
+          "ima-itakano-to-imazato"
+        ],
+        "stations": [
+          "ima/sekime-seiiku"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "ja-stations",
+        "note": "条目写往井高野的车在这里开左侧的门，是这条线中间站里唯一的（110229801 版）",
+        "routes": [
+          "ima-imazato-to-itakano"
+        ],
+        "stations": [
+          "ima/sekime-seiiku"
+        ]
+      }
+    ],
+    "port": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ja-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "port-cosmosquare-to-suminoekoen",
+          "port-suminoekoen-to-cosmosquare"
+        ],
+        "stations": [
+          "port/cosmosquare",
+          "port/trade-center-mae",
+          "port/port-town-nishi",
+          "port/port-town-higashi",
+          "port/ferry-terminal",
+          "port/nanko-guchi",
+          "port/hirabayashi",
+          "port/suminoekoen"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "port-cosmosquare-to-suminoekoen",
+          "port-suminoekoen-to-cosmosquare"
+        ],
+        "stations": [
+          "port/nakafuto",
+          "port/nanko-higashi"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

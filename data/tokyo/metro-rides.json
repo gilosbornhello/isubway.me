@@ -1,0 +1,316 @@
+{
+ "schema": "itrain.city-rides/1",
+ "version": "1.0.0",
+ "note": "首页上每条线一趟的示范短程，和练习用的几条线。选哪一段、标题怎么写是本项目定的，不是运营交路，也不是官方推荐。站名、方向、停站和里程取自 network.json，sights 由用例从资料核对。",
+ "sources": {
+  "network": {
+   "title": "本项目线网包：站序、方向、轨道、分层、换线点",
+   "publisher": "isubway.me",
+   "url": "data/tokyo/network.json",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "由地图数据改编，见 network.json 的来源",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors",
+   "level": "public",
+   "reuse": "open"
+  }
+ },
+ "drills": [
+  "ginza",
+  "marunouchi",
+  "tozai",
+  "mita",
+  "oedo"
+ ],
+ "rides": [
+  {
+   "id": "ginza",
+   "name": "银座线",
+   "colour": "#c98a2b",
+   "route": "ginza-shibuya-to-asakusa",
+   "from": "ginza/shibuya",
+   "to": "ginza/omote-sando",
+   "stations": [
+    "涩谷",
+    "表参道"
+   ],
+   "passes": [],
+   "km": 1.1,
+   "title": "从高架上的起点开进地下",
+   "sights": [
+    "origin",
+    "descend"
+   ],
+   "source": "network",
+   "basis": "涩谷是起点，站在高架上；表参道在地下"
+  },
+  {
+   "id": "marunouchi",
+   "name": "丸之内线",
+   "colour": "#b8443f",
+   "route": "marunouchi-ogikubo-to-ikebukuro",
+   "from": "marunouchi/yotsuya-sanchome",
+   "to": "marunouchi/yotsuya",
+   "stations": [
+    "四谷三丁目",
+    "四谷"
+   ],
+   "passes": [],
+   "km": 1,
+   "title": "钻出地面，停在四谷",
+   "sights": [
+    "climb"
+   ],
+   "source": "network",
+   "basis": "四谷三丁目在地下，四谷的站台在地面以上"
+  },
+  {
+   "id": "marunouchi-branch",
+   "name": "丸之内线方南町支线",
+   "colour": "#d0726a",
+   "route": "marunouchi-branch-honancho-to-nakano-sakaue",
+   "from": "marunouchi-branch/nakano-shimbashi",
+   "to": "marunouchi-branch/nakano-sakaue",
+   "stations": [
+    "中野新桥",
+    "中野坂上"
+   ],
+   "passes": [],
+   "km": 1.3,
+   "title": "在小支线上开到终点",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "支线只有 4 站，中野坂上是这个方向的终点"
+  },
+  {
+   "id": "hibiya",
+   "name": "日比谷线",
+   "colour": "#7f8a8c",
+   "route": "hibiya-naka-meguro-to-kita-senju",
+   "from": "hibiya/minowa",
+   "to": "hibiya/minami-senju",
+   "stations": [
+    "三之轮",
+    "南千住"
+   ],
+   "passes": [],
+   "km": 0.8,
+   "title": "从地下开上高架",
+   "sights": [
+    "climb"
+   ],
+   "source": "network",
+   "basis": "三之轮在地下，南千住在高架"
+  },
+  {
+   "id": "tozai",
+   "name": "东西线",
+   "colour": "#2f87ab",
+   "route": "tozai-nakano-to-nishi-funabashi",
+   "from": "tozai/urayasu",
+   "to": "tozai/minami-gyotoku",
+   "stations": [
+    "浦安",
+    "南行德"
+   ],
+   "passes": [],
+   "km": 1.1,
+   "title": "在高架上开，这一段最快到 100",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "这一段全是高架；条目写浦安到妙典之间最高 100 km/h"
+  },
+  {
+   "id": "chiyoda",
+   "name": "千代田线",
+   "colour": "#3f8f58",
+   "route": "chiyoda-yoyogi-uehara-to-kita-ayase",
+   "from": "chiyoda/ayase",
+   "to": "chiyoda/kita-ayase",
+   "stations": [
+    "绫濑",
+    "北绫濑"
+   ],
+   "passes": [],
+   "km": 2.1,
+   "title": "十节长车，高架上开到终点",
+   "sights": [
+    "elevated",
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "代表列车 10 节；北绫濑是这个方向的终点，这一段全是高架"
+  },
+  {
+   "id": "yurakucho",
+   "name": "有乐町线",
+   "colour": "#a08a52",
+   "route": "yurakucho-wakoshi-to-shin-kiba",
+   "from": "yurakucho/tatsumi",
+   "to": "yurakucho/shin-kiba",
+   "stations": [
+    "辰巳",
+    "新木场"
+   ],
+   "passes": [],
+   "km": 1.5,
+   "title": "出洞，开到海边的终点新木场",
+   "sights": [
+    "climb",
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "辰巳在地下，新木场在高架，也是这个方向的终点"
+  },
+  {
+   "id": "hanzomon",
+   "name": "半藏门线",
+   "colour": "#7d6bb8",
+   "route": "hanzomon-shibuya-to-oshiage",
+   "from": "hanzomon/kinshicho",
+   "to": "hanzomon/oshiage",
+   "stations": [
+    "锦糸町",
+    "押上"
+   ],
+   "passes": [],
+   "km": 1.5,
+   "title": "开到终点押上",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "押上是这个方向的终点"
+  },
+  {
+   "id": "namboku",
+   "name": "南北线",
+   "colour": "#2a998c",
+   "route": "namboku-meguro-to-akabane-iwabuchi",
+   "from": "namboku/shimo",
+   "to": "namboku/akabane-iwabuchi",
+   "stations": [
+    "志茂",
+    "赤羽岩渊"
+   ],
+   "passes": [],
+   "km": 1.2,
+   "title": "一路向北，开到终点",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "赤羽岩渊是这个方向的终点"
+  },
+  {
+   "id": "fukutoshin",
+   "name": "副都心线",
+   "colour": "#8a5a38",
+   "route": "fukutoshin-wakoshi-to-shibuya",
+   "from": "fukutoshin/shinjuku-sanchome",
+   "to": "fukutoshin/kita-sando",
+   "stations": [
+    "新宿三丁目",
+    "北参道"
+   ],
+   "passes": [],
+   "km": 1.4,
+   "title": "从新宿三丁目往涩谷开一站",
+   "sights": [
+    "hub",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "新宿三丁目能换丸之内线和都营新宿线"
+  },
+  {
+   "id": "asakusa",
+   "name": "都营浅草线",
+   "colour": "#c25a8a",
+   "route": "asakusa-nishi-magome-to-oshiage",
+   "from": "asakusa/honjo-azumabashi",
+   "to": "asakusa/oshiage",
+   "stations": [
+    "本所吾妻桥",
+    "押上"
+   ],
+   "passes": [],
+   "km": 0.8,
+   "title": "过了隅田川，开到终点押上",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "押上是这个方向的终点；浅草到本所吾妻桥之间过隅田川"
+  },
+  {
+   "id": "mita",
+   "name": "都营三田线",
+   "colour": "#3465a8",
+   "route": "mita-meguro-to-nishi-takashimadaira",
+   "from": "mita/shimura-sakaue",
+   "to": "mita/shimura-sanchome",
+   "stations": [
+    "志村坂上",
+    "志村三丁目"
+   ],
+   "passes": [],
+   "km": 1,
+   "title": "从地下开上高架",
+   "sights": [
+    "climb"
+   ],
+   "source": "network",
+   "basis": "志村坂上在地下，志村三丁目在高架"
+  },
+  {
+   "id": "shinjuku",
+   "name": "都营新宿线",
+   "colour": "#7da544",
+   "route": "shinjuku-shinjuku-to-motoyawata",
+   "from": "shinjuku/funabori",
+   "to": "shinjuku/ichinoe",
+   "stations": [
+    "船堀",
+    "一之江"
+   ],
+   "passes": [],
+   "km": 1.7,
+   "title": "下高架，钻进地下",
+   "sights": [
+    "descend"
+   ],
+   "source": "network",
+   "basis": "船堀在高架，一之江在地下"
+  },
+  {
+   "id": "oedo",
+   "name": "都营大江户线",
+   "colour": "#9c2f6e",
+   "route": "oedo-tochomae-to-hikarigaoka",
+   "from": "oedo/aoyama-itchome",
+   "to": "oedo/kokuritsu-kyogijo",
+   "stations": [
+    "青山一丁目",
+    "国立竞技场"
+   ],
+   "passes": [],
+   "km": 1.3,
+   "title": "直线电机小车，从三线换乘的站开出",
+   "sights": [
+    "hub",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "代表列车用直线电机；青山一丁目能换银座线和半藏门线"
+  }
+ ]
+}

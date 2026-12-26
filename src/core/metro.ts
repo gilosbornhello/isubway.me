@@ -1,4 +1,5 @@
 import { fnv1a64 } from './hash.ts'
+import { gripped, type Grip, type Slip } from './metro-grip.ts'
 
 // 全网驾驶的仿真：一维、平道、20 ms 一步，与三站任务的内核互不相干。
 // 用的是统一的游戏参数，不含任何线路的限速和信号。各站开哪一侧由调用方给，不给就不分侧。
@@ -12,6 +13,8 @@ const TOP_FADE_MS = 0.8
 const CREEP_MS2 = 0.6
 /** 离停车点这么近就算对上，不再挪 */
 const ON_MARK_M = 0.05
+/** 门关到这么多时碰到夹着的东西 */
+const BLOCKED_AT = 0.6
 
 export interface MetroRules {
   readonly topSpeedMs: number
@@ -46,13 +49,23 @@ export interface MetroCommand {
   readonly door: 'none' | 'open' | 'openLeft' | 'openRight' | 'close'
   /** 辅助进站开着 */
   readonly assist: boolean
+  /** 门里夹着东西，关到一半会自己再打开 */
+  readonly blocked?: boolean
+}
+
+/** 这一趟另外的情形。不给就什么都没有，结果与以前逐位相同 */
+export interface MetroWorld {
+  /** 雨天的黏着 */
+  readonly grip?: Grip
+  /** 第几站上下客多花几步 */
+  extraBoardTicks?(stop: number): number
 }
 
 export type MetroDoor = 'closed' | 'opening' | 'open' | 'closing'
 export type DoorRefusal = 'moving' | 'short' | 'over' | 'away' | 'boarding' | 'closed'
 /** stop 是这一趟里第几站，从 0 数起 */
 export type MetroEvent =
-  | { readonly type: 'departed' | 'doorOpened' | 'doorClosed' | 'skipped' | 'endBrake' | 'finished'; readonly tick: number; readonly stop: number }
+  | { readonly type: 'departed' | 'doorOpened' | 'doorClosed' | 'skipped' | 'endBrake' | 'finished' | 'doorBlocked'; readonly tick: number; readonly stop: number }
   | { readonly type: 'arrived'; readonly tick: number; readonly stop: number; readonly errorM: number }
   | { readonly type: 'doorRefused'; readonly tick: number; readonly stop: number; readonly reason: DoorRefusal }
   /** side 是站台在的那一侧 */
@@ -79,6 +92,8 @@ export interface MetroState {
   /** 手柄要先回到 0 或制动，牵引才有用 */
   readonly needNeutral: boolean
   readonly finished: boolean
+  /** 夹到东西正在重新打开，开好了不用再等上下客。没有时不写这一项，旧的哈希才不变 */
+  readonly reopening?: true
 }
 
 export interface MetroSnapshot {
@@ -99,6 +114,8 @@ export interface MetroSnapshot {
   readonly finished: boolean
   /** 这一趟走了多少，0..1 */
   readonly progress: number
+  /** 只有雨天才有：空转、滑行，或没有打滑 */
+  readonly slip?: Slip | null
 }
 
 export interface MetroSim {
@@ -122,31 +139,40 @@ export function startOf(stopsM: readonly number[], opened: MetroSide | null = nu
 }
 
 /** stopsM 递增，至少两站。sides 与 stopsM 一一对应，null 是没有资料，按哪侧都行 */
-export function createMetroSim(stopsM: readonly number[], rules: MetroRules, from?: MetroState, sides?: readonly (MetroSide | null)[]): MetroSim {
+export function createMetroSim(stopsM: readonly number[], rules: MetroRules, from?: MetroState, sides?: readonly (MetroSide | null)[], world: MetroWorld = {}): MetroSim {
   if (stopsM.length < 2 || stopsM.some((m, i) => !Number.isFinite(m) || (i > 0 && m <= (stopsM[i - 1] ?? Infinity)))) throw new RangeError('站的里程要递增，至少两站')
   if (sides && sides.length !== stopsM.length) throw new RangeError('每一站都要写开门侧，没有资料写 null')
   const lastStop = stopsM.length - 1, firstM = stopsM[0] ?? 0, lastM = stopsM[lastStop] ?? 0
   const openTicks = ticksOf(rules.doorOpenS), closeTicks = ticksOf(rules.doorCloseS), boardTicks = ticksOf(rules.boardS)
+  const { grip } = world, boardFor = (stop: number): number => boardTicks + (world.extraBoardTicks?.(stop) ?? 0)
   let state = from ?? startOf(stopsM, sides?.[0])
   const targetM = (index: number): number => stopsM[index] ?? lastM
   const distanceOf = ({ x, stop }: MetroState): number => targetM(stop) - x
   const needOf = ({ v }: MetroState, distanceM: number): number => (v > 0 && distanceM > 0 ? v * v / (2 * distanceM) : 0)
 
-  function doorStep(now: MetroState, request: MetroCommand['door'], events: MetroEvent[]): MetroState {
+  function doorStep(now: MetroState, { door: request, blocked = false }: MetroCommand, events: MetroEvent[]): MetroState {
     const { tick, stop, door, doorTicks } = now
     const refuse = (reason: DoorRefusal): MetroState => { events.push({ type: 'doorRefused', tick, stop, reason }); return now }
     if (door === 'opening') {
       if (doorTicks + 1 < openTicks) return { ...now, doorTicks: doorTicks + 1 }
+      if (now.reopening) {
+        const { reopening: _, ...rest } = now
+        return { ...rest, door: 'open', doorTicks: 0 }
+      }
       events.push({ type: 'doorOpened', tick, stop })
       return { ...now, door: 'open', doorTicks: 0, boardTicks: 0 }
     }
     if (door === 'closing') {
+      if (blocked && doorTicks + 1 >= closeTicks * BLOCKED_AT) {
+        events.push({ type: 'doorBlocked', tick, stop })
+        return { ...now, door: 'opening', doorTicks: Math.round((1 - (doorTicks + 1) / closeTicks) * openTicks), reopening: true }
+      }
       if (doorTicks + 1 < closeTicks) return { ...now, doorTicks: doorTicks + 1 }
       events.push({ type: 'doorClosed', tick, stop })
       return { ...now, door: 'closed', doorTicks: 0, opened: null, stop: stop + 1 }
     }
     if (door === 'open') {
-      const boarded = now.boardTicks >= boardTicks, next = boarded ? now : { ...now, boardTicks: now.boardTicks + 1 }
+      const boarded = now.boardTicks >= boardFor(stop), next = boarded ? now : { ...now, boardTicks: now.boardTicks + 1 }
       if (stop === lastStop && boarded) {
         events.push({ type: 'finished', tick, stop })
         return { ...next, finished: true }
@@ -194,7 +220,7 @@ export function createMetroSim(stopsM: readonly number[], rules: MetroRules, fro
     const change = rules.jerkMs3 * STEP_S, drive = now.emergency ? wanted : now.drive + clamp(wanted - now.drive, -change, change)
     const speed = now.v / rules.topSpeedMs, resist = rules.rollingMs2 + rules.dragAtTopMs2 * speed * speed
     if (now.v === 0 && drive <= resist) return { ...now, drive }
-    const a = drive - resist, v = now.v + a * STEP_S
+    const a = (grip && now.v !== 0 ? gripped(grip, now.x, drive).driveMs2 : drive) - resist, v = now.v + a * STEP_S
     // 步内会停下时直接求停在哪里，停车点不受步长影响
     if (v <= 0) return { ...now, x: now.x + now.v * now.v / (-2 * a), v: 0, drive: 0 }
     return { ...now, x: now.x + (now.v + v) / 2 * STEP_S, v, drive }
@@ -203,8 +229,9 @@ export function createMetroSim(stopsM: readonly number[], rules: MetroRules, fro
   /** 手柄、紧急制动、辅助进站这些锁定，在动之前先定好 */
   function interlock(now: MetroState, { handle, emergency, assist, creep }: MetroCommand, events: MetroEvent[]): MetroState {
     const distanceM = distanceOf(now), needMs2 = needOf(now, distanceM), isLast = now.stop === lastStop
+    const stopsAt = grip ? -gripped(grip, now.x, -rules.emergencyBrakeMs2).driveMs2 : rules.emergencyBrakeMs2
     let next = now
-    const isTooLate = isLast && now.v > 0 && !now.creeping && !now.emergency && now.v * now.v / (2 * rules.emergencyBrakeMs2) >= distanceM + rules.endMarginM
+    const isTooLate = isLast && now.v > 0 && !now.creeping && !now.emergency && now.v * now.v / (2 * stopsAt) >= distanceM + rules.endMarginM
     if (isTooLate) events.push({ type: 'endBrake', tick: now.tick, stop: now.stop })
     if ((emergency && now.v !== 0) || isTooLate) next = { ...next, emergency: true, creeping: false, assisting: false, needNeutral: true }
     if (next.emergency && next.v === 0) next = { ...next, emergency: false, drive: 0, needNeutral: true }
@@ -234,7 +261,7 @@ export function createMetroSim(stopsM: readonly number[], rules: MetroRules, fro
       const { handle } = command
       if (!Number.isInteger(handle) || Math.abs(handle) > HANDLE_FULL) throw new RangeError(`手柄值无效：${handle}`)
       if (state.finished) return []
-      const events: MetroEvent[] = [], ready = interlock(doorStep(state, command.door, events), command, events)
+      const events: MetroEvent[] = [], ready = interlock(doorStep(state, command, events), command, events)
       const went = ready.creeping ? creepStep(ready, command.creep) : driveStep(ready, handle, needOf(ready, distanceOf(ready)))
       // 辅助停稳的那一刻就锁住：推着的手柄先回零，车才会再走
       const moved = went.assisting && went.v === 0 ? { ...went, assisting: false, needNeutral: true } : went
@@ -247,10 +274,11 @@ export function createMetroSim(stopsM: readonly number[], rules: MetroRules, fro
       const progress = { closed: 0, opening: doorTicks / openTicks, open: 1, closing: 1 - doorTicks / closeTicks }[door]
       return {
         tick, timeS: tick * STEP_S, x, v, needMs2, emergency, creeping, assisting, needNeutral, finished,
-        door: { state: door, progress, locked: door === 'closed', side: state.opened, boarded: door === 'open' ? Math.min(1, state.boardTicks / boardTicks) : 0 },
+        door: { state: door, progress, locked: door === 'closed', side: state.opened, boarded: door === 'open' ? Math.min(1, state.boardTicks / boardFor(stop)) : 0 },
         stop: { index: stop, isLast: stop === lastStop, distanceM, alignment: awayM <= rules.alignM ? 'ok' : awayM > rules.recoverM ? 'away' : distanceM > 0 ? 'short' : 'over' },
         shouldBrake: !creeping && needMs2 >= rules.adviseMs2, isBraking: v !== 0 && drive < 0,
         progress: clamp((x - firstM) / (lastM - firstM), 0, 1),
+        ...(grip && { slip: v > 0 ? gripped(grip, x, drive).slip : null }),
       }
     },
     save: () => state,

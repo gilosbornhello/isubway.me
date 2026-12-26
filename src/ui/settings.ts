@@ -1,5 +1,6 @@
 import { chooseDisplay, chooseSound, type DisplayChoice, type Quality, type SoundActions, type SoundChoice } from './pause.ts'
 import { button, el, openDialog } from './start.ts'
+import { openCities } from '../line/cities.ts'
 import { settingsText as words, type KeyAction } from './text.settings.zh.ts'
 import { text } from './text.zh.ts'
 
@@ -168,7 +169,7 @@ function createKeyTable(first: KeyList, { onKeys, onResetKeys }: SettingsActions
 function createClear(onClear: () => boolean, say: (line: string) => void): HTMLElement {
   const ask = button(words.clear, 'menu-secondary settings-danger', () => swap(true)), cancel = button(words.clearCancel, 'menu-secondary', () => swap(false))
   const sure = button(words.clearSure, 'menu-secondary settings-danger', () => { if (!onClear()) say(words.clearFailed) })
-  const question = el('div', 'settings-sure', el('p', '', words.clearNote), cancel, sure)
+  const question = el('div', 'settings-sure', el('p', '', words.clearNote, openCities().length > 1 ? words.clearCities : ''), cancel, sure)
   question.hidden = true
   function swap(isAsking: boolean): void {
     ask.hidden = isAsking

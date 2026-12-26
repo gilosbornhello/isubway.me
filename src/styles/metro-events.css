@@ -1,0 +1,51 @@
+/* 路上的事：选线页底部的钮、限速牌下面的小牌子、到站页的几行。颜色沿用 menu.css 和 metro.css */
+.metro-trip { grid-column: 1 / 2; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.menu .metro-cycle { display: inline-flex; gap: 8px; align-items: baseline; min-height: 44px; padding: 4px 14px; border: 1px solid var(--rule); border-radius: 4px; background: transparent; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+.metro-cycle span { color: var(--quiet); font-size: 13px; }
+.menu .metro-cycle.is-changed { border-color: var(--teal); }
+.menu .metro-cycle:disabled { cursor: default; opacity: 0.55; }
+.metro-trip-note { flex: 1 1 160px; color: var(--quiet); font-size: 13px; line-height: 1.3; }
+.metro-trip-note.is-basis { flex-basis: 100%; order: 1; }
+
+.metro-event { margin: 8px -14px -8px; padding: 6px 14px 8px; border-top: 1px solid var(--rule); background: rgb(12 19 21 / 0.6); }
+.metro-event-now { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; max-width: 230px; }
+.metro-event-now strong { color: var(--warm); font-size: 16px; font-weight: 600; }
+.metro-event-now span { font-size: 14px; font-variant-numeric: tabular-nums; }
+.metro-event-basis { max-width: 230px; color: var(--quiet); font-size: 12px; line-height: 1.35; }
+/* 限速牌多了一块，「资料」那颗钮让到它左边 */
+.hud:has(.metro-event:not([hidden])) .strip-key { right: 286px; }
+
+.metro-events { margin-top: 8px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 4px; }
+.metro-events h2 { font-size: 16px; font-weight: 600; }
+.metro-events ul { display: grid; gap: 6px; margin: 6px 0; padding: 0; list-style: none; }
+.metro-event-row { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; padding-left: 10px; border-left: 4px solid var(--rule); }
+.metro-event-row[data-how='right'] { border-left-color: var(--teal); }
+.metro-event-row[data-how='wrong'] { border-left-color: var(--warm); }
+.metro-event-row p { flex-basis: 100%; font-size: 14px; }
+.metro-event-where, .metro-event-took, .metro-event-kept { color: var(--quiet); font-size: 13px; }
+.metro-event-row[data-how='wrong'] .metro-event-how { color: var(--warm); }
+
+@media (max-height: 720px), (max-width: 1100px) {
+  /* 说明和三颗钮排在同一行，不另占一行 */
+  .metro-trip-note:not(.is-basis) { flex-basis: 130px; }
+  .metro-event { margin: 4px -10px -4px; padding: 4px 10px; }
+  .metro-event-now, .metro-event-basis { max-width: 170px; }
+  .metro-event-now strong { font-size: 14px; }
+  .hud:has(.metro-event:not([hidden])) .strip-key { right: 224px; }
+}
+/* 手机横屏：一行放得下几颗钮，说明让给读屏和别处 */
+@media (max-height: 500px) {
+  /* 两颗钮借用选开法那一排右边的空处，不另占一行，车站列表才看得到两行；开法的说明挪到最下面一行的右边 */
+  .metro-go .metro-trip { grid-area: 1 / 1 / 2 / 4; place-self: start end; flex-wrap: nowrap; gap: 4px; z-index: 1; }
+  .menu .metro-go .metro-cycle { padding: 4px 7px; gap: 5px; font-size: 14px; align-items: center; white-space: nowrap; }
+  .metro-go:has(.metro-trip) { position: relative; }
+  .metro-go:has(.metro-trip) .metro-begin { align-self: start; }
+  .metro-go:has(.metro-trip) .metro-mode-note { position: absolute; right: 0; bottom: 0; max-width: calc(100% - 140px); text-align: right; font-size: 12px; }
+  .metro-go .metro-trip-note { display: none; }
+  .metro-event-basis { display: none; }
+  /* 小牌子把限速牌撑高了，中间又是报站的字：「资料」放到右下角 */
+  .hud.is-touch:has(.metro-event:not([hidden])):not(:has(.hud-desk.is-outside)) .strip-key { right: 8px; top: auto; bottom: 8px; }
+  .hud.metro-stage.is-touch:has(.metro-event:not([hidden])):not(:has(.hud-desk.is-outside)) .hud-caption { right: 206px; max-width: calc(100% - 300px); }
+  /* 窗口矮了远近滑杆会往里靠，宽一点的手机上字幕给它再让一点 */
+  @media (min-width: 801px) { .hud.metro-stage.is-touch:has(.metro-event:not([hidden])):not(:has(.hud-desk.is-outside)) .hud-caption { max-width: calc(100% - 326px); } }
+}

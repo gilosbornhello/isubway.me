@@ -13,6 +13,8 @@ const FIT_FROM = 0.5
 /** 取景变了，镜头滑过去的快慢，每秒 */
 const EASE = 4
 const OVERLAYS = '.zoom-strip, .zoom-card, .zoom-tool, .zoom-credit, .hud-desk.is-outside, .metro-limit'
+/** 手机上漫游页角上的两颗钮：标签要躲开，但它们会收起，取景不跟着变 */
+const CORNERS = '.atlas:not(.is-lines) :is(.atlas-exit, .atlas-metro)'
 
 type Whole = Required<ZoomScene['whole']>
 export interface ScreenGuard {
@@ -25,18 +27,20 @@ export interface ScreenGuard {
 
 /** root 里找得到全部按钮；points 是要看全的线网 */
 export function createGuard(root: HTMLElement, view: HTMLElement, points: () => readonly Flat[]): ScreenGuard {
-  let blocked: readonly ScreenBox[] = [], measuredMs = -Infinity, fitted = '', goal: Whole | null = null, whole: Whole | null = null
+  let blocked: readonly ScreenBox[] = [], framing: readonly ScreenBox[] = [], measuredMs = -Infinity, fitted = '', goal: Whole | null = null, whole: Whole | null = null
 
   function measure(): void {
     const frame = view.getBoundingClientRect()
-    blocked = [...root.querySelectorAll(OVERLAYS)].flatMap((node): ScreenBox[] => {
+    const boxesOf = (selector: string) => [...root.querySelectorAll(selector)].flatMap((node): ScreenBox[] => {
       const { left, top, right, bottom, width } = node.getBoundingClientRect()
-      return width > 0 && bottom > frame.top && top < frame.bottom ? [{ left: left - frame.left, top: top - frame.top, right: right - frame.left, bottom: bottom - frame.top }] : []
+      return width > 0 && bottom > frame.top && top < frame.bottom && right > frame.left && left < frame.right ? [{ left: left - frame.left, top: top - frame.top, right: right - frame.left, bottom: bottom - frame.top }] : []
     })
+    framing = boxesOf(OVERLAYS)
+    blocked = [...framing, ...boxesOf(CORNERS)]
   }
   function fit(): void {
     const { clientWidth: width, clientHeight: height } = view, down = (px: number) => Math.floor(px / GRID_PX) * GRID_PX, up = (px: number) => Math.ceil(px / GRID_PX) * GRID_PX
-    const boxes = blocked.map(({ left, top, right, bottom }) => ({ left: down(left), top: down(top), right: up(right), bottom: up(bottom) })), key = JSON.stringify([width, height, boxes])
+    const boxes = framing.map(({ left, top, right, bottom }) => ({ left: down(left), top: down(top), right: up(right), bottom: up(bottom) })), key = JSON.stringify([width, height, boxes])
     if (key === fitted || width === 0 || height === 0) return
     fitted = key
     goal = { scale: 1, ...fitWhole(points(), width, height, boxes) }

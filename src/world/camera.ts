@@ -43,6 +43,12 @@ export function swayOf({ frontM, speedMs, curvature }: SwayMoment, amount: numbe
   const wave = (longM: number, shortM: number, at: number): number => 0.7 * Math.sin(frontM / longM + at) + 0.3 * Math.sin(frontM / shortM + 2 * at)
   return { lateralM: SWAY.lateralM * size * wave(4.7, 1.9, 1.3), heightM: SWAY.heightM * size * wave(3.1, 1.7, 4.1), rollRad: SWAY.rollRad * size * wave(5.9, 2.3, 2.6) }
 }
+/** 错车：对方车头到了，气流把车身轻轻推开，车尾过去时吸回来一下。只看位置，暂停就停住。amount 是设置里的 0 至 1 */
+export function gustOf({ side, sinceM, lengthM, closingMs }: { readonly side: -1 | 1; readonly sinceM: number; readonly lengthM: number; readonly closingMs: number }, amount: number): Sway {
+  const bump = (m: number): number => Math.exp(-m * m / 72), push = -side * (bump(sinceM - 4) - 0.7 * bump(sinceM - lengthM)) * amount * Math.min(1, closingMs / 40)
+  return { lateralM: GUST.lateralM * push, heightM: 0, rollRad: GUST.rollRad * push }
+}
+const GUST = { lateralM: 0.012, rollRad: 0.3 * DEG } as const
 /** 全网的轨道没有超高资料，过弯时车身往弯里倾一点，推定。三站的超高在线路包里，不用这一份 */
 export const leanOf = (speedMs: number, curvature: number): number => 2.5 * DEG * Math.tanh(speedMs * speedMs * curvature / 9.81 * 8)
 

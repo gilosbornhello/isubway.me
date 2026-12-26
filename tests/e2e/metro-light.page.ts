@@ -1,3 +1,4 @@
+import { Mesh, Object3D, Vector3, type BufferAttribute, type BufferGeometry, type Camera } from 'three'
 import network from '../../data/shanghai/network.json'
 import city from '../../data/shanghai/city.json'
 import corridor from '../../data/shanghai/corridor.json'
@@ -52,6 +53,7 @@ export async function open(width: number, height: number, quality: QualityChoice
 }
 export const setQuality = (quality: QualityChoice): void => current().setQuality(quality)
 export const setSteady = (isSteady: boolean): void => current().setSteady(isSteady)
+export const setWeather = (kind: 'clear' | 'cloudy' | 'rain', isNight: boolean): void => current().setWeather(kind, isNight)
 export const size = (): readonly [number, number] => [current().canvas.width, current().canvas.height]
 /** 显卡收走画面再换新 */
 export const renew = (): void => current().renew()
@@ -77,6 +79,25 @@ function draw({ route: id, station, byM, atM, distanceM, turnRad = 0, riseRad = 
   // 街分几帧摆；人在地下时街不更新，永远不算摆完，所以有个上限
   for (let i = 0; i < 90 && !own.outdoors.city.streets()?.isSettled; i++) paint()
   paint()
+}
+/** 四盏灯在画面里的位置，0 至 1，左上为原点：前两盏是车头白灯，后两盏是车尾红灯。取自正在画的那块光斑自己的顶点和镜头 */
+let lampsAt: readonly (readonly [x: number, y: number])[] = [], areLampsOff = false
+Object3D.prototype.onBeforeRender = function (this: Object3D, _renderer: unknown, _scene: unknown, camera: Camera) {
+  if (this.name !== 'lamp-halos' || !(this instanceof Mesh)) return
+  const { geometry } = this as Mesh<BufferGeometry>, at = geometry.getAttribute('position') as BufferAttribute
+  lampsAt = [0, 4, 8, 12].map((i) => { const { x, y } = new Vector3().fromBufferAttribute(at, i).applyMatrix4(this.matrixWorld).project(camera); return [(x + 1) / 2, (1 - y) / 2] as const })
+  geometry.setDrawRange(0, areLampsOff ? 0 : 24)
+}
+export interface LampSeen { readonly x: number; readonly y: number; /** 以灯为中心的小方块里有几个白、几个红的像素 */ readonly white: number; readonly red: number }
+const LAMP_HALF_PX = 7
+/** 每盏灯只量自己那一小块。isLit 为假时不画光斑，别的都不变，用来看这一小块的光是不是真从灯来 */
+export function lamps(shot: LightShot, isLit: boolean): LampSeen[] {
+  areLampsOff = !isLit
+  draw(shot) // 第一遍只是让开关生效、记下位置
+  const { canvas: { width, height } } = current(), size = LAMP_HALF_PX * 2 + 1
+  const seen = measure(shot, lampsAt.map(([x, y]) => ({ x: x - LAMP_HALF_PX / width, y: y - LAMP_HALF_PX / height, w: size / width, h: size / height })))
+  areLampsOff = false
+  return seen.map(({ white, red }, i) => ({ x: lampsAt[i]?.[0] ?? NaN, y: lampsAt[i]?.[1] ?? NaN, white: Math.round(white * size * size), red: Math.round(red * size * size) }))
 }
 export function shoot(shot: LightShot): string {
   draw(shot)

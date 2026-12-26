@@ -1,0 +1,2377 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。写公开的，条目里有文字说明，公开二手，不是运营方确认；写推定的，由站台图或站台形式推；how 为 map 的在公开地图上量过；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-1-stations": {
+      "title": "长春轨道交通1号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96202497",
+      "date": "2026-12-23",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2-stations": {
+      "title": "长春轨道交通2号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96164903",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3-stations": {
+      "title": "长春轨道交通3号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96164939",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4-stations": {
+      "title": "长春轨道交通4号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96164920",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5-stations": {
+      "title": "长春轨道交通5号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96203112",
+      "date": "2026-12-23",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6-stations": {
+      "title": "长春轨道交通6号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96164965",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-7-stations": {
+      "title": "长春轨道交通7号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96164970",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8-stations": {
+      "title": "长春轨道交通8号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96164928",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-stations": {
+      "title": "中文维基百科：长春地铁各车站条目，一站一页",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/wiki/Category:%E9%95%BF%E6%98%A5%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E8%BD%A6%E7%AB%99",
+      "date": "每条的 page 里有修订号",
+      "accessed": "2026-12-25",
+      "scope": "车站条目里的站台图、站台说明、英文站名和开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "1": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/north-ring-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/qingfeng-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/yikuang-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/changchun-railway-station-north"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/changchun-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/shengli-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/renmin-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/jiefang-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/northeast-normal-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/gongnong-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/fanrong-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/weixing-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/municipal-government"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/huaqing-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-north-ring-road-to-hongzuizi",
+          "1-hongzuizi-to-north-ring-road"
+        ],
+        "stations": [
+          "1/hongzuizi"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/automobile-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/jieda-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/xihu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/shuangfeng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/changchun-west-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/xinglongpu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/west-ring-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/heping-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/wanfu-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/jingyang-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/jiefang-overpass"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/jianshe-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/wenhua-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/jiefang-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/pingyang-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/nanguan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/jilin-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/dongsheng-dajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/east-ring-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/changqing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/dongfang-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/haerbin-dajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/doujiagou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/yingjun-dajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/yingkai-dajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/linxi-dajie"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写两座岛式站台，预留的一侧用假墙封着，现在当侧式用。2 号线停中间两股，站台在右",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94588184",
+        "routes": [
+          "2-automobile-park-to-wukaihe-dajie",
+          "2-wukaihe-dajie-to-automobile-park"
+        ],
+        "stations": [
+          "2/wukaihe-dajie"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写两座岛式站台，3 号线在内侧两股，站台在右",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95542075",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/puppet-regime-palace-museum"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/dong-guang-chang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "现在的站是地下新站，一座岛式站台。站表里画了删除线的侧式站台是拆掉的地面老站。地图上两股道只隔约 4 米，中间放不下岛式站台，股道位置可能不准",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/changchun-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "现在的站是地下新站，一座岛式站台。站表里画了删除线的侧式站台是拆掉的地面老站。地图上两股道只隔约 4 米，中间放不下岛式站台，股道位置可能不准",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93653483",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/furong-qiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/xian-bridge"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/nanchang-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/chaoyang-bridge"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/jiefang-overpass"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/huxi-bridge"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/kuanping-bridge"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/fusong-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/mengjiatun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/huguang-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/diantai-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/qianjinxi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/qianjin-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/weiming-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/weiguang-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/weixing-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/yatai-overpass"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/yitong-river"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/vocational-institute-of-technology"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/jilin-tv-and-radio-center"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/conference-and-exhibition-centre"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/shiji-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/jinxin-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/boshuo-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/jinhe-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/agricultural-expo-garden"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/jingyuetan-natural-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/zishan-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/baoxiang-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/ski-resort"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-puppet-regime-palace-museum-to-changchun-movie-wonderland",
+          "3-changchun-movie-wonderland-to-puppet-regime-palace-museum"
+        ],
+        "stations": [
+          "3/changchun-movie-wonderland"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/changchun-railway-station-north"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/beiyatai-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目的站台图把 4 号线画在外侧两股，站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95542075",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/puppet-regime-palace-museum"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/dongdaqiao-bridge"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/dongxin-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/jilin-avenue"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/gongping-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/haikou-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/pudong-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/weihai-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/beihai-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/vocational-institute-of-technology"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/shirong-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/south-ring-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/yisheng-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/tiangong-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/fuzhi-avenue"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/tianqing-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/tianpu-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/qianshilipu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-changchun-railway-station-north-to-tianxin-road",
+          "4-tianxin-road-to-changchun-railway-station-north"
+        ],
+        "stations": [
+          "4/tianxin-road"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写平时只用北侧站台，往西开，岛式站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94987364",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie"
+        ],
+        "stations": [
+          "5/dongdaqiao-bridge"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "zh-stations",
+        "note": "两说：车站条目写站前折返，平时只用北侧站台，照它到站该开右；地图的线路关系把到站的车画在另一股，照它开左。公开地图上没有查到能接过去的渡线，停车股道换不了，没有定论",
+        "routes": [
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/dongdaqiao-bridge"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/shengfuer-zhongxin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/dajing-lu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/renmin-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/tongzhi-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/wenhua-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/hongqi-jie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "叠落侧式，车站条目的站台图把这一层的站台画在左边。只有这一个依据",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95587688",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie"
+        ],
+        "stations": [
+          "5/changying-jiuzhi-bowuguan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "叠落侧式，车站条目的站台图把这一层的站台画在右边。只有这一个依据",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95587688",
+        "routes": [
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/changying-jiuzhi-bowuguan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/nanhu-guangchang-jida-nanhu-xiaoqu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/shengwei-dangxiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/diantai-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/guigu-guangchang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/weishan-lu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/anxin-lu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/yueda-lu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/shunda-lu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/shiwei-dangxiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-dongdaqiao-bridge-to-zhuoyue-dajie",
+          "5-zhuoyue-dajie-to-dongdaqiao-bridge"
+        ],
+        "stations": [
+          "5/zhuoyue-dajie"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/shuangfeng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/changchun-west-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/tengyue-jie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/zhinong-dajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/feiyue-guangchang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/ouya-maichang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/guanggu-dajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/guigu-guangchang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/baihuayuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/shifayuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/lanraohu-gongyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/guidao-jituan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/xinming-jie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/huaqing-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/nanxi-shidi-gongyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/fuzhi-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/wujiadian"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/yatai-zuqiu-jidi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/yinghua-jie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/juye-dajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/shengbowuyuan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-shuangfeng-to-changchun-movie-wonderland",
+          "6-changchun-movie-wonderland-to-shuangfeng"
+        ],
+        "stations": [
+          "6/changchun-movie-wonderland"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/east-ring-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/lingdong-lu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/zhongdongdashichang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/huizhan-dajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/saide-guangchang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/weihai-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/dongling-nanjie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/shengshuiwuju"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/gongnong-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/nanhu-gongyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/nanhu-guangchang-jida-nanhu-xiaoqu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/huinan-jie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/mengjiatun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/diyi-qiche-zhizaochang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/feiyue-guangchang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/xingshun-lu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/xingan-lu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/xihu-dalu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-east-ring-road-to-automobile-park",
+          "7-automobile-park-to-east-ring-road"
+        ],
+        "stations": [
+          "7/automobile-park"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-north-ring-road-to-guangtong-road",
+          "8-guangtong-road-to-north-ring-road"
+        ],
+        "stations": [
+          "8/north-ring-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-north-ring-road-to-guangtong-road",
+          "8-guangtong-road-to-north-ring-road"
+        ],
+        "stations": [
+          "8/no-123-middle-school"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-north-ring-road-to-guangtong-road",
+          "8-guangtong-road-to-north-ring-road"
+        ],
+        "stations": [
+          "8/xiaonan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-north-ring-road-to-guangtong-road",
+          "8-guangtong-road-to-north-ring-road"
+        ],
+        "stations": [
+          "8/xiaochengzi-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-north-ring-road-to-guangtong-road",
+          "8-guangtong-road-to-north-ring-road"
+        ],
+        "stations": [
+          "8/north-lake-bridge"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-north-ring-road-to-guangtong-road",
+          "8-guangtong-road-to-north-ring-road"
+        ],
+        "stations": [
+          "8/north-lake-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-north-ring-road-to-guangtong-road",
+          "8-guangtong-road-to-north-ring-road"
+        ],
+        "stations": [
+          "8/hean-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-north-ring-road-to-guangtong-road",
+          "8-guangtong-road-to-north-ring-road"
+        ],
+        "stations": [
+          "8/guangji-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-north-ring-road-to-guangtong-road",
+          "8-guangtong-road-to-north-ring-road"
+        ],
+        "stations": [
+          "8/daxuecheng-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-north-ring-road-to-guangtong-road",
+          "8-guangtong-road-to-north-ring-road"
+        ],
+        "stations": [
+          "8/institute-of-geography"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-north-ring-road-to-guangtong-road",
+          "8-guangtong-road-to-north-ring-road"
+        ],
+        "stations": [
+          "8/olympic-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-north-ring-road-to-guangtong-road",
+          "8-guangtong-road-to-north-ring-road"
+        ],
+        "stations": [
+          "8/guangtong-road"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

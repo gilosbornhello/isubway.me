@@ -1,0 +1,156 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "各线工作日的行车间隔，秒。hours 是早高峰起止、晚高峰起止；other 只算 20:00 到 24:00。都营四条线由东京都交通局公开的班次文件逐趟数出来。东京地铁九条线官网不让程序读，没有时刻表：早高峰由国土交通省公布的最挤一段、最挤一小时的列车数算出来，写到全线，只写最挤的那个方向，别的方向、别的段可能更稀；平峰多是二手资料。null 是没查到。两个数的，前一个是从 between 前一站往后一站，后一个反过来。",
+  "sources": {
+    "toei-gtfs": {
+      "title": "都営地下鉄 GTFS（Toei-Train-GTFS）",
+      "publisher": "東京都交通局・公共交通オープンデータ協議会",
+      "url": "https://api-public.odpt.org/api/v4/files/Toei/data/Toei-Train-GTFS.zip",
+      "date": "20261208 版，2026-11-21 至 2027-12-31 有效",
+      "accessed": "2026-12-25",
+      "scope": "工作日每趟车在每座站的到发时刻，只取算出来的间隔和首末班车",
+      "licence": "CC BY 4.0，署名東京都交通局・公共交通オープンデータ協議会。原文件没有放进仓库",
+      "level": "public",
+      "reuse": "open"
+    },
+    "mlit-2025": {
+      "title": "令和 7（2025）年度 都市鉄道の混雑率，資料 3-2 地下鉄・公営",
+      "publisher": "国土交通省",
+      "url": "https://www.mlit.go.jp/report/press/content/002015142.pdf",
+      "date": "2025 年度",
+      "accessed": "2026-12-25",
+      "scope": "各线最挤一段、最挤一小时的编组和列车数",
+      "licence": "国土交通省网站利用规约，可引用并写明出处",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "impress-2026": {
+      "title": "東京メトロ、銀座線・丸ノ内線を大増発 計 212 本",
+      "publisher": "Impress Watch",
+      "url": "https://www.watch.impress.co.jp/docs/news/2131246.html",
+      "date": "2026-08-06",
+      "accessed": "2026-12-25",
+      "scope": "2026-09-19 改点后银座线、丸之内线的列车数和间隔",
+      "licence": "网页没有写可以转载，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "railf-2026": {
+      "title": "東京メトロ，3 月 13 日に日比谷線，東西線，千代田線，有楽町線，副都心線でダイヤ改正を実施",
+      "publisher": "鉄道ファン",
+      "url": "https://railf.jp/news/2026/12/11/192000.html",
+      "date": "2026-12-11",
+      "accessed": "2026-12-25",
+      "scope": "东西线 18 点门前仲町往西船桥的列车数，现在 20 列。由搜索服务转述",
+      "licence": "网页没有写可以转载，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "wiki-marunouchi": {
+      "title": "東京メトロ丸ノ内線（第 112277993 版）",
+      "publisher": "日文维基百科",
+      "url": "https://ja.wikipedia.org/wiki/東京メトロ丸ノ内線",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "平日各时段的间隔、白天的运行图样",
+      "licence": "CC BY-SA 4.0，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "wiki-hibiya": {
+      "title": "東京メトロ日比谷線（第 112284044 版）",
+      "publisher": "日文维基百科",
+      "url": "https://ja.wikipedia.org/wiki/東京メトロ日比谷線",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "平日各时段的间隔、白天的运行图样",
+      "licence": "CC BY-SA 4.0，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "wiki-tozai": {
+      "title": "東京メトロ東西線（第 112219687 版）",
+      "publisher": "日文维基百科",
+      "url": "https://ja.wikipedia.org/wiki/東京メトロ東西線",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "平日各时段的间隔、白天的运行图样",
+      "licence": "CC BY-SA 4.0，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "wiki-chiyoda": {
+      "title": "東京メトロ千代田線（第 112224456 版）",
+      "publisher": "日文维基百科",
+      "url": "https://ja.wikipedia.org/wiki/東京メトロ千代田線",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "平日各时段的间隔、白天的运行图样",
+      "licence": "CC BY-SA 4.0，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "wiki-yurakucho": {
+      "title": "東京メトロ有楽町線（第 112172237 版）",
+      "publisher": "日文维基百科",
+      "url": "https://ja.wikipedia.org/wiki/東京メトロ有楽町線",
+      "date": "2026-12-16",
+      "accessed": "2026-12-25",
+      "scope": "平日各时段的间隔、白天的运行图样",
+      "licence": "CC BY-SA 4.0，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "wiki-hanzomon": {
+      "title": "東京メトロ半蔵門線（第 111703701 版）",
+      "publisher": "日文维基百科",
+      "url": "https://ja.wikipedia.org/wiki/東京メトロ半蔵門線",
+      "date": "2026-11-09",
+      "accessed": "2026-12-25",
+      "scope": "平日各时段的间隔、白天的运行图样",
+      "licence": "CC BY-SA 4.0，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "wiki-namboku": {
+      "title": "東京メトロ南北線（第 111866216 版）",
+      "publisher": "日文维基百科",
+      "url": "https://ja.wikipedia.org/wiki/東京メトロ南北線",
+      "date": "2026-11-22",
+      "accessed": "2026-12-25",
+      "scope": "平日各时段的间隔、白天的运行图样",
+      "licence": "CC BY-SA 4.0，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "wiki-fukutoshin": {
+      "title": "東京メトロ副都心線（第 111784628 版）",
+      "publisher": "日文维基百科",
+      "url": "https://ja.wikipedia.org/wiki/東京メトロ副都心線",
+      "date": "2026-11-15",
+      "accessed": "2026-12-25",
+      "scope": "平日各时段的间隔、白天的运行图样",
+      "licence": "CC BY-SA 4.0，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    }
+  },
+  "unknown": {},
+  "lines": {
+    "mita": {"hours":[7,9.5,17,20],"level":"derived","kind":"average","source":"toei-gtfs","date":"2026-11-21 至 2027-12-31 有效的班次（20261208 版），平日","trains":[{"from":"meguro","to":"nishi-takashimadaira","first":"05:12","last":"23:55"},{"from":"nishi-takashimadaira","to":"meguro","first":"05:10","last":"23:45"}],"zones":[{"between":["meguro","shirokane-takanawa"],"am":[340,325],"flat":[545,565],"pm":545,"other":[580,550]},{"between":["shirokane-takanawa","motohasunuma"],"am":[255,225],"flat":[335,350],"pm":295,"other":[400,445]},{"between":["motohasunuma","takashimadaira"],"am":[290,220],"flat":[320,350],"pm":[305,300],"other":[380,470]},{"between":["takashimadaira","nishi-takashimadaira"],"am":[350,265],"flat":[360,365],"pm":325,"other":[385,480]}],"note":"目黑到白金高轮和南北线共用，这里只算三田线的车"},
+    "ginza": {"hours":[7,9.5,17,20],"level":"secondary","kind":"average","source":"impress-2026","date":"2026-09-19 起的平日时刻表","zones":[{"between":["shibuya","asakusa"],"am":[129,133],"flat":180,"pm":138,"other":null}],"note":"早高峰按 8 点台往浅草 28 列、往涩谷 27 列算，晚高峰按 17 点台两边各 26 列算，平峰是 10 点到 15 点台写明的 3 分。国土交通省 2025 年度赤坂见附往溜池山王 26 列，差不到一成"},
+    "marunouchi": {"hours":[7,9.5,17,20],"level":"secondary","kind":"average","source":"impress-2026","date":"2026-09-19 起的平日时刻表；早高峰是 2025 年度的列车数","zones":[{"between":["ogikubo","nakano-sakaue"],"am":null,"flat":327,"pm":null,"other":null},{"between":["nakano-sakaue","ikebukuro"],"am":[124,129],"flat":240,"pm":120,"other":null}],"note":"早高峰由国土交通省的列车数算：四谷往赤坂见附 29 列、新大塚往茗荷谷，一小时 28 列。平峰池袋到中野坂上写明 4 分，每小时有 4 列开进方南町支线，剩下 11 列算到荻洼。晚高峰百科写约 2 分"},
+    "marunouchi-branch": {"hours":[7,9.5,17,20],"level":"secondary","kind":"average","source":"wiki-marunouchi","date":"生效日期未知，查阅日 2026-12-25，平日","zones":[{"between":["honancho","nakano-sakaue"],"am":300,"flat":514,"pm":300,"other":null}],"note":"早晚高峰百科写约 5 分，白天每小时 7 列，含直通本线的 4 列"},
+    "hibiya": {"hours":[7,9.5,17,20],"level":"secondary","kind":"average","source":"mlit-2025","date":"生效日期未知，查阅日 2026-12-25；早高峰是 2025 年度的列车数，平日","zones":[{"between":["naka-meguro","kita-senju"],"am":[120,133],"flat":300,"pm":120,"other":null}],"note":"早高峰由国土交通省的列车数算：三之轮往入谷，一小时 27 列。往北千住和晚高峰百科写约 2 分，白天 5 分"},
+    "tozai": {"hours":[7,9.5,17,20],"level":"secondary","kind":"average","source":"mlit-2025","date":"生效日期未知，查阅日 2026-12-25；早高峰是 2025 年度的列车数，平日","zones":[{"between":["nakano","nishi-funabashi"],"am":[157,133],"flat":300,"pm":[180,null],"other":null}],"services":{"rapid":{"hours":[7,9.5,17,20],"zones":[{"between":["nakano","nishi-funabashi"],"am":null,"flat":900,"pm":null,"other":null}],"note":"快速白天每小时 4 列，东阳町往西只停浦安。早晚的没有查到"}},"note":"早高峰由国土交通省的列车数算：木场往门前仲町 27 列、高田马场往早稻田，一小时 23 列。两个方向各在最挤的一段量，写到了全线。平峰每小时各站停车 8 列、快速 4 列。晚高峰按 18 点台门前仲町往西船桥 20 列算"},
+    "chiyoda": {"hours":[7,9.5,17,20],"level":"secondary","kind":"average","source":"mlit-2025","date":"生效日期未知，查阅日 2026-12-25；早高峰是 2025 年度的列车数，平日","zones":[{"between":["yoyogi-uehara","ayase"],"am":[null,124],"flat":300,"pm":null,"other":null},{"between":["ayase","kita-ayase"],"am":null,"flat":null,"pm":null,"other":null}],"note":"早高峰由国土交通省的列车数算：町屋往西日暮里，一小时 29 列。白天每小时 12 列。早晚高峰百科只写约 2 到 4 分，没有采用。绫濑到北绫濑的车有的不接本线，没有查到"},
+    "yurakucho": {"hours":[7,9.5,17,20],"level":"secondary","kind":"average","source":"mlit-2025","date":"生效日期未知，查阅日 2026-12-25；早高峰是 2025 年度的列车数，平日","zones":[{"between":["wakoshi","kotake-mukaihara"],"am":null,"flat":600,"pm":null,"other":null},{"between":["kotake-mukaihara","ikebukuro"],"am":[157,null],"flat":360,"pm":null,"other":null},{"between":["ikebukuro","shin-kiba"],"am":[157,null],"flat":300,"pm":null,"other":null}],"note":"早高峰由国土交通省的列车数算：东池袋往护国寺，一小时 23 列。白天按百科的运行图样数，每小时和光市 6 列、小竹向原往东 10 列、池袋往东 12 列。和光市到小竹向原和副都心线共用，这里只算有乐町线的车"},
+    "hanzomon": {"hours":[7,9.5,17,20],"level":"secondary","kind":"average","source":"mlit-2025","date":"生效日期未知，查阅日 2026-12-25；早高峰是 2025 年度的列车数，平日","zones":[{"between":["shibuya","oshiage"],"am":[133,null],"flat":300,"pm":null,"other":null}],"note":"早高峰由国土交通省的列车数算：涩谷往表参道，一小时 27 列。白天每小时 12 列。早高峰反方向百科写 2 到 3 分、晚高峰写 3 到 4 分，没有采用"},
+    "namboku": {"hours":[7,9.5,17,20],"level":"secondary","kind":"average","source":"mlit-2025","date":"生效日期未知，查阅日 2026-12-25；早高峰是 2025 年度的列车数，平日","zones":[{"between":["meguro","shirokane-takanawa"],"am":null,"flat":600,"pm":null,"other":null},{"between":["shirokane-takanawa","akabane-iwabuchi"],"am":[null,189],"flat":360,"pm":null,"other":null}],"note":"早高峰由国土交通省的列车数算：驹込往本驹込，一小时 19 列。白天每小时 10 列，其中 6 列过白金高轮到目黑。目黑到白金高轮和三田线共用，这里只算南北线的车。晚上 19 点台前半小时往赤羽岩渊 6 列"},
+    "fukutoshin": {"hours":[7,9.5,17,20],"level":"secondary","kind":"average","source":"mlit-2025","date":"生效日期未知，查阅日 2026-12-25；早高峰是 2025 年度的列车数，平日","zones":[{"between":["wakoshi","kotake-mukaihara"],"am":null,"flat":450,"pm":null,"other":null},{"between":["kotake-mukaihara","ikebukuro"],"am":[200,null],"flat":300,"pm":null,"other":null},{"between":["ikebukuro","shibuya"],"am":[200,null],"flat":257,"pm":null,"other":null}],"services":{"express":{"hours":[7,9.5,17,20],"zones":[{"between":["wakoshi","kotake-mukaihara"],"am":null,"flat":null,"pm":null,"other":null},{"between":["kotake-mukaihara","shibuya"],"am":null,"flat":900,"pm":null,"other":null}],"note":"急行白天每小时 4 列；和光市那一段每小时 2 列，超过 15 分钟，只有二手资料，没有写。早晚的没有查到"}},"note":"早高峰由国土交通省的列车数算：要町往池袋，一小时 18 列。白天按百科的运行图样数，每小时和光市 8 列、小竹向原往池袋 12 列、池袋往涩谷 14 列，含急行 4 列。和光市到小竹向原和有乐町线共用，这里只算副都心线的车"},
+    "asakusa": {"hours":[7,9.5,17,20],"level":"derived","kind":"average","source":"toei-gtfs","date":"2026-11-21 至 2027-12-31 有效的班次（20261208 版），平日","trains":[{"from":"nishi-magome","to":"oshiage","first":"05:00","last":"23:49"},{"from":"oshiage","to":"nishi-magome","first":"05:00","last":"24:22"}],"zones":[{"between":["nishi-magome","sengakuji"],"am":[310,330],"flat":[500,465],"pm":[310,345],"other":[450,405]},{"between":["sengakuji","oshiage"],"am":180,"flat":[275,295],"pm":230,"other":[345,365]}],"note":"含机场快车。快车单独几分钟一趟没有分出来"},
+    "shinjuku": {"hours":[7,9.5,17,20],"level":"derived","kind":"average","source":"toei-gtfs","date":"2026-11-21 至 2027-12-31 有效的班次（20261208 版），平日","trains":[{"from":"shinjuku","to":"motoyawata","first":"05:00","last":"24:10"},{"from":"motoyawata","to":"shinjuku","first":"05:00","last":"24:09"}],"zones":[{"between":["shinjuku","motoyawata"],"am":[270,260],"flat":[340,345],"pm":[285,305],"other":[440,535]}],"note":"含急行。急行单独几分钟一趟没有分出来"},
+    "oedo": {"hours":[7,9.5,17,20],"level":"derived","kind":"average","source":"toei-gtfs","date":"2026-11-21 至 2027-12-31 有效的班次（20261208 版），平日","trains":[{"from":"tochomae","to":"hikarigaoka","first":"05:08","last":"24:25"},{"from":"hikarigaoka","to":"tochomae","first":"05:00","last":"24:17"}],"zones":[{"between":["tochomae","kiyosumi-shirakawa"],"am":[275,260],"flat":350,"pm":[285,295],"other":[380,410]},{"between":["kiyosumi-shirakawa","hikarigaoka"],"am":[225,230],"flat":[345,330],"pm":[290,300],"other":[380,365]}],"note":"一头是环，都厅前停两次，两次分开数"}
+  }
+}

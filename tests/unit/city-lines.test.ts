@@ -10,9 +10,10 @@ import { createNetworkLines, LINE_COLOURS, stationSpots } from '../../src/world/
 import { createCityUniforms } from '../../src/world/city-material.ts'
 import { createSpots } from '../../src/world/city-spots.ts'
 import { WHOLE } from '../../src/world/city-view.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 const network = JSON.parse(readFileSync(new URL('../../data/shanghai/network.json', import.meta.url), 'utf8')) as ShanghaiNetwork
-const routes = createShanghaiRoutes(network), heights = createTrackHeights(network)
+const routes = createShanghaiRoutes(network), heights = createTrackHeights(network, readRise('shanghai'))
 
 test('每条线都有自己的颜色，互相分得开，不照抄资料里的运营色', () => {
   const colours = network.lines.map(({ id }) => LINE_COLOURS[id] ?? assert.fail(`${id} 没有颜色`))

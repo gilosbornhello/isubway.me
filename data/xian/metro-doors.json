@@ -1,0 +1,4450 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。写公开的，条目里有文字说明，公开二手，不是运营方确认；写推定的，由站台图或站台形式推；how 为 map 的在公开地图上量过；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8-stations": {
+      "title": "西安地铁8号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95337619",
+      "date": "2026-10-30",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-10-stations": {
+      "title": "西安地铁10号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92514026",
+      "date": "2026-05-03",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-stations": {
+      "title": "中文维基百科：西安地铁各车站条目，一站一页",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/wiki/Category:%E8%A5%BF%E5%AE%89%E5%9C%B0%E9%93%81%E8%BD%A6%E7%AB%99",
+      "date": "每条的 page 里有修订号",
+      "accessed": "2026-12-25",
+      "scope": "车站条目里的站台图、站台说明、英文站名和开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "1": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514032",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/xianyang-west-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514034",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/baoquan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514050",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/west-zhonghua-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514049",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/angu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514047",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/chenyangzhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514045",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/baimahe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514043",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/shaanxi-university-of-chinese-medicine"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513986",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/fenghe-forest-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92758593",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/beihuai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92758719",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/shanglin-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514038",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/fengdongzimaoyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513757",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/houweizhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513758",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/sanqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513759",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/zaohe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513760",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/zaoyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513761",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/hancheng-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95432513",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/kaiyuanmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513748",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/laodonglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513744",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/yuxiangmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513742",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/sajinqiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92758911",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/beidajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92758967",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/wulukou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92759002",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/chaoyangmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513754",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/kangfu-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92759072",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/tonghuamen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93734273",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/wanshou-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92659495",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/changlepo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513769",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/chanhe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513765",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/banpo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92759269",
+        "routes": [
+          "1-xianyang-west-railway-station-to-fangzhicheng",
+          "1-fangzhicheng-to-xianyang-west-railway-station"
+        ],
+        "stations": [
+          "1/fangzhicheng"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514053",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/caotan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514052",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/honghui-hospital-north-district"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/xian-north-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513706",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/beiyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513708",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/fengcheng-10th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513712",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/administration-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513713",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/fengcheng-5th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92790446",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/youth-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513718",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/daming-palace-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513720",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/longshouyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513722",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/anyuanmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92758911",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/beidajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92637921",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/zhonglou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513726",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/yongningmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246830",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/nanshaomen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513730",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/tiyuchang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513696",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/xiaozhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94083898",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/balicun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513736",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/dianshita"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513783",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/sanyao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513786",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/fengqiyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93251251",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/hangtiancheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92759374",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/weiqu-south"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92759346",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/hejiaying"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明右侧开门，正文也写侧式。地图把站台面画在两股道中间，只有这一份不同",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92759323",
+        "routes": [
+          "2-caotan-to-changninggong",
+          "2-changninggong-to-caotan"
+        ],
+        "stations": [
+          "2/changninggong"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94994150",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/yuhuazhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513807",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/zhangba-north-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513809",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/yanpingmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513812",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/keji-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95439098",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/south-taibai-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513816",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/jixiangcun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513696",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/xiaozhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94890405",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/great-wild-goose-pagoda"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513819",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/beichitou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246844",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/qinglong-temple"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513822",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/yanxingmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513823",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/xianning-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513824",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/changle-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92759072",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/tonghuamen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513825",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/hujiamiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513827",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/shijiajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513829",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/xinjiamiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513831",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/guangtaimen"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513804",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/taohuatan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513832",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/chanbazhongxin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513843",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-yuhuazhai-to-xianghuwan",
+          "3-baoshuiqu-to-yuhuazhai",
+          "3-xianghuwan-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/xianghuwan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513833",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-baoshuiqu-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/wuzhuang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513838",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-baoshuiqu-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/guojigangwuqu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513842",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-baoshuiqu-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/shuangzhai"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513802",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-baoshuiqu-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/xinzhu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513800",
+        "routes": [
+          "3-yuhuazhai-to-baoshuiqu",
+          "3-baoshuiqu-to-yuhuazhai"
+        ],
+        "stations": [
+          "3/baoshuiqu"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513997",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/xian-north-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94054499",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/yuanding-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/fengcheng-12th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/fengcheng-9th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513849",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/wenjing-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513712",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/administration-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/xian-hospital-of-traditional-chinese-medicine"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513852",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/changqing-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513855",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/baihuacun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513856",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/yujiazhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/daming-palace-north"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/daming-palace"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513863",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/hanyuan-hall"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513998",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/xian-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92758967",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/wulukou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513939",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/dachaishi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513868",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/hepingmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246838",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/xauat-lijiacun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513864",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/xian-university-of-science-and-technology"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94890405",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/great-wild-goose-pagoda"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/tang-paradise"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95066187",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/qujiang-lake-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513873",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/jinhutuo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513875",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/hangtian-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/feitian-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513877",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/changan-east-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513882",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/shenzhou-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/hangtian-east-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513880",
+        "routes": [
+          "4-xian-north-railway-station-to-hangtianxincheng",
+          "4-hangtianxincheng-to-xian-north-railway-station"
+        ],
+        "stations": [
+          "4/hangtianxincheng"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246751",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang"
+        ],
+        "stations": [
+          "5/chuangxingang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246760",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang"
+        ],
+        "stations": [
+          "5/chuangxingang-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246733",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang"
+        ],
+        "stations": [
+          "5/aoxiangxiaozhen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246725",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang"
+        ],
+        "stations": [
+          "5/diaotai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96196522",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang"
+        ],
+        "stations": [
+          "5/fengxi-culture-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246706",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang"
+        ],
+        "stations": [
+          "5/dongmafang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246768",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang"
+        ],
+        "stations": [
+          "5/gaoqiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246773",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang"
+        ],
+        "stations": [
+          "5/wenjiaoyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246784",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang"
+        ],
+        "stations": [
+          "5/happy-valley"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246672",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang"
+        ],
+        "stations": [
+          "5/haojing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246670",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang"
+        ],
+        "stations": [
+          "5/south-fuxing-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246794",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang"
+        ],
+        "stations": [
+          "5/doumen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246651",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang"
+        ],
+        "stations": [
+          "5/wangsi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95225803",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/epang-palace-south"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246803",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/shiqiaolijiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246626",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/xiyaotou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246619",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/south-hancheng-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246810",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/jinguangmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246591",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/fengqing-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246817",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/northwestern-polytechnical-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246820",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/bianjiacun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246824",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/provincial-hospital-huangyancun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246830",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/nanshaomen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246506",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/wenyi-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246838",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/xauat-lijiacun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246840",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/taiyi-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246842",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/yanxiang-road-north"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246844",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/qinglong-temple"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246847",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/xaut-qujiang-campus"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246861",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/huangqutou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246866",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/matengkong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246869",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/yuedengge"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246355",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/yanming-lake"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写双岛式，5 号线用里面两股，外面两股留给 21 号线，站台在外侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94219339",
+        "routes": [
+          "5-chuangxingang-to-xian-east-railway-station",
+          "5-epang-palace-south-to-xian-east-railway-station",
+          "5-xian-east-railway-station-to-chuangxingang",
+          "5-xian-east-railway-station-to-epang-palace-south"
+        ],
+        "stations": [
+          "5/xian-east-railway-station"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514244",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/xian-south-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513975",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/xdu-south-campus-weilaizhitong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513968",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/xian-international-medical-center-hospital"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513969",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/rencun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513971",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/guodu-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513972",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/xibu-avenue-xitai-road-junction"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513976",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/zaozitai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513977",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/zhangba-6th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94994135",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/zhangba-4th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513980",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/zhangba-1st-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "按车站条目的站台图里站台和车行方向的位置推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513981",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/provincial-gymnasium"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95928187",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/mutasi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513985",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/ganjiazhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513812",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/keji-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246817",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-xian-south-railway-station-to-northwestern-polytechnical-university",
+          "6-fangzhicheng-to-xian-south-railway-station",
+          "6-northwestern-polytechnical-university-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/northwestern-polytechnical-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514022",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/datangxishi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514094",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/andingmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514093",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/qiaozikou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514010",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/guangjijie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92637921",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/zhonglou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513939",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/dachaishi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514092",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/changlemen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514091",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/jiaotong-university-xingqing-palace"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513823",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/xianning-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514089",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/south-gongyuan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514087",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/south-wanshou-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514084",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/weixingcekongzhongxin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514011",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/tianjiawan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514082",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/mujiangwang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514081",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/fang-6th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514079",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/fang-2nd-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92759269",
+        "routes": [
+          "6-xian-south-railway-station-to-fangzhicheng",
+          "6-fangzhicheng-to-xian-south-railway-station"
+        ],
+        "stations": [
+          "6/fangzhicheng"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/shanmenkou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/anhuamen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/dongyi-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/dianshita"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/datang-everbright-city"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/qujiang-lake-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/hanyao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/xinkaimen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/miaojiazhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/botanical-garden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246866",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/matengkong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/east-dengjiapo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/west-dengjiapo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/south-wanshou-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/hansenzhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/wanshou-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "按车站条目的站台图里站台和车行方向的位置推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95391739",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/xingfulindai-north"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/mijiaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/guangtaimen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/beichen-east-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/jingshangcun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/yujiazhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/xian-no-3-hospital"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/youth-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/bachengmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/dafengge"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/hongmiaopo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/jingyaomen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/guanghuamen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/baijiakou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/kaiyuanmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/tumen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/jinguangmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/yanpingmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/keji-2nd-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95928188",
+        "routes": [
+          "8-outer",
+          "8-inner"
+        ],
+        "stations": [
+          "8/mutasi-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513981",
+        "routes": [
+          "8-outer"
+        ],
+        "stations": [
+          "8/provincial-gymnasium"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "按车站条目的站台图里站台和车行方向的位置推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513981",
+        "routes": [
+          "8-inner"
+        ],
+        "stations": [
+          "8/provincial-gymnasium"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92759269",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/fangzhicheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514095",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/xiangwang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514097",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/baliu-2nd-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514098",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/tianwang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514099",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/hongqing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514100",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/zixia-3rd-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514096",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/fenghuangchi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514103",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/yingwusi-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514105",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/zhiyangguangchang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514107",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/xpu-xust-lingtong-campus"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514109",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/xihuayuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513943",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/huaqing-pool"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514111",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/dongsancha"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514112",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/yinqiao-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95205397",
+        "routes": [
+          "9-fangzhicheng-to-qinling-west",
+          "9-qinling-west-to-fangzhicheng"
+        ],
+        "stations": [
+          "9/qinling-west"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-10-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/jingshangcun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/maoerzhong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/tuanjiecun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/hongqichang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93719741",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/xian-technological-university-wude-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/jingjiabu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/weiyang-lake"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/xibu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/shuiliu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-10-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/jingweibandao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/yangguanzhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94149011",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/junzhuang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-10-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang"
+        ],
+        "stations": [
+          "10/chonghuang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/chonghuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-10-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang"
+        ],
+        "stations": [
+          "10/yuchu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/yuchu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/luyuan-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/xingwang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-jingshangcun-to-zhaohuiguangchang",
+          "10-zhaohuiguangchang-to-jingshangcun"
+        ],
+        "stations": [
+          "10/zhaohuiguangchang"
+        ]
+      }
+    ],
+    "14": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95946499",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/airport-west-t1-t2-t3"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95946514",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/airport-t5"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513895",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/konggangxincheng"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514113",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/yishuzhongxin"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95686442",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/baiqizhai"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513893",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/changling"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514114",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/qinhanxincheng"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514115",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/qingong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514116",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/weihenan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513997",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/xian-north-railway-station"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514117",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/wenjingshan-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93719741",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/xian-technological-university-wude-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514118",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/beichen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95439149",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/olympic-sports-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513842",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/shuangzhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514119",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/xinsi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514121",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/gangwu-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514123",
+        "routes": [
+          "14-airport-west-t1-t2-t3-to-heshao",
+          "14-heshao-to-airport-west-t1-t2-t3"
+        ],
+        "stations": [
+          "14/heshao"
+        ]
+      }
+    ],
+    "15": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96095050",
+        "routes": [
+          "15-xiliu-to-dongzhaoyu",
+          "15-dongzhaoyu-to-xiliu"
+        ],
+        "stations": [
+          "15/xiliu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514312",
+        "routes": [
+          "15-xiliu-to-dongzhaoyu",
+          "15-dongzhaoyu-to-xiliu"
+        ],
+        "stations": [
+          "15/fujunmiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514307",
+        "routes": [
+          "15-xiliu-to-dongzhaoyu",
+          "15-dongzhaoyu-to-xiliu"
+        ],
+        "stations": [
+          "15/zhucun-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94994166",
+        "routes": [
+          "15-xiliu-to-dongzhaoyu",
+          "15-dongzhaoyu-to-xiliu"
+        ],
+        "stations": [
+          "15/zhucun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513971",
+        "routes": [
+          "15-xiliu-to-dongzhaoyu",
+          "15-dongzhaoyu-to-xiliu"
+        ],
+        "stations": [
+          "15/guodu-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514304",
+        "routes": [
+          "15-xiliu-to-dongzhaoyu",
+          "15-dongzhaoyu-to-xiliu"
+        ],
+        "stations": [
+          "15/guodu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514302",
+        "routes": [
+          "15-xiliu-to-dongzhaoyu",
+          "15-dongzhaoyu-to-xiliu"
+        ],
+        "stations": [
+          "15/yinghua-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514316",
+        "routes": [
+          "15-xiliu-to-dongzhaoyu",
+          "15-dongzhaoyu-to-xiliu"
+        ],
+        "stations": [
+          "15/xian-university-of-posts-and-telecommunications"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514299",
+        "routes": [
+          "15-xiliu-to-dongzhaoyu",
+          "15-dongzhaoyu-to-xiliu"
+        ],
+        "stations": [
+          "15/changan-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93251251",
+        "routes": [
+          "15-xiliu-to-dongzhaoyu",
+          "15-dongzhaoyu-to-xiliu"
+        ],
+        "stations": [
+          "15/hangtiancheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514295",
+        "routes": [
+          "15-xiliu-to-dongzhaoyu",
+          "15-dongzhaoyu-to-xiliu"
+        ],
+        "stations": [
+          "15/huangzipo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513877",
+        "routes": [
+          "15-xiliu-to-dongzhaoyu",
+          "15-dongzhaoyu-to-xiliu"
+        ],
+        "stations": [
+          "15/changan-east-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514294",
+        "routes": [
+          "15-xiliu-to-dongzhaoyu",
+          "15-dongzhaoyu-to-xiliu"
+        ],
+        "stations": [
+          "15/dongzhaoyu"
+        ]
+      }
+    ],
+    "16": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514125",
+        "routes": [
+          "16-qinchuangyuanzhongxin-to-shijingli",
+          "16-shijingli-to-qinchuangyuanzhongxin"
+        ],
+        "stations": [
+          "16/qinchuangyuanzhongxin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514126",
+        "routes": [
+          "16-qinchuangyuanzhongxin-to-shijingli",
+          "16-shijingli-to-qinchuangyuanzhongxin"
+        ],
+        "stations": [
+          "16/xixiandasha"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92758719",
+        "routes": [
+          "16-qinchuangyuanzhongxin-to-shijingli",
+          "16-shijingli-to-qinchuangyuanzhongxin"
+        ],
+        "stations": [
+          "16/shanglin-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514127",
+        "routes": [
+          "16-qinchuangyuanzhongxin-to-shijingli",
+          "16-shijingli-to-qinchuangyuanzhongxin"
+        ],
+        "stations": [
+          "16/north-fuxing-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514128",
+        "routes": [
+          "16-qinchuangyuanzhongxin-to-shijingli",
+          "16-shijingli-to-qinchuangyuanzhongxin"
+        ],
+        "stations": [
+          "16/xian-international-football-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514129",
+        "routes": [
+          "16-qinchuangyuanzhongxin-to-shijingli",
+          "16-shijingli-to-qinchuangyuanzhongxin"
+        ],
+        "stations": [
+          "16/xiliuying"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514130",
+        "routes": [
+          "16-qinchuangyuanzhongxin-to-shijingli",
+          "16-shijingli-to-qinchuangyuanzhongxin"
+        ],
+        "stations": [
+          "16/fengdongchengshiguangchang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93246784",
+        "routes": [
+          "16-qinchuangyuanzhongxin-to-shijingli",
+          "16-shijingli-to-qinchuangyuanzhongxin"
+        ],
+        "stations": [
+          "16/happy-valley"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图旁边写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92514131",
+        "routes": [
+          "16-qinchuangyuanzhongxin-to-shijingli",
+          "16-shijingli-to-qinchuangyuanzhongxin"
+        ],
+        "stations": [
+          "16/shijingli"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

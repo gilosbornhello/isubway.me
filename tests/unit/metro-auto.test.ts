@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { AUTO_OFF, aimOf, autoAsk, stepAuto, switchOn, type AutoLimit, type AutoPlan, type AutoState } from '../../src/core/metro-auto.ts'
+import { AUTO_OFF, aimOf, autoAsk, stepAuto, switchOn, type AutoLevel, type AutoLimit, type AutoPlan, type AutoState } from '../../src/core/metro-auto.ts'
 import { createMetroSim, type MetroRules } from '../../src/core/metro.ts'
-import { AUTO_PLAY, lineCabOf, trainsOf, type WayId } from '../../src/line/metro-cabs.ts'
+import { AUTO_PLAY, autoLevelOf, trainsOf } from '../../src/line/metro-cabs.ts'
 import { sidesOf, type DoorSide } from '../../src/line/metro-doors.ts'
 import { planTrip, type TripPlan } from '../../src/line/metro-drive.ts'
 import { rulesOf, servicesOf } from '../../src/line/metro-fleet.ts'
@@ -15,7 +15,7 @@ const network = JSON.parse(readFileSync(new URL('../../data/shanghai/network.jso
 const lineIds = new Set(network.lines.map(({ id }) => id)), routes = createShanghaiRoutes(network), drivable = network.routes.filter(({ line }) => lineIds.has(line))
 
 interface Trip { readonly hash: string; readonly opened: readonly number[]; readonly asks: readonly string[]; readonly worstM: number; readonly seconds: number; readonly topKmh: number; readonly worstStep: number; readonly worstDrive: number; readonly brakeMs2: number }
-interface Given { readonly level: WayId; readonly rules: MetroRules; readonly sides?: readonly (DoorSide | null)[]; readonly limits?: readonly AutoLimit[]; readonly lengthM?: number }
+interface Given { readonly level: AutoLevel; readonly rules: MetroRules; readonly sides?: readonly (DoorSide | null)[]; readonly limits?: readonly AutoLimit[]; readonly lengthM?: number }
 /** 玩家看到要他做什么，隔 waitTicks 步就做 */
 function rideAll({ stopsM }: Pick<TripPlan, 'stopsM'>, { level, rules, sides, limits, lengthM }: Given, waitTicks = 40): Trip {
   const sim = createMetroSim(stopsM, rules, undefined, sides), plan: AutoPlan = { level, rules, play: AUTO_PLAY, stops: stopsM.length, ...(limits && { limits, lengthM: lengthM ?? 0 }) }
@@ -45,7 +45,7 @@ function rideAll({ stopsM }: Pick<TripPlan, 'stopsM'>, { level, rules, sides, li
 
 test('44 条交路照平时的方式开完，含可换的车和 16 号线的快慢车；停得准，不拒绝开门，不过站', (t) => {
   for (const { id, line } of drivable) for (const { fleet } of trainsOf(id)) for (const service of servicesOf(id).length ? servicesOf(id) : [null]) {
-    const plan = planTrip(routes.route(id), undefined, undefined, service?.stops), rules = rulesOf(fleet), level = lineCabOf(line).way.value
+    const plan = planTrip(routes.route(id), undefined, undefined, service?.stops), rules = rulesOf(fleet), level = autoLevelOf(line)
     const trip = rideAll(plan, { level, rules, sides: sidesOf(id, plan.stations, service?.id) }), name = `${id} ${fleet.id} ${service?.id ?? ''}`
     assert.deepEqual(trip.opened, plan.stations.slice(1).map((_, i) => i + 1), name)
     assert.ok(trip.worstM <= 0.5, `${name} 差 ${trip.worstM}`)

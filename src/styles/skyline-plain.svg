@@ -1,0 +1,131 @@
+<!-- 没有自己横幅的城市用的首页横幅，不画任何一座城的地标。全部由基本形状手画，天际线和列车都是示意，不照任何照片、标志或涂装 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" preserveAspectRatio="xMaxYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9d8ec"/>
+      <stop offset="0.6" stop-color="#d9eff2"/>
+      <stop offset="1" stop-color="#fdeccb"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9dcdc"/>
+      <stop offset="1" stop-color="#5fa9b2"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7db1bd"/>
+      <stop offset="0.45" stop-color="#5b95a4"/>
+      <stop offset="1" stop-color="#437c8c"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a6d74"/>
+      <stop offset="0.22" stop-color="#37474d"/>
+      <stop offset="1" stop-color="#222e32"/>
+    </linearGradient>
+    <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3efe4"/>
+      <stop offset="1" stop-color="#bdbfb6"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop offset="0" stop-color="#fff9e2"/>
+      <stop offset="0.3" stop-color="#fff1c4" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#fff1c4" stop-opacity="0"/>
+    </radialGradient>
+    <g id="window">
+      <rect width="25" height="21" rx="3" fill="#152024"/>
+      <rect x="1.5" y="1.5" width="22" height="18" rx="2" fill="#ffe3a3"/>
+      <path d="M1.5 12L13 1.5H20L1.5 18Z" fill="#fff6da" opacity="0.7"/>
+    </g>
+    <g id="door">
+      <rect width="24" height="45" rx="2" fill="#2a383d" stroke="#6f858c" stroke-width="1"/>
+      <path d="M12 0V45" stroke="#10181b" stroke-width="1.5"/>
+      <rect x="3" y="5" width="7" height="20" rx="1.5" fill="#cfe9ec"/>
+      <rect x="14" y="5" width="7" height="20" rx="1.5" fill="#cfe9ec"/>
+    </g>
+    <g id="wheels">
+      <rect x="0" y="0" width="46" height="7" rx="2" fill="#11191c"/>
+      <circle cx="11" cy="8" r="6" fill="#0c1214"/><circle cx="35" cy="8" r="6" fill="#0c1214"/>
+      <circle cx="11" cy="8" r="2.4" fill="#8b9a9e"/><circle cx="35" cy="8" r="2.4" fill="#8b9a9e"/>
+    </g>
+    <g id="car">
+      <rect x="26" y="-6" width="52" height="8" rx="3" fill="#6b7c82"/>
+      <rect x="116" y="-6" width="52" height="8" rx="3" fill="#6b7c82"/>
+      <rect x="0" y="0" width="194" height="60" rx="6" fill="url(#body)"/>
+      <use href="#door" x="14" y="9"/><use href="#door" x="85" y="9"/><use href="#door" x="156" y="9"/>
+      <use href="#window" x="49" y="13"/><use href="#window" x="120" y="13"/>
+      <rect x="0" y="41" width="194" height="4" fill="#45b7a4"/>
+      <use href="#wheels" x="18" y="60"/><use href="#wheels" x="130" y="60"/>
+    </g>
+    <g id="pier">
+      <path d="M-30 0H30L16 16H-16Z" fill="#a9aca4"/>
+      <rect x="-14" y="14" width="28" height="60" fill="#b9bbb2"/>
+      <rect x="6" y="14" width="8" height="60" fill="#989c95"/>
+    </g>
+    <g id="mast">
+      <rect x="-2" y="-104" width="4" height="104" fill="#84979c"/>
+      <path d="M0 -96L-34 -88M0 -82L-34 -88" stroke="#84979c" stroke-width="2.5"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="400" fill="url(#sky)"/>
+  <circle cx="820" cy="190" r="170" fill="url(#sun)"/>
+  <g fill="#ffffff">
+    <path d="M596 74c4-15 26-19 35-7 10-9 29-3 30 9 15-2 24 5 24 13H574c-2-9 8-17 22-15Z" opacity="0.85"/>
+    <path d="M1392 58c5-17 29-21 39-8 11-10 32-3 33 10 17-2 27 6 27 15H1368c-3-11 8-19 24-17Z" opacity="0.8"/>
+  </g>
+
+  <!-- 最远一层，几乎化在天光里 -->
+  <path d="M0 256V226H34V212H70V230H112V204H140V222H188V236H236V214H262V200H288V224H340V232H392V208H424V226H470V216H506V234H560V204H590V218H628V196H660V222H700V206H734V228H780V190H806V212H846V200H880V256Z" fill="#c3dfe2"/>
+  <path d="M860 256V196H888V180H918V208H950V256ZM1120 256V170H1150V186H1184V160H1210V256ZM1480 256V178H1512V198H1546V170H1576V206H1600V256Z" fill="#b2d3d9"/>
+
+  <!-- 近一点的楼 -->
+  <g>
+    <path d="M960 256V204H996V256ZM1052 256V198H1084V256ZM1126 256V190H1166V256ZM1216 256V206H1246V256ZM1452 256V200H1492V256ZM1540 256V194H1584V256Z" fill="#6ea5b1"/>
+    <path d="M968 212H988M968 222H988M968 232H988M1060 206H1078M1060 216H1078M1060 226H1078M1134 200H1158M1134 211H1158M1134 222H1158M1460 210H1484M1460 221H1484M1548 204H1576M1548 215H1576M1548 226H1576" stroke="#d6ecee" stroke-width="3" opacity="0.75"/>
+  </g>
+  <path d="M640 256Q700 240 780 248T940 244T1120 248T1320 243T1600 247V262H640Z" fill="#6fa38c"/>
+
+  <!-- 平地 -->
+  <rect y="254" width="1600" height="100" fill="#8dbb9f"/>
+
+  <!-- 近岸绿树 -->
+  <path d="M0 400V342Q30 322 62 338Q92 318 128 336Q166 320 196 338Q236 322 270 340Q310 324 348 338Q392 320 430 340Q470 326 510 338Q552 322 592 340Q636 324 680 338Q730 322 776 340Q830 324 880 338Q940 322 1000 340Q1060 324 1120 338Q1190 322 1250 340Q1320 324 1390 338Q1450 322 1510 338Q1560 326 1600 336V400Z" fill="#4f8f78"/>
+  <path d="M0 400V360Q40 344 84 358Q130 342 180 360Q240 346 300 360Q360 344 420 358Q480 346 540 360Q600 344 660 358Q730 344 800 360Q870 346 940 358Q1010 344 1080 360Q1160 346 1230 358Q1310 344 1380 360Q1450 346 1510 358Q1560 348 1600 356V400Z" fill="#3b7665"/>
+
+  <!-- 高架 -->
+  <g>
+    <use href="#pier" x="90" y="376"/><use href="#pier" x="350" y="376"/><use href="#pier" x="610" y="376"/><use href="#pier" x="870" y="376"/><use href="#pier" x="1130" y="376"/><use href="#pier" x="1390" y="376"/>
+    <use href="#mast" x="672" y="352"/><use href="#mast" x="1565" y="352"/>
+    <path d="M0 264H1600" stroke="#6f868c" stroke-width="1.500"/>
+    <rect y="350" width="1600" height="28" fill="url(#deck)"/>
+    <path d="M0 350H1600" stroke="#ffffff" stroke-width="3"/>
+    <path d="M0 377H1600" stroke="#8f948d" stroke-width="2"/>
+    <path d="M0 363H1600" stroke="#9ea39b" stroke-width="1" stroke-dasharray="1 63"/>
+  </g>
+
+  <!-- 列车，向右开 -->
+  <g>
+    <path d="M1518 322L1600 304V350L1518 338Z" fill="url(#beam)"/>
+    <path d="M1010 274L1022 264L1034 274M1020 274H1024" stroke="#4a5b61" stroke-width="2.500" fill="none"/>
+    <use href="#car" x="700" y="280"/>
+    <use href="#car" x="900" y="280"/>
+    <use href="#car" x="1100" y="280"/>
+    <path d="M894 288V336M1094 288V336M1294 288V336" stroke="#0f1719" stroke-width="7"/>
+    <!-- 头车 -->
+    <rect x="1330" y="274" width="60" height="8" rx="3" fill="#6b7c82"/>
+    <path d="M1306 280H1462Q1492 281 1506 304L1520 328Q1523 340 1510 340H1306Q1300 340 1300 334V286Q1300 280 1306 280Z" fill="url(#body)"/>
+    <use href="#door" x="1314" y="289"/><use href="#door" x="1385" y="289"/>
+    <use href="#window" x="1349" y="293"/>
+    <path d="M1424 293H1444V313H1424Z" fill="#cfe9ec" stroke="#152024" stroke-width="1.500"/>
+    <path d="M1300 321H1498L1509 325H1300Z" fill="#45b7a4"/>
+    <path d="M1458 287Q1486 288 1498 307L1503 315H1458Q1454 315 1454 311V291Q1454 287 1458 287Z" fill="#12191b"/>
+    <path d="M1462 291Q1482 292 1491 306L1495 312H1462Z" fill="#8fc6cf"/>
+    <path d="M1466 312L1478 292Q1485 295 1489 303L1484 312Z" fill="#d9f1f3" opacity="0.8"/>
+    <circle cx="1511" cy="329" r="11" fill="#fff3c4" opacity="0.5"/>
+    <ellipse cx="1511" cy="329" rx="5" ry="4" fill="#fffbe6"/>
+    <rect x="701" y="312" width="4" height="8" rx="1.500" fill="#e2543f"/>
+    <use href="#wheels" x="1318" y="340"/><use href="#wheels" x="1440" y="340"/>
+  </g>
+</svg>

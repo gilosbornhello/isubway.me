@@ -1,0 +1,1106 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，别的车型写在 remark 里，没有另列。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-drl": {
+      "title": "Disneyland Resort line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388451940",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "迪士尼线：轨距、供电、信号、最高速度、长度、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-sil": {
+      "title": "South Island line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1381718176",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "南港岛线：轨距、供电、信号、最高速度、长度、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-mc": {
+      "title": "MTR Metro Cammell EMU (DC)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392687131",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "编组、尺寸、最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-q": {
+      "title": "MTR CRRC Qingdao Sifang EMU",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392989461",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "编组、尺寸、最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-k": {
+      "title": "MTR Rotem EMU",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1387147230",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "编组、尺寸、最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-a": {
+      "title": "MTR Adtranz–CAF EMU",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1364976698",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "编组、尺寸、最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-s": {
+      "title": "MTR CNR Changchun EMU",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1367830640",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "编组、尺寸、最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-r": {
+      "title": "MTR Hyundai Rotem EMU",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388820616",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "编组、尺寸、最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-tml": {
+      "title": "MTR CRRC Changchun EMU",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1377405814",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "编组、尺寸、最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "Q-Train": {},
+    "K-Stock": {},
+    "Adtranz-CAF": {},
+    "M-Train": {},
+    "S-Train": {},
+    "R-Train": {},
+    "TML-C": {}
+  },
+  "fleets": {
+    "twl-q-train": {
+      "line": "twl",
+      "type": {
+        "value": "Q-Train",
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-q",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 184.5,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second",
+        "note": "不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "car-q",
+        "note": "条目写 0.8 到 1.0，取中间"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      }
+    },
+    "ktl-q-train": {
+      "line": "ktl",
+      "remark": "线上还有 1979 年起的 M-Train和 C-Train，正在换下来",
+      "type": {
+        "value": "Q-Train",
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-q",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 184.5,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second",
+        "note": "不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "car-q",
+        "note": "条目写 0.8 到 1.0，取中间"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      }
+    },
+    "isl-q-train": {
+      "line": "isl",
+      "remark": "线上还有 1979 年起的 M-Train，正在换下来",
+      "type": {
+        "value": "Q-Train",
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-q",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 184.5,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second",
+        "note": "不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "car-q",
+        "note": "条目写 0.8 到 1.0，取中间"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "car-q",
+        "hand": "second"
+      }
+    },
+    "tkl-k-stock": {
+      "line": "tkl",
+      "remark": "条目说有的 M-Train 也在这条线上开",
+      "type": {
+        "value": "K-Stock",
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-k",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 183,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.118,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.698,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second",
+        "note": "不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-k",
+        "note": "条目写 0.8 到 1.35，取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      }
+    },
+    "tkb-k-stock": {
+      "line": "tkb",
+      "remark": "条目说有的 M-Train 也在这条线上开",
+      "type": {
+        "value": "K-Stock",
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-k",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 183,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.118,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.698,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second",
+        "note": "不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-k",
+        "note": "条目写 0.8 到 1.35，取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "car-k",
+        "hand": "second"
+      }
+    },
+    "tcl-adtranz-caf": {
+      "line": "tcl",
+      "remark": "线上还有 4 列 K-Stock",
+      "type": {
+        "value": "Adtranz-CAF",
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-a",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 184.2,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.096,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second",
+        "note": "不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 135,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.35,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      }
+    },
+    "ael-adtranz-caf": {
+      "line": "ael",
+      "remark": "第 8 节是行李车；和东涌线同一批车，车门不同",
+      "type": {
+        "value": "Adtranz-CAF",
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-a",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 184.2,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.096,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second",
+        "note": "不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second",
+        "note": "机场快线的车每侧 2 扇"
+      },
+      "topKmh": {
+        "value": 135,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.35,
+        "level": "public",
+        "source": "car-a",
+        "hand": "second"
+      }
+    },
+    "drl-m-train": {
+      "line": "drl",
+      "type": {
+        "value": "M-Train",
+        "level": "public",
+        "source": "car-mc",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mc",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "car-mc",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 90,
+        "level": "inferred",
+        "source": "car-mc",
+        "note": "条目只写每节 22 到 22.85 m，按 4 节相加"
+      },
+      "widthM": {
+        "value": 3.11,
+        "level": "public",
+        "source": "car-mc",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "public",
+        "source": "car-mc",
+        "hand": "second",
+        "note": "不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-mc",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-mc",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-mc",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-mc",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "car-mc",
+        "hand": "second"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-drl",
+        "hand": "second"
+      }
+    },
+    "sil-s-train": {
+      "line": "sil",
+      "type": {
+        "value": "S-Train",
+        "level": "public",
+        "source": "car-s",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-s",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-sil",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 68,
+        "level": "inferred",
+        "source": "car-s",
+        "note": "条目没有写三节车的全长，按每节约 22.7 m 推"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "public",
+        "source": "car-s",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.698,
+        "level": "public",
+        "source": "car-s",
+        "hand": "second",
+        "note": "不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "car-s",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-s",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.35,
+        "level": "public",
+        "source": "car-s",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "car-s",
+        "note": "条目写 0.8 到 1.35，取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "car-s",
+        "hand": "second"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-sil",
+        "hand": "second"
+      }
+    },
+    "eal-r-train": {
+      "line": "eal",
+      "type": {
+        "value": "R-Train",
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-r",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 9,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 218.952,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.22,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 4.18,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second",
+        "note": "不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.35,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      }
+    },
+    "elm-r-train": {
+      "line": "elm",
+      "type": {
+        "value": "R-Train",
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-r",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 9,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 218.952,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.22,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 4.18,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second",
+        "note": "不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.35,
+        "level": "public",
+        "source": "car-r",
+        "hand": "second"
+      }
+    },
+    "tml-tml-c": {
+      "line": "tml",
+      "remark": "线上还有 SP1900（IKK-Train），尺寸和加减速度相同",
+      "type": {
+        "value": "TML-C",
+        "level": "public",
+        "source": "car-tml",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-tml",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-tml",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 195.376,
+        "level": "public",
+        "source": "car-tml",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.1,
+        "level": "public",
+        "source": "car-tml",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.99,
+        "level": "public",
+        "source": "car-tml",
+        "hand": "second",
+        "note": "不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "car-tml",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 130,
+        "level": "public",
+        "source": "car-tml",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-tml",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "car-tml",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.35,
+        "level": "public",
+        "source": "car-tml",
+        "hand": "second"
+      }
+    }
+  },
+  "routes": {
+    "twl-tsuen-wan-to-central": "twl-q-train",
+    "twl-central-to-tsuen-wan": "twl-q-train",
+    "ktl-whampoa-to-tiu-keng-leng": "ktl-q-train",
+    "ktl-tiu-keng-leng-to-whampoa": "ktl-q-train",
+    "ktl-ho-man-tin-to-tiu-keng-leng": "ktl-q-train",
+    "ktl-tiu-keng-leng-to-ho-man-tin": "ktl-q-train",
+    "isl-kennedy-town-to-chai-wan": "isl-q-train",
+    "isl-chai-wan-to-kennedy-town": "isl-q-train",
+    "tkl-north-point-to-po-lam": "tkl-k-stock",
+    "tkl-po-lam-to-north-point": "tkl-k-stock",
+    "tkb-north-point-to-lohas-park": "tkb-k-stock",
+    "tkb-lohas-park-to-north-point": "tkb-k-stock",
+    "tkb-tiu-keng-leng-to-lohas-park": "tkb-k-stock",
+    "tkb-lohas-park-to-tiu-keng-leng": "tkb-k-stock",
+    "tcl-hong-kong-to-tung-chung": "tcl-adtranz-caf",
+    "tcl-tung-chung-to-hong-kong": "tcl-adtranz-caf",
+    "tcl-hong-kong-to-tsing-yi": "tcl-adtranz-caf",
+    "tcl-tsing-yi-to-hong-kong": "tcl-adtranz-caf",
+    "ael-hong-kong-to-asiaworld-expo": "ael-adtranz-caf",
+    "ael-asiaworld-expo-to-hong-kong": "ael-adtranz-caf",
+    "drl-sunny-bay-to-disneyland-resort": "drl-m-train",
+    "drl-disneyland-resort-to-sunny-bay": "drl-m-train",
+    "sil-admiralty-to-south-horizons": "sil-s-train",
+    "sil-south-horizons-to-admiralty": "sil-s-train",
+    "eal-admiralty-to-lo-wu": "eal-r-train",
+    "eal-lo-wu-to-admiralty": "eal-r-train",
+    "eal-admiralty-to-sheung-shui": "eal-r-train",
+    "eal-sheung-shui-to-admiralty": "eal-r-train",
+    "elm-admiralty-to-lok-ma-chau": "elm-r-train",
+    "elm-lok-ma-chau-to-admiralty": "elm-r-train",
+    "tml-wu-kai-sha-to-tuen-mun": "tml-tml-c",
+    "tml-tuen-mun-to-wu-kai-sha": "tml-tml-c"
+  },
+  "services": {}
+}

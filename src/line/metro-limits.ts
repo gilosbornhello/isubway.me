@@ -1,15 +1,18 @@
 import type { SpeedLimit } from '../core/metro-atc.ts'
 import config from '../../data/shanghai/metro-limits.json'
+import { isFormat, perCity } from './city-facts.ts'
 import type { TripPlan } from './metro-drive.ts'
 
 // 全网分段限速：离线推好的，这里只取用和核对。推法见 tools/metro-limits.ts 和 data/shanghai/metro-limits.md。
 
 /** 到哪里为止 m；限速；这一段最小半径，null 是没有弯道限制；公开资料才有的来源编号 */
 export type LimitRow = readonly [toM: number, kmh: number, radiusM: number | null, source?: string]
-export interface RouteLimits { readonly topKmh: number; readonly lengthM: number; readonly rows: readonly LimitRow[] }
+export interface PathLimits { readonly lengthM: number; readonly rows: readonly LimitRow[] }
+/** through 是大站车、直达车自己的中线，里程和限速都另算 */
+export interface RouteLimits extends PathLimits { readonly topKmh: number; readonly through?: PathLimits }
 export interface LimitSource { readonly title: string; readonly publisher: string; readonly url: string; readonly date: string; readonly accessed: string; readonly scope: string }
 export interface LimitPack {
-  readonly schema: 'itrain.shanghai-limits/1'; readonly version: string; readonly note: string
+  readonly schema: 'itrain.shanghai-limits/1' | 'itrain.city-limits/1'; readonly version: string; readonly note: string
   readonly sources: Readonly<Record<string, LimitSource>>
   readonly method: Readonly<Record<string, number | string>>
   /** 推的时候线网包的哈希 */
@@ -21,7 +24,7 @@ export interface CitedLimit { readonly route: string; readonly fromM: number; re
 export interface CitedFile { readonly schema: 'itrain.shanghai-speed-limits/1'; readonly sources: Readonly<Record<string, LimitSource>>; readonly limits: readonly CitedLimit[] }
 
 // JSON 里的元组推不出长度。内容由 limitProblems 逐项核对，见 metro-limits.test.ts
-export const LIMITS = config as unknown as LimitPack
+export const limitPack = perCity('metro-limits', config, (raw) => raw as LimitPack)
 
 /** 逐段盖上去，两头剩下的推定值留着。盖过的段不超过代表列车的车速上限，否则开不到 */
 export function applyCited(rows: readonly LimitRow[], cited: readonly CitedLimit[], topKmh: number): LimitRow[] {
@@ -35,13 +38,12 @@ export function applyCited(rows: readonly LimitRow[], cited: readonly CitedLimit
 }
 
 /** 逐条核对，返回问题。没有问题是空表。routes 是要能开的全部交路和它们的全长 */
-export function limitProblems(pack: LimitPack, routes: readonly { readonly id: string; readonly lengthM: number; readonly topKmh: number }[]): string[] {
+export function limitProblems(pack: LimitPack, routes: readonly { readonly id: string; readonly lengthM: number; readonly topKmh: number; readonly throughM?: number }[]): string[] {
   const problems: string[] = []
-  if (pack.schema !== 'itrain.shanghai-limits/1') return ['格式不对']
-  for (const { id, lengthM, topKmh } of routes) {
-    const own = pack.routes[id]
+  if (!isFormat(pack.schema, 'limits')) return ['格式不对']
+  for (const { id: route, lengthM: mainM, topKmh, throughM } of routes) for (const [id, lengthM, own] of [[route, mainM, pack.routes[route]], ...(throughM === undefined ? [] : [[`${route} 大站车`, throughM, pack.routes[route]?.through] as const])] as const) {
     if (!own || own.rows.length === 0) { problems.push(`${id} 没有限速`); continue }
-    if (own.topKmh !== topKmh) problems.push(`${id} 的车速上限和配车不同`)
+    if (pack.routes[route]?.topKmh !== topKmh) problems.push(`${id} 的车速上限和配车不同`)
     let fromM = 0
     for (const [toM, kmh, radiusM, source] of own.rows) {
       if (!(toM > fromM)) problems.push(`${id} 在 ${fromM} 处没有往前`)
@@ -58,7 +60,8 @@ export function limitProblems(pack: LimitPack, routes: readonly { readonly id: s
 /** 站停在线路尽头时，车头会冲过去一点，两头接着用最边上的限速 */
 const BEYOND_M = 200
 /** 一趟车用的限速，里程与 TripPlan 相同。环线过了接头接着往上加 */
-export function tripLimits({ rows, lengthM }: RouteLimits, { stopsM }: Pick<TripPlan, 'stopsM'>, loop: boolean): SpeedLimit[] {
+export function tripLimits(limits: RouteLimits, { stopsM, isThrough }: Pick<TripPlan, 'stopsM' | 'isThrough'>, loop: boolean): SpeedLimit[] {
+  const { rows, lengthM } = isThrough && limits.through ? limits.through : limits
   const lap = (from: number): SpeedLimit[] => rows.map(([toM, kmh], i) => ({ fromM: from + (rows[i - 1]?.[0] ?? 0), toM: from + toM, kmh }))
   if (loop) {
     const laps = Math.floor((stopsM.at(-1) ?? 0) / lengthM) + 1
@@ -69,9 +72,13 @@ export function tripLimits({ rows, lengthM }: RouteLimits, { stopsM }: Pick<Trip
 }
 
 export function limitsOf(route: string): RouteLimits {
-  const own = LIMITS.routes[route]
+  const own = limitPack().routes[route]
   if (!own) throw new Error(`${route} 没有限速`)
   return own
 }
+/** 城市包里推定的上限用这个来源编号，不算公开 */
+export const INFERRED_CAP = 'inferred-cap'
+/** 地图轨道上写的上限用这个来源编号。地图是大家画的，也不算公开条目写明 */
+export const MAP_CAP = 'map-cap'
 /** 前方这一段的限速有没有公开资料。没有就是推定 */
-export const isCitedAt = ({ rows, lengthM }: RouteLimits, m: number): boolean => { const local = m - (m > lengthM ? Math.floor(m / lengthM) * lengthM : 0); return rows.find(([toM]) => local < toM)?.[3] !== undefined }
+export const isCitedAt = ({ rows, lengthM }: RouteLimits, m: number): boolean => { const local = m - (m > lengthM ? Math.floor(m / lengthM) * lengthM : 0); const source = rows.find(([toM]) => local < toM)?.[3]; return source !== undefined && source !== INFERRED_CAP && source !== MAP_CAP }

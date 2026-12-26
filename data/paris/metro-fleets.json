@@ -1,0 +1,1534 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，别的车型写在 remark 里，没有另列。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-l1": {
+      "title": "Ligne 1 du métro de Paris",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=240635536",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "1 号线：站序、里程、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-l4": {
+      "title": "Ligne 4 du métro de Paris",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=237918354",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "4 号线：站序、里程、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-l14": {
+      "title": "Ligne 14 du métro de Paris",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=242340993",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "14 号线：站序、里程、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-net": {
+      "title": "Métro de Paris",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=242257254",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "最高速度、供电、轨距、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-mf-01": {
+      "title": "MF 01",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=241684202",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "MF 01 型车：尺寸、编组、速度、加减速。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-mf-19": {
+      "title": "MF 19",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=242608738",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "MF 19 型车：尺寸、编组、速度、加减速。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-mf-67": {
+      "title": "MF 67",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=242576325",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "MF 67 型车：尺寸、编组、速度、加减速。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-mf-77": {
+      "title": "MF 77",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=242646375",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "MF 77 型车：尺寸、编组、速度、加减速。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-mp-05": {
+      "title": "MP 05",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=241674612",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "MP 05 型车：尺寸、编组、速度、加减速。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-mp-14": {
+      "title": "MP 14",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=241773705",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "MP 14 型车：尺寸、编组、速度、加减速。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-mp-89": {
+      "title": "MP 89",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=240880207",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "MP 89 型车：尺寸、编组、速度、加减速。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "mh-mexico": {
+      "title": "Breve información técnica sobre el Metro de la CDMX",
+      "publisher": "Masterhacks Blog（个人整理）",
+      "url": "https://blogs.masterhacks.net/",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "轮距、列车性能，个人整理的二手资料",
+      "licence": "没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "classes": {
+    "MP 05": {},
+    "MF 01": {},
+    "MF 67": {},
+    "MP 89": {},
+    "MF 77": {},
+    "MF 19": {},
+    "MP 14": {}
+  },
+  "fleets": {
+    "l1-mp-05": {
+      "line": "l1",
+      "remark": "胶轮车",
+      "type": {
+        "value": "MP 05",
+        "level": "public",
+        "source": "car-mp-05",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mp-05",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-mp-05",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 90.28,
+        "level": "public",
+        "source": "car-mp-05",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.448,
+        "level": "public",
+        "source": "car-mp-05",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.47,
+        "level": "public",
+        "source": "car-mp-05",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-mp-05",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 1.35,
+        "level": "public",
+        "source": "car-mp-05",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "mh-mexico",
+        "note": "没有查到，照墨西哥城同类胶轮车的数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "wiki-l1",
+        "note": "条目写全自动，没有写等级"
+      }
+    },
+    "l2-mf-01": {
+      "line": "l2",
+      "type": {
+        "value": "MF 01",
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 75.8,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.4,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.444,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目没有写，照 MF 77 推"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second",
+        "note": "0 到 30 km/h"
+      },
+      "fullForceToKmh": {
+        "value": 30,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "条目写 0 到 30 km/h 的加速度"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      }
+    },
+    "l3-mf-67": {
+      "line": "l3",
+      "type": {
+        "value": "MF 67",
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mf-67",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 75.4,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.4,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.35,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 0.81,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目没有写，照 MF 77 推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "没有查到，照 MF 77 的数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      }
+    },
+    "l3bis-mf-67": {
+      "line": "l3bis",
+      "type": {
+        "value": "MF 67",
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mf-67",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "inferred",
+        "source": "car-mf-67",
+        "note": "条目写这种车有三、四、五节的，这条线站台短，按三节推"
+      },
+      "lengthM": {
+        "value": 45.24,
+        "level": "inferred",
+        "source": "car-mf-67",
+        "note": "五节 75.4 m，按三节折算"
+      },
+      "widthM": {
+        "value": 2.4,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.35,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 0.81,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目没有写，照 MF 77 推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "没有查到，照 MF 77 的数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      }
+    },
+    "l4-mp-89": {
+      "line": "l4",
+      "remark": "胶轮车。线上还有 MP 05、MP 14",
+      "type": {
+        "value": "MP 89",
+        "level": "public",
+        "source": "car-mp-89",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mp-89",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-mp-89",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 90.28,
+        "level": "public",
+        "source": "car-mp-89",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.448,
+        "level": "public",
+        "source": "car-mp-89",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.47,
+        "level": "public",
+        "source": "car-mp-89",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-mp-89",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-mp-89",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "mh-mexico",
+        "note": "没有查到，照墨西哥城同类胶轮车的数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "wiki-l4",
+        "note": "条目写全自动，没有写等级"
+      }
+    },
+    "l5-mf-01": {
+      "line": "l5",
+      "type": {
+        "value": "MF 01",
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 75.8,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.4,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.444,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目没有写，照 MF 77 推"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second",
+        "note": "0 到 30 km/h"
+      },
+      "fullForceToKmh": {
+        "value": 30,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "条目写 0 到 30 km/h 的加速度"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      }
+    },
+    "l6-mp-89": {
+      "line": "l6",
+      "remark": "胶轮车",
+      "type": {
+        "value": "MP 89",
+        "level": "public",
+        "source": "car-mp-89",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mp-89",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-mp-89",
+        "hand": "second",
+        "note": "原来六节，给 6 号线改成五节"
+      },
+      "lengthM": {
+        "value": 75,
+        "level": "inferred",
+        "source": "car-mp-89",
+        "note": "条目写约 75 m"
+      },
+      "widthM": {
+        "value": 2.448,
+        "level": "public",
+        "source": "car-mp-89",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.47,
+        "level": "public",
+        "source": "car-mp-89",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-mp-89",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-mp-89",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "mh-mexico",
+        "note": "没有查到，照墨西哥城同类胶轮车的数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      }
+    },
+    "l7-mf-77": {
+      "line": "l7",
+      "type": {
+        "value": "MF 77",
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 77.41,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.46,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.46,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 0.81,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second",
+        "note": "到 38 km/h 的平均值"
+      },
+      "fullForceToKmh": {
+        "value": 38,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目写到 38 km/h 的平均加速度"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      }
+    },
+    "l7bis-mf-19": {
+      "line": "l7bis",
+      "type": {
+        "value": "MF 19",
+        "level": "public",
+        "source": "car-mf-19",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mf-19",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "car-mf-19",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 62,
+        "level": "public",
+        "source": "car-mf-19",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.46,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目没有写，照 MF 77 推"
+      },
+      "heightM": {
+        "value": 3.46,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目没有写，照 MF 77 推"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目没有写，照 MF 77 推"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 0.81,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目没有写，照 MF 77 推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "没有查到，照 MF 77 的数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      }
+    },
+    "l8-mf-77": {
+      "line": "l8",
+      "type": {
+        "value": "MF 77",
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 77.41,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.46,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.46,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 0.81,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second",
+        "note": "到 38 km/h 的平均值"
+      },
+      "fullForceToKmh": {
+        "value": 38,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目写到 38 km/h 的平均加速度"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      }
+    },
+    "l9-mf-01": {
+      "line": "l9",
+      "type": {
+        "value": "MF 01",
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 75.8,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.4,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.444,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目没有写，照 MF 77 推"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second",
+        "note": "0 到 30 km/h"
+      },
+      "fullForceToKmh": {
+        "value": 30,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "条目写 0 到 30 km/h 的加速度"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-mf-01",
+        "hand": "second"
+      }
+    },
+    "l10-mf-67": {
+      "line": "l10",
+      "remark": "线上还有 MF 19，正在换",
+      "type": {
+        "value": "MF 67",
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mf-67",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 75.4,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.4,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.35,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 0.81,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目没有写，照 MF 77 推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "没有查到，照 MF 77 的数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      }
+    },
+    "l11-mp-14": {
+      "line": "l11",
+      "remark": "胶轮车",
+      "type": {
+        "value": "MP 14",
+        "level": "public",
+        "source": "car-mp-14",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mp-14",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-mp-14",
+        "hand": "second",
+        "note": "条目写有五、六、八节的，CC 型五节"
+      },
+      "lengthM": {
+        "value": 75,
+        "level": "inferred",
+        "source": "car-mp-14",
+        "note": "没有查到五节的长度，按站台 75 m 推"
+      },
+      "widthM": {
+        "value": 2.448,
+        "level": "inferred",
+        "source": "car-mp-89",
+        "note": "条目没有写，照 MP 89 推"
+      },
+      "heightM": {
+        "value": 3.47,
+        "level": "inferred",
+        "source": "car-mp-89",
+        "note": "条目没有写，照 MP 89 推"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "car-mp-89",
+        "note": "条目没有写，照 MP 89 推"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "car-mp-89",
+        "note": "条目没有写，照 MP 89 推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "mh-mexico",
+        "note": "没有查到，照墨西哥城同类胶轮车的数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      }
+    },
+    "l12-mf-67": {
+      "line": "l12",
+      "type": {
+        "value": "MF 67",
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mf-67",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 75.4,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.4,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.35,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "car-mf-67",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 0.81,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目没有写，照 MF 77 推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "没有查到，照 MF 77 的数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      }
+    },
+    "l13-mf-77": {
+      "line": "l13",
+      "type": {
+        "value": "MF 77",
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 77.41,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.46,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.46,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 0.81,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second",
+        "note": "到 38 km/h 的平均值"
+      },
+      "fullForceToKmh": {
+        "value": 38,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目写到 38 km/h 的平均加速度"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      }
+    },
+    "l13c-mf-77": {
+      "line": "l13c",
+      "type": {
+        "value": "MF 77",
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 77.41,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.46,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.46,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 0.81,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second",
+        "note": "到 38 km/h 的平均值"
+      },
+      "fullForceToKmh": {
+        "value": 38,
+        "level": "inferred",
+        "source": "car-mf-77",
+        "note": "条目写到 38 km/h 的平均加速度"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-mf-77",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      }
+    },
+    "l14-mp-14": {
+      "line": "l14",
+      "remark": "胶轮车",
+      "type": {
+        "value": "MP 14",
+        "level": "public",
+        "source": "car-mp-14",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-mp-14",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-mp-14",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 120,
+        "level": "public",
+        "source": "car-mp-14",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.448,
+        "level": "inferred",
+        "source": "car-mp-89",
+        "note": "条目没有写，照 MP 89 推"
+      },
+      "heightM": {
+        "value": 3.47,
+        "level": "inferred",
+        "source": "car-mp-89",
+        "note": "条目没有写，照 MP 89 推"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "car-mp-89",
+        "note": "条目没有写，照 MP 89 推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网 70 km/h，只有 14 号线 80 km/h"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "car-mp-89",
+        "note": "条目没有写，照 MP 89 推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "mh-mexico",
+        "note": "没有查到，照墨西哥城同类胶轮车的数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "car-mf-01",
+        "note": "没有查到，照 MF 01 推"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "wiki-l14",
+        "note": "条目写全自动，没有写等级"
+      }
+    }
+  },
+  "routes": {
+    "l1-la-d-fense-to-ch-teau-de-vincennes": "l1-mp-05",
+    "l1-ch-teau-de-vincennes-to-la-d-fense": "l1-mp-05",
+    "l2-porte-dauphine-to-nation": "l2-mf-01",
+    "l2-nation-to-porte-dauphine": "l2-mf-01",
+    "l3-pont-de-levallois-b-con-to-gallieni": "l3-mf-67",
+    "l3-gallieni-to-pont-de-levallois-b-con": "l3-mf-67",
+    "l3bis-porte-des-lilas-to-gambetta": "l3bis-mf-67",
+    "l3bis-gambetta-to-porte-des-lilas": "l3bis-mf-67",
+    "l4-porte-de-clignancourt-to-bagneux-lucie-aubrac": "l4-mp-89",
+    "l4-bagneux-lucie-aubrac-to-porte-de-clignancourt": "l4-mp-89",
+    "l5-bobigny-pablo-picasso-to-place-ditalie": "l5-mf-01",
+    "l5-place-ditalie-to-bobigny-pablo-picasso": "l5-mf-01",
+    "l6-charles-de-gaulle-toile-to-nation": "l6-mp-89",
+    "l6-nation-to-charles-de-gaulle-toile": "l6-mp-89",
+    "l7-la-courneuve-8-mai-1945-to-villejuif-louis-aragon": "l7-mf-77",
+    "l7-villejuif-louis-aragon-to-la-courneuve-8-mai-1945": "l7-mf-77",
+    "l7bis-louis-blanc-to-pr-saint-gervais": "l7bis-mf-19",
+    "l7bis-pr-saint-gervais-to-louis-blanc": "l7bis-mf-19",
+    "l8-balard-to-pointe-du-lac": "l8-mf-77",
+    "l8-pointe-du-lac-to-balard": "l8-mf-77",
+    "l9-pont-de-s-vres-to-mairie-de-montreuil": "l9-mf-01",
+    "l9-mairie-de-montreuil-to-pont-de-s-vres": "l9-mf-01",
+    "l10-boulogne-pont-de-saint-cloud-to-gare-dausterlitz": "l10-mf-67",
+    "l10-gare-dausterlitz-to-boulogne-pont-de-saint-cloud": "l10-mf-67",
+    "l11-ch-telet-to-rosny-bois-perrier": "l11-mp-14",
+    "l11-rosny-bois-perrier-to-ch-telet": "l11-mp-14",
+    "l12-mairie-daubervilliers-to-mairie-dissy": "l12-mf-67",
+    "l12-mairie-dissy-to-mairie-daubervilliers": "l12-mf-67",
+    "l13-saint-denis-universit-to-ch-tillon-montrouge": "l13-mf-77",
+    "l13-ch-tillon-montrouge-to-saint-denis-universit": "l13-mf-77",
+    "l13c-les-courtilles-to-ch-tillon-montrouge": "l13c-mf-77",
+    "l13c-ch-tillon-montrouge-to-les-courtilles": "l13c-mf-77",
+    "l14-saint-denis-pleyel-to-a-roport-dorly": "l14-mp-14",
+    "l14-a-roport-dorly-to-saint-denis-pleyel": "l14-mp-14"
+  },
+  "services": {}
+}

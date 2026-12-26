@@ -65,15 +65,16 @@ async function drive(page: Page, onMoment?: (now: Sign & { kmh: number }) => Pro
   return assert.fail(`一直没有到：${JSON.stringify(await look(page))}`)
 }
 
-const RIDES: readonly (Pick & { readonly name: string; readonly lowKmh: number })[] = [
+const RIDES: readonly (Pick & { readonly name: string; readonly lowKmh: number; /** 最低之外还要经过的限速 */ readonly alsoKmh?: readonly number[] })[] = [
   { name: '1号线', line: '1 号线', route: '富锦路 → 莘庄', from: '人民广场', to: '一大会址·黄陂南路', lowKmh: 50 },
   { name: '3号线', line: '3 号线', route: '江杨北路 → 上海南站', from: '江杨北路', to: '铁力路', lowKmh: 70 },
-  { name: '16号线', line: '16 号线', route: '滴水湖 → 龙阳路', from: '惠南东', to: '惠南', lowKmh: 75 },
+  // 40 是越行站侧线道岔的推定限速：普通车停侧线，从惠南东开出就在里面。后面弯道的 90、75 另外核
+  { name: '16号线', line: '16 号线', route: '滴水湖 → 龙阳路', from: '惠南东', to: '惠南', lowKmh: 40, alsoKmh: [90, 75] },
   { name: '浦江线', line: '浦江线', route: '汇臻路 → 沈杜公路', from: '汇臻路', to: '东城一路', lowKmh: 35 },
 ]
 
 describe('全网按限速开', { concurrency: 1 }, () => {
-  for (const { name, lowKmh, ...trip } of RIDES) {
+  for (const { name, lowKmh, alsoKmh = [], ...trip } of RIDES) {
     test(`${name}：看着限速牌开完一段，不触发防护，到终点有成绩和曲线`, async () => {
       const { context, page, problems } = await openHome(browser, { width: 1440, height: 900 })
       await enterMetro(page)
@@ -85,12 +86,15 @@ describe('全网按限速开', { concurrency: 1 }, () => {
       const start = await sign(page)
       assert.deepEqual([start.level, start.mode], ['推定', '按限速开'])
       let isDropShot = false, isLowShot = false, lowestKmh = Infinity
+      const seenKmh = new Set<number>()
       const said = await drive(page, async ({ limitKmh, next, kmh }) => {
         lowestKmh = Math.min(lowestKmh, limitKmh)
+        seenKmh.add(limitKmh)
         if (!isDropShot && kmh > 25 && /^前方 \d+ m 降到/.test(next)) { isDropShot = true; await shoot(page, `${name}-2-前方降速`) }
         if (!isLowShot && limitKmh === lowKmh) { isLowShot = true; await shoot(page, `${name}-3-低限速段`) }
       })
       assert.equal(lowestKmh, lowKmh)
+      assert.deepEqual(alsoKmh.filter((kmh) => !seenKmh.has(kmh)), [], `经过的限速：${[...seenKmh].join('、')}`)
       assert.ok(isDropShot)
       assert.deepEqual([...said].filter((words) => /正在自动制动|紧急制动/.test(words)), [])
       assert.ok([...said].some((words) => /^前方 .+ 限速 \d+，到之前先减速/.test(words)), [...said].join(' / '))

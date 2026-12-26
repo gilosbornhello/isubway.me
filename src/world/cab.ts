@@ -9,6 +9,13 @@ import type { LampUniforms } from './lights.ts'
 import { createCabMaterials, DIGIT_LABELS, layoutLabels, type CabWindows, type GlowMark, type Glyph, type Glyphs, type KeyMaterial, type Label } from './materials.ts'
 import type { CabCover, CoverMaterials } from './cab-cover.ts'
 import type { ScreenAim } from './cab-screen.ts'
+import { addDeskParts } from './cab-parts-desk.ts'
+import { createGrime } from './cab-parts-glass.ts'
+import { createCabGlow } from './cab-parts-glow.ts'
+import { INK } from './cab-parts-kit.ts'
+import { addRoomParts } from './cab-parts-room.ts'
+import { applySkin } from './cab-parts-skin.ts'
+import { addCabFittings } from './rail-cab.ts'
 import { mix, smooth } from './zoom.ts'
 
 // 驾驶台，见 docs/01 第 6.1 节、docs/02 第 11.4 节。自己设计的早期双针式样，不照任何真车，尺寸全部推定。
@@ -225,6 +232,7 @@ function addConsoleSolids(solids: ReturnType<typeof createSolids>): void {
   solids.add('dark', COLORS.well, slab(roundedRect(0.018, 0.168, 0.0088), 0.003, 0.0006), { x: LEVER_X, y: HANDLE.y, z: 0.0069 })
   // 紧急制动：黄色护圈
   solids.add('plastic', COLORS.ring, new LatheGeometry([new Vector2(0.047, 0), new Vector2(0.047, 0.004), new Vector2(0.044, 0.0065), new Vector2(0.03, 0.0065), new Vector2(0.03, 0)], 48), { x: MUSHROOM.x, y: MUSHROOM.y, z: 0.003, turnX: Math.PI / 2 })
+  addDeskParts(solids, BUTTONS, CAP, LEVER_X)
 }
 
 // ---- 会动的 ----
@@ -241,14 +249,16 @@ function blankOf(glyphs: Glyphs, geometry: BufferGeometry): BufferGeometry {
 }
 const withoutColor = (geometry: BufferGeometry): BufferGeometry => geometry.deleteAttribute('color')
 
-/** 主控手柄：钢杆从槽里伸出来，顶上一根横握把，两头钢箍，正中一道白线对着刻度 */
+/** 主控手柄：钢杆从槽里伸出来，根部套着一节节的橡胶护套，顶上一根横握把，一圈圈防滑纹，两头钢箍，一道白线对着刻度 */
 function createLever(materials: Readonly<Record<SolidKind, Material>>): Group {
   const lever = new Group(), stem = createSolids(), grip = createSolids(), top = HANDLE.armM
-  stem.add('metal', COLORS.steel, new CylinderGeometry(0.0065, 0.008, top, 20), { z: top / 2, turnX: Math.PI / 2 })
+  // 护套和槽下面的杆是一块橡胶；露在外面的一截钢杆跟着握把走，这样不多一次绘制
+  stem.add('rubber', COLORS.rubber, new LatheGeometry([[0.008, 0.02], [0.008, 0.101], ...Array.from({ length: 5 }, (_, i) => [[0.0152 - i * 0.0016, 0.104 + i * 0.0068], [0.0116 - i * 0.001, 0.1078 + i * 0.0068]]).flat(), [0.0066, 0.139]].map(([x = 0, y = 0]) => new Vector2(x, y)), 18), { turnX: Math.PI / 2 })
+  grip.add('metal', COLORS.steel, new CylinderGeometry(0.0062, 0.0066, top - 0.1375, 14, 1, true), { z: (top + 0.1375) / 2, turnX: Math.PI / 2 })
   grip.add('rubber', COLORS.grip, new CapsuleGeometry(0.0145, 0.05, 8, 24), { z: top, turnZ: Math.PI / 2 })
   for (const side of [-1, 1]) {
     grip.add('metal', COLORS.steel, new CylinderGeometry(0.0151, 0.0151, 0.005, 28), { x: side * 0.0245, z: top, turnZ: Math.PI / 2 })
-    for (const at of [0.006, 0.011, 0.016]) grip.add('rubber', COLORS.grip, new CylinderGeometry(0.0154, 0.0154, 0.0026, 28), { x: side * at, z: top, turnZ: Math.PI / 2 })
+    for (const at of [0.0022, 0.0062, 0.0102, 0.0142, 0.0182]) grip.add('rubber', INK.rib, new CylinderGeometry(0.0155, 0.0155, 0.0021, 20), { x: side * at, z: top, turnZ: Math.PI / 2 })
   }
   grip.add('plastic', COLORS.white, roundedBox(0.012, 0.0024, 0.0025, 0.0008), { x: -0.0325, z: top + 0.0135 })
   const held = new Group()
@@ -409,6 +419,8 @@ export interface CabStyle {
   readonly room?: CabRoom
   readonly gauge?: typeof createSpeedGauge
   readonly cover?: (panel: Group, materials: CoverMaterials, glyphs: Glyphs) => CabCover
+  /** 平时没有司机，座椅折在柜体里 */
+  readonly hasFoldedSeat?: boolean
 }
 const DESK_Y = -0.345
 export const SHELL = { wall: 0x6d7674, wallLow: 0x3f484c, ceiling: 0x7b8380, trim: 0x2a3034, floor: 0x1b1e20, accent: 0x1f8f86 } as const
@@ -424,7 +436,7 @@ export function gasket({ left, right, bottom, top, radiusM }: { left: number; ri
   const x = (left + right) / 2, y = (bottom + top) / 2, w = right - left, h = top - bottom
   const shape = roundedRect(w + widthM, h + widthM, radiusM + widthM / 2, x, y)
   shape.holes.push(roundedRect(w - widthM, h - widthM, radiusM - widthM / 2, x, y))
-  return slab(shape, thickM, 0.0055)
+  return slab(shape, thickM, 0.0045) // 斜面不到 5 毫米，走省的那一档，看不出差别
 }
 
 function addShell(solids: ReturnType<typeof createSolids>, room: CabRoom): void {
@@ -459,7 +471,7 @@ function addDesk(solids: ReturnType<typeof createSolids>, room: CabRoom): void {
     // 从上往下看的外形：靠司机的一边往里收成弧
     const outline = new Shape(), outer = isLeft ? from : to, inner = isLeft ? to : from
     outline.moveTo(outer, -back).lineTo(inner, -back).lineTo(inner, 0.6).bezierCurveTo((inner * 2 + outer) / 3, 0.6, (inner + outer * 2) / 3, 0.52, outer, 0.3).lineTo(outer, -back)
-    solids.add('plastic', COLORS.body, new ExtrudeGeometry(outline, { depth: 0.036, bevelThickness: 0.012, bevelSize: 0.012, bevelOffset: -0.012, bevelSegments: 5, curveSegments: 16 }), { y: DESK_Y - 0.048, turnX: -Math.PI / 2 })
+    solids.add('plastic', COLORS.body, new ExtrudeGeometry(outline, { depth: 0.036, bevelThickness: 0.012, bevelSize: 0.012, bevelOffset: -0.012, bevelSegments: 3, curveSegments: 12 }), { y: DESK_Y - 0.048, turnX: -Math.PI / 2 })
     solids.add('plastic', SHELL.wallLow, roundedBox(Math.abs(to - from), 0.98, 0.5, 0.02, 2), { x: (from + to) / 2, y: DESK_Y - 0.53, z: back + 0.25 })
   }
   solids.add('plastic', SHELL.wallLow, roundedBox(1.31, 0.93, 0.05, 0.02, 2), { y: -0.86, z: -0.72 })
@@ -473,6 +485,16 @@ function addVisor(solids: ReturnType<typeof createSolids>): void {
   solids.add('rubber', SHELL.trim, roundedBox(0.98, 0.1, 0.012, 0.005, 2), { x: -0.02, y: y + 0.004, z, turnX: -0.18 })
   solids.add('metal', COLORS.steel, new CylinderGeometry(0.0075, 0.0075, 1.06, 14), { x: -0.02, y: y + 0.058, z: z - 0.008, turnZ: Math.PI / 2 })
   for (const x of [-0.53, 0.49]) solids.add('metal', COLORS.plate, roundedBox(0.03, 0.06, 0.05, 0.008, 2), { x, y: y + 0.07, z: z - 0.01 })
+}
+
+/** 四壁、台翼和各种小件，还没上材质 */
+export function solidsOfRoom(room: CabRoom, { hasFoldedSeat = false }: Pick<CabStyle, 'hasFoldedSeat'> = {}): ReturnType<typeof createSolids> {
+  const solids = createSolids()
+  if (room.build) room.build(solids, room)
+  else addShell(solids, room)
+  addCabFittings(solids, room)
+  addRoomParts(solids, room, { hasFoldedSeat })
+  return solids
 }
 
 // ---- 整个驾驶室 ----
@@ -525,9 +547,10 @@ const DUST_MEAN = 0.31
 /** 驾驶室里的底光：固定的一片冷光、窗外是日光时、在洞里时。日光要压得过隧道灯扫过的那一下 */
 const PLAIN = { key: 1.7, fill: 1.15 } as const, DAY = { key: 3.6, fill: 2.6 } as const, DIM = { key: 0.4, fill: 0.8 } as const
 /** 给了 lamps 就由隧道和车站的灯照亮；不给时是固定的一片冷光，单独看台面用 */
-export function createCab(renderer: WebGLRenderer, words: CabWords, lamps?: LampUniforms, { room = ROOM_A, gauge, cover: createCover }: Omit<CabStyle, 'id'> = {}): Cab {
+export function createCab(renderer: WebGLRenderer, words: CabWords, lamps?: LampUniforms, { room = ROOM_A, gauge, cover: createCover, hasFoldedSeat }: Omit<CabStyle, 'id'> = {}): Cab {
   const glyphs = layoutLabels(cabLabels(words)), materials = createCabMaterials(renderer, glyphs, lamps && { lamps, windows: windowsOf(room) })
-  const scene = new Scene(), camera = new PerspectiveCamera(58, 1, 0.05, 10), panel = createConsole(materials, glyphs, gauge), shell = createSolids()
+  const scene = new Scene(), camera = new PerspectiveCamera(58, 1, 0.05, 10), panel = createConsole(materials, glyphs, gauge)
+  const skin = applySkin(materials.plastic)
   scene.environment = materials.environment
   scene.environmentIntensity = 0.85
   // 有灯照进来时只留一点底光，看得清台面；没有时左前上方一片冷光，顶上一点漫射
@@ -540,12 +563,15 @@ export function createCab(renderer: WebGLRenderer, words: CabWords, lamps?: Lamp
   const cover = createCover?.(panel.object, materials, glyphs)
   /** 盖着的时候台面不能点，倒影里也没有它 */
   let open = 1
-  if (room.build) room.build(shell, room)
-  else addShell(shell, room)
-  scene.add(panel.object, ...shell.build(materials))
+  scene.add(panel.object, ...solidsOfRoom(room, { hasFoldedSeat }).build(materials))
   const dust = pane(materials.dust, room.windshield, room.frontM - 0.02)
   const mirror = pane(materials.reflection, MIRROR, room.frontM - 0.015)
-  scene.add(dust, mirror)
+  const grime = createGrime(room), glow = createCabGlow(room, BUTTONS.map((id) => ({ ...KEY_AREAS[id], widthM: CAP.widthM + 0.0106, heightM: CAP.heightM + 0.0106 })), { x: LEVER_X, y: HANDLE.y, widthM: 0.036, heightM: 0.185 })
+  panel.object.add(glow.desk)
+  scene.add(dust, mirror, grime.mesh, ...glow.room)
+  // 没给灯的时候是单独看台面，不算天黑
+  glow.set(lamps ? 1 : 0)
+  grime.light(lamps ? 0 : 1)
   scene.traverse((item) => { if (item instanceof Mesh && (item as Mesh<BufferGeometry, Material>).material.transparent) item.layers.set(GLASS) })
   for (const light of [key, fill]) light.layers.enable(GLASS)
   let painted = ''
@@ -585,6 +611,8 @@ export function createCab(renderer: WebGLRenderer, words: CabWords, lamps?: Lamp
     setDaylight(sky) {
       key.intensity = mix(DIM.key, DAY.key, sky)
       fill.intensity = mix(DIM.fill, DAY.fill, sky)
+      glow.set(1 - sky)
+      grime.light(sky)
     },
     render(target) {
       target.clearDepth()
@@ -604,6 +632,9 @@ export function createCab(renderer: WebGLRenderer, words: CabWords, lamps?: Lamp
     dispose() {
       cover?.dispose()
       panel.dispose()
+      grime.dispose()
+      skin.dispose()
+      glow.dispose()
       scene.traverse((item) => { if (item instanceof Mesh) (item as Mesh<BufferGeometry>).geometry.dispose() })
       materials.dispose()
     },

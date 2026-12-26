@@ -1,0 +1,46 @@
+{
+ "schema": "itrain.street-style/1",
+ "city": "guangzhou",
+ "status": "ready",
+ "base": "shanghai",
+ "note": "只写骑楼和城中村两类，画在合适的楼里的几成；别的楼、路、街具和招牌照上海。哪些楼是骑楼没有逐栋的资料，按旧城的范围推。",
+ "sources": {
+  "gz-arcade": {
+   "title": "百年骑楼筑老城肌理（广州日报，广州市人民政府门户网站）",
+   "url": "https://www.gz.gov.cn/zlgz/whgz/content/post_8564096.html",
+   "licence": "只取事实",
+   "accessed": "2026-12-26",
+   "level": "public"
+  },
+  "gz-arcade2": {
+   "title": "广州的骑楼建筑（广州市人民政府门户网站）",
+   "url": "https://www.gz.gov.cn/zlgz/whgz/jz/index.html",
+   "licence": "只取事实",
+   "accessed": "2026-12-26",
+   "level": "public"
+  },
+  "project": {
+   "title": "本项目的推定：没有查到逐项的统计，按常见的样子取整，只求看着像",
+   "url": "data/guangzhou/street-style.json",
+   "licence": "本项目自拟",
+   "accessed": "2026-12-26",
+   "level": "inferred"
+  }
+ },
+ "buildings": {
+  "types": [
+   {"id": "arcade", "uses": ["shop", "lane", "house", "other", "slab"], "heightM": [6, 21], "share": 1, "draw": "house", "bayM": 3.8, "storeyM": 3.6, "groundM": 4.2, "wide": 0.52, "sill": 0.24, "tall": 0.56, "recessM": 0.16, "lit": 0.4, "parapetM": 1, "wear": 0.4, "walls": ["#e3d9c0", "#d9cba8", "#e6dfcf", "#cfc6b4", "#d8bfa4", "#c9d0c6"], "trims": ["#f1ece0", "#b9a98d", "#8d8474"], "roofs": ["#aaa69c", "#9d9a92", "#b5b0a4"], "tops": ["flat"], "shops": false, "kit": ["arcade", "crest"], "roofKit": [], "level": "inferred", "source": "gz-arcade", "note": "骑楼：楼上挑在人行道上面，廊子深两到三米，底层开店、楼上住人，都出自市政府的介绍；层高、开间、颜色和占几成是推的", "within": [[-20300, -12900, 1500], [-18600, -13400, 1300], [-19500, -11700, 900], [-21400, -13000, 900]], "atStreet": true},
+   {"id": "village", "uses": ["lane", "house"], "heightM": [8, 24], "share": 0.45, "draw": "house", "bayM": 2.9, "storeyM": 3, "groundM": 3.4, "wide": 0.5, "sill": 0.3, "tall": 0.46, "recessM": 0.12, "lit": 0.45, "parapetM": 1, "wear": 0.5, "walls": ["#d9d4c6", "#cfc6b8", "#d8c3b4", "#c7cbc4", "#e2dccd", "#bfb4a6"], "trims": ["#b9b2a4", "#8f8a80"], "roofs": ["#aaa69c", "#9d9a92", "#b5b0a4"], "tops": ["flat"], "shops": true, "kit": ["grille", "cooler"], "roofKit": ["shed", "tank"], "level": "inferred", "source": "project", "note": "城中村的自建楼：方盒子、贴条形面砖，窗上装防盗网。广州没有查到比例，和颜色一起是推的", "planM2": [45, 200]}
+  ],
+  "wallKits": {
+   "arcade": {"pieces": [{"on": "0", "leastM": 3, "y": [0, 0.05], "w": [1, -0.1], "h": [0, 3.5], "d": 0.06, "seenM": 420, "color": "#4b4740"}, {"on": "0", "every": 3.8, "kind": "glass", "leastM": 3, "y": [0, 0.15], "w": [0.62, 0], "h": [0, 2.5], "d": 0.1, "seenM": 200, "color": "#9aa39c"}, {"on": "0", "every": 3.8, "kind": "sign", "leastM": 3, "y": [0, 2.75], "w": [0.72, 0], "h": [0, 0.62], "d": 0.16, "seenM": 260, "color": "sign"}, {"on": "0", "every": 3.8, "leastM": 3, "x": [-0.5, 0.3], "y": [0, 0], "w": [0, 0.52], "h": [0, 3.6], "d": 0.5, "seenM": 420, "color": "wall"}, {"on": "0", "leastM": 3, "y": [0, 3.5], "w": [1, 0], "h": [0, 0.6], "d": 0.52, "seenM": 500, "color": "trim"}], "level": "inferred", "source": "gz-arcade2", "note": "底层往里缩两到三米，柱子落在路边。楼的外形是一整块，廊子照深色的凹进画在墙面上，柱子和梁凸出来；柱距是推的"},
+   "crest": {"pieces": [{"on": "0", "leastM": 4, "y": [1, -0.15], "w": [1, 0.1], "h": [0, 0.22], "d": 0.3, "seenM": 360, "color": "trim"}, {"on": "0", "share": 0.45, "luck": 3, "leastM": 5, "y": [1, 0.6], "w": [0.34, 0], "h": [0, 0.8], "d": 0.22, "seenM": 300, "color": "trim"}], "level": "inferred", "source": "gz-arcade2", "note": "山花和女儿墙：文字介绍里有，曲线没有画，只立一块高出来的墙；大小是推的"},
+   "grille": {"pieces": [{"on": "01", "every": 0, "floors": [1, 0], "each": true, "share": 0.5, "luck": 2, "kind": "grille", "y": [0.27, 0], "w": [0.58, 0], "h": [0.52, 0], "d": 0.45, "seenM": 80, "color": "#a7abab"}], "level": "inferred", "source": "project", "note": "窗外的不锈钢防盗网，几成装了是推的"},
+   "cooler": {"pieces": [{"on": "01", "every": 0, "floors": [1, 0], "each": true, "share": 0.3, "luck": 4, "kind": "cooler", "x": [0.36, 0], "y": [0, 0.1], "w": [0, 0.8], "h": [0, 0.56], "d": 0.34, "seenM": 75, "color": "#dcdcd6"}], "level": "inferred", "source": "project", "note": "空调外机，几成有是推的"}
+  },
+  "roofKits": {
+   "shed": {"pieces": [{"leastM2": 45, "perM2": 120, "most": 1, "share": 0.75, "w": 3.2, "d": 3.4, "parts": [{"w": 3, "h": 2.6, "d": 3.2, "seenM": 420, "color": "wall"}]}], "level": "inferred", "source": "project", "note": "楼梯间和顶上加盖的一间"},
+   "tank": {"pieces": [{"leastM2": 45, "perM2": 90, "most": 2, "share": 0.6, "w": 1.6, "d": 1.6, "parts": [{"shape": "drum", "up": 0.5, "w": 1.3, "h": 1.5, "d": 1.3, "seenM": 260, "color": "#b4babb"}]}], "level": "inferred", "source": "project", "note": "不锈钢水箱"}
+  }
+ }
+}

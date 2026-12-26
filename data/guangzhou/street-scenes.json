@@ -1,0 +1,126 @@
+{
+  "schema": "itrain.city-streets/1",
+  "version": "1.0.0",
+  "note": "沿途街景按哪一段画成什么样，由 tools/city-scenes.ts 推出，全部是示意，没有逐段查过。有真实街道资料的地方画真实街道，这里的只补没有的地方。段落按相邻两站登记，上下行共用。",
+  "sources": {"network":{"title":"本城线网包：站序、分层、位置","url":"data/guangzhou/network.json","accessed":"2026-12-25","licence":"Open Data Commons Open Database License (ODbL 1.0)","level":"inferred"},"project":{"title":"本项目的示意约定，和上海同一套","url":"data/shanghai/street-scenes.md","accessed":"2026-12-25","licence":"本项目整理","level":"inferred"}},
+  "street": {"level":"inferred","source":"project","basis":"没有沿线道路资料。按双向分开、各两条车道加两侧人行道取整，让出桥墩、挡墙和站台","clearM":21,"halfM":5.6,"walkM":3,"speedKmh":40,"leastRunM":90},
+  "kinds": {
+    "centre": {"label":"市中心街道","front":{"office":0.4,"shop":0.35,"tower":0.25},"heightM":[24,96],"tone":[0.3,0.98],"treeM":15,"lampM":34,"carsPerKm":26,"busShare":0.12,"truckShare":0.02,"filled":0.96,"level":"inferred","source":"project","basis":"离市中心近，按楼密、车多来摆"},
+    "avenue": {"label":"高架下的大街","front":{"slab":0.38,"shop":0.3,"tower":0.2,"office":0.12},"heightM":[18,58],"tone":[0.1,0.9],"treeM":14,"lampM":32,"carsPerKm":30,"busShare":0.14,"truckShare":0.05,"filled":0.94,"level":"inferred","source":"project","basis":"高架轨道两边，按住宅和沿街店面来摆"},
+    "estate": {"label":"居民社区","front":{"slab":0.6,"shop":0.24,"tower":0.16},"heightM":[17,34],"tone":[0,0.8],"treeM":12,"lampM":34,"carsPerKm":16,"busShare":0.16,"truckShare":0.03,"filled":0.92,"level":"inferred","source":"project","basis":"离市中心不远，按成排的住宅来摆"},
+    "town": {"label":"新城","front":{"tower":0.44,"slab":0.22,"shop":0.16,"grove":0.18},"heightM":[30,60],"tone":[0.3,0.95],"treeM":13,"lampM":36,"carsPerKm":13,"busShare":0.16,"truckShare":0.05,"filled":0.84,"level":"inferred","source":"project","basis":"离市中心远，按楼高、间距大的新城来摆"}
+  },
+  "lines": {
+    "1": [
+      {"from":"xilang","to":"kengkou","kind":"avenue","facts":["elevated"],"source":"network","basis":"离市中心平均约 11 公里，按远近推的，没有逐段查"},
+      {"from":"kengkou","to":"fangcun","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 10 公里，按远近推的，没有逐段查"},
+      {"from":"fangcun","to":"guangzhou-east-railway-station","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 5 公里，按远近推的，没有逐段查"}
+    ],
+    "2": [
+      {"from":"guangzhou-south-railway-station","to":"luoxi","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 12 公里，按远近推的，没有逐段查"},
+      {"from":"luoxi","to":"baiyun-culture-square","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 7 公里，按远近推的，没有逐段查"},
+      {"from":"baiyun-culture-square","to":"jiahewanggang","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 11 公里，按远近推的，没有逐段查"}
+    ],
+    "3": [
+      {"from":"haibang","to":"shiqiao","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 23 公里，按远近推的，没有逐段查"},
+      {"from":"shiqiao","to":"xiajiao","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 13 公里，按远近推的，没有逐段查"},
+      {"from":"xiajiao","to":"tonghe","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 4 公里，按远近推的，没有逐段查"},
+      {"from":"tonghe","to":"longgui","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 13 公里，按远近推的，没有逐段查"},
+      {"from":"longgui","to":"airport-north","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 25 公里，按远近推的，没有逐段查"}
+    ],
+    "4": [
+      {"from":"huangcun","to":"higher-education-mega-center-north","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 8 公里，按远近推的，没有逐段查"},
+      {"from":"higher-education-mega-center-north","to":"xinzao","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 12 公里，按远近推的，没有逐段查"},
+      {"from":"xinzao","to":"nansha-passenger-port","kind":"town","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 38 公里，按远近推的，没有逐段查"}
+    ],
+    "5": [
+      {"from":"jiaokou","to":"zhongshanba","kind":"avenue","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 10 公里，按远近推的，没有逐段查"},
+      {"from":"zhongshanba","to":"dongpu","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 4 公里，按远近推的，没有逐段查"},
+      {"from":"dongpu","to":"miaotou","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 14 公里，按远近推的，没有逐段查"},
+      {"from":"miaotou","to":"huangpu-new-port","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 21 公里，按远近推的，没有逐段查"}
+    ],
+    "6": [
+      {"from":"xunfenggang","to":"hesha","kind":"avenue","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 12 公里，按远近推的，没有逐段查"},
+      {"from":"hesha","to":"ruyifang","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 10 公里，按远近推的，没有逐段查"},
+      {"from":"ruyifang","to":"botanical-garden","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 5 公里，按远近推的，没有逐段查"},
+      {"from":"botanical-garden","to":"luogang","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 13 公里，按远近推的，没有逐段查"},
+      {"from":"luogang","to":"xiangxue","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 19 公里，按远近推的，没有逐段查"}
+    ],
+    "7": [
+      {"from":"meidi-dadao","to":"chencunbei","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 21 公里，按远近推的，没有逐段查"},
+      {"from":"chencunbei","to":"yanshan","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 14 公里，按远近推的，没有逐段查"}
+    ],
+    "8": [
+      {"from":"jiaoxin","to":"xicun","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 12 公里，按远近推的，没有逐段查"},
+      {"from":"xicun","to":"wanshengwei","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 6 公里，按远近推的，没有逐段查"}
+    ],
+    "9": [
+      {"from":"feieling","to":"gaozeng","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 31 公里，按远近推的，没有逐段查"}
+    ],
+    "10": [
+      {"from":"xilang","to":"dongsha","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 10 公里，按远近推的，没有逐段查"},
+      {"from":"dongsha","to":"yangji-east","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 5 公里，按远近推的，没有逐段查"}
+    ],
+    "11": [
+      {"from":"longtan","to":"fangcun","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 6 公里，按远近推的，没有逐段查"},
+      {"from":"fangcun","to":"zhongshanba","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 9 公里，按远近推的，没有逐段查"},
+      {"from":"zhongshanba","to":"longtan","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 5 公里，按远近推的，没有逐段查"}
+    ],
+    "13": [
+      {"from":"tianhe-park","to":"tianhe-zhucun","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 7 公里，按远近推的，没有逐段查"},
+      {"from":"tianhe-zhucun","to":"nanhai-god-temple","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 14 公里，按远近推的，没有逐段查"},
+      {"from":"nanhai-god-temple","to":"xinsha","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 26 公里，按远近推的，没有逐段查"}
+    ],
+    "14": [
+      {"from":"lejia-road","to":"yunxiao-road","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 9 公里，按远近推的，没有逐段查"},
+      {"from":"yunxiao-road","to":"xialiang","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 12 公里，按远近推的，没有逐段查"},
+      {"from":"xialiang","to":"dongfeng","kind":"town","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 37 公里，按远近推的，没有逐段查"}
+    ],
+    "18": [
+      {"from":"wanqingsha","to":"panyu-square","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 41 公里，按远近推的，没有逐段查"},
+      {"from":"panyu-square","to":"shaxi","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 14 公里，按远近推的，没有逐段查"},
+      {"from":"shaxi","to":"xiancun","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 4 公里，按远近推的，没有逐段查"}
+    ],
+    "21": [
+      {"from":"tianhe-park","to":"huangcun","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 7 公里，按远近推的，没有逐段查"},
+      {"from":"huangcun","to":"shuixi","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 12 公里，按远近推的，没有逐段查"},
+      {"from":"shuixi","to":"zengcheng-square","kind":"town","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 36 公里，按远近推的，没有逐段查"}
+    ],
+    "22": [
+      {"from":"panyu-square","to":"shiguanglu","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 19 公里，按远近推的，没有逐段查"},
+      {"from":"shiguanglu","to":"fangcun","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 12 公里，按远近推的，没有逐段查"}
+    ],
+    "3b": [
+      {"from":"haibang","to":"shiqiao","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 23 公里，按远近推的，没有逐段查"},
+      {"from":"shiqiao","to":"xiajiao","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 13 公里，按远近推的，没有逐段查"},
+      {"from":"xiajiao","to":"tianhe-coach-terminal","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 3 公里，按远近推的，没有逐段查"}
+    ],
+    "12w": [
+      {"from":"xunfenggang","to":"baiyun-culture-square","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 11 公里，按远近推的，没有逐段查"},
+      {"from":"baiyun-culture-square","to":"guangzhou-gymnasium","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 9 公里，按远近推的，没有逐段查"}
+    ],
+    "12e": [
+      {"from":"ersha-island","to":"higher-education-mega-center-north","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 5 公里，按远近推的，没有逐段查"},
+      {"from":"higher-education-mega-center-north","to":"higher-education-mega-center-south","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 11 公里，按远近推的，没有逐段查"}
+    ],
+    "14b": [
+      {"from":"xinhe","to":"zhenlong","kind":"town","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 33 公里，按远近推的，没有逐段查"}
+    ],
+    "apm": [
+      {"from":"canton-tower","to":"linhexi","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 1 公里，按远近推的，没有逐段查"}
+    ],
+    "gf": [
+      {"from":"xincheng-dong","to":"financial-hi-tech-zone","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 23 公里，按远近推的，没有逐段查"},
+      {"from":"financial-hi-tech-zone","to":"shachong","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 12 公里，按远近推的，没有逐段查"},
+      {"from":"shachong","to":"lijiao","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 7 公里，按远近推的，没有逐段查"}
+    ],
+    "f2": [
+      {"from":"nanzhuang","to":"shizhou","kind":"town","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 27 公里，按远近推的，没有逐段查"},
+      {"from":"shizhou","to":"linyue-dong","kind":"avenue","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 16 公里，按远近推的，没有逐段查"},
+      {"from":"linyue-dong","to":"guangzhou-south-railway-station","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 15 公里，按远近推的，没有逐段查"}
+    ],
+    "f3": [
+      {"from":"shunde-college-railway-station","to":"foshan-university","kind":"town","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 27 公里，按远近推的，没有逐段查"}
+    ]
+  }
+}

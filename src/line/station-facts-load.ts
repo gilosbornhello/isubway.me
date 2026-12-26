@@ -1,7 +1,8 @@
+import { cityRaw, isShanghai } from './city-facts.ts'
 import type { StationPack } from './schema.ts'
 import { createStationFacts, writtenStations, type CardFact, type CardSource, type DoorBook, type StationFacts, type WrittenStation } from './station-facts.ts'
 import type { ReadJson } from './shanghai-load.ts'
-import type { ShanghaiNetwork } from './shanghai-schema.ts'
+import type { MetroNetwork } from './shanghai-schema.ts'
 import { createStationStyles } from './station-styles.ts'
 
 // 车站卡要的几份资料，用到时才下载，全部在本站。
@@ -36,11 +37,13 @@ async function readDoors(): Promise<DoorBook> {
 }
 
 /** 不给线网就只有三站挑战那三座。查来的资料没读到，只是少显示几项，不挡住卡片 */
-export async function loadStationFacts(network: ShanghaiNetwork | null, read: ReadJson = readJson): Promise<StationFacts> {
+export async function loadStationFacts(network: MetroNetwork | null, read: ReadJson = readJson): Promise<StationFacts> {
+  // 三站和逐站查来的资料只有上海有。站号里没有城市，别的城不能读
+  const hasOwn = isShanghai()
   const [pack, styles, doors, research] = await Promise.all([
-    read(PACK_URL), network ? read(STYLES_URL) : null, network ? readDoors() : null,
-    network ? read(RESEARCH_URL).then((raw) => raw as ResearchPack).catch(() => null) : null, // 内容由 data:check 核对
+    hasOwn ? read(PACK_URL) : null, network ? (hasOwn ? read(STYLES_URL) : cityRaw('metro-stations')) : null, network ? readDoors() : null,
+    network && hasOwn ? read(RESEARCH_URL).then((raw) => raw as ResearchPack).catch(() => null) : null, // 内容由 data:check 核对
   ])
   const drawn = styles === null ? null : { factOf: createStationStyles(styles).factOf, checked: (styles as { accessed?: string }).accessed ?? '' } // 格式由 createStationStyles 核对
-  return createStationFacts({ whole: network && doors && { network, doors }, styles: drawn, written: [writtenStations(pack as StationPack), ...(research ? [unpackResearch(research)] : [])] }) // 内容由 data:check 核对
+  return createStationFacts({ whole: network && doors && { network, doors }, styles: drawn, written: [...(pack === null ? [] : [writtenStations(pack as StationPack)]), ...(research ? [unpackResearch(research)] : [])] }) // 内容由 data:check 核对
 }

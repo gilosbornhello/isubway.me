@@ -35,10 +35,11 @@ async function pick(page: Page, line: string, route?: string, station?: string):
   if (station) await click(page, station)
   await frames(page, 2)
 }
-/** 站牌画在画布上，读不出字；记下最近画的那一块写了什么 */
+/** 站牌画在画布上，读不出字。每块画布各记各的（路名牌、店招另有画布），只取写着「示意站台」的那一块；按牌子上从上到下、从左到右念，与先画哪行无关 */
 const BOARDS = `(() => {
-  const { fillText } = CanvasRenderingContext2D.prototype; window.boardsByTest = []; let last = null
-  CanvasRenderingContext2D.prototype.fillText = function (text, ...rest) { if (this.canvas !== last || window.boardsByTest.length === 3) window.boardsByTest = []; last = this.canvas; window.boardsByTest.push(text); return fillText.call(this, text, ...rest) }
+  const { fillText } = CanvasRenderingContext2D.prototype, written = new Map(); let board = null
+  CanvasRenderingContext2D.prototype.fillText = function (text, x, y, ...rest) { let words = written.get(this.canvas); if (!words || words.length === 3) written.set(this.canvas, words = []); words.push({ text, x, y }); if (text === '示意站台') board = this.canvas; return fillText.call(this, text, x, y, ...rest) }
+  Object.defineProperty(window, 'boardsByTest', { get: () => [...(written.get(board) ?? [])].sort((a, b) => a.y - b.y || a.x - b.x).map(({ text }) => text) })
 })()`
 /** 三维画面有多少种颜色，全黑或全白时只有一种 */
 const tones = (page: Page) => page.locator('.atlas-window canvas').screenshot().then((shot) => page.evaluate(`(async (data) => {

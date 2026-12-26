@@ -4,7 +4,8 @@ export const LEVELS = ['measured', 'public', 'inferred', 'unknown'] as const
 export interface Provenance { level: (typeof LEVELS)[number]; source: string; note?: string }
 /** level 为 unknown 时 value 必为 null，其余不得为 null。允许未知的项把 null 写进 T */
 export interface Sourced<T> extends Provenance { value: T }
-export interface Name { zh: string; en: string }
+/** local 是当地文字，kana 是日文读音，外国的城才有 */
+export interface Name { zh: string; en: string; local?: string; kana?: string }
 export type Sources = Record<string, { title: string; url: string; caveat: string; accessed: string }>
 
 export interface Station {

@@ -8,8 +8,8 @@ export const GAUGE = { maxKmh: 90, sweepDeg: 240, faceM: 0.112, outerM: 0.124 } 
 /** 刻度，0 在左下，顺时针到右下 */
 export const scaleOf = (maxKmh: number): number[] => Array.from({ length: maxKmh / 5 + 1 }, (_, i) => i * 5)
 export const SCALE_KMH = scaleOf(GAUGE.maxKmh)
-/** 上限到 80 的车用原来的表，更快的换大刻度，红针不会顶到头 */
-export const dialMaxKmh = (limitKmh: number): number => (limitKmh <= 80 ? GAUGE.maxKmh : limitKmh <= 100 ? 120 : 140)
+/** 上限到 80 的车用原来的表，更快的换大刻度，红针不会顶到头。最大一档给 160 的市域车 */
+export const dialMaxKmh = (limitKmh: number): number => (limitKmh <= 80 ? GAUGE.maxKmh : limitKmh <= 100 ? 120 : limitKmh < 140 ? 140 : 180)
 /** 会出现的速度码，见 docs/01 第 4.1 节 */
 export const CODES_KMH = [0, 20, 30, 45, 55, 65, 80] as const
 
@@ -105,7 +105,8 @@ export const GAUGE_COLORS = { limit: 0xff4a36, speed: 0xffd43c, print: 0xe9ece6,
 const TICK = { outerM: 0.101, longM: 0.014, shortM: 0.009 } as const
 const LIMIT = { fromM: 0.0755, toM: 0.1035, halfWidthM: 0.0075 } as const
 const SPEED = { tailM: -0.02, toM: 0.0735, halfWidthM: 0.0042 } as const
-const NUMBER = { radiusM: 0.0655, heightM: 0.0155 } as const
+/** 180 的表上，160 正好横在红针尖里面，数字往里收一点才不被盖住 */
+const NUMBER = { radiusM: 0.0655, fastRadiusM: 0.0605, heightM: 0.0155 } as const
 /** 两针离盘面都很近：斜着看时，离得越远指得越偏 */
 const Z = { print: 0.0004, limit: 0.0009, speed: 0.0021, lens: 0.0135 } as const
 const NEEDLE_THICK_M = 0.0011
@@ -186,7 +187,7 @@ function printOf(glyphs: Glyphs, maxKmh: number): TextQuad[] {
     return { glyph: solid, ...at(kmh, TICK.outerM - lengthM / 2), widthM: kmh % 10 ? 0.0014 : 0.0024, heightM: lengthM, turn: needleAt(kmh), color: print }
   })
   const numbers = scaleOf(maxKmh).filter((kmh) => kmh % numberEvery === 0).flatMap((kmh) => {
-    const centre = at(kmh, NUMBER.radiusM), letters = [...String(kmh)]
+    const centre = at(kmh, maxKmh > 140 ? NUMBER.fastRadiusM : NUMBER.radiusM), letters = [...String(kmh)]
     return digitRow(glyphs, letters.length, centre.x, centre.y, NUMBER.heightM, print, Z.print).map((quad, i): TextQuad => ({ ...quad, glyph: glyphs.of(`digit-${letters[i] ?? '0'}`) }))
   })
   return [

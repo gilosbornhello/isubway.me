@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { RIDES } from '../../src/line/metro-rides.ts'
+import { rides } from '../../src/line/metro-rides.ts'
 import { serviceOf, servicesOf } from '../../src/line/metro-fleet.ts'
 import { drivable, driveTrip, tripOf } from './metro-limits.shared.ts'
+
+const RIDES = rides()
 
 test('每条交路照提示「按限速开」开完：一站不少，不触发防护，守限速满分', (t) => {
   assert.ok(drivable.length >= 44)

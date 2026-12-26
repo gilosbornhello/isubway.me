@@ -1,0 +1,697 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，别的车型写在 remark 里，没有另列。topKmh 是全网最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-l4a": {
+      "title": "Línea 4A del Metro de Santiago",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176406227",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "4A 号线：站序、启用日期、里程、供电、车型。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-net": {
+      "title": "Metro de Santiago",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176845328",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "全网最高速度、供电、无人驾驶的线。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-ns-93": {
+      "title": "NS-93",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=175068558",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "NS-93 型车：尺寸、编组、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-ns-2012": {
+      "title": "NS-2012",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=175927289",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "NS-2012 型车：尺寸、编组、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-ns-2016": {
+      "title": "NS-2016",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=174995715",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "NS-2016 型车：尺寸、编组、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-as-2002": {
+      "title": "AS-2002",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=174995764",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "AS-2002 型车：尺寸、编组、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-as-2014": {
+      "title": "AS-2014",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=174995728",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "AS-2014 型车：尺寸、编组、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ratp-re02": {
+      "title": "Études STIF Arc Express — DAT 1421 RE 02",
+      "publisher": "RATP",
+      "url": "https://cpdp.debatpublic.fr/cpdp-arcexpress/",
+      "date": "2010",
+      "accessed": "2026-12-25",
+      "scope": "巴黎胶轮和钢轮列车的一般加减速，借来推别的胶轮车",
+      "licence": "政府公开辩论网站，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "mh-mexico": {
+      "title": "Breve información técnica sobre el Metro de la CDMX",
+      "publisher": "Masterhacks Blog（个人整理）",
+      "url": "https://blogs.masterhacks.net/",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "轮距、列车性能，个人整理的二手资料",
+      "licence": "没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "classes": {
+    "NS-2012": {},
+    "NS-2016": {},
+    "AS-2014": {},
+    "AS-2002": {}
+  },
+  "fleets": {
+    "l1-ns-2012": {
+      "line": "l1",
+      "remark": "胶轮车。线上还有 NS-2007、NS-93",
+      "type": {
+        "value": "NS-2012",
+        "level": "public",
+        "source": "car-ns-2012",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-ns-2012",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 9,
+        "level": "public",
+        "source": "car-ns-2012",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 135.68,
+        "level": "public",
+        "source": "car-ns-2012",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.6,
+        "level": "public",
+        "source": "car-ns-2012",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "public",
+        "source": "car-ns-2012",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "car-ns-93",
+        "note": "只有 NS-93 的条目写了每节三扇，照它推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网最高速度"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "car-ns-93",
+        "note": "只有 NS-93 的条目写了 1.25，照它推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "ratp-re02",
+        "note": "没有查到，照巴黎胶轮车的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "mh-mexico",
+        "note": "没有查到，照墨西哥城同类胶轮车的数推"
+      }
+    },
+    "l2-ns-2016": {
+      "line": "l2",
+      "remark": "胶轮车。线上还有 NS-2004",
+      "type": {
+        "value": "NS-2016",
+        "level": "public",
+        "source": "car-ns-2016",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-ns-2016",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "car-ns-2016",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 121.8,
+        "level": "public",
+        "source": "car-ns-2016",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.6,
+        "level": "public",
+        "source": "car-ns-2016",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.61,
+        "level": "public",
+        "source": "car-ns-2016",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "car-ns-93",
+        "note": "只有 NS-93 的条目写了每节三扇，照它推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网最高速度"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "car-ns-93",
+        "note": "只有 NS-93 的条目写了 1.25，照它推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "ratp-re02",
+        "note": "没有查到，照巴黎胶轮车的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "mh-mexico",
+        "note": "没有查到，照墨西哥城同类胶轮车的数推"
+      }
+    },
+    "l3-as-2014": {
+      "line": "l3",
+      "type": {
+        "value": "AS-2014",
+        "level": "public",
+        "source": "car-as-2014",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-as-2014",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-as-2014",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 120,
+        "level": "public",
+        "source": "car-as-2014",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "public",
+        "source": "car-as-2014",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "public",
+        "source": "car-as-2014",
+        "hand": "second",
+        "note": "不算受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同样长的钢轮车常见的每侧四扇推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网最高速度"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "ratp-re02",
+        "note": "没有查到，照巴黎钢轮车的一般数推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "ratp-re02",
+        "note": "没有查到，照巴黎钢轮车的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写没有司机、全自动，没有写等级"
+      }
+    },
+    "l4-as-2002": {
+      "line": "l4",
+      "type": {
+        "value": "AS-2002",
+        "level": "public",
+        "source": "car-as-2002",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-as-2002",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "inferred",
+        "source": "car-as-2002",
+        "note": "条目写三节一组、可以两组连挂，没有写这条线用几组，按两组推"
+      },
+      "lengthM": {
+        "value": 134.5,
+        "level": "inferred",
+        "source": "car-as-2002",
+        "note": "一组 67.25 m，按两组连挂推"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "public",
+        "source": "car-as-2002",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "public",
+        "source": "car-as-2002",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同样长的钢轮车常见的每侧四扇推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网最高速度"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "ratp-re02",
+        "note": "没有查到，照巴黎钢轮车的一般数推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "ratp-re02",
+        "note": "没有查到，照巴黎钢轮车的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "l4a-as-2002": {
+      "line": "l4a",
+      "type": {
+        "value": "AS-2002",
+        "level": "public",
+        "source": "car-as-2002",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-as-2002",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-l4a",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 67.25,
+        "level": "public",
+        "source": "car-as-2002",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "public",
+        "source": "car-as-2002",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "public",
+        "source": "car-as-2002",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同样长的钢轮车常见的每侧四扇推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网最高速度"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "ratp-re02",
+        "note": "没有查到，照巴黎钢轮车的一般数推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "ratp-re02",
+        "note": "没有查到，照巴黎钢轮车的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "l5-ns-2016": {
+      "line": "l5",
+      "remark": "胶轮车。线上还有 NS-74、NS-93",
+      "type": {
+        "value": "NS-2016",
+        "level": "public",
+        "source": "car-ns-2016",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-ns-2016",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "car-ns-2016",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 121.8,
+        "level": "public",
+        "source": "car-ns-2016",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.6,
+        "level": "public",
+        "source": "car-ns-2016",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.61,
+        "level": "public",
+        "source": "car-ns-2016",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "car-ns-93",
+        "note": "只有 NS-93 的条目写了每节三扇，照它推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网最高速度"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "car-ns-93",
+        "note": "只有 NS-93 的条目写了 1.25，照它推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "ratp-re02",
+        "note": "没有查到，照巴黎胶轮车的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "mh-mexico",
+        "note": "没有查到，照墨西哥城同类胶轮车的数推"
+      }
+    },
+    "l6-as-2014": {
+      "line": "l6",
+      "type": {
+        "value": "AS-2014",
+        "level": "public",
+        "source": "car-as-2014",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-as-2014",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "car-as-2014",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 120,
+        "level": "public",
+        "source": "car-as-2014",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "public",
+        "source": "car-as-2014",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "public",
+        "source": "car-as-2014",
+        "hand": "second",
+        "note": "不算受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同样长的钢轮车常见的每侧四扇推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全网最高速度"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "ratp-re02",
+        "note": "没有查到，照巴黎钢轮车的一般数推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "ratp-re02",
+        "note": "没有查到，照巴黎钢轮车的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写没有司机、全自动，没有写等级"
+      }
+    }
+  },
+  "routes": {
+    "l1-san-pablo-to-los-dominicos": "l1-ns-2012",
+    "l1-los-dominicos-to-san-pablo": "l1-ns-2012",
+    "l1-pajaritos-to-los-dominicos": "l1-ns-2012",
+    "l1-los-dominicos-to-pajaritos": "l1-ns-2012",
+    "l1-san-pablo-to-manquehue": "l1-ns-2012",
+    "l1-manquehue-to-san-pablo": "l1-ns-2012",
+    "l2-vespucio-norte-to-hospital-el-pino": "l2-ns-2016",
+    "l2-hospital-el-pino-to-vespucio-norte": "l2-ns-2016",
+    "l3-plaza-quilicura-to-fernando-castillo-velasco": "l3-as-2014",
+    "l3-fernando-castillo-velasco-to-plaza-quilicura": "l3-as-2014",
+    "l3-plaza-quilicura-to-plaza-ega-a": "l3-as-2014",
+    "l3-plaza-ega-a-to-plaza-quilicura": "l3-as-2014",
+    "l4-tobalaba-to-plaza-de-puente-alto": "l4-as-2002",
+    "l4-plaza-de-puente-alto-to-tobalaba": "l4-as-2002",
+    "l4a-vicu-a-mackenna-to-la-cisterna": "l4a-as-2002",
+    "l4a-la-cisterna-to-vicu-a-mackenna": "l4a-as-2002",
+    "l5-plaza-de-maip-to-vicente-vald-s": "l5-ns-2016",
+    "l5-vicente-vald-s-to-plaza-de-maip": "l5-ns-2016",
+    "l6-cerrillos-to-los-leones": "l6-as-2014",
+    "l6-los-leones-to-cerrillos": "l6-as-2014"
+  },
+  "services": {}
+}

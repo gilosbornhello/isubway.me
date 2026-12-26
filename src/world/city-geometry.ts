@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, IcosahedronGeometry, ShapeUtils, Vector2 } from 'three'
+import { BufferAttribute, BufferGeometry, ShapeUtils, Vector2 } from 'three'
 import type { CityMask } from '../line/shanghai-mask.ts'
 
 // 城市用的几个基本形：贴地的带子、有厚度的桥面、面、单位盒子和海面贴图。只算顶点，不碰材质。坐标 x 东、y 上、z 南。
@@ -89,16 +89,16 @@ export function areaGeometry(areas: readonly Area[]): BufferGeometry {
   return out.build()
 }
 
-export interface Deck { readonly points: readonly Point[]; readonly halfM: number; readonly depthM: number; readonly color: Rgb }
+export interface Deck { readonly points: readonly Point[]; readonly halfM: number; readonly depthM: number; readonly color: Rgb; /** 每一点各自多厚，拱桥用 */ readonly depths?: readonly number[] }
 /** 桥面：顶、两侧和底 */
 export function deckGeometry(decks: readonly Deck[]): BufferGeometry {
   const out = new Builder()
-  for (const { points, halfM, depthM, color } of decks) {
+  for (const { points, halfM, depthM, color, depths } of decks) {
     const sides = acrossOf(points), side: Rgb = [color[0] * 0.92, color[1] * 0.92, color[2] * 0.92]
     let last: number[] | null = null
     points.forEach((p, i) => {
       const [sx, sz] = sides[i] ?? [0, 1], at = (k: number, y: number): Point => ({ x: p.x + sx * halfM * k, y, z: p.z + sz * halfM * k }), length = Math.hypot(sx, sz) || 1
-      const right: Rgb = [sx / length, 0, sz / length], left: Rgb = [-sx / length, 0, -sz / length], low = p.y - depthM
+      const right: Rgb = [sx / length, 0, sz / length], left: Rgb = [-sx / length, 0, -sz / length], low = p.y - (depths?.[i] ?? depthM)
       const row = [
         out.add(at(-1, p.y), [0, 1, 0], color), out.add(at(1, p.y), [0, 1, 0], color),
         out.add(at(1, p.y), right, side), out.add(at(1, low), right, side),
@@ -138,19 +138,6 @@ export function rampedDecks(lines: readonly (readonly Flat[])[], heightM: number
       return { x, z, y: 0.4 + (heightM - 0.4) * t * t * (3 - 2 * t) }
     })
   })
-}
-
-/** 单位大小的树：上面七成是树冠，下面一根三棱树干插到地里 */
-export function treeGeometry(): BufferGeometry {
-  const crown = new IcosahedronGeometry(0.5, 0), at = crown.getAttribute('position'), faces = crown.getAttribute('normal'), out = new Builder(), white: Rgb = [1, 1, 1]
-  for (let i = 0; i < at.count; i++) out.index.push(out.add({ x: at.getX(i), y: 0.61 + at.getY(i) * 0.78, z: at.getZ(i) }, [faces.getX(i), faces.getY(i), faces.getZ(i)], white))
-  crown.dispose()
-  const foot = [0, 1, 2].map((k) => { const a = k / 3 * 2 * Math.PI; return [Math.cos(a), Math.sin(a)] as const })
-  foot.forEach(([ax, az], k) => {
-    const [bx, bz] = foot[(k + 1) % 3] ?? [0, 0], normal: Rgb = [(ax + bx), 0, (az + bz)], r = 0.05
-    out.quad(out.add({ x: bx * r, y: -0.02, z: bz * r }, normal, white), out.add({ x: ax * r, y: -0.02, z: az * r }, normal, white), out.add({ x: ax * r, y: 0.35, z: az * r }, normal, white), out.add({ x: bx * r, y: 0.35, z: bz * r }, normal, white))
-  })
-  return out.build()
 }
 
 /** 贴地的单位方块 */

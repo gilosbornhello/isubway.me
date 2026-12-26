@@ -1,0 +1,98 @@
+/* 司机手册。颜色沿用 menu.css */
+.book { position: fixed; inset: 0; display: grid; grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 8px; padding: 14px 28px 8px; overflow: hidden; }
+.book-head { display: flex; align-items: center; gap: 12px 24px; }
+.book-head h1 { flex: none; font-size: 26px; }
+.book-tabs { display: flex; flex: 1; gap: 4px; min-width: 0; }
+.menu .book-tab { min-height: 44px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--quiet); font-size: 17px; white-space: nowrap; }
+.menu .book-tab[aria-pressed='true'] { border-bottom-color: var(--warm); color: var(--text); font-weight: 600; }
+.menu .book-exit { flex: none; padding: 0 14px; }
+.book-sum { font-size: 16px; }
+.book-sum span { margin-left: 12px; color: var(--quiet); font-size: 14px; }
+.book-body { min-height: 0; overflow: auto; scrollbar-width: thin; }
+.book-body[data-tab='map'] { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) 340px; gap: 16px; overflow: hidden; }
+.book-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; color: var(--quiet); font-size: 13px; }
+.book-said { color: var(--teal); }
+.book-empty { padding: 24px 0; font-size: 17px; }
+.book-chip { display: inline-block; min-width: 34px; margin-right: 8px; padding: 1px 7px; border-radius: 3px; background: var(--line); color: #fff; font-size: 14px; font-weight: 600; text-align: center; text-shadow: 0 0 3px rgb(0 0 0 / 0.5); }
+
+.book-map { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #0b1011; }
+.book-map svg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.map-section { fill: none; stroke: var(--line); stroke-linecap: round; stroke-linejoin: round; }
+.map-section.is-dark { stroke: #4b5b60; stroke-width: 2; }
+.map-section.is-watched { stroke-width: 2.5; stroke-dasharray: 3 5; }
+.map-section.is-lit { stroke-width: 6; }
+.map-section.is-aside { opacity: 0.22; }
+.map-section.is-picked { stroke: var(--text); stroke-width: 9; stroke-dasharray: none; opacity: 1; }
+.map-hit { fill: none; stroke: transparent; stroke-width: 16; stroke-linecap: round; pointer-events: stroke; cursor: pointer; }
+.map-keys { position: absolute; left: 10px; top: 10px; display: grid; gap: 6px; }
+.menu .map-key { width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 3px; background: rgb(18 25 27 / 0.9); color: var(--text); font-size: 22px; }
+.map-credit { position: absolute; right: 6px; bottom: 4px; color: var(--quiet); font-size: 13px; pointer-events: none; }
+
+.book-side { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.book-card { flex: none; min-height: 128px; padding: 10px 14px; border-left: 5px solid var(--warm); background: #182225; font-size: 14px; }
+.book-card strong { font-size: 18px; }
+.book-rule { color: var(--quiet); font-size: 13px; }
+.book-go { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
+.menu .book-go button { min-height: 44px; padding: 0 14px; font-size: 15px; }
+.book-lines, .book-sections { flex: 1 1 0; display: grid; align-content: start; min-height: 0; overflow: auto; scrollbar-width: thin; }
+.menu .book-line { display: grid; grid-template-columns: 74px minmax(0, 1fr) 52px; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; border: 0; border-top: 1px solid var(--rule); background: none; color: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
+.menu .book-line .book-chip { margin: 0; }
+.menu :is(.book-line, .book-section):hover { background: rgb(255 255 255 / 0.06); }
+.menu :is(.book-line, .book-section):focus-visible { outline-offset: -3px; }
+.book-bar { height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.book-bar i { display: block; height: 100%; background: var(--teal); }
+.menu .book-back { flex: none; min-height: 44px; }
+.menu .book-section { display: flex; justify-content: space-between; gap: 8px; align-items: center; min-height: 44px; padding: 0 10px; border: 0; border-left: 5px solid #4b5b60; border-top: 1px solid var(--rule); background: none; color: var(--text); font-size: 14px; text-align: left; }
+.book-section span { flex: none; color: var(--quiet); font-size: 13px; }
+.menu .book-section[data-state='lit'] { border-left-color: var(--line); }
+.book-section[data-state='lit'] span { color: var(--teal); }
+
+.book-table table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.book-table :is(th, td) { padding: 7px 12px 7px 0; border-top: 1px solid var(--rule); font-weight: 400; text-align: left; }
+.book-table thead th { position: sticky; top: 0; border: 0; background: var(--ink); color: var(--quiet); font-size: 13px; }
+.book-trips { list-style: none; }
+.book-trips li { padding: 8px 0; border-top: 1px solid var(--rule); }
+.book-trip { display: grid; grid-template-columns: 132px minmax(0, 1.1fr) minmax(0, 1.2fr) auto; gap: 4px 16px; align-items: center; }
+.book-trip .book-go { padding: 0; }
+.book-when { color: var(--quiet); font-size: 14px; }
+.book-facts { font-size: 14px; font-variant-numeric: tabular-nums; }
+.book [hidden] { display: none; }
+.book-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; padding-bottom: 8px; }
+.book-count strong { font-size: 18px; }
+.book-count span { color: var(--quiet); font-size: 14px; }
+.book-trains { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; list-style: none; }
+.book-trains li { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 4px; color: var(--quiet); font-size: 14px; }
+.book-trains .is-driven { border-color: var(--teal); color: var(--text); }
+.book-trains strong { font-size: 16px; }
+.book-train { display: flex; gap: 2px; }
+.book-train i { width: 22px; height: 9px; border-radius: 2px; background: #4b5b60; }
+.is-driven .book-train i { background: var(--teal); }
+.is-driven .book-times { color: var(--teal); }
+
+@media (max-height: 720px), (max-width: 1100px) {
+  .book { gap: 4px; padding: 6px 14px 2px; }
+  .book-head { gap: 4px 12px; }
+  .book-head h1 { font-size: 20px; }
+  .menu .book-tab { padding: 0 10px; font-size: 15px; }
+  .book-sum { font-size: 14px; }
+  .book-body[data-tab='map'] { grid-template-columns: minmax(0, 1fr) 300px; gap: 10px; }
+  .book-card { min-height: 0; padding: 6px 10px; }
+  .book-trip { grid-template-columns: 104px minmax(0, 1fr) auto; }
+  .book-trip .book-facts { grid-area: 2 / 2; }
+  .book-trip .book-go { grid-area: 1 / 3 / 3 / 4; }
+}
+/* 矮屏：说明和清单一起滚 */
+@media (max-height: 500px) {
+  .book-side { overflow: auto; }
+  .book-lines, .book-sections { flex: none; overflow: visible; }
+}
+@media (max-width: 700px) {
+  .book { overflow: auto; }
+  .book-head { flex-wrap: wrap; }
+  .book-tabs { order: 3; flex: 1 0 100%; overflow-x: auto; }
+  .book-body[data-tab='map'] { grid-template: 46vh auto / minmax(0, 1fr); overflow: visible; }
+  .book-trip { grid-template-columns: minmax(0, 1fr); }
+  .book-trip :is(.book-facts, .book-go) { grid-area: auto; }
+}
+/* 上下都紧挨着别的，焦点框画在里面才看得全 */
+@media (max-height: 500px) { .menu .book-back:focus-visible { outline-offset: -3px; } }

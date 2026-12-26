@@ -1,0 +1,547 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，都是中车株洲造的 6 节编组。1 到 5 号线是 B 型车，6 号线是 A 型车。起动加速度没有可信的公开数：条目给 1、2 号线写的 2.16 m/s² 远高于同类车，没有采用，按国家标准的下限推定。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "cs-6car": {
+      "title": "“大胃王”能“吞”2592人，“胖车厢”里能充电，长沙地铁6号线首列车亮相",
+      "publisher": "红网",
+      "url": "https://cs.rednet.cn/m/content/2021/09/16/10149373.html",
+      "date": "2021-09-16",
+      "accessed": "2026-12-25",
+      "scope": "6 号线车：6 节 A 型车，每节长 22 米、宽 3 米、每侧 5 个门，最高 80 km/h。另写 B 型车每侧 4 个门",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "gb-7928": {
+      "title": "GB/T 7928-2003《地铁车辆通用技术条件》第 6.12、6.13 条",
+      "publisher": "国家标准，转载页",
+      "url": "https://m.book118.com/html/2019/0829/8041105016002045.shtm",
+      "date": "2003-12-05",
+      "accessed": "2026-12-25",
+      "scope": "没有特殊要求时的下限：0 到 40 km/h 平均加速度 0.83，常用制动 1.0，紧急制动 1.2。只见转载，不是某一条线的车",
+      "licence": "标准文本，没有写开放许可，只引用数值",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-1": {
+      "title": "长沙地铁1号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95648804",
+      "date": "2026-11-17",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2": {
+      "title": "长沙地铁2号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96215129",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3": {
+      "title": "长沙地铁3号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95976516",
+      "date": "2026-12-04",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4": {
+      "title": "长沙地铁4号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95976483",
+      "date": "2026-12-04",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5": {
+      "title": "长沙地铁5号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95648888",
+      "date": "2026-11-17",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6": {
+      "title": "长沙地铁6号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95671225",
+      "date": "2026-11-18",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "B": {},
+    "A": {}
+  },
+  "fleets": {
+    "1-6b": {
+      "line": "1",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.788,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.81,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "cs-6car",
+        "hand": "second",
+        "note": "介绍 6 号线时写本市 B 型车一节四对门"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限。条目写不小于 2.16，远高于同类车，没有采用"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "条目写不小于这个数"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "条目写不小于这个数"
+      }
+    },
+    "2-6b": {
+      "line": "2",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.788,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.81,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "cs-6car",
+        "hand": "second",
+        "note": "介绍 6 号线时写本市 B 型车一节四对门"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限。条目写不小于 2.16，远高于同类车，没有采用"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "条目写不小于这个数"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "条目写不小于这个数"
+      }
+    },
+    "3-6b": {
+      "line": "3",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.788,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.81,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "cs-6car",
+        "hand": "second",
+        "note": "介绍 6 号线时写本市 B 型车一节四对门"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "4-6b": {
+      "line": "4",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.788,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.81,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "cs-6car",
+        "hand": "second",
+        "note": "介绍 6 号线时写本市 B 型车一节四对门"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "5-6b": {
+      "line": "5",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.788,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.81,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "cs-6car",
+        "hand": "second",
+        "note": "介绍 6 号线时写本市 B 型车一节四对门"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "6-6a": {
+      "line": "6",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "cs-6car",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "cs-6car",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 132,
+        "level": "inferred",
+        "source": "cs-6car",
+        "note": "每节长 22 m，6 节相加。车钩多出来的没有算，实际略长。条目写 228 米，和 6 节车对不上，没有用"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "cs-6car",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.81,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "cs-6car",
+        "hand": "second"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-6",
+        "note": "条目写不小于 1.0，没有写到多快为止"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      }
+    }
+  },
+  "routes": {
+    "1-jinpenqiu-to-shangshuangtang": "1-6b",
+    "1-shangshuangtang-to-jinpenqiu": "1-6b",
+    "2-longhuling-to-guangda": "2-6b",
+    "2-guangda-to-longhuling": "2-6b",
+    "2-west-meixi-lake-to-guangda": "2-6b",
+    "2-guangda-to-west-meixi-lake": "2-6b",
+    "3-xiangtan-north-railway-station-to-guangsheng": "3-6b",
+    "3-guangsheng-to-xiangtan-north-railway-station": "3-6b",
+    "4-guanziling-to-dujiaping": "4-6b",
+    "4-dujiaping-to-guanziling": "4-6b",
+    "5-shuiduhe-to-maozhutang": "5-6b",
+    "5-maozhutang-to-shuiduhe": "5-6b",
+    "6-xiejiaqiao-to-huanghua-airport-t1-and-t2": "6-6a",
+    "6-huanghua-airport-t1-and-t2-to-xiejiaqiao": "6-6a"
+  },
+  "services": {}
+}

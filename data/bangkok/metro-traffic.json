@@ -1,0 +1,95 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "各线工作日的行车间隔，秒，来自各线条目里按时段列的班次表。hours 是早高峰起止、晚高峰起止。null 是没查到。",
+  "sources": {
+    "wiki-suk": {
+      "title": "Sukhumvit Line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1393228700",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "素坤逸线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-sil": {
+      "title": "Silom Line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1393228731",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "是隆线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-gold": {
+      "title": "Gold Line (Bangkok)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1393228842",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "金线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-blue": {
+      "title": "Blue Line (Bangkok)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392795207",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "蓝线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-purple": {
+      "title": "Purple Line (Bangkok)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392795986",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "紫线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-yellow": {
+      "title": "Yellow Line (Bangkok)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392796166",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "黄线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-pink": {
+      "title": "Pink Line (Bangkok)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392796329",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "粉红线和蒙通他尼支线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "unknown": {},
+  "lines": {
+    "suk": {"hours": [7, 9, 16.5, 20], "level": "public", "kind": "average", "source": "wiki-suk", "date": "2026-12-25 看到的条目", "zones": [{"between": ["khu-khot", "mo-chit"], "am": 320, "flat": 390, "pm": 320, "other": 360}, {"between": ["mo-chit", "samrong"], "am": 160, "flat": 390, "pm": 160, "other": 360}, {"between": ["samrong", "kheha"], "am": 320, "flat": 390, "pm": 320, "other": 360}], "note": "高峰全程车 5 分 20 秒，慕七到三榕加开后 2 分 40 秒。9 点到 9 点半 3 分 35 秒，16 点到 16 点半 4 分 25 秒，格子里没有分开。其他时段：6 点起 5 分钟，20 点起 4 分 25 秒，21 点起 6 分钟，22 点起 8 分钟，写中间的 6 分钟"},
+    "sil": {"hours": [7, 9, 17, 20], "level": "public", "kind": "average", "source": "wiki-sil", "date": "2026-12-25 看到的条目", "zones": [{"between": ["national-stadium", "bang-wa"], "am": 225, "flat": 360, "pm": 225, "other": 360}], "note": "郑皇桥站只有一股道，条目说再密也密不过 3 分 45 秒。22 点以后 8 分钟，格子里没有分开"},
+    "gold": {"hours": [7, 9, 16, 21], "level": "public", "kind": "average", "source": "wiki-gold", "date": "2026-12-25 看到的条目", "zones": [{"between": ["krung-thon-buri", "khlong-san"], "am": null, "flat": null, "pm": 600, "other": 900}], "note": "条目的班次表 7 点到 16 点没有写。21 点到 22 点 8 分钟，格子里没有分开"},
+    "blue": {"hours": [7, 9, 17, 20], "level": "public", "kind": "average", "source": "wiki-blue", "date": "2026-12-25 看到的条目", "zones": [{"between": ["tha-phra", "bang-pho"], "am": 418, "flat": 400, "pm": 230, "other": 435}, {"between": ["bang-pho", "lak-song"], "am": 209, "flat": 400, "pm": 230, "other": 435}], "note": "早高峰一半的车只在曼坡和叻松之间开。16 点半到 17 点 5 分钟，20 点到 21 点 5 分 20 秒，格子里没有分开"},
+    "purple": {"hours": [6.5, 8.5, 17, 20], "level": "public", "kind": "average", "source": "wiki-purple", "date": "2026-12-25 看到的条目", "zones": [{"between": ["khlong-bang-phai", "tao-poon"], "am": 290, "flat": 510, "pm": 290, "other": 570}], "note": "8 点半到 9 点半、20 点到 21 点 6 分 25 秒，格子里没有分开"},
+    "yellow": {"hours": [7, 9, 17, 20], "level": "public", "kind": "average", "source": "wiki-yellow", "date": "2026-12-25 看到的条目", "zones": [{"between": ["lat-phrao", "samrong"], "am": 300, "flat": 600, "pm": 300, "other": 600}], "note": "只能看，也照样写"},
+    "pink": {"hours": [6.5, 8.5, 16.5, 19.5], "level": "public", "kind": "average", "source": "wiki-pink", "date": "2026-12-25 看到的条目", "zones": [{"between": ["nonthaburi-civic-center", "min-buri"], "am": 300, "flat": 600, "pm": 300, "other": 600}], "note": "只能看，也照样写"},
+    "mtt": {"hours": [7, 9, 17, 19], "level": "public", "kind": "average", "source": "wiki-pink", "date": "2026-12-25 看到的条目", "zones": [{"between": ["muang-thong-thani", "lake-muang-thong-thani"], "am": 360, "flat": 600, "pm": 300, "other": 600}], "note": "只能看，也照样写"}
+  }
+}

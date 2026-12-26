@@ -1,0 +1,18 @@
+{
+  "schema": "itrain.shanghai-practice/1",
+  "version": "1.0.0",
+  "note": "练习「最省电」算牵引用电的数。全部推定或由推定算来，只用来比自己上一次，不代表任何一条线的真实用电。",
+  "energy": {
+    "emptyTPerM": { "value": 1.5391, "level": "inferred", "note": "空车每米多重，t：三站列车资料里空车 290 t（推定）÷ 全长 188.42 m。别的车型按长度折算" },
+    "loadTPerM": { "value": 0.7897, "level": "inferred", "note": "满座加站满每米多重，t：2480 人 × 60 kg ÷ 188.42 m" },
+    "loadShare": { "value": 0.5, "level": "inferred", "note": "练习一律按坐了一半人算" },
+    "rotaryFactor": { "value": 0.08, "level": "inferred", "note": "车轮和电机转起来也要力气，折成多 8% 的重量。取自三站列车资料" },
+    "efficiency": { "value": 0.95, "level": "inferred", "note": "牵引系统效率，取自三站列车资料" }
+  },
+  "method": "每一步：牵引力 = 重量 × (1 + 旋转折算) × 牵引加速度；用电 = 牵引力 × 走过的路 ÷ 效率，加起来换成千瓦时。只算推着牵引时的用电。电制动能送回去多少、空调和照明用多少都没有算。",
+  "rules": {
+    "level": "inferred", "note": "下面都是游戏约定",
+    "timeShare": { "value": 1.15, "note": "最省电、最平稳要在参考时分的 1.15 倍以内到，慢慢蹭不算" },
+    "onTimeS": { "value": 5, "note": "按时到站，前后 5 秒内算准" }
+  }
+}

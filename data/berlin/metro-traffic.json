@@ -1,0 +1,30 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "平日的行车间隔，秒，由官方时刻表数出来，按 2027-01-13（周三）。hours 是早高峰起止、晚高峰起止。",
+  "sources": {
+    "vbb-gtfs": {
+      "title": "VBB-Fahrplandaten im GTFS-Format",
+      "publisher": "VBB Verkehrsverbund Berlin-Brandenburg GmbH",
+      "url": "https://www.vbb.de/gtfs",
+      "date": "2026-12-23 起生效",
+      "accessed": "2026-12-25",
+      "scope": "柏林地铁九条线的计划时刻，按 2027-01-13（周三，没有假日）数",
+      "licence": "CC BY 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "unknown": {},
+  "lines": {
+    "u1": {"hours": [7, 9, 15, 18], "level": "derived", "kind": "average", "source": "vbb-gtfs", "date": "2026-12-23 起生效", "trains": [{"from": "warschauer-stra-e", "to": "uhlandstra-e", "first": "20:09", "last": "21:29"}, {"from": "uhlandstra-e", "to": "warschauer-stra-e", "first": "04:05", "last": "24:35"}], "zones": [{"between": ["warschauer-stra-e", "nollendorfplatz"], "am": 0, "flat": 0, "pm": 0, "other": 600}, {"between": ["nollendorfplatz", "uhlandstra-e"], "am": 600, "flat": 600, "pm": 600, "other": [595, 600]}], "note": "占位"},
+    "u2": {"hours": [7, 9, 15, 18], "level": "derived", "kind": "average", "source": "vbb-gtfs", "date": "2026-12-23 起生效", "trains": [{"from": "pankow", "to": "ruhleben", "first": "04:04", "last": "25:04"}, {"from": "ruhleben", "to": "pankow", "first": "04:13", "last": "24:43"}], "zones": [{"between": ["pankow", "theodor-heuss-platz"], "am": [250, 240], "flat": 290, "pm": 240, "other": [315, 320]}, {"between": ["theodor-heuss-platz", "ruhleben"], "am": [505, 460], "flat": [540, 565], "pm": [490, 480], "other": [540, 585]}], "note": "占位"},
+    "u3": {"hours": [7, 9, 15, 18], "level": "derived", "kind": "average", "source": "vbb-gtfs", "date": "2026-12-23 起生效", "trains": [{"from": "warschauer-stra-e", "to": "krumme-lanke", "first": "03:53", "last": "24:33"}, {"from": "krumme-lanke", "to": "warschauer-stra-e", "first": "03:58", "last": "24:38"}], "zones": [{"between": ["warschauer-stra-e", "krumme-lanke"], "am": 300, "flat": 300, "pm": 300, "other": [435, 415]}], "note": "占位"},
+    "u4": {"hours": [7, 9, 15, 18], "level": "derived", "kind": "average", "source": "vbb-gtfs", "date": "2026-12-23 起生效", "trains": [{"from": "nollendorfplatz", "to": "innsbrucker-platz", "first": "04:36", "last": "24:36"}, {"from": "innsbrucker-platz", "to": "nollendorfplatz", "first": "04:36", "last": "24:36"}], "zones": [{"between": ["nollendorfplatz", "innsbrucker-platz"], "am": 400, "flat": 400, "pm": 400, "other": [530, 525]}], "note": "占位"},
+    "u5": {"hours": [7, 9, 15, 18], "level": "derived", "kind": "average", "source": "vbb-gtfs", "date": "2026-12-23 起生效", "trains": [{"from": "h-now", "to": "hauptbahnhof", "first": "03:55", "last": "24:45"}, {"from": "hauptbahnhof", "to": "h-now", "first": "04:08", "last": "24:53"}], "zones": [{"between": ["h-now", "kaulsdorf-nord"], "am": [335, 345], "flat": [600, 595], "pm": 280, "other": [515, 520]}, {"between": ["kaulsdorf-nord", "hauptbahnhof"], "am": [280, 290], "flat": 300, "pm": 280, "other": [380, 375]}], "note": "占位"},
+    "u6": {"hours": [7, 9, 15, 18], "level": "derived", "kind": "average", "source": "vbb-gtfs", "date": "2026-12-23 起生效", "trains": [{"from": "kurt-schumacher-platz", "to": "alt-mariendorf", "first": "04:00", "last": "24:40"}, {"from": "alt-mariendorf", "to": "kurt-schumacher-platz", "first": "04:06", "last": "24:36"}], "zones": [{"between": ["kurt-schumacher-platz", "alt-mariendorf"], "am": [265, 260], "flat": 295, "pm": 260, "other": [375, 400]}], "note": "占位"},
+    "u7": {"hours": [7, 9, 15, 18], "level": "derived", "kind": "average", "source": "vbb-gtfs", "date": "2026-12-23 起生效", "trains": [{"from": "rathaus-spandau", "to": "rudow", "first": "04:05", "last": "24:45"}, {"from": "rudow", "to": "rathaus-spandau", "first": "03:54", "last": "24:34"}], "zones": [{"between": ["rathaus-spandau", "rudow"], "am": 300, "flat": 300, "pm": 300, "other": [375, 380]}], "note": "占位"},
+    "u8": {"hours": [7, 9, 15, 18], "level": "derived", "kind": "average", "source": "vbb-gtfs", "date": "2026-12-23 起生效", "trains": [{"from": "wittenau", "to": "hermannstra-e", "first": "03:58", "last": "24:28"}, {"from": "hermannstra-e", "to": "wittenau", "first": "04:02", "last": "24:42"}], "zones": [{"between": ["wittenau", "paracelsus-bad"], "am": 300, "flat": 425, "pm": 300, "other": [445, 435]}, {"between": ["paracelsus-bad", "hermannstra-e"], "am": 300, "flat": 300, "pm": 300, "other": [375, 365]}], "note": "占位"},
+    "u9": {"hours": [7, 9, 15, 18], "level": "derived", "kind": "average", "source": "vbb-gtfs", "date": "2026-12-23 起生效", "trains": [{"from": "osloer-stra-e", "to": "rathaus-steglitz", "first": "04:11", "last": "24:41"}, {"from": "rathaus-steglitz", "to": "osloer-stra-e", "first": "04:21", "last": "24:45"}], "zones": [{"between": ["osloer-stra-e", "rathaus-steglitz"], "am": [245, 240], "flat": 265, "pm": 240, "other": [385, 380]}], "note": "占位"}
+  }
+}

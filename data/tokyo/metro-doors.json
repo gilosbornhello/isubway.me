@@ -1,0 +1,2262 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.2.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "door-jp": {
+      "title": "東京メトロ・都営地下鉄 ドア方向",
+      "publisher": "个人网站（php programing）",
+      "url": "https://plml0923.cloudfree.jp/r01tk0620/door.php",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站写两个方向开哪侧。二手资料，不是运营方确认",
+      "licence": "没有写许可，只取事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "osm-platform": {
+      "title": "OpenStreetMap 站台位置，按有方向的线路量出在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的。底图画错，量出来也会错",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-kasai": {
+      "title": "维基百科日文 葛西駅",
+      "publisher": "维基百科",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E8%91%9B%E8%A5%BF%E9%A7%85&oldid=111504352",
+      "date": "2026-10-24",
+      "accessed": "2026-12-25",
+      "scope": "中间两股是通过线，两座站台在外侧的待避线旁",
+      "licence": "CC BY-SA 4.0，只取事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "ja-baraki": {
+      "title": "维基百科日文 原木中山駅",
+      "publisher": "维基百科",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E5%8E%9F%E6%9C%A8%E4%B8%AD%E5%B1%B1%E9%A7%85&oldid=112103598",
+      "date": "2026-12-11",
+      "accessed": "2026-12-25",
+      "scope": "中间两股是通过线，两座站台在外侧的待避线旁",
+      "licence": "CC BY-SA 4.0，只取事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "mita": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "mita-meguro-to-nishi-takashimadaira",
+          "mita-nishi-takashimadaira-to-meguro"
+        ],
+        "stations": [
+          "mita/meguro",
+          "mita/uchisaiwaicho",
+          "mita/jimbocho",
+          "mita/sengoku",
+          "mita/nishi-sugamo",
+          "mita/shirokane-takanawa"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "mita-meguro-to-nishi-takashimadaira",
+          "mita-nishi-takashimadaira-to-meguro"
+        ],
+        "stations": [
+          "mita/onarimon",
+          "mita/hibiya",
+          "mita/otemachi",
+          "mita/suidobashi",
+          "mita/sugamo",
+          "mita/shin-itabashi",
+          "mita/hasune"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "mita-meguro-to-nishi-takashimadaira"
+        ],
+        "stations": [
+          "mita/mita"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "mita-meguro-to-nishi-takashimadaira",
+          "mita-nishi-takashimadaira-to-meguro"
+        ],
+        "stations": [
+          "mita/shirokanedai",
+          "mita/hakusan",
+          "mita/itabashihoncho",
+          "mita/motohasunuma",
+          "mita/shimura-sakaue",
+          "mita/nishidai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "mita-meguro-to-nishi-takashimadaira"
+        ],
+        "stations": [
+          "mita/shibakoen",
+          "mita/itabashi-kuyakushomae"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "mita-nishi-takashimadaira-to-meguro"
+        ],
+        "stations": [
+          "mita/shin-takashimadaira"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "mita-meguro-to-nishi-takashimadaira",
+          "mita-nishi-takashimadaira-to-meguro"
+        ],
+        "stations": [
+          "mita/kasuga",
+          "mita/shimura-sanchome"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "mita-meguro-to-nishi-takashimadaira"
+        ],
+        "stations": [
+          "mita/shin-takashimadaira"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "mita-nishi-takashimadaira-to-meguro"
+        ],
+        "stations": [
+          "mita/shibakoen",
+          "mita/itabashi-kuyakushomae",
+          "mita/mita"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "door-jp",
+        "note": "表里左右都写，看停哪股道，没有写哪股道开哪边",
+        "routes": [
+          "mita-meguro-to-nishi-takashimadaira",
+          "mita-nishi-takashimadaira-to-meguro"
+        ],
+        "stations": [
+          "mita/takashimadaira"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "door-jp",
+        "note": "终点。表里左右都写，看停哪股道，没有写哪股道开哪边",
+        "routes": [
+          "mita-meguro-to-nishi-takashimadaira",
+          "mita-nishi-takashimadaira-to-meguro"
+        ],
+        "stations": [
+          "mita/nishi-takashimadaira"
+        ]
+      }
+    ],
+    "ginza": [
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "door-jp",
+        "note": "开门表写左。车站 2020 年搬过站台，现在是一座岛式站台，表里可能是以前的；地图量得站台在右。两种说法相反，没有定论",
+        "routes": [
+          "ginza-shibuya-to-asakusa",
+          "ginza-asakusa-to-shibuya"
+        ],
+        "stations": [
+          "ginza/shibuya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "ginza-shibuya-to-asakusa",
+          "ginza-asakusa-to-shibuya"
+        ],
+        "stations": [
+          "ginza/omote-sando",
+          "ginza/aoyama-itchome"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "ginza-shibuya-to-asakusa"
+        ],
+        "stations": [
+          "ginza/tawaramachi",
+          "ginza/akasaka-mitsuke"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "ginza-asakusa-to-shibuya"
+        ],
+        "stations": [
+          "ginza/ueno"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "ginza-shibuya-to-asakusa",
+          "ginza-asakusa-to-shibuya"
+        ],
+        "stations": [
+          "ginza/gaiemmae",
+          "ginza/toranomon",
+          "ginza/suehirocho",
+          "ginza/ueno-hirokoji",
+          "ginza/inaricho"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "ginza-shibuya-to-asakusa"
+        ],
+        "stations": [
+          "ginza/ueno"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "ginza-asakusa-to-shibuya"
+        ],
+        "stations": [
+          "ginza/tawaramachi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "ginza-asakusa-to-shibuya"
+        ],
+        "stations": [
+          "ginza/nihombashi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "ginza-shibuya-to-asakusa",
+          "ginza-asakusa-to-shibuya"
+        ],
+        "stations": [
+          "ginza/tameike-sanno",
+          "ginza/ginza",
+          "ginza/mitsukoshimae",
+          "ginza/kanda"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "ginza-shibuya-to-asakusa"
+        ],
+        "stations": [
+          "ginza/nihombashi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "ginza-asakusa-to-shibuya"
+        ],
+        "stations": [
+          "ginza/akasaka-mitsuke"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "ginza-shibuya-to-asakusa",
+          "ginza-asakusa-to-shibuya"
+        ],
+        "stations": [
+          "ginza/kyobashi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "ginza-asakusa-to-shibuya"
+        ],
+        "stations": [
+          "ginza/shimbashi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "note": "地图上离这股道最近的是 1 号站台，在右边 3.3 m；往浅草停的是 2 号站台，在左边 6.1 m，和开门表一样",
+        "routes": [
+          "ginza-shibuya-to-asakusa"
+        ],
+        "stations": [
+          "ginza/shimbashi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "推定（公开地图量得）。开门表左右都写，看停哪股道；地图上这条交路走的股道，站台在左边",
+        "routes": [
+          "ginza-shibuya-to-asakusa",
+          "ginza-asakusa-to-shibuya"
+        ],
+        "stations": [
+          "ginza/asakusa"
+        ]
+      }
+    ],
+    "marunouchi": [
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "door-jp",
+        "note": "开门表左右都写，看停哪股道，没有写哪股道开哪边。地图上量不出这股道的站台在哪边",
+        "routes": [
+          "marunouchi-ogikubo-to-ikebukuro",
+          "marunouchi-ikebukuro-to-ogikubo"
+        ],
+        "stations": [
+          "marunouchi/ogikubo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "marunouchi-ogikubo-to-ikebukuro",
+          "marunouchi-ikebukuro-to-ogikubo"
+        ],
+        "stations": [
+          "marunouchi/minami-asagaya",
+          "marunouchi/shin-nakano",
+          "marunouchi/shinjuku-gyoemmae",
+          "marunouchi/yotsuya-sanchome",
+          "marunouchi/ochanomizu",
+          "marunouchi/korakuen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "marunouchi-ogikubo-to-ikebukuro"
+        ],
+        "stations": [
+          "marunouchi/myogadani"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "marunouchi-ikebukuro-to-ogikubo"
+        ],
+        "stations": [
+          "marunouchi/yotsuya",
+          "marunouchi/otemachi",
+          "marunouchi/akasaka-mitsuke"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "marunouchi-ogikubo-to-ikebukuro",
+          "marunouchi-ikebukuro-to-ogikubo"
+        ],
+        "stations": [
+          "marunouchi/shin-koenji",
+          "marunouchi/higashi-koenji",
+          "marunouchi/nishi-shinjuku",
+          "marunouchi/kokkai-gijidomae",
+          "marunouchi/awajicho",
+          "marunouchi/shin-otsuka"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "marunouchi-ogikubo-to-ikebukuro"
+        ],
+        "stations": [
+          "marunouchi/yotsuya",
+          "marunouchi/otemachi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "marunouchi-ikebukuro-to-ogikubo"
+        ],
+        "stations": [
+          "marunouchi/myogadani",
+          "marunouchi/hongo-sanchome"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "marunouchi-ogikubo-to-ikebukuro",
+          "marunouchi-ikebukuro-to-ogikubo"
+        ],
+        "stations": [
+          "marunouchi/nakano-sakaue",
+          "marunouchi/shinjuku",
+          "marunouchi/ginza",
+          "marunouchi/tokyo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "marunouchi-ikebukuro-to-ogikubo"
+        ],
+        "stations": [
+          "marunouchi/shinjuku-sanchome",
+          "marunouchi/kasumigaseki"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "marunouchi-ogikubo-to-ikebukuro"
+        ],
+        "stations": [
+          "marunouchi/akasaka-mitsuke"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "marunouchi-ogikubo-to-ikebukuro"
+        ],
+        "stations": [
+          "marunouchi/shinjuku-sanchome"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "door-jp",
+        "note": "开门表写左，地图量得站台在右。两种说法相反，没有定论",
+        "routes": [
+          "marunouchi-ogikubo-to-ikebukuro"
+        ],
+        "stations": [
+          "marunouchi/kasumigaseki",
+          "marunouchi/hongo-sanchome"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "推定（公开地图量得）。开门表左右都写，看停哪股道；地图上这条交路走的股道，站台在右边",
+        "routes": [
+          "marunouchi-ogikubo-to-ikebukuro",
+          "marunouchi-ikebukuro-to-ogikubo"
+        ],
+        "stations": [
+          "marunouchi/ikebukuro"
+        ]
+      }
+    ],
+    "marunouchi-branch": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "推定（公开地图量得）。开门表左右都写，看停哪股道；地图上这条交路走的股道，站台在右边",
+        "routes": [
+          "marunouchi-branch-honancho-to-nakano-sakaue",
+          "marunouchi-branch-nakano-sakaue-to-honancho"
+        ],
+        "stations": [
+          "marunouchi-branch/honancho"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "marunouchi-branch-honancho-to-nakano-sakaue",
+          "marunouchi-branch-nakano-sakaue-to-honancho"
+        ],
+        "stations": [
+          "marunouchi-branch/nakano-fujimicho",
+          "marunouchi-branch/nakano-shimbashi"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "door-jp",
+        "note": "开门表左右都写，看停哪股道，没有写哪股道开哪边。地图上这股道两边都有站台",
+        "routes": [
+          "marunouchi-branch-honancho-to-nakano-sakaue",
+          "marunouchi-branch-nakano-sakaue-to-honancho"
+        ],
+        "stations": [
+          "marunouchi-branch/nakano-sakaue"
+        ]
+      }
+    ],
+    "hibiya": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "hibiya-naka-meguro-to-kita-senju",
+          "hibiya-kita-senju-to-naka-meguro"
+        ],
+        "stations": [
+          "hibiya/naka-meguro"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "hibiya-naka-meguro-to-kita-senju"
+        ],
+        "stations": [
+          "hibiya/ebisu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "hibiya-naka-meguro-to-kita-senju",
+          "hibiya-kita-senju-to-naka-meguro"
+        ],
+        "stations": [
+          "hibiya/hiro-o",
+          "hibiya/roppongi",
+          "hibiya/kamiyacho",
+          "hibiya/tsukiji",
+          "hibiya/kayabacho",
+          "hibiya/kodemmacho",
+          "hibiya/akihabara",
+          "hibiya/ueno",
+          "hibiya/iriya",
+          "hibiya/minowa",
+          "hibiya/minami-senju"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "hibiya-naka-meguro-to-kita-senju",
+          "hibiya-kita-senju-to-naka-meguro"
+        ],
+        "stations": [
+          "hibiya/toranomon-hills",
+          "hibiya/hibiya",
+          "hibiya/ningyocho"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "hibiya-kita-senju-to-naka-meguro"
+        ],
+        "stations": [
+          "hibiya/ebisu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "hibiya-naka-meguro-to-kita-senju",
+          "hibiya-kita-senju-to-naka-meguro"
+        ],
+        "stations": [
+          "hibiya/kasumigaseki",
+          "hibiya/hatchobori",
+          "hibiya/naka-okachimachi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "hibiya-kita-senju-to-naka-meguro"
+        ],
+        "stations": [
+          "hibiya/ginza",
+          "hibiya/higashi-ginza"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "hibiya-naka-meguro-to-kita-senju"
+        ],
+        "stations": [
+          "hibiya/ginza",
+          "hibiya/higashi-ginza"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "hibiya-naka-meguro-to-kita-senju"
+        ],
+        "stations": [
+          "hibiya/kita-senju"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "推定（公开地图量得）。开门表左右都写，看停哪股道；地图上这条交路走的股道，站台在右边",
+        "routes": [
+          "hibiya-kita-senju-to-naka-meguro"
+        ],
+        "stations": [
+          "hibiya/kita-senju"
+        ]
+      }
+    ],
+    "tozai": [
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "door-jp",
+        "note": "开门表左右都写，看停哪股道，没有写哪股道开哪边。地图上量不出这股道的站台在哪边",
+        "routes": [
+          "tozai-nakano-to-nishi-funabashi",
+          "tozai-nishi-funabashi-to-nakano"
+        ],
+        "stations": [
+          "tozai/nakano"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "tozai-nakano-to-nishi-funabashi",
+          "tozai-nishi-funabashi-to-nakano"
+        ],
+        "stations": [
+          "tozai/ochiai"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "tozai-nishi-funabashi-to-nakano"
+        ],
+        "stations": [
+          "tozai/kagurazaka"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "tozai-nakano-to-nishi-funabashi",
+          "tozai-nishi-funabashi-to-nakano"
+        ],
+        "stations": [
+          "tozai/otemachi",
+          "tozai/nihombashi",
+          "tozai/kayabacho"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "tozai-nakano-to-nishi-funabashi"
+        ],
+        "stations": [
+          "tozai/kiba"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "tozai-nakano-to-nishi-funabashi"
+        ],
+        "stations": [
+          "tozai/minami-sunamachi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "tozai-nakano-to-nishi-funabashi",
+          "tozai-nishi-funabashi-to-nakano"
+        ],
+        "stations": [
+          "tozai/takadanobaba",
+          "tozai/nishi-kasai",
+          "tozai/minami-gyotoku",
+          "tozai/gyotoku"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "中间两股是通过线，靠左行车，外侧的站台在左边。公开地图量得的站台也在这一侧",
+        "also": [
+          {
+            "source": "ja-kasai"
+          }
+        ],
+        "routes": [
+          "tozai-nakano-to-nishi-funabashi",
+          "tozai-nishi-funabashi-to-nakano"
+        ],
+        "stations": [
+          "tozai/kasai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "中间两股是通过线，靠左行车，外侧的站台在左边。公开地图量得的站台也在这一侧",
+        "also": [
+          {
+            "source": "ja-baraki"
+          }
+        ],
+        "routes": [
+          "tozai-nakano-to-nishi-funabashi",
+          "tozai-nishi-funabashi-to-nakano"
+        ],
+        "stations": [
+          "tozai/baraki-nakayama"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "tozai-nishi-funabashi-to-nakano"
+        ],
+        "stations": [
+          "tozai/iidabashi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "tozai-nakano-to-nishi-funabashi",
+          "tozai-nishi-funabashi-to-nakano"
+        ],
+        "stations": [
+          "tozai/waseda",
+          "tozai/kudanshita",
+          "tozai/takebashi",
+          "tozai/monzen-nakacho",
+          "tozai/toyocho",
+          "tozai/urayasu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "tozai-nakano-to-nishi-funabashi"
+        ],
+        "stations": [
+          "tozai/iidabashi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "tozai-nakano-to-nishi-funabashi"
+        ],
+        "stations": [
+          "tozai/kagurazaka"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "推定（公开地图量得）。开门表左右都写，看停哪股道；地图上这条交路走的股道，站台在右边",
+        "routes": [
+          "tozai-nakano-to-nishi-funabashi",
+          "tozai-nishi-funabashi-to-nakano"
+        ],
+        "stations": [
+          "tozai/myoden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "推定（公开地图量得）。开门表左右都写，看停哪股道；地图上这条交路走的股道，站台在左边",
+        "routes": [
+          "tozai-nakano-to-nishi-funabashi",
+          "tozai-nishi-funabashi-to-nakano"
+        ],
+        "stations": [
+          "tozai/nishi-funabashi"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "door-jp",
+        "note": "开门表写右。车站条目写 2024 年给往中野的车另建了一座站台，没有写开哪边；开门表是搬站台以前还是以后的，没有写",
+        "routes": [
+          "tozai-nishi-funabashi-to-nakano"
+        ],
+        "stations": [
+          "tozai/minami-sunamachi"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "door-jp",
+        "note": "开门表写右，地图量得站台在左。两种说法相反，没有定论",
+        "routes": [
+          "tozai-nishi-funabashi-to-nakano"
+        ],
+        "stations": [
+          "tozai/kiba"
+        ]
+      }
+    ],
+    "chiyoda": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "chiyoda-yoyogi-uehara-to-kita-ayase",
+          "chiyoda-kita-ayase-to-yoyogi-uehara"
+        ],
+        "stations": [
+          "chiyoda/yoyogi-uehara"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "chiyoda-yoyogi-uehara-to-kita-ayase"
+        ],
+        "stations": [
+          "chiyoda/nezu",
+          "chiyoda/sendagi",
+          "chiyoda/kita-ayase"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "chiyoda-kita-ayase-to-yoyogi-uehara"
+        ],
+        "stations": [
+          "chiyoda/machiya",
+          "chiyoda/nishi-nippori"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "chiyoda-yoyogi-uehara-to-kita-ayase",
+          "chiyoda-kita-ayase-to-yoyogi-uehara"
+        ],
+        "stations": [
+          "chiyoda/yoyogi-koen",
+          "chiyoda/akasaka",
+          "chiyoda/shin-ochanomizu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "chiyoda-yoyogi-uehara-to-kita-ayase",
+          "chiyoda-kita-ayase-to-yoyogi-uehara"
+        ],
+        "stations": [
+          "chiyoda/meiji-jingumae",
+          "chiyoda/omote-sando",
+          "chiyoda/nogizaka",
+          "chiyoda/kokkai-gijidomae",
+          "chiyoda/kasumigaseki",
+          "chiyoda/hibiya",
+          "chiyoda/nijubashimae",
+          "chiyoda/otemachi",
+          "chiyoda/yushima",
+          "chiyoda/kita-senju"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "chiyoda-yoyogi-uehara-to-kita-ayase"
+        ],
+        "stations": [
+          "chiyoda/machiya"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "chiyoda-kita-ayase-to-yoyogi-uehara"
+        ],
+        "stations": [
+          "chiyoda/kita-ayase",
+          "chiyoda/sendagi",
+          "chiyoda/nezu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "chiyoda-yoyogi-uehara-to-kita-ayase"
+        ],
+        "stations": [
+          "chiyoda/nishi-nippori"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "推定（公开地图量得）。开门表左右都写，看停哪股道；地图上这条交路走的股道，站台在右边",
+        "routes": [
+          "chiyoda-yoyogi-uehara-to-kita-ayase",
+          "chiyoda-kita-ayase-to-yoyogi-uehara"
+        ],
+        "stations": [
+          "chiyoda/ayase"
+        ]
+      }
+    ],
+    "yurakucho": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "yurakucho-wakoshi-to-shin-kiba",
+          "yurakucho-shin-kiba-to-wakoshi"
+        ],
+        "stations": [
+          "yurakucho/wakoshi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "yurakucho-wakoshi-to-shin-kiba",
+          "yurakucho-shin-kiba-to-wakoshi"
+        ],
+        "stations": [
+          "yurakucho/hikawadai",
+          "yurakucho/shintomicho"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "yurakucho-wakoshi-to-shin-kiba",
+          "yurakucho-shin-kiba-to-wakoshi"
+        ],
+        "stations": [
+          "yurakucho/chikatetsu-narimasu",
+          "yurakucho/kanamecho",
+          "yurakucho/ikebukuro",
+          "yurakucho/gokokuji",
+          "yurakucho/edogawabashi",
+          "yurakucho/iidabashi",
+          "yurakucho/nagatacho",
+          "yurakucho/tsukishima",
+          "yurakucho/tatsumi",
+          "yurakucho/shin-kiba"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "yurakucho-wakoshi-to-shin-kiba"
+        ],
+        "stations": [
+          "yurakucho/senkawa",
+          "yurakucho/toyosu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "yurakucho-shin-kiba-to-wakoshi"
+        ],
+        "stations": [
+          "yurakucho/ichigaya",
+          "yurakucho/yurakucho"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "yurakucho-wakoshi-to-shin-kiba",
+          "yurakucho-shin-kiba-to-wakoshi"
+        ],
+        "stations": [
+          "yurakucho/chikatetsu-akatsuka",
+          "yurakucho/heiwadai",
+          "yurakucho/higashi-ikebukuro",
+          "yurakucho/sakuradamon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "yurakucho-wakoshi-to-shin-kiba"
+        ],
+        "stations": [
+          "yurakucho/ichigaya",
+          "yurakucho/yurakucho"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "yurakucho-shin-kiba-to-wakoshi"
+        ],
+        "stations": [
+          "yurakucho/senkawa"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "yurakucho-wakoshi-to-shin-kiba",
+          "yurakucho-shin-kiba-to-wakoshi"
+        ],
+        "stations": [
+          "yurakucho/kojimachi",
+          "yurakucho/ginza-itchome"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "yurakucho-shin-kiba-to-wakoshi"
+        ],
+        "stations": [
+          "yurakucho/toyosu"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "door-jp",
+        "note": "开门表左右都写，看停哪股道，没有写哪股道开哪边。地图上量不出这股道的站台在哪边",
+        "routes": [
+          "yurakucho-wakoshi-to-shin-kiba"
+        ],
+        "stations": [
+          "yurakucho/kotake-mukaihara"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "推定（公开地图量得）。开门表左右都写，看停哪股道；地图上这条交路走的股道，站台在右边",
+        "routes": [
+          "yurakucho-shin-kiba-to-wakoshi"
+        ],
+        "stations": [
+          "yurakucho/kotake-mukaihara"
+        ]
+      }
+    ],
+    "hanzomon": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "hanzomon-shibuya-to-oshiage",
+          "hanzomon-oshiage-to-shibuya"
+        ],
+        "stations": [
+          "hanzomon/shibuya",
+          "hanzomon/omote-sando",
+          "hanzomon/aoyama-itchome",
+          "hanzomon/nagatacho",
+          "hanzomon/jimbocho",
+          "hanzomon/suitengumae"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "hanzomon-shibuya-to-oshiage"
+        ],
+        "stations": [
+          "hanzomon/otemachi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "hanzomon-oshiage-to-shibuya"
+        ],
+        "stations": [
+          "hanzomon/kiyosumi-shirakawa"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "hanzomon-shibuya-to-oshiage",
+          "hanzomon-oshiage-to-shibuya"
+        ],
+        "stations": [
+          "hanzomon/hanzomon",
+          "hanzomon/mitsukoshimae",
+          "hanzomon/kinshicho"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "hanzomon-shibuya-to-oshiage"
+        ],
+        "stations": [
+          "hanzomon/kiyosumi-shirakawa"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "hanzomon-oshiage-to-shibuya"
+        ],
+        "stations": [
+          "hanzomon/otemachi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "hanzomon-shibuya-to-oshiage"
+        ],
+        "stations": [
+          "hanzomon/sumiyoshi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "hanzomon-shibuya-to-oshiage"
+        ],
+        "stations": [
+          "hanzomon/kudanshita"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "hanzomon-oshiage-to-shibuya"
+        ],
+        "stations": [
+          "hanzomon/kudanshita",
+          "hanzomon/sumiyoshi"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "door-jp",
+        "note": "开门表左右都写，看停哪股道，没有写哪股道开哪边。地图上量不出这股道的站台在哪边",
+        "routes": [
+          "hanzomon-shibuya-to-oshiage",
+          "hanzomon-oshiage-to-shibuya"
+        ],
+        "stations": [
+          "hanzomon/oshiage"
+        ]
+      }
+    ],
+    "namboku": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "namboku-meguro-to-akabane-iwabuchi"
+        ],
+        "stations": [
+          "namboku/meguro"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "namboku-meguro-to-akabane-iwabuchi",
+          "namboku-akabane-iwabuchi-to-meguro"
+        ],
+        "stations": [
+          "namboku/azabu-juban",
+          "namboku/tameike-sanno",
+          "namboku/todaimae",
+          "namboku/nishigahara"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "namboku-akabane-iwabuchi-to-meguro"
+        ],
+        "stations": [
+          "namboku/roppongi-itchome",
+          "namboku/korakuen"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "namboku-meguro-to-akabane-iwabuchi"
+        ],
+        "stations": [
+          "namboku/roppongi-itchome",
+          "namboku/korakuen"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "namboku-meguro-to-akabane-iwabuchi",
+          "namboku-akabane-iwabuchi-to-meguro"
+        ],
+        "stations": [
+          "namboku/nagatacho",
+          "namboku/yotsuya",
+          "namboku/ichigaya",
+          "namboku/iidabashi",
+          "namboku/hon-komagome",
+          "namboku/komagome",
+          "namboku/oji",
+          "namboku/shimo",
+          "namboku/akabane-iwabuchi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "namboku-akabane-iwabuchi-to-meguro"
+        ],
+        "stations": [
+          "namboku/meguro"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "namboku-meguro-to-akabane-iwabuchi",
+          "namboku-akabane-iwabuchi-to-meguro"
+        ],
+        "stations": [
+          "namboku/shirokanedai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "namboku-meguro-to-akabane-iwabuchi",
+          "namboku-akabane-iwabuchi-to-meguro"
+        ],
+        "stations": [
+          "namboku/shirokane-takanawa"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "namboku-meguro-to-akabane-iwabuchi",
+          "namboku-akabane-iwabuchi-to-meguro"
+        ],
+        "stations": [
+          "namboku/oji-kamiya"
+        ]
+      }
+    ],
+    "fukutoshin": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "fukutoshin-wakoshi-to-shibuya",
+          "fukutoshin-shibuya-to-wakoshi"
+        ],
+        "stations": [
+          "fukutoshin/wakoshi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "fukutoshin-wakoshi-to-shibuya",
+          "fukutoshin-shibuya-to-wakoshi"
+        ],
+        "stations": [
+          "fukutoshin/hikawadai"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "fukutoshin-wakoshi-to-shibuya",
+          "fukutoshin-shibuya-to-wakoshi"
+        ],
+        "stations": [
+          "fukutoshin/chikatetsu-narimasu",
+          "fukutoshin/senkawa",
+          "fukutoshin/zoshigaya",
+          "fukutoshin/nishi-waseda",
+          "fukutoshin/meiji-jingumae"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "fukutoshin-wakoshi-to-shibuya",
+          "fukutoshin-shibuya-to-wakoshi"
+        ],
+        "stations": [
+          "fukutoshin/chikatetsu-akatsuka",
+          "fukutoshin/heiwadai",
+          "fukutoshin/kanamecho",
+          "fukutoshin/ikebukuro",
+          "fukutoshin/kita-sando"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "fukutoshin-wakoshi-to-shibuya",
+          "fukutoshin-shibuya-to-wakoshi"
+        ],
+        "stations": [
+          "fukutoshin/shinjuku-sanchome"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "推定（公开地图量得）。开门表左右都写，看停哪股道；地图上这条交路走的股道，站台在左边",
+        "routes": [
+          "fukutoshin-wakoshi-to-shibuya",
+          "fukutoshin-shibuya-to-wakoshi"
+        ],
+        "stations": [
+          "fukutoshin/kotake-mukaihara",
+          "fukutoshin/higashi-shinjuku",
+          "fukutoshin/shibuya"
+        ]
+      }
+    ],
+    "asakusa": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "推定（公开地图量得）。开门表左右都写，看停哪股道；地图上这条交路走的股道，站台在左边",
+        "routes": [
+          "asakusa-nishi-magome-to-oshiage",
+          "asakusa-oshiage-to-nishi-magome"
+        ],
+        "stations": [
+          "asakusa/nishi-magome",
+          "asakusa/sengakuji",
+          "asakusa/oshiage"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "asakusa-nishi-magome-to-oshiage",
+          "asakusa-oshiage-to-nishi-magome"
+        ],
+        "stations": [
+          "asakusa/magome",
+          "asakusa/nakanobu",
+          "asakusa/togoshi",
+          "asakusa/mita",
+          "asakusa/ningyocho"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "asakusa-nishi-magome-to-oshiage",
+          "asakusa-oshiage-to-nishi-magome"
+        ],
+        "stations": [
+          "asakusa/gotanda",
+          "asakusa/takanawadai",
+          "asakusa/asakusabashi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "asakusa-nishi-magome-to-oshiage",
+          "asakusa-oshiage-to-nishi-magome"
+        ],
+        "stations": [
+          "asakusa/daimon",
+          "asakusa/shimbashi",
+          "asakusa/kuramae"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "asakusa-nishi-magome-to-oshiage"
+        ],
+        "stations": [
+          "asakusa/nihombashi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "asakusa-oshiage-to-nishi-magome"
+        ],
+        "stations": [
+          "asakusa/asakusa"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "asakusa-nishi-magome-to-oshiage",
+          "asakusa-oshiage-to-nishi-magome"
+        ],
+        "stations": [
+          "asakusa/higashi-ginza",
+          "asakusa/takaracho",
+          "asakusa/higashi-nihombashi",
+          "asakusa/honjo-azumabashi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "asakusa-nishi-magome-to-oshiage"
+        ],
+        "stations": [
+          "asakusa/asakusa"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "asakusa-oshiage-to-nishi-magome"
+        ],
+        "stations": [
+          "asakusa/nihombashi"
+        ]
+      }
+    ],
+    "shinjuku": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "shinjuku-shinjuku-to-motoyawata",
+          "shinjuku-motoyawata-to-shinjuku"
+        ],
+        "stations": [
+          "shinjuku/shinjuku",
+          "shinjuku/morishita",
+          "shinjuku/kikukawa",
+          "shinjuku/nishi-ojima",
+          "shinjuku/ichinoe",
+          "shinjuku/mizue",
+          "shinjuku/shinozaki"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "shinjuku-shinjuku-to-motoyawata"
+        ],
+        "stations": [
+          "shinjuku/shinjuku-sanchome"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "shinjuku-shinjuku-to-motoyawata",
+          "shinjuku-motoyawata-to-shinjuku"
+        ],
+        "stations": [
+          "shinjuku/ogawamachi",
+          "shinjuku/hamacho"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "shinjuku-motoyawata-to-shinjuku"
+        ],
+        "stations": [
+          "shinjuku/shinjuku-sanchome"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "shinjuku-shinjuku-to-motoyawata",
+          "shinjuku-motoyawata-to-shinjuku"
+        ],
+        "stations": [
+          "shinjuku/akebonobashi",
+          "shinjuku/ichigaya",
+          "shinjuku/bakuro-yokoyama",
+          "shinjuku/sumiyoshi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写侧式站台，地图上对向轨道在右边，推得也开左",
+        "routes": [
+          "shinjuku-motoyawata-to-shinjuku"
+        ],
+        "stations": [
+          "shinjuku/higashi-ojima"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "shinjuku-shinjuku-to-motoyawata"
+        ],
+        "stations": [
+          "shinjuku/kudanshita"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "shinjuku-shinjuku-to-motoyawata",
+          "shinjuku-motoyawata-to-shinjuku"
+        ],
+        "stations": [
+          "shinjuku/jimbocho",
+          "shinjuku/funabori"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "shinjuku-shinjuku-to-motoyawata"
+        ],
+        "stations": [
+          "shinjuku/higashi-ojima"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "shinjuku-motoyawata-to-shinjuku"
+        ],
+        "stations": [
+          "shinjuku/kudanshita"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "推定（公开地图量得）。开门表左右都写，看停哪股道；地图上这条交路走的股道，站台在右边",
+        "routes": [
+          "shinjuku-shinjuku-to-motoyawata",
+          "shinjuku-motoyawata-to-shinjuku"
+        ],
+        "stations": [
+          "shinjuku/iwamotocho"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "door-jp",
+        "note": "开门表左右都写，看停哪股道，没有写哪股道开哪边。地图上量不出这股道的站台在哪边",
+        "routes": [
+          "shinjuku-shinjuku-to-motoyawata",
+          "shinjuku-motoyawata-to-shinjuku"
+        ],
+        "stations": [
+          "shinjuku/ojima",
+          "shinjuku/motoyawata"
+        ]
+      }
+    ],
+    "oedo": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "note": "都厅前有两座站台，开门表分两行写。这是往新宿西口那一头的站台；往光丘那一头的站台开右",
+        "routes": [
+          "oedo-tochomae-to-hikarigaoka",
+          "oedo-hikarigaoka-to-tochomae"
+        ],
+        "stations": [
+          "oedo/tochomae"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "note": "都厅前有两座站台，开门表分两行写。这是往光丘那一头的站台；往新宿西口那一头的站台开左",
+        "routes": [
+          "oedo-tochomae-to-hikarigaoka",
+          "oedo-hikarigaoka-to-tochomae"
+        ],
+        "stations": [
+          "oedo/tochomae-2"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "oedo-tochomae-to-hikarigaoka",
+          "oedo-hikarigaoka-to-tochomae"
+        ],
+        "stations": [
+          "oedo/shinjuku-nishiguchi",
+          "oedo/iidabashi",
+          "oedo/hongo-sanchome",
+          "oedo/shin-okachimachi",
+          "oedo/daimon",
+          "oedo/aoyama-itchome",
+          "oedo/yoyogi",
+          "oedo/shinjuku",
+          "oedo/higashi-nakano",
+          "oedo/hikarigaoka"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "公开地图量得的站台也在这一侧",
+        "routes": [
+          "oedo-tochomae-to-hikarigaoka"
+        ],
+        "stations": [
+          "oedo/kasuga"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "oedo-tochomae-to-hikarigaoka",
+          "oedo-hikarigaoka-to-tochomae"
+        ],
+        "stations": [
+          "oedo/higashi-shinjuku",
+          "oedo/wakamatsu-kawada",
+          "oedo/ushigome-yanagicho",
+          "oedo/ushigome-kagurazaka",
+          "oedo/ueno-okachimachi",
+          "oedo/kuramae",
+          "oedo/ryogoku",
+          "oedo/morishita",
+          "oedo/monzen-nakacho",
+          "oedo/tsukishima",
+          "oedo/tsukijishijo",
+          "oedo/shiodome",
+          "oedo/akabanebashi",
+          "oedo/azabu-juban",
+          "oedo/kokuritsu-kyogijo",
+          "oedo/nishi-shinjuku-gochome",
+          "oedo/nakano-sakaue",
+          "oedo/nakai",
+          "oedo/ochiai-minami-nagasaki",
+          "oedo/shin-egota",
+          "oedo/nerima",
+          "oedo/toshimaen",
+          "oedo/nerima-kasugacho"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "note": "车站条目写岛式站台，地图上对向轨道在右边，推得也开右",
+        "routes": [
+          "oedo-hikarigaoka-to-tochomae"
+        ],
+        "stations": [
+          "oedo/kasuga"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "door-jp",
+        "single": true,
+        "routes": [
+          "oedo-tochomae-to-hikarigaoka",
+          "oedo-hikarigaoka-to-tochomae"
+        ],
+        "stations": [
+          "oedo/kachidoki",
+          "oedo/roppongi"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "door-jp",
+        "note": "开门表左右都写，看停哪股道，没有写哪股道开哪边。地图上量不出这股道的站台在哪边",
+        "routes": [
+          "oedo-tochomae-to-hikarigaoka",
+          "oedo-hikarigaoka-to-tochomae"
+        ],
+        "stations": [
+          "oedo/kiyosumi-shirakawa"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

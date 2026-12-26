@@ -1,0 +1,574 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车。型号、节数、最高速度和大部分车体尺寸有公开资料；起动、制动没有查到各线自己的数，按国家标准的下限推定，不套上海的车。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "gb-7928": {
+      "title": "GB/T 7928-2003《地铁车辆通用技术条件》第 6.12、6.13 条",
+      "publisher": "国家标准，转载页",
+      "url": "https://m.book118.com/html/2019/0829/8041105016002045.shtm",
+      "date": "2003-12-05",
+      "accessed": "2026-12-25",
+      "scope": "没有特殊要求时的下限：0 到 40 km/h 平均加速度 0.83，常用制动 1.0，紧急制动 1.2。只见转载，不是某一条线的车",
+      "licence": "标准文本，没有写开放许可，只引用数值",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "sy-3c": {
+      "title": "抢工期、保质量 沈阳地铁3号线西段（李达站-南李官站）开启空载试运行",
+      "publisher": "人民网，辽宁省人民政府网站转载",
+      "url": "https://www.ln.gov.cn/web/ywdt/zymtkln/2024091908260195242/",
+      "date": "2024-09-19",
+      "accessed": "2026-12-25",
+      "scope": "3 号线车：中车大连造，标准 B 型车，6 节，4 动 2 拖，最高 80 km/h",
+      "licence": "政府网站，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "sy-24": {
+      "title": "沈阳地铁2、4号线车辆运输项目竞标公告",
+      "publisher": "中车大连机车车辆有限公司",
+      "url": "https://www.crrcgc.cc/dl/2023-03/07/article_051599CE16D24BA9B09E0BB78DE11EDB.html",
+      "date": "2023-03-07",
+      "accessed": "2026-12-25",
+      "scope": "2、4 号线车单节图纸尺寸：动车 19.52 m，拖车 20.14 m，宽 2.8 m，高 3.82 m；每列 6 节",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "sy-910": {
+      "title": "“大连造”沈阳地铁9、10号线首批列车正式交付",
+      "publisher": "中国中车",
+      "url": "https://www.crrcgc.cc/crrcgc/2018-08/28/article_431158B173434DEB88A1C5DFE3E6B2A6.html",
+      "date": "2018-08-28",
+      "accessed": "2026-12-25",
+      "scope": "9、10 号线车：6 节，4 动 2 拖，长约 118 m，最大宽度 2.8 m，最高 80 km/h",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-1": {
+      "title": "沈阳地铁1号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96183384",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2": {
+      "title": "沈阳地铁2号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96183495",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3": {
+      "title": "沈阳地铁3号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96183561",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4": {
+      "title": "沈阳地铁4号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96183604",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-9": {
+      "title": "沈阳地铁9号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96183716",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-10": {
+      "title": "沈阳地铁10号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96183315",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-city": {
+      "title": "沈阳地铁",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96183281",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "总表里各线的里程、编组和最高速度，以及车辆一节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "B": {}
+  },
+  "fleets": {
+    "1-6b": {
+      "line": "1",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 114,
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "条目写每节 19 m，6 节相加。车钩和头车多出来的没有算，实际略长"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "2-6b": {
+      "line": "2",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.98,
+        "level": "inferred",
+        "source": "sy-24",
+        "note": "3 动 3 拖，按单节图纸尺寸相加。2 号线两家厂的车，取中车大连这批"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "sy-24",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.82,
+        "level": "public",
+        "source": "sy-24",
+        "hand": "first"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "3-6b": {
+      "line": "3",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "sy-3c",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118,
+        "level": "inferred",
+        "source": "sy-910",
+        "note": "没有查到这批车的数，按本市 9、10 号线同厂同是 4 动 2 拖的 B 型车"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "sy-910",
+        "note": "没有查到这批车的数，按本市 9、10 号线同厂同是 4 动 2 拖的 B 型车"
+      },
+      "heightM": {
+        "value": 3.82,
+        "level": "inferred",
+        "source": "sy-24",
+        "note": "没有查到这批车的数，按本市 4 号线同厂的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "4-6b": {
+      "line": "4",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.36,
+        "level": "inferred",
+        "source": "sy-24",
+        "note": "4 动 2 拖，按单节图纸尺寸相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "sy-24",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.82,
+        "level": "public",
+        "source": "sy-24",
+        "hand": "first"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "9-6b": {
+      "line": "9",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "sy-910",
+        "hand": "first"
+      },
+      "lengthM": {
+        "value": 118,
+        "level": "public",
+        "source": "sy-910",
+        "hand": "first",
+        "note": "写约 118 m"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "sy-910",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.82,
+        "level": "inferred",
+        "source": "sy-24",
+        "note": "没有查到这批车的数，按本市 4 号线同厂的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "10-6b": {
+      "line": "10",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "sy-910",
+        "hand": "first"
+      },
+      "lengthM": {
+        "value": 118,
+        "level": "public",
+        "source": "sy-910",
+        "hand": "first",
+        "note": "写约 118 m"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "sy-910",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.82,
+        "level": "inferred",
+        "source": "sy-24",
+        "note": "没有查到这批车的数，按本市 4 号线同厂的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    }
+  },
+  "routes": {
+    "1-shisanhao-jie-to-shuangma": "1-6b",
+    "1-shuangma-to-shisanhao-jie": "1-6b",
+    "1-shisanhao-jie-to-dongdayingjie": "1-6b",
+    "1-dongdayingjie-to-shisanhao-jie": "1-6b",
+    "2-pu-tian-road-to-taoxian-airport": "2-6b",
+    "2-taoxian-airport-to-pu-tian-road": "2-6b",
+    "3-lida-to-fangjialan": "3-6b",
+    "3-fangjialan-to-lida": "3-6b",
+    "3-ganguan-to-fangjialan": "3-6b",
+    "3-fangjialan-to-ganguan": "3-6b",
+    "4-zhengxinlu-to-chuangxin-lu": "4-6b",
+    "4-chuangxin-lu-to-zhengxinlu": "4-6b",
+    "9-nujianggongyuan-to-jianzhudaxue": "9-6b",
+    "9-jianzhudaxue-to-nujianggongyuan": "9-6b",
+    "10-dingxianghu-to-zhangshabu": "10-6b",
+    "10-zhangshabu-to-dingxianghu": "10-6b"
+  },
+  "services": {}
+}

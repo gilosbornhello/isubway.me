@@ -1,5 +1,5 @@
 import type { AutoAsk } from '../core/metro-auto.ts'
-import { cabLookOf, frontLookOf, levelName, lineCabOf, wayOf, type Train } from '../line/metro-cabs.ts'
+import { cabLookOf, frontLookOf, levelName, lineCabOf, wayOf, wayTitle, type Train } from '../line/metro-cabs.ts'
 import type { Fleet } from '../line/metro-fleet.ts'
 import { button, el } from './start.ts'
 import { autoText } from './text.metro-auto.zh.ts'
@@ -30,9 +30,10 @@ export function createWayCard({ onUsual, onTrain, onBasis }: WayCardActions): Wa
         node.setAttribute('aria-pressed', String(fleet.id === chosen))
         return node
       }))
-      write(name, tagged(`${way.name} ${own.way.value}`, levelName(own.way.level)))
+      write(name, own.way.value === 'unknown' ? way.name : tagged(wayTitle(own.way.value), levelName(own.way.level)))
       write(later, own.later?.value ?? '')
       write(cab, autoText.cab(tagged(cabLookOf(own.cab.value).name, levelName(own.cab.level)), tagged(frontLookOf(own.front.value).name, levelName(own.front.level))))
+      write(usual, own.way.value === 'GoA1' ? autoText.standIn : autoText.usual)
       manual.setAttribute('aria-pressed', String(!isUsual))
       usual.setAttribute('aria-pressed', String(isUsual))
       write(note, isUsual ? way.who : way.manual?.value ?? autoText.manualNote)
@@ -43,7 +44,7 @@ export function createWayCard({ onUsual, onTrain, onBasis }: WayCardActions): Wa
 /** 开车时顶上那一行：最高速度和平时怎么开，各带资料等级。车型、节数在它前面 */
 export function wayLine(line: string, { topKmh, facts }: Fleet): string {
   const { way } = lineCabOf(line)
-  return `${autoText.tagged(autoText.top(topKmh), autoText.fleetLevels[facts.topKmh.level])} · ${autoText.tagged(autoText.way(wayOf(way.value).name, way.value), levelName(way.level))}`
+  return `${autoText.tagged(autoText.top(topKmh), autoText.fleetLevels[facts.topKmh.level])} · ${way.value === 'unknown' ? wayOf(way.value).name : autoText.tagged(autoText.way(wayOf(way.value).name, way.value), levelName(way.level))}`
 }
 
 export interface PilotMoment { readonly isOn: boolean; readonly ask: AutoAsk | null; readonly kmh: number; readonly manualNote: string | null }

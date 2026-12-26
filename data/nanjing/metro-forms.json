@@ -1,0 +1,632 @@
+{
+  "schema": "itrain.city-forms/1",
+  "version": "0.1.0",
+  "note": "每座站的站台形式：island 岛式，side 侧式，mixed 双岛式或又有岛又有侧，stacked 上下叠。来自站表，公开二手。站台多宽、轨道在哪里没有写。",
+  "sources": {
+    "wiki-1-stations": {
+      "title": "南京地铁1号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95592830",
+      "date": "2026-11-14",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2-stations": {
+      "title": "南京地铁2号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94928602",
+      "date": "2026-10-11",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3-stations": {
+      "title": "南京地铁3号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94741265",
+      "date": "2026-10-04",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4-stations": {
+      "title": "南京地铁4号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94741255",
+      "date": "2026-10-04",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5-stations": {
+      "title": "南京地铁5号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94741402",
+      "date": "2026-10-04",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6-stations": {
+      "title": "南京地铁6号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95850718",
+      "date": "2026-11-27",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-7-stations": {
+      "title": "南京地铁7号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94741395",
+      "date": "2026-10-04",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-10-stations": {
+      "title": "南京地铁10号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95104804",
+      "date": "2026-10-17",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-S1-stations": {
+      "title": "南京地铁S1号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96026643",
+      "date": "2026-12-08",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-S2-stations": {
+      "title": "南京地铁S2号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96026395",
+      "date": "2026-12-08",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-S3-stations": {
+      "title": "南京地铁S3号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94741261",
+      "date": "2026-10-04",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-S6-stations": {
+      "title": "南京地铁S6号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94741508",
+      "date": "2026-10-04",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-S7-stations": {
+      "title": "南京地铁S7号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94963846",
+      "date": "2026-10-12",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-S8-stations": {
+      "title": "南京地铁S8号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94278032",
+      "date": "2026-09-10",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-S9-stations": {
+      "title": "南京地铁S9号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94741294",
+      "date": "2026-10-04",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、里程和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "lines": {
+    "1": {
+      "source": "wiki-1-stations",
+      "island": [
+        "baguazhoudaqiaonan",
+        "badoushan",
+        "yanziji",
+        "jixiangan",
+        "xiaozhuang",
+        "maigaoqiao",
+        "hongshan-zoo",
+        "nanjing-railway-station",
+        "xinmofanmalu",
+        "xuanwumen",
+        "gulou",
+        "zhujianglu",
+        "xinjiekou",
+        "zhangfuyuan",
+        "sanshanjie",
+        "zhonghuamen",
+        "ruanjiandadao",
+        "huashenmiao",
+        "shuanglongdadao",
+        "hedingqiao",
+        "shengtailu",
+        "baijiahu"
+      ],
+      "mixed": [
+        "andemen",
+        "nanjing-south-railway-station"
+      ],
+      "side": [
+        "tianlongsi",
+        "xiaolongwan",
+        "zhushanlu",
+        "tianyindadao",
+        "longmiandadao",
+        "nmu-jiett",
+        "njci",
+        "china-pharmaceutical-university"
+      ]
+    },
+    "2": {
+      "source": "wiki-2-stations",
+      "side": [
+        "yuzui",
+        "youfangqiao",
+        "maqun"
+      ],
+      "island": [
+        "tianbaojie",
+        "qinglianjie",
+        "luotanglu",
+        "yurundajie",
+        "yuantong",
+        "olympic-stadium-east",
+        "xinglongdajie",
+        "yunjinlu",
+        "mochouhu",
+        "hanzhongmen",
+        "shanghailu",
+        "xinjiekou",
+        "daxinggong",
+        "xianmen",
+        "minggugong",
+        "muxuyuan",
+        "xiamafang",
+        "xiaolingwei",
+        "zhonglingjie",
+        "jinmalu",
+        "xianhemen",
+        "xuezelu",
+        "xianlinzhongxin",
+        "yangshangongyuan",
+        "nju-xianlin-campus",
+        "jingtianlu"
+      ],
+      "mixed": [
+        "jiqingmendajie"
+      ]
+    },
+    "3": {
+      "source": "wiki-3-stations",
+      "island": [
+        "linchang",
+        "xinghuolu",
+        "seu-chengxian-college",
+        "taifenglu",
+        "tianruncheng",
+        "wutangguangchang",
+        "nfu-xinzhuang",
+        "jimingsi",
+        "fuqiao",
+        "daxinggong",
+        "changfujie",
+        "fuzimiao",
+        "wudingmen",
+        "yuhuamen",
+        "kazimen",
+        "daminglu",
+        "mingfaguangchang",
+        "hongyundadao",
+        "shengtaixilu",
+        "tianyuanxilu",
+        "jiulonghu",
+        "chengxindadao",
+        "southeast-university-jiulonghu-campus",
+        "shangqinhuaixi",
+        "moling"
+      ],
+      "side": [
+        "liuzhoudonglu",
+        "shangyuanmen",
+        "mozhoudonglu"
+      ],
+      "mixed": [
+        "xiaoshi",
+        "nanjing-railway-station",
+        "nanjing-south-railway-station"
+      ]
+    },
+    "4": {
+      "source": "wiki-4-stations",
+      "mixed": [
+        "xianlinhu"
+      ],
+      "island": [
+        "xiganghuashu",
+        "mengbei",
+        "dongliu",
+        "lingshan",
+        "huitonglu",
+        "jinmalu",
+        "xuzhuang",
+        "jubaoshan",
+        "wangjiawan",
+        "jiangwangmiao",
+        "gangzicun",
+        "jiuhuashan",
+        "jimingsi",
+        "gulou",
+        "yunnanlu",
+        "caochangmen",
+        "longjiang"
+      ]
+    },
+    "5": {
+      "source": "wiki-5-stations",
+      "island": [
+        "fangjiaying",
+        "nanjingxi-railway-station",
+        "jinghaisi",
+        "xiaguan",
+        "yancangqiao",
+        "fujianlu",
+        "hongqiao",
+        "qingchunguangchang",
+        "yunnanlu",
+        "shanghailu",
+        "chaotiangong",
+        "sanshanjie",
+        "fuzimiao",
+        "tongjimen",
+        "guanghuamen",
+        "shimenkan",
+        "qiqiaoweng",
+        "dajiaochang",
+        "shenjiying",
+        "dongshanxiangzhangyuan",
+        "wenjinglu",
+        "dongshan",
+        "xintinglu",
+        "zhushanlu",
+        "keninglu",
+        "qianzhuang",
+        "chengxindadao",
+        "jiulonghunan"
+      ],
+      "stacked": [
+        "wutaishan"
+      ],
+      "side": [
+        "jiyindadao"
+      ]
+    },
+    "6": {
+      "source": "wiki-6-stations",
+      "island": [
+        "qixiashan",
+        "jinlingshihua",
+        "shiyueguangchang",
+        "xingzhijie",
+        "xingxuelu",
+        "yanjiangxincheng",
+        "wanshou",
+        "yingyuannanlu",
+        "huayuanlu",
+        "fuguishan",
+        "minggugong",
+        "guanghuamen",
+        "zhongheqiao",
+        "yingtiandongjie",
+        "nanjing-hospital-of-chinese-medicine",
+        "jichangpaodaojiuzhi",
+        "jiagang"
+      ],
+      "mixed": [
+        "hongshanxincheng",
+        "nanjing-south-railway-station"
+      ],
+      "stacked": [
+        "gangzicun"
+      ]
+    },
+    "7": {
+      "source": "wiki-7-stations",
+      "island": [
+        "xishanqiao",
+        "luotanglu",
+        "taiqinglu",
+        "yongchulu",
+        "jialingjiangdongjie",
+        "zhongsheng",
+        "xinchengkejiyuan",
+        "mengdudajiedong",
+        "yingtiandajie",
+        "nanhu",
+        "dashichating",
+        "mochouhu",
+        "qingliangshan",
+        "caochangmen",
+        "gupinggang",
+        "fujianlu",
+        "zhongfulu",
+        "wutangguangchang",
+        "mufushan",
+        "xiaozhuang",
+        "wanshou",
+        "dingjiazhuang",
+        "dingjiazhuangnan",
+        "yaohuaxincun",
+        "yaohuamen",
+        "xianxinlu"
+      ],
+      "mixed": [
+        "mufuxilu"
+      ]
+    },
+    "10": {
+      "source": "wiki-10-stations",
+      "island": [
+        "dongqilu",
+        "shiyanglu",
+        "yangzhuang",
+        "gaoqiaomen",
+        "chengtiandadao",
+        "dajiaochang",
+        "jichangpaodaojiuzhi",
+        "kazimen",
+        "yuhuatai",
+        "gongqingtuanlu",
+        "andemen",
+        "xiaohang",
+        "mengdudajie",
+        "l-boyuan",
+        "jiangxinzhou",
+        "linjiang-yogsp",
+        "pukouwanhuicheng",
+        "nanjing-tech-university",
+        "longhualu",
+        "wendelu",
+        "yushanlu"
+      ],
+      "side": [
+        "zhongsheng",
+        "yuantong",
+        "olympic-stadium"
+      ]
+    },
+    "S1": {
+      "source": "wiki-S1-stations",
+      "island": [
+        "cuipingshan",
+        "jiyindadao",
+        "zhengfangzhonglu",
+        "xiangyulubei",
+        "lukou-international-airport",
+        "konggangxinchengjiangning"
+      ],
+      "side": [
+        "hohai-university-fochengxilu"
+      ],
+      "mixed": [
+        "xiangyulunan"
+      ]
+    },
+    "S2": {
+      "source": "wiki-S2-stations",
+      "island": [
+        "xishanqiao",
+        "yuhua-jingji-development-zone",
+        "banqiao",
+        "banqiaonan",
+        "jiangning-binjiang-development-zone",
+        "tongjing",
+        "taibai"
+      ],
+      "side": [
+        "jiangningzhen",
+        "mulong",
+        "hubeilu-erzhong",
+        "hunanlu-angongda",
+        "yushandonglu",
+        "yanghu",
+        "gushu"
+      ],
+      "mixed": [
+        "cihugaoxinqu",
+        "maanshanjingkaiqu"
+      ]
+    },
+    "S3": {
+      "source": "wiki-S3-stations",
+      "mixed": [
+        "nanjing-south-railway-station"
+      ],
+      "island": [
+        "jingmingjiayuan",
+        "tiexinqiao",
+        "chunjianglu",
+        "jiaxi",
+        "youfangqiao",
+        "yongchulu",
+        "pingliangdajie",
+        "wuhoujie",
+        "gaomiaolu",
+        "tianbao",
+        "liucun",
+        "maluowei",
+        "lanhuatang",
+        "shuanglong",
+        "shiqihe",
+        "qiaolinxincheng",
+        "linshan",
+        "gaojiachong"
+      ]
+    },
+    "S6": {
+      "source": "wiki-S6-stations",
+      "island": [
+        "maqun",
+        "baishuiqiao",
+        "qilinmen",
+        "dongjiaoxiaozhen",
+        "guquan",
+        "tangshan",
+        "quandudajie",
+        "huangmei",
+        "tongshijie",
+        "chongming",
+        "jurong"
+      ],
+      "mixed": [
+        "nanjingyuanrendong"
+      ],
+      "side": [
+        "huayang"
+      ]
+    },
+    "S7": {
+      "source": "wiki-S7-stations",
+      "island": [
+        "konggangxinchengjiangning",
+        "zhetang",
+        "konggangxinchenglishui",
+        "qunli",
+        "wolonghu",
+        "lishui",
+        "zhongshanhu"
+      ],
+      "side": [
+        "xingzhuang",
+        "wuxiangshan"
+      ]
+    },
+    "S8": {
+      "source": "wiki-S8-stations",
+      "island": [
+        "changjiangdaqiaobei",
+        "maofangchanglu",
+        "taishanxincun",
+        "taifenglu",
+        "gaoxin-development-zone",
+        "getang",
+        "changlu",
+        "huagongyuan",
+        "luhe-development-zone",
+        "longchi",
+        "xiongzhou",
+        "fenghuangshan-park",
+        "fangzhouguangchang"
+      ],
+      "side": [
+        "nuist",
+        "xiejiadian",
+        "dachang",
+        "shenqiao",
+        "babaiqiao",
+        "jinniuhu"
+      ]
+    },
+    "S9": {
+      "source": "wiki-S9-stations",
+      "mixed": [
+        "xiangyulunan"
+      ],
+      "side": [
+        "tongshan",
+        "shiqiu",
+        "mingjue",
+        "tuanjiewei",
+        "gaochun"
+      ]
+    }
+  },
+  "notes": {
+    "1/andemen": "站表原文：岛侧",
+    "1/nanjing-south-railway-station": "站表原文：双岛",
+    "2/jiqingmendajie": "站表原文：地下二层双岛式",
+    "3/xiaoshi": "站表原文：地下二层一岛一侧式",
+    "3/nanjing-railway-station": "站表原文：地下四层双岛式",
+    "3/nanjing-south-railway-station": "站表原文：地下三层双岛式",
+    "4/xianlinhu": "站表原文：高架四层一岛两侧",
+    "5/wutaishan": "站表原文：11.65m叠侧",
+    "6/hongshanxincheng": "站表原文：地下二层双岛式；地图漏画了这一站，位置是推定的",
+    "6/gangzicun": "站表原文：地下二、三层叠侧式",
+    "6/nanjing-south-railway-station": "站表原文：地下二层一岛两侧式",
+    "7/mufuxilu": "站表原文：地下二层侧岛（一岛一侧）",
+    "S1/xiangyulunan": "站表原文：双岛",
+    "S1/konggangxinchengjiangning": "站表原文：岛式。开门侧以条目为准",
+    "S2/jiangning-binjiang-development-zone": "站表原文：高架三层岛式。开门侧以条目为准",
+    "S2/cihugaoxinqu": "站表原文：高架两层双岛式",
+    "S2/maanshanjingkaiqu": "站表原文：高架三层双岛式",
+    "S3/nanjing-south-railway-station": "站表原文：地下二层 / 一岛两侧",
+    "S3/jingmingjiayuan": "站台形式取自车站条目，站表没有写",
+    "S3/tiexinqiao": "站台形式取自车站条目，站表没有写",
+    "S3/chunjianglu": "站台形式取自车站条目，站表没有写",
+    "S3/jiaxi": "站台形式取自车站条目，站表没有写",
+    "S3/youfangqiao": "站台形式取自车站条目，站表没有写",
+    "S3/yongchulu": "站台形式取自车站条目，站表没有写",
+    "S3/pingliangdajie": "站台形式取自车站条目，站表没有写",
+    "S3/wuhoujie": "站台形式取自车站条目，站表没有写",
+    "S3/gaomiaolu": "站台形式取自车站条目，站表没有写",
+    "S3/tianbao": "站台形式取自车站条目，站表没有写",
+    "S3/maluowei": "站台形式取自车站条目，站表没有写",
+    "S6/nanjingyuanrendong": "站表原文：高架二层双岛",
+    "S7/konggangxinchengjiangning": "站表原文：岛式。开门侧以条目为准",
+    "S9/xiangyulunan": "站表原文：双岛"
+  },
+  "rightIsland": []
+}

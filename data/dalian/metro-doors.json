@@ -1,0 +1,1657 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。写公开的，条目里有文字说明，公开二手，不是运营方确认；写推定的，由站台图或站台形式推；how 为 map 的在公开地图上量过；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-1-stations": {
+      "title": "大连地铁1号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96170999",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2-stations": {
+      "title": "大连地铁2号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96170995",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3-stations": {
+      "title": "大连地铁3号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96171034",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5-stations": {
+      "title": "大连地铁5号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96171067",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-12-stations": {
+      "title": "大连地铁12号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96171068",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-13-stations": {
+      "title": "大连地铁13号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96171055",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-stations": {
+      "title": "中文维基百科：大连地铁各车站条目，一站一页",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/wiki/Category:%E5%A4%A7%E8%BF%9E%E5%9C%B0%E9%93%81%E8%BD%A6%E7%AB%99",
+      "date": "每条的 page 里有修订号",
+      "accessed": "2026-12-25",
+      "scope": "车站条目里的站台图、站台说明、英文站名和开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "1": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/yaojia"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/dalian-north-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/huabei-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/huanan-north"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/huanan-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/qianshan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/songjiang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/dongwei-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/chunliu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/xianggong-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/zhongchang-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/xinggong-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/xian-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/fuguo-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/convention-and-exhibition-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/xinghai-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/2nd-hospital-of-dalian-medical-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/heishijiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/xueyuan-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/dalian-maritime-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/qixianling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写两座岛式站台，1 号线用外侧两股，站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96210671",
+        "routes": [
+          "1-yaojia-to-hekou",
+          "1-hekou-to-yaojia"
+        ],
+        "stations": [
+          "1/hekou"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写平时只用北侧站台，往西开，岛式站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=91208476",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station"
+        ],
+        "stations": [
+          "2/haizhiyun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写站前折返，平时只用北侧站台。到站的车也停北边那股，往东开，站台在右。停哪一股登记在 berths.json",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=91208476",
+        "routes": [
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/haizhiyun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/donghai"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/donggang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/conference-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/gangwan-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/zhongshan-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/youhao-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/qingniwaqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/yierjiu-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/renmin-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/lianhe-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/xian-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/dalian-jiaotong-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/liaoning-normal-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/malan-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/wanjia"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/hongqi-west-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/hongjin-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/honggang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/airport"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station"
+        ],
+        "stations": [
+          "2/xinzhaizi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/xinzhaizi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/qiange"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/zhongge"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/gezhenpu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/houge"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/health-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/sports-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/nanguanling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-haizhiyun-to-dalian-north-railway-station",
+          "2-dalian-north-railway-station-to-haizhiyun"
+        ],
+        "stations": [
+          "2/dalian-north-railway-station"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写中间站台上客、两侧站台下客，站前折返，每列车两边都开。平时停哪一股没有写，换一股左右就反过来。这里按地图上发车那股，写上客的中间站台",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94883447",
+        "routes": [
+          "3-dalian-railway-station-to-golden-pebble-beach"
+        ],
+        "stations": [
+          "3/dalian-railway-station"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写中间站台上客、两侧站台下客，站前折返，每列车两边都开。平时停哪一股没有写，换一股左右就反过来。这里按地图上到站那股，写下客的外侧站台",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94883447",
+        "routes": [
+          "3-golden-pebble-beach-to-dalian-railway-station"
+        ],
+        "stations": [
+          "3/dalian-railway-station"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-dalian-railway-station-to-golden-pebble-beach",
+          "3-golden-pebble-beach-to-dalian-railway-station"
+        ],
+        "stations": [
+          "3/xianglujiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-dalian-railway-station-to-golden-pebble-beach",
+          "3-golden-pebble-beach-to-dalian-railway-station"
+        ],
+        "stations": [
+          "3/jinjia-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-dalian-railway-station-to-golden-pebble-beach",
+          "3-golden-pebble-beach-to-dalian-railway-station"
+        ],
+        "stations": [
+          "3/quanshui"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-dalian-railway-station-to-golden-pebble-beach",
+          "3-golden-pebble-beach-to-dalian-railway-station"
+        ],
+        "stations": [
+          "3/houyan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-dalian-railway-station-to-golden-pebble-beach",
+          "3-golden-pebble-beach-to-dalian-railway-station"
+        ],
+        "stations": [
+          "3/dalianwan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-dalian-railway-station-to-golden-pebble-beach",
+          "3-golden-pebble-beach-to-dalian-railway-station"
+        ],
+        "stations": [
+          "3/jinma-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目的站台图：往金石滩停侧式站台，往大连站停中间岛式站台，都在车的右边",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93723880",
+        "routes": [
+          "3-dalian-railway-station-to-golden-pebble-beach",
+          "3-golden-pebble-beach-to-dalian-railway-station"
+        ],
+        "stations": [
+          "3/dalian-development-area"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-dalian-railway-station-to-golden-pebble-beach",
+          "3-golden-pebble-beach-to-dalian-railway-station"
+        ],
+        "stations": [
+          "3/free-trade-zone"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-dalian-railway-station-to-golden-pebble-beach",
+          "3-golden-pebble-beach-to-dalian-railway-station"
+        ],
+        "stations": [
+          "3/dd-port"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-dalian-railway-station-to-golden-pebble-beach",
+          "3-golden-pebble-beach-to-dalian-railway-station"
+        ],
+        "stations": [
+          "3/xiaoyaowan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写平时只用南侧站台，往东到站，侧式站台在右",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92613327",
+        "routes": [
+          "3-dalian-railway-station-to-golden-pebble-beach"
+        ],
+        "stations": [
+          "3/golden-pebble-beach"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写站前折返，平时只用南侧站台。发车也停南边那股，往西开，站台在左。停哪一股登记在 berths.json",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92613327",
+        "routes": [
+          "3-golden-pebble-beach-to-dalian-railway-station"
+        ],
+        "stations": [
+          "3/golden-pebble-beach"
+        ]
+      }
+    ],
+    "3b": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目的站台图：往九里停中间岛式站台，到站停侧式站台下客，都在车的右边",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93723880",
+        "routes": [
+          "3b-dalian-development-area-to-jiuli",
+          "3b-jiuli-to-dalian-development-area"
+        ],
+        "stations": [
+          "3b/dalian-development-area"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3b-dalian-development-area-to-jiuli",
+          "3b-jiuli-to-dalian-development-area"
+        ],
+        "stations": [
+          "3b/tostem"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3b-dalian-development-area-to-jiuli",
+          "3b-jiuli-to-dalian-development-area"
+        ],
+        "stations": [
+          "3b/phoenix-peak"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3b-dalian-development-area-to-jiuli",
+          "3b-jiuli-to-dalian-development-area"
+        ],
+        "stations": [
+          "3b/dong-shan-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3b-dalian-development-area-to-jiuli",
+          "3b-jiuli-to-dalian-development-area"
+        ],
+        "stations": [
+          "3b/heping-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3b-dalian-development-area-to-jiuli",
+          "3b-jiuli-to-dalian-development-area"
+        ],
+        "stations": [
+          "3b/china-railway-19th-bureau"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3b-dalian-development-area-to-jiuli",
+          "3b-jiuli-to-dalian-development-area"
+        ],
+        "stations": [
+          "3b/jiuli"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/hutan-xinqu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/tigerbeach-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/xiuyue-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/taoyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/qingyun-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/shikui-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/labor-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/qingniwaqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/dalian-railway-station"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/suoyuwan-south"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/suoyuwan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/ganjingzi-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/ganbei-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/zhonghua-east-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/quanshui-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/longhua-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/houyan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目写 5 号线开右边门。另外两股留给 1 号线，还没有用",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92674494",
+        "routes": [
+          "5-hutan-xinqu-to-houguan",
+          "5-houguan-to-hutan-xinqu"
+        ],
+        "stations": [
+          "5/houguan"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写两座岛式站台，12 号线用内侧两股，站台在右",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96210671",
+        "routes": [
+          "12-hekou-to-l-shun-new-port",
+          "12-l-shun-new-port-to-hekou"
+        ],
+        "stations": [
+          "12/hekou"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-12-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "12-hekou-to-l-shun-new-port",
+          "12-l-shun-new-port-to-hekou"
+        ],
+        "stations": [
+          "12/caidaling"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-12-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "12-hekou-to-l-shun-new-port",
+          "12-l-shun-new-port-to-hekou"
+        ],
+        "stations": [
+          "12/huangnichuan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-12-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "12-hekou-to-l-shun-new-port",
+          "12-l-shun-new-port-to-hekou"
+        ],
+        "stations": [
+          "12/longwangtang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-12-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "12-hekou-to-l-shun-new-port",
+          "12-l-shun-new-port-to-hekou"
+        ],
+        "stations": [
+          "12/tahewan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-12-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "12-hekou-to-l-shun-new-port",
+          "12-l-shun-new-port-to-hekou"
+        ],
+        "stations": [
+          "12/l-shun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-12-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "12-hekou-to-l-shun-new-port",
+          "12-l-shun-new-port-to-hekou"
+        ],
+        "stations": [
+          "12/tieshan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-12-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "12-hekou-to-l-shun-new-port",
+          "12-l-shun-new-port-to-hekou"
+        ],
+        "stations": [
+          "12/l-shun-new-port"
+        ]
+      }
+    ],
+    "13": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-13-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "13-jiuli-to-pulandian-zhenxing-street",
+          "13-pulandian-zhenxing-street-to-jiuli"
+        ],
+        "stations": [
+          "13/jiuli"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-13-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "13-jiuli-to-pulandian-zhenxing-street",
+          "13-pulandian-zhenxing-street-to-jiuli"
+        ],
+        "stations": [
+          "13/shisanli"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-13-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "13-jiuli-to-pulandian-zhenxing-street",
+          "13-pulandian-zhenxing-street-to-jiuli"
+        ],
+        "stations": [
+          "13/ershilipu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-13-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "13-jiuli-to-pulandian-zhenxing-street",
+          "13-pulandian-zhenxing-street-to-jiuli"
+        ],
+        "stations": [
+          "13/sanshilipu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-13-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "13-jiuli-to-pulandian-zhenxing-street",
+          "13-pulandian-zhenxing-street-to-jiuli"
+        ],
+        "stations": [
+          "13/shihe-huangqi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-13-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "13-jiuli-to-pulandian-zhenxing-street",
+          "13-pulandian-zhenxing-street-to-jiuli"
+        ],
+        "stations": [
+          "13/puwan-stadium"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-13-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "13-jiuli-to-pulandian-zhenxing-street",
+          "13-pulandian-zhenxing-street-to-jiuli"
+        ],
+        "stations": [
+          "13/shihe-beihai"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-13-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "13-jiuli-to-pulandian-zhenxing-street",
+          "13-pulandian-zhenxing-street-to-jiuli"
+        ],
+        "stations": [
+          "13/changdianpu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-13-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "13-jiuli-to-pulandian-zhenxing-street",
+          "13-pulandian-zhenxing-street-to-jiuli"
+        ],
+        "stations": [
+          "13/the-third-hospital-of-dalian-medical-university"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-13-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "13-jiuli-to-pulandian-zhenxing-street",
+          "13-pulandian-zhenxing-street-to-jiuli"
+        ],
+        "stations": [
+          "13/haiwan-high-school"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-13-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "13-jiuli-to-pulandian-zhenxing-street",
+          "13-pulandian-zhenxing-street-to-jiuli"
+        ],
+        "stations": [
+          "13/pulandian-development-zone"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-13-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "13-jiuli-to-pulandian-zhenxing-street",
+          "13-pulandian-zhenxing-street-to-jiuli"
+        ],
+        "stations": [
+          "13/pulandian-zhenxing-street"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

@@ -11,7 +11,7 @@ export function cabStyleOf(kind: CabStyleKind, isNarrow: boolean): CabStyle | un
   const room = isNarrow ? { room: ROOM_C } : {}
   if (kind === 'dial') return isNarrow ? { id: 'dial-c', ...room } : undefined
   if (kind === 'screen') return { id: `screen-${isNarrow ? 'c' : 'a'}`, ...room, gauge: createScreenGauge }
-  if (kind === 'lid') return { id: `lid-${isNarrow ? 'c' : 'a'}`, ...room, gauge: createScreenGauge, cover: createLid }
-  if (kind === 'open') return { id: 'open', room: ROOM_OPEN, gauge: createScreenGauge, cover: createLid }
+  if (kind === 'lid') return { id: `lid-${isNarrow ? 'c' : 'a'}`, ...room, gauge: createScreenGauge, cover: createLid, hasFoldedSeat: true }
+  if (kind === 'open') return { id: 'open', room: ROOM_OPEN, gauge: createScreenGauge, cover: createLid, hasFoldedSeat: true }
   return { id: 'view', room: ROOM_VIEW, gauge: createScreenGauge, cover: createRisingDesk }
 }

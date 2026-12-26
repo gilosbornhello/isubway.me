@@ -1,0 +1,1203 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车。节数、每节长宽高和最高速度有公开资料；起动加速度和制动没有查到各线自己的数，按同一厂家公开的平台指标推定，不套上海的车。3、5、6 号线是杭州特制的 AH 型：长度同 B 型，宽度同 A 型。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "civas": {
+      "title": "CIVAS 城市轨道交通车辆平台：A 型车和 B 型车的典型参数",
+      "publisher": "中车南京浦镇车辆有限公司",
+      "url": "https://www.crrcgc.cc/pz/2016-05/15/article_455830B74E13456CB2174BF53B51FFB7.html",
+      "date": "2016-05-15",
+      "accessed": "2026-12-25",
+      "scope": "厂家写的同一平台车的一般指标：0 到 40 km/h 平均加速度不低于 1.0，常用制动 1.0，紧急制动 1.3。不是某一条线的车",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-1": {
+      "title": "杭州地铁1号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95994750",
+      "date": "2026-12-05",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2": {
+      "title": "杭州地铁2号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96160590",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3": {
+      "title": "杭州地铁3号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95653398",
+      "date": "2026-11-17",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4": {
+      "title": "杭州地铁4号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96160588",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5": {
+      "title": "杭州地铁5号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96160593",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6": {
+      "title": "杭州地铁6号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95261885",
+      "date": "2026-10-25",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-7": {
+      "title": "杭州地铁7号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95994772",
+      "date": "2026-12-05",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8": {
+      "title": "杭州地铁8号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95994773",
+      "date": "2026-12-05",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-9": {
+      "title": "杭州地铁9号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96142264",
+      "date": "2026-12-18",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-10": {
+      "title": "杭州地铁10号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96204411",
+      "date": "2026-12-23",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-16": {
+      "title": "杭州地铁16号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96160595",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-19": {
+      "title": "杭州地铁19号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95994747",
+      "date": "2026-12-05",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-city": {
+      "title": "杭州地铁",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96218961",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "总表里各线的里程、编组和最高速度，以及车辆一节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "B": {},
+    "AH": {},
+    "A": {}
+  },
+  "fleets": {
+    "1-6b": {
+      "line": "1",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "代表列车取 PM0G 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "inferred",
+        "source": "wiki-1",
+        "note": "条目写每节 19.52 m，6 节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 2.88,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "2-6b": {
+      "line": "2",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "代表列车取 PM066 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "inferred",
+        "source": "wiki-2",
+        "note": "条目写每节 19.52 m，6 节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 2.88,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "3-6ah": {
+      "line": "3",
+      "type": {
+        "value": "AH",
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "代表列车取 PM178 型。A H 是杭州特制的车型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.08,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "每节每侧。条目只写车长同 B 型、门宽 1.4 m，按 B 型的 4 组推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "3b-6ah": {
+      "line": "3b",
+      "type": {
+        "value": "AH",
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "代表列车取 PM178 型。A H 是杭州特制的车型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.08,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "每节每侧。条目只写车长同 B 型、门宽 1.4 m，按 B 型的 4 组推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "4-6b": {
+      "line": "4",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second",
+        "note": "代表列车取 PM082 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "inferred",
+        "source": "wiki-4",
+        "note": "条目写每节 19.52 m，6 节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 2.88,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "5-6ah": {
+      "line": "5",
+      "type": {
+        "value": "AH",
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second",
+        "note": "代表列车取 PM126 型。A H 是杭州特制的车型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 114,
+        "level": "inferred",
+        "source": "wiki-5",
+        "note": "条目写每节 19 m，6 节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 3.08,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.765,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "每节每侧。条目只写车长同 B 型、门宽 1.4 m，按 B 型的 4 组推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "6-6ah": {
+      "line": "6",
+      "type": {
+        "value": "AH",
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "代表列车取 PM119 型。A H 是杭州特制的车型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "inferred",
+        "source": "wiki-6",
+        "note": "条目写每节 19.52 m，6 节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 3.08,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "每节每侧。条目只写车长同 B 型、门宽 1.4 m，按 B 型的 4 组推"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "6b-6ah": {
+      "line": "6b",
+      "type": {
+        "value": "AH",
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "代表列车取 PM119 型。A H 是杭州特制的车型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "inferred",
+        "source": "wiki-6",
+        "note": "条目写每节 19.52 m，6 节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 3.08,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "每节每侧。条目只写车长同 B 型、门宽 1.4 m，按 B 型的 4 组推"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "7-6a": {
+      "line": "7",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second",
+        "note": "代表列车取 PM157 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 132,
+        "level": "inferred",
+        "source": "wiki-7",
+        "note": "条目写每节 22 m，6 节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 3.08,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "8-6a": {
+      "line": "8",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second",
+        "note": "代表列车取 PM158 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 132,
+        "level": "inferred",
+        "source": "wiki-8",
+        "note": "条目写每节 22 m，6 节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 3.08,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "9-6b": {
+      "line": "9",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second",
+        "note": "代表列车取 PM145 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 114,
+        "level": "inferred",
+        "source": "wiki-9",
+        "note": "条目写每节 19 m，6 节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 2.88,
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.765,
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-9",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "10-6a": {
+      "line": "10",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second",
+        "note": "代表列车取 PM170 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second",
+        "note": "2026-11-07 起也有 4 节的市域 A 型车混跑"
+      },
+      "lengthM": {
+        "value": 132,
+        "level": "inferred",
+        "source": "wiki-10",
+        "note": "条目写每节 22 m，6 节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 3.08,
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-10",
+        "hand": "second",
+        "note": "现在开的这一段。逸盛路往北还没有开的延长线写 100 和 120"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "16-4b": {
+      "line": "16",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second",
+        "note": "代表列车取 PM133 型"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 76,
+        "level": "inferred",
+        "source": "wiki-16",
+        "note": "条目写每节 19 m，4 节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 2.88,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限。这条线最高 120 km/h，起步可能没有这么猛"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "19-6a": {
+      "line": "19",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second",
+        "note": "代表列车取 PM179 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 131.28,
+        "level": "inferred",
+        "source": "wiki-19",
+        "note": "条目写每节 21.88 m，6 节相加。头车可能更长，实际略长"
+      },
+      "widthM": {
+        "value": 3.088,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标“0 到 40 km/h 不低于 1.0”，取下限。这条线最高 120 km/h，起步可能没有这么猛"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只保证到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    }
+  },
+  "routes": {
+    "1-xianghu-to-xiaoshan-international-airport": "1-6b",
+    "1-xiaoshan-international-airport-to-xianghu": "1-6b",
+    "2-chaoyang-to-liangzhu": "2-6b",
+    "2-liangzhu-to-chaoyang": "2-6b",
+    "3-xingqiao-to-wushanqiancun": "3-6ah",
+    "3-wushanqiancun-to-xingqiao": "3-6ah",
+    "3b-xingqiao-to-shima": "3b-6ah",
+    "3b-shima-to-xingqiao": "3b-6ah",
+    "4-puyan-to-chihua-street": "4-6b",
+    "4-chihua-street-to-puyan": "4-6b",
+    "5-east-nanhu-to-guniangqiao": "5-6ah",
+    "5-guniangqiao-to-east-nanhu": "5-6ah",
+    "6-west-guihua-road-to-goujulong": "6-6ah",
+    "6-goujulong-to-west-guihua-road": "6-6ah",
+    "6b-shuangpu-to-goujulong": "6b-6ah",
+    "6b-goujulong-to-shuangpu": "6b-6ah",
+    "7-jiangdonger-road-to-wushan-square": "7-6a",
+    "7-wushan-square-to-jiangdonger-road": "7-6a",
+    "8-xinwan-road-to-south-wenhai-road": "8-6a",
+    "8-south-wenhai-road-to-xinwan-road": "8-6a",
+    "9-longan-to-guanyintang": "9-6b",
+    "9-guanyintang-to-longan": "9-6b",
+    "10-yisheng-road-to-huanglong-sports-center": "10-6a",
+    "10-huanglong-sports-center-to-yisheng-road": "10-6a",
+    "16-lvting-road-to-jiuzhou-street": "16-4b",
+    "16-jiuzhou-street-to-lvting-road": "16-4b",
+    "19-yongsheng-road-to-west-railway-station": "19-6a",
+    "19-west-railway-station-to-yongsheng-road": "19-6a"
+  },
+  "services": {}
+}

@@ -1,0 +1,1770 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.2.0",
+  "note": "每条线一种代表列车，取哪一种写在 type 的 note 里。topKmh 不是任何一段的限速。没有公开数的由同城别的车推定，不套上海的车。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "data/moscow/README.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "ru-line-4": {
+      "title": "Филёвская линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156489157",
+      "date": "2026-12-02",
+      "accessed": "2026-12-25",
+      "scope": "站序、站间里程、开通日期、信号和车型。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-765": {
+      "title": "Москва (вагон метро)",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156518108",
+      "date": "2026-12-05",
+      "accessed": "2026-12-25",
+      "scope": "81-765 系列的尺寸、车速和加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-mcc": {
+      "title": "Moscow Central Circle",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Moscow_Central_Circle",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "信息框写的最高速度 110 km/h",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-2024": {
+      "title": "Москва-2024",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156143943",
+      "date": "2026-11-11",
+      "accessed": "2026-12-25",
+      "scope": "莫斯科-2024／2026 系列的车速、编组和开在哪些线。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-717": {
+      "title": "81-717/714",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156760039",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "81-717/714 系列的尺寸、车速和加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-740": {
+      "title": "Русич (вагон метро)",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=155597185",
+      "date": "2026-10-13",
+      "accessed": "2026-12-25",
+      "scope": "81-740/741 系列（罗斯人）的尺寸、车速和加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-760": {
+      "title": "Ока (вагон метро)",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156409292",
+      "date": "2026-11-27",
+      "accessed": "2026-12-25",
+      "scope": "81-760/761 系列（奥卡）的尺寸、车速、加减速度和制动距离。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-775": {
+      "title": "Москва-2020",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=155212549",
+      "date": "2026-09-20",
+      "accessed": "2026-12-25",
+      "scope": "81-775/776/777 系列（莫斯科-2020）的车速、起步加速度和编组。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-lastochka": {
+      "title": "Ласточка (электропоезд)",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156713470",
+      "date": "2026-12-17",
+      "accessed": "2026-12-25",
+      "scope": "ЭС2Г 的尺寸、功率、起步加速度和供电。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-1": {
+      "title": "Сокольническая линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156776122",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-2": {
+      "title": "Замоскворецкая линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156780002",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-3": {
+      "title": "Арбатско-Покровская линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156263566",
+      "date": "2026-11-18",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-5": {
+      "title": "Кольцевая линия (Москва)",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156775922",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-6": {
+      "title": "Калужско-Рижская линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156776008",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-7": {
+      "title": "Таганско-Краснопресненская линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156776120",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-8": {
+      "title": "Калининская линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156776044",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-8a": {
+      "title": "Солнцевская линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156776061",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-9": {
+      "title": "Серпуховско-Тимирязевская линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156776074",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-10": {
+      "title": "Люблинско-Дмитровская линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156669805",
+      "date": "2026-12-14",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-11": {
+      "title": "Большая кольцевая линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156779575",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-12": {
+      "title": "Бутовская линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156194703",
+      "date": "2026-11-14",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-15": {
+      "title": "Некрасовская линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=154950567",
+      "date": "2026-09-10",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-16": {
+      "title": "Троицкая линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156134036",
+      "date": "2026-11-11",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-17": {
+      "title": "Рублёво-Архангельская линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156576507",
+      "date": "2026-12-08",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-mcc": {
+      "title": "Московское центральное кольцо",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156174091",
+      "date": "2026-11-12",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "81-765.2": {},
+    "81-765.4": {},
+    "81-717.5": {},
+    "81-740.4": {},
+    "81-775": {},
+    "81-760": {},
+    "81-765": {},
+    "81-717.6": {},
+    "81-740.1": {},
+    "81-775.2": {},
+    "ЭС2Г": {}
+  },
+  "fleets": {
+    "4-765": {
+      "line": "4",
+      "type": {
+        "value": "81-765.2",
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second",
+        "note": "异步电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "ru-line-4",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 116.8,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "两节头车各 20.12 m、四节中间车各 19.14 m 相加"
+      },
+      "widthM": {
+        "value": 2.686,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 23,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到牵引曲线。条目写满载 0 到 60 km/h 用 20 秒、0 到 80 用 35 秒，起步 1.3，按先恒力、后恒功率，用这里的阻力开出来对，取 23"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到公开的紧急制动减速度。总要比常用制动的 1.1 大，按本项目其他车紧急比常用大约两成推定"
+      }
+    },
+    "1-81-765-4": {
+      "line": "1",
+      "type": {
+        "value": "81-765.4",
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second",
+        "note": "线路条目写 8 节，另有 5 节的 81-740.1 和 7 节、8 节的 81-717 系列，各有多少没有查到。取 8 节的 81-765.4"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "ru-line-1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 155.08,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "两节头车各 20.12 m、6 节中间车各 19.14 m 相加"
+      },
+      "widthM": {
+        "value": 2.686,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 23,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到牵引曲线。条目写满载 0 到 60 km/h 用 20 秒、0 到 80 用 35 秒，起步 1.3，按先恒力、后恒功率，用这里的阻力开出来对，取 23"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到公开的紧急制动减速度。总要比常用制动的 1.1 大，和 4 号线的车一样取大约两成"
+      }
+    },
+    "2-81-717-5": {
+      "line": "2",
+      "type": {
+        "value": "81-717.5",
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second",
+        "note": "线上还有莫斯科-2024／2026，各有多少没有查到。取 81-717.5 系列"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "ru-line-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 153.65,
+        "level": "inferred",
+        "source": "ru-717",
+        "note": "八节各 19.206 m 相加"
+      },
+      "widthM": {
+        "value": 2.67,
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.65,
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 23,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这型车的牵引曲线，按同城 81-765 系列由加速时间倒推的 23"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到公开的紧急制动减速度。总要比常用制动的 1.1 大，和 4 号线的车一样取大约两成"
+      }
+    },
+    "3-81-740-4": {
+      "line": "3",
+      "type": {
+        "value": "81-740.4",
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second",
+        "note": "线上还有 81-740.1。取车门较多的 81-740.4"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "ru-line-3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 137.9,
+        "level": "inferred",
+        "source": "ru-740",
+        "note": "两节头车各 28.15 m、3 节中间车各 27.2 m 相加。一节分两段，中间铰接"
+      },
+      "widthM": {
+        "value": 2.7,
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.651,
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5.6,
+        "level": "inferred",
+        "source": "ru-740",
+        "note": "条目写这一批每段三个门洞；头车一侧少一个，按两节头车各 5 门、三节中间车各 6 门取平均"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second",
+        "note": "条目信息框的数。同一条目里最早一批的表写最大 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 23,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这型车的牵引曲线，按同城 81-765 系列由加速时间倒推的 23"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second",
+        "note": "条目信息框的数。同一条目里最早一批的表写最大 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到公开的紧急制动减速度。总要比常用制动的 1.1 大，和 4 号线的车一样取大约两成"
+      }
+    },
+    "4a-765": {
+      "line": "4a",
+      "type": {
+        "value": "81-765.2",
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second",
+        "note": "异步电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "ru-line-4",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 116.8,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "两节头车各 20.12 m、四节中间车各 19.14 m 相加"
+      },
+      "widthM": {
+        "value": 2.686,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 23,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到牵引曲线。条目写满载 0 到 60 km/h 用 20 秒、0 到 80 用 35 秒，起步 1.3，按先恒力、后恒功率，用这里的阻力开出来对，取 23"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到公开的紧急制动减速度。总要比常用制动的 1.1 大，按本项目其他车紧急比常用大约两成推定"
+      }
+    },
+    "5-81-775": {
+      "line": "5",
+      "type": {
+        "value": "81-775",
+        "level": "public",
+        "source": "ru-775",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-775",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "ru-line-5",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 135.94,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列：两节头车各 20.12 m、5 节中间车各 19.14 m 相加"
+      },
+      "widthM": {
+        "value": 2.686,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-775",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-775",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-775",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 23,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列由加速时间倒推的 23"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到公开的紧急制动减速度。总要比常用制动的 1.1 大，和 4 号线的车一样取大约两成"
+      }
+    },
+    "6-81-760": {
+      "line": "6",
+      "type": {
+        "value": "81-760",
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second",
+        "note": "线上还有 81-765、81-775，各有多少没有查到。取 81-760"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "ru-line-6",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 155.08,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second",
+        "note": "整列"
+      },
+      "widthM": {
+        "value": 2.686,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 25,
+        "level": "inferred",
+        "source": "ru-760",
+        "note": "没有查到牵引曲线。条目写满载 0 到 60 km/h 用 21 秒、0 到 80 用 32 秒，起步 1.3，按先恒力、后恒功率，用这里的阻力开出来对，取 25"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.48,
+        "level": "inferred",
+        "source": "ru-760",
+        "note": "条目写 80 km/h 常用制动 335 m、紧急制动 295 m，按这个比例从常用制动的 1.3 推"
+      }
+    },
+    "7-81-765": {
+      "line": "7",
+      "type": {
+        "value": "81-765",
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "ru-line-7",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 155.08,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "两节头车各 20.12 m、6 节中间车各 19.14 m 相加"
+      },
+      "widthM": {
+        "value": 2.686,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 23,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到牵引曲线。条目写满载 0 到 60 km/h 用 20 秒、0 到 80 用 35 秒，起步 1.3，按先恒力、后恒功率，用这里的阻力开出来对，取 23"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到公开的紧急制动减速度。总要比常用制动的 1.1 大，和 4 号线的车一样取大约两成"
+      }
+    },
+    "8-81-760": {
+      "line": "8",
+      "type": {
+        "value": "81-760",
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "ru-line-8",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 155.08,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second",
+        "note": "整列"
+      },
+      "widthM": {
+        "value": 2.686,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 25,
+        "level": "inferred",
+        "source": "ru-760",
+        "note": "没有查到牵引曲线。条目写满载 0 到 60 km/h 用 21 秒、0 到 80 用 32 秒，起步 1.3，按先恒力、后恒功率，用这里的阻力开出来对，取 25"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.48,
+        "level": "inferred",
+        "source": "ru-760",
+        "note": "条目写 80 km/h 常用制动 335 m、紧急制动 295 m，按这个比例从常用制动的 1.3 推"
+      }
+    },
+    "8a-81-760": {
+      "line": "8a",
+      "type": {
+        "value": "81-760",
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "ru-line-8a",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 155.08,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second",
+        "note": "整列"
+      },
+      "widthM": {
+        "value": 2.686,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 25,
+        "level": "inferred",
+        "source": "ru-760",
+        "note": "没有查到牵引曲线。条目写满载 0 到 60 km/h 用 21 秒、0 到 80 用 32 秒，起步 1.3，按先恒力、后恒功率，用这里的阻力开出来对，取 25"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.48,
+        "level": "inferred",
+        "source": "ru-760",
+        "note": "条目写 80 km/h 常用制动 335 m、紧急制动 295 m，按这个比例从常用制动的 1.3 推"
+      }
+    },
+    "9-81-760": {
+      "line": "9",
+      "type": {
+        "value": "81-760",
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "ru-line-9",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 155.08,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second",
+        "note": "整列"
+      },
+      "widthM": {
+        "value": 2.686,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 25,
+        "level": "inferred",
+        "source": "ru-760",
+        "note": "没有查到牵引曲线。条目写满载 0 到 60 km/h 用 21 秒、0 到 80 用 32 秒，起步 1.3，按先恒力、后恒功率，用这里的阻力开出来对，取 25"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-760",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.48,
+        "level": "inferred",
+        "source": "ru-760",
+        "note": "条目写 80 km/h 常用制动 335 m、紧急制动 295 m，按这个比例从常用制动的 1.3 推"
+      }
+    },
+    "10-81-717-6": {
+      "line": "10",
+      "type": {
+        "value": "81-717.6",
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second",
+        "note": "取条目写的 81-717.5／717.6 系列里较新的一种"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "ru-line-10",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 153.65,
+        "level": "inferred",
+        "source": "ru-717",
+        "note": "八节各 19.206 m 相加"
+      },
+      "widthM": {
+        "value": 2.67,
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.65,
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 23,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这型车的牵引曲线，按同城 81-765 系列由加速时间倒推的 23"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "ru-717",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到公开的紧急制动减速度。总要比常用制动的 1.1 大，和 4 号线的车一样取大约两成"
+      }
+    },
+    "11-81-775": {
+      "line": "11",
+      "type": {
+        "value": "81-775",
+        "level": "public",
+        "source": "ru-775",
+        "hand": "second",
+        "note": "线上还有莫斯科-2024／2026，各有多少没有查到。取 81-775"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-775",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "ru-line-11",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 155.08,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列：两节头车各 20.12 m、6 节中间车各 19.14 m 相加"
+      },
+      "widthM": {
+        "value": 2.686,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-775",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-775",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-775",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 23,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列由加速时间倒推的 23"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到公开的紧急制动减速度。总要比常用制动的 1.1 大，和 4 号线的车一样取大约两成"
+      }
+    },
+    "12-81-740-1": {
+      "line": "12",
+      "type": {
+        "value": "81-740.1",
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second",
+        "note": "线上还有 81-740А 和 81-740.4。取 81-740.1"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "ru-line-12",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 83.5,
+        "level": "inferred",
+        "source": "ru-740",
+        "note": "两节头车各 28.15 m、1 节中间车各 27.2 m 相加。一节分两段，中间铰接"
+      },
+      "widthM": {
+        "value": 2.7,
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.581,
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second",
+        "note": "条目信息框的数。同一条目里最早一批的表写最大 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 23,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这型车的牵引曲线，按同城 81-765 系列由加速时间倒推的 23"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "ru-740",
+        "hand": "second",
+        "note": "条目信息框的数。同一条目里最早一批的表写最大 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到公开的紧急制动减速度。总要比常用制动的 1.1 大，和 4 号线的车一样取大约两成"
+      }
+    },
+    "15-81-765": {
+      "line": "15",
+      "type": {
+        "value": "81-765",
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "ru-line-15",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 155.08,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "两节头车各 20.12 m、6 节中间车各 19.14 m 相加"
+      },
+      "widthM": {
+        "value": 2.686,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 23,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到牵引曲线。条目写满载 0 到 60 km/h 用 20 秒、0 到 80 用 35 秒，起步 1.3，按先恒力、后恒功率，用这里的阻力开出来对，取 23"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "ru-765",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到公开的紧急制动减速度。总要比常用制动的 1.1 大，和 4 号线的车一样取大约两成"
+      }
+    },
+    "16-81-775-2": {
+      "line": "16",
+      "type": {
+        "value": "81-775.2",
+        "level": "public",
+        "source": "ru-2024",
+        "hand": "second",
+        "note": "莫斯科-2024"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-2024",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "ru-line-16",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 155.08,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列：两节头车各 20.12 m、6 节中间车各 19.14 m 相加"
+      },
+      "widthM": {
+        "value": 2.686,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-2024",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-2024",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "ru-775",
+        "note": "没有查到这批车的数，按同一平台的 81-775"
+      },
+      "fullForceToKmh": {
+        "value": 23,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列由加速时间倒推的 23"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到公开的紧急制动减速度。总要比常用制动的 1.1 大，和 4 号线的车一样取大约两成"
+      }
+    },
+    "17-81-775-2": {
+      "line": "17",
+      "type": {
+        "value": "81-775.2",
+        "level": "public",
+        "source": "ru-2024",
+        "hand": "second",
+        "note": "莫斯科-2026，条目把它和莫斯科-2024 写成同一型"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-2024",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "ru-line-17",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 155.08,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列：两节头车各 20.12 m、6 节中间车各 19.14 m 相加"
+      },
+      "widthM": {
+        "value": 2.686,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "ru-2024",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ru-2024",
+        "hand": "second",
+        "note": "运营最高速度，设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "ru-775",
+        "note": "没有查到这批车的数，按同一平台的 81-775"
+      },
+      "fullForceToKmh": {
+        "value": 23,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列由加速时间倒推的 23"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "inferred",
+        "source": "ru-765",
+        "note": "没有查到这批车的数，按上一代 81-765 系列"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到公开的紧急制动减速度。总要比常用制动的 1.1 大，和 4 号线的车一样取大约两成"
+      }
+    },
+    "mcc-es2g": {
+      "line": "mcc",
+      "type": {
+        "value": "ЭС2Г",
+        "level": "public",
+        "source": "ru-lastochka",
+        "hand": "second",
+        "note": "5 节一组"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ru-lastochka",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "ru-mcc",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 126.462,
+        "level": "public",
+        "source": "ru-lastochka",
+        "hand": "second",
+        "note": "整列"
+      },
+      "widthM": {
+        "value": 3.48,
+        "level": "public",
+        "source": "ru-lastochka",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 4.85,
+        "level": "public",
+        "source": "ru-lastochka",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "ru-mcc",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 110,
+        "level": "inferred",
+        "source": "en-mcc",
+        "note": "英文条目和地图轨道都写 110，铁路公司 2016 年说最高到 120；俄文条目写不超过 80，出处是 2014 年开通前的报道。没有定论，取 110。车的设计速度是 160"
+      },
+      "startAccelMs2": {
+        "value": 0.64,
+        "level": "public",
+        "source": "ru-lastochka",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 48,
+        "level": "inferred",
+        "source": "ru-lastochka",
+        "note": "没有查到牵引曲线。条目写功率 2932 kW、空车 260 t，加 1200 人约 84 t，按起步 0.64 m/s² 算到约 48 km/h 用满功率"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.8,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。干线电动车组制动一般比地铁缓，比同城地铁车的 1.1 取低一些"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。总要比常用制动大，取大约两成"
+      }
+    }
+  },
+  "routes": {
+    "4-kuntsevskaya-to-aleksandrovsky-sad": "4-765",
+    "4-aleksandrovsky-sad-to-kuntsevskaya": "4-765",
+    "1-bulvar-rokossovskogo-to-potapovo": "1-81-765-4",
+    "1-potapovo-to-bulvar-rokossovskogo": "1-81-765-4",
+    "2-khovrino-to-alma-atinskaya": "2-81-717-5",
+    "2-alma-atinskaya-to-khovrino": "2-81-717-5",
+    "2-khovrino-to-krasnogvardeyskaya": "2-81-717-5",
+    "2-krasnogvardeyskaya-to-khovrino": "2-81-717-5",
+    "3-pyatnitskoye-shosse-to-shchyolkovskaya": "3-81-740-4",
+    "3-shchyolkovskaya-to-pyatnitskoye-shosse": "3-81-740-4",
+    "3-strogino-to-shchyolkovskaya": "3-81-740-4",
+    "3-shchyolkovskaya-to-strogino": "3-81-740-4",
+    "4a-aleksandrovsky-sad-to-moskva-city": "4a-765",
+    "4a-moskva-city-to-aleksandrovsky-sad": "4a-765",
+    "5-outer": "5-81-775",
+    "5-inner": "5-81-775",
+    "6-medvedkovo-to-novoyasenevskaya": "6-81-760",
+    "6-novoyasenevskaya-to-medvedkovo": "6-81-760",
+    "6-vdnkh-to-novoyasenevskaya": "6-81-760",
+    "6-novoyasenevskaya-to-vdnkh": "6-81-760",
+    "6-medvedkovo-to-belyayevo": "6-81-760",
+    "6-belyayevo-to-medvedkovo": "6-81-760",
+    "7-planernaya-to-kotelniki": "7-81-765",
+    "7-kotelniki-to-planernaya": "7-81-765",
+    "7-oktyabrskoye-pole-to-kotelniki": "7-81-765",
+    "7-kotelniki-to-oktyabrskoye-pole": "7-81-765",
+    "7-planernaya-to-vykhino": "7-81-765",
+    "7-vykhino-to-planernaya": "7-81-765",
+    "8-tretyakovskaya-to-novokosino": "8-81-760",
+    "8-novokosino-to-tretyakovskaya": "8-81-760",
+    "8a-delovoy-tsentr-to-aeroport-vnukovo": "8a-81-760",
+    "8a-aeroport-vnukovo-to-delovoy-tsentr": "8a-81-760",
+    "8a-delovoy-tsentr-to-rasskazovka": "8a-81-760",
+    "8a-rasskazovka-to-delovoy-tsentr": "8a-81-760",
+    "9-altufyevo-to-bulvar-dmitriya-donskogo": "9-81-760",
+    "9-bulvar-dmitriya-donskogo-to-altufyevo": "9-81-760",
+    "9-otradnoye-to-bulvar-dmitriya-donskogo": "9-81-760",
+    "9-bulvar-dmitriya-donskogo-to-otradnoye": "9-81-760",
+    "9-altufyevo-to-prazhskaya": "9-81-760",
+    "9-prazhskaya-to-altufyevo": "9-81-760",
+    "10-fiztekh-to-zyablikovo": "10-81-717-6",
+    "10-zyablikovo-to-fiztekh": "10-81-717-6",
+    "11-outer": "11-81-775",
+    "11-inner": "11-81-775",
+    "12-bittsevsky-park-to-buninskaya-alleya": "12-81-740-1",
+    "12-buninskaya-alleya-to-bittsevsky-park": "12-81-740-1",
+    "15-nizhegorodskaya-to-nekrasovka": "15-81-765",
+    "15-nekrasovka-to-nizhegorodskaya": "15-81-765",
+    "16-zil-to-novomoskovskaya": "16-81-775-2",
+    "16-novomoskovskaya-to-zil": "16-81-775-2",
+    "17-delovoy-tsentr-to-bulvar-generala-karbysheva": "17-81-775-2",
+    "17-bulvar-generala-karbysheva-to-delovoy-tsentr": "17-81-775-2",
+    "mcc-inner": "mcc-es2g",
+    "mcc-outer": "mcc-es2g"
+  },
+  "services": {}
+}

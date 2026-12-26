@@ -1,6 +1,7 @@
+import { isFormat } from './city-facts.ts'
 import { pathPoints } from './shanghai-city.ts'
 import type { ShanghaiRoutes } from './shanghai-route.ts'
-import type { ShanghaiCity, ShanghaiNetwork, Structure } from './shanghai-schema.ts'
+import type { MetroNetwork, ShanghaiCity, Structure } from './shanghai-schema.ts'
 import { FRONTS, pairKey, spanOf } from './street-scenes.ts'
 
 // 核对沿途街景的登记表：每个区间恰好一次，参数在合理范围内，写进 facts 的说法和资料对得上。只在测试里用。
@@ -17,7 +18,7 @@ const RANGES: Readonly<Record<string, readonly [number, number]>> = { treeM: [6,
 const STREET_RANGES: Readonly<Record<string, readonly [number, number]>> = { clearM: [18, 40], halfM: [3, 9], walkM: [1, 6], speedKmh: [10, 70], leastRunM: [40, 400] }
 
 interface Flat { readonly x: number; readonly z: number }
-interface Pack { readonly network: ShanghaiNetwork; readonly city: ShanghaiCity; readonly routes: ShanghaiRoutes }
+interface Pack { readonly network: MetroNetwork; readonly city: ShanghaiCity; readonly routes: ShanghaiRoutes }
 interface Sample extends Flat { readonly structure: Structure }
 
 /** 点到折线的最短距离，比 mostM 还远就不细算 */
@@ -73,7 +74,7 @@ function proofProblems(where: string, { level, source, basis }: Readonly<Record<
 
 /** 逐项检查，返回问题。没有问题是空表 */
 export function streetProblems(data: unknown, pack: Pack): string[] {
-  if (!isRecord(data) || data.schema !== 'itrain.shanghai-streets/1' || !isRecord(data.sources) || !isRecord(data.street) || !isRecord(data.kinds) || !isRecord(data.lines)) return ['格式不对']
+  if (!isRecord(data) || !isFormat(data.schema, 'streets') || !isRecord(data.sources) || !isRecord(data.street) || !isRecord(data.kinds) || !isRecord(data.lines)) return ['格式不对']
   const { sources, street, kinds, lines } = data, { network, routes } = pack, facts = createFacts(pack), short = (id: string) => id.split('/')[1] ?? id
   const problems = [...proofProblems('street', street, sources), ...Object.entries(kinds).flatMap(([id, kind]) => kindProblems(id, kind, sources))]
   for (const [name, [least, most]] of Object.entries(STREET_RANGES)) if (!isWithin(street[name], least, most)) problems.push(`street：${name} 应在 ${least} 至 ${most}`)

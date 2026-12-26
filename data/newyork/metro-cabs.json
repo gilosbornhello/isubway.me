@@ -1,0 +1,1642 @@
+{
+ "schema": "itrain.city-cabs/1",
+ "version": "0.2.0",
+ "accessed": "2026-12-25",
+ "notes": [
+  "纽约 各线的自动化等级、信号和最高速度取自 pack.json。",
+  "按钮叫法、操作次序、停站多久都是游戏约定，不是任何一条线的作业规程。",
+  "司机台和车头都没有查到，一律是示意，不是这批车的样子；没有描照片，没有用运营方的标志和涂装。"
+ ],
+ "levels": {
+  "official": "公开一手",
+  "secondary": "公开二手",
+  "inferred": "推定",
+  "unknown": "未知"
+ },
+ "sources": {
+  "design": {
+   "title": "本项目推定",
+   "publisher": "isubway.me",
+   "url": "docs/07-城市包格式.md",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "没有查到资料、为了能玩而定，可以整项替换",
+   "licence": "本项目",
+   "level": "inferred",
+   "reuse": "open"
+  },
+  "en-signals": {
+   "title": "Signaling of the New York City Subway",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1387430234",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "7 号线 CBTC 和自动运行。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "en-r62a": {
+   "title": "R62A (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1384886170",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "R62A 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "en-r142": {
+   "title": "R142 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1384885406",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "R142 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "en-r62": {
+   "title": "R62 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1386938518",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "R62 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "en-r188": {
+   "title": "R188 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391513492",
+   "date": "2026-12-14",
+   "accessed": "2026-12-25",
+   "scope": "R188 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "en-r211": {
+   "title": "R211 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1389150550",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "R211 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "en-r179": {
+   "title": "R179 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1387417440",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "R179 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "mta-cbtc-2026": {
+   "title": "MTA 2050: Modernizing Signals, Making Service More Reliable",
+   "publisher": "MTA（Railway Age 存的副本）",
+   "url": "https://www.railwayage.com/wp-content/uploads/2026/11/MTA-2050-Modernizing-Signals-Making-Service-More-Reliable.pdf",
+   "date": "2026-11",
+   "accessed": "2026-12-25",
+   "scope": "哪几段已经装好 CBTC、哪几段在做。没有写自动化等级",
+   "licence": "版权保护，没有开放许可，只取事实",
+   "level": "public",
+   "reuse": "facts"
+  },
+  "en-r160": {
+   "title": "R160 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390751519",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "R160 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "en-r68": {
+   "title": "R68 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391774957",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "R68 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "en-r143": {
+   "title": "R143 (New York City Subway car)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388234517",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "R143 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  }
+ },
+ "ways": {
+  "GoA1": {
+   "name": "司机自己开",
+   "short": "加速、刹车、开关门都由司机来",
+   "steps": {
+    "value": [
+     "自己推手柄加速、刹车，停准以后开门",
+     "上下客完关门，看清了再走",
+     "请系统代开时，按提示开门、关门、确认、发车"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "按钮叫法和次序是游戏约定，没有查到各线的作业规程"
+   },
+   "who": "这条线平时由司机自己开。系统代开是游戏设定，门和发车仍由你按。"
+  },
+  "GoA2": {
+   "name": "自动运行，司机值守",
+   "short": "司机关门发车，中间自动开",
+   "steps": {
+    "value": [
+     "车门关好后，看一眼，按“确认”",
+     "按“发车”，列车自己开、自己停",
+     "停稳后按“开门”，上下客完按“关门”"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "按钮叫法和次序是游戏约定，没有查到各线的作业规程"
+   },
+   "who": "你坐在司机的位置，管车门和发车。"
+  },
+  "GoA3": {
+   "name": "全自动，有人值守",
+   "short": "自己开、自己停，车上的人管车门和异常",
+   "steps": {
+    "value": [
+     "停稳后按“开门”，上下客完按“关门”",
+     "关好门，列车自己发车",
+     "有提示时按“确认”，列车才继续走"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "哪些事由车上的人做，没有查到这条线的规程。每趟固定安排一次车门提示，是游戏设定"
+   },
+   "who": "你是车上值守的人，管车门，也管突发情况。"
+  },
+  "GoA4": {
+   "name": "全自动，无人值守",
+   "short": "从开门到发车都由系统自己完成",
+   "steps": {
+    "value": [
+     "列车自己开门、关门、发车、停车",
+     "你可以看前方，也可以按 C 看车外",
+     "想自己开就按“接手”"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "停站多久、什么时候发车是游戏设定"
+   },
+   "who": "平时没有司机。你站在车头看它自己开。",
+   "manual": {
+    "value": "这条线平时没有司机。手动开是游戏设定。",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  }
+ },
+ "cabs": {
+  "dial": {
+   "name": "双针速度表",
+   "note": "一根针指车速，一根针指允许速度",
+   "look": {
+    "value": "圆表盘，两根针",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "screen": {
+   "name": "屏幕速度表",
+   "note": "屏幕上有车速、目标速度和到停车点的距离",
+   "look": {
+    "value": "一块屏幕",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "lid": {
+   "name": "盖板操作台",
+   "note": "操作台平时盖着，接手后才打开",
+   "look": {
+    "value": "盖板收起操作台",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "open": {
+   "name": "开放车头，盖板操作台",
+   "note": "车头和车厢连着，没有单独的司机室",
+   "look": {
+    "value": "不隔出司机室，操作台盖着",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "view": {
+   "name": "观景车头",
+   "note": "没有驾驶台，前面是一整块大窗",
+   "look": {
+    "value": "大观景窗",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  }
+ },
+ "fronts": {
+  "upright": {
+   "name": "直立平脸",
+   "look": {
+    "value": "直立平脸",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "slant": {
+   "name": "上部后倾",
+   "look": {
+    "value": "上部后倾",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "blunt": {
+   "name": "窄身平脸",
+   "look": {
+    "value": "窄身平脸",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "glass": {
+   "name": "大前窗",
+   "look": {
+    "value": "大前窗",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "fast": {
+   "name": "斜面快车脸",
+   "look": {
+    "value": "斜面快车脸",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "view": {
+   "name": "整面观景窗",
+   "look": {
+    "value": "整面观景窗",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  }
+ },
+ "play": {
+  "dwellS": {
+   "value": 3,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "上下客完成后再等这么久才关门。真实停站时间未知"
+  },
+  "departS": {
+   "value": 2,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "关好门后隔这么久自己发车"
+  },
+  "recoverS": {
+   "value": 5,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "无人值守的线，紧急制动停稳后等这么久自己接着开"
+  },
+  "brakeMs2": {
+   "value": 0.7,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "自动进站用的减速度，留出余量，不用全力制动"
+  },
+  "underKmh": {
+   "value": 3,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "自动运行比上限低这么多，留出余量"
+  },
+  "handlePerStep": {
+   "value": 20,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "手柄每 20 毫秒最多动这么多，满格是 1000；接手和交还时不会跳"
+  }
+ },
+ "lines": {
+  "1": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r62a"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "2": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r142"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "3": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r62"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "4": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r142"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "5": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r142"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "6": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r62a"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "7": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写装了 CBTC、能自动运行，有司机，没有写等级，按此推为 GoA2"
+   },
+   "signal": {
+    "value": "Thales CBTC",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r188"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "a": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1。第 8 大道段的 CBTC 还没有启用。"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r211"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "af": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1。第 8 大道段的 CBTC 还没有启用。"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r211"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "c": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1。第 8 大道段的 CBTC 还没有启用。"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r179"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "e": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "mta-cbtc-2026"
+    ],
+    "note": "只有皇后林荫路线西段（50 街、第 8 大道到裘园–联合收费公路）装好了 CBTC，其余是色灯信号加机械停车器，由司机手动开；其中皇后林荫路线西段 2024 年 3 月起自动驾驶运行（英文条目）。整线推为 GoA1"
+   },
+   "signal": {
+    "value": "皇后林荫路线西段 CBTC，其余色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r160"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "b": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r211"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "d": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r68"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "f": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "mta-cbtc-2026"
+    ],
+    "note": "只有皇后林荫路线西段（50 街、第 8 大道到裘园–联合收费公路）和康尼岛方向的卡尔弗线（教堂大道到西 8 街）装好了 CBTC，其余是色灯信号加机械停车器，由司机手动开；其中皇后林荫路线西段 2024 年 3 月起自动驾驶运行（英文条目）。整线推为 GoA1"
+   },
+   "signal": {
+    "value": "皇后林荫路线西段和卡尔弗线南段 CBTC，其余色灯信号加机械停车器",
+    "level": "official",
+    "sources": [
+     "mta-cbtc-2026"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r160"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "fx": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "mta-cbtc-2026"
+    ],
+    "note": "只有皇后林荫路线西段（50 街、第 8 大道到裘园–联合收费公路）和康尼岛方向的卡尔弗线（教堂大道到西 8 街）装好了 CBTC，其余是色灯信号加机械停车器，由司机手动开；其中皇后林荫路线西段 2024 年 3 月起自动驾驶运行（英文条目）。整线推为 GoA1"
+   },
+   "signal": {
+    "value": "皇后林荫路线西段和卡尔弗线南段 CBTC，其余色灯信号加机械停车器",
+    "level": "official",
+    "sources": [
+     "mta-cbtc-2026"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r160"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "m": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "mta-cbtc-2026"
+    ],
+    "note": "只有皇后林荫路线西段（50 街、第 8 大道到裘园–联合收费公路）装好了 CBTC，其余是色灯信号加机械停车器，由司机手动开；其中皇后林荫路线西段 2024 年 3 月起自动驾驶运行（英文条目）。整线推为 GoA1"
+   },
+   "signal": {
+    "value": "皇后林荫路线西段 CBTC，其余色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ],
+    "note": "M 线用的车是否都装好车载设备没有查到"
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r160"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "g": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1。这条线的 CBTC 还在装。"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r211"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "j": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r160"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "z": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r160"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "l": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写装了 CBTC、能自动运行，有司机，没有写等级，按此推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC / ATO",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r143"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "n": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r68"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "q": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r68"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "r": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "mta-cbtc-2026"
+    ],
+    "note": "只有皇后林荫路线西段（50 街、第 8 大道到裘园–联合收费公路）装好了 CBTC，其余是色灯信号加机械停车器，由司机手动开；其中皇后林荫路线西段 2024 年 3 月起自动驾驶运行（英文条目）。整线推为 GoA1"
+   },
+   "signal": {
+    "value": "皇后林荫路线西段 CBTC，其余色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r160"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "w": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r68"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "gs": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r62a"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "fs": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r68"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "h": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r211"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "6x": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写色灯信号加机械停车器，司机手动开，没有自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "色灯信号加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r62a"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "7x": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-signals"
+    ],
+    "note": "条目写装了 CBTC、能自动运行，有司机，没有写等级，按此推为 GoA2"
+   },
+   "signal": {
+    "value": "Thales CBTC",
+    "level": "secondary",
+    "sources": [
+     "en-signals"
+    ]
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r188"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "si": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-r211"
+    ],
+    "note": "条目只说这里的车装了码式机车信号，没有写自动驾驶，推为 GoA1；信号制式没有查到"
+   },
+   "signal": {
+    "value": "未知",
+    "level": "unknown",
+    "sources": [
+     "en-r211"
+    ],
+    "note": "没有查到。R211 条目只说这里的车装了码式机车信号"
+   },
+   "topKmh": {
+    "value": 88.5,
+    "level": "secondary",
+    "sources": [
+     "en-r211"
+    ],
+    "note": "车的运营最高速度，不是分段限速。取整到 0.1"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  }
+ },
+ "trains": {}
+}

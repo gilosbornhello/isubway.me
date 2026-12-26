@@ -6,6 +6,7 @@
 .atlas-window:active { cursor: grabbing; }
 .atlas-window canvas { display: block; }
 .atlas-lost { position: absolute; inset: auto 0 45%; z-index: 2; width: fit-content; max-width: 90%; margin: 0 auto; padding: 14px 22px; border-left: 6px solid var(--warm); background: var(--ink); color: var(--text); }
+.atlas-lost .menu-primary { display: block; margin-top: 12px; }
 .zoom.is-atlas .zoom-strip { left: 16px; }
 .zoom.is-atlas .zoom-tools { flex-wrap: wrap; justify-content: flex-end; left: 84px; }
 
@@ -33,6 +34,8 @@
 .atlas-routes { display: grid; gap: 4px; }
 .menu .atlas-route { padding: 4px 10px; border: 1px solid var(--rule); border-radius: 3px; background: none; color: var(--text); font-size: 14px; line-height: 1.3; text-align: left; }
 .menu .atlas-route[aria-pressed='true'] { border-color: var(--teal); background: rgb(69 183 164 / 0.16); }
+/* 交路下面的一句说明。手机上也不缩小，大字号跟着放大 */
+.atlas-route-note { color: var(--quiet); font-size: 13px; }
 .atlas-stops { position: relative; flex: 1 1 0; min-height: 96px; list-style: none; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .menu .atlas-stop { position: relative; width: 100%; padding: 0 8px 0 30px; border: 0; background: none; color: var(--text); font-size: 15px; text-align: left; }
 .atlas-stop::before { content: ''; position: absolute; left: 11px; top: 0; bottom: 0; width: 4px; background: var(--line); }
@@ -72,4 +75,48 @@ li:last-child > .atlas-stop::before { bottom: 50%; }
   .atlas-place { font-size: 17px; }
   .menu .atlas-buttons button { padding: 0 10px; font-size: 14px; }
   .menu .is-atlas .zoom-tool { padding: 0 9px; font-size: 14px; }
+}
+
+.menu .atlas-open-lines, .menu .atlas-open-more { display: none; }
+
+/* 手机横屏：三维窗占满宽，下面只留一条。「选线」打开盖在窗上的一块，「更多」在条上面加一行；都让开角上的署名。最宽的手机约 930 */
+@media (max-height: 500px) and (max-width: 950px) {
+  .atlas { --bar: 57px; --more: 50px; grid-template: minmax(0, 1fr) var(--bar) / minmax(0, 1fr); }
+  .atlas .atlas-window { grid-area: 1 / 1; }
+  .atlas .zoom-tools { right: 8px; gap: 4px; }
+  .menu.atlas .is-atlas .zoom-tool { min-width: 44px; padding: 0 6px; }
+
+  .atlas .atlas-ride { grid-area: 2 / 1; position: relative; z-index: 3; align-self: end; display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px; background: var(--ink); }
+  .atlas .atlas-bar { position: absolute; inset: 0 0 auto; height: 3px; border-radius: 0; }
+  .atlas .atlas-now { flex: 1; min-width: 0; }
+  .atlas .atlas-now > :is(.atlas-place, .atlas-detail) { overflow: hidden; line-height: 22px; text-overflow: ellipsis; white-space: nowrap; }
+  .atlas .atlas-place { font-size: 16px; }
+  .atlas .atlas-detail { font-size: 13px; }
+  .atlas .atlas-buttons { gap: 6px; }
+  .menu.atlas .atlas-play { min-width: 64px; }
+  .menu.atlas .atlas-ride > .atlas-open-lines, .menu .atlas-buttons > .atlas-open-more { display: block; padding: 0 10px; font-size: 14px; }
+  .menu.atlas .atlas-ride [aria-expanded='true'] { border-color: var(--teal); color: var(--teal); }
+  .atlas .atlas-rates, .atlas .atlas-transfers { display: none; }
+  .atlas.is-more :is(.atlas-rates, .atlas-transfers) { position: absolute; top: 8px; display: flex; flex-wrap: nowrap; margin: 0; white-space: nowrap; }
+  .atlas.is-more .atlas-rates { left: 8px; }
+  .atlas.is-more .atlas-transfers { right: 8px; }
+  .atlas.is-more .atlas-ride { padding-top: calc(6px + var(--more)); }
+  .atlas.is-more .zoom-credit { bottom: var(--more); }
+
+  /* 收起时只留「回开始页」和「开这条线」，在滑杆下面 */
+  .atlas .atlas-panel { grid-area: auto; position: absolute; left: 16px; bottom: calc(var(--bar) + 26px); z-index: 3; flex-direction: row; gap: 8px; padding: 0; border: 0; }
+  .atlas .atlas-panel > :not(.atlas-head, .atlas-named), .atlas .atlas-head h1, .atlas .atlas-title, .atlas.is-more .atlas-panel { display: none; }
+  .menu.atlas .atlas-panel :is(.atlas-exit, .atlas-metro) { background: rgb(18 25 27 / 0.86); }
+  .atlas.is-lines .atlas-panel { position: static; grid-area: 1 / 1; z-index: 3; display: grid; grid-template: auto auto auto minmax(0, 1fr) / 236px minmax(0, 1fr) minmax(0, 1fr); gap: 6px 12px; margin-bottom: 24px; padding: 8px; border: 0; background: var(--ink); }
+  /* 盖在下面的，键盘和读屏也不去 */
+  .atlas.is-lines :is(.zoom-tools, .zoom-strip) { visibility: hidden; }
+  .menu.atlas .atlas-route:focus-visible { outline-offset: -3px; }
+  .atlas.is-lines .atlas-head { grid-area: 1 / 1; }
+  .atlas.is-lines :is(.atlas-head h1, .atlas-title) { display: block; }
+  .atlas.is-lines .atlas-lines { grid-area: 2 / 1 / 5 / 2; display: grid; align-content: start; }
+  .atlas.is-lines .atlas-named { grid-area: 1 / 2; }
+  .atlas.is-lines .atlas-grade { grid-area: 2 / 2; display: block; }
+  .atlas.is-lines .atlas-drive:not([hidden]) { grid-area: 3 / 2; display: block; }
+  .atlas.is-lines .atlas-routes { grid-area: 4 / 2; display: grid; align-content: start; overflow: auto; }
+  .atlas.is-lines .atlas-stops { grid-area: 1 / 3 / 5 / 4; display: block; min-height: 0; }
 }

@@ -1,0 +1,914 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠左行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "en-stations": {
+      "title": "Category:Rapid transit stations in Kuala Lumpur",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Category:Rapid_transit_stations_in_Kuala_Lumpur",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目：站台形式、开通日期、中文条目名。各站各有条目，没有一一列出。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "kjl": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "kjl-gombak-to-putra-heights",
+          "kjl-putra-heights-to-gombak"
+        ],
+        "stations": [
+          "kjl/gombak",
+          "kjl/klcc",
+          "kjl/kampung-baru",
+          "kjl/dang-wangi",
+          "kjl/subang-jaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "kjl-gombak-to-putra-heights",
+          "kjl-putra-heights-to-gombak"
+        ],
+        "stations": [
+          "kjl/taman-melati",
+          "kjl/sri-rampai",
+          "kjl/bangsar",
+          "kjl/abdullah-hukum",
+          "kjl/kerinchi",
+          "kjl/taman-paramount"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "kjl-putra-heights-to-gombak"
+        ],
+        "stations": [
+          "kjl/taman-bahagia",
+          "kjl/lembah-subang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "kjl-gombak-to-putra-heights",
+          "kjl-putra-heights-to-gombak"
+        ],
+        "stations": [
+          "kjl/wangsa-maju",
+          "kjl/setiawangsa",
+          "kjl/damai",
+          "kjl/ampang-park",
+          "kjl/masjid-jamek",
+          "kjl/pasar-seni",
+          "kjl/universiti",
+          "kjl/asia-jaya",
+          "kjl/kelana-jaya",
+          "kjl/ara-damansara",
+          "kjl/glenmarie",
+          "kjl/ss15",
+          "kjl/ss18",
+          "kjl/usj-7",
+          "kjl/alam-megah",
+          "kjl/subang-alam"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "kjl-gombak-to-putra-heights",
+          "kjl-putra-heights-to-gombak"
+        ],
+        "stations": [
+          "kjl/jelatek",
+          "kjl/dato-keramat",
+          "kjl/taman-jaya",
+          "kjl/taipan",
+          "kjl/wawasan",
+          "kjl/usj-21"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "kjl-gombak-to-putra-heights"
+        ],
+        "stations": [
+          "kjl/taman-bahagia",
+          "kjl/lembah-subang"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写岛式站台，靠左行车应开右，地图量出来站台在左边，没有定论",
+        "routes": [
+          "kjl-gombak-to-putra-heights",
+          "kjl-putra-heights-to-gombak"
+        ],
+        "stations": [
+          "kjl/kl-sentral"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "kjl-gombak-to-putra-heights",
+          "kjl-putra-heights-to-gombak"
+        ],
+        "stations": [
+          "kjl/putra-heights"
+        ]
+      }
+    ],
+    "spl": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "spl-sentul-timur-to-putra-heights",
+          "spl-putra-heights-to-sentul-timur"
+        ],
+        "stations": [
+          "spl/sentul-timur",
+          "spl/pwtc",
+          "spl/sultan-ismail",
+          "spl/bandaraya",
+          "spl/masjid-jamek",
+          "spl/plaza-rakyat",
+          "spl/hang-tuah",
+          "spl/cheras",
+          "spl/salak-selatan",
+          "spl/bandar-tun-razak",
+          "spl/sungai-besi",
+          "spl/puchong-perdana"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "spl-putra-heights-to-sentul-timur"
+        ],
+        "stations": [
+          "spl/sentul",
+          "spl/pudu",
+          "spl/bukit-jalil",
+          "spl/muhibbah"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "spl-sentul-timur-to-putra-heights"
+        ],
+        "stations": [
+          "spl/sri-petaling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "spl-sentul-timur-to-putra-heights"
+        ],
+        "stations": [
+          "spl/sentul",
+          "spl/pudu",
+          "spl/bukit-jalil",
+          "spl/muhibbah"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "spl-sentul-timur-to-putra-heights",
+          "spl-putra-heights-to-sentul-timur"
+        ],
+        "stations": [
+          "spl/titiwangsa",
+          "spl/alam-sutera",
+          "spl/kinrara-bk-5",
+          "spl/ioi-puchong-jaya",
+          "spl/pusat-bandar-puchong",
+          "spl/taman-perindustrian-puchong",
+          "spl/puchong-prima"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "spl-putra-heights-to-sentul-timur"
+        ],
+        "stations": [
+          "spl/sri-petaling"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "spl-sentul-timur-to-putra-heights",
+          "spl-putra-heights-to-sentul-timur"
+        ],
+        "stations": [
+          "spl/chan-sow-lin",
+          "spl/putra-heights"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "spl-sentul-timur-to-putra-heights",
+          "spl-putra-heights-to-sentul-timur"
+        ],
+        "stations": [
+          "spl/bandar-tasik-selatan",
+          "spl/awan-besar",
+          "spl/bandar-puteri"
+        ]
+      }
+    ],
+    "agl": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "agl-sentul-timur-to-ampang",
+          "agl-ampang-to-sentul-timur"
+        ],
+        "stations": [
+          "agl/sentul-timur",
+          "agl/pwtc",
+          "agl/sultan-ismail",
+          "agl/bandaraya",
+          "agl/masjid-jamek",
+          "agl/plaza-rakyat",
+          "agl/hang-tuah"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "agl-ampang-to-sentul-timur"
+        ],
+        "stations": [
+          "agl/sentul",
+          "agl/pudu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "agl-sentul-timur-to-ampang",
+          "agl-chan-sow-lin-to-ampang",
+          "agl-ampang-to-sentul-timur",
+          "agl-ampang-to-chan-sow-lin"
+        ],
+        "stations": [
+          "agl/miharja",
+          "agl/maluri",
+          "agl/pandan-jaya",
+          "agl/pandan-indah",
+          "agl/cempaka",
+          "agl/cahaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "agl-sentul-timur-to-ampang"
+        ],
+        "stations": [
+          "agl/sentul",
+          "agl/pudu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "agl-sentul-timur-to-ampang",
+          "agl-ampang-to-sentul-timur"
+        ],
+        "stations": [
+          "agl/titiwangsa"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "agl-sentul-timur-to-ampang",
+          "agl-ampang-to-sentul-timur"
+        ],
+        "stations": [
+          "agl/chan-sow-lin"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "小交路在这里折返，这座站不止两股道，停哪股没有写",
+        "routes": [
+          "agl-chan-sow-lin-to-ampang",
+          "agl-ampang-to-chan-sow-lin"
+        ],
+        "stations": [
+          "agl/chan-sow-lin"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写岛式站台，靠左行车应开右，地图量出来站台在左边，没有定论",
+        "routes": [
+          "agl-sentul-timur-to-ampang",
+          "agl-chan-sow-lin-to-ampang"
+        ],
+        "stations": [
+          "agl/ampang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "agl-ampang-to-sentul-timur",
+          "agl-ampang-to-chan-sow-lin"
+        ],
+        "stations": [
+          "agl/ampang"
+        ]
+      }
+    ],
+    "kgl": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "kgl-kwasa-damansara-to-kajang",
+          "kgl-kajang-to-kwasa-damansara"
+        ],
+        "stations": [
+          "kgl/kwasa-damansara",
+          "kgl/bukit-bintang"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "kgl-kwasa-damansara-to-kajang"
+        ],
+        "stations": [
+          "kgl/tun-razak-exchange"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "kgl-kwasa-damansara-to-kajang",
+          "kgl-kajang-to-kwasa-damansara"
+        ],
+        "stations": [
+          "kgl/kwasa-sentral",
+          "kgl/kota-damansara",
+          "kgl/bandar-utama",
+          "kgl/semantan",
+          "kgl/taman-midah",
+          "kgl/taman-mutiara",
+          "kgl/taman-connaught",
+          "kgl/bandar-tun-hussein-onn",
+          "kgl/batu-11-cheras",
+          "kgl/bukit-dukung",
+          "kgl/sungai-jernih",
+          "kgl/stadium-kajang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "kgl-kwasa-damansara-to-kajang"
+        ],
+        "stations": [
+          "kgl/surian",
+          "kgl/mutiara-damansara",
+          "kgl/pusat-bandar-damansara",
+          "kgl/taman-pertama"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "kgl-kajang-to-kwasa-damansara"
+        ],
+        "stations": [
+          "kgl/taman-tun-dr-ismail",
+          "kgl/sri-raya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "kgl-kajang-to-kwasa-damansara"
+        ],
+        "stations": [
+          "kgl/surian",
+          "kgl/mutiara-damansara",
+          "kgl/pusat-bandar-damansara",
+          "kgl/taman-pertama"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "kgl-kwasa-damansara-to-kajang"
+        ],
+        "stations": [
+          "kgl/taman-tun-dr-ismail",
+          "kgl/sri-raya"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "kgl-kwasa-damansara-to-kajang",
+          "kgl-kajang-to-kwasa-damansara"
+        ],
+        "stations": [
+          "kgl/phileo-damansara",
+          "kgl/muzium-negara",
+          "kgl/pasar-seni",
+          "kgl/merdeka",
+          "kgl/cochrane",
+          "kgl/taman-suntex",
+          "kgl/kajang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "kgl-kajang-to-kwasa-damansara"
+        ],
+        "stations": [
+          "kgl/tun-razak-exchange"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "kgl-kwasa-damansara-to-kajang",
+          "kgl-kajang-to-kwasa-damansara"
+        ],
+        "stations": [
+          "kgl/maluri"
+        ]
+      }
+    ],
+    "pyl": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "pyl-kwasa-damansara-to-putrajaya-sentral",
+          "pyl-putrajaya-sentral-to-kwasa-damansara"
+        ],
+        "stations": [
+          "pyl/kwasa-damansara"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "pyl-kwasa-damansara-to-putrajaya-sentral",
+          "pyl-putrajaya-sentral-to-kwasa-damansara"
+        ],
+        "stations": [
+          "pyl/kampung-selamat"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "pyl-putrajaya-sentral-to-kwasa-damansara"
+        ],
+        "stations": [
+          "pyl/sungai-besi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "pyl-kwasa-damansara-to-putrajaya-sentral",
+          "pyl-putrajaya-sentral-to-kwasa-damansara"
+        ],
+        "stations": [
+          "pyl/sungai-buloh",
+          "pyl/damansara-damai",
+          "pyl/sri-damansara-barat",
+          "pyl/sri-damansara-timur",
+          "pyl/metro-prima",
+          "pyl/kepong-baru",
+          "pyl/jinjang",
+          "pyl/sri-delima",
+          "pyl/jalan-ipoh",
+          "pyl/sentul-barat",
+          "pyl/titiwangsa",
+          "pyl/hospital-kuala-lumpur",
+          "pyl/raja-uda",
+          "pyl/kuchai",
+          "pyl/taman-naga-emas",
+          "pyl/serdang-raya-utara",
+          "pyl/serdang-raya-selatan",
+          "pyl/serdang-jaya",
+          "pyl/upm",
+          "pyl/taman-equine",
+          "pyl/putra-permai",
+          "pyl/16-sierra",
+          "pyl/cyberjaya-utara",
+          "pyl/cyberjaya-city-centre",
+          "pyl/putrajaya-sentral"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "pyl-kwasa-damansara-to-putrajaya-sentral"
+        ],
+        "stations": [
+          "pyl/conlay"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "pyl-kwasa-damansara-to-putrajaya-sentral",
+          "pyl-putrajaya-sentral-to-kwasa-damansara"
+        ],
+        "stations": [
+          "pyl/sri-damansara-sentral",
+          "pyl/kentonmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "pyl-kwasa-damansara-to-putrajaya-sentral"
+        ],
+        "stations": [
+          "pyl/sungai-besi"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写侧式站台，靠左行车应开左，地图量出来站台在右边，没有定论",
+        "routes": [
+          "pyl-kwasa-damansara-to-putrajaya-sentral",
+          "pyl-putrajaya-sentral-to-kwasa-damansara"
+        ],
+        "stations": [
+          "pyl/kampung-batu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "pyl-kwasa-damansara-to-putrajaya-sentral"
+        ],
+        "stations": [
+          "pyl/ampang-park",
+          "pyl/persiaran-klcc",
+          "pyl/tun-razak-exchange"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "pyl-putrajaya-sentral-to-kwasa-damansara"
+        ],
+        "stations": [
+          "pyl/ampang-park",
+          "pyl/persiaran-klcc",
+          "pyl/tun-razak-exchange"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "pyl-putrajaya-sentral-to-kwasa-damansara"
+        ],
+        "stations": [
+          "pyl/conlay"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "pyl-kwasa-damansara-to-putrajaya-sentral",
+          "pyl-putrajaya-sentral-to-kwasa-damansara"
+        ],
+        "stations": [
+          "pyl/chan-sow-lin"
+        ]
+      }
+    ],
+    "sal": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "sal-bandar-utama-to-johan-setia",
+          "sal-johan-setia-to-bandar-utama"
+        ],
+        "stations": [
+          "sal/bandar-utama"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "sal-bandar-utama-to-johan-setia",
+          "sal-johan-setia-to-bandar-utama"
+        ],
+        "stations": [
+          "sal/kayu-ara",
+          "sal/bu-11",
+          "sal/stadium-shah-alam",
+          "sal/uitm-shah-alam",
+          "sal/bandar-baru-klang",
+          "sal/taman-selatan",
+          "sal/klang-jaya",
+          "sal/bandar-bukit-tinggi",
+          "sal/johan-setia"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "sal-bandar-utama-to-johan-setia",
+          "sal-johan-setia-to-bandar-utama"
+        ],
+        "stations": [
+          "sal/damansara-idaman",
+          "sal/subang",
+          "sal/kerjaya",
+          "sal/seksyen-7-shah-alam",
+          "sal/seri-andalas"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "sal-bandar-utama-to-johan-setia",
+          "sal-johan-setia-to-bandar-utama"
+        ],
+        "stations": [
+          "sal/glenmarie",
+          "sal/dato-menteri",
+          "sal/pasar-klang",
+          "sal/jalan-meru",
+          "sal/jambatan-kota"
+        ]
+      }
+    ],
+    "mrl": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "mrl-kl-sentral-to-titiwangsa",
+          "mrl-titiwangsa-to-kl-sentral"
+        ],
+        "stations": [
+          "mrl/kl-sentral",
+          "mrl/tun-sambanthan",
+          "mrl/maharajalela",
+          "mrl/hang-tuah",
+          "mrl/imbi",
+          "mrl/bukit-bintang",
+          "mrl/raja-chulan",
+          "mrl/bukit-nanas",
+          "mrl/medan-tuanku",
+          "mrl/chow-kit",
+          "mrl/titiwangsa"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

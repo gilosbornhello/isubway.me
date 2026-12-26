@@ -41,6 +41,7 @@ SH02 又补查了三份，存在 `source/supplements/`，也不并入原来六�
 | `corridor.json` | 三站沿线道路、公园、水面、建筑外框 | 240,669 / 71,786 |
 | `city-sights.json` | 沿途地标、大桥、山、湖、赛道和示意街区片区，手工登记，依据见 `city-sights.md`；不在 `manifest.json` 里 | 25,706 / 10,814 |
 | `corrections.json` | 停靠站更正的登记和来源，只供重建 | 约 3 KB |
+| `berths.json` | 停在另一股的车站：登记和来源，只供重建。见 `berths.md` | 约 9 KB |
 | `source/` | 事实子集，只供离线重建，**不要让网页载入** | 约 1.6 MB |
 
 ## SH02 补录
@@ -73,7 +74,14 @@ SH02 又补查了三份，存在 `source/supplements/`，也不并入原来六�
 
 - 金吉路的 `stop.node` 是 `null`，`stop.placed` 说明推定依据。节点编号不能当主键，用 `station`。
 - 选起点、终点和报站只用 `stops`、`stations`。龙居路不在里面，只在 `route.info.passes`；要画就画成「不停靠」的标记。
-- 总长、轨道和其余线路的停靠与原图完全相同。
+- 这一步不改总长、轨道和其余线路的停靠。换股道是另一步，见下一节。
+
+## 停在哪一股
+
+线路关系的中线说不出终点站换到对面、越行站进站线。登记在 `berths.json`，依据见 `berths.md`，构建时在停靠更正之后套用，结果列在 `network.json` 的 `berths`。
+
+- 换过股道的交路，里程和总长会变，最多 2.8 m。新轨道接在 `tracks` 末尾，带 `part`，原来的编号不动。
+- 16 号线大站车、直达车另有一条中线，在交路的 `through`。取用写 `routes.route(id, 开法)`，不写开法就是普通车。
 
 ## 重建
 
@@ -83,6 +91,7 @@ SH02 又补查了三份，存在 `source/supplements/`，也不并入原来六�
 ~/.local/bin/ssd-run node --import tsx tools/shanghai-check.ts --report   # 另打印逐线诊断和覆盖率
 ~/.local/bin/ssd-run node --import tsx tools/shanghai-extract.ts <快照目录> [--check]   # 原始快照 → 事实子集
 ~/.local/bin/ssd-run node --import tsx tools/shanghai-extract.ts <证据目录> --corrections [--check]   # 更正用的证据
+~/.local/bin/ssd-run node --import tsx tools/shanghai-berths-extract.ts <提取包.osm.pbf> 2026-12-24 [--check]   # 换股道用的轨道
 ```
 
 1. **提取**：删掉无关标签、站台面和无关节点编号。坐标保持 1e-7 度，一点不改。
@@ -137,6 +146,8 @@ createSampleLink(line, network, routes).poseAt(m)    // 三站样板段用驾驶
 | 城区匝道和其余主干路 | 三站以外只有快速路和高架 | 扩大查询，注意体积 |
 | 三站以外的建筑 | 城市远景只能示意 | 另取资料，注意体积 |
 | 站层、埋深、桥高、河岸 | 剖面只能示意 | 需要别的公开来源 |
+
+10 号线虹桥火车站到上海动物园前约 4.65 km，对向在右边。这一段地图上靠左走，没有找到别的公开说法，推定。换边处一股在 -3 层、一股在 -2 层，立交过去；地图写的单行方向和线网一致。
 
 ## 三站样板与全网的关系
 

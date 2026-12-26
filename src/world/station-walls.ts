@@ -1,6 +1,7 @@
 import type { StationStyle } from '../line/station-styles.ts'
 import type { Range } from './frame.ts'
 import { finish, type Finish } from './materials.ts'
+import { RAIL_KIND } from './rail-view.ts'
 import { inkOf, mixInk, shade, type Kit } from './station-pen.ts'
 
 // 车站的墙和漆色。墙按一格一格画出凹凸：壁柱、门框、灯带、砖、岩层、屏风……图案全是几何，不临摹任何作品。
@@ -21,7 +22,7 @@ export function paintOf({ ink }: Pick<StationStyle, 'ink'>, kind: number, colour
     wall: inkOf(wall, kind), accent: inkOf(accent, kind), roof: inkOf(roof, kind, 0.75), post: inkOf(post, kind, 0.5),
     tones: [0, 0.2, 0.4, 0.65, 0.9].map((t) => own(mixInk(wall, accent, t))), line: own(colour, 0.6), mate: own(mateColour, 0.6),
     light: own(0xfffaf0, 0.5, 1), lit: own(0xf3e6c4, 0.5, 0.75), dark: own(0x2c3437), glass: own(0x9dbac2, 0.25), metal: own(0x8d9699, 0.5),
-    floor: own(0xc6ccca, 0.55), band: own(0xaab2b1, 0.6), edge: own(0xe8b83c, 0.6), bed: own(0x858a88, 0.95), rail: own(0xe9eef0, 0.3), stone: own(0xb9bfbe, 0.8), wood: own(0x8a6f4d),
+    floor: finish(0xc6ccca, 0.55, kind + RAIL_KIND.tile), band: own(0xaab2b1, 0.6), edge: own(0xe8b83c, 0.6), bed: own(0x858a88, 0.95), rail: own(0xe9eef0, 0.3), stone: own(0xb9bfbe, 0.8), wood: own(0x8a6f4d),
   }
 }
 

@@ -17,7 +17,7 @@ const PORTALS_M = [20, 50], PIERS_FROM_M = 80
 const UP = new Vector3(0, 1, 0)
 
 /** 一根根方杆拼成的形体。side 是杆件宽度的方向 */
-function createBars() {
+export function createBars() {
   const position: number[] = [], normal: number[] = [], color: number[] = [], index: number[] = []
   return {
     bar(a: Vector3, b: Vector3, side: Vector3, wideM: number, deepM: number, tint: Rgb, endScale = 1): void {
@@ -45,6 +45,7 @@ function createBars() {
 export function bridgeGeometry(bridge: RiverBridge): { readonly frame: BufferGeometry; readonly detail: BufferGeometry } {
   const { size: { lengthM, towerM, railY, roadY, towerTopY, trussHalfM, roadHalfM, panels, cablesPerSide }, supportsM, place } = bridge
   const frame = createBars(), detail = createBars()
+  if (lengthM === 0) return { frame: frame.build(), detail: detail.build() }
   const at = (s: number, lateralM: number, y: number) => { const { x, z } = place(s, lateralM); return new Vector3(x, y, z) }
   const rightAt = (s: number) => { const { heading } = place(s, 0); return new Vector3(Math.cos(heading), 0, Math.sin(heading)) }
   const aheadAt = (s: number) => new Vector3().crossVectors(UP, rightAt(s))
@@ -99,6 +100,7 @@ export function bridgeGeometry(bridge: RiverBridge): { readonly frame: BufferGeo
 
 /** 主桥上下两层的桥面 */
 export function bridgeDecks({ size: { lengthM, panels, railY, roadY, roadHalfM, trussHalfM }, place }: RiverBridge): Deck[] {
+  if (lengthM === 0) return []
   const line = (y: number): Point[] => Array.from({ length: panels + 1 }, (_, i) => { const { x, z } = place(lengthM * i / panels, 0); return { x, y, z } })
   return [{ points: line(roadY), halfM: roadHalfM, depthM: ROAD_DEEP_M, color: CONCRETE }, { points: line(railY - FLOOR_SUNK_M), halfM: trussHalfM, depthM: 1.7, color: FLOOR }]
 }

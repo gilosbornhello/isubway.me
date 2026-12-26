@@ -1,0 +1,132 @@
+/* 按时刻表开：发车按钮、画面里的钟、到终点的表和运行图、折返、回看。颜色沿用 menu.css */
+.metro-go .duty-start { display: flex; gap: 6px; grid-area: 6 / 1 / 7 / 2; }
+/* 两栏一样宽，不然右边的说明会把左边挤窄。手机横屏另有排法，见最下面 */
+@media (min-height: 501px) {
+  .metro-go:has(.duty-start) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .metro-go:has(.duty-start) .metro-trip { grid-column: 1 / 3; }
+}
+/* 两颗发车按钮并排，放在别的选项下面 */
+.menu .metro-go:has(.duty-start) .metro-begin { grid-area: 6 / 2 / 7 / 3; min-height: 52px; }
+.menu .duty-start .duty-begin { flex: 1; min-height: 44px; padding: 0 12px; white-space: nowrap; }
+.duty-start select { min-height: 44px; padding: 0 6px; border: 1px solid var(--quiet); border-radius: 3px; background: var(--ink); color: var(--text); font: inherit; font-size: 15px; }
+
+/* 在限速牌左边：左上角是远近滑杆和自动运行的小台 */
+.duty-strip { position: absolute; right: 222px; top: 14px; z-index: 2; display: grid; grid-template-columns: auto auto; gap: 0 14px; align-items: baseline; padding: 6px 14px 8px; border-left: 5px solid var(--teal); background: rgb(12 19 21 / 0.86); color: var(--text); font-variant-numeric: tabular-nums; pointer-events: none; }
+.duty-strip[hidden] { display: none; }
+.duty-clock { font-size: 26px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.duty-late { grid-area: 1 / 2; justify-self: end; font-size: 20px; }
+.duty-plan { font-size: 15px; }
+.duty-strip small { justify-self: end; color: var(--quiet); font-size: 13px; }
+.duty-strip[data-tone='late'] { border-left-color: var(--warm); }
+.duty-strip[data-tone='late'] .duty-late { color: var(--warm); }
+.duty-strip[data-tone='early'] .duty-late { color: #9db4ba; }
+.duty-strip[data-tone='good'] .duty-late { color: var(--teal); }
+.hud:has(.hud-desk.is-outside) .duty-strip { top: 74px; }
+
+.duty-unsaved { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 8px; padding: 8px 12px; border-left: 5px solid var(--warm); background: var(--panel); }
+.duty-end { display: grid; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+.duty-sum { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 18px; }
+.duty-sum span { color: var(--warm); font-size: 15px; }
+.duty-diagram { margin: 0; }
+.duty-plot { position: relative; margin: 6px 8px 24px 96px; }
+.duty-plot svg { display: block; width: 100%; height: clamp(130px, 28vh, 240px); }
+.duty-plot path { fill: none; stroke-linejoin: round; }
+.duty-diagram { --now: var(--warm); --before: #9db4ba; }
+.duty-plan-line { stroke: var(--before); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.duty-actual-line { stroke: var(--now); stroke-width: 2; }
+.duty-names span { position: absolute; right: calc(100% + 8px); width: 88px; overflow: hidden; font-size: 13px; line-height: 1; text-align: right; text-overflow: ellipsis; white-space: nowrap; transform: translateY(-50%); }
+.duty-times span { position: absolute; top: calc(100% + 4px); color: var(--quiet); font-size: 13px; transform: translateX(-50%); }
+.duty-table { overflow-x: auto; }
+.duty-table table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.duty-table :is(th, td) { padding: 4px 8px; border-top: 1px solid var(--rule); font-weight: 400; text-align: right; }
+.duty-table thead th { border-top: 0; color: var(--quiet); font-size: 13px; }
+.duty-table :is(th, td):first-child { padding-left: 0; text-align: left; }
+.duty-table .is-good { color: var(--teal); }
+.duty-table .is-off { color: var(--warm); font-weight: 600; }
+/* 到站页中间一段一起滚 */
+.metro-over .journey-all { flex: 1 1 auto; min-height: 0; margin-top: 8px; overflow: auto; }
+.metro-over .journey-all .journey { margin-top: 0; overflow: visible; }
+/* 上面的表已经写了每站停准 */
+.journey:has(.duty-table) .journey-stops { display: none; }
+
+/* 折返：靠右下，看得见车 */
+dialog.duty-turn[open] { width: min(440px, 94vw); margin: auto 24px 24px auto; padding: 20px 24px; }
+dialog.duty-turn::backdrop { background: none; }
+/* 换端时台面已经不管事，只留车 */
+.metro:has(~ dialog.duty-turn) :is(.hud-desk, .hud-guide, .hud-caption, .zoom-tools, .zoom-card, .metro-limit, .strip-key, .strip-list, .touch-left, .touch-right) { visibility: hidden; }
+.duty-turn-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; font-size: 15px; }
+.duty-steps { display: grid; gap: 2px; margin: 10px 0 8px; list-style: none; }
+.duty-steps li { padding: 4px 0 4px 28px; color: var(--quiet); position: relative; }
+.duty-steps li::before { content: ''; position: absolute; left: 4px; top: 11px; width: 10px; height: 10px; border: 2px solid var(--quiet); border-radius: 50%; }
+.duty-steps [data-state='now'] { color: var(--text); font-weight: 600; }
+.duty-steps [data-state='now']::before { border-color: var(--warm); }
+.duty-steps [data-state='done']::before { border-color: var(--teal); background: var(--teal); }
+.duty-bar { height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.duty-fill { height: 100%; background: var(--teal); }
+.duty-says { min-height: 28px; padding-top: 4px; font-size: 15px; }
+.duty-turn [aria-disabled='true'] { opacity: 0.55; cursor: default; }
+
+/* 回看：驾驶界面都收起来，只留画面和下面一条 */
+.metro.is-replay { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+.metro.is-replay :is(.metro-panel, .metro-top, .hud-guide, .hud-desk, .hud-readings, .metro-limit, .duty-strip, .zoom-tools, .zoom-card, .metro-pilot, .strip-list, .strip-key, .touch-left, .touch-right) { display: none !important; }
+/* 站在站台上看时，拉远拉近不管用 */
+.metro.is-on-platform .zoom-strip { display: none; }
+.metro.is-replay .metro-stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.metro.is-replay .hud-window { grid-area: 1 / 1; }
+.replay { display: grid; gap: 4px; padding: 8px 20px 10px; border-top: 1px solid var(--rule); background: var(--ink); }
+.replay-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.replay-time { flex: 1 1 220px; min-width: 120px; height: 44px; accent-color: var(--warm); }
+.replay-at { min-width: 128px; font-variant-numeric: tabular-nums; }
+.menu .replay [aria-pressed='true'] { border-color: var(--teal); color: var(--teal); }
+.menu .replay button { padding: 0 14px; }
+.replay .chart { margin: 0; }
+.replay .chart-body { grid-template-rows: clamp(56px, 12vh, 110px) 20px; }
+
+@media (max-height: 720px), (max-width: 1100px) {
+  .duty-strip { right: 196px; top: 8px; padding: 4px 10px; }
+  .duty-clock { font-size: 20px; }
+  .duty-late { font-size: 16px; }
+  .duty-plan { font-size: 13px; }
+  .hud:has(.hud-desk.is-outside) .duty-strip { top: 62px; }
+  /* 报站的字让到钟下面 */
+  .hud:has(.duty-strip:not([hidden])) .hud-caption { top: 68px; }
+  .hud:has(.hud-desk.is-outside):has(.duty-strip:not([hidden])) .hud-caption { top: 122px; }
+  dialog.duty-turn[open] { margin: auto 8px 8px auto; padding: 10px 16px; }
+  .duty-turn h1 { font-size: 20px; }
+  .duty-turn .pause-actions { margin: 6px 0; }
+}
+@media (max-height: 500px) {
+  /* 选线页太矮：不多占一行，两颗发车按钮挤在同一行，发车时刻用默认的 */
+  .metro-go:has(.duty-start) { grid-template-columns: auto auto auto minmax(0, 1fr); gap: 2px 8px; }
+  .metro-go:has(.duty-start) :is(.metro-mode, .metro-trip) { grid-column: 1 / 5; }
+  .metro-go:has(.duty-start) .duty-start { grid-area: 2 / 3 / 3 / 4; }
+  .menu .duty-start .duty-begin { padding: 0 6px; font-size: 14px; }
+  .duty-start select { display: none; }
+  .menu .metro-go:has(.duty-start) .metro-begin { grid-area: 2 / 4 / 3 / 5; min-height: 44px; padding: 4px 6px; font-size: 16px; }
+  .metro-go:has(.duty-start) .metro-summary { grid-area: 3 / 1 / 4 / 5; }
+  .duty-steps { grid-template-columns: 1fr 1fr; margin: 4px 0; }
+  .replay .chart-legs, .replay .chart-legend, .replay .chart-remark { display: none; }
+  .replay { padding: 2px 10px 4px; }
+  .metro.is-replay .zoom-strip { display: none; }
+  /* 到站页：去处在右边排成一列，一颗不少都看得见；表和运行图占左边整列高 */
+  dialog.metro-over:has(.journey-all) { padding-top: 10px; padding-bottom: 6px; }
+  .metro-over:has(.journey-all) h1 { font-size: 22px; }
+  .metro-over:has(.journey-all) .pause-note { display: none; }
+  dialog.metro-over:has(.journey-all) { height: 94vh; padding-left: 20px; padding-right: 196px; }
+  .metro-over:has(.journey-all) .pause-actions { position: absolute; right: 8px; top: 6px; bottom: 6px; flex-flow: column nowrap; gap: 6px; width: 176px; margin: 0; padding: 6px; overflow: auto; }
+  .metro-over:has(.journey-all) .pause-actions button { flex: none; padding: 0 6px; font-size: 14px; }
+}
+/* 右边让给了去处，曲线读数排紧一点才写得全 */
+@media (max-height: 500px) and (max-width: 800px) { .metro-over .chart-reading { grid-template-columns: minmax(0, 1fr) 70px 68px 74px 86px; gap: 0 8px; font-size: 14px; } }
+/* 窄手机：钟夹在远近滑杆和限速牌中间，「推定」另起一行；报站的字让到钟下面 */
+@media (max-height: 500px) and (max-width: 800px) {
+  .duty-strip { right: 168px; gap: 0 8px; max-width: calc(100% - 262px); padding: 2px 8px 3px; }
+  .duty-strip > :is(.duty-plan, small) { grid-column: 1 / 3; justify-self: start; max-width: 100%; overflow: hidden; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+  /* 比小台那一条轻，有小台时听小台的 */
+  .hud.is-touch:has(.duty-strip:not([hidden])) .hud-caption { top: 78px; right: 168px; max-width: calc(100% - 262px); }
+}
+/* 又按时刻表开、又是系统在开：左上角让给小台，钟挪到右下角。看车外时没有空处，先收起，回驾驶室就有 */
+@media (max-height: 500px) {
+  .hud.metro-stage.is-touch:has(.metro-pilot:not([hidden])) .duty-strip { right: 8px; top: auto; bottom: 4px; }
+  .hud.metro-stage.is-touch:has(.metro-pilot:not([hidden])):has(.hud-desk.is-outside) .duty-strip { display: none; }
+}

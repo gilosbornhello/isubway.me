@@ -1,0 +1,4171 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠左行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-dlr": {
+      "title": "Docklands Light Railway",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388692804",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "码头区轻轨：里程、供电、信号、最高速度、一小时几列车。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "culg-bak": {
+      "title": "Clive's Underground Line Guides：Bakerloo line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/bakerloo.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "贝克卢线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-cen": {
+      "title": "Clive's Underground Line Guides：Central line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/central.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "中央线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-cir": {
+      "title": "Clive's Underground Line Guides：Circle line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/circle.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "环线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-dis": {
+      "title": "Clive's Underground Line Guides：District line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/district.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "区域线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-hac": {
+      "title": "Clive's Underground Line Guides：Hammersmith & City line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/hammersmith.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "哈默史密斯及城市线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-jub": {
+      "title": "Clive's Underground Line Guides：Jubilee line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/jubilee.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "银禧线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-met": {
+      "title": "Clive's Underground Line Guides：Metropolitan line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/metropolitan.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "大都会线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-nor": {
+      "title": "Clive's Underground Line Guides：Northern line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/northern.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "北线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-pic": {
+      "title": "Clive's Underground Line Guides：Piccadilly line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/piccadilly.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "皮卡迪利线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-vic": {
+      "title": "Clive's Underground Line Guides：Victoria line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/victoria.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "维多利亚线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-wac": {
+      "title": "Clive's Underground Line Guides：Waterloo & City line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/waterloo.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "滑铁卢及城市线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "bak": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-bak",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "bak-harrow-and-wealdstone-to-elephant-and-castle",
+          "bak-elephant-and-castle-to-harrow-and-wealdstone"
+        ],
+        "stations": [
+          "bak/harrow-and-wealdstone",
+          "bak/kenton",
+          "bak/north-wembley",
+          "bak/wembley-central"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-bak",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "bak-harrow-and-wealdstone-to-elephant-and-castle",
+          "bak-stonebridge-park-to-elephant-and-castle",
+          "bak-elephant-and-castle-to-harrow-and-wealdstone",
+          "bak-elephant-and-castle-to-stonebridge-park"
+        ],
+        "stations": [
+          "bak/stonebridge-park",
+          "bak/harlesden",
+          "bak/kensal-green",
+          "bak/queens-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-bak",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "bak-harrow-and-wealdstone-to-elephant-and-castle",
+          "bak-queens-park-to-elephant-and-castle",
+          "bak-stonebridge-park-to-elephant-and-castle",
+          "bak-elephant-and-castle-to-harrow-and-wealdstone",
+          "bak-elephant-and-castle-to-queens-park",
+          "bak-elephant-and-castle-to-stonebridge-park"
+        ],
+        "stations": [
+          "bak/edgware-road-bakerloo-line",
+          "bak/oxford-circus",
+          "bak/piccadilly-circus",
+          "bak/embankment"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-bak",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "bak-elephant-and-castle-to-harrow-and-wealdstone",
+          "bak-elephant-and-castle-to-queens-park",
+          "bak-elephant-and-castle-to-stonebridge-park"
+        ],
+        "stations": [
+          "bak/marylebone",
+          "bak/regents-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-bak",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "bak-harrow-and-wealdstone-to-elephant-and-castle",
+          "bak-queens-park-to-elephant-and-castle",
+          "bak-stonebridge-park-to-elephant-and-castle"
+        ],
+        "stations": [
+          "bak/baker-street",
+          "bak/waterloo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-bak",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "bak-harrow-and-wealdstone-to-elephant-and-castle",
+          "bak-elephant-and-castle-to-harrow-and-wealdstone"
+        ],
+        "stations": [
+          "bak/south-kenton"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-bak",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "bak-harrow-and-wealdstone-to-elephant-and-castle",
+          "bak-stonebridge-park-to-elephant-and-castle",
+          "bak-elephant-and-castle-to-harrow-and-wealdstone",
+          "bak-elephant-and-castle-to-stonebridge-park"
+        ],
+        "stations": [
+          "bak/willesden-junction"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-bak",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "bak-harrow-and-wealdstone-to-elephant-and-castle",
+          "bak-queens-park-to-elephant-and-castle",
+          "bak-stonebridge-park-to-elephant-and-castle",
+          "bak-elephant-and-castle-to-harrow-and-wealdstone",
+          "bak-elephant-and-castle-to-queens-park",
+          "bak-elephant-and-castle-to-stonebridge-park"
+        ],
+        "stations": [
+          "bak/kilburn-park",
+          "bak/maida-vale",
+          "bak/warwick-avenue",
+          "bak/paddington",
+          "bak/charing-cross",
+          "bak/lambeth-north",
+          "bak/elephant-and-castle"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-bak",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "bak-elephant-and-castle-to-harrow-and-wealdstone",
+          "bak-elephant-and-castle-to-queens-park",
+          "bak-elephant-and-castle-to-stonebridge-park"
+        ],
+        "stations": [
+          "bak/baker-street",
+          "bak/waterloo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-bak",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "bak-harrow-and-wealdstone-to-elephant-and-castle",
+          "bak-queens-park-to-elephant-and-castle",
+          "bak-stonebridge-park-to-elephant-and-castle"
+        ],
+        "stations": [
+          "bak/regents-park"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "culg-bak",
+        "note": "小交路在这里折返，这座站不止两股道，停哪股没有写",
+        "routes": [
+          "bak-queens-park-to-elephant-and-castle",
+          "bak-elephant-and-castle-to-queens-park"
+        ],
+        "stations": [
+          "bak/queens-park"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "culg-bak",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右。写开左，地图量出来站台在右边，说法相反，没有定论",
+        "routes": [
+          "bak-harrow-and-wealdstone-to-elephant-and-castle",
+          "bak-queens-park-to-elephant-and-castle",
+          "bak-stonebridge-park-to-elephant-and-castle"
+        ],
+        "stations": [
+          "bak/marylebone"
+        ]
+      }
+    ],
+    "cen": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "cen-west-ruislip-to-epping",
+          "cen-epping-to-west-ruislip"
+        ],
+        "stations": [
+          "cen/west-ruislip",
+          "cen/loughton"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "cen-west-ruislip-to-epping",
+          "cen-northolt-to-loughton"
+        ],
+        "stations": [
+          "cen/north-acton"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cen",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "cen-west-ruislip-to-epping",
+          "cen-epping-to-west-ruislip"
+        ],
+        "stations": [
+          "cen/ruislip-gardens",
+          "cen/south-ruislip",
+          "cen/northolt"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cen",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "cen-west-ruislip-to-epping",
+          "cen-northolt-to-loughton",
+          "cen-epping-to-west-ruislip",
+          "cen-loughton-to-northolt"
+        ],
+        "stations": [
+          "cen/greenford",
+          "cen/perivale",
+          "cen/hanger-lane",
+          "cen/shepherds-bush",
+          "cen/holland-park",
+          "cen/queensway",
+          "cen/lancaster-gate",
+          "cen/marble-arch",
+          "cen/bond-street",
+          "cen/oxford-circus",
+          "cen/tottenham-court-road",
+          "cen/bank",
+          "cen/liverpool-street",
+          "cen/bethnal-green",
+          "cen/mile-end"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cen",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "cen-epping-to-west-ruislip",
+          "cen-loughton-to-northolt"
+        ],
+        "stations": [
+          "cen/notting-hill-gate",
+          "cen/chancery-lane",
+          "cen/st-pauls"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "culg-cen",
+        "note": "小交路在这里折返，这座站不止两股道，停哪股没有写",
+        "routes": [
+          "cen-northolt-to-loughton",
+          "cen-loughton-to-northolt"
+        ],
+        "stations": [
+          "cen/northolt",
+          "cen/loughton"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "cen-epping-to-west-ruislip",
+          "cen-loughton-to-northolt"
+        ],
+        "stations": [
+          "cen/north-acton"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "cen-west-ruislip-to-epping",
+          "cen-northolt-to-loughton",
+          "cen-epping-to-west-ruislip",
+          "cen-loughton-to-northolt"
+        ],
+        "stations": [
+          "cen/white-city"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cen",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "cen-west-ruislip-to-epping",
+          "cen-northolt-to-loughton",
+          "cen-epping-to-west-ruislip",
+          "cen-loughton-to-northolt"
+        ],
+        "stations": [
+          "cen/east-acton",
+          "cen/holborn",
+          "cen/leyton",
+          "cen/snaresbrook",
+          "cen/south-woodford",
+          "cen/woodford",
+          "cen/buckhurst-hill"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cen",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "cen-west-ruislip-to-epping",
+          "cen-northolt-to-loughton"
+        ],
+        "stations": [
+          "cen/notting-hill-gate",
+          "cen/chancery-lane",
+          "cen/st-pauls",
+          "cen/stratford",
+          "cen/leytonstone"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cen",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "cen-west-ruislip-to-epping",
+          "cen-epping-to-west-ruislip"
+        ],
+        "stations": [
+          "cen/debden",
+          "cen/theydon-bois"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-cen",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "cen-epping-to-west-ruislip",
+          "cen-loughton-to-northolt"
+        ],
+        "stations": [
+          "cen/stratford",
+          "cen/leytonstone"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "cen-west-ruislip-to-epping",
+          "cen-epping-to-west-ruislip"
+        ],
+        "stations": [
+          "cen/epping"
+        ]
+      }
+    ],
+    "ceh": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "ceh-ealing-broadway-to-hainault",
+          "ceh-hainault-to-ealing-broadway"
+        ],
+        "stations": [
+          "ceh/ealing-broadway"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "ceh-ealing-broadway-to-hainault"
+        ],
+        "stations": [
+          "ceh/north-acton"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "ceh-hainault-to-ealing-broadway",
+          "ceh-newbury-park-to-white-city"
+        ],
+        "stations": [
+          "ceh/leytonstone"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cen",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "ceh-ealing-broadway-to-hainault",
+          "ceh-hainault-to-ealing-broadway"
+        ],
+        "stations": [
+          "ceh/west-acton",
+          "ceh/east-acton",
+          "ceh/barkingside",
+          "ceh/fairlop"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cen",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "ceh-ealing-broadway-to-hainault",
+          "ceh-white-city-to-newbury-park"
+        ],
+        "stations": [
+          "ceh/notting-hill-gate",
+          "ceh/chancery-lane",
+          "ceh/st-pauls",
+          "ceh/stratford",
+          "ceh/leytonstone"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cen",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "ceh-ealing-broadway-to-hainault",
+          "ceh-white-city-to-newbury-park",
+          "ceh-hainault-to-ealing-broadway",
+          "ceh-newbury-park-to-white-city"
+        ],
+        "stations": [
+          "ceh/holborn",
+          "ceh/leyton",
+          "ceh/newbury-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "ceh-hainault-to-ealing-broadway"
+        ],
+        "stations": [
+          "ceh/north-acton"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "ceh-ealing-broadway-to-hainault",
+          "ceh-hainault-to-ealing-broadway"
+        ],
+        "stations": [
+          "ceh/white-city"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "culg-cen",
+        "note": "小交路在这里折返，这座站不止两股道，停哪股没有写",
+        "routes": [
+          "ceh-white-city-to-newbury-park",
+          "ceh-newbury-park-to-white-city"
+        ],
+        "stations": [
+          "ceh/white-city"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cen",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "ceh-ealing-broadway-to-hainault",
+          "ceh-white-city-to-newbury-park",
+          "ceh-hainault-to-ealing-broadway",
+          "ceh-newbury-park-to-white-city"
+        ],
+        "stations": [
+          "ceh/shepherds-bush",
+          "ceh/holland-park",
+          "ceh/queensway",
+          "ceh/lancaster-gate",
+          "ceh/marble-arch",
+          "ceh/bond-street",
+          "ceh/oxford-circus",
+          "ceh/tottenham-court-road",
+          "ceh/bank",
+          "ceh/liverpool-street",
+          "ceh/bethnal-green",
+          "ceh/mile-end",
+          "ceh/wanstead",
+          "ceh/redbridge",
+          "ceh/gants-hill"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cen",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "ceh-hainault-to-ealing-broadway",
+          "ceh-newbury-park-to-white-city"
+        ],
+        "stations": [
+          "ceh/notting-hill-gate",
+          "ceh/chancery-lane",
+          "ceh/st-pauls"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-cen",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "ceh-hainault-to-ealing-broadway",
+          "ceh-newbury-park-to-white-city"
+        ],
+        "stations": [
+          "ceh/stratford"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-cen",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "ceh-ealing-broadway-to-hainault",
+          "ceh-hainault-to-ealing-broadway"
+        ],
+        "stations": [
+          "ceh/hainault"
+        ]
+      }
+    ],
+    "cew": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-cen",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "cew-hainault-to-woodford",
+          "cew-woodford-to-hainault"
+        ],
+        "stations": [
+          "cew/hainault",
+          "cew/woodford"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cen",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "cew-hainault-to-woodford",
+          "cew-woodford-to-hainault"
+        ],
+        "stations": [
+          "cew/grange-hill",
+          "cew/chigwell",
+          "cew/roding-valley"
+        ]
+      }
+    ],
+    "cir": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-cir",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "cir-hammersmith-h-and-c-and-circle-lines-to-edgware-road",
+          "cir-edgware-road-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "cir/hammersmith-h-and-c-and-circle-lines"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-cir",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "cir-edgware-road-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "cir/tower-hill"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cir",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "cir-hammersmith-h-and-c-and-circle-lines-to-edgware-road",
+          "cir-edgware-road-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "cir/goldhawk-road",
+          "cir/shepherds-bush-market",
+          "cir/wood-lane",
+          "cir/latimer-road",
+          "cir/ladbroke-grove",
+          "cir/westbourne-park",
+          "cir/baker-street",
+          "cir/great-portland-street",
+          "cir/euston-square",
+          "cir/farringdon",
+          "cir/barbican",
+          "cir/moorgate",
+          "cir/liverpool-street",
+          "cir/monument",
+          "cir/cannon-street",
+          "cir/blackfriars",
+          "cir/temple",
+          "cir/embankment",
+          "cir/westminster",
+          "cir/st-jamess-park",
+          "cir/victoria",
+          "cir/sloane-square",
+          "cir/high-street-kensington",
+          "cir/notting-hill-gate",
+          "cir/bayswater",
+          "cir/paddington"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cir",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "cir-edgware-road-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "cir/mansion-house"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cir",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "cir-hammersmith-h-and-c-and-circle-lines-to-edgware-road",
+          "cir-edgware-road-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "cir/royal-oak",
+          "cir/kings-cross-st-pancras",
+          "cir/aldgate",
+          "cir/south-kensington"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cir",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "cir-hammersmith-h-and-c-and-circle-lines-to-edgware-road"
+        ],
+        "stations": [
+          "cir/mansion-house",
+          "cir/gloucester-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-hac",
+        "note": "哈默史密斯及城市线的站场图画出两股道夹一座站台，环线停同一处",
+        "routes": [
+          "cir-hammersmith-h-and-c-and-circle-lines-to-edgware-road",
+          "cir-edgware-road-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "cir/paddington-h-and-c-and-circle-lines"
+        ]
+      },
+      {
+        "call": 1,
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cir",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "cir-hammersmith-h-and-c-and-circle-lines-to-edgware-road",
+          "cir-edgware-road-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "cir/edgware-road"
+        ]
+      },
+      {
+        "call": 2,
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-cir",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "cir-edgware-road-to-hammersmith-h-and-c-and-circle-lines",
+          "cir-hammersmith-h-and-c-and-circle-lines-to-edgware-road"
+        ],
+        "stations": [
+          "cir/edgware-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "cir-hammersmith-h-and-c-and-circle-lines-to-edgware-road"
+        ],
+        "stations": [
+          "cir/tower-hill"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "cir-edgware-road-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "cir/gloucester-road"
+        ]
+      }
+    ],
+    "hac": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-hac",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "hac-hammersmith-h-and-c-and-circle-lines-to-barking",
+          "hac-hammersmith-h-and-c-and-circle-lines-to-plaistow",
+          "hac-barking-to-hammersmith-h-and-c-and-circle-lines",
+          "hac-plaistow-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "hac/hammersmith-h-and-c-and-circle-lines"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-hac",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "hac-hammersmith-h-and-c-and-circle-lines-to-barking",
+          "hac-hammersmith-h-and-c-and-circle-lines-to-plaistow",
+          "hac-barking-to-hammersmith-h-and-c-and-circle-lines",
+          "hac-plaistow-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "hac/goldhawk-road",
+          "hac/shepherds-bush-market",
+          "hac/wood-lane",
+          "hac/latimer-road",
+          "hac/ladbroke-grove",
+          "hac/westbourne-park",
+          "hac/baker-street",
+          "hac/great-portland-street",
+          "hac/euston-square",
+          "hac/farringdon",
+          "hac/barbican",
+          "hac/moorgate",
+          "hac/liverpool-street",
+          "hac/aldgate-east",
+          "hac/stepney-green",
+          "hac/mile-end",
+          "hac/bow-road",
+          "hac/bromley-by-bow"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-hac",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "hac-hammersmith-h-and-c-and-circle-lines-to-barking",
+          "hac-barking-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "hac/plaistow",
+          "hac/upton-park",
+          "hac/east-ham"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-hac",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "hac-hammersmith-h-and-c-and-circle-lines-to-barking",
+          "hac-hammersmith-h-and-c-and-circle-lines-to-plaistow",
+          "hac-barking-to-hammersmith-h-and-c-and-circle-lines",
+          "hac-plaistow-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "hac/royal-oak",
+          "hac/paddington-h-and-c-and-circle-lines",
+          "hac/edgware-road",
+          "hac/kings-cross-st-pancras",
+          "hac/whitechapel",
+          "hac/west-ham"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-hac",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "hac-barking-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "hac/barking"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "culg-hac",
+        "note": "小交路在这里折返，这座站不止两股道，停哪股没有写",
+        "routes": [
+          "hac-hammersmith-h-and-c-and-circle-lines-to-plaistow",
+          "hac-plaistow-to-hammersmith-h-and-c-and-circle-lines"
+        ],
+        "stations": [
+          "hac/plaistow"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "culg-hac",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右。写开左，地图量出来站台在右边，说法相反，没有定论",
+        "routes": [
+          "hac-hammersmith-h-and-c-and-circle-lines-to-barking"
+        ],
+        "stations": [
+          "hac/barking"
+        ]
+      }
+    ],
+    "die": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "die-ealing-broadway-to-upminster",
+          "die-upminster-to-ealing-broadway"
+        ],
+        "stations": [
+          "die/ealing-broadway"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "die-ealing-broadway-to-upminster"
+        ],
+        "stations": [
+          "die/upminster"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "die-ealing-broadway-to-upminster",
+          "die-upminster-to-ealing-broadway"
+        ],
+        "stations": [
+          "die/ealing-common",
+          "die/chiswick-park",
+          "die/west-kensington",
+          "die/sloane-square",
+          "die/victoria",
+          "die/st-jamess-park",
+          "die/westminster",
+          "die/embankment",
+          "die/temple",
+          "die/blackfriars",
+          "die/cannon-street",
+          "die/monument",
+          "die/aldgate-east",
+          "die/stepney-green",
+          "die/mile-end",
+          "die/bow-road",
+          "die/bromley-by-bow",
+          "die/plaistow",
+          "die/upton-park",
+          "die/east-ham",
+          "die/becontree",
+          "die/dagenham-east",
+          "die/hornchurch"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "die-ealing-broadway-to-upminster"
+        ],
+        "stations": [
+          "die/stamford-brook",
+          "die/mansion-house"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "die-upminster-to-ealing-broadway"
+        ],
+        "stations": [
+          "die/gloucester-road",
+          "die/upminster"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "die-ealing-broadway-to-upminster",
+          "die-upminster-to-ealing-broadway"
+        ],
+        "stations": [
+          "die/acton-town",
+          "die/turnham-green",
+          "die/ravenscourt-park",
+          "die/hammersmith",
+          "die/barons-court",
+          "die/south-kensington",
+          "die/whitechapel",
+          "die/west-ham",
+          "die/upney",
+          "die/dagenham-heathway",
+          "die/elm-park",
+          "die/upminster-bridge"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "die-upminster-to-ealing-broadway"
+        ],
+        "stations": [
+          "die/stamford-brook",
+          "die/mansion-house",
+          "die/barking"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-dis",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "die-ealing-broadway-to-upminster",
+          "die-upminster-to-ealing-broadway"
+        ],
+        "stations": [
+          "die/earls-court"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-dis",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "die-ealing-broadway-to-upminster"
+        ],
+        "stations": [
+          "die/tower-hill"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "die-ealing-broadway-to-upminster"
+        ],
+        "stations": [
+          "die/gloucester-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "die-upminster-to-ealing-broadway"
+        ],
+        "stations": [
+          "die/tower-hill"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右。写开左，地图量出来站台在右边，说法相反，没有定论",
+        "routes": [
+          "die-ealing-broadway-to-upminster"
+        ],
+        "stations": [
+          "die/barking"
+        ]
+      }
+    ],
+    "dir": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dir-richmond-to-upminster",
+          "dir-upminster-to-richmond"
+        ],
+        "stations": [
+          "dir/richmond"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dir-richmond-to-upminster"
+        ],
+        "stations": [
+          "dir/gloucester-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dir-upminster-to-richmond"
+        ],
+        "stations": [
+          "dir/tower-hill"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "dir-richmond-to-upminster",
+          "dir-upminster-to-richmond"
+        ],
+        "stations": [
+          "dir/kew-gardens",
+          "dir/west-kensington",
+          "dir/sloane-square",
+          "dir/victoria",
+          "dir/st-jamess-park",
+          "dir/westminster",
+          "dir/embankment",
+          "dir/temple",
+          "dir/blackfriars",
+          "dir/cannon-street",
+          "dir/monument",
+          "dir/aldgate-east",
+          "dir/stepney-green",
+          "dir/mile-end",
+          "dir/bow-road",
+          "dir/bromley-by-bow",
+          "dir/plaistow",
+          "dir/upton-park",
+          "dir/east-ham",
+          "dir/becontree",
+          "dir/dagenham-east",
+          "dir/hornchurch"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "dir-richmond-to-upminster"
+        ],
+        "stations": [
+          "dir/stamford-brook",
+          "dir/mansion-house"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "dir-upminster-to-richmond"
+        ],
+        "stations": [
+          "dir/gloucester-road",
+          "dir/upminster"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "dir-richmond-to-upminster",
+          "dir-upminster-to-richmond"
+        ],
+        "stations": [
+          "dir/gunnersbury",
+          "dir/turnham-green",
+          "dir/ravenscourt-park",
+          "dir/hammersmith",
+          "dir/barons-court",
+          "dir/south-kensington",
+          "dir/whitechapel",
+          "dir/west-ham",
+          "dir/upney",
+          "dir/dagenham-heathway",
+          "dir/elm-park",
+          "dir/upminster-bridge"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "dir-upminster-to-richmond"
+        ],
+        "stations": [
+          "dir/stamford-brook",
+          "dir/mansion-house",
+          "dir/barking"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-dis",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "dir-richmond-to-upminster",
+          "dir-upminster-to-richmond"
+        ],
+        "stations": [
+          "dir/earls-court"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-dis",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "dir-richmond-to-upminster"
+        ],
+        "stations": [
+          "dir/tower-hill"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右。写开左，地图量出来站台在右边，说法相反，没有定论",
+        "routes": [
+          "dir-richmond-to-upminster"
+        ],
+        "stations": [
+          "dir/barking"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dir-richmond-to-upminster"
+        ],
+        "stations": [
+          "dir/upminster"
+        ]
+      }
+    ],
+    "diw": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "diw-wimbledon-to-barking",
+          "diw-wimbledon-to-tower-hill"
+        ],
+        "stations": [
+          "diw/wimbledon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "diw-barking-to-wimbledon",
+          "diw-tower-hill-to-wimbledon"
+        ],
+        "stations": [
+          "diw/wimbledon",
+          "diw/earls-court"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "diw-wimbledon-to-barking",
+          "diw-wimbledon-to-tower-hill"
+        ],
+        "stations": [
+          "diw/gloucester-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "diw-barking-to-wimbledon"
+        ],
+        "stations": [
+          "diw/tower-hill"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "diw-wimbledon-to-barking",
+          "diw-wimbledon-to-tower-hill",
+          "diw-barking-to-wimbledon",
+          "diw-tower-hill-to-wimbledon"
+        ],
+        "stations": [
+          "diw/wimbledon-park",
+          "diw/southfields",
+          "diw/south-kensington"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "diw-barking-to-wimbledon",
+          "diw-tower-hill-to-wimbledon"
+        ],
+        "stations": [
+          "diw/mansion-house"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "diw-wimbledon-to-barking",
+          "diw-barking-to-wimbledon"
+        ],
+        "stations": [
+          "diw/whitechapel",
+          "diw/west-ham"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "diw-barking-to-wimbledon"
+        ],
+        "stations": [
+          "diw/barking"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "diw-wimbledon-to-barking",
+          "diw-wimbledon-to-tower-hill",
+          "diw-barking-to-wimbledon",
+          "diw-tower-hill-to-wimbledon"
+        ],
+        "stations": [
+          "diw/east-putney",
+          "diw/putney-bridge",
+          "diw/parsons-green",
+          "diw/fulham-broadway",
+          "diw/west-brompton",
+          "diw/sloane-square",
+          "diw/victoria",
+          "diw/st-jamess-park",
+          "diw/westminster",
+          "diw/embankment",
+          "diw/temple",
+          "diw/blackfriars",
+          "diw/cannon-street",
+          "diw/monument"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "diw-barking-to-wimbledon",
+          "diw-tower-hill-to-wimbledon"
+        ],
+        "stations": [
+          "diw/gloucester-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "diw-wimbledon-to-barking",
+          "diw-wimbledon-to-tower-hill"
+        ],
+        "stations": [
+          "diw/mansion-house"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "diw-wimbledon-to-barking",
+          "diw-barking-to-wimbledon"
+        ],
+        "stations": [
+          "diw/aldgate-east",
+          "diw/stepney-green",
+          "diw/mile-end",
+          "diw/bow-road",
+          "diw/bromley-by-bow",
+          "diw/plaistow",
+          "diw/upton-park",
+          "diw/east-ham"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-dis",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "diw-wimbledon-to-barking",
+          "diw-wimbledon-to-tower-hill"
+        ],
+        "stations": [
+          "diw/earls-court"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-dis",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "diw-wimbledon-to-barking"
+        ],
+        "stations": [
+          "diw/tower-hill"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "culg-dis",
+        "note": "小交路在这里折返，这座站不止两股道，停哪股没有写",
+        "routes": [
+          "diw-wimbledon-to-tower-hill",
+          "diw-tower-hill-to-wimbledon"
+        ],
+        "stations": [
+          "diw/tower-hill"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右。写开左，地图量出来站台在右边，说法相反，没有定论",
+        "routes": [
+          "diw-wimbledon-to-barking"
+        ],
+        "stations": [
+          "diw/barking"
+        ]
+      }
+    ],
+    "dix": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dix-wimbledon-to-edgware-road"
+        ],
+        "stations": [
+          "dix/wimbledon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dix-edgware-road-to-wimbledon"
+        ],
+        "stations": [
+          "dix/wimbledon",
+          "dix/earls-court"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "dix-wimbledon-to-edgware-road",
+          "dix-edgware-road-to-wimbledon"
+        ],
+        "stations": [
+          "dix/wimbledon-park",
+          "dix/southfields"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "dix-wimbledon-to-edgware-road",
+          "dix-edgware-road-to-wimbledon"
+        ],
+        "stations": [
+          "dix/east-putney",
+          "dix/putney-bridge",
+          "dix/parsons-green",
+          "dix/fulham-broadway",
+          "dix/west-brompton",
+          "dix/high-street-kensington",
+          "dix/notting-hill-gate",
+          "dix/bayswater",
+          "dix/paddington",
+          "dix/edgware-road"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-dis",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "dix-wimbledon-to-edgware-road"
+        ],
+        "stations": [
+          "dix/earls-court"
+        ]
+      }
+    ],
+    "dio": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dio-kensington-olympia-to-high-street-kensington"
+        ],
+        "stations": [
+          "dio/kensington-olympia"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dio-high-street-kensington-to-kensington-olympia"
+        ],
+        "stations": [
+          "dio/kensington-olympia"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dio-kensington-olympia-to-high-street-kensington",
+          "dio-high-street-kensington-to-kensington-olympia"
+        ],
+        "stations": [
+          "dio/earls-court"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dio-kensington-olympia-to-high-street-kensington"
+        ],
+        "stations": [
+          "dio/high-street-kensington"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-dis",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "dio-high-street-kensington-to-kensington-olympia"
+        ],
+        "stations": [
+          "dio/high-street-kensington"
+        ]
+      }
+    ],
+    "jub": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "jub-stanmore-to-stratford",
+          "jub-stratford-to-stanmore"
+        ],
+        "stations": [
+          "jub/stanmore"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "jub-stratford-to-stanmore",
+          "jub-stratford-to-wembley-park",
+          "jub-stratford-to-willesden-green"
+        ],
+        "stations": [
+          "jub/north-greenwich"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "jub-stanmore-to-stratford",
+          "jub-wembley-park-to-stratford",
+          "jub-willesden-green-to-stratford",
+          "jub-stratford-to-stanmore",
+          "jub-stratford-to-wembley-park",
+          "jub-stratford-to-willesden-green"
+        ],
+        "stations": [
+          "jub/canning-town",
+          "jub/west-ham"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-jub",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "jub-stanmore-to-stratford",
+          "jub-stratford-to-stanmore"
+        ],
+        "stations": [
+          "jub/canons-park",
+          "jub/queensbury",
+          "jub/kingsbury",
+          "jub/wembley-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-jub",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "jub-stanmore-to-stratford",
+          "jub-wembley-park-to-stratford",
+          "jub-willesden-green-to-stratford",
+          "jub-stratford-to-stanmore",
+          "jub-stratford-to-wembley-park",
+          "jub-stratford-to-willesden-green"
+        ],
+        "stations": [
+          "jub/finchley-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-jub",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "jub-stratford-to-stanmore",
+          "jub-stratford-to-wembley-park",
+          "jub-stratford-to-willesden-green"
+        ],
+        "stations": [
+          "jub/baker-street"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "culg-jub",
+        "note": "小交路在这里折返，这座站不止两股道，停哪股没有写",
+        "routes": [
+          "jub-wembley-park-to-stratford",
+          "jub-stratford-to-wembley-park"
+        ],
+        "stations": [
+          "jub/wembley-park"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "culg-jub",
+        "note": "小交路在这里折返，这座站不止两股道，停哪股没有写",
+        "routes": [
+          "jub-willesden-green-to-stratford",
+          "jub-stratford-to-willesden-green"
+        ],
+        "stations": [
+          "jub/willesden-green"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-jub",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "jub-stanmore-to-stratford",
+          "jub-wembley-park-to-stratford",
+          "jub-stratford-to-stanmore",
+          "jub-stratford-to-wembley-park"
+        ],
+        "stations": [
+          "jub/neasden",
+          "jub/dollis-hill",
+          "jub/willesden-green"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-jub",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "jub-stanmore-to-stratford",
+          "jub-wembley-park-to-stratford",
+          "jub-willesden-green-to-stratford",
+          "jub-stratford-to-stanmore",
+          "jub-stratford-to-wembley-park",
+          "jub-stratford-to-willesden-green"
+        ],
+        "stations": [
+          "jub/kilburn",
+          "jub/west-hampstead",
+          "jub/swiss-cottage",
+          "jub/st-johns-wood",
+          "jub/bond-street",
+          "jub/green-park",
+          "jub/waterloo",
+          "jub/southwark",
+          "jub/london-bridge",
+          "jub/bermondsey",
+          "jub/canada-water",
+          "jub/canary-wharf"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-jub",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "jub-stanmore-to-stratford",
+          "jub-wembley-park-to-stratford",
+          "jub-willesden-green-to-stratford"
+        ],
+        "stations": [
+          "jub/baker-street"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-jub",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "jub-stanmore-to-stratford",
+          "jub-wembley-park-to-stratford",
+          "jub-willesden-green-to-stratford",
+          "jub-stratford-to-stanmore",
+          "jub-stratford-to-wembley-park",
+          "jub-stratford-to-willesden-green"
+        ],
+        "stations": [
+          "jub/westminster"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-jub",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "jub-stanmore-to-stratford",
+          "jub-wembley-park-to-stratford",
+          "jub-willesden-green-to-stratford"
+        ],
+        "stations": [
+          "jub/north-greenwich"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "jub-stanmore-to-stratford",
+          "jub-wembley-park-to-stratford",
+          "jub-willesden-green-to-stratford",
+          "jub-stratford-to-stanmore",
+          "jub-stratford-to-wembley-park",
+          "jub-stratford-to-willesden-green"
+        ],
+        "stations": [
+          "jub/stratford"
+        ]
+      }
+    ],
+    "mea": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-met",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "mea-amersham-to-aldgate",
+          "mea-aldgate-to-amersham"
+        ],
+        "stations": [
+          "mea/amersham",
+          "mea/aldgate"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-met",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "mea-amersham-to-aldgate",
+          "mea-aldgate-to-amersham"
+        ],
+        "stations": [
+          "mea/chalfont-and-latimer",
+          "mea/chorleywood",
+          "mea/rickmansworth",
+          "mea/northwood",
+          "mea/northwood-hills",
+          "mea/pinner",
+          "mea/north-harrow",
+          "mea/baker-street",
+          "mea/great-portland-street",
+          "mea/euston-square",
+          "mea/farringdon",
+          "mea/barbican",
+          "mea/moorgate",
+          "mea/liverpool-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-met",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "mea-amersham-to-aldgate",
+          "mea-aldgate-to-amersham"
+        ],
+        "stations": [
+          "mea/moor-park",
+          "mea/northwick-park",
+          "mea/preston-road",
+          "mea/finchley-road",
+          "mea/kings-cross-st-pancras"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "mea-amersham-to-aldgate",
+          "mea-aldgate-to-amersham"
+        ],
+        "stations": [
+          "mea/harrow-on-the-hill"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "mea-amersham-to-aldgate",
+          "mea-aldgate-to-amersham"
+        ],
+        "stations": [
+          "mea/wembley-park"
+        ]
+      }
+    ],
+    "mec": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-met",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "mec-chesham-to-aldgate",
+          "mec-aldgate-to-chesham"
+        ],
+        "stations": [
+          "mec/chesham",
+          "mec/aldgate"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-met",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "mec-chesham-to-aldgate",
+          "mec-aldgate-to-chesham"
+        ],
+        "stations": [
+          "mec/chalfont-and-latimer",
+          "mec/chorleywood",
+          "mec/rickmansworth",
+          "mec/northwood",
+          "mec/northwood-hills",
+          "mec/pinner",
+          "mec/north-harrow",
+          "mec/baker-street",
+          "mec/great-portland-street",
+          "mec/euston-square",
+          "mec/farringdon",
+          "mec/barbican",
+          "mec/moorgate",
+          "mec/liverpool-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-met",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "mec-chesham-to-aldgate",
+          "mec-aldgate-to-chesham"
+        ],
+        "stations": [
+          "mec/moor-park",
+          "mec/northwick-park",
+          "mec/preston-road",
+          "mec/finchley-road",
+          "mec/kings-cross-st-pancras"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "mec-chesham-to-aldgate",
+          "mec-aldgate-to-chesham"
+        ],
+        "stations": [
+          "mec/harrow-on-the-hill"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "mec-chesham-to-aldgate",
+          "mec-aldgate-to-chesham"
+        ],
+        "stations": [
+          "mec/wembley-park"
+        ]
+      }
+    ],
+    "meu": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "meu-uxbridge-to-aldgate",
+          "meu-aldgate-to-uxbridge"
+        ],
+        "stations": [
+          "meu/uxbridge",
+          "meu/wembley-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-met",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "meu-uxbridge-to-aldgate",
+          "meu-aldgate-to-uxbridge"
+        ],
+        "stations": [
+          "meu/hillingdon",
+          "meu/ickenham",
+          "meu/ruislip",
+          "meu/ruislip-manor",
+          "meu/eastcote",
+          "meu/rayners-lane",
+          "meu/west-harrow",
+          "meu/baker-street",
+          "meu/great-portland-street",
+          "meu/euston-square",
+          "meu/farringdon",
+          "meu/barbican",
+          "meu/moorgate",
+          "meu/liverpool-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "meu-uxbridge-to-aldgate",
+          "meu-aldgate-to-uxbridge"
+        ],
+        "stations": [
+          "meu/harrow-on-the-hill"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-met",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "meu-uxbridge-to-aldgate",
+          "meu-aldgate-to-uxbridge"
+        ],
+        "stations": [
+          "meu/northwick-park",
+          "meu/preston-road",
+          "meu/finchley-road",
+          "meu/kings-cross-st-pancras"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-met",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "meu-uxbridge-to-aldgate",
+          "meu-aldgate-to-uxbridge"
+        ],
+        "stations": [
+          "meu/aldgate"
+        ]
+      }
+    ],
+    "mew": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "mew-watford-to-baker-street",
+          "mew-baker-street-to-watford"
+        ],
+        "stations": [
+          "mew/watford",
+          "mew/harrow-on-the-hill"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-met",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "mew-watford-to-baker-street",
+          "mew-baker-street-to-watford"
+        ],
+        "stations": [
+          "mew/croxley",
+          "mew/northwood",
+          "mew/northwood-hills",
+          "mew/pinner",
+          "mew/north-harrow",
+          "mew/baker-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-met",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "mew-watford-to-baker-street",
+          "mew-baker-street-to-watford"
+        ],
+        "stations": [
+          "mew/moor-park",
+          "mew/northwick-park",
+          "mew/preston-road",
+          "mew/finchley-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "mew-watford-to-baker-street",
+          "mew-baker-street-to-watford"
+        ],
+        "stations": [
+          "mew/wembley-park"
+        ]
+      }
+    ],
+    "nob": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-nor",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "nob-edgware-to-morden"
+        ],
+        "stations": [
+          "nob/edgware"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-nor",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "nob-morden-to-edgware"
+        ],
+        "stations": [
+          "nob/golders-green"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "nob-morden-to-edgware"
+        ],
+        "stations": [
+          "nob/edgware"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nob-edgware-to-morden",
+          "nob-morden-to-edgware"
+        ],
+        "stations": [
+          "nob/burnt-oak",
+          "nob/colindale",
+          "nob/hendon-central",
+          "nob/brent-cross",
+          "nob/hampstead",
+          "nob/belsize-park",
+          "nob/chalk-farm",
+          "nob/euston",
+          "nob/kings-cross-st-pancras",
+          "nob/angel",
+          "nob/old-street",
+          "nob/moorgate",
+          "nob/clapham-north",
+          "nob/clapham-common",
+          "nob/clapham-south",
+          "nob/balham",
+          "nob/tooting-bec",
+          "nob/tooting-broadway",
+          "nob/colliers-wood",
+          "nob/south-wimbledon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nob-morden-to-edgware"
+        ],
+        "stations": [
+          "nob/camden-town"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nob-edgware-to-morden"
+        ],
+        "stations": [
+          "nob/borough",
+          "nob/oval"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "nob-edgware-to-morden"
+        ],
+        "stations": [
+          "nob/golders-green"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "nob-edgware-to-morden",
+          "nob-morden-to-edgware"
+        ],
+        "stations": [
+          "nob/morden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nob-edgware-to-morden"
+        ],
+        "stations": [
+          "nob/camden-town"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nob-edgware-to-morden",
+          "nob-morden-to-edgware"
+        ],
+        "stations": [
+          "nob/bank",
+          "nob/london-bridge",
+          "nob/elephant-and-castle",
+          "nob/kennington",
+          "nob/stockwell"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nob-morden-to-edgware"
+        ],
+        "stations": [
+          "nob/borough",
+          "nob/oval"
+        ]
+      }
+    ],
+    "nhb": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-nor",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "nhb-high-barnet-to-morden",
+          "nhb-morden-to-high-barnet"
+        ],
+        "stations": [
+          "nhb/high-barnet"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nhb-high-barnet-to-morden",
+          "nhb-morden-to-high-barnet"
+        ],
+        "stations": [
+          "nhb/totteridge-and-whetstone",
+          "nhb/woodside-park",
+          "nhb/west-finchley",
+          "nhb/finchley-central",
+          "nhb/bank",
+          "nhb/london-bridge",
+          "nhb/elephant-and-castle",
+          "nhb/kennington",
+          "nhb/stockwell"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nhb-morden-to-high-barnet"
+        ],
+        "stations": [
+          "nhb/tufnell-park",
+          "nhb/camden-town",
+          "nhb/borough",
+          "nhb/oval"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nhb-high-barnet-to-morden"
+        ],
+        "stations": [
+          "nhb/kentish-town"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nhb-high-barnet-to-morden",
+          "nhb-morden-to-high-barnet"
+        ],
+        "stations": [
+          "nhb/east-finchley",
+          "nhb/highgate",
+          "nhb/archway",
+          "nhb/euston",
+          "nhb/kings-cross-st-pancras",
+          "nhb/angel",
+          "nhb/old-street",
+          "nhb/moorgate",
+          "nhb/clapham-north",
+          "nhb/clapham-common",
+          "nhb/clapham-south",
+          "nhb/balham",
+          "nhb/tooting-bec",
+          "nhb/tooting-broadway",
+          "nhb/colliers-wood",
+          "nhb/south-wimbledon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nhb-high-barnet-to-morden"
+        ],
+        "stations": [
+          "nhb/tufnell-park",
+          "nhb/camden-town",
+          "nhb/borough",
+          "nhb/oval"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nhb-morden-to-high-barnet"
+        ],
+        "stations": [
+          "nhb/kentish-town"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "nhb-high-barnet-to-morden",
+          "nhb-morden-to-high-barnet"
+        ],
+        "stations": [
+          "nhb/morden"
+        ]
+      }
+    ],
+    "noc": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-nor",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "noc-edgware-to-battersea-power-station"
+        ],
+        "stations": [
+          "noc/edgware"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-nor",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "noc-battersea-power-station-to-edgware"
+        ],
+        "stations": [
+          "noc/golders-green"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "noc-battersea-power-station-to-edgware"
+        ],
+        "stations": [
+          "noc/edgware"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "noc-edgware-to-battersea-power-station",
+          "noc-battersea-power-station-to-edgware"
+        ],
+        "stations": [
+          "noc/burnt-oak",
+          "noc/colindale",
+          "noc/hendon-central",
+          "noc/brent-cross",
+          "noc/hampstead",
+          "noc/belsize-park",
+          "noc/chalk-farm",
+          "noc/mornington-crescent",
+          "noc/euston",
+          "noc/goodge-street",
+          "noc/tottenham-court-road",
+          "noc/leicester-square",
+          "noc/charing-cross",
+          "noc/waterloo",
+          "noc/kennington",
+          "noc/nine-elms",
+          "noc/battersea-power-station"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "noc-battersea-power-station-to-edgware"
+        ],
+        "stations": [
+          "noc/camden-town"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "noc-edgware-to-battersea-power-station"
+        ],
+        "stations": [
+          "noc/embankment"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "noc-edgware-to-battersea-power-station"
+        ],
+        "stations": [
+          "noc/golders-green"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "noc-edgware-to-battersea-power-station"
+        ],
+        "stations": [
+          "noc/camden-town"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "noc-edgware-to-battersea-power-station",
+          "noc-battersea-power-station-to-edgware"
+        ],
+        "stations": [
+          "noc/warren-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "noc-battersea-power-station-to-edgware"
+        ],
+        "stations": [
+          "noc/embankment"
+        ]
+      }
+    ],
+    "nhc": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-nor",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "nhc-high-barnet-to-battersea-power-station",
+          "nhc-battersea-power-station-to-high-barnet"
+        ],
+        "stations": [
+          "nhc/high-barnet"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nhc-high-barnet-to-battersea-power-station",
+          "nhc-battersea-power-station-to-high-barnet"
+        ],
+        "stations": [
+          "nhc/totteridge-and-whetstone",
+          "nhc/woodside-park",
+          "nhc/west-finchley",
+          "nhc/finchley-central",
+          "nhc/warren-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nhc-battersea-power-station-to-high-barnet"
+        ],
+        "stations": [
+          "nhc/tufnell-park",
+          "nhc/camden-town",
+          "nhc/embankment"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nhc-high-barnet-to-battersea-power-station"
+        ],
+        "stations": [
+          "nhc/kentish-town"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nhc-high-barnet-to-battersea-power-station",
+          "nhc-battersea-power-station-to-high-barnet"
+        ],
+        "stations": [
+          "nhc/east-finchley",
+          "nhc/highgate",
+          "nhc/archway",
+          "nhc/mornington-crescent",
+          "nhc/euston",
+          "nhc/goodge-street",
+          "nhc/tottenham-court-road",
+          "nhc/leicester-square",
+          "nhc/charing-cross",
+          "nhc/waterloo",
+          "nhc/kennington",
+          "nhc/nine-elms",
+          "nhc/battersea-power-station"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nhc-high-barnet-to-battersea-power-station"
+        ],
+        "stations": [
+          "nhc/tufnell-park",
+          "nhc/camden-town",
+          "nhc/embankment"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nhc-battersea-power-station-to-high-barnet"
+        ],
+        "stations": [
+          "nhc/kentish-town"
+        ]
+      }
+    ],
+    "nom": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "nom-mill-hill-east-to-finchley-central"
+        ],
+        "stations": [
+          "nom/mill-hill-east"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "nom-finchley-central-to-mill-hill-east"
+        ],
+        "stations": [
+          "nom/mill-hill-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nom-mill-hill-east-to-finchley-central"
+        ],
+        "stations": [
+          "nom/finchley-central"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-nor",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "nom-finchley-central-to-mill-hill-east"
+        ],
+        "stations": [
+          "nom/finchley-central"
+        ]
+      }
+    ],
+    "piu": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-pic",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "piu-uxbridge-to-cockfosters",
+          "piu-cockfosters-to-uxbridge"
+        ],
+        "stations": [
+          "piu/uxbridge",
+          "piu/acton-town"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-pic",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "piu-uxbridge-to-cockfosters"
+        ],
+        "stations": [
+          "piu/cockfosters"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-pic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "piu-uxbridge-to-cockfosters",
+          "piu-cockfosters-to-uxbridge"
+        ],
+        "stations": [
+          "piu/hillingdon",
+          "piu/ickenham",
+          "piu/ruislip",
+          "piu/ruislip-manor",
+          "piu/eastcote",
+          "piu/rayners-lane",
+          "piu/south-harrow",
+          "piu/sudbury-hill",
+          "piu/sudbury-town",
+          "piu/alperton",
+          "piu/park-royal",
+          "piu/north-ealing",
+          "piu/ealing-common",
+          "piu/turnham-green",
+          "piu/hammersmith",
+          "piu/barons-court",
+          "piu/russell-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-pic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "piu-cockfosters-to-uxbridge"
+        ],
+        "stations": [
+          "piu/south-kensington",
+          "piu/holborn",
+          "piu/finsbury-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-pic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "piu-uxbridge-to-cockfosters",
+          "piu-cockfosters-to-uxbridge"
+        ],
+        "stations": [
+          "piu/earls-court",
+          "piu/gloucester-road",
+          "piu/knightsbridge",
+          "piu/hyde-park-corner",
+          "piu/green-park",
+          "piu/piccadilly-circus",
+          "piu/leicester-square",
+          "piu/covent-garden",
+          "piu/kings-cross-st-pancras",
+          "piu/caledonian-road",
+          "piu/holloway-road",
+          "piu/arsenal",
+          "piu/manor-house",
+          "piu/turnpike-lane",
+          "piu/wood-green",
+          "piu/bounds-green",
+          "piu/southgate",
+          "piu/oakwood"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-pic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "piu-uxbridge-to-cockfosters"
+        ],
+        "stations": [
+          "piu/south-kensington",
+          "piu/holborn",
+          "piu/finsbury-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "piu-uxbridge-to-cockfosters",
+          "piu-cockfosters-to-uxbridge"
+        ],
+        "stations": [
+          "piu/arnos-grove"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "piu-cockfosters-to-uxbridge"
+        ],
+        "stations": [
+          "piu/cockfosters"
+        ]
+      }
+    ],
+    "pih": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-pic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "pih-heathrow-terminal-5-to-cockfosters",
+          "pih-cockfosters-to-heathrow-terminal-5"
+        ],
+        "stations": [
+          "pih/heathrow-terminal-5",
+          "pih/hatton-cross",
+          "pih/hounslow-west",
+          "pih/hounslow-central",
+          "pih/earls-court",
+          "pih/gloucester-road",
+          "pih/knightsbridge",
+          "pih/hyde-park-corner",
+          "pih/green-park",
+          "pih/piccadilly-circus",
+          "pih/leicester-square",
+          "pih/covent-garden",
+          "pih/kings-cross-st-pancras",
+          "pih/caledonian-road",
+          "pih/holloway-road",
+          "pih/arsenal",
+          "pih/manor-house",
+          "pih/turnpike-lane",
+          "pih/wood-green",
+          "pih/bounds-green",
+          "pih/southgate",
+          "pih/oakwood"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-pic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "pih-heathrow-terminal-5-to-cockfosters"
+        ],
+        "stations": [
+          "pih/south-kensington",
+          "pih/holborn",
+          "pih/finsbury-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "pih-heathrow-terminal-5-to-cockfosters",
+          "pih-cockfosters-to-heathrow-terminal-5"
+        ],
+        "stations": [
+          "pih/heathrow-terminals-2-and-3"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-pic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "pih-heathrow-terminal-5-to-cockfosters",
+          "pih-cockfosters-to-heathrow-terminal-5"
+        ],
+        "stations": [
+          "pih/hounslow-east",
+          "pih/osterley",
+          "pih/boston-manor",
+          "pih/turnham-green",
+          "pih/hammersmith",
+          "pih/barons-court",
+          "pih/russell-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-pic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "pih-cockfosters-to-heathrow-terminal-5"
+        ],
+        "stations": [
+          "pih/south-kensington",
+          "pih/holborn",
+          "pih/finsbury-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "pih-heathrow-terminal-5-to-cockfosters"
+        ],
+        "stations": [
+          "pih/northfields",
+          "pih/south-ealing",
+          "pih/acton-town"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "pih-heathrow-terminal-5-to-cockfosters",
+          "pih-cockfosters-to-heathrow-terminal-5"
+        ],
+        "stations": [
+          "pih/arnos-grove"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "pih-cockfosters-to-heathrow-terminal-5"
+        ],
+        "stations": [
+          "pih/cockfosters"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-pic",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "pih-cockfosters-to-heathrow-terminal-5"
+        ],
+        "stations": [
+          "pih/northfields",
+          "pih/south-ealing",
+          "pih/acton-town"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-pic",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "pih-heathrow-terminal-5-to-cockfosters"
+        ],
+        "stations": [
+          "pih/cockfosters"
+        ]
+      }
+    ],
+    "vic": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-vic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "vic-walthamstow-central-to-brixton",
+          "vic-brixton-to-walthamstow-central"
+        ],
+        "stations": [
+          "vic/walthamstow-central",
+          "vic/blackhorse-road",
+          "vic/tottenham-hale",
+          "vic/euston",
+          "vic/oxford-circus",
+          "vic/green-park",
+          "vic/victoria",
+          "vic/pimlico",
+          "vic/vauxhall",
+          "vic/stockwell",
+          "vic/brixton"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-vic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "vic-walthamstow-central-to-brixton"
+        ],
+        "stations": [
+          "vic/seven-sisters",
+          "vic/finsbury-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-vic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "vic-brixton-to-walthamstow-central"
+        ],
+        "stations": [
+          "vic/highbury-and-islington"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "culg-vic",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "vic-brixton-to-walthamstow-central"
+        ],
+        "stations": [
+          "vic/seven-sisters"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-vic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "vic-brixton-to-walthamstow-central"
+        ],
+        "stations": [
+          "vic/finsbury-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-vic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "vic-walthamstow-central-to-brixton"
+        ],
+        "stations": [
+          "vic/highbury-and-islington"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-vic",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "vic-walthamstow-central-to-brixton",
+          "vic-brixton-to-walthamstow-central"
+        ],
+        "stations": [
+          "vic/kings-cross-st-pancras",
+          "vic/warren-street"
+        ]
+      }
+    ],
+    "wac": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "culg-wac",
+        "note": "线路指南的站场图画出站台在轨道哪边，按行车方向换算成左右",
+        "routes": [
+          "wac-waterloo-to-bank",
+          "wac-bank-to-waterloo"
+        ],
+        "stations": [
+          "wac/waterloo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "wac-waterloo-to-bank",
+          "wac-bank-to-waterloo"
+        ],
+        "stations": [
+          "wac/bank"
+        ]
+      }
+    ],
+    "dlb": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-dlr",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "dlb-bank-to-lewisham"
+        ],
+        "stations": [
+          "dlb/bank"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-dlr",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "dlb-bank-to-lewisham",
+          "dlb-lewisham-to-bank"
+        ],
+        "stations": [
+          "dlb/canary-wharf-dlr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dlb-lewisham-to-bank"
+        ],
+        "stations": [
+          "dlb/bank"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dlb-bank-to-lewisham",
+          "dlb-lewisham-to-bank"
+        ],
+        "stations": [
+          "dlb/lewisham"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "dlb-bank-to-lewisham",
+          "dlb-lewisham-to-bank"
+        ],
+        "stations": [
+          "dlb/shadwell",
+          "dlb/island-gardens",
+          "dlb/cutty-sark"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dlb-bank-to-lewisham",
+          "dlb-lewisham-to-bank"
+        ],
+        "stations": [
+          "dlb/limehouse",
+          "dlb/westferry",
+          "dlb/heron-quays",
+          "dlb/south-quay",
+          "dlb/crossharbour",
+          "dlb/mudchute",
+          "dlb/greenwich",
+          "dlb/elverson-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "dlb-bank-to-lewisham",
+          "dlb-lewisham-to-bank"
+        ],
+        "stations": [
+          "dlb/deptford-bridge"
+        ]
+      }
+    ],
+    "dlw": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-dlr",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "dlw-bank-to-woolwich-arsenal"
+        ],
+        "stations": [
+          "dlw/bank"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dlw-woolwich-arsenal-to-bank"
+        ],
+        "stations": [
+          "dlw/bank"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dlw-bank-to-woolwich-arsenal",
+          "dlw-woolwich-arsenal-to-bank"
+        ],
+        "stations": [
+          "dlw/poplar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "dlw-bank-to-woolwich-arsenal",
+          "dlw-woolwich-arsenal-to-bank"
+        ],
+        "stations": [
+          "dlw/shadwell",
+          "dlw/canning-town",
+          "dlw/london-city-airport",
+          "dlw/king-george-v"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "dlw-woolwich-arsenal-to-bank"
+        ],
+        "stations": [
+          "dlw/woolwich-arsenal"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dlw-bank-to-woolwich-arsenal",
+          "dlw-woolwich-arsenal-to-bank"
+        ],
+        "stations": [
+          "dlw/limehouse",
+          "dlw/westferry",
+          "dlw/blackwall",
+          "dlw/east-india",
+          "dlw/west-silvertown",
+          "dlw/pontoon-dock"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-dlr",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "dlw-bank-to-woolwich-arsenal"
+        ],
+        "stations": [
+          "dlw/woolwich-arsenal"
+        ]
+      }
+    ],
+    "dlt": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-dlr",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "dlt-tower-gateway-to-beckton"
+        ],
+        "stations": [
+          "dlt/tower-gateway"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-dlr",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "dlt-beckton-to-tower-gateway"
+        ],
+        "stations": [
+          "dlt/beckton"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dlt-beckton-to-tower-gateway"
+        ],
+        "stations": [
+          "dlt/tower-gateway"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dlt-tower-gateway-to-beckton",
+          "dlt-beckton-to-tower-gateway"
+        ],
+        "stations": [
+          "dlt/poplar",
+          "dlt/custom-house",
+          "dlt/prince-regent"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dlt-tower-gateway-to-beckton"
+        ],
+        "stations": [
+          "dlt/beckton"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "dlt-tower-gateway-to-beckton",
+          "dlt-beckton-to-tower-gateway"
+        ],
+        "stations": [
+          "dlt/shadwell",
+          "dlt/canning-town"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dlt-tower-gateway-to-beckton",
+          "dlt-beckton-to-tower-gateway"
+        ],
+        "stations": [
+          "dlt/limehouse",
+          "dlt/westferry",
+          "dlt/blackwall",
+          "dlt/east-india",
+          "dlt/royal-victoria",
+          "dlt/royal-albert",
+          "dlt/beckton-park",
+          "dlt/cyprus",
+          "dlt/gallions-reach"
+        ]
+      }
+    ],
+    "dls": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-dlr",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "dls-stratford-to-lewisham",
+          "dls-stratford-to-canary-wharf-dlr"
+        ],
+        "stations": [
+          "dls/stratford"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-dlr",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "dls-stratford-to-lewisham",
+          "dls-lewisham-to-stratford"
+        ],
+        "stations": [
+          "dls/canary-wharf-dlr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dls-lewisham-to-stratford",
+          "dls-canary-wharf-dlr-to-stratford"
+        ],
+        "stations": [
+          "dls/stratford"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dls-stratford-to-lewisham",
+          "dls-lewisham-to-stratford"
+        ],
+        "stations": [
+          "dls/lewisham"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dls-stratford-to-lewisham",
+          "dls-stratford-to-canary-wharf-dlr",
+          "dls-lewisham-to-stratford",
+          "dls-canary-wharf-dlr-to-stratford"
+        ],
+        "stations": [
+          "dls/pudding-mill-lane",
+          "dls/bow-church",
+          "dls/langdon-park",
+          "dls/all-saints",
+          "dls/poplar",
+          "dls/west-india-quay"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dls-stratford-to-lewisham",
+          "dls-lewisham-to-stratford"
+        ],
+        "stations": [
+          "dls/heron-quays",
+          "dls/south-quay",
+          "dls/crossharbour",
+          "dls/mudchute",
+          "dls/greenwich",
+          "dls/elverson-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "dls-stratford-to-lewisham",
+          "dls-stratford-to-canary-wharf-dlr",
+          "dls-lewisham-to-stratford",
+          "dls-canary-wharf-dlr-to-stratford"
+        ],
+        "stations": [
+          "dls/devons-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "dls-stratford-to-lewisham",
+          "dls-lewisham-to-stratford"
+        ],
+        "stations": [
+          "dls/deptford-bridge"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "wiki-dlr",
+        "note": "小交路在这里折返，这座站不止两股道，停哪股没有写",
+        "routes": [
+          "dls-stratford-to-canary-wharf-dlr",
+          "dls-canary-wharf-dlr-to-stratford"
+        ],
+        "stations": [
+          "dls/canary-wharf-dlr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "dls-stratford-to-lewisham",
+          "dls-lewisham-to-stratford"
+        ],
+        "stations": [
+          "dls/island-gardens",
+          "dls/cutty-sark"
+        ]
+      }
+    ],
+    "dli": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dli-stratford-international-to-woolwich-arsenal",
+          "dli-woolwich-arsenal-to-stratford-international"
+        ],
+        "stations": [
+          "dli/stratford-international",
+          "dli/west-ham"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "dli-stratford-international-to-woolwich-arsenal",
+          "dli-woolwich-arsenal-to-stratford-international"
+        ],
+        "stations": [
+          "dli/stratford",
+          "dli/stratford-high-street",
+          "dli/abbey-road",
+          "dli/west-silvertown",
+          "dli/pontoon-dock"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "dli-stratford-international-to-woolwich-arsenal",
+          "dli-woolwich-arsenal-to-stratford-international"
+        ],
+        "stations": [
+          "dli/star-lane",
+          "dli/canning-town",
+          "dli/london-city-airport",
+          "dli/king-george-v"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "dli-woolwich-arsenal-to-stratford-international"
+        ],
+        "stations": [
+          "dli/woolwich-arsenal"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-dlr",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "dli-stratford-international-to-woolwich-arsenal"
+        ],
+        "stations": [
+          "dli/woolwich-arsenal"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

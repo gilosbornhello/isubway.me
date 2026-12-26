@@ -5,16 +5,16 @@ import { pathPoints } from '../../src/line/shanghai-city.ts'
 import { createCityMask } from '../../src/line/shanghai-mask.ts'
 import type { ShanghaiCity, ShanghaiCorridor, ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { mappedBlocks } from '../../src/world/city-blocks.ts'
-import { treeGeometry } from '../../src/world/city-geometry.ts'
 import { createTrackHeights } from '../../src/world/city-heights.ts'
 import { plantTrees } from '../../src/world/city-trees.ts'
 import { bridgeRuns, bridgeShades, metroDecks, openTracks, piersAlong, thinned } from '../../src/world/city-viaducts.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 // 高架的桥面、桥墩、影子，和固定种下的树。
 
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../../data/shanghai/${name}.json`, import.meta.url), 'utf8'))
 const city: ShanghaiCity = read('city'), corridor: ShanghaiCorridor = read('corridor'), network: ShanghaiNetwork = read('network')
-const tracks = openTracks(network, createTrackHeights(network)), bridges = bridgeRuns(tracks)
+const tracks = openTracks(network, createTrackHeights(network, readRise('shanghai'))), bridges = bridgeRuns(tracks)
 const lengthOf = (line: readonly { x: number; z: number }[]) => line.reduce((sum, p, i) => { const q = line[i - 1]; return q ? sum + Math.hypot(p.x - q.x, p.z - q.z) : 0 }, 0)
 
 test('全市的轨道桥都建了，隧道不建；桥面在列车附近的细桥以内，不会穿出来', () => {
@@ -51,7 +51,7 @@ test('抽稀：直线只留必要的点，转弯和变坡一点不少', () => {
   for (const p of bent.slice(4)) assert.ok(thinned(bent).includes(p))
 })
 
-test('树不种在真实的楼、路和水里；树干着地', () => {
+test('树不种在真实的楼、路和水里', () => {
   const mask = createCityMask(city, corridor, network), streets = corridor.roads.filter((r) => r.structure !== 'underground').map((r) => pathPoints(r.points)), real = mappedBlocks(corridor, mask, streets)
   const rivers = city.rivers.map(({ points, widthM }) => ({ points: pathPoints(points), halfM: (widthM.value ?? 40) / 2 })), work = plantTrees({ city, corridor, rivers, mask, real })
   let steps = 0, next = work.next()
@@ -62,6 +62,4 @@ test('树不种在真实的楼、路和水里；树干着地', () => {
     assert.ok(['mapped', 'open', 'park'].includes(mask.coverAt(x, z)))
     assert.ok(real.every((b) => Math.abs(x - b.x) > 300 || Math.abs(z - b.z) > 300 || Math.abs((x - b.x) * Math.cos(b.turnRad) + (z - b.z) * Math.sin(b.turnRad)) > b.eastWestM / 2 || Math.abs((z - b.z) * Math.cos(b.turnRad) - (x - b.x) * Math.sin(b.turnRad)) > b.northSouthM / 2), '树长在楼里')
   }
-  const at = treeGeometry().getAttribute('position'), ys = Array.from({ length: at.count }, (_, i) => at.getY(i))
-  assert.ok(Math.min(...ys) <= 0 && Math.max(...ys) <= 1.01 && Math.max(...ys) > 0.9)
 })

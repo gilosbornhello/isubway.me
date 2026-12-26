@@ -1,4 +1,5 @@
 import { button, el, openDialog } from '../ui/start.ts'
+import { stationText } from '../ui/text.stations.zh.ts'
 import { text } from '../ui/text.zh.ts'
 
 // 开不了车时的几页：正在读取、没读到、出错。都盖在空的 root 上，返回值用来关掉。
@@ -19,16 +20,31 @@ export function showLoadFailed(root: HTMLElement, url: string, onRetry: () => vo
   ], stay)
 }
 
-export function showCrash(root: HTMLElement, error: unknown, onRetry: () => void): () => void {
+/** 浏览器给不出 WebGL 2，说明原因。车站介绍不靠三维画面，照样能看 */
+export interface NoPicture { readonly onStations: () => void }
+
+export function showCrash(root: HTMLElement, error: unknown, onRetry: () => void, noPicture: NoPicture | null = null): () => void {
   const message = String(error)
   const details = error instanceof Error && error.stack ? `${message}\n${error.stack}` : message
   return openDialog(root, 'pause', text.status.crashed, [
-    el('p', 'pause-where', message),
+    ...(noPicture ? [el('p', 'pause-where', text.status.noPicture), el('p', 'pause-note', text.status.noPictureTry)] : [el('p', 'pause-where', message)]),
     el('div', 'pause-actions',
       button(text.status.retry, 'menu-primary', onRetry),
+      ...(noPicture ? [button(stationText.open, 'menu-secondary', noPicture.onStations)] : []),
       button(text.status.copyError, 'menu-secondary', () => void copy(details)),
     ),
   ], stay)
+}
+
+/** 只在出错以后问：试着要一块，要不到就是这台浏览器画不了 */
+export function hasWebGl2(): boolean {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2')
+    gl?.getExtension('WEBGL_lose_context')?.loseContext() // 浏览器同时给的画布有限，问完就还
+    return gl !== null
+  } catch {
+    return false
+  }
 }
 
 /** 后面没有可以回去的页面，Esc 不管用 */

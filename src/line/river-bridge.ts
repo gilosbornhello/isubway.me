@@ -1,4 +1,5 @@
 import config from '../../data/shanghai/minpu-bridge.json'
+import { cityId } from './city-facts.ts'
 import type { ShanghaiRoutes } from './shanghai-route.ts'
 
 // 5 号线过黄浦江的闵浦二桥摆在哪里：上层公路、下层双线，单塔。跨度照公开资料，位置、塔高和落地的匝道是示意。
@@ -67,3 +68,10 @@ export function createRiverBridge(routes: Pick<ShanghaiRoutes, 'route'>): RiverB
     carries: (at) => isWithin(at, 0, 12), takes: (at) => isWithin(at, rampM - RAMP.easeM, ZONE_HALF_M),
   }
 }
+
+/** 别的城没有这座桥：长度是 0，什么都不画，也不占地方 */
+const NO_BRIDGE: RiverBridge = {
+  size: { lengthM: 0, towerM: 0, railY: 0, roadY: 0, towerTopY: 0, trussHalfM: 0, roadHalfM: 0, panels: 1, cablesPerSide: 0, laneAtM: 0 },
+  supportsM: [], roads: [], place: () => ({ x: 0, z: 0, heading: 0 }), locate: () => null, carries: () => false, takes: () => false,
+}
+export const riverBridgeOf = (routes: Pick<ShanghaiRoutes, 'route'>): RiverBridge => (cityId() === 'shanghai' ? createRiverBridge(routes) : NO_BRIDGE)

@@ -1,0 +1,585 @@
+{
+ "schema": "itrain.city-rides/1",
+ "version": "1.0.0",
+ "note": "首页上每条线一趟的示范短程，和练习用的几条线。选哪一段、标题怎么写是本项目定的，不是运营交路，也不是官方推荐。站名、方向、停站和里程取自 network.json，sights 由用例从资料核对。",
+ "sources": {
+  "network": {
+   "title": "本项目线网包：站序、方向、轨道、分层、换线点",
+   "publisher": "isubway.me",
+   "url": "data/beijing/network.json",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "由地图数据改编，见 network.json 的来源",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors",
+   "level": "public",
+   "reuse": "open"
+  }
+ },
+ "drills": [
+  "1",
+  "6",
+  "14",
+  "17",
+  "fangshan"
+ ],
+ "rides": [
+  {
+   "id": "1",
+   "name": "1 号线",
+   "colour": "#1f8f7d",
+   "route": "1-pingguoyuan-to-universal-resort",
+   "from": "1/tiananmen-west",
+   "to": "1/tiananmen-east",
+   "stations": [
+    "天安门西",
+    "天安门东"
+   ],
+   "passes": [],
+   "km": 0.8,
+   "title": "从天安门西开到天安门东",
+   "sights": [
+    "underground"
+   ],
+   "source": "network",
+   "basis": "这一段全在地下"
+  },
+  {
+   "id": "batong",
+   "name": "八通线",
+   "colour": "#4aa595",
+   "route": "1-pingguoyuan-to-universal-resort",
+   "from": "batong/guoyuan",
+   "to": "batong/jiukeshu",
+   "stations": [
+    "果园",
+    "九棵树"
+   ],
+   "passes": [],
+   "km": 1,
+   "title": "和 1 号线贯通，在高架上开一段",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "1 号线的车一直开到八通线；这一段全是高架"
+  },
+  {
+   "id": "2",
+   "name": "2 号线",
+   "colour": "#c4553b",
+   "route": "2-outer",
+   "from": "2/xizhimen",
+   "to": "2/chegongzhuang",
+   "stations": [
+    "西直门",
+    "车公庄"
+   ],
+   "passes": [],
+   "km": 0.9,
+   "title": "在老环线上开一段",
+   "sights": [
+    "hub",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "2 号线是环线，这是外环方向；西直门能换 4、13 号线"
+  },
+  {
+   "id": "3",
+   "name": "3 号线",
+   "colour": "#3c6fb4",
+   "route": "3-dongsi-shitiao-to-dongbabei",
+   "from": "3/dongsi-shitiao",
+   "to": "3/workers-stadium",
+   "stations": [
+    "东四十条",
+    "工人体育场"
+   ],
+   "passes": [],
+   "km": 1.4,
+   "title": "平时没有司机，从起点开出",
+   "sights": [
+    "origin",
+    "driverless",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "东四十条是起点；公开资料写全自动运行"
+  },
+  {
+   "id": "4",
+   "name": "4 号线",
+   "colour": "#d08a1f",
+   "route": "4-anheqiaobei-to-tiangongyuan",
+   "from": "4/yuanmingyuan-park",
+   "to": "4/peking-university-east-gate",
+   "stations": [
+    "圆明园",
+    "北京大学东门"
+   ],
+   "passes": [],
+   "km": 1.3,
+   "title": "从圆明园开到北京大学东门",
+   "sights": [
+    "underground"
+   ],
+   "source": "network",
+   "basis": "这一段全在地下"
+  },
+  {
+   "id": "daxing",
+   "name": "大兴线",
+   "colour": "#dba552",
+   "route": "4-anheqiaobei-to-tiangongyuan",
+   "from": "daxing/xihongmen",
+   "to": "daxing/gaomidian-north",
+   "stations": [
+    "西红门",
+    "高米店北"
+   ],
+   "passes": [],
+   "km": 1.7,
+   "title": "和 4 号线贯通，从高架开进地下",
+   "sights": [
+    "descend"
+   ],
+   "source": "network",
+   "basis": "4 号线的车一直开到大兴线；西红门在高架，高米店北在地下"
+  },
+  {
+   "id": "5",
+   "name": "5 号线",
+   "colour": "#7a9a35",
+   "route": "5-tiantongyuan-north-to-songjiazhuang",
+   "from": "5/tiantongyuan-north",
+   "to": "5/tiantongyuan",
+   "stations": [
+    "天通苑北",
+    "天通苑"
+   ],
+   "passes": [],
+   "km": 0.9,
+   "title": "从起点在高架上开出",
+   "sights": [
+    "origin",
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "天通苑北是起点，这一段全是高架"
+  },
+  {
+   "id": "6",
+   "name": "6 号线",
+   "colour": "#9b4f86",
+   "route": "6-jinanqiao-to-luyang",
+   "from": "6/beihai-north",
+   "to": "6/nanluogu-xiang",
+   "stations": [
+    "北海北",
+    "南锣鼓巷"
+   ],
+   "passes": [],
+   "km": 1.4,
+   "title": "八节车，从北海开到南锣鼓巷",
+   "sights": [
+    "underground"
+   ],
+   "source": "network",
+   "basis": "代表列车 8 节；这一段全在地下"
+  },
+  {
+   "id": "7",
+   "name": "7 号线",
+   "colour": "#2f7fa3",
+   "route": "7-beijing-west-railway-station-to-universal-resort",
+   "from": "7/beijing-west-railway-station",
+   "to": "7/wanzi",
+   "stations": [
+    "北京西站",
+    "湾子"
+   ],
+   "passes": [],
+   "km": 0.9,
+   "title": "从北京西站开出",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "北京西站是起点"
+  },
+  {
+   "id": "8",
+   "name": "8 号线",
+   "colour": "#a8433f",
+   "route": "8-zhuxinzhuang-to-yinghai",
+   "from": "8/demao",
+   "to": "8/yinghai",
+   "stations": [
+    "德茂",
+    "瀛海"
+   ],
+   "passes": [],
+   "km": 1.5,
+   "title": "在高架上开到终点瀛海",
+   "sights": [
+    "elevated",
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "瀛海是这个方向的终点，这一段全是高架"
+  },
+  {
+   "id": "9",
+   "name": "9 号线",
+   "colour": "#5f62b8",
+   "route": "9-national-library-to-guogongzhuang",
+   "from": "9/fengtai-science-park",
+   "to": "9/guogongzhuang",
+   "stations": [
+    "丰台科技园",
+    "郭公庄"
+   ],
+   "passes": [],
+   "km": 1.3,
+   "title": "一路开到终点郭公庄",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "郭公庄是这个方向的终点"
+  },
+  {
+   "id": "10",
+   "name": "10 号线",
+   "colour": "#4f9a52",
+   "route": "10-inner",
+   "from": "10/jintaixizhao",
+   "to": "10/guomao",
+   "stations": [
+    "金台夕照",
+    "国贸"
+   ],
+   "passes": [],
+   "km": 0.9,
+   "title": "在大环线上开到国贸",
+   "sights": [
+    "underground"
+   ],
+   "source": "network",
+   "basis": "10 号线是环线，这是内环方向"
+  },
+  {
+   "id": "11",
+   "name": "11 号线",
+   "colour": "#b8622a",
+   "route": "11-moshikou-to-shougang-park",
+   "from": "11/beixinan",
+   "to": "11/shougang-park",
+   "stations": [
+    "北辛安",
+    "新首钢"
+   ],
+   "passes": [],
+   "km": 0.7,
+   "title": "开到终点新首钢",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "新首钢是这个方向的终点"
+  },
+  {
+   "id": "12",
+   "name": "12 号线",
+   "colour": "#3a5f78",
+   "route": "12-sijiqing-qiao-to-dongbabei",
+   "from": "12/changchunqiao",
+   "to": "12/suzhou-qiao",
+   "stations": [
+    "长春桥",
+    "苏州桥"
+   ],
+   "passes": [],
+   "km": 1.2,
+   "title": "平时没有司机，这趟你来开",
+   "sights": [
+    "driverless",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "12 号线公开资料写全自动运行"
+  },
+  {
+   "id": "13",
+   "name": "13 号线",
+   "colour": "#c2587c",
+   "route": "13-xizhimen-to-dongzhimen",
+   "from": "13/liufang",
+   "to": "13/dongzhimen",
+   "stations": [
+    "柳芳",
+    "东直门"
+   ],
+   "passes": [],
+   "km": 1.7,
+   "title": "从地面钻进地下，到终点东直门",
+   "sights": [
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "柳芳在地面，东直门在地下，也是这个方向的终点"
+  },
+  {
+   "id": "14",
+   "name": "14 号线",
+   "colour": "#6f7d2c",
+   "route": "14-zhangguozhuang-to-shangezhuang",
+   "from": "14/zhangguozhuang",
+   "to": "14/garden-expo-park",
+   "stations": [
+    "张郭庄",
+    "园博园"
+   ],
+   "passes": [],
+   "km": 1.4,
+   "title": "从起点在高架上开出",
+   "sights": [
+    "origin",
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "张郭庄是起点，这一段全是高架"
+  },
+  {
+   "id": "15",
+   "name": "15 号线",
+   "colour": "#7b55a8",
+   "route": "15-qinghua-donglu-xikou-to-fengbo",
+   "from": "15/china-international-exhibition-center",
+   "to": "15/hualikan",
+   "stations": [
+    "国展",
+    "花梨坎"
+   ],
+   "passes": [],
+   "km": 1.6,
+   "title": "在郊外的高架上开",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "这一段全是高架"
+  },
+  {
+   "id": "16",
+   "name": "16 号线",
+   "colour": "#2a9a9c",
+   "route": "16-beianhe-to-wanpingcheng",
+   "from": "16/yuyuantan-park-east-gate",
+   "to": "16/muxidi",
+   "stations": [
+    "玉渊潭东门",
+    "木樨地"
+   ],
+   "passes": [],
+   "km": 0.7,
+   "title": "八节大车开一站",
+   "sights": [
+    "underground"
+   ],
+   "source": "network",
+   "basis": "代表列车 8 节 A 型车；这一段全在地下"
+  },
+  {
+   "id": "17",
+   "name": "17 号线",
+   "colour": "#9a6b3f",
+   "route": "17-future-science-city-north-to-jiahuihu",
+   "from": "17/taiyanggong",
+   "to": "17/xibahe",
+   "stations": [
+    "太阳宫",
+    "西坝河"
+   ],
+   "passes": [],
+   "km": 1.2,
+   "title": "八节大车，平时没有司机",
+   "sights": [
+    "driverless",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "代表列车 8 节 A 型车；公开资料写全自动运行"
+  },
+  {
+   "id": "18",
+   "name": "18 号线",
+   "colour": "#4a86c9",
+   "route": "18-malianwa-to-tiantongyuandong",
+   "from": "18/taipingzhuang",
+   "to": "18/tiantongyuandong",
+   "stations": [
+    "太平庄",
+    "天通苑东"
+   ],
+   "passes": [],
+   "km": 1.9,
+   "title": "开到终点天通苑东",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "天通苑东是这个方向的终点"
+  },
+  {
+   "id": "19",
+   "name": "19 号线",
+   "colour": "#8c6bb5",
+   "route": "19-mudanyuan-to-xingong",
+   "from": "19/mudanyuan",
+   "to": "19/beitaipingzhuang",
+   "stations": [
+    "牡丹园",
+    "北太平庄"
+   ],
+   "passes": [],
+   "km": 0.9,
+   "title": "从牡丹园开出，平时没有司机",
+   "sights": [
+    "origin",
+    "driverless",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "牡丹园是起点；公开资料写全自动运行"
+  },
+  {
+   "id": "fangshan",
+   "name": "房山线",
+   "colour": "#b58a3a",
+   "route": "fangshan-dongguantou-south-to-yancun-east",
+   "from": "fangshan/liangxiang-university-town-north",
+   "to": "fangshan/liangxiang-university-town",
+   "stations": [
+    "良乡大学城北",
+    "良乡大学城"
+   ],
+   "passes": [],
+   "km": 1.2,
+   "title": "在良乡的高架上开",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "这一段全是高架"
+  },
+  {
+   "id": "changping",
+   "name": "昌平线",
+   "colour": "#a85f9a",
+   "route": "changping-changping-xishankou-to-jimenqiao",
+   "from": "changping/shahe-university-park",
+   "to": "changping/shahe",
+   "stations": [
+    "沙河高教园",
+    "沙河"
+   ],
+   "passes": [],
+   "km": 2,
+   "title": "在昌平的高架上开",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "这一段全是高架"
+  },
+  {
+   "id": "yizhuang",
+   "name": "亦庄线",
+   "colour": "#c0507a",
+   "route": "yizhuang-songjiazhuang-to-yizhuang-railway-station",
+   "from": "yizhuang/rongjing-dongjie",
+   "to": "yizhuang/rongchangdongjie",
+   "stations": [
+    "荣京东街",
+    "荣昌东街"
+   ],
+   "passes": [],
+   "km": 1.4,
+   "title": "在亦庄的高架上开",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "这一段全是高架"
+  },
+  {
+   "id": "yanfang",
+   "name": "燕房线",
+   "colour": "#c46f45",
+   "route": "yanfang-yancun-east-to-yanshan",
+   "from": "yanfang/yancun-east",
+   "to": "yanfang/zicaowu",
+   "stations": [
+    "阎村东",
+    "紫草坞"
+   ],
+   "passes": [],
+   "km": 1.6,
+   "title": "四节小车，平时没有司机",
+   "sights": [
+    "origin",
+    "elevated",
+    "driverless"
+   ],
+   "source": "network",
+   "basis": "阎村东是起点；代表列车 4 节；公开资料写全自动运行"
+  },
+  {
+   "id": "daxing-airport",
+   "name": "大兴机场线",
+   "colour": "#3d72a8",
+   "route": "daxing-airport-caoqiao-to-daxing-airport",
+   "from": "daxing-airport/caoqiao",
+   "to": "daxing-airport/daxing-xincheng",
+   "stations": [
+    "草桥",
+    "大兴新城"
+   ],
+   "passes": [],
+   "km": 13,
+   "title": "最快能到 160，一站开 13 公里",
+   "sights": [
+    "origin",
+    "driverless",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "草桥是起点；代表列车和线路的最高速度都是 160 km/h，中途没有别的站"
+  },
+  {
+   "id": "xijiao",
+   "name": "西郊线",
+   "colour": "#5a9440",
+   "route": "xijiao-bagou-to-fragrant-hills",
+   "from": "xijiao/national-botanical-garden",
+   "to": "xijiao/fragrant-hills",
+   "stations": [
+    "国家植物园",
+    "香山"
+   ],
+   "passes": [],
+   "km": 1,
+   "title": "有轨电车，开到香山",
+   "sights": [
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "香山是这个方向的终点；这条线用有轨电车"
+  }
+ ]
+}

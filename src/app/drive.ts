@@ -48,13 +48,15 @@ export interface DriveOptions {
   /** 玩家点了退出。由调用方拆下这一页 */
   readonly onExit: () => void
   readonly onError: (error: unknown) => void
+  /** 打开「资料来源」，返回值用来关掉 */
+  readonly openSources: () => () => void
 }
 
 resultPart.prefetch()
 reportPart.prefetch() // 跟着驾驶室一起读好，开到终点才断网也看得到成绩，也记得下挑错
 
 /** 从头开一趟。返回值用来拆下 */
-export function openDrive(root: HTMLElement, { packages: { linePackage, line, vehicle }, game, store, sound, settings: player, doneHints, onHintDone, onExit, onError }: DriveOptions): () => void {
+export function openDrive(root: HTMLElement, { packages: { linePackage, line, vehicle }, game, store, sound, settings: player, doneHints, onHintDone, onExit, onError, openSources }: DriveOptions): () => void {
   let { bindings } = game.settings, head = createHeadTurn({ recenters: game.settings.cameraRecenter })
   let view: View = 'front'
   let closeOverlay: (() => void) | null = null
@@ -96,6 +98,8 @@ export function openDrive(root: HTMLElement, { packages: { linePackage, line, ve
     // 画面会整个换新，每次都取现在的
     scene: { get renderer() { return scene.renderer }, get camera() { return scene.camera } }, vehicle, bindings: () => bindings, canZoom: isLive,
     onLeave() { if (view === 'left') look('front') },
+    // 看资料时车停着，关掉以后在暂停页上
+    onSources() { if (!isLive()) return; game.pause(); closeCard = openSources() },
   })
 
   function openScene(): WorldScene {
@@ -284,7 +288,7 @@ export function openDrive(root: HTMLElement, { packages: { linePackage, line, ve
     draw(game.view)
     const { current } = game.view.frame, { train: { x, v }, clockS, atc, stop } = current, station = line.stations[stop.stationIndex]
     reporter.open({
-      lineId: line.id, lineHash: line.hash, clockS, x, speedMs: v, madeAt: minuteNow(), evidence: evidenceAt(linePackage, x, atc.codeKmh), screenshot: hasPicture() ? shotOf(scene.canvas) : null,
+      city: 'shanghai', lineId: line.id, lineHash: line.hash, clockS, x, speedMs: v, madeAt: minuteNow(), evidence: evidenceAt(linePackage, x, atc.codeKmh), screenshot: hasPicture() ? shotOf(scene.canvas) : null,
       place: { line: linePackage.name.zh, route: linePackage.direction.zh, station: station?.name.zh ?? '', aheadM: (station?.stopM ?? x) - x },
     })
   }

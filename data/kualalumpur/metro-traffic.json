@@ -1,0 +1,84 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "平日的行车间隔，秒。运营方的网页打不开，数字来自条目和新闻报道，都是二手的约数。null 是没查到。",
+  "sources": {
+    "wiki-spl": {
+      "title": "Ampang and Sri Petaling lines",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391691717",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "安邦线和大城堡线：轨距、供电、信号、速度、长度、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-kgl": {
+      "title": "Kajang Line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392964853",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "加影线：轨距、供电、信号、速度、长度、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-pyl": {
+      "title": "Putrajaya Line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391150398",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "布城线：轨距、供电、信号、速度、长度、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "bt-csl": {
+      "title": "Prasarana Updates On Chan Sow Lin Station Operations",
+      "publisher": "BusinessToday",
+      "url": "https://www.businesstoday.com.my/2026/11/17/prasarana-updates-on-chan-sow-lin-station-operations/",
+      "date": "2026-11-17",
+      "accessed": "2026-12-25",
+      "scope": "安邦线的车在陈秀连折返，高峰 5 分钟、平峰 8 分钟；冼都东到布特拉高原照常。新闻报道，从搜索结果摘要读到，没有打开原页",
+      "licence": "新闻网页，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "pt-lrt3": {
+      "title": "LRT3 Shah Alam Line launched by PM",
+      "publisher": "paultan.org",
+      "url": "https://paultan.org/2026/06/28/lrt3-shah-alam-line-officially-launched-by-pm-opens-to-public-6am-tomorrow-free-rides-till-july-31/",
+      "date": "2026-06-28",
+      "accessed": "2026-12-25",
+      "scope": "莎阿南线高峰 8 分钟、平峰 10 到 15 分钟。新闻报道，从搜索结果摘要读到，没有打开原页",
+      "licence": "新闻网页，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "rapid-perf": {
+      "title": "Rapid Rail Performance Update",
+      "publisher": "Rapid Rail",
+      "url": "https://myrapid.com.my/rapid-rail-performance",
+      "date": "2026-12-25 查到",
+      "accessed": "2026-12-25",
+      "scope": "单轨高峰实际间隔 7 分钟。从搜索结果摘要读到，网页本身打不开，页上没有日期",
+      "licence": "运营方网页，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "unknown": {
+    "kjl": "只查到 2023 年说“明年高峰做到 3 分钟”的计划和 2020 年的旧数，现在多少没有查到"
+  },
+  "lines": {
+    "spl": {"hours": [7, 9.5, 17, 19.5], "level": "secondary", "kind": "average", "source": "wiki-spl", "date": "2026-12-25 看到的条目", "zones": [{"between": ["sentul-timur", "chan-sow-lin"], "am": 180, "flat": null, "pm": 180, "other": null}, {"between": ["chan-sow-lin", "putra-heights"], "am": 360, "flat": null, "pm": 360, "other": null}], "note": "条目写共用段高峰约 3 分钟、分岔以后各 6 分钟。那是安邦线直通时的数，共用段含安邦线的车；安邦线现在不进共用段，剩下的车有没有加密没有写。高峰的钟点没有写，按 7 点到 9 点半、17 点到 19 点半"},
+    "agl": {"hours": [7, 9.5, 17, 19.5], "level": "secondary", "kind": "average", "source": "bt-csl", "date": "2026-11-17 报道", "zones": [{"between": ["sentul-timur", "chan-sow-lin"], "am": 0, "flat": 0, "pm": 0, "other": 0}, {"between": ["chan-sow-lin", "ampang"], "am": 300, "flat": 480, "pm": 300, "other": null}], "note": "临时开法：安邦线的车在陈秀连折返，共用段没有安邦线的车，写 0。高峰的钟点没有写，按 7 点到 9 点半、17 点到 19 点半"},
+    "kgl": {"hours": [7, 9.5, 17, 19.5], "level": "secondary", "kind": "average", "source": "wiki-kgl", "date": "2025-12 的说法", "zones": [{"between": ["kwasa-damansara", "kajang"], "am": 270, "flat": null, "pm": 270, "other": null}], "note": "高峰 4 到 5 分钟，取中间。高峰的钟点没有写，按 7 点到 9 点半、17 点到 19 点半"},
+    "pyl": {"hours": [7, 9.5, 17, 19.5], "level": "secondary", "kind": "average", "source": "wiki-pyl", "date": "2026-12-25 看到的条目", "zones": [{"between": ["kwasa-damansara", "putrajaya-sentral"], "am": 240, "flat": null, "pm": 240, "other": null}], "note": "高峰 40 列车，约 4 分钟。高峰的钟点没有写，按 7 点到 9 点半、17 点到 19 点半"},
+    "sal": {"hours": [7, 9.5, 17, 19.5], "level": "secondary", "kind": "average", "source": "pt-lrt3", "date": "2026-06-28 报道", "zones": [{"between": ["bandar-utama", "johan-setia"], "am": 480, "flat": 750, "pm": 480, "other": null}], "note": "高峰 8 分钟；平峰 10 到 15 分钟，取中间。交通部长另说高峰约 7 分半。高峰的钟点没有写，按 7 点到 9 点半、17 点到 19 点半"},
+    "mrl": {"hours": [7, 9.5, 17, 19.5], "level": "secondary", "kind": "average", "source": "rapid-perf", "date": "2026-12-25 查到", "zones": [{"between": ["kl-sentral", "titiwangsa"], "am": 420, "flat": null, "pm": 420, "other": null}], "note": "高峰实际 7 分钟，计划 2026 年 6 月做到 5 分钟，做到没有没有查到。高峰的钟点没有写，按 7 点到 9 点半、17 点到 19 点半"}
+  }
+}

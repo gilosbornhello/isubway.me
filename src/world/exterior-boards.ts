@@ -16,7 +16,7 @@ export interface BoardDress {
 }
 export interface StopBoards { readonly mesh: Mesh; update(frontM: number, origin: Section): void; dispose(): void }
 
-const CANVAS = { width: 1040, height: 320 } as const
+const CANVAS = { width: 1300, height: 400 } as const
 /** 比底板靠前一点，免得抢着显示 */
 const PROUD_M = 0.03
 
@@ -35,7 +35,7 @@ export function createStopBoards(path: ExteriorPath, texts: readonly BoardText[]
   canvas.width = CANVAS.width
   canvas.height = CANVAS.height
   texture.colorSpace = SRGBColorSpace
-  texture.anisotropy = 4
+  texture.anisotropy = 8 // 站牌多半是斜着看的
   const mesh = new Mesh(geometry, material)
   mesh.frustumCulled = false
   let shown = NaN, anchor: Section | null = null
@@ -86,48 +86,56 @@ export function createStopBoards(path: ExteriorPath, texts: readonly BoardText[]
   }
 }
 
-/** 三行：站名；开往哪里和站台号；可换的线和「示意」。最上面一条是本线的颜色 */
-function paintDressed(context: CanvasRenderingContext2D, { title, toward, note }: BoardText, { colour, platform, transferText, transfers }: BoardDress): void {
-  const { width, height } = CANVAS
-  context.fillStyle = '#20292c'
-  context.fillRect(0, 0, width, height)
-  context.fillStyle = colour
-  context.fillRect(0, 0, width, 26)
+const PAD = 44, GAP = 28
+interface Line { readonly x: number; readonly y: number; readonly px: number; readonly ink: string; readonly mostPx: number; readonly align?: CanvasTextAlign }
+/** 放不下就把字号改小，不把字压扁：压扁的笔画远看糊成一团。返回占了多宽 */
+function write(context: CanvasRenderingContext2D, text: string, { x, y, px, ink, mostPx, align = 'left' }: Line): number {
+  const font = (size: number) => `600 ${size}px system-ui, sans-serif`
+  context.fillStyle = ink
+  context.textAlign = align
   context.textBaseline = 'middle'
-  const write = (text: string, x: number, y: number, px: number, ink: string, mostPx: number, align: CanvasTextAlign = 'left'): void => {
-    context.fillStyle = ink
-    context.textAlign = align
-    context.font = `600 ${px}px system-ui, sans-serif`
-    context.fillText(text, x, y, mostPx)
-  }
-  write(title, 40, 98, 116, '#f4f6f4', width - 80)
-  write(toward, 40, 198, 64, '#f2b04c', platform ? width - 420 : width - 80)
-  if (platform) write(platform, width - 40, 198, 64, '#f4f6f4', 330, 'right')
-  if (transfers.length > 0) write(transferText, 40, 276, 46, '#c6d0d1', 200)
+  context.font = font(px)
+  const wide = context.measureText(text).width, size = wide > mostPx ? Math.floor(px * mostPx / wide) : px
+  context.font = font(size)
+  context.fillText(text, x, y)
+  return Math.min(wide, mostPx)
+}
+function clear(context: CanvasRenderingContext2D): void {
+  context.fillStyle = '#20292c'
+  context.fillRect(0, 0, CANVAS.width, CANVAS.height)
+}
+
+/** 换乘的格子从哪里起、各多宽，保证最后一格不出右边 */
+export function chipsOf(count: number, fromPx: number, toPx: number): { readonly x: number; readonly width: number }[] {
+  const stepPx = Math.min(122, (toPx - fromPx + 12) / Math.max(1, count))
+  return Array.from({ length: count }, (_, i) => ({ x: fromPx + i * stepPx, width: stepPx - 12 }))
+}
+/** 三行：站名；开往哪里和站台号；可换的线和「示意」。前两行隔着四五十米也要读得出。最上面一条是本线的颜色 */
+function paintDressed(context: CanvasRenderingContext2D, { title, toward, note }: BoardText, { colour, platform, transferText, transfers }: BoardDress): void {
+  const { width } = CANVAS, right = width - PAD, white = '#f4f6f4', grey = '#c6d0d1'
+  clear(context)
+  context.fillStyle = colour
+  context.fillRect(0, 0, width, 30)
+  const noteWide = write(context, note, { x: right, y: 350, px: 60, ink: grey, mostPx: 260, align: 'right' })
+  write(context, title, { x: PAD, y: 114, px: 158, ink: white, mostPx: right - PAD })
+  const platformWide = platform ? write(context, platform, { x: right, y: 246, px: 112, ink: white, mostPx: 420, align: 'right' }) + GAP : 0
+  write(context, toward, { x: PAD, y: 246, px: 118, ink: '#f2b04c', mostPx: right - PAD - platformWide })
+  if (transfers.length === 0) return
+  const from = PAD + write(context, transferText, { x: PAD, y: 350, px: 62, ink: grey, mostPx: 280 }) + GAP, chips = chipsOf(transfers.length, from, right - noteWide - GAP)
   transfers.forEach(({ label, colour: fill }, i) => {
-    const x = 250 + i * 104
+    const chip = chips[i]
+    if (!chip) return
     context.fillStyle = fill
-    context.fillRect(x, 246, 94, 58)
-    write(label, x + 47, 276, 46, '#ffffff', 84, 'center')
+    context.fillRect(chip.x, 314, chip.width, 72)
+    write(context, label, { x: chip.x + chip.width / 2, y: 352, px: 60, ink: '#ffffff', mostPx: chip.width - 14, align: 'center' })
   })
-  write(note, width - 40, 276, 40, '#c6d0d1', 200, 'right')
 }
 
 function paint(canvas: HTMLCanvasElement, { title, toward, note }: BoardText): void {
-  const context = canvas.getContext('2d'), { width, height } = canvas
+  const context = canvas.getContext('2d'), right = CANVAS.width - PAD
   if (!context) throw new Error('浏览器不支持二维画布')
-  context.fillStyle = '#20292c'
-  context.fillRect(0, 0, width, height)
-  context.textBaseline = 'middle'
-  const write = (text: string, x: number, y: number, px: number, colour: string, mostPx: number, align: CanvasTextAlign = 'left'): void => {
-    context.fillStyle = colour
-    context.textAlign = align
-    context.font = `600 ${px}px system-ui, sans-serif`
-    context.fillText(text, x, y, mostPx)
-  }
-  write(title, 48, 112, 136, '#f4f6f4', width - 96)
-  // 说明字多就多占一些地方，不缩小，远看才读得出
-  const notePx = Math.max(290, note.length * 68)
-  write(toward, 48, 246, 74, '#f2b04c', width - 110 - notePx)
-  write(note, width - 40, 248, 68, '#c6d0d1', notePx, 'right')
+  clear(context)
+  write(context, title, { x: PAD, y: 140, px: 176, ink: '#f4f6f4', mostPx: right - PAD })
+  const noteWide = write(context, note, { x: right, y: 308, px: 84, ink: '#c6d0d1', mostPx: 620, align: 'right' })
+  write(context, toward, { x: PAD, y: 308, px: 92, ink: '#f2b04c', mostPx: right - PAD - noteWide - GAP })
 }

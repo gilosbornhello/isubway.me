@@ -1,0 +1,1707 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.2.0",
+  "note": "每条线一种代表列车，别的车型写在 remark 里，没有另列。三田线取现役的 6300 形 3 次车，6 节。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "data/tokyo/README.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "toei-spec": {
+      "title": "交通局の概要 都営地下鉄：営業線の概要（車両・規格）",
+      "publisher": "東京都交通局／東京都オープンデータカタログ",
+      "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/about/about_subway_gaiyou_02.csv",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车长、编成、轨距、电气方式和保安装置",
+      "licence": "CC BY 4.0，署名“東京都交通局”",
+      "level": "public",
+      "reuse": "open"
+    },
+    "toei-run": {
+      "title": "交通局の概要 都営地下鉄：営業線の概要（運転）",
+      "publisher": "東京都交通局／東京都オープンデータカタログ",
+      "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/about/about_subway_gaiyou_03.csv",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "最高速度和直通的对方",
+      "licence": "CC BY 4.0，署名“東京都交通局”",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-6300": {
+      "title": "東京都交通局6300形電車",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=109323191",
+      "date": "2026-04-29",
+      "accessed": "2026-12-25",
+      "scope": "6300 形的尺寸、加减速度和电机。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-6300": {
+      "title": "Toei 6300 series",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1384661210",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "每侧车门数。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-car-10-300": {
+      "title": "Toei 10-300 series",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1384661004",
+      "date": "2026-11-09",
+      "accessed": "2026-12-25",
+      "scope": "每侧车门数。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-car-1000": {
+      "title": "Tokyo Metro 1000 series",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392298102",
+      "date": "2026-12-18",
+      "accessed": "2026-12-25",
+      "scope": "每侧车门数。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-car-12-600": {
+      "title": "Toei 12-600 series",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1384661074",
+      "date": "2026-11-09",
+      "accessed": "2026-12-25",
+      "scope": "每侧车门数。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-car-13000": {
+      "title": "Tokyo Metro 13000 series",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392298297",
+      "date": "2026-12-18",
+      "accessed": "2026-12-25",
+      "scope": "每侧车门数。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-car-15000": {
+      "title": "Tokyo Metro 15000 series",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392298660",
+      "date": "2026-12-18",
+      "accessed": "2026-12-25",
+      "scope": "每侧车门数。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-car-16000": {
+      "title": "Tokyo Metro 16000 series",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392297880",
+      "date": "2026-12-18",
+      "accessed": "2026-12-25",
+      "scope": "每侧车门数。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-car-17000": {
+      "title": "Tokyo Metro 17000 series",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392298799",
+      "date": "2026-12-18",
+      "accessed": "2026-12-25",
+      "scope": "每侧车门数。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-car-18000": {
+      "title": "Tokyo Metro 18000 series",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392298200",
+      "date": "2026-12-18",
+      "accessed": "2026-12-25",
+      "scope": "每侧车门数。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-car-2000": {
+      "title": "Tokyo Metro 2000 series",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392298434",
+      "date": "2026-12-18",
+      "accessed": "2026-12-25",
+      "scope": "每侧车门数。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-car-5500": {
+      "title": "Toei 5500 series",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1384661168",
+      "date": "2026-11-09",
+      "accessed": "2026-12-25",
+      "scope": "车宽、车高、车门数、起动加速度、减速度和电机。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-car-9000": {
+      "title": "Tokyo Metro 9000 series",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392298550",
+      "date": "2026-12-18",
+      "accessed": "2026-12-25",
+      "scope": "每侧车门数。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-car-10-300": {
+      "title": "東京都交通局10-300形電車",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111980223",
+      "date": "2026-12-01",
+      "accessed": "2026-12-25",
+      "scope": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-car-1000": {
+      "title": "東京メトロ1000系電車",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111980499",
+      "date": "2026-12-01",
+      "accessed": "2026-12-25",
+      "scope": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-car-12-600": {
+      "title": "東京都交通局12-600形電車",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111980234",
+      "date": "2026-12-01",
+      "accessed": "2026-12-25",
+      "scope": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-car-13000": {
+      "title": "東京メトロ13000系電車",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111980543",
+      "date": "2026-12-01",
+      "accessed": "2026-12-25",
+      "scope": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-car-15000": {
+      "title": "東京メトロ15000系電車",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112045782",
+      "date": "2026-12-06",
+      "accessed": "2026-12-25",
+      "scope": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-car-16000": {
+      "title": "東京メトロ16000系電車",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111980556",
+      "date": "2026-12-01",
+      "accessed": "2026-12-25",
+      "scope": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-car-17000": {
+      "title": "東京メトロ17000系電車",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111525804",
+      "date": "2026-10-26",
+      "accessed": "2026-12-25",
+      "scope": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-car-18000": {
+      "title": "東京メトロ18000系電車",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=109928037",
+      "date": "2026-06-14",
+      "accessed": "2026-12-25",
+      "scope": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-car-2000": {
+      "title": "東京メトロ2000系電車",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111980486",
+      "date": "2026-12-01",
+      "accessed": "2026-12-25",
+      "scope": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-car-9000": {
+      "title": "営団9000系電車",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=110678155",
+      "date": "2026-08-17",
+      "accessed": "2026-12-25",
+      "scope": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-chiyoda": {
+      "title": "東京メトロ千代田線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112224456",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-fukutoshin": {
+      "title": "東京メトロ副都心線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111784628",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-ginza": {
+      "title": "東京メトロ銀座線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112277681",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-hanzomon": {
+      "title": "東京メトロ半蔵門線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111703701",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-hibiya": {
+      "title": "東京メトロ日比谷線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112179190",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-marunouchi": {
+      "title": "東京メトロ丸ノ内線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112277993",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-namboku": {
+      "title": "東京メトロ南北線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111866216",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-oedo": {
+      "title": "都営地下鉄大江戸線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112096809",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-tozai": {
+      "title": "東京メトロ東西線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112219687",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-yurakucho": {
+      "title": "東京メトロ有楽町線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112172237",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "6300": {},
+    "1000": {},
+    "2000": {},
+    "13000": {},
+    "15000": {},
+    "16000": {},
+    "17000": {},
+    "18000": {},
+    "9000": {},
+    "5500": {},
+    "10-300": {},
+    "12-600": {}
+  },
+  "fleets": {
+    "mita-6300": {
+      "line": "mita",
+      "type": {
+        "value": "6300",
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ja-6300",
+        "hand": "second",
+        "note": "笼型三相感应电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "lengthM": {
+        "value": 120.5,
+        "level": "inferred",
+        "source": "ja-6300",
+        "note": "两节头车各 20.25 m、四节中间车各 20 m 相加。都营的表每节都写 20 m"
+      },
+      "widthM": {
+        "value": 2.831,
+        "level": "public",
+        "source": "ja-6300",
+        "hand": "second",
+        "note": "最宽处"
+      },
+      "heightM": {
+        "value": 4.065,
+        "level": "public",
+        "source": "ja-6300",
+        "hand": "second",
+        "note": "空调顶面，受电弓收起来是 4.145 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-6300",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 75,
+        "level": "public",
+        "source": "toei-run",
+        "hand": "first",
+        "note": "都营公布的全线最高速度，车的设计最高速度更高"
+      },
+      "startAccelMs2": {
+        "value": 0.917,
+        "level": "public",
+        "source": "ja-6300",
+        "hand": "second",
+        "note": "3 次车",
+        "raw": {
+          "value": 3.3,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.972,
+        "level": "public",
+        "source": "ja-6300",
+        "hand": "second",
+        "note": "3 次车",
+        "raw": {
+          "value": 3.5,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "ja-6300",
+        "hand": "second",
+        "raw": {
+          "value": 4.5,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "ginza-1000": {
+      "line": "ginza",
+      "remark": "银座线都是这一种车",
+      "type": {
+        "value": "1000",
+        "level": "public",
+        "source": "ja-ginza",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ja-car-1000",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "ja-car-1000",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 96.0,
+        "level": "inferred",
+        "source": "ja-car-1000",
+        "note": "6 节各 16 m 相加"
+      },
+      "widthM": {
+        "value": 2.55,
+        "level": "public",
+        "source": "ja-car-1000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.465,
+        "level": "public",
+        "source": "ja-car-1000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-car-1000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 65,
+        "level": "public",
+        "source": "ja-ginza",
+        "hand": "second",
+        "note": "全线最高速度，车的设计最高速度更高"
+      },
+      "startAccelMs2": {
+        "value": 0.917,
+        "level": "public",
+        "source": "ja-car-1000",
+        "hand": "second",
+        "raw": {
+          "value": 3.3,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.111,
+        "level": "public",
+        "source": "ja-car-1000",
+        "hand": "second",
+        "raw": {
+          "value": 4.0,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "ja-car-1000",
+        "hand": "second",
+        "raw": {
+          "value": 4.5,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "marunouchi-2000": {
+      "line": "marunouchi",
+      "remark": "本线和支线都是这一种车",
+      "type": {
+        "value": "2000",
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 108.0,
+        "level": "inferred",
+        "source": "ja-car-2000",
+        "note": "6 节各 18 m 相加"
+      },
+      "widthM": {
+        "value": 2.78,
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.48,
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-car-2000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 75,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second",
+        "note": "全线最高速度，车的设计最高速度更高"
+      },
+      "startAccelMs2": {
+        "value": 0.917,
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second",
+        "raw": {
+          "value": 3.3,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.111,
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second",
+        "raw": {
+          "value": 4.0,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.389,
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second",
+        "raw": {
+          "value": 5.0,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "marunouchi-branch-2000": {
+      "line": "marunouchi-branch",
+      "remark": "本线和支线都是这一种车",
+      "type": {
+        "value": "2000",
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 108.0,
+        "level": "inferred",
+        "source": "ja-car-2000",
+        "note": "6 节各 18 m 相加"
+      },
+      "widthM": {
+        "value": 2.78,
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.48,
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-car-2000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 65,
+        "level": "public",
+        "source": "ja-marunouchi",
+        "hand": "second",
+        "note": "全线最高速度，车的设计最高速度更高"
+      },
+      "startAccelMs2": {
+        "value": 0.917,
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second",
+        "raw": {
+          "value": 3.3,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.111,
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second",
+        "raw": {
+          "value": 4.0,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.389,
+        "level": "public",
+        "source": "ja-car-2000",
+        "hand": "second",
+        "raw": {
+          "value": 5.0,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "hibiya-13000": {
+      "line": "hibiya",
+      "remark": "另有东武的直通车",
+      "type": {
+        "value": "13000",
+        "level": "public",
+        "source": "ja-hibiya",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ja-car-13000",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "ja-car-13000",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140.94,
+        "level": "inferred",
+        "source": "ja-car-13000",
+        "note": "两节头车各 20.47 m、5 节中间车各 20 m 相加"
+      },
+      "widthM": {
+        "value": 2.78,
+        "level": "public",
+        "source": "ja-car-13000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.995,
+        "level": "public",
+        "source": "ja-car-13000",
+        "hand": "second",
+        "note": "带受电弓的车，弓收起来"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-car-13000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ja-hibiya",
+        "hand": "second",
+        "note": "全线最高速度，车的设计最高速度更高"
+      },
+      "startAccelMs2": {
+        "value": 0.917,
+        "level": "public",
+        "source": "ja-car-13000",
+        "hand": "second",
+        "raw": {
+          "value": 3.3,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.028,
+        "level": "public",
+        "source": "ja-car-13000",
+        "hand": "second",
+        "raw": {
+          "value": 3.7,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "ja-car-13000",
+        "hand": "second",
+        "raw": {
+          "value": 4.5,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "tozai-15000": {
+      "line": "tozai",
+      "remark": "另有 05 系、07 系和别家的直通车",
+      "type": {
+        "value": "15000",
+        "level": "public",
+        "source": "ja-tozai",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ja-car-15000",
+        "hand": "second",
+        "note": "感应电动机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "public",
+        "source": "ja-car-15000",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 201.04,
+        "level": "inferred",
+        "source": "ja-car-15000",
+        "note": "两节头车各 20.52 m、8 节中间车各 20 m 相加"
+      },
+      "widthM": {
+        "value": 2.85,
+        "level": "public",
+        "source": "ja-car-15000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 4.022,
+        "level": "public",
+        "source": "ja-car-15000",
+        "hand": "second",
+        "note": "空调顶面"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-car-15000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "ja-tozai",
+        "hand": "second",
+        "note": "全线最高速度，车的设计最高速度更高"
+      },
+      "startAccelMs2": {
+        "value": 0.917,
+        "level": "public",
+        "source": "ja-car-15000",
+        "hand": "second",
+        "raw": {
+          "value": 3.3,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.972,
+        "level": "public",
+        "source": "ja-car-15000",
+        "hand": "second",
+        "raw": {
+          "value": 3.5,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.389,
+        "level": "public",
+        "source": "ja-car-15000",
+        "hand": "second",
+        "raw": {
+          "value": 5.0,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "chiyoda-16000": {
+      "line": "chiyoda",
+      "remark": "绫濑到北绫濑的区间车是 3 节的 05 系",
+      "type": {
+        "value": "16000",
+        "level": "public",
+        "source": "ja-chiyoda",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ja-car-16000",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 10,
+        "level": "public",
+        "source": "ja-car-16000",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 200.94,
+        "level": "inferred",
+        "source": "ja-car-16000",
+        "note": "两节头车各 20.47 m、8 节中间车各 20 m 相加"
+      },
+      "widthM": {
+        "value": 2.848,
+        "level": "public",
+        "source": "ja-car-16000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 4.022,
+        "level": "public",
+        "source": "ja-car-16000",
+        "hand": "second",
+        "note": "空调顶面，4 次车以后"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-car-16000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ja-chiyoda",
+        "hand": "second",
+        "note": "全线最高速度，车的设计最高速度更高"
+      },
+      "startAccelMs2": {
+        "value": 0.917,
+        "level": "public",
+        "source": "ja-car-16000",
+        "hand": "second",
+        "raw": {
+          "value": 3.3,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.028,
+        "level": "public",
+        "source": "ja-car-16000",
+        "hand": "second",
+        "raw": {
+          "value": 3.7,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.306,
+        "level": "public",
+        "source": "ja-car-16000",
+        "hand": "second",
+        "raw": {
+          "value": 4.7,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "yurakucho-17000": {
+      "line": "yurakucho",
+      "remark": "另有 10000 系和别家的直通车",
+      "type": {
+        "value": "17000",
+        "level": "public",
+        "source": "ja-yurakucho",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 10,
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 200.94,
+        "level": "inferred",
+        "source": "ja-car-17000",
+        "note": "两节头车各 20.47 m、8 节中间车各 20 m 相加"
+      },
+      "widthM": {
+        "value": 2.848,
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 4.022,
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second",
+        "note": "空调顶面"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-car-17000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ja-yurakucho",
+        "hand": "second",
+        "note": "全线最高速度，车的设计最高速度更高"
+      },
+      "startAccelMs2": {
+        "value": 0.917,
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second",
+        "raw": {
+          "value": 3.3,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.972,
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second",
+        "raw": {
+          "value": 3.5,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second",
+        "raw": {
+          "value": 4.5,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "hanzomon-18000": {
+      "line": "hanzomon",
+      "remark": "另有 8000 系、08 系和别家的直通车",
+      "type": {
+        "value": "18000",
+        "level": "public",
+        "source": "ja-hanzomon",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ja-car-18000",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 10,
+        "level": "public",
+        "source": "ja-car-18000",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 200.0,
+        "level": "inferred",
+        "source": "ja-car-18000",
+        "note": "10 节各 20 m 相加。条目写的是车体长，头车 20.005 m、中间车 19.5 m；连车钩按同类车每节 20 m"
+      },
+      "widthM": {
+        "value": 2.78,
+        "level": "public",
+        "source": "ja-car-18000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 4.022,
+        "level": "public",
+        "source": "ja-car-18000",
+        "hand": "second",
+        "note": "空调顶面"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-car-18000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ja-hanzomon",
+        "hand": "second",
+        "note": "全线最高速度，车的设计最高速度更高"
+      },
+      "startAccelMs2": {
+        "value": 0.917,
+        "level": "public",
+        "source": "ja-car-18000",
+        "hand": "second",
+        "raw": {
+          "value": 3.3,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.972,
+        "level": "public",
+        "source": "ja-car-18000",
+        "hand": "second",
+        "raw": {
+          "value": 3.5,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "ja-car-18000",
+        "hand": "second",
+        "raw": {
+          "value": 4.5,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "namboku-9000": {
+      "line": "namboku",
+      "remark": "6 节、8 节都有，这里取 6 节的。另有别家的直通车",
+      "type": {
+        "value": "9000",
+        "level": "public",
+        "source": "ja-namboku",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ja-car-9000",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "ja-car-9000",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 121.32,
+        "level": "inferred",
+        "source": "ja-car-9000",
+        "note": "两节头车各 20.66 m、4 节中间车各 20 m 相加"
+      },
+      "widthM": {
+        "value": 2.78,
+        "level": "public",
+        "source": "ja-car-9000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 4.08,
+        "level": "public",
+        "source": "ja-car-9000",
+        "hand": "second",
+        "note": "2 次车以后"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-car-9000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ja-namboku",
+        "hand": "second",
+        "note": "全线最高速度，车的设计最高速度更高"
+      },
+      "startAccelMs2": {
+        "value": 0.917,
+        "level": "public",
+        "source": "ja-car-9000",
+        "hand": "second",
+        "raw": {
+          "value": 3.3,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.972,
+        "level": "public",
+        "source": "ja-car-9000",
+        "hand": "second",
+        "note": "原文写 3.5 km/h，少了“每秒”",
+        "raw": {
+          "value": 3.5,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写。取同时期东京多数车型的 4.5 km/h/s，合 1.25"
+      }
+    },
+    "fukutoshin-17000": {
+      "line": "fukutoshin",
+      "remark": "8 节、10 节都有，这里取 8 节的。另有 10000 系和别家的直通车",
+      "type": {
+        "value": "17000",
+        "level": "public",
+        "source": "ja-fukutoshin",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 160.94,
+        "level": "inferred",
+        "source": "ja-car-17000",
+        "note": "两节头车各 20.47 m、6 节中间车各 20 m 相加"
+      },
+      "widthM": {
+        "value": 2.848,
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 4.022,
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second",
+        "note": "空调顶面"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-car-17000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ja-fukutoshin",
+        "hand": "second",
+        "note": "全线最高速度，车的设计最高速度更高"
+      },
+      "startAccelMs2": {
+        "value": 0.917,
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second",
+        "raw": {
+          "value": 3.3,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.972,
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second",
+        "raw": {
+          "value": 3.5,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "ja-car-17000",
+        "hand": "second",
+        "raw": {
+          "value": 4.5,
+          "unit": "km/h/s"
+        }
+      }
+    },
+    "asakusa-5500": {
+      "line": "asakusa",
+      "remark": "另有别家的直通车",
+      "type": {
+        "value": "5500",
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "en-car-5500",
+        "hand": "second",
+        "note": "感应电动机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "lengthM": {
+        "value": 144.0,
+        "level": "inferred",
+        "source": "toei-spec",
+        "note": "8 节各 18 m 相加"
+      },
+      "widthM": {
+        "value": 2.76,
+        "level": "public",
+        "source": "en-car-5500",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 4.036,
+        "level": "public",
+        "source": "en-car-5500",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-car-5500",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "toei-run",
+        "hand": "first",
+        "note": "全线最高速度，车的设计最高速度更高"
+      },
+      "startAccelMs2": {
+        "value": 0.92,
+        "level": "public",
+        "source": "en-car-5500",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "en-car-5500",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "en-car-5500",
+        "hand": "second"
+      }
+    },
+    "shinjuku-10-300": {
+      "line": "shinjuku",
+      "remark": "另有京王的直通车",
+      "type": {
+        "value": "10-300",
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "ja-car-10-300",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 10,
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "lengthM": {
+        "value": 200.3,
+        "level": "inferred",
+        "source": "ja-car-10-300",
+        "note": "两节头车各 20.15 m、8 节中间车各 20 m 相加"
+      },
+      "widthM": {
+        "value": 2.79,
+        "level": "public",
+        "source": "ja-car-10-300",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 4.037,
+        "level": "public",
+        "source": "ja-car-10-300",
+        "hand": "second",
+        "note": "空调顶面，4036.5 mm"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-car-10-300",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 75,
+        "level": "public",
+        "source": "toei-run",
+        "hand": "first",
+        "note": "全线最高速度，车的设计最高速度更高"
+      },
+      "startAccelMs2": {
+        "value": 0.917,
+        "level": "public",
+        "source": "ja-car-10-300",
+        "hand": "second",
+        "raw": {
+          "value": 3.3,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.111,
+        "level": "public",
+        "source": "ja-car-10-300",
+        "hand": "second",
+        "raw": {
+          "value": 4.0,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写。取同时期东京多数车型的 4.5 km/h/s，合 1.25"
+      }
+    },
+    "oedo-12-600": {
+      "line": "oedo",
+      "remark": "另有 12-000 形",
+      "type": {
+        "value": "12-600",
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "motor": {
+        "value": "linear",
+        "level": "public",
+        "source": "ja-oedo",
+        "hand": "second",
+        "note": "直线电机，反应板铺在两条钢轨中间"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "toei-spec",
+        "hand": "first"
+      },
+      "lengthM": {
+        "value": 132.5,
+        "level": "inferred",
+        "source": "ja-car-12-600",
+        "note": "两节头车各 16.75 m、6 节中间车各 16.5 m 相加"
+      },
+      "widthM": {
+        "value": 2.49,
+        "level": "public",
+        "source": "ja-car-12-600",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.14,
+        "level": "public",
+        "source": "ja-car-12-600",
+        "hand": "second",
+        "note": "空调顶面"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-car-12-600",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "toei-run",
+        "hand": "first",
+        "note": "全线最高速度"
+      },
+      "startAccelMs2": {
+        "value": 0.833,
+        "level": "public",
+        "source": "ja-car-12-600",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "km/h/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 30,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线。直线电机小车起动加速度低、最高只有 70，取 30"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.972,
+        "level": "public",
+        "source": "ja-car-12-600",
+        "hand": "second",
+        "raw": {
+          "value": 3.5,
+          "unit": "km/h/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "ja-car-12-600",
+        "hand": "second",
+        "raw": {
+          "value": 4.5,
+          "unit": "km/h/s"
+        }
+      }
+    }
+  },
+  "routes": {
+    "mita-meguro-to-nishi-takashimadaira": "mita-6300",
+    "mita-nishi-takashimadaira-to-meguro": "mita-6300",
+    "ginza-shibuya-to-asakusa": "ginza-1000",
+    "ginza-asakusa-to-shibuya": "ginza-1000",
+    "marunouchi-ogikubo-to-ikebukuro": "marunouchi-2000",
+    "marunouchi-ikebukuro-to-ogikubo": "marunouchi-2000",
+    "marunouchi-branch-honancho-to-nakano-sakaue": "marunouchi-branch-2000",
+    "marunouchi-branch-nakano-sakaue-to-honancho": "marunouchi-branch-2000",
+    "hibiya-naka-meguro-to-kita-senju": "hibiya-13000",
+    "hibiya-kita-senju-to-naka-meguro": "hibiya-13000",
+    "tozai-nakano-to-nishi-funabashi": "tozai-15000",
+    "tozai-nishi-funabashi-to-nakano": "tozai-15000",
+    "chiyoda-yoyogi-uehara-to-kita-ayase": "chiyoda-16000",
+    "chiyoda-kita-ayase-to-yoyogi-uehara": "chiyoda-16000",
+    "yurakucho-wakoshi-to-shin-kiba": "yurakucho-17000",
+    "yurakucho-shin-kiba-to-wakoshi": "yurakucho-17000",
+    "hanzomon-shibuya-to-oshiage": "hanzomon-18000",
+    "hanzomon-oshiage-to-shibuya": "hanzomon-18000",
+    "namboku-meguro-to-akabane-iwabuchi": "namboku-9000",
+    "namboku-akabane-iwabuchi-to-meguro": "namboku-9000",
+    "fukutoshin-wakoshi-to-shibuya": "fukutoshin-17000",
+    "fukutoshin-shibuya-to-wakoshi": "fukutoshin-17000",
+    "asakusa-nishi-magome-to-oshiage": "asakusa-5500",
+    "asakusa-oshiage-to-nishi-magome": "asakusa-5500",
+    "shinjuku-shinjuku-to-motoyawata": "shinjuku-10-300",
+    "shinjuku-motoyawata-to-shinjuku": "shinjuku-10-300",
+    "oedo-tochomae-to-hikarigaoka": "oedo-12-600",
+    "oedo-hikarigaoka-to-tochomae": "oedo-12-600"
+  },
+  "services": {}
+}

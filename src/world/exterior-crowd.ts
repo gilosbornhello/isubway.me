@@ -63,12 +63,14 @@ function createPaint(uniforms: CityUniforms): ShaderMaterial {
       }`,
     // 露天按斜阳，站厅里按整片的灯，和旁边的站台一样
     fragmentShader: `
-      uniform vec3 sun; uniform vec3 horizon; uniform vec2 hazeM; uniform float inside;
+      uniform vec3 sun; uniform vec3 horizon; uniform vec2 hazeM; uniform float inside; uniform float night; uniform vec3 daylight; uniform float sunlight;
       varying vec3 vColor; varying vec3 vNormal; varying float vAwayM; varying float vUnder; varying vec3 vShine;
       void main() {
         vec3 n = normalize(vNormal);
         float t = clamp((vAwayM - hazeM.x) / (hazeM.y - hazeM.x), 0.0, 1.0);
-        vec3 open = mix(vColor * vShine * (0.74 + 0.34 * max(dot(n, sun), 0.0) + 0.1 * n.y), horizon, t * t * (3.0 - 2.0 * t));
+        // 夜里站棚下的人靠站台灯照着，棚外的只沾一点
+        vec3 lamps = vec3(0.92, 0.87, 0.74) * night * (vShine.r < 0.9 ? 1.0 : 0.4);
+        vec3 open = mix(vColor * vShine * ((0.74 + 0.34 * sunlight * max(dot(n, sun), 0.0) + 0.1 * n.y) * daylight + lamps), horizon, t * t * (3.0 - 2.0 * t));
         vec3 room = mix(vec3(0.05), vColor * vShine * (0.78 + 0.26 * n.y + 0.1 / (1.0 + vAwayM * vAwayM / 420.0)), exp(-vAwayM / 260.0));
         gl_FragColor = vec4(mix(open, room, vUnder * inside), 1.0);
       }`,

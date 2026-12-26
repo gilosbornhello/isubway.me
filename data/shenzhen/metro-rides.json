@@ -1,0 +1,381 @@
+{
+ "schema": "itrain.city-rides/1",
+ "version": "1.0.0",
+ "note": "首页上每条线一趟的示范短程，和练习用的几条线。选哪一段、标题怎么写是本项目定的，不是运营交路，也不是官方推荐。站名、方向、停站和里程取自 network.json，sights 由用例从资料核对。",
+ "sources": {
+  "network": {
+   "title": "本项目线网包：站序、方向、轨道、分层、换线点",
+   "publisher": "isubway.me",
+   "url": "data/shenzhen/network.json",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "由地图数据改编，见 network.json 的来源",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors",
+   "level": "public",
+   "reuse": "open"
+  }
+ },
+ "drills": [
+  "1",
+  "6",
+  "11",
+  "12",
+  "3"
+ ],
+ "rides": [
+  {
+   "id": "1",
+   "name": "1 号线",
+   "colour": "#1f8f7d",
+   "route": "1-luohu-to-airport-east",
+   "from": "1/gushu",
+   "to": "1/hourui",
+   "stations": [
+    "固戍",
+    "后瑞"
+   ],
+   "passes": [],
+   "km": 3.3,
+   "title": "从地下开上高架",
+   "sights": [
+    "climb"
+   ],
+   "source": "network",
+   "basis": "固戍在地下，后瑞在高架，中间出洞"
+  },
+  {
+   "id": "2",
+   "name": "2 号线",
+   "colour": "#c4553b",
+   "route": "2-chiwan-to-xichong",
+   "from": "2/houhai",
+   "to": "2/keyuan",
+   "stations": [
+    "后海",
+    "科苑"
+   ],
+   "passes": [],
+   "km": 1.4,
+   "title": "从三线换乘的后海开出",
+   "sights": [
+    "hub",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "后海能换 11、13 号线"
+  },
+  {
+   "id": "3",
+   "name": "3 号线",
+   "colour": "#3c6fb4",
+   "route": "3-futian-bonded-area-to-pingdi-liulian",
+   "from": "3/shuibei",
+   "to": "3/caopu",
+   "stations": [
+    "水贝",
+    "草埔"
+   ],
+   "passes": [],
+   "km": 1.5,
+   "title": "钻出地面，开上高架",
+   "sights": [
+    "climb"
+   ],
+   "source": "network",
+   "basis": "水贝在地下，草埔在高架，中间出洞"
+  },
+  {
+   "id": "4",
+   "name": "4 号线",
+   "colour": "#d08a1f",
+   "route": "4-futian-checkpoint-to-niuhu",
+   "from": "4/qinghu-north",
+   "to": "4/zhucun",
+   "stations": [
+    "清湖北",
+    "竹村"
+   ],
+   "passes": [],
+   "km": 1.8,
+   "title": "从高架开进地下",
+   "sights": [
+    "descend"
+   ],
+   "source": "network",
+   "basis": "清湖北在高架，竹村在地下，中间下坡进洞"
+  },
+  {
+   "id": "5",
+   "name": "5 号线",
+   "colour": "#7a9a35",
+   "route": "5-chiwan-to-grand-theater",
+   "from": "5/changlingbei",
+   "to": "5/shenzhen-north-railway-station",
+   "stations": [
+    "长岭陂",
+    "深圳北站"
+   ],
+   "passes": [],
+   "km": 2.5,
+   "title": "下高架，进深圳北站",
+   "sights": [
+    "descend"
+   ],
+   "source": "network",
+   "basis": "长岭陂在高架，5 号线的深圳北站在地下"
+  },
+  {
+   "id": "6",
+   "name": "6 号线",
+   "colour": "#9b4f86",
+   "route": "6-science-museum-to-songgang",
+   "from": "6/guangming-st",
+   "to": "6/science-park",
+   "stations": [
+    "光明大街",
+    "光明",
+    "科学公园"
+   ],
+   "passes": [],
+   "km": 2.7,
+   "title": "在高架上连开两站",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "这一段轨道全是高架"
+  },
+  {
+   "id": "6b",
+   "name": "6 号线支线",
+   "colour": "#b06a95",
+   "route": "6b-guangmingcheng-to-suat",
+   "from": "6b/biyan",
+   "to": "6b/guangming",
+   "stations": [
+    "碧眼",
+    "光明"
+   ],
+   "passes": [],
+   "km": 1.7,
+   "title": "从地下开上高架，到光明",
+   "sights": [
+    "climb"
+   ],
+   "source": "network",
+   "basis": "碧眼在地下，光明在高架"
+  },
+  {
+   "id": "7",
+   "name": "7 号线",
+   "colour": "#2f7fa3",
+   "route": "7-szu-lihu-campus-to-taian",
+   "from": "7/chegongmiao",
+   "to": "7/shangsha",
+   "stations": [
+    "车公庙",
+    "上沙"
+   ],
+   "passes": [],
+   "km": 1.5,
+   "title": "从四线换乘的车公庙开出",
+   "sights": [
+    "hub",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "车公庙能换 1、9、11 号线"
+  },
+  {
+   "id": "8",
+   "name": "8 号线",
+   "colour": "#a8433f",
+   "route": "8-shenwai-senior-campus-to-xichong",
+   "from": "8/shenwai-senior-campus",
+   "to": "8/yantian-road",
+   "stations": [
+    "深外高中",
+    "盐田路"
+   ],
+   "passes": [],
+   "km": 1.3,
+   "title": "从 8 号线头一站开出",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "这条交路从深外高中起"
+  },
+  {
+   "id": "9",
+   "name": "9 号线",
+   "colour": "#5f62b8",
+   "route": "9-qianwan-to-wenjin",
+   "from": "9/renmin-south",
+   "to": "9/wenjin",
+   "stations": [
+    "人民南",
+    "向西村",
+    "文锦"
+   ],
+   "passes": [],
+   "km": 1.6,
+   "title": "一路开到终点文锦",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "文锦是这个方向的终点"
+  },
+  {
+   "id": "10",
+   "name": "10 号线",
+   "colour": "#4f9a52",
+   "route": "10-shuangyong-street-to-futian-checkpoint",
+   "from": "10/fumin",
+   "to": "10/futian-checkpoint",
+   "stations": [
+    "福民",
+    "福田口岸"
+   ],
+   "passes": [],
+   "km": 1.2,
+   "title": "开到口岸边的终点",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "福田口岸是这个方向的终点"
+  },
+  {
+   "id": "11",
+   "name": "11 号线",
+   "colour": "#b8622a",
+   "route": "11-hongling-south-to-bitou",
+   "from": "11/fuyong",
+   "to": "11/qiaotou",
+   "stations": [
+    "福永",
+    "桥头"
+   ],
+   "passes": [],
+   "km": 1.8,
+   "title": "出洞，开上高架",
+   "sights": [
+    "climb"
+   ],
+   "source": "network",
+   "basis": "福永在地下，桥头在高架，中间出洞"
+  },
+  {
+   "id": "12",
+   "name": "12 号线",
+   "colour": "#3a5f78",
+   "route": "12-zuopaotai-east-to-songgang",
+   "from": "12/sea-world",
+   "to": "12/huaguoshan",
+   "stations": [
+    "海上世界",
+    "花果山"
+   ],
+   "passes": [],
+   "km": 1.2,
+   "title": "平时没有司机，这趟你来开",
+   "sights": [
+    "driverless",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "12 号线公开资料写全自动运行"
+  },
+  {
+   "id": "13",
+   "name": "13 号线",
+   "colour": "#c2587c",
+   "route": "13-shenzhen-bay-checkpoint-to-lisonglang",
+   "from": "13/shenzhen-bay-checkpoint",
+   "to": "13/talent-park",
+   "stations": [
+    "深圳湾口岸",
+    "人才公园"
+   ],
+   "passes": [],
+   "km": 1.3,
+   "title": "从深圳湾口岸开出",
+   "sights": [
+    "origin",
+    "driverless"
+   ],
+   "source": "network",
+   "basis": "深圳湾口岸是起点；公开资料写全自动运行"
+  },
+  {
+   "id": "14",
+   "name": "14 号线",
+   "colour": "#6f7d2c",
+   "route": "14-gangxia-north-to-shatian",
+   "from": "14/gangxia-north",
+   "to": "14/huangmugang",
+   "stations": [
+    "岗厦北",
+    "黄木岗"
+   ],
+   "passes": [],
+   "km": 3,
+   "title": "从四线换乘的岗厦北开出",
+   "sights": [
+    "hub",
+    "origin",
+    "driverless"
+   ],
+   "source": "network",
+   "basis": "岗厦北能换 2、10、11 号线，也是 14 号线起点"
+  },
+  {
+   "id": "16",
+   "name": "16 号线",
+   "colour": "#2a9a9c",
+   "route": "16-yuanshan-xikeng-to-tianxin",
+   "from": "16/technology-university",
+   "to": "16/tianxin",
+   "stations": [
+    "技术大学",
+    "田心"
+   ],
+   "passes": [],
+   "km": 1.7,
+   "title": "开到终点田心",
+   "sights": [
+    "terminus",
+    "driverless"
+   ],
+   "source": "network",
+   "basis": "田心是这个方向的终点；公开资料写全自动运行"
+  },
+  {
+   "id": "20",
+   "name": "20 号线",
+   "colour": "#2c8a6e",
+   "route": "20-convention-and-exhibition-city-to-airport-north",
+   "from": "20/convention-and-exhibition-city",
+   "to": "20/shenzhen-world",
+   "stations": [
+    "会展城",
+    "国展北",
+    "国展"
+   ],
+   "passes": [],
+   "km": 2.4,
+   "title": "从会展城连开两站",
+   "sights": [
+    "origin",
+    "driverless"
+   ],
+   "source": "network",
+   "basis": "会展城是起点；公开资料写全自动运行"
+  }
+ ]
+}

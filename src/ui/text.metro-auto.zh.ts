@@ -6,6 +6,8 @@ const spanOf = (seconds: number): string => { const whole = Math.max(1, Math.rou
 
 export const autoText = {
   title: '平时怎么开', mode: '你来怎么开', manual: '手动驾驶', usual: '照平时的方式开',
+  /** 平时就是司机自己开的线，自动开不是平时的样子 */
+  standIn: '请系统代开',
   manualNote: '手柄、开关门都由你来。默认就是这样。',
   trains: '开哪种车', basis: '开法和驾驶室依据',
   cab: (cab: string, front: string) => `驾驶室：${cab}。车头：${front}`,

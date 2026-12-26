@@ -1,0 +1,1400 @@
+{
+ "schema": "itrain.sources/1",
+ "attribution": "© OpenStreetMap contributors",
+ "license": "Open Data Commons Open Database License (ODbL 1.0)",
+ "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+ "copyrightUrl": "https://www.openstreetmap.org/copyright",
+ "cutoff": "资料截至 2026 年 12 月 25 日。只做东京地下铁和都营自己的线，每条线开到自己的端点站为止；和东急、东武、西武、小田急、京王、京急、京成、JR 等线直通的车没有做，快速、急行这类越站的车也没有做。东京的地标还没有资料，画面里没有画",
+ "credits": [
+  {
+   "what": "沿线的楼、路、用地、水面和街具",
+   "name": "OpenStreetMap",
+   "author": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "Open Data Commons Open Database License (ODbL 1.0)",
+   "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "changes": "只取沿线，化简过，补了推定的宽度、高度和用途"
+  },
+  {
+   "what": "部分楼房外框",
+   "name": "A First High-quality Vector Data of Buildings in East Asian Countries Based on a Comprehensive Large-scale Mapping Framework",
+   "url": "https://doi.org/10.5281/zenodo.8174931",
+   "author": "Qian Shi 等",
+   "via": "Overture Maps Foundation",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "changes": "只取沿线，化简过，去掉了压着路和轨道的"
+  },
+  {
+   "what": "部分楼房外框",
+   "name": "Microsoft Global ML Building Footprints",
+   "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+   "author": "Microsoft",
+   "via": "Overture Maps Foundation",
+   "license": "ODbL 1.0",
+   "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "changes": "只取沿线，化简过，去掉了压着路和轨道的"
+  },
+  {
+   "what": "部分农田、树林和草地",
+   "name": "ESA WorldCover 2020 地表分类",
+   "url": "https://esa-worldcover.org/",
+   "author": "© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
+   "via": "Overture Maps Foundation",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "changes": "只取没人画用地的地方，化简过，去掉了碎块"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Geofabrik 关东分区包 261224",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "note": "志愿者绘制的地图；位置、外框、水面，和一部分楼高、层数",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "東京スカイツリー",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9D%B1%E4%BA%AC%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%84%E3%83%AA%E3%83%BC&oldid=112194207",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "東京タワー",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC&oldid=112282715",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "東京ドーム",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9D%B1%E4%BA%AC%E3%83%89%E3%83%BC%E3%83%A0&oldid=111958968",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-11-29",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "両国国技館",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E4%B8%A1%E5%9B%BD%E5%9B%BD%E6%8A%80%E9%A4%A8&oldid=112189260",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-17",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "東京都庁舎",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%BA%81%E8%88%8E&oldid=111681017",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-11-07",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "NTT Docomo Yoyogi Building",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?title=NTT_Docomo_Yoyogi_Building&oldid=1374061639",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-09-09",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "Mode Gakuen Cocoon Tower",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?title=Mode_Gakuen_Cocoon_Tower&oldid=1367457719",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-08-03",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "渋谷スクランブルスクエア",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%96%E3%83%AB%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2&oldid=111681040",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-11-07",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "国立代々木競技場",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E5%9B%BD%E7%AB%8B%E4%BB%A3%E3%80%85%E6%9C%A8%E7%AB%B6%E6%8A%80%E5%A0%B4&oldid=112222938",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-20",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "麻布台ヒルズ森JPタワー",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E9%BA%BB%E5%B8%83%E5%8F%B0%E3%83%92%E3%83%AB%E3%82%BA%E6%A3%AEJP%E3%82%BF%E3%83%AF%E3%83%BC&oldid=111803412",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-11-17",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "東京駅",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9D%B1%E4%BA%AC%E9%A7%85&oldid=112249138",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-22",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "東京国際展示場",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9D%B1%E4%BA%AC%E5%9B%BD%E9%9A%9B%E5%B1%95%E7%A4%BA%E5%A0%B4&oldid=112144850",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-14",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "東京ゲートブリッジ",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9D%B1%E4%BA%AC%E3%82%B2%E3%83%BC%E3%83%88%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8&oldid=111907491",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-11-26",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "レインボーブリッジ",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%AC%E3%82%A4%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8&oldid=112235555",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-12-21",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "清砂大橋",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E6%B8%85%E7%A0%82%E5%A4%A7%E6%A9%8B&oldid=108744231",
+   "note": "编者汇编，不是业主或设计单位确认；只取高度、层数、年份和外形要点",
+   "checked": "2026-12-25",
+   "published": "2026-03-13",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "Tokyo Big Sight",
+   "publisher": "公益財団法人東京観光財団（GO TOKYO）",
+   "url": "https://www.gotokyo.org/en/spot/630/index.html",
+   "note": "介绍文字，只取会议楼高 58 m 和倒金字塔形",
+   "checked": "2026-12-25",
+   "published": "页面没有写日期",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "东京都 2025-06-11 发布的附件，介绍葛西临海公园",
+   "publisher": "东京都",
+   "url": "https://www.metro.tokyo.lg.jp/documents/d/tosei/20250611_05_01",
+   "note": "只取摩天轮高 117 m",
+   "checked": "2026-12-25",
+   "published": "2025-06-11",
+   "used": [
+    "地标和山"
+   ]
+  },
+  {
+   "title": "東京の道路緑化状況 表 3-(1) 区部",
+   "publisher": "東京都建設局",
+   "url": "https://www.kensetsu.metro.tokyo.lg.jp/documents/d/kensetsu/000069791",
+   "note": "区部株数：イチョウ 37446、ハナミズキ 26518、サクラ類 26378、プラタナス 19643、トウカエデ 14716、クスノキ 13156、ケヤキ 12867、マテバシイ 11130、ヤマモモ 10426、ツバキ 7052、サルスベリ 6320、モミジバフウ 5897、コブシ 5893、エンジュ 5278、ユリノキ 4993、シラカシ 4483、ウバメガシ 3977、アキニレ 3637、フウ 2409；总数 626465 里有 390766 归在其他",
+   "checked": "2026-12-25",
+   "published": "2023-04-01",
+   "used": [
+    "树和作物"
+   ]
+  },
+  {
+   "title": "東京都農作物生産状況調査結果報告書（令和6年産）",
+   "publisher": "東京都産業労働局",
+   "url": "https://assets.tokyogrown.jp/library/img/agriculture_report_2024.pdf",
+   "note": "全都种植面积 5833.2 公顷：蔬菜 3557.1、果树 949.7、工艺作物 419.5、花 340.4、苗木 287.9、稻麦 122.3、饲料 58.9（水稻和小麦不在调查里）",
+   "checked": "2026-12-25",
+   "published": "2026-03",
+   "used": [
+    "树和作物"
+   ]
+  },
+  {
+   "title": "東京都の農林水産業の概要（令和６年版）",
+   "publisher": "農林水産省",
+   "url": "https://www.maff.go.jp/j/kanbo/tiho/todouhuken_gaiyou2024-13.pdf",
+   "note": "耕地 6190 公顷，其中水田 210、旱地 5980",
+   "checked": "2026-12-25",
+   "published": "2024",
+   "used": [
+    "树和作物"
+   ]
+  },
+  {
+   "title": "本项目按常见样子的推定",
+   "publisher": "isubway.me",
+   "url": "data/README.md",
+   "note": "高矮、冠幅、树干、颜色和没有查到比例的配比。只有夏天的颜色，全年按夏天画",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "树和作物"
+   ]
+  },
+  {
+   "title": "本项目推定",
+   "publisher": "isubway.me",
+   "url": "docs/07-城市包格式.md",
+   "note": "没有查到资料、为了能玩而定，可以整项替换",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "开门侧",
+    "声音",
+    "车站造型",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "都営地下鉄三田線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111808866",
+   "note": "该版本的线路信息框、历史、车站和开通经过。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "站台形式",
+    "全网限速",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "交通局の概要 都営地下鉄：営業線の概要（車両・規格）",
+   "publisher": "東京都交通局／東京都オープンデータカタログ",
+   "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/about/about_subway_gaiyou_02.csv",
+   "note": "车长、编成、轨距、电气方式和保安装置",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "交通局の概要 都営地下鉄：営業線の概要（運転）",
+   "publisher": "東京都交通局／東京都オープンデータカタログ",
+   "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/about/about_subway_gaiyou_03.csv",
+   "note": "最高速度和直通的对方",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "東京メトロ銀座線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112277681",
+   "note": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "站台形式",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "東京メトロ丸ノ内線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112277993",
+   "note": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "站台形式",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "東京メトロ日比谷線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112179190",
+   "note": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "站台形式",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "東京メトロ東西線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112219687",
+   "note": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "站台形式",
+    "全网限速",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "東京メトロ千代田線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112224456",
+   "note": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "站台形式",
+    "全网限速",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "東京メトロ有楽町線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112172237",
+   "note": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "站台形式",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "東京メトロ半蔵門線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111703701",
+   "note": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "站台形式",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "東京メトロ南北線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111866216",
+   "note": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "站台形式",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "東京メトロ副都心線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111784628",
+   "note": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "站台形式",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "都営地下鉄浅草線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111958416",
+   "note": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "站台形式",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "都営地下鉄新宿線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111894151",
+   "note": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "站台形式",
+    "全网限速",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "都営地下鉄大江戸線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112096809",
+   "note": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "各线驾驶室和开法",
+    "全网车辆",
+    "站台形式",
+    "供电方式",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "東京メトロ・都営地下鉄 ドア方向",
+   "publisher": "个人网站（php programing）",
+   "url": "https://plml0923.cloudfree.jp/r01tk0620/door.php",
+   "note": "逐站写两个方向开哪侧。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "OpenStreetMap 站台位置，按有方向的线路量出在车的哪一侧",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "note": "地图没有写左右，是本项目量的。底图画错，量出来也会错",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "维基百科日文 葛西駅",
+   "publisher": "维基百科",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E8%91%9B%E8%A5%BF%E9%A7%85&oldid=111504352",
+   "note": "中间两股是通过线，两座站台在外侧的待避线旁",
+   "checked": "2026-12-25",
+   "published": "2026-10-24",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "维基百科日文 原木中山駅",
+   "publisher": "维基百科",
+   "url": "https://ja.wikipedia.org/w/index.php?title=%E5%8E%9F%E6%9C%A8%E4%B8%AD%E5%B1%B1%E9%A7%85&oldid=112103598",
+   "note": "中间两股是通过线，两座站台在外侧的待避线旁",
+   "checked": "2026-12-25",
+   "published": "2026-12-11",
+   "used": [
+    "开门侧"
+   ]
+  },
+  {
+   "title": "本项目推定",
+   "publisher": "isubway.me",
+   "url": "data/tokyo/README.md",
+   "note": "没有查到资料、为了能玩而定，可以整项替换",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "東京都交通局6300形電車",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=109323191",
+   "note": "6300 形的尺寸、加减速度和电机。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-04-29",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Toei 6300 series",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1384661210",
+   "note": "每侧车门数。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Toei 10-300 series",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1384661004",
+   "note": "每侧车门数。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-11-09",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Tokyo Metro 1000 series",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392298102",
+   "note": "每侧车门数。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Toei 12-600 series",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1384661074",
+   "note": "每侧车门数。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-11-09",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Tokyo Metro 13000 series",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392298297",
+   "note": "每侧车门数。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Tokyo Metro 15000 series",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392298660",
+   "note": "每侧车门数。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Tokyo Metro 16000 series",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392297880",
+   "note": "每侧车门数。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Tokyo Metro 17000 series",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392298799",
+   "note": "每侧车门数。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Tokyo Metro 18000 series",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392298200",
+   "note": "每侧车门数。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Tokyo Metro 2000 series",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392298434",
+   "note": "每侧车门数。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Toei 5500 series",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1384661168",
+   "note": "车宽、车高、车门数、起动加速度、减速度和电机。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-11-09",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "Tokyo Metro 9000 series",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392298550",
+   "note": "每侧车门数。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-18",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "東京都交通局10-300形電車",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111980223",
+   "note": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-01",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "東京メトロ1000系電車",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111980499",
+   "note": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-01",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "東京都交通局12-600形電車",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111980234",
+   "note": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-01",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "東京メトロ13000系電車",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111980543",
+   "note": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-01",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "東京メトロ15000系電車",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112045782",
+   "note": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-06",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "東京メトロ16000系電車",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111980556",
+   "note": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-01",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "東京メトロ17000系電車",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111525804",
+   "note": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-10-26",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "東京メトロ18000系電車",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=109928037",
+   "note": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-06-14",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "東京メトロ2000系電車",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111980486",
+   "note": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-12-01",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "営団9000系電車",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=110678155",
+   "note": "车的尺寸、起动加速度和减速度。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "2026-08-17",
+   "used": [
+    "全网车辆"
+   ]
+  },
+  {
+   "title": "鉄道に関する技術上の基準を定める省令等の解釈基準",
+   "publisher": "国土交通省",
+   "url": "https://www.mlit.go.jp/common/001968198.pdf",
+   "note": "全国通用的技术标准。曲线超高 C = G·V²/127R，G 是轨距。不是这条线实际设了多少超高",
+   "checked": "2026-12-25",
+   "published": "2026-03-31",
+   "used": [
+    "全网限速",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "カント (路線)",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=102172793",
+   "note": "日本铁路常用的超高和欠超高上限。写的是 JR 在来线，不是都营。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "used": [
+    "全网限速",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "本城基本事实：推定的上限",
+   "publisher": "本项目",
+   "url": "data/tokyo/pack.json",
+   "note": "由公开的说法推出的上限，理由写在 caps 里",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "全网限速"
+   ]
+  },
+  {
+   "title": "OpenStreetMap 轨道上的限速标签",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "note": "银座线、千代田线、东西线有几段轨道写的限速比原来开得低",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "全网限速",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "本城线网包：轨道走向",
+   "publisher": "OpenStreetMap contributors, ODbL 1.0",
+   "url": "data/tokyo/network.json",
+   "note": "地图折线，半径只能估计",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "全网限速"
+   ]
+  },
+  {
+   "title": "本城车辆配置：代表列车的车速上限",
+   "publisher": "isubway.me",
+   "url": "data/tokyo/metro-fleets.json",
+   "note": "全线最高速度，不是区间限速",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "全网限速"
+   ]
+  },
+  {
+   "title": "本项目线网包：站序、方向、轨道、分层、换线点",
+   "publisher": "isubway.me",
+   "url": "data/tokyo/network.json",
+   "note": "由地图数据改编，见 network.json 的来源",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "首页短程"
+   ]
+  },
+  {
+   "title": "都営地下鉄 GTFS（Toei-Train-GTFS）",
+   "publisher": "東京都交通局・公共交通オープンデータ協議会",
+   "url": "https://api-public.odpt.org/api/v4/files/Toei/data/Toei-Train-GTFS.zip",
+   "note": "工作日每趟车在每座站的到发时刻，只取算出来的间隔和首末班车",
+   "checked": "2026-12-25",
+   "published": "20261208 版，2026-11-21 至 2027-12-31 有效",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "令和 7（2025）年度 都市鉄道の混雑率，資料 3-2 地下鉄・公営",
+   "publisher": "国土交通省",
+   "url": "https://www.mlit.go.jp/report/press/content/002015142.pdf",
+   "note": "各线最挤一段、最挤一小时的编组和列车数",
+   "checked": "2026-12-25",
+   "published": "2025 年度",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "東京メトロ、銀座線・丸ノ内線を大増発 計 212 本",
+   "publisher": "Impress Watch",
+   "url": "https://www.watch.impress.co.jp/docs/news/2131246.html",
+   "note": "2026-09-19 改点后银座线、丸之内线的列车数和间隔",
+   "checked": "2026-12-25",
+   "published": "2026-08-06",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "東京メトロ，3 月 13 日に日比谷線，東西線，千代田線，有楽町線，副都心線でダイヤ改正を実施",
+   "publisher": "鉄道ファン",
+   "url": "https://railf.jp/news/2026/12/11/192000.html",
+   "note": "东西线 18 点门前仲町往西船桥的列车数，现在 20 列。由搜索服务转述",
+   "checked": "2026-12-25",
+   "published": "2026-12-11",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "東京メトロ丸ノ内線（第 112277993 版）",
+   "publisher": "日文维基百科",
+   "url": "https://ja.wikipedia.org/wiki/東京メトロ丸ノ内線",
+   "note": "平日各时段的间隔、白天的运行图样",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "東京メトロ日比谷線（第 112284044 版）",
+   "publisher": "日文维基百科",
+   "url": "https://ja.wikipedia.org/wiki/東京メトロ日比谷線",
+   "note": "平日各时段的间隔、白天的运行图样",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "東京メトロ東西線（第 112219687 版）",
+   "publisher": "日文维基百科",
+   "url": "https://ja.wikipedia.org/wiki/東京メトロ東西線",
+   "note": "平日各时段的间隔、白天的运行图样",
+   "checked": "2026-12-25",
+   "published": "2026-12-20",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "東京メトロ千代田線（第 112224456 版）",
+   "publisher": "日文维基百科",
+   "url": "https://ja.wikipedia.org/wiki/東京メトロ千代田線",
+   "note": "平日各时段的间隔、白天的运行图样",
+   "checked": "2026-12-25",
+   "published": "2026-12-20",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "東京メトロ有楽町線（第 112172237 版）",
+   "publisher": "日文维基百科",
+   "url": "https://ja.wikipedia.org/wiki/東京メトロ有楽町線",
+   "note": "平日各时段的间隔、白天的运行图样",
+   "checked": "2026-12-25",
+   "published": "2026-12-16",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "東京メトロ半蔵門線（第 111703701 版）",
+   "publisher": "日文维基百科",
+   "url": "https://ja.wikipedia.org/wiki/東京メトロ半蔵門線",
+   "note": "平日各时段的间隔、白天的运行图样",
+   "checked": "2026-12-25",
+   "published": "2026-11-09",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "東京メトロ南北線（第 111866216 版）",
+   "publisher": "日文维基百科",
+   "url": "https://ja.wikipedia.org/wiki/東京メトロ南北線",
+   "note": "平日各时段的间隔、白天的运行图样",
+   "checked": "2026-12-25",
+   "published": "2026-11-22",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "東京メトロ副都心線（第 111784628 版）",
+   "publisher": "日文维基百科",
+   "url": "https://ja.wikipedia.org/wiki/東京メトロ副都心線",
+   "note": "平日各时段的间隔、白天的运行图样",
+   "checked": "2026-12-25",
+   "published": "2026-11-15",
+   "used": [
+    "行车间隔"
+   ]
+  },
+  {
+   "title": "Geofabrik 关东分区包 261224",
+   "url": "https://download.geofabrik.de/asia/japan/kanto/kanto-261224.osm.pbf",
+   "checked": "2026-12-25",
+   "note": "数据截至 2026-12-24T21:21:14Z，不代表实时；SHA-256 266c9b90a0705540d8336baecfc264edccfcca360fbc15abe0b159697e8b3442",
+   "used": [
+    "全网线路",
+    "城市资料"
+   ]
+  },
+  {
+   "title": "本项目推定与说明",
+   "url": "docs/07-城市包格式.md",
+   "note": "理由见该文件和各项说明",
+   "checked": "2026-12-25",
+   "used": [
+    "全网线路"
+   ]
+  },
+  {
+   "title": "本城线网包：站序、分层、位置",
+   "url": "data/tokyo/network.json",
+   "checked": "2026-12-25",
+   "used": [
+    "沿线街景"
+   ]
+  },
+  {
+   "title": "本项目的示意约定，和上海同一套",
+   "url": "data/shanghai/street-scenes.md",
+   "checked": "2026-12-25",
+   "used": [
+    "沿线街景"
+   ]
+  },
+  {
+   "title": "维基百科日文 横断歩道（引标识令 2024 年 7 月 26 日的修改）",
+   "url": "https://ja.wikipedia.org/wiki/横断歩道",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "建设省通达 区画線（1974-12-26），国土交通省网站",
+   "url": "https://www.mlit.go.jp/road/sign/kijyun/pdf/19741226kukakusenn.pdf",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "维基百科日文 日本の交通信号機",
+   "url": "https://ja.wikipedia.org/wiki/日本の交通信号機",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "维基百科日文 視覚障害者誘導用ブロック（引 JIS T 9251）",
+   "url": "https://ja.wikipedia.org/wiki/視覚障害者誘導用ブロック",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "维基百科日文 電柱",
+   "url": "https://ja.wikipedia.org/wiki/電柱",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "东京都建设局 无电线杆化计划（2026-06）",
+   "url": "https://www.kensetsu.metro.tokyo.lg.jp/documents/d/kensetsu/2026-06-29-151643-880",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "东京都建设局 通称道路名",
+   "url": "https://www.kensetsu.metro.tokyo.lg.jp/content/000006201.pdf",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "东京出租车协会 Tokyo Taxi 白书 2026",
+   "url": "https://taxi-tokyo.or.jp/assets/pdf/datalibrary/hakusyo2026all.pdf",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "东京地下铁 东西线宣传册 2015",
+   "url": "https://www.tokyometro.jp/safety/customer/service/pdf/tozai_line_panph_2015.pdf",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "本项目的东京沿线街道：楼按用途和高度的分布",
+   "url": "data/tokyo/streets",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "本项目的推定：没有查到逐项的统计，按常见的样子取整，只求看着像",
+   "url": "data/tokyo/street-style.json",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "维基百科日文 荒川中川橋梁（引《鐵骨橋梁年鑑》昭和 44 年度版和土木学会论文）",
+   "url": "https://ja.wikipedia.org/wiki/荒川中川橋梁_(東京メトロ東西線)",
+   "checked": "2026-12-26",
+   "used": [
+    "街道样子"
+   ]
+  },
+  {
+   "title": "本项目推定",
+   "publisher": "本项目",
+   "url": "tools/city-rise.ts",
+   "note": "由 metro-fleets.json 的车长、network.json 的轨道和 streets/ 的道路算出",
+   "checked": "2026-12-25",
+   "published": "2026-12-25",
+   "used": [
+    "轨道高低"
+   ]
+  },
+  {
+   "title": "OpenStreetMap 关东提取包",
+   "publisher": "Geofabrik GmbH",
+   "url": "https://download.geofabrik.de/asia/japan/kanto/kanto-261224.osm.pbf",
+   "note": "沿线的楼、路、用地、水面、街具，以及旁边 JR 和私铁的股道、道岔、站台，都从这里来。内容截至 2026-12-24",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "沿线街道"
+   ]
+  },
+  {
+   "title": "A First High-quality Vector Data of Buildings in East Asian Countries Based on a Comprehensive Large-scale Mapping Framework",
+   "publisher": "Qian Shi 等，Zenodo；经 Overture Maps Foundation 2026-12-16.0 版取得",
+   "url": "https://doi.org/10.5281/zenodo.8174931",
+   "note": "CC BY 4.0。机器从影像上认出来的楼房外框，只补 OpenStreetMap 没画楼的地方；本项目化简过，并去掉了压着路和轨道的，等级一律是推定。和微软那份分开存、分开署名",
+   "checked": "2026-12-25",
+   "published": "2026-12-16",
+   "used": [
+    "沿线街道"
+   ]
+  },
+  {
+   "title": "Microsoft Global ML Building Footprints",
+   "publisher": "Microsoft；经 Overture Maps Foundation 2026-12-16.0 版取得",
+   "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+   "note": "ODbL 1.0。机器从影像上认出来的楼房外框，只补前面两家都没有楼的地方；本项目化简过，并去掉了压着路和轨道的，等级一律是推定",
+   "checked": "2026-12-25",
+   "published": "2026-12-16",
+   "used": [
+    "沿线街道"
+   ]
+  },
+  {
+   "title": "ESA WorldCover 2020 地表分类",
+   "publisher": "ESA WorldCover consortium；经 Overture Maps Foundation 2026-12-16.0 版取得",
+   "url": "https://esa-worldcover.org/",
+   "note": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林和草地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。是 2020 年的样子",
+   "checked": "2026-12-25",
+   "published": "2020-12-31",
+   "used": [
+    "沿线街道"
+   ]
+  },
+  {
+   "title": "交通局の概要 都営地下鉄：営業線の概要（線区）",
+   "publisher": "東京都交通局／東京都オープンデータカタログ",
+   "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/about/about_subway_gaiyou_01.csv",
+   "note": "都营四条线的区间、营业里程和站数",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "都営地下鉄キロ程表",
+   "publisher": "東京都交通局／東京都オープンデータカタログ",
+   "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/080_002b.csv",
+   "note": "都营四条线的逐段站间里程",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "都营地铁各站页面（官方简体中文）",
+   "publisher": "東京都交通局",
+   "url": "https://www.kotsu.metro.tokyo.jp/ch_k/services/subway.html",
+   "note": "只取站名。站页挡自动读取，没有打开，站名是从搜索引擎列出的页面标题和邻站栏看到的",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "日文维基百科：东京各地铁站条目，一站一页",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/wiki/Category:%E6%9D%B1%E4%BA%AC%E5%9C%B0%E4%B8%8B%E9%89%84%E3%81%AE%E9%89%84%E9%81%93%E9%A7%85",
+   "note": "车站条目里写的读音、站台和各线开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+   "checked": "2026-12-25",
+   "published": "每条的 page 里有修订号",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "OpenStreetMap 轨道和线路关系的标签",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright",
+   "note": "线路关系和它们的总关系里写的线号、颜色、起讫",
+   "checked": "2026-12-25",
+   "published": "2026-12-24",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "都営地下鉄 開通年月日（浅草線、新宿線、大江戸線）",
+   "publisher": "東京都交通局／東京都オープンデータカタログ",
+   "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/about/about_subway_asakusa.csv",
+   "note": "各区间开通的日期，一条线一份表",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "淺草線",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=95647075",
+   "note": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "千代田線",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=94256898",
+   "note": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "副都心線",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=93560327",
+   "note": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "銀座線",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=94736000",
+   "note": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "半藏門線",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=94263188",
+   "note": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "日比谷線",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=93559771",
+   "note": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "丸之內線",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=93558889",
+   "note": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "南北線 (東京地下鐵)",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=93739114",
+   "note": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "大江戶線",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=96158242",
+   "note": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "新宿線 (都營地下鐵)",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=95928455",
+   "note": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "東西線 (東京地下鐵)",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=94167132",
+   "note": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  },
+  {
+   "title": "有樂町線",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=95913700",
+   "note": "车站一览里的中文名和英文名，中文按简体写。不是运营方公布的中文名",
+   "checked": "2026-12-25",
+   "used": [
+    "城市资料"
+   ]
+  }
+ ]
+}

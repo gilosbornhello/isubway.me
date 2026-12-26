@@ -9,6 +9,7 @@ import type { AddStop, Corrections, NotServed } from '../../tools/shanghai-corre
 import { buildNetwork } from '../../tools/shanghai-network.ts'
 import { readCorrections } from '../../tools/shanghai-packs.ts'
 import { decodeGeo, type SourceFile } from '../../tools/shanghai-source.ts'
+import { MOVED, rawAt } from './shanghai-berths.shared.ts'
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), 'utf8'))
 const net: ShanghaiNetwork = read('shanghai/network.json')
@@ -117,9 +118,21 @@ test('14 号线：两个方向各 30 站，龙居路只作过站，不能停也�
 })
 
 test('纠错只动停靠：全部轨道、总长和其余线路与原图逐项相同', () => {
-  assert.deepEqual(net.tracks, untouched.tracks)
+  // 换股道的轨道只接在后面，原来的一段不动
+  assert.deepEqual(net.tracks.slice(0, untouched.tracks.length), untouched.tracks)
+  assert.deepEqual([...new Set(net.berths?.map(({ route }) => route))].sort(), Object.keys(MOVED).sort())
   for (const route of net.routes) {
     const before = byRelation(untouched, route.relation)
+    const moved = MOVED[route.id]
+    if (moved) {
+      // 没换的轨道编号、次序照旧，总长只差写死的那一点，没换股道的站跟着平移
+      assert.deepEqual([route.id, route.loop, route.tracks.filter((i) => i < untouched.tracks.length)], [before.id, before.loop, before.tracks.filter((i) => !moved.goneTracks.includes(i))])
+      assert.ok(Math.abs(route.lengthM - before.lengthM - moved.longerM) < 0.005, `${route.id} ${route.lengthM - before.lengthM}`)
+      assert.deepEqual(route.stops.map(({ station }) => station), before.stops.map(({ station }) => station))
+      assert.deepEqual(route.stops.filter(({ node }) => node === null).map(({ station }) => station), moved.swaps.map(({ station }) => station))
+      route.stops.forEach(({ node, m }, i) => { const was = before.stops[i] ?? assert.fail(); if (node !== null) { assert.equal(node, was.node); assert.ok(Math.abs((rawAt(route.id, m) ?? assert.fail()) - was.m) < 0.015, `${route.id} ${node}`) } })
+      continue
+    }
     assert.deepEqual([route.id, route.tracks, route.lengthM, route.loop], [before.id, before.tracks, before.lengthM, before.loop])
     if (![...LINE9, ...LINE14].includes(route.relation)) assert.deepEqual(route, before)
     // 去掉补的、放回过站的，就是原图那一串

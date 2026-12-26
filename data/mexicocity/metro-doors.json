@@ -1,0 +1,783 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "stations": {
+      "title": "Category:Mexico City Metro stations",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Category:Mexico_City_Metro_stations",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里写的站台形式和启用日期。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "l1": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l1-pantitl-n-to-observatorio",
+          "l1-observatorio-to-pantitl-n"
+        ],
+        "stations": [
+          "l1/pantitl-n",
+          "l1/cuauht-moc",
+          "l1/juanacatl-n"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l1-pantitl-n-to-observatorio",
+          "l1-observatorio-to-pantitl-n"
+        ],
+        "stations": [
+          "l1/zaragoza",
+          "l1/g-mez-far-as",
+          "l1/boulevard-puerto-a-reo",
+          "l1/balbuena",
+          "l1/moctezuma",
+          "l1/san-l-zaro",
+          "l1/candelaria",
+          "l1/merced",
+          "l1/pino-su-rez",
+          "l1/isabel-la-cat-lica",
+          "l1/salto-del-agua",
+          "l1/balderas",
+          "l1/insurgentes",
+          "l1/sevilla",
+          "l1/chapultepec",
+          "l1/tacubaya",
+          "l1/observatorio"
+        ]
+      }
+    ],
+    "l2": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l2-cuatro-caminos-to-tasque-a",
+          "l2-tasque-a-to-cuatro-caminos"
+        ],
+        "stations": [
+          "l2/cuatro-caminos"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l2-cuatro-caminos-to-tasque-a",
+          "l2-tasque-a-to-cuatro-caminos"
+        ],
+        "stations": [
+          "l2/panteones",
+          "l2/tacuba",
+          "l2/cuitl-huac",
+          "l2/popotla",
+          "l2/colegio-militar",
+          "l2/normal",
+          "l2/san-cosme",
+          "l2/revoluci-n",
+          "l2/hidalgo",
+          "l2/bellas-artes",
+          "l2/allende",
+          "l2/z-calo-tenochtitlan",
+          "l2/pino-su-rez",
+          "l2/tasque-a"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l2-cuatro-caminos-to-tasque-a",
+          "l2-tasque-a-to-cuatro-caminos"
+        ],
+        "stations": [
+          "l2/san-antonio-abad",
+          "l2/viaducto",
+          "l2/xola",
+          "l2/villa-de-cort-s",
+          "l2/nativitas",
+          "l2/portales",
+          "l2/ermita",
+          "l2/general-anaya"
+        ]
+      },
+      {
+        "side": "both",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写中间一座岛式、两边各一座侧式，两边的门都开。没有写哪边先开",
+        "routes": [
+          "l2-cuatro-caminos-to-tasque-a",
+          "l2-tasque-a-to-cuatro-caminos"
+        ],
+        "stations": [
+          "l2/chabacano"
+        ]
+      }
+    ],
+    "l3": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l3-indios-verdes-to-universidad",
+          "l3-universidad-to-indios-verdes"
+        ],
+        "stations": [
+          "l3/indios-verdes"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l3-indios-verdes-to-universidad",
+          "l3-universidad-to-indios-verdes"
+        ],
+        "stations": [
+          "l3/deportivo-18-de-marzo",
+          "l3/potrero"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l3-indios-verdes-to-universidad",
+          "l3-universidad-to-indios-verdes"
+        ],
+        "stations": [
+          "l3/la-raza",
+          "l3/tlatelolco",
+          "l3/guerrero",
+          "l3/hidalgo",
+          "l3/ju-rez",
+          "l3/balderas",
+          "l3/ni-os-h-roes-poder-judicial-cdmx",
+          "l3/hospital-general",
+          "l3/centro-m-dico",
+          "l3/etiop-a-plaza-de-la-transparencia",
+          "l3/eugenia",
+          "l3/divisi-n-del-norte",
+          "l3/zapata",
+          "l3/coyoac-n",
+          "l3/viveros-derechos-humanos",
+          "l3/miguel-ngel-de-quevedo",
+          "l3/copilco",
+          "l3/universidad"
+        ]
+      }
+    ],
+    "l4": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l4-mart-n-carrera-to-santa-anita",
+          "l4-santa-anita-to-mart-n-carrera"
+        ],
+        "stations": [
+          "l4/mart-n-carrera",
+          "l4/talism-n",
+          "l4/bondojito",
+          "l4/consulado",
+          "l4/canal-del-norte",
+          "l4/morelos",
+          "l4/candelaria",
+          "l4/fray-servando",
+          "l4/jamaica",
+          "l4/santa-anita"
+        ]
+      }
+    ],
+    "l5": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l5-polit-cnico-to-pantitl-n",
+          "l5-pantitl-n-to-polit-cnico"
+        ],
+        "stations": [
+          "l5/polit-cnico",
+          "l5/instituto-del-petr-leo",
+          "l5/autobuses-del-norte",
+          "l5/la-raza",
+          "l5/misterios",
+          "l5/valle-g-mez",
+          "l5/consulado",
+          "l5/terminal-a-rea",
+          "l5/hangares"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l5-polit-cnico-to-pantitl-n",
+          "l5-pantitl-n-to-polit-cnico"
+        ],
+        "stations": [
+          "l5/eduardo-molina",
+          "l5/arag-n",
+          "l5/ocean-a"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l5-polit-cnico-to-pantitl-n",
+          "l5-pantitl-n-to-polit-cnico"
+        ],
+        "stations": [
+          "l5/pantitl-n"
+        ]
+      }
+    ],
+    "l6": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l6-el-rosario-to-mart-n-carrera",
+          "l6-mart-n-carrera-to-el-rosario"
+        ],
+        "stations": [
+          "l6/el-rosario"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l6-el-rosario-to-mart-n-carrera",
+          "l6-mart-n-carrera-to-el-rosario"
+        ],
+        "stations": [
+          "l6/tezoz-moc",
+          "l6/uam-azcapotzalco",
+          "l6/ferrer-a-arena-ciudad-de-m-xico",
+          "l6/norte-45",
+          "l6/vallejo",
+          "l6/instituto-del-petr-leo",
+          "l6/lindavista",
+          "l6/deportivo-18-de-marzo",
+          "l6/la-villa-bas-lica",
+          "l6/mart-n-carrera"
+        ]
+      }
+    ],
+    "l7": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l7-el-rosario-to-barranca-del-muerto",
+          "l7-barranca-del-muerto-to-el-rosario"
+        ],
+        "stations": [
+          "l7/el-rosario"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l7-el-rosario-to-barranca-del-muerto",
+          "l7-barranca-del-muerto-to-el-rosario"
+        ],
+        "stations": [
+          "l7/aquiles-serd-n",
+          "l7/camarones",
+          "l7/refiner-a",
+          "l7/tacuba",
+          "l7/san-joaqu-n",
+          "l7/polanco",
+          "l7/auditorio",
+          "l7/constituyentes",
+          "l7/tacubaya",
+          "l7/san-pedro-de-los-pinos",
+          "l7/san-antonio",
+          "l7/mixcoac",
+          "l7/barranca-del-muerto"
+        ]
+      }
+    ],
+    "l8": [
+      {
+        "side": "both",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写中间一座岛式、两边各一座侧式，两边的门都开。没有写哪边先开",
+        "routes": [
+          "l8-garibaldi-lagunilla-to-constituci-n-de-1917",
+          "l8-constituci-n-de-1917-to-garibaldi-lagunilla"
+        ],
+        "stations": [
+          "l8/garibaldi-lagunilla",
+          "l8/bellas-artes",
+          "l8/salto-del-agua",
+          "l8/chabacano"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l8-garibaldi-lagunilla-to-constituci-n-de-1917",
+          "l8-constituci-n-de-1917-to-garibaldi-lagunilla"
+        ],
+        "stations": [
+          "l8/san-juan-de-letr-n",
+          "l8/doctores",
+          "l8/obrera",
+          "l8/la-viga",
+          "l8/santa-anita",
+          "l8/escuadr-n-201",
+          "l8/atlalilco",
+          "l8/iztapalapa",
+          "l8/cerro-de-la-estrella",
+          "l8/uam-i"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l8-garibaldi-lagunilla-to-constituci-n-de-1917",
+          "l8-constituci-n-de-1917-to-garibaldi-lagunilla"
+        ],
+        "stations": [
+          "l8/coyuya",
+          "l8/iztacalco",
+          "l8/apatlaco",
+          "l8/aculco"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l8-garibaldi-lagunilla-to-constituci-n-de-1917",
+          "l8-constituci-n-de-1917-to-garibaldi-lagunilla"
+        ],
+        "stations": [
+          "l8/constituci-n-de-1917"
+        ]
+      }
+    ],
+    "l9": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l9-pantitl-n-to-tacubaya",
+          "l9-tacubaya-to-pantitl-n"
+        ],
+        "stations": [
+          "l9/pantitl-n"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l9-pantitl-n-to-tacubaya",
+          "l9-tacubaya-to-pantitl-n"
+        ],
+        "stations": [
+          "l9/puebla",
+          "l9/ciudad-deportiva",
+          "l9/vel-dromo",
+          "l9/mixiuhca",
+          "l9/jamaica",
+          "l9/l-zaro-c-rdenas",
+          "l9/centro-m-dico",
+          "l9/chilpancingo",
+          "l9/patriotismo",
+          "l9/tacubaya"
+        ]
+      },
+      {
+        "side": "both",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写中间一座岛式、两边各一座侧式，两边的门都开。没有写哪边先开",
+        "routes": [
+          "l9-pantitl-n-to-tacubaya",
+          "l9-tacubaya-to-pantitl-n"
+        ],
+        "stations": [
+          "l9/chabacano"
+        ]
+      }
+    ],
+    "l12": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l12-mixcoac-to-tl-huac",
+          "l12-tl-huac-to-mixcoac"
+        ],
+        "stations": [
+          "l12/mixcoac",
+          "l12/insurgentes-sur",
+          "l12/hospital-20-de-noviembre",
+          "l12/zapata",
+          "l12/parque-de-los-venados",
+          "l12/eje-central",
+          "l12/ermita",
+          "l12/mexicaltzingo",
+          "l12/atlalilco",
+          "l12/culhuac-n",
+          "l12/san-andr-s-tomatl-n",
+          "l12/lomas-estrella",
+          "l12/calle-11",
+          "l12/tezonco",
+          "l12/olivos",
+          "l12/nopalera",
+          "l12/zapotitl-n"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l12-mixcoac-to-tl-huac",
+          "l12-tl-huac-to-mixcoac"
+        ],
+        "stations": [
+          "l12/perif-rico-oriente",
+          "l12/tlaltenco"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l12-mixcoac-to-tl-huac",
+          "l12-tl-huac-to-mixcoac"
+        ],
+        "stations": [
+          "l12/tl-huac"
+        ]
+      }
+    ],
+    "la": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "la-pantitl-n-to-la-paz",
+          "la-la-paz-to-pantitl-n"
+        ],
+        "stations": [
+          "la/pantitl-n",
+          "la/la-paz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "la-pantitl-n-to-la-paz",
+          "la-la-paz-to-pantitl-n"
+        ],
+        "stations": [
+          "la/agr-cola-oriental"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "la-pantitl-n-to-la-paz",
+          "la-la-paz-to-pantitl-n"
+        ],
+        "stations": [
+          "la/canal-de-san-juan",
+          "la/tepalcates",
+          "la/guelatao",
+          "la/pe-n-viejo",
+          "la/acatitla",
+          "la/santa-marta",
+          "la/los-reyes"
+        ]
+      }
+    ],
+    "lb": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "lb-ciudad-azteca-to-buenavista",
+          "lb-buenavista-to-ciudad-azteca"
+        ],
+        "stations": [
+          "lb/ciudad-azteca",
+          "lb/buenavista"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "lb-ciudad-azteca-to-buenavista",
+          "lb-buenavista-to-ciudad-azteca"
+        ],
+        "stations": [
+          "lb/plaza-arag-n",
+          "lb/ol-mpica",
+          "lb/r-o-de-los-remedios",
+          "lb/nezahualc-yotl",
+          "lb/villa-de-arag-n",
+          "lb/bosque-de-arag-n"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "lb-ciudad-azteca-to-buenavista"
+        ],
+        "stations": [
+          "lb/ecatepec"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "lb-buenavista-to-ciudad-azteca"
+        ],
+        "stations": [
+          "lb/impulsora"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "lb-buenavista-to-ciudad-azteca"
+        ],
+        "stations": [
+          "lb/ecatepec"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "lb-ciudad-azteca-to-buenavista",
+          "lb-buenavista-to-ciudad-azteca"
+        ],
+        "stations": [
+          "lb/m-zquiz",
+          "lb/deportivo-ocean-a"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "lb-ciudad-azteca-to-buenavista"
+        ],
+        "stations": [
+          "lb/impulsora"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "lb-ciudad-azteca-to-buenavista",
+          "lb-buenavista-to-ciudad-azteca"
+        ],
+        "stations": [
+          "lb/ocean-a",
+          "lb/romero-rubio",
+          "lb/morelos",
+          "lb/tepito",
+          "lb/lagunilla",
+          "lb/garibaldi-lagunilla"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "lb-ciudad-azteca-to-buenavista"
+        ],
+        "stations": [
+          "lb/ricardo-flores-mag-n",
+          "lb/san-l-zaro"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "lb-buenavista-to-ciudad-azteca"
+        ],
+        "stations": [
+          "lb/ricardo-flores-mag-n",
+          "lb/san-l-zaro"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "车站条目写侧式站台，按靠右行车推。两股轨道隔 9.5 m，地图没有画站台面，只有这一份来源",
+        "single": true,
+        "routes": [
+          "lb-ciudad-azteca-to-buenavista",
+          "lb-buenavista-to-ciudad-azteca"
+        ],
+        "stations": [
+          "lb/guerrero"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

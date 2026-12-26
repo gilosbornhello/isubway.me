@@ -1,0 +1,416 @@
+{
+  "schema": "itrain.city-power/1",
+  "version": "0.1.0",
+  "note": "正线怎么给列车供电。",
+  "sources": {
+    "wiki-net": {
+      "title": "Métro de Paris",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=242257254",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "最高速度、供电、轨距、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ratp-2010": {
+      "title": "Études STIF Arc Express — Infrastructures des systèmes de transport compatibles RATP（DAT 1421 RE 03）",
+      "publisher": "RATP",
+      "url": "https://cpdp.debatpublic.fr/cpdp-arcexpress/docs/etudes/Etude-systeme-exploitation-synergie-reseau-ratp/DAT-1421-RE-03-Arc-Express_Infras.pdf",
+      "date": "2010-04-23",
+      "accessed": "2026-12-25",
+      "scope": "巴黎胶轮线路的轨道断面图（第 7 页）",
+      "licence": "政府公开辩论网站，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-tyred": {
+      "title": "Métro sur pneumatiques",
+      "publisher": "法文维基百科编者",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=242637480",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "胶轮地铁的走行道、导向轨、供电、雨天。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "lines": {
+    "l1": {
+      "value": "guide-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V，从两侧导向轨取电",
+      "guideway": {
+        "kind": "tyred-rail",
+        "rollwayWidthM": {
+          "value": 0.25,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上按标出的 1.44 m 轨距量的，误差约 2 cm"
+        },
+        "rollwayCentreM": {
+          "value": 0.99,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，0.98 到 1.00 m。墨西哥城的资料写两侧轮胎中心相距 1993 mm，一半是 0.9965 m，对得上"
+        },
+        "rollwayMaterial": {
+          "value": "工字钢",
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "断面图上画的是工字形的钢梁。有的地方用混凝土，各段没有逐处查"
+        },
+        "guideTopM": {
+          "value": 0.25,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，从钢轨顶面算，误差约 2 cm"
+        },
+        "guideDepthM": {
+          "value": 0.15,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，误差约 2 cm"
+        },
+        "guideFaceM": {
+          "value": 1.21,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，误差约 2 cm"
+        },
+        "current": {
+          "value": "从两侧的导向轨取电，直流 750 V，经钢轨回流",
+          "level": "public",
+          "source": "wiki-tyred",
+          "hand": "second"
+        },
+        "wet": {
+          "value": null,
+          "level": "unknown",
+          "source": "wiki-tyred",
+          "note": "条目写钢的走行道雨天附着力变差，有的露天段把钢梁顶面做成齿纹来防滑。没有查到加减速差多少"
+        }
+      }
+    },
+    "l2": {
+      "value": "third-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V"
+    },
+    "l3": {
+      "value": "third-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V"
+    },
+    "l3bis": {
+      "value": "third-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V"
+    },
+    "l4": {
+      "value": "guide-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V，从两侧导向轨取电",
+      "guideway": {
+        "kind": "tyred-rail",
+        "rollwayWidthM": {
+          "value": 0.25,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上按标出的 1.44 m 轨距量的，误差约 2 cm"
+        },
+        "rollwayCentreM": {
+          "value": 0.99,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，0.98 到 1.00 m。墨西哥城的资料写两侧轮胎中心相距 1993 mm，一半是 0.9965 m，对得上"
+        },
+        "rollwayMaterial": {
+          "value": "工字钢",
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "断面图上画的是工字形的钢梁。有的地方用混凝土，各段没有逐处查"
+        },
+        "guideTopM": {
+          "value": 0.25,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，从钢轨顶面算，误差约 2 cm"
+        },
+        "guideDepthM": {
+          "value": 0.15,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，误差约 2 cm"
+        },
+        "guideFaceM": {
+          "value": 1.21,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，误差约 2 cm"
+        },
+        "current": {
+          "value": "从两侧的导向轨取电，直流 750 V，经钢轨回流",
+          "level": "public",
+          "source": "wiki-tyred",
+          "hand": "second"
+        },
+        "wet": {
+          "value": null,
+          "level": "unknown",
+          "source": "wiki-tyred",
+          "note": "条目写钢的走行道雨天附着力变差，有的露天段把钢梁顶面做成齿纹来防滑。没有查到加减速差多少"
+        }
+      }
+    },
+    "l5": {
+      "value": "third-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V"
+    },
+    "l6": {
+      "value": "guide-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V，从两侧导向轨取电",
+      "guideway": {
+        "kind": "tyred-rail",
+        "rollwayWidthM": {
+          "value": 0.25,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上按标出的 1.44 m 轨距量的，误差约 2 cm"
+        },
+        "rollwayCentreM": {
+          "value": 0.99,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，0.98 到 1.00 m。墨西哥城的资料写两侧轮胎中心相距 1993 mm，一半是 0.9965 m，对得上"
+        },
+        "rollwayMaterial": {
+          "value": "工字钢",
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "断面图上画的是工字形的钢梁。有的地方用混凝土，各段没有逐处查"
+        },
+        "guideTopM": {
+          "value": 0.25,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，从钢轨顶面算，误差约 2 cm"
+        },
+        "guideDepthM": {
+          "value": 0.15,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，误差约 2 cm"
+        },
+        "guideFaceM": {
+          "value": 1.21,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，误差约 2 cm"
+        },
+        "current": {
+          "value": "从两侧的导向轨取电，直流 750 V，经钢轨回流",
+          "level": "public",
+          "source": "wiki-tyred",
+          "hand": "second"
+        },
+        "wet": {
+          "value": null,
+          "level": "unknown",
+          "source": "wiki-tyred",
+          "note": "条目写钢的走行道雨天附着力变差，有的露天段把钢梁顶面做成齿纹来防滑。没有查到加减速差多少"
+        }
+      }
+    },
+    "l7": {
+      "value": "third-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V"
+    },
+    "l7bis": {
+      "value": "third-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V"
+    },
+    "l8": {
+      "value": "third-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V"
+    },
+    "l9": {
+      "value": "third-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V"
+    },
+    "l10": {
+      "value": "third-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V"
+    },
+    "l11": {
+      "value": "guide-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V，从两侧导向轨取电",
+      "guideway": {
+        "kind": "tyred-rail",
+        "rollwayWidthM": {
+          "value": 0.25,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上按标出的 1.44 m 轨距量的，误差约 2 cm"
+        },
+        "rollwayCentreM": {
+          "value": 0.99,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，0.98 到 1.00 m。墨西哥城的资料写两侧轮胎中心相距 1993 mm，一半是 0.9965 m，对得上"
+        },
+        "rollwayMaterial": {
+          "value": "工字钢",
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "断面图上画的是工字形的钢梁。有的地方用混凝土，各段没有逐处查"
+        },
+        "guideTopM": {
+          "value": 0.25,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，从钢轨顶面算，误差约 2 cm"
+        },
+        "guideDepthM": {
+          "value": 0.15,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，误差约 2 cm"
+        },
+        "guideFaceM": {
+          "value": 1.21,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，误差约 2 cm"
+        },
+        "current": {
+          "value": "从两侧的导向轨取电，直流 750 V，经钢轨回流",
+          "level": "public",
+          "source": "wiki-tyred",
+          "hand": "second"
+        },
+        "wet": {
+          "value": null,
+          "level": "unknown",
+          "source": "wiki-tyred",
+          "note": "条目写钢的走行道雨天附着力变差，有的露天段把钢梁顶面做成齿纹来防滑。没有查到加减速差多少"
+        }
+      }
+    },
+    "l12": {
+      "value": "third-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V"
+    },
+    "l13": {
+      "value": "third-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V"
+    },
+    "l13c": {
+      "value": "third-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V"
+    },
+    "l14": {
+      "value": "guide-rail",
+      "level": "public",
+      "source": "wiki-net",
+      "hand": "second",
+      "note": "直流 750 V，从两侧导向轨取电",
+      "guideway": {
+        "kind": "tyred-rail",
+        "rollwayWidthM": {
+          "value": 0.25,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上按标出的 1.44 m 轨距量的，误差约 2 cm"
+        },
+        "rollwayCentreM": {
+          "value": 0.99,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，0.98 到 1.00 m。墨西哥城的资料写两侧轮胎中心相距 1993 mm，一半是 0.9965 m，对得上"
+        },
+        "rollwayMaterial": {
+          "value": "工字钢",
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "断面图上画的是工字形的钢梁。有的地方用混凝土，各段没有逐处查"
+        },
+        "guideTopM": {
+          "value": 0.25,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，从钢轨顶面算，误差约 2 cm"
+        },
+        "guideDepthM": {
+          "value": 0.15,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，误差约 2 cm"
+        },
+        "guideFaceM": {
+          "value": 1.21,
+          "level": "inferred",
+          "source": "ratp-2010",
+          "note": "在断面图上量的，误差约 2 cm"
+        },
+        "current": {
+          "value": "从两侧的导向轨取电，直流 750 V，经钢轨回流",
+          "level": "public",
+          "source": "wiki-tyred",
+          "hand": "second"
+        },
+        "wet": {
+          "value": null,
+          "level": "unknown",
+          "source": "wiki-tyred",
+          "note": "条目写钢的走行道雨天附着力变差，有的露天段把钢梁顶面做成齿纹来防滑。没有查到加减速差多少"
+        }
+      }
+    }
+  }
+}

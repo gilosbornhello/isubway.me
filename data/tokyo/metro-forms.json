@@ -1,0 +1,632 @@
+{
+  "schema": "itrain.city-forms/1",
+  "version": "0.2.0",
+  "note": "每座站的站台形式：island 岛式，side 侧式，mixed 又有岛又有侧，stacked 上下叠，unknown 没有定论。公开二手。站台多宽、轨道在哪里没有写。",
+  "sources": {
+    "ja-mita": {
+      "title": "都営地下鉄三田線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111808866",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、历史、车站和开通经过。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-chiyoda": {
+      "title": "東京メトロ千代田線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112224456",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-oedo": {
+      "title": "都営地下鉄大江戸線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112096809",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-fukutoshin": {
+      "title": "東京メトロ副都心線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111784628",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-marunouchi": {
+      "title": "東京メトロ丸ノ内線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112277993",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-shinjuku": {
+      "title": "都営地下鉄新宿線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111894151",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-hanzomon": {
+      "title": "東京メトロ半蔵門線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111703701",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-ginza": {
+      "title": "東京メトロ銀座線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112277681",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-yurakucho": {
+      "title": "東京メトロ有楽町線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112172237",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-tozai": {
+      "title": "東京メトロ東西線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112219687",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-hibiya": {
+      "title": "東京メトロ日比谷線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=112179190",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-namboku": {
+      "title": "東京メトロ南北線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111866216",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-asakusa": {
+      "title": "都営地下鉄浅草線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111958416",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "lines": {
+    "mita": {
+      "source": "ja-mita",
+      "island": [
+        "meguro",
+        "onarimon",
+        "uchisaiwaicho",
+        "hibiya",
+        "otemachi",
+        "jimbocho",
+        "suidobashi",
+        "sengoku",
+        "sugamo",
+        "nishi-sugamo",
+        "shin-itabashi",
+        "hasune",
+        "shirokane-takanawa",
+        "takashimadaira"
+      ],
+      "side": [
+        "shirokanedai",
+        "shibakoen",
+        "kasuga",
+        "hakusan",
+        "itabashi-kuyakushomae",
+        "itabashihoncho",
+        "motohasunuma",
+        "shimura-sakaue",
+        "shimura-sanchome",
+        "nishidai",
+        "shin-takashimadaira",
+        "nishi-takashimadaira"
+      ],
+      "stacked": [
+        "mita"
+      ]
+    },
+    "ginza": {
+      "source": "ja-ginza",
+      "island": [
+        "shibuya",
+        "tameike-sanno",
+        "ginza",
+        "kyobashi",
+        "mitsukoshimae",
+        "kanda"
+      ],
+      "mixed": [
+        "omote-sando",
+        "akasaka-mitsuke",
+        "shimbashi",
+        "nihombashi"
+      ],
+      "side": [
+        "gaiemmae",
+        "aoyama-itchome",
+        "toranomon",
+        "suehirocho",
+        "ueno-hirokoji",
+        "ueno",
+        "inaricho",
+        "tawaramachi",
+        "asakusa"
+      ]
+    },
+    "marunouchi": {
+      "source": "ja-marunouchi",
+      "island": [
+        "ogikubo",
+        "shinjuku",
+        "shinjuku-sanchome",
+        "ginza",
+        "tokyo",
+        "ikebukuro"
+      ],
+      "side": [
+        "minami-asagaya",
+        "shin-koenji",
+        "higashi-koenji",
+        "shin-nakano",
+        "nishi-shinjuku",
+        "shinjuku-gyoemmae",
+        "yotsuya-sanchome",
+        "yotsuya",
+        "kokkai-gijidomae",
+        "otemachi",
+        "awajicho",
+        "ochanomizu",
+        "hongo-sanchome",
+        "korakuen",
+        "myogadani",
+        "shin-otsuka"
+      ],
+      "mixed": [
+        "nakano-sakaue",
+        "akasaka-mitsuke",
+        "kasumigaseki"
+      ]
+    },
+    "marunouchi-branch": {
+      "source": "ja-marunouchi",
+      "island": [
+        "honancho"
+      ],
+      "side": [
+        "nakano-fujimicho",
+        "nakano-shimbashi"
+      ],
+      "mixed": [
+        "nakano-sakaue"
+      ]
+    },
+    "hibiya": {
+      "source": "ja-hibiya",
+      "mixed": [
+        "naka-meguro",
+        "kita-senju"
+      ],
+      "side": [
+        "ebisu",
+        "hiro-o",
+        "roppongi",
+        "kamiyacho",
+        "toranomon-hills",
+        "hibiya",
+        "tsukiji",
+        "kayabacho",
+        "ningyocho",
+        "kodemmacho",
+        "akihabara",
+        "ueno",
+        "iriya",
+        "minowa",
+        "minami-senju"
+      ],
+      "island": [
+        "kasumigaseki",
+        "ginza",
+        "higashi-ginza",
+        "hatchobori",
+        "naka-okachimachi"
+      ]
+    },
+    "tozai": {
+      "source": "ja-tozai",
+      "mixed": [
+        "nakano",
+        "minami-sunamachi",
+        "myoden",
+        "nishi-funabashi"
+      ],
+      "island": [
+        "ochiai",
+        "otemachi",
+        "nihombashi",
+        "kayabacho",
+        "kiba"
+      ],
+      "side": [
+        "takadanobaba",
+        "waseda",
+        "iidabashi",
+        "kudanshita",
+        "takebashi",
+        "monzen-nakacho",
+        "toyocho",
+        "nishi-kasai",
+        "kasai",
+        "urayasu",
+        "minami-gyotoku",
+        "gyotoku",
+        "baraki-nakayama"
+      ],
+      "stacked": [
+        "kagurazaka"
+      ]
+    },
+    "chiyoda": {
+      "source": "ja-chiyoda",
+      "mixed": [
+        "yoyogi-uehara",
+        "ayase"
+      ],
+      "island": [
+        "yoyogi-koen",
+        "meiji-jingumae",
+        "omote-sando",
+        "nogizaka",
+        "akasaka",
+        "kokkai-gijidomae",
+        "kasumigaseki",
+        "hibiya",
+        "nijubashimae",
+        "otemachi",
+        "shin-ochanomizu",
+        "yushima",
+        "kita-senju"
+      ],
+      "stacked": [
+        "nezu",
+        "sendagi",
+        "nishi-nippori",
+        "machiya"
+      ],
+      "side": [
+        "kita-ayase"
+      ]
+    },
+    "yurakucho": {
+      "source": "ja-yurakucho",
+      "mixed": [
+        "wakoshi",
+        "kotake-mukaihara",
+        "toyosu"
+      ],
+      "island": [
+        "chikatetsu-narimasu",
+        "chikatetsu-akatsuka",
+        "heiwadai",
+        "senkawa",
+        "kanamecho",
+        "ikebukuro",
+        "higashi-ikebukuro",
+        "gokokuji",
+        "edogawabashi",
+        "iidabashi",
+        "ichigaya",
+        "nagatacho",
+        "sakuradamon",
+        "yurakucho",
+        "tsukishima",
+        "tatsumi",
+        "shin-kiba"
+      ],
+      "side": [
+        "hikawadai",
+        "shintomicho"
+      ],
+      "stacked": [
+        "kojimachi",
+        "ginza-itchome"
+      ]
+    },
+    "hanzomon": {
+      "source": "ja-hanzomon",
+      "island": [
+        "shibuya",
+        "aoyama-itchome",
+        "nagatacho",
+        "hanzomon",
+        "jimbocho",
+        "otemachi",
+        "mitsukoshimae",
+        "suitengumae",
+        "kiyosumi-shirakawa",
+        "kinshicho"
+      ],
+      "mixed": [
+        "omote-sando",
+        "kudanshita",
+        "oshiage"
+      ],
+      "stacked": [
+        "sumiyoshi"
+      ]
+    },
+    "namboku": {
+      "source": "ja-namboku",
+      "island": [
+        "meguro",
+        "azabu-juban",
+        "roppongi-itchome",
+        "tameike-sanno",
+        "nagatacho",
+        "yotsuya",
+        "ichigaya",
+        "iidabashi",
+        "korakuen",
+        "todaimae",
+        "hon-komagome",
+        "komagome",
+        "nishigahara",
+        "oji",
+        "shimo",
+        "akabane-iwabuchi"
+      ],
+      "side": [
+        "shirokanedai",
+        "oji-kamiya"
+      ],
+      "mixed": [
+        "shirokane-takanawa"
+      ]
+    },
+    "fukutoshin": {
+      "source": "ja-fukutoshin",
+      "mixed": [
+        "wakoshi",
+        "kotake-mukaihara",
+        "shinjuku-sanchome",
+        "shibuya"
+      ],
+      "island": [
+        "chikatetsu-narimasu",
+        "chikatetsu-akatsuka",
+        "heiwadai",
+        "senkawa",
+        "kanamecho",
+        "ikebukuro",
+        "zoshigaya",
+        "nishi-waseda",
+        "kita-sando",
+        "meiji-jingumae"
+      ],
+      "side": [
+        "hikawadai"
+      ],
+      "stacked": [
+        "higashi-shinjuku"
+      ]
+    },
+    "asakusa": {
+      "source": "ja-asakusa",
+      "side": [
+        "nishi-magome",
+        "daimon",
+        "shimbashi",
+        "higashi-ginza",
+        "takaracho",
+        "nihombashi",
+        "higashi-nihombashi",
+        "kuramae",
+        "asakusa",
+        "honjo-azumabashi"
+      ],
+      "island": [
+        "magome",
+        "nakanobu",
+        "togoshi",
+        "gotanda",
+        "takanawadai",
+        "mita",
+        "ningyocho",
+        "asakusabashi"
+      ],
+      "mixed": [
+        "sengakuji",
+        "oshiage"
+      ]
+    },
+    "shinjuku": {
+      "source": "ja-shinjuku",
+      "island": [
+        "shinjuku",
+        "shinjuku-sanchome",
+        "ogawamachi",
+        "hamacho",
+        "morishita",
+        "kikukawa",
+        "nishi-ojima",
+        "ichinoe",
+        "mizue",
+        "shinozaki",
+        "motoyawata"
+      ],
+      "side": [
+        "akebonobashi",
+        "ichigaya",
+        "jimbocho",
+        "bakuro-yokoyama",
+        "sumiyoshi",
+        "higashi-ojima",
+        "funabori"
+      ],
+      "mixed": [
+        "kudanshita",
+        "iwamotocho",
+        "ojima"
+      ]
+    },
+    "oedo": {
+      "source": "ja-oedo",
+      "mixed": [
+        "tochomae",
+        "tochomae-2",
+        "kiyosumi-shirakawa",
+        "kachidoki"
+      ],
+      "island": [
+        "shinjuku-nishiguchi",
+        "higashi-shinjuku",
+        "wakamatsu-kawada",
+        "ushigome-yanagicho",
+        "ushigome-kagurazaka",
+        "iidabashi",
+        "kasuga",
+        "hongo-sanchome",
+        "ueno-okachimachi",
+        "shin-okachimachi",
+        "kuramae",
+        "ryogoku",
+        "morishita",
+        "monzen-nakacho",
+        "tsukishima",
+        "tsukijishijo",
+        "shiodome",
+        "daimon",
+        "akabanebashi",
+        "azabu-juban",
+        "aoyama-itchome",
+        "kokuritsu-kyogijo",
+        "yoyogi",
+        "shinjuku",
+        "nishi-shinjuku-gochome",
+        "nakano-sakaue",
+        "higashi-nakano",
+        "nakai",
+        "ochiai-minami-nagasaki",
+        "shin-egota",
+        "nerima",
+        "toshimaen",
+        "nerima-kasugacho",
+        "hikarigaoka"
+      ],
+      "stacked": [
+        "roppongi"
+      ]
+    }
+  },
+  "notes": {
+    "mita/shirokane-takanawa": "两座岛式站台",
+    "mita/takashimadaira": "两座岛式站台",
+    "mita/mita": "两个方向的站台上下叠",
+    "ginza/omote-sando": "两座岛式站台",
+    "ginza/akasaka-mitsuke": "两座岛式站台",
+    "ginza/shimbashi": "两个方向各一座站台：原来的岛给往涩谷的车，1980 年另建往浅草的站台",
+    "ginza/nihombashi": "两个方向各一座站台：原来的岛给往浅草的车，1984 年另建往涩谷的站台",
+    "marunouchi/nakano-sakaue": "2座站台3股道",
+    "marunouchi/akasaka-mitsuke": "两座岛式站台",
+    "marunouchi/kasumigaseki": "一座岛式加一座侧式：1976 年另建往池袋的站台，原来的岛只给往荻洼的车",
+    "marunouchi-branch/nakano-sakaue": "2座站台3股道",
+    "hibiya/naka-meguro": "两座岛式站台",
+    "hibiya/kita-senju": "两座岛式站台、三股道",
+    "tozai/nakano": "两座岛式站台，和 JR 共用",
+    "tozai/kagurazaka": "两个方向的站台上下叠",
+    "tozai/minami-sunamachi": "原来是一座岛，2024 年为往中野的车另建一座站台",
+    "tozai/myoden": "两座岛式站台",
+    "tozai/nishi-funabashi": "两座岛式站台",
+    "chiyoda/yoyogi-uehara": "两座岛式站台",
+    "chiyoda/nezu": "两个方向的站台上下叠",
+    "chiyoda/sendagi": "两个方向的站台上下叠",
+    "chiyoda/nishi-nippori": "两个方向的站台上下叠",
+    "chiyoda/machiya": "两个方向的站台上下叠",
+    "chiyoda/ayase": "两座岛式站台",
+    "chiyoda/kita-ayase": "一座站台一股道",
+    "yurakucho/wakoshi": "两座岛式站台",
+    "yurakucho/kotake-mukaihara": "两座岛式站台",
+    "yurakucho/kojimachi": "两个方向的站台上下叠",
+    "yurakucho/ginza-itchome": "两个方向的站台上下叠",
+    "yurakucho/toyosu": "两座岛式站台",
+    "hanzomon/omote-sando": "两座岛式站台",
+    "hanzomon/kudanshita": "3座站台4股道",
+    "hanzomon/sumiyoshi": "两座岛式站台，上下两层",
+    "hanzomon/oshiage": "两座岛式站台",
+    "namboku/shirokane-takanawa": "两座岛式站台",
+    "fukutoshin/wakoshi": "两座岛式站台",
+    "fukutoshin/kotake-mukaihara": "两座岛式站台",
+    "fukutoshin/higashi-shinjuku": "两座岛式站台，上下两层",
+    "fukutoshin/shinjuku-sanchome": "两座岛式站台",
+    "fukutoshin/shibuya": "两座岛式站台",
+    "asakusa/sengakuji": "两座岛式站台",
+    "asakusa/oshiage": "两座岛式站台",
+    "shinjuku/kudanshita": "3座站台4股道",
+    "shinjuku/iwamotocho": "2座站台3股道",
+    "shinjuku/ojima": "2座站台3股道",
+    "oedo/tochomae": "两座岛式站台",
+    "oedo/tochomae-2": "两座岛式站台",
+    "oedo/kiyosumi-shirakawa": "2座站台3股道",
+    "oedo/kachidoki": "两个方向各一座站台：原来的岛给内圈，2019 年另建外圈的站台",
+    "oedo/roppongi": "两个方向的站台上下叠"
+  },
+  "rightIsland": []
+}

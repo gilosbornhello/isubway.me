@@ -1,0 +1,1028 @@
+{
+ "schema": "itrain.city-cabs/1",
+ "version": "1.0.0",
+ "accessed": "2026-12-25",
+ "notes": [
+  "东京 各线的自动化等级、信号和最高速度取自 pack.json。",
+  "按钮叫法、操作次序、停站多久都是游戏约定，不是任何一条线的作业规程。",
+  "司机台和车头都没有查到，一律是示意，不是这批车的样子；没有描照片，没有用运营方的标志和涂装。"
+ ],
+ "levels": {
+  "official": "公开一手",
+  "secondary": "公开二手",
+  "inferred": "推定",
+  "unknown": "未知"
+ },
+ "sources": {
+  "design": {
+   "title": "本项目推定",
+   "publisher": "isubway.me",
+   "url": "docs/07-城市包格式.md",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "没有查到资料、为了能玩而定，可以整项替换",
+   "licence": "本项目",
+   "level": "inferred",
+   "reuse": "open"
+  },
+  "ja-mita": {
+   "title": "都営地下鉄三田線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111808866",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、历史、车站和开通经过。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "toei-spec": {
+   "title": "交通局の概要 都営地下鉄：営業線の概要（車両・規格）",
+   "publisher": "東京都交通局／東京都オープンデータカタログ",
+   "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/about/about_subway_gaiyou_02.csv",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "车长、编成、轨距、电气方式和保安装置",
+   "licence": "CC BY 4.0，署名“東京都交通局”",
+   "level": "public",
+   "reuse": "open"
+  },
+  "toei-run": {
+   "title": "交通局の概要 都営地下鉄：営業線の概要（運転）",
+   "publisher": "東京都交通局／東京都オープンデータカタログ",
+   "url": "https://www.opendata.metro.tokyo.lg.jp/kotsu/about/about_subway_gaiyou_03.csv",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "最高速度和直通的对方",
+   "licence": "CC BY 4.0，署名“東京都交通局”",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ja-ginza": {
+   "title": "東京メトロ銀座線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112277681",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ja-marunouchi": {
+   "title": "東京メトロ丸ノ内線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112277993",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ja-hibiya": {
+   "title": "東京メトロ日比谷線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112179190",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ja-tozai": {
+   "title": "東京メトロ東西線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112219687",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ja-chiyoda": {
+   "title": "東京メトロ千代田線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112224456",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ja-yurakucho": {
+   "title": "東京メトロ有楽町線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112172237",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ja-hanzomon": {
+   "title": "東京メトロ半蔵門線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111703701",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ja-namboku": {
+   "title": "東京メトロ南北線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111866216",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ja-fukutoshin": {
+   "title": "東京メトロ副都心線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111784628",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ja-asakusa": {
+   "title": "都営地下鉄浅草線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111958416",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ja-shinjuku": {
+   "title": "都営地下鉄新宿線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=111894151",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ja-oedo": {
+   "title": "都営地下鉄大江戸線",
+   "publisher": "日文维基百科编者",
+   "url": "https://ja.wikipedia.org/w/index.php?oldid=112096809",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "该版本的线路信息框、路线数据、历史和车站一览。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  }
+ },
+ "ways": {
+  "GoA1": {
+   "name": "司机自己开",
+   "short": "加速、刹车、开关门都由司机来",
+   "steps": {
+    "value": [
+     "自己推手柄加速、刹车，停准以后开门",
+     "上下客完关门，看清了再走",
+     "请系统代开时，按提示开门、关门、确认、发车"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "按钮叫法和次序是游戏约定，没有查到各线的作业规程"
+   },
+   "who": "这条线平时由司机自己开。系统代开是游戏设定，门和发车仍由你按。"
+  },
+  "GoA2": {
+   "name": "自动运行，司机值守",
+   "short": "司机关门发车，中间自动开",
+   "steps": {
+    "value": [
+     "车门关好后，看一眼，按“确认”",
+     "按“发车”，列车自己开、自己停",
+     "停稳后按“开门”，上下客完按“关门”"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "按钮叫法和次序是游戏约定，没有查到各线的作业规程"
+   },
+   "who": "你坐在司机的位置，管车门和发车。"
+  },
+  "GoA3": {
+   "name": "全自动，有人值守",
+   "short": "自己开、自己停，车上的人管车门和异常",
+   "steps": {
+    "value": [
+     "停稳后按“开门”，上下客完按“关门”",
+     "关好门，列车自己发车",
+     "有提示时按“确认”，列车才继续走"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "哪些事由车上的人做，没有查到这条线的规程。每趟固定安排一次车门提示，是游戏设定"
+   },
+   "who": "你是车上值守的人，管车门，也管突发情况。"
+  },
+  "GoA4": {
+   "name": "全自动，无人值守",
+   "short": "从开门到发车都由系统自己完成",
+   "steps": {
+    "value": [
+     "列车自己开门、关门、发车、停车",
+     "你可以看前方，也可以按 C 看车外",
+     "想自己开就按“接手”"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "停站多久、什么时候发车是游戏设定"
+   },
+   "who": "平时没有司机。你站在车头看它自己开。",
+   "manual": {
+    "value": "这条线平时没有司机。手动开是游戏设定。",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  }
+ },
+ "cabs": {
+  "dial": {
+   "name": "双针速度表",
+   "note": "一根针指车速，一根针指允许速度",
+   "look": {
+    "value": "圆表盘，两根针",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "screen": {
+   "name": "屏幕速度表",
+   "note": "屏幕上有车速、目标速度和到停车点的距离",
+   "look": {
+    "value": "一块屏幕",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "lid": {
+   "name": "盖板操作台",
+   "note": "操作台平时盖着，接手后才打开",
+   "look": {
+    "value": "盖板收起操作台",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "open": {
+   "name": "开放车头，盖板操作台",
+   "note": "车头和车厢连着，没有单独的司机室",
+   "look": {
+    "value": "不隔出司机室，操作台盖着",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "view": {
+   "name": "观景车头",
+   "note": "没有驾驶台，前面是一整块大窗",
+   "look": {
+    "value": "大观景窗",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  }
+ },
+ "fronts": {
+  "upright": {
+   "name": "直立平脸",
+   "look": {
+    "value": "直立平脸",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "slant": {
+   "name": "上部后倾",
+   "look": {
+    "value": "上部后倾",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "blunt": {
+   "name": "窄身平脸",
+   "look": {
+    "value": "窄身平脸",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "glass": {
+   "name": "大前窗",
+   "look": {
+    "value": "大前窗",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "fast": {
+   "name": "斜面快车脸",
+   "look": {
+    "value": "斜面快车脸",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "view": {
+   "name": "整面观景窗",
+   "look": {
+    "value": "整面观景窗",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  }
+ },
+ "play": {
+  "dwellS": {
+   "value": 3,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "上下客完成后再等这么久才关门。真实停站时间未知"
+  },
+  "departS": {
+   "value": 2,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "关好门后隔这么久自己发车"
+  },
+  "recoverS": {
+   "value": 5,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "无人值守的线，紧急制动停稳后等这么久自己接着开"
+  },
+  "brakeMs2": {
+   "value": 0.7,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "自动进站用的减速度，留出余量，不用全力制动"
+  },
+  "underKmh": {
+   "value": 3,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "自动运行比上限低这么多，留出余量"
+  },
+  "handlePerStep": {
+   "value": 20,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "手柄每 20 毫秒最多动这么多，满格是 1000；接手和交还时不会跳"
+  }
+ },
+ "lines": {
+  "mita": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-mita"
+    ],
+    "note": "条目写平时由 ATO 自动驾驶、有一名司机，没有写等级，按此推为 GoA2"
+   },
+   "signal": {
+    "value": "ATC / ATO",
+    "level": "official",
+    "sources": [
+     "toei-spec"
+    ]
+   },
+   "topKmh": {
+    "value": 75,
+    "level": "official",
+    "sources": [
+     "toei-run"
+    ],
+    "note": "都营公布的全线最高速度。日文条目写目黑到白金高轮一段是 80"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "ginza": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-ginza"
+    ],
+    "note": "条目的保安装置只有新 CS-ATC 和自动停站，没有 ATO；一人乘务，车上仍有司机，推为 GoA1"
+   },
+   "signal": {
+    "value": "新 CS-ATC / TASC",
+    "level": "secondary",
+    "sources": [
+     "ja-ginza"
+    ]
+   },
+   "topKmh": {
+    "value": 65,
+    "level": "secondary",
+    "sources": [
+     "ja-ginza"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "marunouchi": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-marunouchi"
+    ],
+    "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC / ATO",
+    "level": "secondary",
+    "sources": [
+     "ja-marunouchi"
+    ]
+   },
+   "topKmh": {
+    "value": 75,
+    "level": "secondary",
+    "sources": [
+     "ja-marunouchi"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "marunouchi-branch": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-marunouchi"
+    ],
+    "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+   },
+   "signal": {
+    "value": "CBTC / ATO",
+    "level": "secondary",
+    "sources": [
+     "ja-marunouchi"
+    ]
+   },
+   "topKmh": {
+    "value": 65,
+    "level": "secondary",
+    "sources": [
+     "ja-marunouchi"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "hibiya": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-hibiya"
+    ],
+    "note": "条目写 2020 年 3 月 28 日统一成 20 米车的同时开始 ATO 运行，车上有司机和车长，没有写等级，推为 GoA2"
+   },
+   "signal": {
+    "value": "新 CS-ATC / ATO",
+    "level": "secondary",
+    "sources": [
+     "ja-hibiya"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ja-hibiya"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "tozai": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-tozai"
+    ],
+    "note": "条目写有 ATC，没有写平时自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "新 CS-ATC（数字式）",
+    "level": "secondary",
+    "sources": [
+     "ja-tozai"
+    ]
+   },
+   "topKmh": {
+    "value": 100,
+    "level": "secondary",
+    "sources": [
+     "ja-tozai"
+    ],
+    "note": "条目写只有浦安到妙典之间能开到 100，地下区间最高 80，见 caps"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "slant",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "chiyoda": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-chiyoda"
+    ],
+    "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+   },
+   "signal": {
+    "value": "新 CS-ATC / ATO",
+    "level": "secondary",
+    "sources": [
+     "ja-chiyoda"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ja-chiyoda"
+    ],
+    "note": "绫濑到北绫濑最高 60，见 caps"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "yurakucho": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-yurakucho"
+    ],
+    "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+   },
+   "signal": {
+    "value": "新 CS-ATC / ATO",
+    "level": "secondary",
+    "sources": [
+     "ja-yurakucho"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ja-yurakucho"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "hanzomon": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-hanzomon"
+    ],
+    "note": "条目写有 ATC，没有写平时自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "新 CS-ATC",
+    "level": "secondary",
+    "sources": [
+     "ja-hanzomon"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ja-hanzomon"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "namboku": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-namboku"
+    ],
+    "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+   },
+   "signal": {
+    "value": "新 CS-ATC / ATO",
+    "level": "secondary",
+    "sources": [
+     "ja-namboku"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ja-namboku"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "fukutoshin": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-fukutoshin"
+    ],
+    "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+   },
+   "signal": {
+    "value": "新 CS-ATC / ATO",
+    "level": "secondary",
+    "sources": [
+     "ja-fukutoshin"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ja-fukutoshin"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "asakusa": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-asakusa"
+    ],
+    "note": "司机手动驾驶，C-ATS 连续查速度，推为 GoA1"
+   },
+   "signal": {
+    "value": "C-ATS",
+    "level": "official",
+    "sources": [
+     "toei-spec"
+    ]
+   },
+   "topKmh": {
+    "value": 70,
+    "level": "official",
+    "sources": [
+     "toei-run"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "shinjuku": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-shinjuku"
+    ],
+    "note": "条目写有 ATC，没有写平时自动驾驶，推为 GoA1"
+   },
+   "signal": {
+    "value": "ATC",
+    "level": "official",
+    "sources": [
+     "toei-spec"
+    ]
+   },
+   "topKmh": {
+    "value": 75,
+    "level": "official",
+    "sources": [
+     "toei-run"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "oedo": {
+   "way": {
+    "value": "GoA2",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ja-oedo"
+    ],
+    "note": "条目写平时由 ATO 驾驶、车上有乘务员，没有写等级，推为 GoA2"
+   },
+   "signal": {
+    "value": "ATC / ATO",
+    "level": "official",
+    "sources": [
+     "toei-spec"
+    ]
+   },
+   "topKmh": {
+    "value": 70,
+    "level": "official",
+    "sources": [
+     "toei-run"
+    ],
+    "note": "全线最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  }
+ },
+ "trains": {}
+}

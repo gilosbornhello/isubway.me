@@ -1,0 +1,624 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "各条线都用 7000 型代表，线上还有 3000、6000 型。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-net": {
+      "title": "Washington Metro",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389479292",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "最高速度、供电、轨距。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-cars": {
+      "title": "Washington Metro rolling stock",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392666607",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "7000 型车：尺寸、编组、加速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "7000-series": {}
+  },
+  "fleets": {
+    "red-7000-series": {
+      "line": "red",
+      "remark": "线上还有 3000、6000 型。也有八节的车",
+      "type": {
+        "value": "7000-series",
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "2024 年起全网推行六节"
+      },
+      "lengthM": {
+        "value": 137.16,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 75 英尺（22.86 m），六节相加"
+      },
+      "widthM": {
+        "value": 3.09,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全线最高速度"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "条目写每秒 2.8 英里每小时，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "没有查到，照起步加速度推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动稍大"
+      }
+    },
+    "blue-7000-series": {
+      "line": "blue",
+      "remark": "线上还有 3000、6000 型。也有八节的车",
+      "type": {
+        "value": "7000-series",
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "2024 年起全网推行六节"
+      },
+      "lengthM": {
+        "value": 137.16,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 75 英尺（22.86 m），六节相加"
+      },
+      "widthM": {
+        "value": 3.09,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全线最高速度"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "条目写每秒 2.8 英里每小时，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "没有查到，照起步加速度推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动稍大"
+      }
+    },
+    "orange-7000-series": {
+      "line": "orange",
+      "remark": "线上还有 3000、6000 型。也有八节的车",
+      "type": {
+        "value": "7000-series",
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "2024 年起全网推行六节"
+      },
+      "lengthM": {
+        "value": 137.16,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 75 英尺（22.86 m），六节相加"
+      },
+      "widthM": {
+        "value": 3.09,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全线最高速度"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "条目写每秒 2.8 英里每小时，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "没有查到，照起步加速度推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动稍大"
+      }
+    },
+    "silver-7000-series": {
+      "line": "silver",
+      "remark": "线上还有 3000、6000 型。也有八节的车",
+      "type": {
+        "value": "7000-series",
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "2024 年起全网推行六节"
+      },
+      "lengthM": {
+        "value": 137.16,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 75 英尺（22.86 m），六节相加"
+      },
+      "widthM": {
+        "value": 3.09,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全线最高速度"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "条目写每秒 2.8 英里每小时，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "没有查到，照起步加速度推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动稍大"
+      }
+    },
+    "silvernc-7000-series": {
+      "line": "silvernc",
+      "remark": "线上还有 3000、6000 型。也有八节的车",
+      "type": {
+        "value": "7000-series",
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "2024 年起全网推行六节"
+      },
+      "lengthM": {
+        "value": 137.16,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 75 英尺（22.86 m），六节相加"
+      },
+      "widthM": {
+        "value": 3.09,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全线最高速度"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "条目写每秒 2.8 英里每小时，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "没有查到，照起步加速度推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动稍大"
+      }
+    },
+    "yellow-7000-series": {
+      "line": "yellow",
+      "remark": "线上还有 3000、6000 型。也有八节的车",
+      "type": {
+        "value": "7000-series",
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "2024 年起全网推行六节"
+      },
+      "lengthM": {
+        "value": 137.16,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 75 英尺（22.86 m），六节相加"
+      },
+      "widthM": {
+        "value": 3.09,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全线最高速度"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "条目写每秒 2.8 英里每小时，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "没有查到，照起步加速度推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动稍大"
+      }
+    },
+    "green-7000-series": {
+      "line": "green",
+      "remark": "线上还有 3000、6000 型。也有八节的车",
+      "type": {
+        "value": "7000-series",
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "普通异步电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "2024 年起全网推行六节"
+      },
+      "lengthM": {
+        "value": 137.16,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 75 英尺（22.86 m），六节相加"
+      },
+      "widthM": {
+        "value": 3.09,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "全线最高速度"
+      },
+      "startAccelMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "条目写每秒 2.8 英里每小时，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.25,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "没有查到，照起步加速度推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动稍大"
+      }
+    }
+  },
+  "routes": {
+    "red-shady-grove-to-glenmont": "red-7000-series",
+    "red-glenmont-to-shady-grove": "red-7000-series",
+    "blue-franconia-springfield-to-downtown-largo": "blue-7000-series",
+    "blue-downtown-largo-to-franconia-springfield": "blue-7000-series",
+    "orange-vienna-to-new-carrollton": "orange-7000-series",
+    "orange-new-carrollton-to-vienna": "orange-7000-series",
+    "silver-ashburn-to-downtown-largo": "silver-7000-series",
+    "silver-downtown-largo-to-ashburn": "silver-7000-series",
+    "silvernc-ashburn-to-new-carrollton": "silvernc-7000-series",
+    "silvernc-new-carrollton-to-ashburn": "silvernc-7000-series",
+    "yellow-huntington-to-greenbelt": "yellow-7000-series",
+    "yellow-greenbelt-to-huntington": "yellow-7000-series",
+    "yellow-huntington-to-mount-vernon-square": "yellow-7000-series",
+    "yellow-mount-vernon-square-to-huntington": "yellow-7000-series",
+    "green-branch-avenue-to-greenbelt": "green-7000-series",
+    "green-greenbelt-to-branch-avenue": "green-7000-series"
+  },
+  "services": {}
+}

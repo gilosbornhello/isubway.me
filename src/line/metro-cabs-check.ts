@@ -1,3 +1,4 @@
+import { isFormat } from './city-facts.ts'
 import type { ShanghaiNetwork } from './shanghai-schema.ts'
 
 // 核对 metro-cabs.json。只给测试用，不进正式脚本。
@@ -11,7 +12,7 @@ const oneOf = (list: readonly string[]) => (value: unknown): boolean => isText(v
 
 /** 返回问题，没有问题是空表 */
 export function cabProblems(data: unknown, { lines }: Pick<ShanghaiNetwork, 'lines'>, fleets: ReadonlyMap<string, string>): string[] {
-  if (!isRecord(data) || data.schema !== 'itrain.shanghai-cabs/1') return ['格式不对']
+  if (!isRecord(data) || !isFormat(data.schema, 'cabs')) return ['格式不对']
   const { sources, ways, cabs, fronts, play, lines: own, trains } = data, problems: string[] = []
   if (!isRecord(sources) || !isRecord(ways) || !isRecord(cabs) || !isRecord(fronts) || !isRecord(play) || !isRecord(own) || !isRecord(trains)) return ['缺少一大项']
   for (const [id, source] of Object.entries(sources)) for (const key of ['title', 'publisher', 'url', 'date', 'accessed', 'scope']) if (!isRecord(source) || !isText(source[key])) problems.push(`来源 ${id} 缺 ${key}`)
@@ -25,7 +26,9 @@ export function cabProblems(data: unknown, { lines }: Pick<ShanghaiNetwork, 'lin
     if (cited.length === 0 || cited.some((id) => !isText(id) || !Object.hasOwn(sources, id))) problems.push(`${name} 没有来源`)
     if ((fact.level === 'inferred') !== cited.includes('design')) problems.push(`${name} 的等级和来源对不上`)
   }
-  for (const [list, known] of [[ways, WAYS], [cabs, CABS], [fronts, FRONTS]] as const) if (Object.keys(list).join() !== known.join()) problems.push(`${known[0] ?? ''} 那一组不全`)
+  // 有司机自己开的线，才多写一档 GoA1；有没查到等级的线，才多写一档 unknown
+  const WAY_IDS = [...('GoA1' in ways ? ['GoA1'] : []), ...WAYS, ...('unknown' in ways ? ['unknown'] : [])]
+  for (const [list, known] of [[ways, WAY_IDS], [cabs, CABS], [fronts, FRONTS]] as const) if (Object.keys(list).join() !== known.join()) problems.push(`${known[0] ?? ''} 那一组不全`)
   for (const [id, way] of Object.entries(ways)) {
     if (!isRecord(way) || !isText(way.name) || !isText(way.short) || !isText(way.who)) { problems.push(`${id} 没写全`); continue }
     check(`${id} 的步骤`, way.steps, (value) => Array.isArray(value) && value.length > 0 && value.every(isText))
@@ -43,13 +46,16 @@ export function cabProblems(data: unknown, { lines }: Pick<ShanghaiNetwork, 'lin
   for (const id of ids) {
     const line = own[id]
     if (!isRecord(line)) { problems.push(`${id} 没有写`); continue }
-    check(`${id} 的驾驶方式`, line.way, oneOf(WAYS))
+    check(`${id} 的驾驶方式`, line.way, oneOf(WAY_IDS))
+    if (isRecord(line.way) && (line.way.value === 'unknown') !== (line.way.level === 'unknown')) problems.push(`${id} 没有查到等级，值和等级要都写未知`)
     check(`${id} 的信号`, line.signal, isText)
     check(`${id} 的最高速度`, line.topKmh, isPositive)
     check(`${id} 的驾驶室`, line.cab, oneOf(CABS))
     check(`${id} 的车头`, line.front, oneOf(FRONTS))
     if (line.later !== undefined) check(`${id} 的打算`, line.later, isText)
   }
+  if (data.routes !== undefined && !isRecord(data.routes)) problems.push('交路说明的格式不对')
+  for (const [id, fact] of Object.entries(isRecord(data.routes) ? data.routes : {})) check(`${id} 的说明`, fact, isText)
   for (const [id, train] of Object.entries(trains)) {
     if (!isRecord(train) || !isText(train.name) || !isPositive(train.units) || !isText(train.of) || fleets.get(train.of) !== train.line) { problems.push(`${id} 没写全，或不是这条线的车`); continue }
     check(`${id} 的型号`, train.model, isText)

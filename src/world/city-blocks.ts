@@ -1,3 +1,4 @@
+import { cityCentre } from '../line/city-facts.ts'
 import { buildingAt, buildingCount } from '../line/shanghai-city.ts'
 import type { CityMask } from '../line/shanghai-mask.ts'
 import type { ShanghaiCorridor } from '../line/shanghai-schema.ts'
@@ -17,10 +18,16 @@ export interface Block {
   readonly heightM: number
   /** 从多高开始，裙房上的塔楼大于 0 */
   readonly baseM: number
+  /** 桥墩托着的桥面有多高。桥面揭开时墩子跟着它一起收，不另看墩顶。不给就看墩顶 */
+  readonly deckM?: number
+  /** 桥墩的腿离它托着的那股轨道的中线多远，沿南北边量。近景画了这股轨道的墩，远处的就按轨道的位置让开 */
+  readonly asideM?: number
   readonly turnRad: number
   readonly kind: BlockKind
   /** 0 至 1，用来给颜色一点差别 */
   readonly tone: number
+  /** 同一个小区共用的编号，里面的楼彼此相近。不给就按位置分 */
+  readonly estate?: number
 }
 /** 四周街道围起来的一块地，画铺装和草地 */
 export interface Parcel extends Flat { readonly eastWestM: number; readonly northSouthM: number; readonly turnRad: number; readonly use: ParcelUse; readonly tone: number }
@@ -47,8 +54,6 @@ export interface BlocksOptions {
 
 /** 画示意街区的范围，够到远郊各站 */
 const AREA = { westM: -42_000, eastM: 42_000, northM: -34_000, southM: 34_000 } as const
-/** 人民广场附近，城市密度从这里往外降 */
-const CENTRE = { x: 2500, z: -2900 } as const
 const CORE_M = 8200, SKYLINE_M = 1100, STOP_REACH_M = 1500
 /** 街道占去的宽度 */
 const STREET_M = 24
@@ -63,8 +68,9 @@ const GAP = { everyM: 21, share: 0.5, indexM: 330 } as const
 /** 格子记住这么多，来回看同一处不用重算 */
 const MOST_KEPT = 6000
 
+const CORNERS = [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const
 export function createBlocks({ mask, stops, guides = [], cores = [], areas }: BlocksOptions): Blocks {
-  const districts = createDistricts(AREA, createDirections(guides)), near = new Map<string, Flat[]>()
+  const CENTRE = cityCentre(), districts = createDistricts(AREA, createDirections(guides)), near = new Map<string, Flat[]>()
   for (const stop of stops) {
     const key = `${Math.floor(stop.x / STOP_REACH_M)},${Math.floor(stop.z / STOP_REACH_M)}`
     near.set(key, [...(near.get(key) ?? []), stop])
@@ -93,10 +99,10 @@ export function createBlocks({ mask, stops, guides = [], cores = [], areas }: Bl
   }
   type Plan = NonNullable<ReturnType<typeof planOf>>
 
-  const place = ({ x, z, turnRad }: Plan, { east, south, eastWestM, northSouthM, heightM, baseM = 0, kind }: Local, tone: number): Block =>
-    ({ x: x + east * Math.cos(turnRad) - south * Math.sin(turnRad), z: z + east * Math.sin(turnRad) + south * Math.cos(turnRad), eastWestM, northSouthM, heightM, baseM, turnRad, kind, tone })
+  const place = ({ x, z, turnRad, key }: Plan, { east, south, eastWestM, northSouthM, heightM, baseM = 0, kind }: Local, tone: number): Block =>
+    ({ x: x + east * Math.cos(turnRad) - south * Math.sin(turnRad), z: z + east * Math.sin(turnRad) + south * Math.cos(turnRad), eastWestM, northSouthM, heightM, baseM, turnRad, kind, tone, estate: Math.floor(chance(key, 9, 9) * 65536) })
   /** 江边让出一条。附近有地标时遮罩先报地标，会把江挡住，所以四角再各查一次 */
-  const isOffBank = ({ x, z, eastWestM, northSouthM, turnRad }: Block, reachM: number) => mask.coverAt(x, z, reachM + BANK_M) === 'open' || [[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([p = 0, q = 0]) => {
+  const isOffBank = ({ x, z, eastWestM, northSouthM, turnRad }: Block, reachM: number) => mask.coverAt(x, z, reachM + BANK_M) === 'open' || CORNERS.every(([p, q]) => {
     const right = p * eastWestM / 2, down = q * northSouthM / 2, c = Math.cos(turnRad), s = Math.sin(turnRad)
     return mask.coverAt(x + right * c - down * s, z + right * s + down * c, BANK_M) !== 'river'
   })
@@ -121,6 +127,8 @@ export function createBlocks({ mask, stops, guides = [], cores = [], areas }: Bl
     // 楼都被道路、江岸挤掉的地块当作绿地，不留一片空铺装
     return { key: plan.key, x: plan.x, z: plan.z, blocks, parcel: parcelOf(blocks.length > 0 ? plan : { ...plan, use: 'green' }) }
   }
+  /** 只要地块、不要楼：有一栋落地的放得下，就不是绿地，不必把每一栋都查完 */
+  const parcelOnly = (plan: Plan): Parcel | null => parcelOf(LAYOUTS[plan.use](plan.ground).some((local, k) => (local.baseM ?? 0) === 0 && isFree(place(plan, local, chance(plan.key, 3, k)))) ? plan : { ...plan, use: 'green' })
   const known = new Map<number, Cell | null>()
   function cellOf(plot: Plot): Cell | null {
     const kept = known.get(plot.key)
@@ -168,12 +176,17 @@ export function createBlocks({ mask, stops, guides = [], cores = [], areas }: Bl
     return out
   }
 
-  const plansOf = (index: number) => districts.plots(index).flatMap((plot) => { const plan = planOf(plot); return plan ? [plan] : [] })
+  // 同一行先问远处的楼、再问地块，两回用同一份
+  let row: { readonly index: number; readonly plans: readonly Plan[] } | null = null
+  const plansOf = (index: number): readonly Plan[] => {
+    if (row?.index !== index) row = { index, plans: districts.plots(index).flatMap((plot) => { const plan = planOf(plot); return plan ? [plan] : [] }) }
+    return row.plans
+  }
   const cellsNear = (x: number, z: number, radiusM: number) => districts.around(x, z, radiusM).flatMap((plot) => { const cell = cellOf(plot); return cell ? [cell] : [] })
   return {
     rowCount: districts.count,
     farRow: (index) => plansOf(index).flatMap((plan) => roughOf(plan.use, plan.ground).map((local, k) => place(plan, local, chance(plan.key, 3, k))).filter(isFree)),
-    parcelRow: (index) => districts.plots(index).flatMap((plot) => { const parcel = cellOf(plot)?.parcel; return parcel ? [parcel] : [] }),
+    parcelRow: (index) => plansOf(index).flatMap((plan) => { const parcel = parcelOnly(plan); return parcel ? [parcel] : [] }),
     nearCells: cellsNear,
     nearTrees: (x, z, radiusM) => [...cellsNear(x, z, radiusM).flatMap(treesOf), ...treesBetween(x, z, radiusM)],
   }

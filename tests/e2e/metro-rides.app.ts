@@ -3,8 +3,10 @@ import { mkdirSync } from 'node:fs'
 import { after, before } from 'node:test'
 import { chromium, type Browser, type Page } from 'playwright'
 import { preview, type PreviewServer } from 'vite'
-import { RIDES, type Ride } from '../../src/line/metro-rides.ts'
+import { rides, type Ride } from '../../src/line/metro-rides.ts'
 import { frames } from './metro.app.ts'
+
+const RIDES = rides()
 
 // 首页和短程共用：生产构建、真 Chrome。每个测试文件用自己的端口，几个文件可以同时跑。
 

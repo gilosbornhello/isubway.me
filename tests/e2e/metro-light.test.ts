@@ -4,7 +4,7 @@ import { after, test } from 'node:test'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import type { QualityChoice } from '../../src/world/quality.ts'
-import type { LightShot, Measured, mouths, Patch } from './metro-light.page.ts'
+import type { LampSeen, LightShot, Measured, mouths, Patch } from './metro-light.page.ts'
 
 // 真 Chrome 里的全网灯光：量台面、隧道壁、车灯这些地方的亮度，看灯是不是真的在变。样张留给人看。
 
@@ -32,6 +32,9 @@ const LINE_1 = '1-xinzhuang-to-fujin-road', LINE_3 = '3-shanghai-south-railway-s
 const TUNNEL: LightShot = { route: LINE_1, station: '1/xujiahui', byM: -500, distanceM: 0, kmh: 40 }
 /** 1 号线出莘庄方向的地面段，进洞的地方在这座站后面 */
 const OPEN: LightShot = { route: LINE_3, station: '3/hongkou-football-stadium', byM: -300, distanceM: 0, kmh: 40 }
+
+/** 一盏灯自己至少要有这么多个亮点，才算认得出 */
+const LAMP_PX = 8
 
 test('搭得起来', async () => { await call('open', 1200, 750) })
 
@@ -65,7 +68,7 @@ test('画布不透：台面上的字不会露出网页底色', async () => {
   for (const shot of [TUNNEL, OPEN]) assert.equal((await measure(shot, { x: 0, y: 0, w: 1, h: 1 })).clear, 0)
 })
 
-test('车外：车头两盏白灯、车尾两盏红灯，露天和地下都认得出；没有整幅变暗', async () => {
+test('车外：车头两盏白灯、车尾两盏红灯，露天和地下都认得出；没有整幅变暗', async (t) => {
   // 地下从剖口上面往下看，镜头太低会被路面挡住
   for (const [name, base, look] of [['高架', OPEN, { distanceM: 46, turnRad: 2.75, riseRad: -0.25 }], ['地下', TUNNEL, { distanceM: 60, turnRad: 2.9, riseRad: 0.1 }]] as const) {
     const front: LightShot = { ...base, ...look }, rear: LightShot = { ...base, distanceM: 260, turnRad: 0, riseRad: 0 }
@@ -75,6 +78,16 @@ test('车外：车头两盏白灯、车尾两盏红灯，露天和地下都认�
     assert.ok((ahead?.white ?? 0) > 0.00004, `${name}车头白灯 ${ahead?.white}`)
     assert.ok((behind?.red ?? 0) > 0.00002, `${name}车尾红灯 ${behind?.red}`)
     assert.ok((behind?.mean ?? 0) > 0.35, `${name}整幅只有 ${behind?.mean}`)
+    // 整幅里的白点可能是路上的白车。所以再逐盏看：灯所在的那一小块要亮，关了光斑就不亮
+    for (const [end, shot, first, colour] of [['车头', front, 0, 'white'], ['车尾', rear, 2, 'red']] as const) {
+      const lit = await call<LampSeen[]>('lamps', shot, true), dark = await call<LampSeen[]>('lamps', shot, false)
+      for (const i of [first, first + 1]) {
+        const on = lit[i] ?? assert.fail(), off = dark[i] ?? assert.fail()
+        t.diagnostic(`${name}${end}第 ${i - first + 1} 盏在 ${(on.x * 100).toFixed(1)}%、${(on.y * 100).toFixed(1)}%：亮 ${on[colour]} 点，关掉 ${off[colour]} 点`)
+        assert.ok(on.x > 0 && on.x < 1 && on.y > 0 && on.y < 1, `${name}${end}的灯不在画面里`)
+        assert.ok(on[colour] >= LAMP_PX && on[colour] >= off[colour] + LAMP_PX / 2, `${name}${end}第 ${i - first + 1} 盏亮 ${on[colour]} 点，关掉 ${off[colour]} 点`)
+      }
+    }
   }
 })
 

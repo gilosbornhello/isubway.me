@@ -1,0 +1,83 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "平日的行车间隔，秒，取自线路条目，写范围的取中间。hours 是早高峰起止、晚高峰起止，条目没有写钟点，推定。共用段只数自己的车。",
+  "sources": {
+    "wiki-red": {
+      "title": "Red Line (Washington Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390099611",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "红线：站序、启用日期、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-blue": {
+      "title": "Blue Line (Washington Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390737444",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "蓝线：站序、启用日期、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-orange": {
+      "title": "Orange Line (Washington Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390737337",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "橙线：站序、启用日期、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-silver": {
+      "title": "Silver Line (Washington Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391233085",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "银线：站序、启用日期、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-yellow": {
+      "title": "Yellow Line (Washington Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389917313",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "黄线：站序、启用日期、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-green": {
+      "title": "Green Line (Washington Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1380153382",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "绿线：站序、启用日期、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "unknown": {},
+  "lines": {
+    "red": {"hours": [6, 9, 16, 19], "level": "public", "kind": "average", "source": "wiki-red", "date": "2026-12-25 看到的条目", "zones": [{"between": ["shady-grove", "glenmont"], "am": 270, "flat": 360, "pm": 270, "other": 600}], "note": "高峰 4 到 5 分钟，平峰 6 分钟，21:30 以后 10 分钟。"},
+    "blue": {"hours": [6, 9, 16, 19], "level": "public", "kind": "average", "source": "wiki-blue", "date": "2026-12-25 看到的条目", "zones": [{"between": ["franconia-springfield", "downtown-largo"], "am": 570, "flat": 720, "pm": 570, "other": 900}], "note": "高峰 9 到 10 分钟，平峰 12 分钟，21:30 以后 15 分钟。"},
+    "orange": {"hours": [6, 9, 16, 19], "level": "public", "kind": "average", "source": "wiki-orange", "date": "2026-12-25 看到的条目", "zones": [{"between": ["vienna", "new-carrollton"], "am": 570, "flat": 720, "pm": 570, "other": 900}], "note": "高峰 9 到 10 分钟，平峰 12 分钟，21:30 以后 15 分钟。"},
+    "silver": {"hours": [6, 9, 16, 19], "level": "public", "kind": "average", "source": "wiki-silver", "date": "2026-12-25 看到的条目", "zones": [{"between": ["ashburn", "downtown-largo"], "am": 1140, "flat": 1440, "pm": 1140, "other": 1800}], "note": "只数往拉戈的车。阿什本到体育场-军械库两个方向合起来高峰 9 到 10 分钟、平峰 12 分钟，按一半一半推。"},
+    "silvernc": {"hours": [6, 9, 16, 19], "level": "public", "kind": "average", "source": "wiki-silver", "date": "2026-12-25 看到的条目", "zones": [{"between": ["ashburn", "new-carrollton"], "am": 1140, "flat": 1440, "pm": 1140, "other": 1800}], "note": "只数往新卡罗尔顿的车。阿什本到体育场-军械库两个方向合起来高峰 9 到 10 分钟、平峰 12 分钟，按一半一半推。"},
+    "yellow": {"hours": [6, 9, 16, 19], "level": "public", "kind": "average", "source": "wiki-yellow", "date": "2026-12-25 看到的条目", "zones": [{"between": ["huntington", "mount-vernon-square"], "am": 360, "flat": 360, "pm": 360, "other": 450}, {"between": ["mount-vernon-square", "greenbelt"], "am": 720, "flat": 720, "pm": 720, "other": 900}], "note": "21:30 以前 6 分钟，以后 7 分半。弗农山广场以北只有一半的车。"},
+    "green": {"hours": [6, 9, 16, 19], "level": "public", "kind": "average", "source": "wiki-green", "date": "2026-12-25 看到的条目", "zones": [{"between": ["branch-avenue", "greenbelt"], "am": 360, "flat": 360, "pm": 360, "other": 450}], "note": "21:30 以前 6 分钟，以后 7 分半。"}
+  }
+}

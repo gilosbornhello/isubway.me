@@ -1,0 +1,71 @@
+{
+ "schema": "itrain.city-berths/1",
+ "note": "地图的线路关系和资料写的停车股道不一样时，这里逐条登记停哪一股，构建时把中线换过去。没有来源说明停哪一股的不登记，地图没画的股道不补。写法见 docs/07 和 data/shanghai/berths.md",
+ "sources": {
+  "zh-dongnanjiao": {
+   "title": "东南角站",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=94237415",
+   "accessed": "2026-12-25",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "caveat": "二手资料，不是运营方确认"
+  },
+  "overture-rail": {
+   "title": "Overture Maps 2026-12-16.0 交通主题的铁路线段",
+   "publisher": "Overture Maps Foundation；原始数据来自 OpenStreetMap contributors",
+   "url": "https://docs.overturemaps.org/guides/transportation/",
+   "accessed": "2026-12-25",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors，Overture Maps Foundation",
+   "level": "public",
+   "caveat": "只画了渡线的位置，没有写道岔型号。每条的编号和版本见 source/berths.json"
+  },
+  "gb-50157-turnout": {
+   "title": "GB 50157-2013《地铁设计规范》第 6.2 节条文说明：9 号道岔侧向 35 km/h",
+   "url": "https://gf.cabr-fire.com/m/article-11359.htm",
+   "accessed": "2026-12-25",
+   "licence": "只引用事实",
+   "level": "public",
+   "caveat": "条文转载页。是规范里的数，不是这几处道岔的实际限速"
+  }
+ },
+ "records": [
+  {
+   "id": "line4-dongnanjiao-depart",
+   "route": "4-dongnanjiao-to-xinxingcun",
+   "station": "东南角",
+   "track": "东侧股道",
+   "level": "public",
+   "side": "right",
+   "source": "zh-dongnanjiao",
+   "evidence": [
+    "zh-dongnanjiao",
+    "overture-rail"
+   ],
+   "after": null,
+   "before": 13447662235,
+   "path": [
+    {
+     "way": 1019630242,
+     "from": 9404097351,
+     "to": 13447662234
+    },
+    {
+     "way": 1466166319,
+     "from": 13447662234,
+     "to": 13447662235
+    }
+   ],
+   "turnout": {
+    "kmh": 35,
+    "source": "gb-50157-turnout",
+    "note": "站前折返要走渡线，按 9 号道岔侧向推 35 km/h。道岔在哪里照地图，也是推定，没有配线图可对",
+    "ways": [
+     1466166319
+    ]
+   },
+   "note": "条目写站前单渡线折返，受渡线方向限制，只用东侧那股。地图的线路关系把发车画在西边那股，这里改从东边那股开出，过渡线回到正线",
+   "undoWhen": "地图的线路关系把发车的车也画到这一股以后，或站前折返取消以后"
+  }
+ ]
+}

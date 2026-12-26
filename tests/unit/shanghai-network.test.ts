@@ -6,6 +6,7 @@ import { createProjection, unpackLine } from '../../src/line/shanghai-geo.ts'
 import { UNKNOWN_FIELDS, type MetroRoute, type ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { buildNetwork } from '../../tools/shanghai-network.ts'
 import { decodeGeo, type SourceFile } from '../../tools/shanghai-source.ts'
+import { isSwapped, MOVED, rawAt } from './shanghai-berths.shared.ts'
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), 'utf8'))
 const net: ShanghaiNetwork = read('shanghai/network.json')
@@ -93,19 +94,26 @@ function walkSource(route: MetroRoute) {
 for (const [label, network] of [['原图', untouched], ['运行时', net]] as const) test(`${label}：线形逐点取自关系成员，误差不超过 1 cm；停靠点里程误差不超过 5 cm`, () => {
   for (const route of network.routes) {
     const raw = walkSource(route)
-    const built = route.tracks.flatMap((i, k) => unpackLine(network.tracks[i]?.points ?? []).slice(k === 0 ? 0 : 1))
-    assert.equal(built.length, raw.points.length, route.id)
+    // 换过股道的几段另由 shanghai-berths.test.ts 对公开轨道核；其余每一点照旧对关系成员。原图没有换，id 对不上表
+    const id = network === net ? route.id : '', moved = MOVED[id]
+    const all = route.tracks.flatMap((i, k) => unpackLine(network.tracks[i]?.points ?? []).slice(k === 0 ? 0 : 1))
+    let along = 0
+    const built = all.filter((p, i) => { const q = all[i - 1]; if (q) along += Math.hypot(p[0] - q[0], p[1] - q[1]) / 100; return rawAt(id, along) !== null })
+    const kept = raw.points.filter((_, i) => !isSwapped(id, raw.along[i] ?? assert.fail()))
+    assert.equal(built.length, kept.length, route.id)
     built.forEach(([x, y], i) => {
-      const p = raw.points[i] ?? assert.fail()
+      const p = kept[i] ?? assert.fail()
       assert.ok(Math.hypot(x / 100 - p.x, y / 100 - p.y) <= 0.01, `${route.id} 第 ${i} 点`)
     })
-    assert.ok(Math.abs(route.lengthM - (raw.along.at(-1) ?? 0)) <= 0.05, route.id)
+    assert.ok(Math.abs(route.lengthM - (raw.along.at(-1) ?? 0) - (moved?.longerM ?? 0)) <= 0.05, route.id)
     // 停靠点和过站点合起来，正好是关系里的全部成员；推定位置没有节点，由 shanghai-corrections.test.ts 核对
     const mapped = [...route.stops, ...route.passes].sort((p, q) => p.m - q.m).flatMap(({ node, m }) => (node === null ? [] : [{ node, m }]))
-    assert.equal(mapped.length, raw.stops.length - (route.loop ? 1 : 0), route.id)
+    const nodes = raw.stops.map(([node]) => node).filter((node) => !isSwapped(id, raw.along[raw.at.get(node) ?? -1] ?? NaN))
+    assert.equal(nodes.length, raw.stops.length - (moved?.swaps.length ?? 0), route.id)
+    assert.equal(mapped.length, nodes.length - (route.loop ? 1 : 0), route.id)
     mapped.forEach((stop, i) => {
-      assert.equal(stop.node, raw.stops[i]?.[0])
-      assert.ok(Math.abs(stop.m - (raw.along[raw.at.get(stop.node) ?? -1] ?? NaN)) <= 0.05, `${route.id} ${stop.node}`)
+      assert.equal(stop.node, nodes[i])
+      assert.ok(Math.abs((rawAt(id, stop.m) ?? NaN) - (raw.along[raw.at.get(stop.node) ?? -1] ?? NaN)) <= 0.05, `${route.id} ${stop.node}`)
     })
   }
 })
@@ -139,9 +147,19 @@ test('短线、大站车、直达车只作记录，不混进全停站交路', ()
 })
 
 test('地下、高架、地面、未知只按标签判断，layer 异常不当深度', () => {
-  const tagsOf = new Map(metro.elements.filter((e) => e.type === 'way').map((e) => [e.id, e.tags]))
+  // 换股道换上去的轨道有自己的公开原件，一样查标签
+  const added: SourceFile = read('shanghai/source/corrections/berths.json')
+  const tagsIn = ({ elements }: SourceFile) => new Map(elements.filter((e) => e.type === 'way').map((e) => [e.id, e.tags]))
+  const mapped = tagsIn(metro), addedTags = tagsIn(added)
   for (const track of net.tracks) {
+    const tagsOf = track.part ? addedTags : mapped
     const tags = tagsOf.get(track.way) ?? assert.fail()
+    if (track.part && track.level === 'inferred') {
+      // 没有桥隧标签的渡线照相邻正线推，要写明
+      assert.ok(!tags['bridge'] && tags['tunnel'] !== 'yes' && track.note)
+      assert.equal(track.layerTag, tags['layer'] ?? null)
+      continue
+    }
     if (track.structure === 'underground') assert.equal(tags['tunnel'], 'yes')
     else if (track.structure === 'elevated') assert.equal(tags['bridge'], 'yes')
     else assert.ok(!tags['bridge'] && tags['tunnel'] !== 'yes')

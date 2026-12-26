@@ -1,4 +1,5 @@
 import { Group, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, PlaneGeometry, type BufferGeometry, type Material } from 'three'
+import { linesFor } from '../line/joined-lines.ts'
 import { pathPoints } from '../line/shanghai-city.ts'
 import type { ShanghaiRoutes } from '../line/shanghai-route.ts'
 import type { ShanghaiNetwork } from '../line/shanghai-schema.ts'
@@ -12,7 +13,16 @@ import { metroMaterial, rgb, stopMaterial, type CityUniforms, type LineUniforms 
 /** 自己配的一套颜色，只为在冷灰底上分得开，与运营方的线路色无关 */
 export const LINE_COLOURS: Readonly<Record<string, number>> = {
   1: 0x1f8f7d, 2: 0xc4553b, 3: 0x3c6fb4, 4: 0xd08a1f, 5: 0x7a9a35, 6: 0x9b4f86, 7: 0x2f7fa3, 8: 0xa8433f, 9: 0x5f62b8, 10: 0x4f9a52,
-  11: 0xb8622a, 12: 0x3a5f78, 13: 0xc2587c, 14: 0x6f7d2c, 15: 0x7b55a8, 16: 0x2a9a9c, 17: 0x9a6b3f, 18: 0x4a86c9, pujiang: 0x7c6f8e, maglev: 0x59666c,
+  11: 0xb8622a, 12: 0x3a5f78, 13: 0xc2587c, 14: 0x6f7d2c, 15: 0x7b55a8, 16: 0x2a9a9c, 17: 0x9a6b3f, 18: 0x4a86c9, 20: 0x2c8a6e, '6b': 0xb06a95, pujiang: 0x7c6f8e, maglev: 0x59666c,
+  // 北京
+  19: 0x8c6bb5, fangshan: 0xb58a3a, batong: 0x4aa595, daxing: 0xdba552, changping: 0xa85f9a, yizhuang: 0xc0507a, yanfang: 0xc46f45, 'daxing-airport': 0x3d72a8, s1: 0x8a6a4c, xijiao: 0x5a9440,
+  // 东京
+  ginza: 0xc98a2b, marunouchi: 0xb8443f, 'marunouchi-branch': 0xd0726a, hibiya: 0x7f8a8c, tozai: 0x2f87ab, chiyoda: 0x3f8f58, yurakucho: 0xa08a52, hanzomon: 0x7d6bb8, namboku: 0x2a998c, fukutoshin: 0x8a5a38, asakusa: 0xc25a8a, mita: 0x3465a8, shinjuku: 0x7da544, oedo: 0x9c2f6e,
+  // 纽约
+  a: 0xb0552e, af: 0xc98566, b: 0x2f7fb0, c: 0x2f8f6a, d: 0x4f9a52, e: 0x7a4fa0, f: 0x8a3f6e, fx: 0xb5759c, g: 0xa0593c, j: 0x3c8f96, z: 0x6fa3a6, l: 0xc0507a, m: 0x3f6f9a, n: 0x5f62b8, q: 0x2a9a9c, r: 0x9b4552, w: 0x6a8fc4,
+  gs: 0x7c6f3a, fs: 0xa07a2f, h: 0x5b7f3a, '6x': 0xb57aa3, '7x': 0x6397ad, si: 0x4a6fa0,
+  // 广州
+  '3b': 0x6a8fc4, '12w': 0x3a5f78, '12e': 0x5b8299, '14b': 0x98a14e, 21: 0x6b4c8f, 22: 0xb5703a, apm: 0x2f94b5, gf: 0x9c8a2e, f2: 0xb0455f, f3: 0x54707c,
 }
 const FALLBACK = 0x59666c
 /** 在全城视角里约 4 像素一点 */
@@ -54,6 +64,8 @@ export interface NetworkLines {
 
 export function createNetworkLines({ network, routes, heights, uniforms }: { readonly network: Network; readonly routes: ShanghaiRoutes; readonly heights: TrackHeights; readonly uniforms: CityUniforms }): NetworkLines {
   const group = new Group(), all = [...network.lines, ...network.separateLines], tags = new Map(all.map(({ id }, i) => [id, i]))
+  // 贯通的线同一个号，突出一条就一起突出
+  for (const route of network.routes) for (const id of linesFor(network, route)) tags.set(id, tags.get(route.line) ?? 0)
   const users = new Map<number, string[]>()
   const colourOf = (line: string) => rgb(LINE_COLOURS[line] ?? FALLBACK)
   for (const { line, tracks } of network.routes) for (const track of tracks) {

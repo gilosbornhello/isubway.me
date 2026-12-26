@@ -1,0 +1,96 @@
+{
+  "schema": "itrain.city-streets/1",
+  "version": "1.0.0",
+  "note": "沿途街景按哪一段画成什么样，由 tools/city-scenes.ts 推出，全部是示意，没有逐段查过。有真实街道资料的地方画真实街道，这里的只补没有的地方。段落按相邻两站登记，上下行共用。",
+  "sources": {"network":{"title":"本城线网包：站序、分层、位置","url":"data/shenzhen/network.json","accessed":"2026-12-25","licence":"Open Data Commons Open Database License (ODbL 1.0)","level":"inferred"},"project":{"title":"本项目的示意约定，和上海同一套","url":"data/shanghai/street-scenes.md","accessed":"2026-12-25","licence":"本项目整理","level":"inferred"}},
+  "street": {"level":"inferred","source":"project","basis":"没有沿线道路资料。按双向分开、各两条车道加两侧人行道取整，让出桥墩、挡墙和站台","clearM":21,"halfM":5.6,"walkM":3,"speedKmh":40,"leastRunM":90},
+  "kinds": {
+    "centre": {"label":"市中心街道","front":{"office":0.4,"shop":0.35,"tower":0.25},"heightM":[24,96],"tone":[0.3,0.98],"treeM":15,"lampM":34,"carsPerKm":26,"busShare":0.12,"truckShare":0.02,"filled":0.96,"level":"inferred","source":"project","basis":"离市中心近，按楼密、车多来摆"},
+    "avenue": {"label":"高架下的大街","front":{"slab":0.38,"shop":0.3,"tower":0.2,"office":0.12},"heightM":[18,58],"tone":[0.1,0.9],"treeM":14,"lampM":32,"carsPerKm":30,"busShare":0.14,"truckShare":0.05,"filled":0.94,"level":"inferred","source":"project","basis":"高架轨道两边，按住宅和沿街店面来摆"},
+    "estate": {"label":"居民社区","front":{"slab":0.6,"shop":0.24,"tower":0.16},"heightM":[17,34],"tone":[0,0.8],"treeM":12,"lampM":34,"carsPerKm":16,"busShare":0.16,"truckShare":0.03,"filled":0.92,"level":"inferred","source":"project","basis":"离市中心不远，按成排的住宅来摆"},
+    "town": {"label":"新城","front":{"tower":0.44,"slab":0.22,"shop":0.16,"grove":0.18},"heightM":[30,60],"tone":[0.3,0.95],"treeM":13,"lampM":36,"carsPerKm":13,"busShare":0.16,"truckShare":0.05,"filled":0.84,"level":"inferred","source":"project","basis":"离市中心远，按楼高、间距大的新城来摆"}
+  },
+  "lines": {
+    "1": [
+      {"from":"luohu","to":"window-of-the-world","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 4 公里，按远近推的，没有逐段查"},
+      {"from":"window-of-the-world","to":"baoan-center","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 14 公里，按远近推的，没有逐段查"},
+      {"from":"baoan-center","to":"airport-east","kind":"town","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 22 公里，按远近推的，没有逐段查"}
+    ],
+    "2": [
+      {"from":"chiwan","to":"window-of-the-world","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 14 公里，按远近推的，没有逐段查"},
+      {"from":"window-of-the-world","to":"xinxiu","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 4 公里，按远近推的，没有逐段查"},
+      {"from":"xinxiu","to":"8/haishan","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 13 公里，按远近推的，没有逐段查"},
+      {"from":"8/haishan","to":"8/xichong","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 23 公里，按远近推的，没有逐段查"}
+    ],
+    "3": [
+      {"from":"futian-bonded-area","to":"buji","kind":"centre","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 4 公里，按远近推的，没有逐段查"},
+      {"from":"buji","to":"tangkeng","kind":"avenue","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 13 公里，按远近推的，没有逐段查"},
+      {"from":"tangkeng","to":"pingdi-liulian","kind":"town","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 29 公里，按远近推的，没有逐段查"}
+    ],
+    "4": [
+      {"from":"futian-checkpoint","to":"shenzhen-north-railway-station","kind":"centre","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 3 公里，按远近推的，没有逐段查"},
+      {"from":"shenzhen-north-railway-station","to":"zhucun","kind":"avenue","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 13 公里，按远近推的，没有逐段查"},
+      {"from":"zhucun","to":"xikeng","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 17 公里，按远近推的，没有逐段查"},
+      {"from":"xikeng","to":"niuhu","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 20 公里，按远近推的，没有逐段查"}
+    ],
+    "5": [
+      {"from":"chiwan","to":"liwan","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 18 公里，按远近推的，没有逐段查"},
+      {"from":"liwan","to":"qianwan-park","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 18 公里，按远近推的，没有逐段查"},
+      {"from":"qianwan-park","to":"linhai","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 17 公里，按远近推的，没有逐段查"},
+      {"from":"linhai","to":"baoan-center","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 18 公里，按远近推的，没有逐段查"},
+      {"from":"baoan-center","to":"university-town","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 15 公里，按远近推的，没有逐段查"},
+      {"from":"university-town","to":"tanglang","kind":"avenue","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 10 公里，按远近推的，没有逐段查"},
+      {"from":"tanglang","to":"minzhi","kind":"centre","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 8 公里，按远近推的，没有逐段查"},
+      {"from":"minzhi","to":"buxin","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 10 公里，按远近推的，没有逐段查"},
+      {"from":"buxin","to":"grand-theater","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 7 公里，按远近推的，没有逐段查"}
+    ],
+    "6": [
+      {"from":"science-museum","to":"shenzhen-north-railway-station","kind":"centre","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 4 公里，按远近推的，没有逐段查"},
+      {"from":"shenzhen-north-railway-station","to":"guantian","kind":"avenue","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 13 公里，按远近推的，没有逐段查"},
+      {"from":"guantian","to":"songgang","kind":"town","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 29 公里，按远近推的，没有逐段查"}
+    ],
+    "7": [
+      {"from":"szu-lihu-campus","to":"longjing","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 11 公里，按远近推的，没有逐段查"},
+      {"from":"longjing","to":"taian","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 4 公里，按远近推的，没有逐段查"}
+    ],
+    "8": [
+      {"from":"shenwai-senior-campus","to":"xichong","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 24 公里，按远近推的，没有逐段查"}
+    ],
+    "9": [
+      {"from":"qianwan","to":"shenwan","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 14 公里，按远近推的，没有逐段查"},
+      {"from":"shenwan","to":"wenjin","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 4 公里，按远近推的，没有逐段查"}
+    ],
+    "10": [
+      {"from":"shuangyong-street","to":"pinghu","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 19 公里，按远近推的，没有逐段查"},
+      {"from":"pinghu","to":"wuhe","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 14 公里，按远近推的，没有逐段查"},
+      {"from":"wuhe","to":"futian-checkpoint","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 4 公里，按远近推的，没有逐段查"}
+    ],
+    "11": [
+      {"from":"hongling-south","to":"hongshuwan-south","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 3 公里，按远近推的，没有逐段查"},
+      {"from":"hongshuwan-south","to":"baoan","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 14 公里，按远近推的，没有逐段查"},
+      {"from":"baoan","to":"bitou","kind":"town","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 30 公里，按远近推的，没有逐段查"}
+    ],
+    "12": [
+      {"from":"zuopaotai-east","to":"liutang","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 15 公里，按远近推的，没有逐段查"},
+      {"from":"liutang","to":"songgang","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 29 公里，按远近推的，没有逐段查"}
+    ],
+    "13": [
+      {"from":"shenzhen-bay-checkpoint","to":"yingrenshi","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 13 公里，按远近推的，没有逐段查"},
+      {"from":"yingrenshi","to":"lisonglang","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 26 公里，按远近推的，没有逐段查"}
+    ],
+    "14": [
+      {"from":"gangxia-north","to":"buji","kind":"centre","facts":["underground"],"source":"network","basis":"离市中心平均约 5 公里，按远近推的，没有逐段查"},
+      {"from":"buji","to":"silian","kind":"estate","facts":["underground"],"source":"network","basis":"离市中心平均约 14 公里，按远近推的，没有逐段查"},
+      {"from":"silian","to":"shatian","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 30 公里，按远近推的，没有逐段查"}
+    ],
+    "16": [
+      {"from":"yuanshan-xikeng","to":"tianxin","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 29 公里，按远近推的，没有逐段查"}
+    ],
+    "20": [
+      {"from":"convention-and-exhibition-city","to":"airport-north","kind":"town","facts":["underground"],"source":"network","basis":"离市中心平均约 34 公里，按远近推的，没有逐段查"}
+    ],
+    "6b": [
+      {"from":"guangmingcheng","to":"suat","kind":"town","facts":["underground","elevated"],"source":"network","basis":"离市中心平均约 28 公里，按远近推的，没有逐段查"}
+    ]
+  }
+}

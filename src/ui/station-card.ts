@@ -7,6 +7,8 @@ import { stationText as words } from './text.stations.zh.ts'
 
 /** 卡片要的资料 */
 export interface CardBook {
+  /** 资料读到了才知道有哪些站时，由它给，代替 CardOptions 里的 */
+  readonly stations?: readonly string[]
   nameOf(station: string): string
   cardOf(station: string): StationCard
   lineOf(line: string): { readonly label: string; readonly name: string; readonly colour: string }
@@ -49,10 +51,13 @@ export function openCard(root: HTMLElement, { station, stations, load, onClose }
     }).catch(reportError) // 界面自己出的错，交给整页的出错处理
   }
   function fill(book: CardBook): void {
-    pick.replaceChildren(...stations.map((id) => { const option = el('option', '', book.nameOf(id)); option.value = id; return option }))
-    picker.hidden = !stations.includes(station) || stations.length < 2
+    const list = book.stations ?? stations
+    /** 一条线上两座站台各有编号的同一座站（大江户线的都厅前），只列一次 */
+    const lineAt = (id: string) => id.split('/')[0], firstOf = (id: string) => list.find((own) => lineAt(own) === lineAt(id) && book.nameOf(own) === book.nameOf(id)) ?? id, places = list.filter((id) => firstOf(id) === id)
+    pick.replaceChildren(...choicesOf(book, places))
+    picker.hidden = !list.includes(station) || places.length < 2
     pick.onchange = () => show(book, pick.value)
-    show(book, station)
+    show(book, firstOf(station))
   }
   function show({ cardOf, lineOf }: CardBook, id: string): void {
     const card = cardOf(id)
@@ -68,10 +73,22 @@ export function openCard(root: HTMLElement, { station, stations, load, onClose }
   }
 }
 
+/** 不止一条线时按线分组，同名的换乘站才分得清 */
+function choicesOf({ nameOf, lineOf }: CardBook, stations: readonly string[]): HTMLElement[] {
+  const lines = new Map<string, HTMLElement[]>()
+  for (const id of stations) {
+    const option = el('option', '', nameOf(id)), line = id.split('/')[0] ?? ''
+    option.value = id
+    lines.set(line, [...lines.get(line) ?? [], option])
+  }
+  if (lines.size < 2) return [...lines.values()].flat()
+  return [...lines].map(([line, options]) => { const group = el('optgroup', '', ...options); group.label = lineOf(line).name; return group })
+}
+
 const levelOf = (fact: CardFact): HTMLElement => { const node = el('span', 'card-level', words.level(fact)); node.dataset.level = fact.level; return node }
 const listOf = ({ value }: CardFact): readonly string[] => (Array.isArray(value) ? value.map(String) : [])
 
-function quickOf({ line, nameEn, lead, facts }: StationCard, lineOf: CardBook['lineOf']): HTMLElement {
+function quickOf({ line, name: { local, kana }, nameEn, lead, facts }: StationCard, lineOf: CardBook['lineOf']): HTMLElement {
   const { feature: [feature], structure, transfers, lines: [lines], opened: [opened] } = facts, isFeatured = lead === null && feature !== undefined && feature.value !== null
   const nearby = [...new Set(transfers.flatMap(listOf))], said = lead ?? (isFeatured ? feature : null), [first] = structure
   // 分方向高低不同的，一句话里就不说
@@ -79,7 +96,7 @@ function quickOf({ line, nameEn, lead, facts }: StationCard, lineOf: CardBook['l
   const all = [...new Set([line, ...(lines ? listOf(lines) : []), ...nearby])]
   const chips = all.map((id) => { const { label, name, colour } = lineOf(id), chip = el('span', 'card-line', label); chip.style.setProperty('--line', colour); chip.title = name; chip.setAttribute('aria-label', name); chip.setAttribute('role', 'img'); return chip })
   return el('div', 'card-quick',
-    el('p', 'card-en', String(nameEn.value ?? '')),
+    el('p', 'card-en', [local, kana, nameEn.value].filter(Boolean).join(' · ')),
     el('p', 'card-lead', said ? words.value(said) : plain, said ? levelOf(said) : el('span', 'card-made', words.plainLeadNote)),
     el('div', 'card-brief', el('p', '', el('span', 'card-label', words.quick.lines), ...chips),
       el('p', '', el('span', 'card-label', words.quick.opened), el('strong', '', opened && typeof opened.value === 'string' ? words.year(opened.value) : words.unknown), ...(opened ? [levelOf(opened)] : []))),

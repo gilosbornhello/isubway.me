@@ -8,11 +8,12 @@ import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { createTrackHeights } from '../../src/world/city-heights.ts'
 import { createCityUniforms } from '../../src/world/city-material.ts'
 import { createExterior, createRoutePath, WAY_KIND, WAY_QUADS } from '../../src/world/exterior.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 // 全网漫游的地下段：车头前方看得到管片环、灯带和示意站厅，不再是一根灰管子。
 const read = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), 'utf8'))
 const network = read('shanghai/network.json') as ShanghaiNetwork, vehicle = toVehicleData(await loadVehicle(read('vehicles/sh-01a06.json')))
-const routes = createShanghaiRoutes(network), heights = createTrackHeights(network), LINE_1 = '1-xinzhuang-to-fujin-road'
+const routes = createShanghaiRoutes(network), heights = createTrackHeights(network, readRise('shanghai')), LINE_1 = '1-xinzhuang-to-fujin-road'
 const pathOf = (id: string) => createRoutePath(routes.route(id), heights.along(id)), path = pathOf(LINE_1), stopM = routes.route(LINE_1).stop('1/xujiahui').m
 
 interface Point { readonly aheadM: number; readonly lateral: number; readonly height: number; readonly kind: number; readonly glow: number }

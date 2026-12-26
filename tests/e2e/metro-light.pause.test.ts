@@ -8,6 +8,8 @@ import { arriveInCab, click, useSite } from './metro-rides.app.ts'
 
 const { visit, shoot } = useSite(4197, 'metro-light-pause')
 const canvasWidth = (page: Page) => page.locator('.metro canvas').evaluate((node) => (node as HTMLCanvasElement).width)
+/** 不打折的宽度。不拿自动档当时的宽度来比：机器忙时自动档自己已经降到和低档一样 */
+const fullWidth = (page: Page) => page.locator('.metro canvas').evaluate((node) => Math.floor(node.clientWidth * window.devicePixelRatio))
 const alertOf = (page: Page) => page.getByRole('dialog').getByRole('alert').textContent()
 async function drive(page: Page): Promise<void> {
   await arriveInCab(page)
@@ -31,7 +33,7 @@ describe('全网暂停里的画面', { concurrency: 3 }, () => {
     const { page, end } = await visit('?ride=3', { size: { width: 1200, height: 750 } })
     await drive(page)
     await page.keyboard.press('Escape')
-    const before = await look(page), dialog = page.getByRole('dialog'), full = await canvasWidth(page)
+    const before = await look(page), dialog = page.getByRole('dialog'), full = await fullWidth(page)
     assert.equal(before.dialog, '已暂停')
     assert.equal(await dialog.getByRole('radio', { name: '自动' }).isChecked(), true)
     await shoot(page, '暂停-自动')

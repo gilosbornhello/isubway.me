@@ -1,7 +1,8 @@
 import type { StationLevel, StationStyle } from '../line/station-styles.ts'
 import type { RouteGeometry } from '../line/shanghai-route.ts'
-import { boardMarksOf, isTrough, PLATFORM_TOP, platformSides, reachOf, type ExteriorPath, type StopLook } from './exterior-path.ts'
+import { boardMarksOf, isIslandLook, isTrough, PLATFORM_TOP, platformSides, reachOf, type ExteriorPath, type StopLook } from './exterior-path.ts'
 import type { Range } from './frame.ts'
+import { mateEdgeM, type Mate } from './rail-mate.ts'
 
 // 一座站的布局：站台多宽，楼梯、直梯、柱子、长椅摆在哪。只算位置，不画；几何、乘客都照它来。
 // 宽度、间距全是示意。布局按站台中点前后对称，从哪个方向进站看到的都一样。
@@ -36,7 +37,8 @@ export function designStops(route: RouteGeometry, opposite: RouteGeometry, heigh
   })
 }
 
-export type BlockKind = 'stair' | 'lift' | 'room' | 'bench' | 'post'
+/** stand 是立在柱子之间的灯箱、线路图和消防柜，只有身后没有实墙的站台才放 */
+export type BlockKind = 'stair' | 'lift' | 'room' | 'bench' | 'post' | 'stand'
 /** 站台上占地方的东西。nearM、farM 是离本线中线多远，不分左右 */
 export interface Block extends Range { readonly kind: BlockKind; readonly nearM: number; readonly farM: number; /** 楼梯口在哪一头 */ readonly mouthM?: number }
 export interface HallSide {
@@ -60,10 +62,14 @@ export interface Hall extends Range {
   readonly isGuideway: boolean
   readonly topM: number
   readonly sides: readonly HallSide[]
+  /** 对向轨道，或者站里挨着站台的另一股，照资料的中线画，站台边、对面的站台跟着它弯。没有就是示意的直轨 */
+  readonly mate: Pick<Mate, 'frame' | 'offsetAt'> | null
   /** 另一条轨道的中线，左边为负。只有画了才有 */
   readonly trackM: number | null
   /** 对面那座站台，只有露天侧式站有 */
   readonly across: { readonly side: -1 | 1; readonly nearM: number; readonly farM: number; readonly roof: Range } | null
+  /** 站里其余几股各在哪，站房让到它们外面 */
+  readonly idleM: readonly number[]
   /** 右边再外一条越行线 */
   readonly bypassM: number | null
   /** 地面在轨面以上多高，高架为负 */
@@ -78,18 +84,22 @@ const CLEAR_M = 4.45
 /** 柱子落在这个间距上 */
 export const BAY_M = 4.8
 const POST_BAYS = 2
+const STAND_M = { longM: 1.5, halfM: 0.16 } as const
 /** 右边的站棚给跟车镜头让开车头两节 */
 const CHASE = { mostM: 48, share: 0.42 } as const
 
+/** 对向轨道挨得近，岛只剩一条的站 */
+export const isSlimIsland = ({ nearM, farM, isIsland }: Pick<HallSide, 'nearM' | 'farM' | 'isIsland'>): boolean => isIsland && farM - nearM < 6
 const apart = (a: Range, b: Range, gapM: number) => a.toM + gapM <= b.fromM || b.toM + gapM <= a.fromM
 
 /** 中间一段是直梯或候车室，两边对称各一座楼梯，柱子和长椅填进剩下的地方 */
 function blocksFor(hall: Range & { readonly middleM: number; readonly stopM: number }, side: Pick<HallSide, 'side' | 'nearM' | 'farM' | 'isIsland' | 'roof'>, style: StationStyle, boardsM: readonly number[], isUnder: boolean, isNarrow: boolean): Block[] {
-  const lengthM = hall.toM - hall.fromM, { farM, nearM, isIsland } = side, middleM = hall.middleM, blocks: Block[] = []
+  const lengthM = hall.toM - hall.fromM, { farM, nearM, isIsland } = side, middleM = hall.middleM, blocks: Block[] = [], isSlim = isSlimIsland(side)
   const width = isIsland ? Math.min(2.6, farM - nearM - 5.5) : Math.min(2, farM - 0.1 - CLEAR_M - (isNarrow ? 0 : 0.6)), centre = isIsland ? (nearM + farM) / 2 : farM - 0.1 - width / 2
   const across = { nearM: Math.max(CLEAR_M, centre - width / 2), farM: centre + width / 2 }
   const stairM = Math.min(11, lengthM * 0.2), offM = lengthM * (0.24 + 0.04 * style.seed)
-  for (const sign of [-1, 1]) {
+  // 窄岛上只摆得下一排柱子
+  if (!isSlim) for (const sign of [-1, 1]) {
     const at = middleM + sign * offM, range = { fromM: at - stairM / 2, toM: at + stairM / 2 }
     blocks.push({ kind: 'stair', ...range, ...across, mouthM: sign > 0 ? range.fromM : range.toM })
   }
@@ -103,16 +113,23 @@ function blocksFor(hall: Range & { readonly middleM: number; readonly stopM: num
     if (blocks.every((own) => apart(next, own, 0.6) || own.farM <= near || far <= own.nearM)) blocks.push(next)
   }
   const isRoomy = style.sights.includes('waiting') || style.sights.includes('glasshouse')
-  if (isRoomy) put('room', middleM - 6, 12, across.nearM, across.farM)
+  if (isSlim) { /* 没有地方 */ } else if (isRoomy) put('room', middleM - 6, 12, across.nearM, across.farM)
   else put('lift', middleM - 1.1, 2.2, Math.max(5.1, centre - 1), Math.min(farM - 0.1, Math.max(5.1, centre - 1) + 2))
   const postAt = isIsland ? centre : CLEAR_M + 0.25, half = style.post === 'round' ? 0.3 : 0.25, covered = isUnder ? hall : side.roof
   if (style.post !== 'none') for (let k = -20; k <= 20; k++) {
     const at = middleM + (k + 0.5) * BAY_M * POST_BAYS
     if (at - half > covered.fromM && at + half < covered.toM) put('post', at - half, half * 2, postAt - Math.min(half, 0.25), postAt + half)
   }
+  if (isSlim) return blocks
   for (let k = -20; k <= 20; k++) {
     const benchAt = isIsland ? centre : farM - 0.65
     put('bench', middleM + k * BAY_M * POST_BAYS * 1.5 + 6.2 * Math.sign(k || 1) - 0.9, 1.8, benchAt - 0.42, benchAt + 0.42)
+  }
+  // 停稳后驾驶室前面那一小截站台上也放一条，坐在车里才看得见站台上有什么
+  if (!isUnder && !isNarrow) { const benchAt = isIsland ? centre : farM - 0.65; put('bench', hall.stopM + 6.4, 1.8, benchAt - 0.42, benchAt + 0.42) }
+  if (isIsland || (!isUnder && style.wall === 'rail')) for (let k = -20; k <= 20; k++) {
+    const standAt = isIsland ? centre : farM - 0.28, long = STAND_M.longM
+    put('stand', middleM + k * BAY_M - long / 2, long, standAt - STAND_M.halfM, standAt + STAND_M.halfM)
   }
   return blocks
 }
@@ -133,21 +150,31 @@ function layOut(path: ExteriorPath, index: number, stopM: number): Hall {
   const samples = Array.from({ length: Math.ceil((toM - fromM) / 3) + 1 }, (_, i) => Math.min(toM, fromM + i * 3))
   const deep = samples.filter((m) => footAt(m) > 1.2), isNarrow = samples.some((m) => isTrough(path, m)), isUnder = !isNarrow && deep.length === samples.length
   const own = platformSides(path, index), isMate = look.form === 'same-level', at = own[0] ?? -1
-  const isIsland = own.length === 1 && !isNarrow && (look.berth ? look.berth === 'island' : at === -1 || isMate)
+  // 站里有好几股的，站台挨着的是最近的一股，不一定是对向
+  const idle = isUnder ? null : path.besides?.stopAt({ fromM, toM }, { sides: own, isIsland: isIslandLook(look, own) }, nearM) ?? null, facing = isUnder ? null : path.mate?.stopAt(index, stopM) ?? null
+  const isIdle = idle !== null && (!facing || facing.kind === 'clear' || idle.stop.leastM < facing.leastM), mated = isIdle ? idle.stop : facing, isAcross = !isNarrow && mated?.kind === 'across', isBetween = !isNarrow && mated?.kind === 'island'
+  const isIsland = isBetween || (!isNarrow && isIslandLook(look, own))
   const awayM = mateM === null ? 0 : mateM * at, islandM = awayM >= MATE_M.islandFrom && awayM <= MATE_M.islandTo ? awayM - nearM : FAR_M.openIsland
-  const farM = isNarrow ? FAR_M.narrow : isIsland ? (isUnder ? FAR_M.underIsland : isMate ? FAR_M.openIsland : islandM) : isUnder ? FAR_M.underSide : FAR_M.openSide
+  const farM = isNarrow ? FAR_M.narrow : isIsland ? (isUnder ? FAR_M.underIsland : isBetween ? mated.leastM - mateEdgeM(nearM) : isMate ? FAR_M.openIsland : islandM) : isUnder ? FAR_M.underSide : FAR_M.openSide
   const boardsM = boardMarksOf(path).map((mark) => stopM + mark), clearM = Math.min(CHASE.mostM, lengthM * CHASE.share)
   const roofOn = (side: -1 | 1): Range => ({ fromM: fromM + 2, toM: side > 0 ? stopM - clearM : toM - 2 })
+  // 对向轨道从本站台外侧不远处过，站台收到它里面
+  const fits = (side: number) => (mated && mated.kind !== 'blocked' && mated.offM * side > 0 ? Math.min(farM, mated.leastM - mateEdgeM(nearM)) : farM)
   const sides = own.map((side): HallSide => {
-    const base = { side, nearM, farM, isIsland, roof: isUnder ? { fromM, toM } : roofOn(side) }
+    const base = { side, nearM, farM: fits(side), isIsland, roof: isUnder ? { fromM, toM } : roofOn(side) }
     return { ...base, blocks: blocksFor({ fromM, toM, middleM, stopM }, base, style, boardsM, isUnder, isNarrow) }
   })
   // 侧式站的两条轨道挨着，对面还有一座站台，都在开门的另一边。两侧都开门或者不清楚的，不替它编对面
-  const isSide = own.length === 1 && !isIsland && !isUnder && !isNarrow, sideM = Math.max(MATE_M.sideFrom, Math.min(MATE_M.sideTo, Math.abs(mateM ?? MATE_M.sideFrom)))
+  const isSide = own.length === 1 && !isIsland && !isUnder && !isNarrow && (!mated || isAcross), sideM = isAcross ? Math.abs(mated.offM) + mateEdgeM(nearM) - nearM : Math.max(MATE_M.sideFrom, Math.min(MATE_M.sideTo, Math.abs(mateM ?? MATE_M.sideFrom)))
+  /** 示意的对面站台会压到真的股道上，就不编它 */
+  const isAcrossFree = isAcross || !((path.besides?.gapM(middleM, 0, at === 1 ? -1 : 1) ?? Infinity) < sideM + nearM + 4.8 + 2)
+  // 对向轨道画不进站的，也不另外示意一条假的。岛的另一边是别的线、别的股道的，照旧示意；那边已经有一股照资料画了的，就不再示意
+  const isMade = isIsland && mated?.kind !== 'blocked' && !(path.besides && path.besides.gapM(middleM, 0, at) < farM + nearM + 5)
   return {
     fromM, toM, middleM, stopM, design, look, isUnder, isNarrow, isGuideway: path.berth?.isGuideway ?? false, topM: PLATFORM_TOP.topM + (deep.length > 0 ? PLATFORM_TOP.deepM : 0), sides, footAt,
-    trackM: isIsland ? at * (farM + nearM) : isSide ? -at * sideM : null, across: isSide ? { side: at === 1 ? -1 : 1, nearM: sideM + nearM, farM: sideM + nearM + 4.8, roof: roofOn(at === 1 ? -1 : 1) } : null,
-    bypassM: !isUnder && style.sights.includes('bypass') && isIsland && at === -1 ? 6.3 : null,
+    mate: isAcross || isBetween ? (isIdle ? idle.beside : path.mate ?? null) : null, trackM: isBetween ? mated.offM : isMade ? at * (farM + nearM) : isAcross ? mated.offM : isSide && isAcrossFree ? -at * sideM : null, across: isSide && isAcrossFree ? { side: at === 1 ? -1 : 1, nearM: sideM + nearM, farM: sideM + nearM + 4.8, roof: roofOn(at === 1 ? -1 : 1) } : null,
+    idleM: isUnder ? [] : path.besides?.list.flatMap((own) => own.offsetAt(middleM) ?? []) ?? [],
+    bypassM: !isUnder && !idle && style.sights.includes('bypass') && isIsland && at === -1 ? 6.3 : null,
   }
 }
 

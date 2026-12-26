@@ -4,7 +4,13 @@
 
 /* ---- 横幅 ---- */
 .home-hero { --night: #12302f; display: flex; flex-direction: column; justify-content: center; gap: 6px; height: 380px; padding: 0 56px 100px; background: #a9d8ec url('./skyline.svg') right bottom / cover no-repeat; color: var(--night); }
-.menu .home-hero h1 { font-size: 52px; font-weight: 700; letter-spacing: 0.02em; }
+/* 框只包住字，不伸到右上角的换城键下面 */
+.menu .home-hero h1 { align-self: flex-start; font-size: 52px; font-weight: 700; letter-spacing: 0.02em; }
+/* 没有自己横幅的城：平地和普通的楼，不借上海的地标 */
+.is-plain .home-hero { background-image: url('./skyline-plain.svg'); }
+/* 这些城没有三站挑战，空出来的高度给横幅 */
+.is-plain .home-hero { flex: 1 0 auto; }
+.home-missing { align-self: flex-start; padding: 4px 12px; border-radius: 4px; background: rgb(18 25 27 / 0.88); color: var(--text); font-size: 15px; }
 .home-lead { font-size: 18px; font-weight: 500; }
 .home-ways { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 12px; }
 .menu .home-way { padding: 8px 22px; border-radius: 4px; font-size: 18px; font-weight: 600; line-height: 1.3; text-align: left; }
@@ -26,6 +32,8 @@
 .menu .home-key { display: grid; align-content: center; justify-items: center; min-width: 0; min-height: 62px; padding: 4px 2px; border: 0; border-radius: 4px; background: linear-gradient(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.14)), var(--line); color: #fff; line-height: 1.25; }
 .home-key strong { font-size: 24px; font-weight: 700; line-height: 1.15; }
 .home-key span { font-size: 14px; white-space: nowrap; }
+/* 外文译名长，折成两行，不撑出键外 */
+.is-plain .home-key span { padding: 0 4px; line-height: 1.2; white-space: normal; text-wrap: balance; }
 .menu .home-key:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 3px var(--text); }
 
 /* ---- 三站挑战 ---- */
@@ -92,4 +100,9 @@
   .trial-body { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .is-home .start-foot { grid-template-columns: minmax(0, 1fr); }
   .is-home .start-foot .menu-link { grid-area: auto; justify-self: start; }
+}
+/* 触屏上三档难度各够一个手指 */
+@media (max-height: 500px) and (max-width: 950px) {
+  .start-trial .start-choice { min-height: 44px; }
+  :root[data-large-text='true'] .menu .home-key span { font-size: 14px; }
 }

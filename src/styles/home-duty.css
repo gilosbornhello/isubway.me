@@ -1,0 +1,11 @@
+/* 首页横幅里的「司机手册」，和旁边「上海全网」同一个样子 */
+.menu .home-way.start-handbook { align-self: center; border: 0; background: rgb(18 25 27 / 0.88); color: var(--text); }
+.menu .home-way.start-handbook:hover { background: #1f2d30; color: var(--teal); }
+/* 首页横幅里「接着开」单独一行：有没开完的交路才出现 */
+.menu .home-way.start-resume { align-self: flex-start; display: flex; align-items: baseline; gap: 12px; max-width: 100%; min-height: 44px; margin-top: 4px; padding: 6px 18px; border: 0; border-left: 5px solid var(--teal); background: rgb(12 19 21 / 0.92); color: var(--text); }
+.menu .home-way.start-resume:hover { background: #1f2d30; }
+.home-hero .start-resume span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 多一行，下面的画让出来 */
+.home-hero:has(.start-resume) { padding-bottom: 48px; }
+@media (max-height: 720px), (max-width: 1100px) { .home-hero:has(.start-resume) { padding-bottom: 30px; } }
+@media (max-width: 560px) { .menu .home-way.start-handbook { align-self: stretch; min-height: 54px; } }

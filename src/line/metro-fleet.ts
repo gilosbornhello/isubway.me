@@ -1,5 +1,6 @@
 import type { MetroRules } from '../core/metro.ts'
 import config from '../../data/shanghai/metro-fleets.json'
+import { isFormat, perCity } from './city-facts.ts'
 import { METRO_RULES, TOP_SPEED_KMH } from './metro-drive.ts'
 import type { ShanghaiNetwork } from './shanghai-schema.ts'
 
@@ -7,12 +8,13 @@ import type { ShanghaiNetwork } from './shanghai-schema.ts'
 
 export const FLEET_CONFIG: unknown = config
 
-export type FleetType = 'A' | 'C' | 'APM'
+/** L 是直线电机车，D 是市域快车，LRV 是有轨电车 */
+export type FleetType = 'A' | 'B' | 'C' | 'APM' | 'L' | 'D' | 'LRV' | 'maglev'
 export interface Fact<T> { readonly value: T; readonly level: 'public' | 'inferred'; readonly source: string; readonly note?: string }
 const NUMBERS = ['cars', 'lengthM', 'widthM', 'heightM', 'doorsPerCar', 'topKmh', 'startAccelMs2', 'fullForceToKmh', 'serviceBrakeMs2', 'emergencyBrakeMs2'] as const
 type FleetNumber = (typeof NUMBERS)[number]
 export type FleetFacts = Readonly<Record<FleetNumber, Fact<number>>> & { readonly type: Fact<FleetType>; /** GoA4 无人值守，GoA3 全自动但车上有人值守 */ readonly automation?: Fact<'GoA4' | 'GoA3'> }
-export interface FleetSource { readonly title: string; readonly publisher: string; readonly url: string; readonly date: string; readonly scope: string }
+export interface FleetSource { readonly title: string; readonly publisher: string; readonly url: string; readonly date: string; readonly scope: string; /** 我们查阅的日子 */ readonly accessed?: string }
 
 export interface Fleet extends Readonly<Record<FleetNumber, number>> {
   readonly id: string
@@ -38,7 +40,7 @@ interface RawConfig {
   readonly services: Readonly<Record<string, readonly (Omit<Service, 'stops'> & { readonly stops: Readonly<Record<string, readonly string[]>> })[]>>
 }
 // JSON 里的字符串推不出字面量类型。内容由 fleetProblems 逐项核对，见 metro-fleet.test.ts
-const raw = config as unknown as RawConfig
+const fleets = perCity('metro-fleets', config, (raw) => createFleets(raw as RawConfig))
 
 // ---- 核对 ----
 
@@ -49,7 +51,7 @@ const isText = (value: unknown): value is string => typeof value === 'string' &&
 
 /** 逐项检查资料，返回问题。没有问题是空表 */
 export function fleetProblems(data: unknown, { lines, routes }: Pick<ShanghaiNetwork, 'lines' | 'routes'>): string[] {
-  if (!isRecord(data) || data.schema !== 'itrain.shanghai-fleets/1') return ['格式不对']
+  if (!isRecord(data) || !isFormat(data.schema, 'fleets')) return ['格式不对']
   const { sources, classes, fleets, routes: assigned, services } = data, problems: string[] = []
   if (!isRecord(sources) || !isRecord(classes) || !isRecord(fleets) || !isRecord(assigned) || !isRecord(services)) return ['缺少 sources、classes、fleets、routes 或 services']
   const isCited = ({ level, source }: Record<string, unknown>): boolean => (level === 'public' || level === 'inferred') && isText(source) && Object.hasOwn(sources, source) && !(level === 'public' && source === 'design')
@@ -102,26 +104,27 @@ function serviceProblems(line: string, list: unknown, routes: ShanghaiNetwork['r
 
 // ---- 取用 ----
 
-const TYPE_NAMES: Readonly<Record<FleetType, string>> = { A: ' A 型车', C: ' C 型车', APM: '胶轮小车' }
+/** 东京、纽约的车不分大类，type 写的就是型号 */
+const TYPE_NAMES: Readonly<Partial<Record<string, string>>> = { A: ' A 型车', B: ' B 型车', C: ' C 型车', APM: '胶轮小车', L: '直线电机车', D: ' D 型车', LRV: '有轨电车', maglev: '磁浮车' }
 
-function resolve(id: string): Fleet {
+function resolve(raw: RawConfig, id: string): Fleet {
   const own = raw.fleets[id]
   if (!own) throw new Error(`没有这种车：${id}`)
   const { line: _line, remark, ...facts } = own, type = facts.type.value
   const all = { ...raw.classes[type], ...facts } as FleetFacts // fleetProblems 保证每项都有
   const numbers = Object.fromEntries(NUMBERS.map((key) => [key, all[key].value])) as Record<FleetNumber, number> // 键来自同一张表
-  return { ...numbers, id, type, name: `${numbers.cars} 节${TYPE_NAMES[type]}`, isDriverless: all.automation?.value === 'GoA4', remark: remark ?? null, facts: all }
+  return { ...numbers, id, type, name: `${numbers.cars} 节${TYPE_NAMES[type] ?? ` ${type} 型车`}`, isDriverless: all.automation?.value === 'GoA4', remark: remark ?? null, facts: all }
 }
-const FLEETS = new Map(Object.keys(raw.fleets).map((id) => [id, resolve(id)]))
+const createFleets = (raw: RawConfig) => ({ raw, all: new Map(Object.keys(raw.fleets).map((id) => [id, resolve(raw, id)])) })
 
 /** 这条交路开的车 */
 export function fleetOf(route: string): Fleet {
-  const fleet = FLEETS.get(raw.routes[route] ?? '')
+  const { raw, all } = fleets(), fleet = all.get(raw.routes[route] ?? '')
   if (!fleet) throw new Error(`${route} 没有配车`)
   return fleet
 }
 export function sourceOf(id: string): FleetSource {
-  const source = raw.sources[id]
+  const source = fleets().raw.sources[id]
   if (!source) throw new Error(`没有来源 ${id}`)
   return source
 }
@@ -146,8 +149,9 @@ export interface TrainShape {
 }
 /** 前脸伸出车体，两头各留这么长，与三站任务那列车相同 */
 const END_ROOM_M = 1.41
+/** 各节门数不一样的车，资料写的是平均数，画的时候每节取整 */
 export function shapeOf({ type, cars, lengthM, widthM, heightM, doorsPerCar }: Fleet): TrainShape {
-  return { formation: Array.from({ length: cars }, () => type), carLengthM: { [type]: (lengthM - 2 * END_ROOM_M) / cars }, lengthM, widthM, heightM, doorsPerCar, isTyred: type === 'APM' }
+  return { formation: Array.from({ length: cars }, () => type), carLengthM: { [type]: (lengthM - 2 * END_ROOM_M) / cars }, lengthM, widthM, heightM, doorsPerCar: Math.max(1, Math.round(doorsPerCar)), isTyred: type === 'APM' }
 }
 /** 这条交路画哪一种车。全网驾驶和漫游都从这里取 */
 export function trainOf(route: string): { readonly id: string; readonly shape: TrainShape } {
@@ -157,7 +161,7 @@ export function trainOf(route: string): { readonly id: string; readonly shape: T
 
 /** 这条交路有几种开法。只有一种时是空表 */
 export function servicesOf(route: string): Service[] {
-  return Object.values(raw.services).flat().flatMap(({ stops, ...service }) => { const own = stops[route]; return own ? [{ ...service, stops: own }] : [] })
+  return Object.values(fleets().raw.services).flat().flatMap(({ stops, ...service }) => { const own = stops[route]; return own ? [{ ...service, stops: own }] : [] })
 }
 /** 不给、或没有这种开法时用第一种，也就是默认；只有一种开法的线是 null */
 export function serviceOf(route: string, id?: ServiceId): Service | null {

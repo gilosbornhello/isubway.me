@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 import type { Page } from 'playwright'
-import { RIDES } from '../../src/line/metro-rides.ts'
+import { rides } from '../../src/line/metro-rides.ts'
 import { frames, look, pilot } from './metro.app.ts'
 import { arriveInCab, useSite } from './metro-rides.app.ts'
+
+const RIDES = rides()
 
 // 正式页面的声音怎么量：在送往扬声器的那一根线上并一个分析器。应用不知道有人在听，没有给测试留口子。
 // 无界面的 Chrome 自己静音。声音走真实时间，画面的钟由测试推，所以量之前两样都要等。

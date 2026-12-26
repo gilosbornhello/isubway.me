@@ -1,7 +1,7 @@
 import type { DoorSide } from '../line/metro-doors.ts'
 import type { Person } from './crowd.ts'
 import type { Range } from './frame.ts'
-import type { Block, Hall, HallSide } from './station-hall.ts'
+import { isSlimIsland, type Block, type Hall, type HallSide } from './station-hall.ts'
 
 // 全网驾驶的站台乘客。谁在哪只由布局、停站记录和时刻算出，不逐帧累加：暂停就停住，重开就回到当初。
 // 只看，不影响停站时间、计分和存档。人数、站位、步速都是推定。
@@ -39,9 +39,9 @@ export interface MetroCrowd extends CrowdSetting {
 
 const SPEED_MS = 1.25
 /** 每侧最多这么多人等、这么多人下 */
-const MOST = { waiting: 28, leaving: 11, last: 18 } as const
+const MOST = { waiting: 42, leaving: 11, last: 18 } as const
 /** 都从站台边（黄线那条边）量起。门口正中留空，队伍分站两旁 */
-const QUEUE = { fromEdgeM: 1.08, spreadM: 0.3, besideM: 1.02, everyM: 0.62, holdM: 0.85, most: 3 } as const
+const QUEUE = { fromEdgeM: 1.08, spreadM: 0.3, besideM: 1.02, everyM: 0.62, holdM: 0.85, most: 5, /** 相邻车门近过这么多，两边的队伍会碰上，少排一个 */ roomyM: 5.2 } as const
 /** 下车的人出门走到这条道上，再顺着它去楼梯。站牌立柱在它里侧，柱子和楼梯在外侧 */
 const LANE_M = 4.1
 /** 先下后上：下车的一个接一个，上车的等他们过去 */
@@ -78,13 +78,13 @@ const toTrack = (side: number): number => -side * Math.PI / 2
 export function planMetroCrowd(setting: CrowdSetting): MetroCrowd {
   const { hall, doors, isTerminus } = setting, random = randomOf(hash(`${hall.design.style.seed}`))
   const looks = (id: string, i: number): Looks => ({ id, body: Math.floor(random(i, 1) * 3), palette: Math.floor(random(i, 2) * 8), seed: random(i, 3), size: random(i, 4) < 0.07 ? 0.72 : 0.93 + 0.13 * random(i, 5) })
-  const waiting: Waiting[] = [], standing: Standing[] = [], share = Math.min(1.7, 28 / doors.length)
+  const waiting: Waiting[] = [], standing: Standing[] = [], share = Math.min(1.7, 28 / doors.length), gapM = Math.min(...doors.map((m, i) => Math.abs(m - (doors[i - 1] ?? Infinity))))
   for (const { side, nearM } of hall.sides) {
     let count = 0
     if (!isTerminus) doors.forEach((doorM, door) => {
       // 队伍连同停车误差都要在站台上
       const base = hall.stopM - doorM, i = (side + 2) * 1000 + door * 10, isOn = base > hall.fromM + 6 && base < hall.toM - 5
-      const people = isOn ? Math.min(QUEUE.most, Math.floor(share * (door < 8 ? 2.4 : 1.8) * random(i, 6) + 0.45)) : 0, first = random(i, 7) < 0.5 ? -1 : 1
+      const people = isOn ? Math.min(QUEUE.most - (gapM < QUEUE.roomyM ? 1 : 0), Math.floor(share * (door < 8 ? 3.2 : 2.6) * random(i, 6) + 0.6)) : 0, first = random(i, 7) < 0.5 ? -1 : 1
       for (let rank = 0; rank < people && count < MOST.waiting; rank++, count++) {
         const back = Math.floor(rank / 2)
         waiting.push({ ...looks(`w${side}-${door}-${rank}`, i + rank), side, doorM, rank, byM: (rank % 2 ? -first : first) * (QUEUE.besideM + back * QUEUE.everyM + 0.12 * random(i + rank, 8)), u: nearM + QUEUE.fromEdgeM + back * 0.12 + QUEUE.spreadM * random(i + rank, 9) })
@@ -97,18 +97,28 @@ export function planMetroCrowd(setting: CrowdSetting): MetroCrowd {
 
 /** 不上这趟车的人：岛的另一边、对面站台上等车的，还有在长椅、柱子边上歇着的 */
 function idleSpots(hall: Hall, random: MetroCrowd['random']): Pick<Standing, 'm' | 'lateral' | 'turn'>[] {
-  const out: Pick<Standing, 'm' | 'lateral' | 'turn'>[] = [], lengthM = hall.toM - hall.fromM, { across } = hall
+  const out: Pick<Standing, 'm' | 'lateral' | 'turn'>[] = [], lengthM = hall.toM - hall.fromM, { across, mate } = hall
+  /** 对面的站台跟着对向轨道弯，人也跟着挪 */
+  const shiftAt = (m: number): number => (mate && hall.trackM !== null ? (mate.offsetAt(m) ?? hall.trackM) - hall.trackM : 0)
   const add = (m: number, lateral: number, turn: number, blocks: readonly Block[]): void => {
     const u = Math.abs(lateral)
     // 不靠着东西，也不堵楼梯口
     if (blocks.some((b) => (m > b.fromM - 0.4 && m < b.toM + 0.4 && u > b.nearM - 0.4 && u < b.farM + 0.4) || (b.mouthM !== undefined && Math.abs(m - b.mouthM) < 1.3)) ||out.some((other) => Math.hypot(other.m - m, other.lateral - lateral) < APART_M)) return
     out.push({ m, lateral, turn })
   }
-  const along = (i: number, salt: number) => hall.fromM + 3 + (lengthM - 6) * random(i, salt), count = Math.round(Math.min(10, 3 + lengthM / 22))
-  if (across) for (let i = 0; i < count; i++) add(along(i, 20), across.side * (across.nearM + 1.05 + 0.5 * random(i, 21)), toTrack(across.side) + 0.5 * (random(i, 22) - 0.5), [])
-  for (const { side, farM, isIsland, blocks } of hall.sides) {
+  const along = (i: number, salt: number) => hall.fromM + 3 + (lengthM - 6) * random(i, salt), count = Math.round(Math.min(14, 4 + lengthM / 13))
+  if (across) for (let i = 0; i < count; i++) add(along(i, 20), shiftAt(along(i, 20)) + across.side * (across.nearM + 1.05 + 0.5 * random(i, 21)), toTrack(across.side) + 0.5 * (random(i, 22) - 0.5), [])
+  for (const own of hall.sides) {
+    const { side, farM, isIsland, blocks } = own
+    if (isSlimIsland(own)) continue // 只站得下等车的
     if (isIsland) for (let i = 0; i < count; i++) add(along(i, 30), side * (farM - 1.05 - 0.4 * random(i, 31)), -toTrack(side) + 0.5 * (random(i, 32) - 0.5), blocks)
-    for (let i = 0; i < 9; i++) add(along(i, 40 + side), side * (4.85 + Math.max(0, farM - (isIsland ? 2.6 : 0.6) - 4.85) * random(i, 43 + side)), 2 * Math.PI * random(i, 46), blocks)
+    const depthM = Math.max(0, farM - (isIsland ? 2.6 : 0.6) - 4.85), from = out.length
+    // 等下一班的：站在走道外侧，多半面朝轨道，三成带着同伴。侧式站台只有这一边有人，多放一些；两侧都是站台的分着放
+    for (let i = 0; i < (isIsland ? 16 : 46) && out.length - from < (isIsland ? 12 : 26 / hall.sides.length ** 2); i++) {
+      const m = along(i, 40 + side), u = 4.85 + depthM * random(i, 43 + side), turn = random(i, 47) < 0.7 ? toTrack(side) + 0.7 * (random(i, 46) - 0.5) : 2 * Math.PI * random(i, 46)
+      add(m, side * u, turn, blocks)
+      if (random(i, 48) < 0.3 && m + 0.8 < hall.toM - 3) add(m + 0.8, side * u, turn + (random(i, 49) - 0.5), blocks)
+    }
   }
   return out
 }

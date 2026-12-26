@@ -1,3 +1,4 @@
+import { cityRaw, isFormat, isShanghai } from './city-facts.ts'
 import type { ReadJson } from './shanghai-load.ts'
 
 // 全网驾驶里每座站的造型：登记的照 metro-stations.json，其余按站名固定挑一种。全部是示意。
@@ -55,7 +56,7 @@ function numbersOf(station: string): (salt: number) => number {
 
 export function createStationStyles(raw: unknown): StationStyles {
   const data = raw as (Pack & { readonly schema?: string }) | null // 内容由 styleProblems 在测试里逐项核对
-  if (data?.schema !== 'itrain.shanghai-stations/1') throw new Error('车站造型的格式不对（metro-stations.json）')
+  if (!data || !isFormat(data.schema, 'stations')) throw new Error('车站造型的格式不对（metro-stations.json）')
   const { sources, plain, stations } = data, known = new Map(stations.flatMap((entry) => entry.at.map((id) => [id, entry] as const)))
   return {
     styleOf(station, level = 'under') {
@@ -83,6 +84,8 @@ async function readPack(url: string): Promise<unknown> {
   return response.json()
 }
 export async function loadStationStyles(read: ReadJson = readPack): Promise<StationStyles> {
+  // 站号里没有城市，上海登记的造型不能用到别的城
+  if (!isShanghai()) return createStationStyles(cityRaw('metro-stations'))
   let raw: unknown
   try {
     raw = await read(URL_OF_PACK)

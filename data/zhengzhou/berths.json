@@ -1,0 +1,101 @@
+{
+ "schema": "itrain.city-berths/1",
+ "note": "地图的线路关系和资料写的停车股道不一样时，这里逐条登记停哪一股，构建时把中线换过去。没有来源说明停哪一股的不登记，地图没画的股道不补。写法见 docs/07 和 data/shanghai/berths.md",
+ "sources": {
+  "zh-lianhu": {
+   "title": "莲湖站 (郑州地铁)",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=92511167",
+   "accessed": "2026-12-25",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "caveat": "二手资料，不是运营方确认"
+  },
+  "overture-rail": {
+   "title": "Overture Maps 2026-12-16.0 交通主题的铁路线段",
+   "publisher": "Overture Maps Foundation；原始数据来自 OpenStreetMap contributors",
+   "url": "https://docs.overturemaps.org/guides/transportation/",
+   "accessed": "2026-12-25",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors，Overture Maps Foundation",
+   "level": "public",
+   "caveat": "只画了渡线的位置，没有写道岔型号。每条的编号和版本见 source/berths.json"
+  },
+  "gb-50157-turnout": {
+   "title": "GB 50157-2013《地铁设计规范》第 6.2 节条文说明：9 号道岔侧向 35 km/h",
+   "url": "https://gf.cabr-fire.com/m/article-11359.htm",
+   "accessed": "2026-12-25",
+   "licence": "只引用事实",
+   "level": "public",
+   "caveat": "条文转载页。是规范里的数，不是这几处道岔的实际限速"
+  }
+ },
+ "records": [
+  {
+   "id": "line14-lianhu-arrive",
+   "route": "14-tielu-to-lianhu",
+   "station": "莲湖",
+   "track": "东侧股道",
+   "level": "public",
+   "side": "right",
+   "source": "zh-lianhu",
+   "evidence": [
+    "zh-lianhu",
+    "overture-rail"
+   ],
+   "after": 11313643628,
+   "before": null,
+   "path": [
+    {
+     "way": 1220951407,
+     "from": 11313643628,
+     "to": -1
+    },
+    {
+     "way": 1220951406,
+     "from": -1,
+     "to": -2
+    },
+    {
+     "way": 1220951405,
+     "from": -2,
+     "to": 11313643622
+    },
+    {
+     "way": 680249079,
+     "from": 11313643622,
+     "to": 11313377571
+    }
+   ],
+   "turnout": {
+    "kmh": 35,
+    "source": "gb-50157-turnout",
+    "note": "站前折返要走渡线，按 9 号道岔侧向推 35 km/h。道岔在哪里照地图，也是推定，没有配线图可对",
+    "ways": [
+     1220951407,
+     1220951406,
+     1220951405
+    ]
+   },
+   "note": "条目写站前折返，只启用东侧站台面。地图的线路关系把到站的车画在西边那股，这里从渡线换到东边那股，发车也在这里",
+   "undoWhen": "地图的线路关系把到站的车也画到这一股以后，或站前折返取消以后"
+  }
+ ],
+ "nodes": [
+  {
+   "id": -1,
+   "at": [
+    347258040,
+    1135350936
+   ],
+   "note": "渡线 1220951407 和 1220951406 的接点。Overture 没有给节点编号，坐标照它写"
+  },
+  {
+   "id": -2,
+   "at": [
+    347252892,
+    1135350976
+   ],
+   "note": "渡线 1220951406 和 1220951405 的接点。Overture 没有给节点编号，坐标照它写"
+  }
+ ]
+}

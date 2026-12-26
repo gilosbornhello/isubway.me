@@ -2,7 +2,8 @@ import { Vector3 } from 'three'
 import type { StopLook } from './exterior-path.ts'
 import { ticks, type Range, type TrackFrame } from './frame.ts'
 import { finish, type Finish } from './materials.ts'
-import { drawCap, loft, rectangle, type Corner, type Pen } from './track-mesh.ts'
+import { lay } from './rail-view.ts'
+import { drawCap, rectangle, type Corner, type Pen } from './track-mesh.ts'
 
 // 全网驾驶的车站装饰：线路色带、柱子、长椅、站棚和灯，还有港城路的双线站台、西岑的折扇屋顶。
 // 全是自己定的示意做法，尺寸没有出处，不照任何一座真站，也不用运营方的标志。
@@ -16,7 +17,7 @@ const BENCH = { lengthM: 1.8, halfM: 0.21, fromEdgeM: 0.95 } as const
 /** 同层换乘：站台一直宽到对面轨道边 */
 export const WIDE = { farM: 9.6, trackM: 11.3, deckM: 14 } as const
 /** 折扇屋顶：靠轨道一边平，越往外折得越深 */
-const FAN = { innerM: 3.5, outerM: 8.6, halfFoldM: 3, inner: [5, 5.35], outer: [5.15, 7.3], thickM: 0.16 } as const
+const FAN = { innerM: 3.5, outerM: 8.6, halfFoldM: 3, inner: [5, 5.35], outer: [5.15, 6.8], thickM: 0.16 } as const
 
 export interface StationPart {
   readonly frame: TrackFrame
@@ -44,7 +45,7 @@ export interface StationPart {
 /** 一段方柱子或方梁，四面加两头。lateral 从左到右 */
 function box(pen: Pen, frame: TrackFrame, range: Range, [from, to]: readonly [number, number], [low, high]: readonly [number, number], face: Finish): void {
   const left = Math.min(from, to), right = Math.max(from, to)
-  loft(pen, frame, range, [], { outline: rectangle(left, right, low, high), finishes: [face], stepM: STEP_M })
+  lay(pen, frame, range, [], { outline: rectangle(left, right, low, high), finishes: [face], stepM: STEP_M })
   for (const isAway of [false, true]) drawCap(pen, frame, isAway ? range.toM : range.fromM, [[left, low], [right, low]], [[left, high], [right, high]], face, { isAway })
 }
 
@@ -67,7 +68,7 @@ export function drawStation(pen: Pen, own: StationPart): void {
   const { frame, part, side, look, farM, topM, roof, room, boardsM, kind } = own, faces = looksOf(kind), ink = finish(look.colour, 0.6, kind), mate = look.mateColour === undefined ? null : finish(look.mateColour, 0.6, kind)
   const isWide = look.form === 'same-level' && farM === WIDE.farM, lines = (from: number, to: number, heightM: number, face: Finish, range = part) => {
     const a = side * from, b = side * to
-    loft(pen, frame, range, [], { outline: [[Math.min(a, b), heightM], [Math.max(a, b), heightM]], finishes: [face], stepM: STEP_M })
+    lay(pen, frame, range, [], { outline: [[Math.min(a, b), heightM], [Math.max(a, b), heightM]], finishes: [face], stepM: STEP_M })
   }
   // 站台面上一条线路色带。双线站台靠哪条线就是哪条线的颜色
   if (isWide && mate) {
@@ -93,7 +94,7 @@ export function drawStation(pen: Pen, own: StationPart): void {
   }
   if (room && room.lidM >= room.bandM.toM) {
     const at = side * (room.wallM - 0.02)
-    loft(pen, frame, part, [], { outline: [[at, room.bandM.fromM], [at, room.bandM.toM]], finishes: [ink], stepM: STEP_M })
+    lay(pen, frame, part, [], { outline: [[at, room.bandM.fromM], [at, room.bandM.toM]], finishes: [ink], stepM: STEP_M })
   }
   if (!roof) return
   if (look.form === 'fan-roof') drawFanRoof(pen, own, roof, faces, ink)
@@ -107,7 +108,7 @@ function drawCanopy(pen: Pen, { frame, side, nearM }: StationPart, roof: Range, 
   box(pen, frame, roof, [side * (innerM - 0.05), side * innerM], [fasciaLowM, fasciaTopM], ink)
   box(pen, frame, roof, [side * outerM, side * (outerM + 0.05)], [fasciaLowM, fasciaTopM], far)
   const at = side * (innerM + outerM) / 2
-  loft(pen, frame, roof, [], { outline: [[at - 0.09, underM - 0.02], [at + 0.09, underM - 0.02]], finishes: [faces.light], stepM: STEP_M })
+  lay(pen, frame, roof, [], { outline: [[at - 0.09, underM - 0.02], [at + 0.09, underM - 0.02]], finishes: [faces.light], stepM: STEP_M })
 }
 
 /** 折扇：扇骨横着跨在站台上，一折高一折低，外沿张得最开 */
@@ -129,7 +130,7 @@ function drawMateTrack(pen: Pen, { frame, part, side, bridge }: StationPart, fac
   box(pen, frame, part, [side * 4.6, side * deckM], [-0.95, -0.42], faces.deck)
   box(pen, frame, part, [side * (deckM - 0.26), side * deckM], [-0.42, 0.75], faces.deck)
   box(pen, frame, part, [side * (farM - 0.3), side * farM], [-0.42, 0.56], faces.deck)
-  loft(pen, frame, part, [], { outline: [[at - 1.3, -0.18], [at + 1.3, -0.18]], finishes: [faces.bed], stepM: STEP_M })
-  for (const rail of [-0.7525, 0.7525]) loft(pen, frame, part, [], { outline: rectangle(at + rail - 0.035, at + rail + 0.035, -0.17, 0).slice(0, 4), finishes: [faces.rail], stepM: STEP_M })
+  lay(pen, frame, part, [], { outline: [[at - 1.3, -0.18], [at + 1.3, -0.18]], finishes: [faces.bed], stepM: STEP_M })
+  for (const rail of [-0.7525, 0.7525]) lay(pen, frame, part, [], { outline: rectangle(at + rail - 0.035, at + rail + 0.035, -0.17, 0).slice(0, 4), finishes: [faces.rail], stepM: STEP_M })
   if (bridge) for (const m of ticks(part, bridge.everyM)) if (m - 0.9 > part.fromM && m + 0.9 < part.toM) box(pen, frame, { fromM: m - 0.9, toM: m + 0.9 }, [at - 1.1, at + 1.1], [bridge.footAt(m), -0.95], faces.pier)
 }

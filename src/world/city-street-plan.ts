@@ -1,7 +1,7 @@
-import { createRiverBridge } from '../line/river-bridge.ts'
-import { createCityMask, type CityMask } from '../line/shanghai-mask.ts'
+import { riverBridgeOf } from '../line/river-bridge.ts'
+import { createCityMask, isNearSegment, type CityMask } from '../line/shanghai-mask.ts'
 import { createShanghaiRoutes, type RouteGeometry, type ShanghaiRoutes } from '../line/shanghai-route.ts'
-import type { MetroRoute, ShanghaiCity, ShanghaiCorridor, ShanghaiNetwork } from '../line/shanghai-schema.ts'
+import type { MetroNetwork, MetroRoute, ShanghaiCity, ShanghaiCorridor } from '../line/shanghai-schema.ts'
 import { createStreetScenes, pairKey, STREET, type StreetKind } from '../line/street-scenes.ts'
 import { chance } from './city-districts.ts'
 import type { Flat, Point } from './city-geometry.ts'
@@ -34,7 +34,7 @@ export interface StreetPlan {
   /** street 的沿街能不能在这里放半径 reachM 的东西 */
   isFree(street: Street, x: number, z: number, reachM: number): boolean
 }
-export interface StreetData { readonly network: ShanghaiNetwork; readonly city: ShanghaiCity; readonly corridor: ShanghaiCorridor }
+export interface StreetData { readonly network: MetroNetwork; readonly city: ShanghaiCity; readonly corridor: ShanghaiCorridor }
 
 const STEP_M = 20
 /** 贴着轨道放不下，就往外挪这么多再试 */
@@ -59,11 +59,12 @@ function createBands() {
   const range = (a: number, b: number, reachM: number) => [Math.floor((Math.min(a, b) - reachM) / CELL), Math.floor((Math.max(a, b) + reachM) / CELL)] as const
   function some(x: number, z: number, marginM: number, use: (owner: number) => boolean): boolean {
     const [i0, i1] = range(x, x, marginM), [j0, j1] = range(z, z, marginM)
-    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) for (const at of cells.get(keyOf(i, j)) ?? []) {
-      const [ax = 0, az = 0, bx = 0, bz = 0, halfM = 0, owner = 0] = [data[at], data[at + 1], data[at + 2], data[at + 3], data[at + 4], data[at + 5]]
-      const dx = bx - ax, dz = bz - az, square = dx * dx + dz * dz, t = square > 0 ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / square)) : 0
-      const px = x - ax - dx * t, pz = z - az - dz * t, reachM = halfM + marginM
-      if (reachM > 0 && px * px + pz * pz <= reachM * reachM && use(owner)) return true
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
+      const list = cells.get(keyOf(i, j))
+      if (list) for (const at of list) {
+        const reachM = (data[at + 4] ?? 0) + marginM
+        if (reachM > 0 && isNearSegment(x, z, data[at] ?? 0, data[at + 1] ?? 0, data[at + 2] ?? 0, data[at + 3] ?? 0, reachM) && use(data[at + 5] ?? 0)) return true
+      }
     }
     return false
   }
@@ -117,9 +118,9 @@ function* waysOf(info: MetroRoute, routes: ShanghaiRoutes, kindOf: (a: string, b
 }
 /** 站台两头轨道会忽然分开，街道提前慢慢让，不拐急弯 */
 function smoothed(ways: readonly Way[]): number[] {
-  const near = (list: readonly number[], i: number, reach: number) => list.slice(Math.max(0, i - reach), i + reach + 1)
-  const widest = ways.map((_, i) => Math.max(...near(ways.map((w) => w.halfM).slice(Math.max(0, i - 6), i + 7), Math.min(i, 6), 6)))
-  return widest.map((_, i) => { const own = near(widest, i, 6); return own.reduce((a, b) => a + b, 0) / own.length })
+  const REACH = 6, half = ways.map((w) => w.halfM), near = (list: readonly number[], i: number) => list.slice(Math.max(0, i - REACH), i + REACH + 1)
+  const widest = half.map((_, i) => Math.max(...near(half, i)))
+  return widest.map((_, i) => { const own = near(widest, i); return own.reduce((a, b) => a + b, 0) / own.length })
 }
 
 export function* createStreetPlan({ network, city, corridor }: StreetData): Generator<void, StreetPlan> {
@@ -175,7 +176,7 @@ export function* createStreetPlan({ network, city, corridor }: StreetData): Gene
     }
   }
   // 大桥和它的匝道占着的一段，街道收到匝道落地处；编号不变，别处的房子和车都不动
-  const bridge = createRiverBridge(routes), byId = new Map<number, Street>(), bands = createBands()
+  const bridge = riverBridgeOf(routes), byId = new Map<number, Street>(), bands = createBands()
   for (const street of streets) for (const [k, own] of outside(street, bridge.takes).entries()) { const id = k === 0 ? street.id : streets.length + byId.size; byId.set(id, { ...own, id }) }
   const kept = [...byId.values()]
   for (const { points, id } of kept) bands.add(points, WALK_M, id)
@@ -242,7 +243,7 @@ export interface Car extends StreetPoint {
   readonly tone: number
 }
 /** 离街道中线多远，右手边为正。外侧车道慢，公交和货车只走这条 */
-const LANES = [{ offM: 2.4, pace: 0.8 }, { offM: -1.6, pace: 1 }] as const
+export const LANES = [{ offM: 2.4, pace: 0.8 }, { offM: -1.6, pace: 1 }] as const
 const FADE_M = 16, LEAST_GAP_M = 26
 
 /** at 附近的车。位置只由时间决定，同一时刻总是同一批，时间停了车就停 */

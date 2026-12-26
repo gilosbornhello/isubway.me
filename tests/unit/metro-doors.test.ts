@@ -29,7 +29,7 @@ const EXPECTED: Readonly<Record<string, Expected>> = {
   13: { left: 28, right: 2, few: 'right', names: '大渡河路 南京西路', special: '世博大道' },
   14: { left: 27, right: 2, few: 'right', names: '一大会址·黄陂南路 源深路', special: '曹杨路' },
   15: { left: 28, right: 0, few: 'right', names: '', special: '长风公园 古浪路' },
-  16: { left: 5, right: 4, few: 'right', names: '周浦东 鹤沙航城 新场 惠南', special: '书院 临港大道 龙阳路 滴水湖' },
+  16: { left: 2, right: 4, few: 'right', names: '周浦东 鹤沙航城 新场 惠南', special: '航头东 野生动物园 惠南东 书院 临港大道 龙阳路 滴水湖' },
   17: { left: 10, right: 4, few: 'right', names: '汇金路 赵巷 嘉松中路 虹桥火车站', special: '' },
   18: { left: 28, right: 0, few: 'right', names: '', special: '御桥 平凉路 康文路' },
   pujiang: { left: 1, right: 4, few: 'left', names: '汇臻路', special: '沈杜公路' },

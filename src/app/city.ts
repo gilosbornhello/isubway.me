@@ -1,5 +1,6 @@
 import type { VehicleData } from '../line/load.ts'
 import type { Line } from '../line/schema.ts'
+import { hasSampleLink } from '../line/shanghai-schema.ts'
 import type { Bindings } from '../input/actions.ts'
 import type { Snapshot } from '../core/index.ts'
 import { text } from '../ui/text.zh.ts'
@@ -42,6 +43,8 @@ export interface DriveCityOptions {
   readonly canZoom: () => boolean
   /** 从驾驶室往外拉的那一下。侧窗视角先回前面 */
   readonly onLeave: () => void
+  /** 点了角上的「资料来源」 */
+  readonly onSources: () => void
 }
 export interface CityMoment { readonly frontM: number; readonly doorProgress: number; readonly gaze: HeadAngles; readonly nowMs: number; readonly current: Snapshot; readonly handle: number }
 export interface DriveCity {
@@ -59,7 +62,7 @@ export interface DriveCity {
   close(): void
 }
 
-export function createDriveCity({ root, window: view, scene, linePackage, vehicle, bindings, canZoom, onLeave }: DriveCityOptions): DriveCity {
+export function createDriveCity({ root, window: view, scene, linePackage, vehicle, bindings, canZoom, onLeave, onSources }: DriveCityOptions): DriveCity {
   const rig = createZoomRig(), track = createTrackFrame(linePackage)
   let state: ZoomState = 'idle', isClosed = false, lastMs: number | null = null
   let city: { readonly module: CityModule; readonly outdoors: Outdoors; readonly path: ExteriorPath } | null = null
@@ -74,6 +77,7 @@ export function createDriveCity({ root, window: view, scene, linePackage, vehicl
     onWhole: () => goTo(1),
     onReset: () => { if (canZoom()) rig.reset() },
     onFlat: () => { if (canZoom()) rig.setFlat(!rig.isFlat) },
+    onSources,
   })
 
   function goTo(value: number): void {
@@ -95,10 +99,12 @@ export function createDriveCity({ root, window: view, scene, linePackage, vehicl
     void import('./city-load.ts').then(async (module) => {
       const data = await module.loadCityData()
       if (isClosed) return
-      const outdoors = module.createOutdoors({ data, vehicle }), path = module.createDrivePath(linePackage, data.network, outdoors.routes)
+      const { network } = data
+      if (!hasSampleLink(network)) throw new Error('这座城没有三站任务')
+      const outdoors = module.createOutdoors({ data, vehicle }), path = module.createDrivePath(linePackage, network, outdoors.routes)
       outdoors.setPath(path)
       city = { module, outdoors, path }
-      ui.credit(module.SHANGHAI_DATA)
+      ui.credit(module.dataCredit())
     }).catch(() => {
       // 没有城市也能开车，只说明，不中断
       if (isClosed) return

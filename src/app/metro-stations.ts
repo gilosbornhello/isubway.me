@@ -2,7 +2,7 @@ import { doorOf, platformOf, stationFormOf } from '../line/metro-doors.ts'
 import { berthKindOf } from '../line/metro-forms.ts'
 import { servicesOf, terminiOf, type ServiceId } from '../line/metro-fleet.ts'
 import type { Transfer } from '../line/shanghai-route.ts'
-import type { MetroRoute, ShanghaiNetwork } from '../line/shanghai-schema.ts'
+import type { MetroNetwork, MetroRoute } from '../line/shanghai-schema.ts'
 import type { StationStyles } from '../line/station-styles.ts'
 import { text } from '../ui/text.zh.ts'
 import type { RouteLooks } from '../world/atlas.ts'
@@ -16,10 +16,10 @@ const colourOf = (line: string): number => LINE_COLOURS[line] ?? FALLBACK
 /** 画布和样式用的写法 */
 export const inkOf = (line: string): string => `#${colourOf(line).toString(16).padStart(6, '0')}`
 
-/** 给了 styles，各站才有自己的造型 */
-export function looksFor(route: MetroRoute, service: ServiceId | undefined, styles?: StationStyles): RouteLooks {
+/** 给了 styles，各站才有自己的造型。beside 见 RouteLooks */
+export function looksFor(route: MetroRoute, service: ServiceId | undefined, styles?: StationStyles, beside?: string): RouteLooks {
   return {
-    id: service ?? 'all', ...(styles && { styleOf: styles.styleOf }),
+    id: service ?? 'all', ...(beside !== undefined && { beside }), ...(styles && { styleOf: styles.styleOf }),
     lookOf(station) {
       const form = stationFormOf(station), { side } = doorOf(route.id, station, service), berth = styles && berthKindOf(route.id, station, side)
       return { side, colour: colourOf(route.line), ...(berth && { berth }), ...(form && { form: form.form }), ...(form?.with !== undefined && { mateColour: colourOf(form.with) }) }
@@ -28,7 +28,7 @@ export function looksFor(route: MetroRoute, service: ServiceId | undefined, styl
 }
 
 /** 站牌：站名、开往哪里、站台号、可换的线，并写明是示意。transfersAt 给的是现有换乘点，不保证站内能走通，所以只写「附近」 */
-export function boardsFor({ stations, lines }: Pick<ShanghaiNetwork, 'stations' | 'lines'>, transfersAt: (station: string) => readonly Transfer[]): (route: MetroRoute, station: string, service?: string) => BoardText {
+export function boardsFor({ stations, lines }: Pick<MetroNetwork, 'stations' | 'lines'>, transfersAt: (station: string) => readonly Transfer[]): (route: MetroRoute, station: string, service?: string) => BoardText {
   const names = new Map(stations.map(({ id, name }) => [id, name.zh])), nameOf = (id: string) => names.get(id) ?? id, words = text.atlas.board, own = text.metro.board
   return (route, station, service) => {
     const { id, line, stops, loop } = route, called = servicesOf(id).find((own) => own.id === service), at = (own: string) => stops.findIndex((stop) => stop.station === own), end = terminiOf(route, called?.id)[1]

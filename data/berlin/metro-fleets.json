@@ -1,0 +1,826 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，别的车型写在 remark 里，没有另列。topKmh 是车辆的运营最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-u4": {
+      "title": "U-Bahn-Linie U4 (Berlin)",
+      "publisher": "德文维基百科编者",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=269382642",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "U4：站序、里程、供电。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-h": {
+      "title": "BVG-Baureihe H",
+      "publisher": "德文维基百科编者",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=273162861",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "H 型车：尺寸、编组、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-f": {
+      "title": "BVG-Baureihe F",
+      "publisher": "德文维基百科编者",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=272728556",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "F 型车：尺寸、编组、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-hk": {
+      "title": "BVG-Baureihe HK",
+      "publisher": "德文维基百科编者",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271107679",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "HK 型车：尺寸、编组、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-ik": {
+      "title": "BVG-Baureihe IK",
+      "publisher": "德文维基百科编者",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=270153321",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "IK 型车：尺寸、编组、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-g": {
+      "title": "BVG-Baureihe G",
+      "publisher": "德文维基百科编者",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=270045872",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "G 型车：尺寸、编组、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "HK": {},
+    "IK": {},
+    "G": {},
+    "H": {},
+    "F": {}
+  },
+  "fleets": {
+    "u1-hk": {
+      "line": "u1",
+      "remark": "平时两组连挂。线上还有 IK",
+      "type": {
+        "value": "HK",
+        "level": "public",
+        "source": "car-hk",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-hk",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-hk",
+        "hand": "second",
+        "note": "四节一组，两组连挂"
+      },
+      "lengthM": {
+        "value": 103.18,
+        "level": "public",
+        "source": "car-hk",
+        "hand": "second",
+        "note": "一组 51.59 m，两组相加"
+      },
+      "widthM": {
+        "value": 2.3,
+        "level": "public",
+        "source": "car-hk",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.19,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同一种限界的别的车"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-hk",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 60,
+        "level": "public",
+        "source": "car-hk",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.5,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      }
+    },
+    "u2-ik": {
+      "line": "u2",
+      "remark": "平时两组连挂。线上还有 HK 和 2025 年来的 JK",
+      "type": {
+        "value": "IK",
+        "level": "public",
+        "source": "car-ik",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-ik",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-ik",
+        "hand": "second",
+        "note": "四节一组，两组连挂"
+      },
+      "lengthM": {
+        "value": 103.28,
+        "level": "public",
+        "source": "car-ik",
+        "hand": "second",
+        "note": "一组 51.64 m，两组相加"
+      },
+      "widthM": {
+        "value": 2.4,
+        "level": "public",
+        "source": "car-ik",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.21,
+        "level": "public",
+        "source": "car-ik",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "car-hk",
+        "note": "条目没有写几扇，取同一种限界的别的车"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "car-ik",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.5,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      }
+    },
+    "u3-hk": {
+      "line": "u3",
+      "remark": "平时两组连挂。线上还有 IK",
+      "type": {
+        "value": "HK",
+        "level": "public",
+        "source": "car-hk",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-hk",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-hk",
+        "hand": "second",
+        "note": "四节一组，两组连挂"
+      },
+      "lengthM": {
+        "value": 103.18,
+        "level": "public",
+        "source": "car-hk",
+        "hand": "second",
+        "note": "一组 51.59 m，两组相加"
+      },
+      "widthM": {
+        "value": 2.3,
+        "level": "public",
+        "source": "car-hk",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.19,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同一种限界的别的车"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-hk",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 60,
+        "level": "public",
+        "source": "car-hk",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.5,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      }
+    },
+    "u4-g": {
+      "line": "u4",
+      "remark": "全网最短的车，只有两节",
+      "type": {
+        "value": "G",
+        "level": "public",
+        "source": "car-g",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-g",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 2,
+        "level": "public",
+        "source": "wiki-u4",
+        "hand": "second",
+        "note": "条目写这条线平时只开两节"
+      },
+      "lengthM": {
+        "value": 25.66,
+        "level": "public",
+        "source": "car-g",
+        "hand": "second",
+        "note": "一节 12.83 m，两节相加"
+      },
+      "widthM": {
+        "value": 2.26,
+        "level": "public",
+        "source": "car-g",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.19,
+        "level": "public",
+        "source": "car-g",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "car-g",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 60,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目写设计 70 km/h、限到 62 km/h，按 5 进位取 60"
+      },
+      "startAccelMs2": {
+        "value": 1.15,
+        "level": "public",
+        "source": "car-g",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "public",
+        "source": "car-g",
+        "hand": "second",
+        "note": "电制动"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.5,
+        "level": "public",
+        "source": "car-g",
+        "hand": "second",
+        "note": "空气制动"
+      }
+    },
+    "u5-h": {
+      "line": "u5",
+      "remark": "线上还有 IK 和 2026 年来的 J",
+      "type": {
+        "value": "H",
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-h",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 98.74,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.425,
+        "level": "inferred",
+        "source": "car-f",
+        "note": "条目没有写，取同一种限界的别的车"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.5,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      }
+    },
+    "u6-h": {
+      "line": "u6",
+      "remark": "线上还有 F",
+      "type": {
+        "value": "H",
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-h",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 98.74,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.425,
+        "level": "inferred",
+        "source": "car-f",
+        "note": "条目没有写，取同一种限界的别的车"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.5,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      }
+    },
+    "u7-h": {
+      "line": "u7",
+      "remark": "线上还有 F",
+      "type": {
+        "value": "H",
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-h",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 98.74,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.425,
+        "level": "inferred",
+        "source": "car-f",
+        "note": "条目没有写，取同一种限界的别的车"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.5,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      }
+    },
+    "u8-h": {
+      "line": "u8",
+      "remark": "线上还有 F",
+      "type": {
+        "value": "H",
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-h",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 98.74,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.425,
+        "level": "inferred",
+        "source": "car-f",
+        "note": "条目没有写，取同一种限界的别的车"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "car-h",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.5,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      }
+    },
+    "u9-f": {
+      "line": "u9",
+      "remark": "线上还有 H 和 2026 年秋天来的 J。车身宽 2.64 到 2.65 m、高 3.419 到 3.432 m，各批不同",
+      "type": {
+        "value": "F",
+        "level": "public",
+        "source": "car-f",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-f",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-f",
+        "hand": "second",
+        "note": "两节一组，三组连挂"
+      },
+      "lengthM": {
+        "value": 96.3,
+        "level": "public",
+        "source": "car-f",
+        "hand": "second",
+        "note": "一组 32.1 m，三组相加"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "public",
+        "source": "car-f",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.425,
+        "level": "public",
+        "source": "car-f",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "car-h",
+        "note": "条目没有写几扇，取同一种限界的别的车"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "car-f",
+        "note": "条目写 72，限速都是整 5 整 10，取 70"
+      },
+      "startAccelMs2": {
+        "value": 1.5,
+        "level": "public",
+        "source": "car-f",
+        "hand": "second",
+        "note": "条目写最大起步加速度"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.5,
+        "level": "inferred",
+        "source": "car-g",
+        "note": "条目没有写，取同城 G 型车写的数"
+      }
+    }
+  },
+  "routes": {
+    "u1-warschauer-stra-e-to-uhlandstra-e": "u1-hk",
+    "u1-uhlandstra-e-to-warschauer-stra-e": "u1-hk",
+    "u1-nollendorfplatz-to-uhlandstra-e": "u1-hk",
+    "u1-uhlandstra-e-to-nollendorfplatz": "u1-hk",
+    "u2-pankow-to-ruhleben": "u2-ik",
+    "u2-ruhleben-to-pankow": "u2-ik",
+    "u2-pankow-to-theodor-heuss-platz": "u2-ik",
+    "u2-theodor-heuss-platz-to-pankow": "u2-ik",
+    "u3-warschauer-stra-e-to-krumme-lanke": "u3-hk",
+    "u3-krumme-lanke-to-warschauer-stra-e": "u3-hk",
+    "u4-nollendorfplatz-to-innsbrucker-platz": "u4-g",
+    "u4-innsbrucker-platz-to-nollendorfplatz": "u4-g",
+    "u5-h-now-to-hauptbahnhof": "u5-h",
+    "u5-hauptbahnhof-to-h-now": "u5-h",
+    "u5-kaulsdorf-nord-to-hauptbahnhof": "u5-h",
+    "u5-hauptbahnhof-to-kaulsdorf-nord": "u5-h",
+    "u6-kurt-schumacher-platz-to-alt-mariendorf": "u6-h",
+    "u6-alt-mariendorf-to-kurt-schumacher-platz": "u6-h",
+    "u7-rathaus-spandau-to-rudow": "u7-h",
+    "u7-rudow-to-rathaus-spandau": "u7-h",
+    "u8-wittenau-to-hermannstra-e": "u8-h",
+    "u8-hermannstra-e-to-wittenau": "u8-h",
+    "u8-paracelsus-bad-to-hermannstra-e": "u8-h",
+    "u8-hermannstra-e-to-paracelsus-bad": "u8-h",
+    "u9-osloer-stra-e-to-rathaus-steglitz": "u9-f",
+    "u9-rathaus-steglitz-to-osloer-stra-e": "u9-f"
+  },
+  "services": {}
+}

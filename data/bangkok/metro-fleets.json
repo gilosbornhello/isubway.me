@@ -1,0 +1,790 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，别的车型写在 remark 里，没有另列。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-gold": {
+      "title": "Gold Line (Bangkok)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1393228842",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "金线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-yellow": {
+      "title": "Yellow Line (Bangkok)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392796166",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "黄线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-pink": {
+      "title": "Pink Line (Bangkok)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392796329",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "粉红线和蒙通他尼支线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "siemens-green": {
+      "title": "22 four-car metro trains（曼谷绿线）",
+      "publisher": "Siemens Mobility",
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:42ce3d1392478ad1a93a9baeb6acdc239d4d12a3/metro-bangkok-greenline-en.pdf",
+      "date": "2024-05",
+      "accessed": "2026-12-25",
+      "scope": "EMU-A2 四节车：全长、车宽、门数、最高速度、供电",
+      "licence": "厂家资料，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "siemens-ble": {
+      "title": "Bangkok Blue Line Extension",
+      "publisher": "Siemens Mobility",
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:3a0036d5-ee40-40b3-b62e-38d10a0bac82/datasheet-bangkokbluelineextension-english.pdf",
+      "date": "2020 年以后",
+      "accessed": "2026-12-25",
+      "scope": "EMU-BLE 三节车：全长、车宽、门数、最高速度、GoA2",
+      "licence": "厂家资料，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "siemens-mrta": {
+      "title": "MRTA 19 three-car units",
+      "publisher": "Siemens Mobility",
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:2ccdeacd-74e2-4c26-8d83-c702ec7b23aa/Data_Sheet_Metro_MRTA.pdf",
+      "date": "2004 年前后",
+      "accessed": "2026-12-25",
+      "scope": "第一批三节车：起动加速度 1.3 m/s²、常用制动 0.9 m/s²",
+      "licence": "厂家资料，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "jorsa-purple": {
+      "title": "EMU for Purple Line of Thailand",
+      "publisher": "Japan Overseas Rolling Stock Association",
+      "url": "https://jorsa.or.jp/en/exports/detail.php?id=83",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "紫线三节车：两动一拖、每侧四扇门、第三轨 750 V、最高 80 km/h",
+      "licence": "行业协会网页，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "ebm-train": {
+      "title": "System & train model",
+      "publisher": "Eastern Bangkok Monorail Company Limited",
+      "url": "https://www.ebm.co.th/en/system-smodel/",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "黄线四节单轨车：全长 50.474 m、宽 3.142 m、高 3.120 m、每侧共 8 扇门",
+      "licence": "运营方网页，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-apm": {
+      "title": "Innovia APM",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1381130169",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "金线用的胶轮导向车型。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "EMU-A2": {},
+    "APM300": {},
+    "EMU-BLE": {},
+    "S24": {},
+    "Monorail300": {}
+  },
+  "fleets": {
+    "suk-emu-a2": {
+      "line": "suk",
+      "remark": "线上还有 EMU-A1、B1、B2、B3 四种四节车，和是隆线、素坤逸线混用。取数最全的 EMU-A2",
+      "type": {
+        "value": "EMU-A2",
+        "level": "public",
+        "source": "siemens-green",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "siemens-green",
+        "note": "资料写动轴数和普通转向架的电动车组，没有写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "siemens-green",
+        "hand": "first"
+      },
+      "lengthM": {
+        "value": 86.6,
+        "level": "public",
+        "source": "siemens-green",
+        "hand": "first"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "public",
+        "source": "siemens-green",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见地铁车高"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "siemens-green",
+        "hand": "first",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "siemens-green",
+        "hand": "first",
+        "note": "最高运营速度"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "siemens-mrta",
+        "note": "同厂三节车写 1.3；这种车四节里两节带动力，按动力车占比折成 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "siemens-mrta",
+        "note": "同厂第一批三节车写 0.9，照用"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "sil-emu-a2": {
+      "line": "sil",
+      "remark": "线上还有 EMU-A1、B1、B2、B3 四种四节车，和是隆线、素坤逸线混用。取数最全的 EMU-A2",
+      "type": {
+        "value": "EMU-A2",
+        "level": "public",
+        "source": "siemens-green",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "siemens-green",
+        "note": "资料写动轴数和普通转向架的电动车组，没有写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "siemens-green",
+        "hand": "first"
+      },
+      "lengthM": {
+        "value": 86.6,
+        "level": "public",
+        "source": "siemens-green",
+        "hand": "first"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "public",
+        "source": "siemens-green",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见地铁车高"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "siemens-green",
+        "hand": "first",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "siemens-green",
+        "hand": "first",
+        "note": "最高运营速度"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "siemens-mrta",
+        "note": "同厂三节车写 1.3；这种车四节里两节带动力，按动力车占比折成 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "siemens-mrta",
+        "note": "同厂第一批三节车写 0.9，照用"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "gold-apm300": {
+      "line": "gold",
+      "type": {
+        "value": "APM300",
+        "level": "public",
+        "source": "wiki-gold",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-apm",
+        "note": "胶轮车，普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 2,
+        "level": "public",
+        "source": "wiki-gold",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 25.5,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "heightM": {
+        "value": 3.4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-gold",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "wiki-gold",
+        "hand": "second"
+      }
+    },
+    "blue-emu-ble": {
+      "line": "blue",
+      "remark": "线上还有第一批 EMU-IBL 三节车 19 列",
+      "type": {
+        "value": "EMU-BLE",
+        "level": "public",
+        "source": "siemens-ble",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "siemens-ble",
+        "note": "资料写动轴数和普通转向架的电动车组，没有写直线电机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "siemens-ble",
+        "hand": "first"
+      },
+      "lengthM": {
+        "value": 65.1,
+        "level": "public",
+        "source": "siemens-ble",
+        "hand": "first"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "public",
+        "source": "siemens-ble",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见地铁车高"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "siemens-ble",
+        "hand": "first",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "siemens-ble",
+        "hand": "first"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "siemens-mrta",
+        "note": "同厂第一批三节车写 1.3，编组和动轴一样，照用"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "siemens-mrta",
+        "note": "同厂第一批三节车写 0.9，照用"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "purple-s24": {
+      "line": "purple",
+      "type": {
+        "value": "S24",
+        "level": "public",
+        "source": "jorsa-purple",
+        "hand": "second",
+        "note": "总合车辆制作所“sustina”不锈钢车"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "jorsa-purple",
+        "note": "资料写动轴数和普通转向架的电动车组，没有写直线电机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "jorsa-purple",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 65.1,
+        "level": "inferred",
+        "source": "siemens-ble",
+        "note": "没有查到，按同城蓝线三节车推"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "inferred",
+        "source": "siemens-ble",
+        "note": "没有查到，按同城蓝线三节车推"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见地铁车高"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "jorsa-purple",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "jorsa-purple",
+        "hand": "second",
+        "note": "最高运营速度；设计 100"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取地铁常见的 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "siemens-mrta",
+        "note": "没有查到，按同城蓝线推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "yellow-monorail300": {
+      "line": "yellow",
+      "type": {
+        "value": "Monorail300",
+        "level": "public",
+        "source": "wiki-yellow",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "ebm-train",
+        "note": "永磁轮毂电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-yellow",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 50.474,
+        "level": "public",
+        "source": "ebm-train",
+        "hand": "first"
+      },
+      "widthM": {
+        "value": 3.142,
+        "level": "public",
+        "source": "ebm-train",
+        "hand": "first",
+        "note": "关门时"
+      },
+      "heightM": {
+        "value": 3.12,
+        "level": "public",
+        "source": "ebm-train",
+        "hand": "first",
+        "note": "从梁面到天线顶"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ebm-train",
+        "note": "网页写每侧共 8 扇、四节车，平均每节 2 扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-yellow",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-yellow",
+        "hand": "second"
+      }
+    },
+    "pink-monorail300": {
+      "line": "pink",
+      "type": {
+        "value": "Monorail300",
+        "level": "public",
+        "source": "wiki-pink",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "ebm-train",
+        "note": "永磁轮毂电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-pink",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 50.474,
+        "level": "inferred",
+        "source": "ebm-train",
+        "note": "黄线同型车的数"
+      },
+      "widthM": {
+        "value": 3.142,
+        "level": "inferred",
+        "source": "ebm-train",
+        "note": "黄线同型车的数，关门时"
+      },
+      "heightM": {
+        "value": 3.12,
+        "level": "inferred",
+        "source": "ebm-train",
+        "note": "黄线同型车的数，从梁面到天线顶"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ebm-train",
+        "note": "网页写每侧共 8 扇、四节车，平均每节 2 扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-pink",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-pink",
+        "hand": "second"
+      }
+    },
+    "mtt-monorail300": {
+      "line": "mtt",
+      "type": {
+        "value": "Monorail300",
+        "level": "public",
+        "source": "wiki-pink",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "ebm-train",
+        "note": "永磁轮毂电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-pink",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 50.474,
+        "level": "inferred",
+        "source": "ebm-train",
+        "note": "黄线同型车的数"
+      },
+      "widthM": {
+        "value": 3.142,
+        "level": "inferred",
+        "source": "ebm-train",
+        "note": "黄线同型车的数，关门时"
+      },
+      "heightM": {
+        "value": 3.12,
+        "level": "inferred",
+        "source": "ebm-train",
+        "note": "黄线同型车的数，从梁面到天线顶"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "inferred",
+        "source": "ebm-train",
+        "note": "网页写每侧共 8 扇、四节车，平均每节 2 扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-pink",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到。这条线先只能看，这个数只为把表填全，不拿来开"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-pink",
+        "hand": "second"
+      }
+    }
+  },
+  "routes": {
+    "suk-khu-khot-to-kheha": "suk-emu-a2",
+    "suk-kheha-to-khu-khot": "suk-emu-a2",
+    "suk-mo-chit-to-samrong": "suk-emu-a2",
+    "suk-samrong-to-mo-chit": "suk-emu-a2",
+    "sil-national-stadium-to-bang-wa": "sil-emu-a2",
+    "sil-bang-wa-to-national-stadium": "sil-emu-a2",
+    "gold-krung-thon-buri-to-khlong-san": "gold-apm300",
+    "gold-khlong-san-to-krung-thon-buri": "gold-apm300",
+    "blue-tha-phra-to-lak-song": "blue-emu-ble",
+    "blue-lak-song-to-tha-phra": "blue-emu-ble",
+    "blue-bang-pho-to-lak-song": "blue-emu-ble",
+    "blue-lak-song-to-bang-pho": "blue-emu-ble",
+    "purple-khlong-bang-phai-to-tao-poon": "purple-s24",
+    "purple-tao-poon-to-khlong-bang-phai": "purple-s24",
+    "yellow-lat-phrao-to-samrong": "yellow-monorail300",
+    "yellow-samrong-to-lat-phrao": "yellow-monorail300",
+    "pink-nonthaburi-civic-center-to-min-buri": "pink-monorail300",
+    "pink-min-buri-to-nonthaburi-civic-center": "pink-monorail300",
+    "mtt-muang-thong-thani-to-lake-muang-thong-thani": "mtt-monorail300",
+    "mtt-lake-muang-thong-thani-to-muang-thong-thani": "mtt-monorail300"
+  },
+  "services": {}
+}

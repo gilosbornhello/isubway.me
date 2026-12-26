@@ -4,6 +4,7 @@ import { contentHash } from '../src/line/hash.ts'
 import { loadLine } from '../src/line/load.ts'
 import type { PackHead, ShanghaiCity, ShanghaiCorridor, ShanghaiNetwork } from '../src/line/shanghai-schema.ts'
 import { buildCity, buildCorridor, type SourceSet } from './shanghai-city.ts'
+import { readBerths } from './shanghai-berths.ts'
 import { CORRECTION_NAMES, type CorrectionFile, type Corrections } from './shanghai-corrections.ts'
 import { buildSampleLink } from './shanghai-link.ts'
 import { buildNetwork, type Draft } from './shanghai-network.ts'
@@ -16,7 +17,7 @@ const read = (path: string) => JSON.parse(readFileSync(new URL(path, data), 'utf
 
 /** 数据内容或格式有变就升版本 */
 const HEAD = {
-  version: '1.3.0', attribution: ATTRIBUTION, license: LICENSE,
+  version: '1.4.0', attribution: ATTRIBUTION, license: LICENSE,
   licenseUrl: 'https://opendatacommons.org/licenses/odbl/1-0/', dataUrl: 'https://www.openstreetmap.org/copyright',
 }
 
@@ -47,8 +48,8 @@ export const readHeights = () => read('shanghai/source/supplements/heights.json'
 export async function buildPacks(): Promise<Packs> {
   const { origin, polyline } = read('lines/cn-shanghai-1/alignment.seed.json')
   const files = readCitySources(), supplements = readSupplements()
-  const corrections = readCorrections()
-  const draft = buildNetwork(files.metro, origin, HEAD, corrections)
+  const corrections = readCorrections(), berths = readBerths()
+  const draft = buildNetwork(files.metro, origin, HEAD, corrections, berths)
   const sampleLink = buildSampleLink(draft, polyline, await loadLine(read('lines/cn-shanghai-1/line.json')))
   const packs = {
     network: await seal<ShanghaiNetwork>({ ...draft, sampleLink }),
@@ -60,7 +61,7 @@ export async function buildPacks(): Promise<Packs> {
     schema: 'itrain.shanghai-manifest/1', ...HEAD,
     osmBase: files.metro.snapshot.osmBase,
     files: Object.entries(packs).map(([name, { hash }]) => ({ name, bytes: Buffer.byteLength(texts[name] ?? ''), hash })),
-    snapshots: [...SOURCE_NAMES.map((name) => files[name]), ...Object.values(corrections.evidence), ...Object.values(supplements)].map(({ name, snapshot }) => ({ name, sha256: snapshot.sha256, osmBase: snapshot.osmBase })),
+    snapshots: [...SOURCE_NAMES.map((name) => files[name]), ...Object.values(corrections.evidence), berths.evidence, ...Object.values(supplements)].map(({ name, snapshot }) => ({ name, sha256: snapshot.sha256, osmBase: snapshot.osmBase })),
   }
   texts['manifest'] = toText(manifest)
   return { ...packs, texts }

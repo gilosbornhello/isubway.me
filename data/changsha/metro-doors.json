@@ -1,0 +1,2550 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。写公开的，条目里有文字说明，公开二手，不是运营方确认；写推定的，由站台图或站台形式推；how 为 map 的在公开地图上量过；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-1-stations": {
+      "title": "长沙地铁1号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95648804",
+      "date": "2026-11-17",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2-stations": {
+      "title": "长沙地铁2号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96215129",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3-stations": {
+      "title": "长沙地铁3号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95976516",
+      "date": "2026-12-04",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4-stations": {
+      "title": "长沙地铁4号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95976483",
+      "date": "2026-12-04",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5-stations": {
+      "title": "长沙地铁5号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95648888",
+      "date": "2026-11-17",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6-stations": {
+      "title": "长沙地铁6号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95671225",
+      "date": "2026-11-18",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-stations": {
+      "title": "中文维基百科：长沙地铁各车站条目，一站一页",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/wiki/Category:%E9%95%BF%E6%B2%99%E5%9C%B0%E9%93%81%E8%BD%A6%E7%AB%99",
+      "date": "每条的 page 里有修订号",
+      "accessed": "2026-12-25",
+      "scope": "车站条目里的站台图、站台说明、英文站名和开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "1": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/jinpenqiu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/jinxia"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/eyangshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/xiufengshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/sulongqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/kaifu-district-government"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/machang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/beichen-delta"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/kaifu-temple"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/wenchangge"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/peiyuanqiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/wuyi-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/huangxing-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/nanmenkou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/houjiatang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/nanhu-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：尚双塘方向左侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95252000",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang"
+        ],
+        "stations": [
+          "1/huangtuling"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：金盆丘方向右侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95252000",
+        "routes": [
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/huangtuling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/tujiachong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/railway-campus"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/youyi-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/provincial-government"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/guihuaping"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/datuo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/zhongxin-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "1-jinpenqiu-to-shangshuangtang",
+          "1-shangshuangtang-to-jinpenqiu"
+        ],
+        "stations": [
+          "1/shangshuangtang"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-guangda-to-longhuling"
+        ],
+        "stations": [
+          "2/longhuling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-guangda-to-longhuling"
+        ],
+        "stations": [
+          "2/hualong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-guangda-to-longhuling"
+        ],
+        "stations": [
+          "2/zhenrenqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-guangda-to-longhuling"
+        ],
+        "stations": [
+          "2/chetianwan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-guangda-to-longhuling"
+        ],
+        "stations": [
+          "2/zhutianzhou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-guangda-to-longhuling"
+        ],
+        "stations": [
+          "2/qiaotoupu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-guangda-to-longhuling"
+        ],
+        "stations": [
+          "2/mojiazhou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-guangda-to-longhuling"
+        ],
+        "stations": [
+          "2/caolongqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-guangda-to-longhuling"
+        ],
+        "stations": [
+          "2/zhongtang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/west-meixi-lake"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/luyun-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/culture-and-arts-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/east-meixi-lake"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/wangchengpo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/jinxing-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/xihu-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/yingwanzhen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/juzizhou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/xiangjiang-middle-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/wuyi-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/furong-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/yingbin-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/yuanjialing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/jintai-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/wanjiali-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/renmin-east-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/changsha-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/shawan-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/duhua-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/south-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-longhuling-to-guangda",
+          "2-west-meixi-lake-to-guangda",
+          "2-guangda-to-longhuling",
+          "2-guangda-to-west-meixi-lake"
+        ],
+        "stations": [
+          "2/guangda"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/xiangtan-north-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/chuanxingshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/huangjiawan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/shuanghu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/pingtang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/hongqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/tongxi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/dawangshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/shantang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/yanghu-wetland"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/yanghu-eco-town"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/yangguang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/central-south-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/fubuhe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/lingguandu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/houjiatang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/dongtang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/guihua-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/emiling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/chaoyangcun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/east-martyrs-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/simaochong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/sifangping"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/yaquehu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/changsha-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/north-yuehu-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/xianglong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/xingsha"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/songya-lake-south"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/xingsha-culture-and-sports-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/luositang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-xiangtan-north-railway-station-to-guangsheng",
+          "3-guangsheng-to-xiangtan-north-railway-station"
+        ],
+        "stations": [
+          "3/guangsheng"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/guanziling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/west-yueliangdao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/xiangjiang-new-town"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/hanwangling-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/west-fuyuan-bridge"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/chazishan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/guanshaling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/liugoulong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/wangyuehu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/yingwanzhen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/hunan-normal-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/hunan-university"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "条目写明杜家坪方向开右侧门",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95455093",
+        "routes": [
+          "4-guanziling-to-dujiaping"
+        ],
+        "stations": [
+          "4/fubuhe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "条目写明罐子岭方向开左侧门，对面是存车线",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95455093",
+        "routes": [
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/fubuhe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/bishahu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/huangtuling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/shazitang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/chigangling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/shumuling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/guitang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/shawan-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/sutang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/pingyang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/south-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-guanziling-to-dujiaping",
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/guangda"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "zh-stations",
+        "note": "两说：站表写左侧；车站条目写没有站后折返线，到站的车直接开进往罐子岭的那一股，照它到站该开右。地图的线路关系画到另一股，手头的地图资料没有取渡线，停车股道换不了，没有定论",
+        "routes": [
+          "4-guanziling-to-dujiaping"
+        ],
+        "stations": [
+          "4/dujiaping"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表原文：左侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94905508",
+        "routes": [
+          "4-dujiaping-to-guanziling"
+        ],
+        "stations": [
+          "4/dujiaping"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/shuiduhe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/tuqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/baimaopu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/north-yuehu-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/malanshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/yazipu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/huojucun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/mawangdui"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/wanjiali-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/furong-district-government"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/north-gaoqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/south-gaoqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/guitang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/muqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/yuhua-district-government"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/datang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/bantangchong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "5-shuiduhe-to-maozhutang",
+          "5-maozhutang-to-shuiduhe"
+        ],
+        "stations": [
+          "5/maozhutang"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/xiejiaqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/xiangbiwo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/zhongtang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/hunan-first-normal-university-west-campus"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/changqing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/hexinyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/changfeng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/lugu-sports-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/lugu-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/jiantang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/hunan-university-of-technology-and-business"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/baigezui"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/the-third-xiangya-hospital"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/liugoulong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/wenchangge"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/xiangya-hospital"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/south-martyrs-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/yingbin-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/yaoling-and-the-second-xiangya-hospital"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/chaoyangcun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/furong-district-government"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/renmin-east-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/huaqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/longping-rice-museum"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/acad-of-agri-sciences-and-agri-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/donghu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/shaoguang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/longhua"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/tanmuqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/caojiaping"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/longfeng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/dalucun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/mumaduan"
+        ]
+      },
+      {
+        "side": "both",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：两侧",
+        "routes": [
+          "6-xiejiaqiao-to-huanghua-airport-t1-and-t2",
+          "6-huanghua-airport-t1-and-t2-to-xiejiaqiao"
+        ],
+        "stations": [
+          "6/huanghua-airport-t1-and-t2"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

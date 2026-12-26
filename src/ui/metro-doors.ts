@@ -1,4 +1,4 @@
-import { doorOf, doorSourceOf, platformOf, type DoorFact, type DoorSide } from '../line/metro-doors.ts'
+import { callsOf, doorOf, doorSourceOf, platformOf, type DoorFact, type DoorSide } from '../line/metro-doors.ts'
 import type { ServiceId } from '../line/metro-fleet.ts'
 import { button, el, openDialog } from './start.ts'
 import { text } from './text.zh.ts'
@@ -9,13 +9,14 @@ const words = text.metro.doors
 /** 选车页上现在选的：哪条交路、停哪些站、哪种开法 */
 export interface DoorTrip { readonly route: string; readonly stations: readonly string[]; readonly service: ServiceId | undefined }
 
-const publisherOf = (id: string): string => { const { publisher, scope } = doorSourceOf(id); return words.cited(publisher.split('，')[0] ?? publisher, scope.includes('二手')) }
+/** 个人网站的站名留在来源页，这里写不下也没人认得 */
+const publisherOf = (id: string): string => { const { publisher, scope } = doorSourceOf(id); return words.cited((publisher.split('，')[0] ?? publisher).replace(/^个人网站（.*）$/, '个人网站'), scope.includes('二手')) }
 
 /** 行程条上：开哪边、按哪个键、凭什么，推定的写明。不知道就说为什么不知道 */
-export function doorLine({ side, why, level, source }: DoorFact, chooses: boolean): string {
-  if (side === null) return `${words.unknown(words.doubts[why ?? 'absent'])} · ${words.eitherKey}`
+export function doorLine({ side, why, level, source, single }: DoorFact, chooses: boolean): string {
+  if (side === null) return `${words.unknown(words.doubts[why ?? 'absent'])} · ${words.eitherKey} · ${words.bothDrawn}`
   const key = side === 'both' || !chooses ? words.eitherKey : words.key[side]
-  return [words.opens[side], key, ...(source ? [publisherOf(source)] : []), ...(level === 'inferred' ? [words.levels.inferred] : [])].join(' · ')
+  return [words.opens[side], key, ...(source ? [publisherOf(source)] : []), ...(single ? [words.single] : []), ...(level === 'inferred' ? [words.levels.inferred] : [])].join(' · ')
 }
 
 /** 站名后面的小标记。它在站名按钮外面，不进按钮的名字 */
@@ -31,7 +32,7 @@ export function createDoorCard(onBasis: () => void, onStations: () => void): Doo
   return {
     node: el('section', 'metro-doors', first, tally, doubt, button(words.basis, 'menu-link', onBasis), button(text.metro.styles.open, 'menu-link', onStations)),
     show({ route, stations, service }) {
-      const facts = stations.map((station) => doorOf(route, station, service)), count = (side: DoorSide | null) => facts.filter((fact) => fact.side === side).length
+      const calls = callsOf(stations), facts = stations.map((station, i) => doorOf(route, station, service, calls[i])), count = (side: DoorSide | null) => facts.filter((fact) => fact.side === side).length
       // 起点的门本来就开着，玩家头一回开门是在下一站
       const next = facts[1]
       first.textContent = next ? words.nextStop(next.side ? words.opens[next.side] : words.unknownShort) : ''
@@ -47,9 +48,9 @@ export function createDoorCard(onBasis: () => void, onStations: () => void): Doo
 export function openDoorBasis(root: HTMLElement, title: string, { route, stations, service }: DoorTrip, nameOf: (id: string) => string): () => void {
   const cited: string[] = []
   const numberOf = (source: string): number => { if (!cited.includes(source)) cited.push(source); return cited.indexOf(source) + 1 }
-  const rows = stations.map((station) => {
-    const { side, why, level, source, note } = doorOf(route, station, service), platform = platformOf(route, station)
-    const says = [note ?? (side ? '' : words.doubts[why ?? 'absent']), source ? words.source(numberOf(source)) : '', platform ? words.platform(platform.value, numberOf(platform.source)) : ''].filter(Boolean)
+  const calls = callsOf(stations), rows = stations.map((station, i) => {
+    const { side, why, level, source, note, single, also = [] } = doorOf(route, station, service, calls[i]), platform = platformOf(route, station)
+    const says = [note ?? (side ? '' : words.doubts[why ?? 'absent']), source ? words.source([source, ...also].map(numberOf).join('、')) : '', single ? words.single : '', platform ? words.platform(platform.value, numberOf(platform.source)) : ''].filter(Boolean)
     return el('li', '', el('strong', '', nameOf(station)), el('span', 'metro-fact', side ? words.opens[side] : words.unknownShort), el('span', `metro-level is-${level}`, words.levels[level]), el('span', 'metro-fact-note', says.join('；')))
   })
   const sources = cited.map((id) => {

@@ -1,6 +1,10 @@
 import type { Medal, SimOptions } from '../core/index.ts'
-import { RIDES, type Ride } from '../line/metro-rides.ts'
+import type { CityChoice } from '../line/cities.ts'
+import { rides, type Ride } from '../line/metro-rides.ts'
 import type { Line } from '../line/schema.ts'
+import { cityButton } from './city-pick.ts'
+import { handbookText } from './text.handbook-entry.zh.ts'
+import { practiceEntry } from './text.practice-entry.zh.ts'
 import { settingsText } from './text.settings.zh.ts'
 import { text, type Problem } from './text.zh.ts'
 
@@ -14,8 +18,15 @@ export interface StartData {
   readonly difficulty: Difficulty
   readonly lastRun: { readonly difficulty: Difficulty; readonly card: { readonly total: number; readonly medal: Medal | null } } | null
   readonly problems: readonly Problem[]
+  /** 可以换的城市。只有一座时不给 */
+  readonly cities?: { readonly now: string; readonly all: readonly Pick<CityChoice, 'id' | 'name' | 'region'>[] }
+  /** 地址里写了一座没有的城 */
+  readonly isCityMissing?: boolean
+  /** 这座城没有三站挑战：不放那一块。credit 是页脚里地图的署名 */
+  readonly bare?: { readonly credit: string } | null
 }
 export interface StartActions {
+  readonly onCity?: (id: string) => void
   readonly onDifficulty: (difficulty: Difficulty) => void
   /** 只会调用一次；之后由调用方关掉这一页 */
   readonly onStart: (difficulty: Difficulty) => void
@@ -23,6 +34,12 @@ export interface StartActions {
   readonly onAtlas?: () => void
   /** 去全网驾驶。不给就没有这个入口 */
   readonly onMetro?: () => void
+  /** 点亮的全网、成绩和最近几趟。不给就没有这个入口 */
+  readonly onHandbook?: () => void
+  /** 上次没开完的交路。没有就不显示 */
+  readonly resume?: { readonly label: string; readonly note: string; readonly onOpen: () => void } | null
+  /** 去练习和值守。不给就没有这个入口 */
+  readonly onPractice?: () => void
   /** 直接开某条线的示范短程。不给就没有 19 条线那一块 */
   readonly onRide?: (ride: Ride) => void
   /** 不给就没有「设置」 */
@@ -35,7 +52,7 @@ export interface StartActions {
 
 /** 放进 root 并取得焦点。返回值用来关掉 */
 export function openStart(root: HTMLElement, data: StartData, actions: StartActions): () => void {
-  const { line } = data
+  const { line, bare = null } = data
   const names = line.stations.map(({ name }) => name.zh)
   let { difficulty } = data
 
@@ -57,11 +74,11 @@ export function openStart(root: HTMLElement, data: StartData, actions: StartActi
   const last = el('section', 'start-last', el('h2', '', text.start.last), ...describeLast(data.lastRun))
   const isHome = Boolean(actions.onMetro ?? actions.onAtlas ?? actions.onRide)
 
-  const page = el('main', `menu start${isHome ? ' is-home' : ''}`,
+  const page = el('main', `menu start${isHome ? ' is-home' : ''}${bare ? ' is-plain' : ''}`,
     ...(isHome ? [
-      drawHero(actions),
+      drawHero(data, actions),
       ...(actions.onRide ? [chooseRide(actions.onRide)] : []),
-      el('section', 'start-trial', notice, el('div', 'trial-body',
+      bare ? notice : el('section', 'start-trial', notice, el('div', 'trial-body',
         el('div', 'trial-name', el('p', 'trial-kind', text.home.trial), title, lineName, grade),
         drawRoute(line, SMALL_MAP), difficulties, el('div', 'trial-go', last, begin))),
     ] : [
@@ -71,7 +88,7 @@ export function openStart(root: HTMLElement, data: StartData, actions: StartActi
       el('div', 'start-order', difficulties, last, el('div', 'start-go', begin)),
     ]),
     el('footer', 'start-foot',
-      el('p', '', text.start.data, distanceSource ? text.start.distanceSource(distanceSource) : '', text.start.map(line.alignment.attribution)),
+      bare ? el('p', '', text.start.cityData(bare.credit)) : el('p', '', text.start.data, distanceSource ? text.start.distanceSource(distanceSource) : '', text.start.map(line.alignment.attribution)),
       el('p', 'start-safety', text.start.safety),
       sources, ...(actions.onSettings ? [button(settingsText.open, 'menu-link start-settings', actions.onSettings)] : []), ...(actions.reports?.count ? [button(text.review.reports(actions.reports.count), 'menu-link start-reports', actions.reports.onOpen)] : []),
     ),
@@ -79,28 +96,33 @@ export function openStart(root: HTMLElement, data: StartData, actions: StartActi
   page.setAttribute('aria-label', text.start.label)
   keepKeys(page)
   root.append(page)
-  begin.focus({ preventScroll: true }) // 小屏幕上先看到横幅，不滚到按钮那里
+  ;(bare ? page.querySelector<HTMLElement>('.start-metro') ?? begin : begin).focus({ preventScroll: true }) // 小屏幕上先看到横幅，不滚到按钮那里
   return () => page.remove()
 }
 
 // 全网的部分，排在三站前面。键盘从难度往下，仍先到开始驾驶
 
 /** 画在 skyline.svg，由样式垫在字下面 */
-function drawHero({ onMetro, onAtlas }: StartActions): HTMLElement {
+function drawHero({ cities, isCityMissing }: StartData, { onMetro, onPractice, onAtlas, onHandbook, onCity, resume }: StartActions): HTMLElement {
   const wayOf = (className: string, label: string, note: string, onClick: () => void): HTMLButtonElement => {
     const way = button(label, `home-way ${className}`, onClick)
     way.append(el('span', '', note))
     return way
   }
-  return el('header', 'home-hero', el('h1', '', text.home.title), el('p', 'home-lead', text.home.lead), el('div', 'home-ways',
+  const row = cities && onCity ? [cityButton(cities, onCity)] : [], missing = isCityMissing ? [el('p', 'home-missing', text.home.cityMissing)] : []
+  for (const node of missing) node.setAttribute('role', 'status')
+  return el('header', 'home-hero', ...row, el('h1', '', text.home.title), el('p', 'home-lead', text.home.lead), ...missing, el('div', 'home-ways',
     ...(onMetro ? [wayOf('menu-primary start-metro', text.metro.entry, text.metro.entryNote, onMetro)] : []),
-    ...(onAtlas ? [wayOf('start-atlas', text.atlas.entry, text.atlas.entryNote, onAtlas)] : [])))
+    ...(onHandbook ? [wayOf('start-handbook', handbookText.entry, handbookText.entryNote, onHandbook)] : []),
+    ...(onPractice ? [wayOf('start-practice', practiceEntry.name, practiceEntry.note, onPractice)] : []),
+    ...(onAtlas ? [wayOf('start-atlas', text.atlas.entry, text.atlas.entryNote, onAtlas)] : [])),
+    ...(resume ? [wayOf('start-resume', resume.label, resume.note, resume.onOpen)] : []))
 }
 
-/** 19 条线一处看全。指着或走到哪条，上面一行就说它从哪开到哪；键上也写着终点，手指点之前看得到 */
+/** 每条线一处看全。指着或走到哪条，上面一行就说它从哪开到哪；键上也写着终点，手指点之前看得到 */
 function chooseRide(onRide: (ride: Ride) => void): HTMLElement {
   const { home } = text, preview = el('p', 'home-preview', home.hint)
-  const keys = RIDES.map((ride) => {
+  const keys = rides().map((ride) => {
     const { id, name, colour, stations, title, km } = ride
     const show = (): void => {
       preview.style.setProperty('--line', colour)

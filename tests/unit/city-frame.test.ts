@@ -11,10 +11,11 @@ import { createNetworkLines } from '../../src/world/city-lines.ts'
 import { createCityUniforms } from '../../src/world/city-material.ts'
 import { createSpots } from '../../src/world/city-spots.ts'
 import { createZoomRig, distanceAt, type CameraPose, type ZoomScene } from '../../src/world/zoom.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 // 看全城时按界面实际占的地方取景：线网完整，不压在按钮下面，标签也躲开按钮。
 const network = JSON.parse(readFileSync(new URL('../../data/shanghai/network.json', import.meta.url), 'utf8')) as ShanghaiNetwork
-const routes = createShanghaiRoutes(network), lines = createNetworkLines({ network, routes, heights: createTrackHeights(network), uniforms: createCityUniforms() })
+const routes = createShanghaiRoutes(network), lines = createNetworkLines({ network, routes, heights: createTrackHeights(network, readRise('shanghai')), uniforms: createCityUniforms() })
 const points = [...lines.spots, ...lines.samples]
 
 const box = (left: number, top: number, width: number, height: number): ScreenBox => ({ left, top, right: left + width, bottom: top + height })

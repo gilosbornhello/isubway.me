@@ -63,7 +63,7 @@ test('44 条有向交路都有车，编组、长宽和车门各不相同；5 号
     const fleet = fleetOf(id), { formation: cars, carLengthM, lengthM, widthM, doorsPerCar, isTyred } = shapeOf(fleet), bodyM = cars.reduce((sum, kind) => sum + (carLengthM[kind] ?? NaN), 0)
     assert.equal(cars.length, fleet.cars)
     assert.ok(bodyM < lengthM && lengthM - bodyM < 3)
-    assert.deepEqual([widthM, doorsPerCar, isTyred], fleet.id === '16-6a' ? [3, 3, false] : { A: [3, 5, false], C: [2.6, 4, false], APM: [2.85, 2, true] }[fleet.type])
+    assert.deepEqual([widthM, doorsPerCar, isTyred], fleet.id === '16-6a' ? [3, 3, false] : { A: [3, 5, false], C: [2.6, 4, false], APM: [2.85, 2, true] }[fleet.type as 'A' | 'C' | 'APM'])
   }
   assert.deepEqual([fleetOf('pujiang-huizhen-road-to-shendu-highway').lengthM, fleetOf('1-xinzhuang-to-fujin-road').lengthM], [51, 186.48])
   assert.deepEqual([...new Set(drivable.filter(({ id }) => fleetOf(id).isDriverless).map(({ line }) => line))], ['10', '14', '15', '18', 'pujiang'])

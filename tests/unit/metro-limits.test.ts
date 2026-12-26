@@ -2,13 +2,15 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { fleetOf } from '../../src/line/metro-fleet.ts'
-import { applyCited, limitProblems, LIMITS, limitsOf, tripLimits, type LimitRow } from '../../src/line/metro-limits.ts'
+import { applyCited, limitProblems, limitPack, limitsOf, tripLimits, type LimitRow } from '../../src/line/metro-limits.ts'
 import { limitAt } from '../../src/core/metro-atc.ts'
 import { planTrip } from '../../src/line/metro-drive.ts'
 import type { RoutePose } from '../../src/line/shanghai-route.ts'
 import { buildLimits, curveKmh, inferLimits, LIMITS_URL, limitsText, mergeCells, METHOD, radiiOf, readDrivable } from '../../tools/metro-limits.ts'
 import { FLOORS } from '../../tools/metro-radii.ts'
 import { drivable, network, routes } from './metro-limits.shared.ts'
+
+const LIMITS = limitPack()
 
 const wanted = drivable.map(({ id }) => ({ id, lengthM: routes.route(id).lengthM, topKmh: fleetOf(id).topKmh }))
 

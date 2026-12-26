@@ -1,0 +1,1305 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.2.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。写公开的，线路条目里有文字说明，公开二手，不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "osm-platform": {
+      "title": "OpenStreetMap 站台位置：按两个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "线路关系 1463285、302148，原包见 pack.json 的 extract",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的。拿线路条目写明开门侧的站检验过",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-1": {
+      "title": "Сокольническая линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156776122",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-5": {
+      "title": "Кольцевая линия (Москва)",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156775922",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-9": {
+      "title": "Серпуховско-Тимирязевская линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156776074",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-line-10": {
+      "title": "Люблинско-Дмитровская линия",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156669805",
+      "date": "2026-12-14",
+      "accessed": "2026-12-25",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ru-list": {
+      "title": "Список станций Московского метрополитена",
+      "publisher": "俄文维基百科编者",
+      "url": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站的站台形式和开通日期。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "4": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料。列车在站前折返，只用一座站台，所以到达和开出的方向相反",
+        "routes": [
+          "4-kuntsevskaya-to-aleksandrovsky-sad"
+        ],
+        "stations": [
+          "4/kuntsevskaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料。列车在站前折返，只用一座站台，所以到达和开出的方向相反",
+        "routes": [
+          "4-aleksandrovsky-sad-to-kuntsevskaya"
+        ],
+        "stations": [
+          "4/kuntsevskaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "4-kuntsevskaya-to-aleksandrovsky-sad",
+          "4-aleksandrovsky-sad-to-kuntsevskaya"
+        ],
+        "stations": [
+          "4/pionerskaya",
+          "4/filyovsky-park",
+          "4/bagrationovskaya",
+          "4/kiyevskaya",
+          "4/smolenskaya",
+          "4/arbatskaya"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platform",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "4-kuntsevskaya-to-aleksandrovsky-sad",
+          "4-aleksandrovsky-sad-to-kuntsevskaya"
+        ],
+        "stations": [
+          "4/fili",
+          "4/kutuzovskaya",
+          "4/studencheskaya",
+          "4/aleksandrovsky-sad"
+        ]
+      }
+    ],
+    "1": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "ru-line-1",
+        "note": "条目写全线都在左边上下车",
+        "routes": [
+          "1-bulvar-rokossovskogo-to-potapovo",
+          "1-potapovo-to-bulvar-rokossovskogo"
+        ],
+        "stations": [
+          "1/bulvar-rokossovskogo",
+          "1/cherkizovskaya",
+          "1/preobrazhenskaya-ploshchad",
+          "1/sokolniki",
+          "1/krasnoselskaya",
+          "1/komsomolskaya",
+          "1/krasnye-vorota",
+          "1/chistye-prudy",
+          "1/lubyanka",
+          "1/okhotny-ryad",
+          "1/biblioteka-imeni-lenina",
+          "1/kropotkinskaya",
+          "1/park-kultury",
+          "1/frunzenskaya",
+          "1/sportivnaya",
+          "1/vorobyovy-gory",
+          "1/universitet",
+          "1/prospekt-vernadskogo",
+          "1/yugo-zapadnaya",
+          "1/troparyovo",
+          "1/rumyantsevo",
+          "1/salaryevo",
+          "1/filatov-lug",
+          "1/prokshino",
+          "1/olkhovaya",
+          "1/novomoskovskaya",
+          "1/potapovo"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "2-khovrino-to-alma-atinskaya",
+          "2-khovrino-to-krasnogvardeyskaya",
+          "2-alma-atinskaya-to-khovrino",
+          "2-krasnogvardeyskaya-to-khovrino"
+        ],
+        "stations": [
+          "2/khovrino",
+          "2/belomorskaya",
+          "2/rechnoy-vokzal",
+          "2/vodny-stadion",
+          "2/voykovskaya",
+          "2/sokol",
+          "2/aeroport",
+          "2/dinamo",
+          "2/belorusskaya",
+          "2/mayakovskaya",
+          "2/tverskaya",
+          "2/teatralnaya",
+          "2/novokuznetskaya",
+          "2/paveletskaya",
+          "2/avtozavodskaya",
+          "2/kolomenskaya",
+          "2/kantemirovskaya",
+          "2/tsaritsyno",
+          "2/orekhovo",
+          "2/domodedovskaya",
+          "2/krasnogvardeyskaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "2-khovrino-to-alma-atinskaya",
+          "2-alma-atinskaya-to-khovrino"
+        ],
+        "stations": [
+          "2/alma-atinskaya"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "2-khovrino-to-alma-atinskaya",
+          "2-khovrino-to-krasnogvardeyskaya",
+          "2-alma-atinskaya-to-khovrino",
+          "2-krasnogvardeyskaya-to-khovrino"
+        ],
+        "stations": [
+          "2/tekhnopark",
+          "2/kashirskaya"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "3-pyatnitskoye-shosse-to-shchyolkovskaya",
+          "3-shchyolkovskaya-to-pyatnitskoye-shosse"
+        ],
+        "stations": [
+          "3/pyatnitskoye-shosse",
+          "3/mitino",
+          "3/volokolamskaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "3-pyatnitskoye-shosse-to-shchyolkovskaya",
+          "3-strogino-to-shchyolkovskaya",
+          "3-shchyolkovskaya-to-pyatnitskoye-shosse",
+          "3-shchyolkovskaya-to-strogino"
+        ],
+        "stations": [
+          "3/strogino",
+          "3/krylatskoye",
+          "3/molodyozhnaya",
+          "3/slavyansky-bulvar",
+          "3/kiyevskaya",
+          "3/smolenskaya",
+          "3/arbatskaya",
+          "3/ploshchad-revolyutsii",
+          "3/kurskaya",
+          "3/baumanskaya",
+          "3/elektrozavodskaya",
+          "3/semyonovskaya",
+          "3/partizanskaya",
+          "3/izmaylovskaya",
+          "3/pervomayskaya",
+          "3/shchyolkovskaya"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "3-pyatnitskoye-shosse-to-shchyolkovskaya",
+          "3-shchyolkovskaya-to-pyatnitskoye-shosse"
+        ],
+        "stations": [
+          "3/myakinino"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "3-pyatnitskoye-shosse-to-shchyolkovskaya",
+          "3-strogino-to-shchyolkovskaya",
+          "3-shchyolkovskaya-to-pyatnitskoye-shosse",
+          "3-shchyolkovskaya-to-strogino"
+        ],
+        "stations": [
+          "3/kuntsevskaya",
+          "3/park-pobedy"
+        ]
+      }
+    ],
+    "4a": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "4a-aleksandrovsky-sad-to-moskva-city",
+          "4a-moskva-city-to-aleksandrovsky-sad"
+        ],
+        "stations": [
+          "4a/aleksandrovsky-sad"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "4a-aleksandrovsky-sad-to-moskva-city",
+          "4a-moskva-city-to-aleksandrovsky-sad"
+        ],
+        "stations": [
+          "4a/arbatskaya",
+          "4a/smolenskaya",
+          "4a/kiyevskaya",
+          "4a/delovoy-tsentr",
+          "4a/moskva-city"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "ru-line-5",
+        "note": "条目写全线都在左边上下车",
+        "routes": [
+          "5-outer",
+          "5-inner"
+        ],
+        "stations": [
+          "5/park-kultury",
+          "5/oktyabrskaya",
+          "5/dobryninskaya",
+          "5/paveletskaya",
+          "5/taganskaya",
+          "5/kurskaya",
+          "5/komsomolskaya",
+          "5/prospekt-mira",
+          "5/novoslobodskaya",
+          "5/belorusskaya",
+          "5/krasnopresnenskaya",
+          "5/kiyevskaya"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "6-medvedkovo-to-novoyasenevskaya",
+          "6-medvedkovo-to-belyayevo",
+          "6-novoyasenevskaya-to-medvedkovo",
+          "6-belyayevo-to-medvedkovo"
+        ],
+        "stations": [
+          "6/medvedkovo",
+          "6/babushkinskaya",
+          "6/sviblovo",
+          "6/botanichesky-sad"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "6-medvedkovo-to-novoyasenevskaya",
+          "6-vdnkh-to-novoyasenevskaya",
+          "6-medvedkovo-to-belyayevo",
+          "6-novoyasenevskaya-to-medvedkovo",
+          "6-novoyasenevskaya-to-vdnkh",
+          "6-belyayevo-to-medvedkovo"
+        ],
+        "stations": [
+          "6/vdnkh",
+          "6/alekseyevskaya",
+          "6/rizhskaya",
+          "6/prospekt-mira",
+          "6/sukharevskaya",
+          "6/turgenevskaya",
+          "6/oktyabrskaya",
+          "6/shabolovskaya",
+          "6/leninsky-prospekt",
+          "6/akademicheskaya",
+          "6/profsoyuznaya",
+          "6/novye-cheryomushki",
+          "6/kaluzhskaya",
+          "6/belyayevo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "6-novoyasenevskaya-to-medvedkovo",
+          "6-novoyasenevskaya-to-vdnkh",
+          "6-belyayevo-to-medvedkovo"
+        ],
+        "stations": [
+          "6/kitay-gorod",
+          "6/tretyakovskaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "6-medvedkovo-to-novoyasenevskaya",
+          "6-vdnkh-to-novoyasenevskaya",
+          "6-novoyasenevskaya-to-medvedkovo",
+          "6-novoyasenevskaya-to-vdnkh"
+        ],
+        "stations": [
+          "6/konkovo",
+          "6/tyoply-stan",
+          "6/yasenevo",
+          "6/novoyasenevskaya"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料。线路条目写这一站从市中心出来的方向在右边上下车，与此相符",
+        "routes": [
+          "6-medvedkovo-to-novoyasenevskaya",
+          "6-vdnkh-to-novoyasenevskaya",
+          "6-medvedkovo-to-belyayevo"
+        ],
+        "stations": [
+          "6/kitay-gorod",
+          "6/tretyakovskaya"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7-planernaya-to-kotelniki",
+          "7-planernaya-to-vykhino",
+          "7-kotelniki-to-planernaya",
+          "7-vykhino-to-planernaya"
+        ],
+        "stations": [
+          "7/planernaya",
+          "7/skhodnenskaya",
+          "7/tushinskaya",
+          "7/spartak",
+          "7/shchukinskaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7-planernaya-to-kotelniki",
+          "7-oktyabrskoye-pole-to-kotelniki",
+          "7-planernaya-to-vykhino",
+          "7-kotelniki-to-planernaya",
+          "7-kotelniki-to-oktyabrskoye-pole",
+          "7-vykhino-to-planernaya"
+        ],
+        "stations": [
+          "7/oktyabrskoye-pole",
+          "7/begovaya",
+          "7/ulitsa-1905-goda",
+          "7/barrikadnaya",
+          "7/pushkinskaya",
+          "7/kuznetsky-most",
+          "7/taganskaya",
+          "7/proletarskaya",
+          "7/volgogradsky-prospekt",
+          "7/tekstilshchiki",
+          "7/kuzminki",
+          "7/ryazansky-prospekt"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7-kotelniki-to-planernaya",
+          "7-kotelniki-to-oktyabrskoye-pole",
+          "7-vykhino-to-planernaya"
+        ],
+        "stations": [
+          "7/polezhayevskaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7-planernaya-to-kotelniki",
+          "7-oktyabrskoye-pole-to-kotelniki",
+          "7-planernaya-to-vykhino"
+        ],
+        "stations": [
+          "7/kitay-gorod"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7-planernaya-to-kotelniki",
+          "7-oktyabrskoye-pole-to-kotelniki",
+          "7-kotelniki-to-planernaya",
+          "7-kotelniki-to-oktyabrskoye-pole"
+        ],
+        "stations": [
+          "7/lermontovsky-prospekt",
+          "7/zhulebino",
+          "7/kotelniki"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "ru-list",
+        "note": "这站两座岛式、三股道。地图上往科捷利尼基的车走中间那股，两边都有站台；车站条目把第三股写成平时不载客的。停哪股、开哪边没有定论",
+        "routes": [
+          "7-planernaya-to-kotelniki",
+          "7-oktyabrskoye-pole-to-kotelniki",
+          "7-planernaya-to-vykhino"
+        ],
+        "stations": [
+          "7/polezhayevskaya"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "7-kotelniki-to-planernaya",
+          "7-kotelniki-to-oktyabrskoye-pole",
+          "7-vykhino-to-planernaya"
+        ],
+        "stations": [
+          "7/kitay-gorod"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ru-list",
+        "note": "地图上量不到，按站台形式和靠右行车推，没有找到写明开哪侧的资料",
+        "routes": [
+          "7-planernaya-to-kotelniki",
+          "7-oktyabrskoye-pole-to-kotelniki",
+          "7-planernaya-to-vykhino",
+          "7-kotelniki-to-planernaya",
+          "7-kotelniki-to-oktyabrskoye-pole",
+          "7-vykhino-to-planernaya"
+        ],
+        "stations": [
+          "7/vykhino"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "8-tretyakovskaya-to-novokosino"
+        ],
+        "stations": [
+          "8/tretyakovskaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "8-novokosino-to-tretyakovskaya"
+        ],
+        "stations": [
+          "8/tretyakovskaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "8-tretyakovskaya-to-novokosino",
+          "8-novokosino-to-tretyakovskaya"
+        ],
+        "stations": [
+          "8/marksistskaya",
+          "8/ploshchad-ilyicha",
+          "8/aviamotornaya",
+          "8/shosse-entuziastov",
+          "8/perovo",
+          "8/novogireyevo",
+          "8/novokosino"
+        ]
+      }
+    ],
+    "8a": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "8a-delovoy-tsentr-to-aeroport-vnukovo",
+          "8a-delovoy-tsentr-to-rasskazovka",
+          "8a-aeroport-vnukovo-to-delovoy-tsentr",
+          "8a-rasskazovka-to-delovoy-tsentr"
+        ],
+        "stations": [
+          "8a/delovoy-tsentr",
+          "8a/park-pobedy",
+          "8a/minskaya",
+          "8a/lomonosovsky-prospekt",
+          "8a/ramenki",
+          "8a/michurinsky-prospekt",
+          "8a/ozyornaya",
+          "8a/govorovo",
+          "8a/solntsevo",
+          "8a/borovskoye-shosse",
+          "8a/novoperedelkino",
+          "8a/rasskazovka"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "8a-delovoy-tsentr-to-aeroport-vnukovo",
+          "8a-aeroport-vnukovo-to-delovoy-tsentr"
+        ],
+        "stations": [
+          "8a/aeroport-vnukovo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ru-list",
+        "note": "地图上量不到，按站台形式和靠右行车推，没有找到写明开哪侧的资料",
+        "routes": [
+          "8a-delovoy-tsentr-to-aeroport-vnukovo",
+          "8a-aeroport-vnukovo-to-delovoy-tsentr"
+        ],
+        "stations": [
+          "8a/pykhtino"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "ru-line-9",
+        "note": "条目写全线都在左边上下车，只有彼得罗夫-拉祖莫夫往弗拉德基诺方向在右边",
+        "routes": [
+          "9-altufyevo-to-bulvar-dmitriya-donskogo",
+          "9-altufyevo-to-prazhskaya",
+          "9-bulvar-dmitriya-donskogo-to-altufyevo",
+          "9-prazhskaya-to-altufyevo"
+        ],
+        "stations": [
+          "9/altufyevo",
+          "9/bibirevo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "ru-line-9",
+        "note": "条目写全线都在左边上下车，只有彼得罗夫-拉祖莫夫往弗拉德基诺方向在右边",
+        "routes": [
+          "9-altufyevo-to-bulvar-dmitriya-donskogo",
+          "9-otradnoye-to-bulvar-dmitriya-donskogo",
+          "9-altufyevo-to-prazhskaya",
+          "9-bulvar-dmitriya-donskogo-to-altufyevo",
+          "9-bulvar-dmitriya-donskogo-to-otradnoye",
+          "9-prazhskaya-to-altufyevo"
+        ],
+        "stations": [
+          "9/otradnoye",
+          "9/vladykino",
+          "9/timiryazevskaya",
+          "9/dmitrovskaya",
+          "9/savyolovskaya",
+          "9/mendeleyevskaya",
+          "9/tsvetnoy-bulvar",
+          "9/chekhovskaya",
+          "9/borovitskaya",
+          "9/polyanka",
+          "9/serpukhovskaya",
+          "9/tulskaya",
+          "9/nagatinskaya",
+          "9/nagornaya",
+          "9/nakhimovsky-prospekt",
+          "9/sevastopolskaya",
+          "9/chertanovskaya",
+          "9/yuzhnaya",
+          "9/prazhskaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "ru-line-9",
+        "note": "条目写全线都在左边上下车，只有彼得罗夫-拉祖莫夫往弗拉德基诺方向在右边",
+        "routes": [
+          "9-altufyevo-to-bulvar-dmitriya-donskogo",
+          "9-otradnoye-to-bulvar-dmitriya-donskogo",
+          "9-altufyevo-to-prazhskaya"
+        ],
+        "stations": [
+          "9/petrovsko-razumovskaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "ru-line-9",
+        "note": "条目写全线都在左边上下车，只有彼得罗夫-拉祖莫夫往弗拉德基诺方向在右边",
+        "routes": [
+          "9-altufyevo-to-bulvar-dmitriya-donskogo",
+          "9-otradnoye-to-bulvar-dmitriya-donskogo",
+          "9-bulvar-dmitriya-donskogo-to-altufyevo",
+          "9-bulvar-dmitriya-donskogo-to-otradnoye"
+        ],
+        "stations": [
+          "9/ulitsa-akademika-yangelya",
+          "9/annino",
+          "9/bulvar-dmitriya-donskogo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "ru-line-9",
+        "note": "条目写全线都在左边上下车，只有彼得罗夫-拉祖莫夫往弗拉德基诺方向在右边",
+        "routes": [
+          "9-bulvar-dmitriya-donskogo-to-altufyevo",
+          "9-bulvar-dmitriya-donskogo-to-otradnoye",
+          "9-prazhskaya-to-altufyevo"
+        ],
+        "stations": [
+          "9/petrovsko-razumovskaya"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "ru-line-10",
+        "note": "条目写全线都在左边上下车，只有彼得罗夫-拉祖莫夫往冯维金方向在右边",
+        "routes": [
+          "10-fiztekh-to-zyablikovo",
+          "10-zyablikovo-to-fiztekh"
+        ],
+        "stations": [
+          "10/fiztekh",
+          "10/lianozovo",
+          "10/yakhromskaya",
+          "10/seligerskaya",
+          "10/verkhniye-likhobory",
+          "10/okruzhnaya",
+          "10/fonvizinskaya",
+          "10/butyrskaya",
+          "10/maryina-roshcha",
+          "10/dostoevskaya",
+          "10/trubnaya",
+          "10/sretensky-bulvar",
+          "10/chkalovskaya",
+          "10/rimskaya",
+          "10/krestyanskaya-zastava",
+          "10/dubrovka",
+          "10/kozhukhovskaya",
+          "10/pechatniki",
+          "10/volzhskaya",
+          "10/lyublino",
+          "10/bratislavskaya",
+          "10/maryino",
+          "10/borisovo",
+          "10/shipilovskaya",
+          "10/zyablikovo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "ru-line-10",
+        "note": "条目写全线都在左边上下车，只有彼得罗夫-拉祖莫夫往冯维金方向在右边",
+        "routes": [
+          "10-zyablikovo-to-fiztekh"
+        ],
+        "stations": [
+          "10/petrovsko-razumovskaya"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "ru-line-10",
+        "note": "条目写全线都在左边上下车，只有彼得罗夫-拉祖莫夫往冯维金方向在右边",
+        "routes": [
+          "10-fiztekh-to-zyablikovo"
+        ],
+        "stations": [
+          "10/petrovsko-razumovskaya"
+        ]
+      }
+    ],
+    "11": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "11-outer",
+          "11-inner"
+        ],
+        "stations": [
+          "11/savyolovskaya",
+          "11/petrovsky-park",
+          "11/cska",
+          "11/khoroshyovskaya",
+          "11/narodnoye-opolcheniye",
+          "11/mnyovniki",
+          "11/aminyevskaya",
+          "11/michurinsky-prospekt",
+          "11/prospekt-vernadskogo",
+          "11/novatorskaya",
+          "11/vorontsovskaya",
+          "11/zyuzino",
+          "11/kakhovskaya",
+          "11/varshavskaya",
+          "11/kashirskaya",
+          "11/nizhegorodskaya",
+          "11/aviamotornaya",
+          "11/lefortovo",
+          "11/elektrozavodskaya",
+          "11/sokolniki",
+          "11/rizhskaya",
+          "11/maryina-roshcha"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ru-list",
+        "note": "地图上量不到，按站台形式和靠右行车推，没有找到写明开哪侧的资料",
+        "routes": [
+          "11-outer",
+          "11-inner"
+        ],
+        "stations": [
+          "11/terekhovo",
+          "11/davydkovo",
+          "11/tekstilshchiki"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ru-list",
+        "note": "地图上量不到，按站台形式和靠右行车推，没有找到写明开哪侧的资料",
+        "routes": [
+          "11-outer"
+        ],
+        "stations": [
+          "11/kuntsevskaya"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料。左边 5 m 外还有别的股道的站台，不是这一股用的",
+        "routes": [
+          "11-inner"
+        ],
+        "stations": [
+          "11/kuntsevskaya"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "11-outer",
+          "11-inner"
+        ],
+        "stations": [
+          "11/klenovy-bulvar",
+          "11/nagatinsky-zaton",
+          "11/pechatniki"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ru-list",
+        "note": "地图上量不到，按站台形式和靠右行车推，没有找到写明开哪侧的资料",
+        "routes": [
+          "12-bittsevsky-park-to-buninskaya-alleya",
+          "12-buninskaya-alleya-to-bittsevsky-park"
+        ],
+        "stations": [
+          "12/bittsevsky-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "12-bittsevsky-park-to-buninskaya-alleya",
+          "12-buninskaya-alleya-to-bittsevsky-park"
+        ],
+        "stations": [
+          "12/lesoparkovaya",
+          "12/ulitsa-starokachalovskaya",
+          "12/ulitsa-skobelevskaya",
+          "12/bulvar-admirala-ushakova",
+          "12/ulitsa-gorchakova",
+          "12/buninskaya-alleya"
+        ]
+      }
+    ],
+    "15": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "15-nizhegorodskaya-to-nekrasovka"
+        ],
+        "stations": [
+          "15/nizhegorodskaya",
+          "15/okskaya"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "15-nizhegorodskaya-to-nekrasovka",
+          "15-nekrasovka-to-nizhegorodskaya"
+        ],
+        "stations": [
+          "15/stakhanovskaya",
+          "15/yugo-vostochnaya"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ru-list",
+        "note": "地图上量不到，按站台形式和靠右行车推，没有找到写明开哪侧的资料",
+        "routes": [
+          "15-nekrasovka-to-nizhegorodskaya"
+        ],
+        "stations": [
+          "15/nizhegorodskaya",
+          "15/okskaya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "15-nizhegorodskaya-to-nekrasovka",
+          "15-nekrasovka-to-nizhegorodskaya"
+        ],
+        "stations": [
+          "15/kosino",
+          "15/ulitsa-dmitriyevskogo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ru-list",
+        "note": "地图上量不到，按站台形式和靠右行车推，没有找到写明开哪侧的资料",
+        "routes": [
+          "15-nizhegorodskaya-to-nekrasovka",
+          "15-nekrasovka-to-nizhegorodskaya"
+        ],
+        "stations": [
+          "15/lukhmanovskaya",
+          "15/nekrasovka"
+        ]
+      }
+    ],
+    "16": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "16-zil-to-novomoskovskaya",
+          "16-novomoskovskaya-to-zil"
+        ],
+        "stations": [
+          "16/zil",
+          "16/krymskaya",
+          "16/akademicheskaya",
+          "16/vavilovskaya",
+          "16/novatorskaya",
+          "16/universitet-druzhby-narodov",
+          "16/generala-tyuleneva",
+          "16/tyutchevskaya",
+          "16/kornilovskaya",
+          "16/kommunarka"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ru-list",
+        "note": "地图上量不到，按站台形式和靠右行车推，没有找到写明开哪侧的资料",
+        "routes": [
+          "16-zil-to-novomoskovskaya",
+          "16-novomoskovskaya-to-zil"
+        ],
+        "stations": [
+          "16/novomoskovskaya"
+        ]
+      }
+    ],
+    "17": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "17-delovoy-tsentr-to-bulvar-generala-karbysheva",
+          "17-bulvar-generala-karbysheva-to-delovoy-tsentr"
+        ],
+        "stations": [
+          "17/delovoy-tsentr",
+          "17/shelepikha"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "ru-list",
+        "note": "地图上量不到，按站台形式和靠右行车推，没有找到写明开哪侧的资料",
+        "routes": [
+          "17-delovoy-tsentr-to-bulvar-generala-karbysheva",
+          "17-bulvar-generala-karbysheva-to-delovoy-tsentr"
+        ],
+        "stations": [
+          "17/zvenigorodskaya",
+          "17/narodnoye-opolcheniye",
+          "17/bulvar-generala-karbysheva"
+        ]
+      }
+    ],
+    "mcc": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "mcc-inner",
+          "mcc-outer"
+        ],
+        "stations": [
+          "mcc/okruzhnaya",
+          "mcc/vladykino",
+          "mcc/bulvar-rokossovskogo",
+          "mcc/lokomotiv",
+          "mcc/sokolinaya-gora",
+          "mcc/andronovka",
+          "mcc/verkhniye-kotly",
+          "mcc/ploshchad-gagarina",
+          "mcc/luzhniki",
+          "mcc/shelepikha",
+          "mcc/khoroshyovo",
+          "mcc/zorge",
+          "mcc/panfilovskaya",
+          "mcc/streshnevo",
+          "mcc/likhobory"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "mcc-inner"
+        ],
+        "stations": [
+          "mcc/botanichesky-sad",
+          "mcc/izmaylovo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "ru-list",
+        "note": "地图上量不到，按站台形式和靠右行车推，没有找到写明开哪侧的资料",
+        "routes": [
+          "mcc-outer"
+        ],
+        "stations": [
+          "mcc/botanichesky-sad",
+          "mcc/izmaylovo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "公开地图上量出来的，没有找到写明开哪侧的资料",
+        "routes": [
+          "mcc-inner",
+          "mcc-outer"
+        ],
+        "stations": [
+          "mcc/rostokino",
+          "mcc/belokamennaya",
+          "mcc/shosse-entuziastov",
+          "mcc/nizhegorodskaya",
+          "mcc/novokhokhlovskaya",
+          "mcc/ugreshskaya",
+          "mcc/dubrovka-mcc",
+          "mcc/avtozavodskaya",
+          "mcc/zil",
+          "mcc/krymskaya",
+          "mcc/kutuzovskaya",
+          "mcc/moskva-city",
+          "mcc/baltiyskaya",
+          "mcc/koptevo"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

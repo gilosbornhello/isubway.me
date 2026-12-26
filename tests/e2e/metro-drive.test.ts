@@ -68,7 +68,10 @@ describe('全网驾驶', { concurrency: 1 }, () => {
     await shoot(page, '05-外环路开门')
     const second = await pilot(page, ({ canClose, station }) => canClose && station === '莲花路')
     assert.match(second.count, /第 3 \/ 28 站/)
-    assert.equal(await stored(page), saved, '不动存档')
+    // 只多出司机手册一个键，别的逐字不变；手册里正好是开过门的这两站
+    const entries = JSON.parse(await stored(page)) as [string, string][], others = entries.filter(([key]) => key !== 'itrain:v1:journal'), [book, ...more] = entries.filter(([key]) => key === 'itrain:v1:journal')
+    assert.equal(JSON.stringify(others), saved, '不动存档')
+    assert.deepEqual([(JSON.parse(book?.[1] ?? '{}') as { stations?: unknown }).stations, more], [{ '1/waihuanlu': 1, '1/lianhua-road': 1 }, []])
     assert.deepEqual(problems, [])
     await context.close()
   })

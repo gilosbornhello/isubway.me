@@ -145,3 +145,24 @@ dialog.result[open] { display: flex; flex-direction: column; width: min(980px, 9
   .start-order { grid-template-columns: minmax(0, 1fr) 150px auto; gap: 28px; padding: 10px 0; }
   .start-foot { padding-top: 8px; }
 }
+/* 手机横屏：左边是在哪里、去哪里，右边是声音和画质，一屏放得下。大字号放不下时仍可以滚 */
+@media (max-height: 500px) and (min-width: 700px) {
+  dialog.pause:has(.pause-tune)[open] { display: grid; grid-template: repeat(8, auto) 1fr auto / minmax(0, 1fr) minmax(0, 1.1fr); gap: 0 24px; align-items: start; width: 96vw; padding: 8px 20px; }
+  .pause:has(.pause-tune) > * { grid-column: 1; }
+  .pause:has(.pause-tune) > .card-link { grid-row: 1; justify-self: end; margin-block: 0; }
+  .pause:has(.pause-tune) > .pause-tune { grid-area: 1 / 2 / 10 / 3; }
+  .pause:has(.pause-tune) > .pause-note { grid-area: 10 / 1 / 11 / 3; }
+  .pause:has(.pause-tune) h1 { grid-row: 1; place-self: center start; margin-bottom: 0; font-size: 22px; }
+  .pause:has(.pause-tune) .pause-display label { min-width: 44px; }
+  .pause:has(.pause-tune) .pause-why { margin-top: 4px; font-size: 14px; line-height: 1.35; }
+  .pause:has(.pause-tune) .pause-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 6px 0; }
+  /* 类名写两遍，压过上面矮窗口六列的排法 */
+  .pause:has(.pause-tune) .pause-actions.pause-actions :is(.menu-primary, .menu-secondary) { grid-column: auto; min-height: 44px; padding: 0 6px; font-size: 15px; }
+  /* 去处是单数时，「继续」占满一行 */
+  .pause:has(.pause-tune) .pause-actions.pause-actions .menu-primary:nth-last-child(odd) { grid-column: 1 / -1; }
+  .pause-tune .pause-sound { padding: 0; border: 0; gap: 0 16px; }
+  .pause-tune .pause-sound label { min-height: 44px; }
+  .pause-tune .pause-display { margin: 0; }
+}
+.boot-note { padding: 24px; font: 18px/1.6 system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; animation: boot-note 4s step-end; }
+@keyframes boot-note { from { visibility: hidden; } to { visibility: visible; } }

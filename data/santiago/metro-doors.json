@@ -1,0 +1,520 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "en-stations": {
+      "title": "Category:Santiago Metro stations",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Category:Santiago_Metro_stations",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里写的站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-vicuna": {
+      "title": "Vicuña Mackenna (estación)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176270877",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "4 号线只剩一座中间的大站台，开左边的门，和全网别的站相反。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "l1": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l1-san-pablo-to-los-dominicos",
+          "l1-san-pablo-to-manquehue",
+          "l1-los-dominicos-to-san-pablo",
+          "l1-manquehue-to-san-pablo"
+        ],
+        "stations": [
+          "l1/san-pablo",
+          "l1/neptuno"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l1-san-pablo-to-los-dominicos",
+          "l1-pajaritos-to-los-dominicos",
+          "l1-san-pablo-to-manquehue",
+          "l1-los-dominicos-to-san-pablo",
+          "l1-los-dominicos-to-pajaritos",
+          "l1-manquehue-to-san-pablo"
+        ],
+        "stations": [
+          "l1/pajaritos",
+          "l1/las-rejas",
+          "l1/ecuador",
+          "l1/san-alberto-hurtado",
+          "l1/universidad-de-santiago",
+          "l1/estaci-n-central",
+          "l1/uni-n-latinoamericana",
+          "l1/rep-blica",
+          "l1/los-h-roes",
+          "l1/la-moneda",
+          "l1/universidad-de-chile",
+          "l1/santa-luc-a",
+          "l1/universidad-cat-lica",
+          "l1/baquedano",
+          "l1/salvador",
+          "l1/manuel-montt",
+          "l1/pedro-de-valdivia",
+          "l1/los-leones",
+          "l1/tobalaba",
+          "l1/el-golf",
+          "l1/alc-ntara",
+          "l1/escuela-militar",
+          "l1/manquehue"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l1-san-pablo-to-los-dominicos",
+          "l1-pajaritos-to-los-dominicos",
+          "l1-los-dominicos-to-san-pablo",
+          "l1-los-dominicos-to-pajaritos"
+        ],
+        "stations": [
+          "l1/hernando-de-magallanes",
+          "l1/los-dominicos"
+        ]
+      }
+    ],
+    "l2": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l2-vespucio-norte-to-hospital-el-pino",
+          "l2-hospital-el-pino-to-vespucio-norte"
+        ],
+        "stations": [
+          "l2/vespucio-norte",
+          "l2/zapadores",
+          "l2/dorsal",
+          "l2/einstein",
+          "l2/cementerios",
+          "l2/cerro-blanco",
+          "l2/patronato",
+          "l2/santa-ana",
+          "l2/los-h-roes",
+          "l2/franklin",
+          "l2/el-llano",
+          "l2/san-miguel",
+          "l2/lo-vial",
+          "l2/departamental",
+          "l2/ciudad-del-ni-o",
+          "l2/lo-ovalle",
+          "l2/el-parr-n",
+          "l2/la-cisterna",
+          "l2/el-bosque",
+          "l2/observatorio",
+          "l2/copa-lo-mart-nez",
+          "l2/hospital-el-pino"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l2-hospital-el-pino-to-vespucio-norte"
+        ],
+        "stations": [
+          "l2/puente-cal-y-canto",
+          "l2/parque-ohiggins"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l2-vespucio-norte-to-hospital-el-pino"
+        ],
+        "stations": [
+          "l2/toesca"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "l2-vespucio-norte-to-hospital-el-pino"
+        ],
+        "stations": [
+          "l2/puente-cal-y-canto",
+          "l2/parque-ohiggins"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "l2-hospital-el-pino-to-vespucio-norte"
+        ],
+        "stations": [
+          "l2/toesca"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "l2-vespucio-norte-to-hospital-el-pino",
+          "l2-hospital-el-pino-to-vespucio-norte"
+        ],
+        "stations": [
+          "l2/rondizzoni"
+        ]
+      }
+    ],
+    "l3": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l3-plaza-quilicura-to-fernando-castillo-velasco",
+          "l3-plaza-quilicura-to-plaza-ega-a",
+          "l3-fernando-castillo-velasco-to-plaza-quilicura",
+          "l3-plaza-ega-a-to-plaza-quilicura"
+        ],
+        "stations": [
+          "l3/plaza-quilicura",
+          "l3/lo-cruzat",
+          "l3/ferrocarril",
+          "l3/los-libertadores",
+          "l3/cardenal-caro",
+          "l3/vivaceta",
+          "l3/conchal",
+          "l3/plaza-chacabuco",
+          "l3/hospitales",
+          "l3/plaza-de-armas",
+          "l3/universidad-de-chile",
+          "l3/parque-almagro",
+          "l3/matta",
+          "l3/irarr-zaval",
+          "l3/monse-or-eyzaguirre",
+          "l3/u-oa",
+          "l3/chile-espa-a",
+          "l3/villa-frei",
+          "l3/plaza-ega-a"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l3-plaza-quilicura-to-fernando-castillo-velasco",
+          "l3-plaza-quilicura-to-plaza-ega-a"
+        ],
+        "stations": [
+          "l3/puente-cal-y-canto"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l3-plaza-quilicura-to-fernando-castillo-velasco",
+          "l3-fernando-castillo-velasco-to-plaza-quilicura"
+        ],
+        "stations": [
+          "l3/fernando-castillo-velasco"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "l3-fernando-castillo-velasco-to-plaza-quilicura",
+          "l3-plaza-ega-a-to-plaza-quilicura"
+        ],
+        "stations": [
+          "l3/puente-cal-y-canto"
+        ]
+      }
+    ],
+    "l4": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l4-tobalaba-to-plaza-de-puente-alto",
+          "l4-plaza-de-puente-alto-to-tobalaba"
+        ],
+        "stations": [
+          "l4/tobalaba",
+          "l4/crist-bal-col-n",
+          "l4/francisco-bilbao",
+          "l4/pr-ncipe-de-gales",
+          "l4/sim-n-bol-var",
+          "l4/plaza-ega-a",
+          "l4/los-orientales",
+          "l4/grecia",
+          "l4/los-presidentes",
+          "l4/quil-n",
+          "l4/las-torres",
+          "l4/macul",
+          "l4/vicente-vald-s",
+          "l4/rojas-magallanes",
+          "l4/trinidad",
+          "l4/san-jos-de-la-estrella",
+          "l4/los-quillayes",
+          "l4/elisa-correa",
+          "l4/hospital-s-tero-del-r-o",
+          "l4/protectora-de-la-infancia",
+          "l4/las-mercedes",
+          "l4/plaza-de-puente-alto"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "es-vicuna",
+        "note": "条目写两个方向都开左边的门，和全网别的站相反",
+        "routes": [
+          "l4-tobalaba-to-plaza-de-puente-alto",
+          "l4-plaza-de-puente-alto-to-tobalaba"
+        ],
+        "stations": [
+          "l4/vicu-a-mackenna"
+        ]
+      }
+    ],
+    "l4a": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l4a-vicu-a-mackenna-to-la-cisterna",
+          "l4a-la-cisterna-to-vicu-a-mackenna"
+        ],
+        "stations": [
+          "l4a/vicu-a-mackenna",
+          "l4a/san-ram-n",
+          "l4a/la-cisterna"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l4a-la-cisterna-to-vicu-a-mackenna"
+        ],
+        "stations": [
+          "l4a/la-granja",
+          "l4a/santa-rosa"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写侧式站台，靠右行车应开右，地图量出来站台在左边，没有定论",
+        "routes": [
+          "l4a-vicu-a-mackenna-to-la-cisterna",
+          "l4a-la-cisterna-to-vicu-a-mackenna"
+        ],
+        "stations": [
+          "l4a/santa-julia"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "l4a-vicu-a-mackenna-to-la-cisterna"
+        ],
+        "stations": [
+          "l4a/la-granja",
+          "l4a/santa-rosa"
+        ]
+      }
+    ],
+    "l5": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l5-plaza-de-maip-to-vicente-vald-s",
+          "l5-vicente-vald-s-to-plaza-de-maip"
+        ],
+        "stations": [
+          "l5/plaza-de-maip",
+          "l5/santiago-bueras",
+          "l5/del-sol",
+          "l5/monte-tabor",
+          "l5/las-parcelas",
+          "l5/laguna-sur",
+          "l5/barrancas",
+          "l5/pudahuel",
+          "l5/san-pablo",
+          "l5/lo-prado",
+          "l5/blanqueado",
+          "l5/gruta-de-lourdes",
+          "l5/quinta-normal",
+          "l5/cumming",
+          "l5/santa-ana",
+          "l5/plaza-de-armas",
+          "l5/bellas-artes",
+          "l5/baquedano",
+          "l5/parque-bustamante",
+          "l5/santa-isabel",
+          "l5/irarr-zaval",
+          "l5/uble",
+          "l5/rodrigo-de-araya",
+          "l5/camino-agr-cola",
+          "l5/pedrero",
+          "l5/mirador",
+          "l5/bellavista-de-la-florida",
+          "l5/vicente-vald-s"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l5-plaza-de-maip-to-vicente-vald-s"
+        ],
+        "stations": [
+          "l5/carlos-valdovinos",
+          "l5/san-joaqu-n"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "l5-vicente-vald-s-to-plaza-de-maip"
+        ],
+        "stations": [
+          "l5/carlos-valdovinos",
+          "l5/san-joaqu-n"
+        ]
+      }
+    ],
+    "l6": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l6-cerrillos-to-los-leones",
+          "l6-los-leones-to-cerrillos"
+        ],
+        "stations": [
+          "l6/cerrillos",
+          "l6/lo-valledor",
+          "l6/presidente-pedro-aguirre-cerda",
+          "l6/franklin",
+          "l6/b-o-b-o",
+          "l6/uble",
+          "l6/estadio-nacional",
+          "l6/u-oa",
+          "l6/in-s-de-su-rez",
+          "l6/los-leones"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

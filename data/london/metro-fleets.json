@@ -1,0 +1,2535 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，别的车型写在 remark 里，没有另列。深管线的车小，大断面线的车大，两种不能互换。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-wac": {
+      "title": "Waterloo & City line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392996495",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "滑铁卢及城市线：里程、供电、信号、最高速度、一小时几列车。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-dlr": {
+      "title": "Docklands Light Railway",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388692804",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "码头区轻轨：里程、供电、信号、最高速度、一小时几列车。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-1972": {
+      "title": "London Underground 1972 Stock",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1376196643",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "几节、多长、多宽、多高、最高速度、电动机。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-1973": {
+      "title": "London Underground 1973 Stock",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1376078435",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "几节、多长、多宽、多高、最高速度、电动机。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-1992": {
+      "title": "London Underground 1992 Stock",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1372057732",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "几节、多长、多宽、多高、最高速度、电动机。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-1995": {
+      "title": "London Underground 1995 Stock",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1375850461",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "几节、多长、多宽、多高、最高速度、电动机。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-1996": {
+      "title": "London Underground 1996 Stock",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1379526987",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "几节、多长、多宽、多高、最高速度、电动机。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2009": {
+      "title": "London Underground 2009 Stock",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1379930913",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "几节、多长、多宽、多高、最高速度、电动机。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-s": {
+      "title": "London Underground S Stock",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391438422",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "几节、多长、多宽、多高、最高速度、电动机。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "TS1972": {},
+    "TS1992": {},
+    "S7": {},
+    "TS1996": {},
+    "S8": {},
+    "TS1995": {},
+    "TS1973": {},
+    "TS2009": {},
+    "B07": {}
+  },
+  "fleets": {
+    "bak-ts1972": {
+      "line": "bak",
+      "type": {
+        "value": "TS1972",
+        "level": "public",
+        "source": "wiki-1972",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-1972",
+        "hand": "second",
+        "note": "直流电动机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "wiki-1972",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 113.552,
+        "level": "public",
+        "source": "wiki-1972",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.641,
+        "level": "public",
+        "source": "wiki-1972",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.875,
+        "level": "public",
+        "source": "wiki-1972",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，按中间两扇双开门、一头一扇单开门推"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "wiki-1972",
+        "note": "车和线都写 72，本项目限速只用 5 的倍数，取 70"
+      },
+      "startAccelMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，老车取低一点"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      }
+    },
+    "cen-ts1992": {
+      "line": "cen",
+      "type": {
+        "value": "TS1992",
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-1992",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 130,
+        "level": "inferred",
+        "source": "wiki-1992",
+        "note": "每节 16.25 m，按节数相加"
+      },
+      "widthM": {
+        "value": 2.62,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.87,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写。中间车两扇双开门、两头或两扇单开门，单开门也算一扇"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      }
+    },
+    "ceh-ts1992": {
+      "line": "ceh",
+      "type": {
+        "value": "TS1992",
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-1992",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 130,
+        "level": "inferred",
+        "source": "wiki-1992",
+        "note": "每节 16.25 m，按节数相加"
+      },
+      "widthM": {
+        "value": 2.62,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.87,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写。中间车两扇双开门、两头或两扇单开门，单开门也算一扇"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      }
+    },
+    "cew-ts1992": {
+      "line": "cew",
+      "type": {
+        "value": "TS1992",
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-1992",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 130,
+        "level": "inferred",
+        "source": "wiki-1992",
+        "note": "每节 16.25 m，按节数相加"
+      },
+      "widthM": {
+        "value": 2.62,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.87,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写。中间车两扇双开门、两头或两扇单开门，单开门也算一扇"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      }
+    },
+    "cir-s7": {
+      "line": "cir",
+      "type": {
+        "value": "S7",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.448,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.92,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，取大断面车常见值"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      }
+    },
+    "hac-s7": {
+      "line": "hac",
+      "type": {
+        "value": "S7",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.448,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.92,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，取大断面车常见值"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      }
+    },
+    "die-s7": {
+      "line": "die",
+      "type": {
+        "value": "S7",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.448,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.92,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，取大断面车常见值"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      }
+    },
+    "dir-s7": {
+      "line": "dir",
+      "type": {
+        "value": "S7",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.448,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.92,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，取大断面车常见值"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      }
+    },
+    "diw-s7": {
+      "line": "diw",
+      "type": {
+        "value": "S7",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.448,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.92,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，取大断面车常见值"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      }
+    },
+    "dix-s7": {
+      "line": "dix",
+      "type": {
+        "value": "S7",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.448,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.92,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，取大断面车常见值"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      }
+    },
+    "dio-s7": {
+      "line": "dio",
+      "type": {
+        "value": "S7",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.448,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.92,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，取大断面车常见值"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      }
+    },
+    "jub-ts1996": {
+      "line": "jub",
+      "type": {
+        "value": "TS1996",
+        "level": "public",
+        "source": "wiki-1996",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-1996",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "wiki-1996",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 126.492,
+        "level": "public",
+        "source": "wiki-1996",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.629,
+        "level": "public",
+        "source": "wiki-1996",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.875,
+        "level": "public",
+        "source": "wiki-1996",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写。中间车两扇双开门、两头或两扇单开门，单开门也算一扇"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-1996",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      }
+    },
+    "mea-s8": {
+      "line": "mea",
+      "type": {
+        "value": "S8",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 133.682,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.92,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，取大断面车常见值"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      }
+    },
+    "mec-s8": {
+      "line": "mec",
+      "type": {
+        "value": "S8",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 133.682,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.92,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，取大断面车常见值"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      }
+    },
+    "meu-s8": {
+      "line": "meu",
+      "type": {
+        "value": "S8",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 133.682,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.92,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，取大断面车常见值"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      }
+    },
+    "mew-s8": {
+      "line": "mew",
+      "type": {
+        "value": "S8",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 133.682,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.92,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.68,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，取大断面车常见值"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.15,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "wiki-s",
+        "hand": "second"
+      }
+    },
+    "nob-ts1995": {
+      "line": "nob",
+      "type": {
+        "value": "TS1995",
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 108.472,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.63,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.875,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写。中间车两扇双开门、两头或两扇单开门，单开门也算一扇"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "wiki-1995",
+        "note": "车和线都写 72，本项目限速只用 5 的倍数，取 70"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      }
+    },
+    "nhb-ts1995": {
+      "line": "nhb",
+      "type": {
+        "value": "TS1995",
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 108.472,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.63,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.875,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写。中间车两扇双开门、两头或两扇单开门，单开门也算一扇"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "wiki-1995",
+        "note": "车和线都写 72，本项目限速只用 5 的倍数，取 70"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      }
+    },
+    "noc-ts1995": {
+      "line": "noc",
+      "type": {
+        "value": "TS1995",
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 108.472,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.63,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.875,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写。中间车两扇双开门、两头或两扇单开门，单开门也算一扇"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "wiki-1995",
+        "note": "车和线都写 72，本项目限速只用 5 的倍数，取 70"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      }
+    },
+    "nhc-ts1995": {
+      "line": "nhc",
+      "type": {
+        "value": "TS1995",
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 108.472,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.63,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.875,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写。中间车两扇双开门、两头或两扇单开门，单开门也算一扇"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "wiki-1995",
+        "note": "车和线都写 72，本项目限速只用 5 的倍数，取 70"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      }
+    },
+    "nom-ts1995": {
+      "line": "nom",
+      "type": {
+        "value": "TS1995",
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 108.472,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.63,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.875,
+        "level": "public",
+        "source": "wiki-1995",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写。中间车两扇双开门、两头或两扇单开门，单开门也算一扇"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "wiki-1995",
+        "note": "车和线都写 72，本项目限速只用 5 的倍数，取 70"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      }
+    },
+    "piu-ts1973": {
+      "line": "piu",
+      "remark": "2024 型新车还没有载客：公开说法是 2026 年 12 月到 2027 年 6 月之间开始",
+      "type": {
+        "value": "TS1973",
+        "level": "public",
+        "source": "wiki-1973",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-1973",
+        "hand": "second",
+        "note": "直流电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1973",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 106.81,
+        "level": "public",
+        "source": "wiki-1973",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.629,
+        "level": "public",
+        "source": "wiki-1973",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.888,
+        "level": "public",
+        "source": "wiki-1973",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，按中间两扇双开门、一头一扇单开门推"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "wiki-1973",
+        "note": "车和线都写 72，本项目限速只用 5 的倍数，取 70"
+      },
+      "startAccelMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，老车取低一点"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      }
+    },
+    "pih-ts1973": {
+      "line": "pih",
+      "remark": "2024 型新车还没有载客：公开说法是 2026 年 12 月到 2027 年 6 月之间开始",
+      "type": {
+        "value": "TS1973",
+        "level": "public",
+        "source": "wiki-1973",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-1973",
+        "hand": "second",
+        "note": "直流电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-1973",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 106.81,
+        "level": "public",
+        "source": "wiki-1973",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.629,
+        "level": "public",
+        "source": "wiki-1973",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.888,
+        "level": "public",
+        "source": "wiki-1973",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，按中间两扇双开门、一头一扇单开门推"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "wiki-1973",
+        "note": "车和线都写 72，本项目限速只用 5 的倍数，取 70"
+      },
+      "startAccelMs2": {
+        "value": 1.15,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写，老车取低一点"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      }
+    },
+    "vic-ts2009": {
+      "line": "vic",
+      "type": {
+        "value": "TS2009",
+        "level": "public",
+        "source": "wiki-2009",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "wiki-2009",
+        "hand": "second",
+        "note": "三相感应电动机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-2009",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 133.275,
+        "level": "public",
+        "source": "wiki-2009",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.68,
+        "level": "public",
+        "source": "wiki-2009",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.883,
+        "level": "public",
+        "source": "wiki-2009",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写。中间车两扇双开门、两头或两扇单开门，单开门也算一扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-2009",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "wiki-2009",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "public",
+        "source": "wiki-2009",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "public",
+        "source": "wiki-2009",
+        "hand": "second"
+      }
+    },
+    "wac-ts1992": {
+      "line": "wac",
+      "type": {
+        "value": "TS1992",
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-1992",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-wac",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 65,
+        "level": "inferred",
+        "source": "wiki-1992",
+        "note": "每节 16.25 m，按节数相加"
+      },
+      "widthM": {
+        "value": 2.62,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 2.87,
+        "level": "public",
+        "source": "wiki-1992",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写。中间车两扇双开门、两头或两扇单开门，单开门也算一扇"
+      },
+      "topKmh": {
+        "value": 65,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按站间短推"
+      },
+      "startAccelMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.14,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.4,
+        "level": "inferred",
+        "source": "wiki-2009",
+        "note": "条目没有写，按同为深管车的 2009 型推"
+      }
+    },
+    "dlb-b07": {
+      "line": "dlb",
+      "remark": "线上还有 B90、B92、B2K 三种老车，和 2026 年 9 月起分批回来的 B23 五节车",
+      "type": {
+        "value": "B07",
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写直线电机，按普通电动机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second",
+        "note": "三辆铰接车连挂，忙的线用三辆，有的线用两辆"
+      },
+      "lengthM": {
+        "value": 84,
+        "level": "inferred",
+        "source": "wiki-dlr",
+        "note": "每辆 28 m，三辆相加"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "heightM": {
+        "value": 3.47,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按一辆铰接车每侧四组门推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      }
+    },
+    "dlw-b07": {
+      "line": "dlw",
+      "remark": "线上还有 B90、B92、B2K 三种老车，和 2026 年 9 月起分批回来的 B23 五节车",
+      "type": {
+        "value": "B07",
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写直线电机，按普通电动机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second",
+        "note": "三辆铰接车连挂，忙的线用三辆，有的线用两辆"
+      },
+      "lengthM": {
+        "value": 84,
+        "level": "inferred",
+        "source": "wiki-dlr",
+        "note": "每辆 28 m，三辆相加"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "heightM": {
+        "value": 3.47,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按一辆铰接车每侧四组门推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      }
+    },
+    "dlt-b07": {
+      "line": "dlt",
+      "remark": "线上还有 B90、B92、B2K 三种老车，和 2026 年 9 月起分批回来的 B23 五节车",
+      "type": {
+        "value": "B07",
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写直线电机，按普通电动机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second",
+        "note": "三辆铰接车连挂，忙的线用三辆，有的线用两辆"
+      },
+      "lengthM": {
+        "value": 84,
+        "level": "inferred",
+        "source": "wiki-dlr",
+        "note": "每辆 28 m，三辆相加"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "heightM": {
+        "value": 3.47,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按一辆铰接车每侧四组门推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      }
+    },
+    "dls-b07": {
+      "line": "dls",
+      "remark": "线上还有 B90、B92、B2K 三种老车，和 2026 年 9 月起分批回来的 B23 五节车",
+      "type": {
+        "value": "B07",
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写直线电机，按普通电动机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second",
+        "note": "三辆铰接车连挂，忙的线用三辆，有的线用两辆"
+      },
+      "lengthM": {
+        "value": 84,
+        "level": "inferred",
+        "source": "wiki-dlr",
+        "note": "每辆 28 m，三辆相加"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "heightM": {
+        "value": 3.47,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按一辆铰接车每侧四组门推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      }
+    },
+    "dli-b07": {
+      "line": "dli",
+      "remark": "线上还有 B90、B92、B2K 三种老车，和 2026 年 9 月起分批回来的 B23 五节车",
+      "type": {
+        "value": "B07",
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写直线电机，按普通电动机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second",
+        "note": "三辆铰接车连挂，忙的线用三辆，有的线用两辆"
+      },
+      "lengthM": {
+        "value": 84,
+        "level": "inferred",
+        "source": "wiki-dlr",
+        "note": "每辆 28 m，三辆相加"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "heightM": {
+        "value": 3.47,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按一辆铰接车每侧四组门推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取常见值"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "wiki-dlr",
+        "hand": "second"
+      }
+    }
+  },
+  "routes": {
+    "bak-harrow-and-wealdstone-to-elephant-and-castle": "bak-ts1972",
+    "bak-elephant-and-castle-to-harrow-and-wealdstone": "bak-ts1972",
+    "bak-queens-park-to-elephant-and-castle": "bak-ts1972",
+    "bak-elephant-and-castle-to-queens-park": "bak-ts1972",
+    "bak-stonebridge-park-to-elephant-and-castle": "bak-ts1972",
+    "bak-elephant-and-castle-to-stonebridge-park": "bak-ts1972",
+    "cen-west-ruislip-to-epping": "cen-ts1992",
+    "cen-epping-to-west-ruislip": "cen-ts1992",
+    "cen-northolt-to-loughton": "cen-ts1992",
+    "cen-loughton-to-northolt": "cen-ts1992",
+    "ceh-ealing-broadway-to-hainault": "ceh-ts1992",
+    "ceh-hainault-to-ealing-broadway": "ceh-ts1992",
+    "ceh-white-city-to-newbury-park": "ceh-ts1992",
+    "ceh-newbury-park-to-white-city": "ceh-ts1992",
+    "cew-hainault-to-woodford": "cew-ts1992",
+    "cew-woodford-to-hainault": "cew-ts1992",
+    "cir-hammersmith-h-and-c-and-circle-lines-to-edgware-road": "cir-s7",
+    "cir-edgware-road-to-hammersmith-h-and-c-and-circle-lines": "cir-s7",
+    "hac-hammersmith-h-and-c-and-circle-lines-to-barking": "hac-s7",
+    "hac-barking-to-hammersmith-h-and-c-and-circle-lines": "hac-s7",
+    "hac-hammersmith-h-and-c-and-circle-lines-to-plaistow": "hac-s7",
+    "hac-plaistow-to-hammersmith-h-and-c-and-circle-lines": "hac-s7",
+    "die-ealing-broadway-to-upminster": "die-s7",
+    "die-upminster-to-ealing-broadway": "die-s7",
+    "dir-richmond-to-upminster": "dir-s7",
+    "dir-upminster-to-richmond": "dir-s7",
+    "diw-wimbledon-to-barking": "diw-s7",
+    "diw-barking-to-wimbledon": "diw-s7",
+    "diw-wimbledon-to-tower-hill": "diw-s7",
+    "diw-tower-hill-to-wimbledon": "diw-s7",
+    "dix-wimbledon-to-edgware-road": "dix-s7",
+    "dix-edgware-road-to-wimbledon": "dix-s7",
+    "dio-kensington-olympia-to-high-street-kensington": "dio-s7",
+    "dio-high-street-kensington-to-kensington-olympia": "dio-s7",
+    "jub-stanmore-to-stratford": "jub-ts1996",
+    "jub-stratford-to-stanmore": "jub-ts1996",
+    "jub-wembley-park-to-stratford": "jub-ts1996",
+    "jub-stratford-to-wembley-park": "jub-ts1996",
+    "jub-willesden-green-to-stratford": "jub-ts1996",
+    "jub-stratford-to-willesden-green": "jub-ts1996",
+    "mea-amersham-to-aldgate": "mea-s8",
+    "mea-aldgate-to-amersham": "mea-s8",
+    "mec-chesham-to-aldgate": "mec-s8",
+    "mec-aldgate-to-chesham": "mec-s8",
+    "meu-uxbridge-to-aldgate": "meu-s8",
+    "meu-aldgate-to-uxbridge": "meu-s8",
+    "mew-watford-to-baker-street": "mew-s8",
+    "mew-baker-street-to-watford": "mew-s8",
+    "nob-edgware-to-morden": "nob-ts1995",
+    "nob-morden-to-edgware": "nob-ts1995",
+    "nhb-high-barnet-to-morden": "nhb-ts1995",
+    "nhb-morden-to-high-barnet": "nhb-ts1995",
+    "noc-edgware-to-battersea-power-station": "noc-ts1995",
+    "noc-battersea-power-station-to-edgware": "noc-ts1995",
+    "nhc-high-barnet-to-battersea-power-station": "nhc-ts1995",
+    "nhc-battersea-power-station-to-high-barnet": "nhc-ts1995",
+    "nom-mill-hill-east-to-finchley-central": "nom-ts1995",
+    "nom-finchley-central-to-mill-hill-east": "nom-ts1995",
+    "piu-uxbridge-to-cockfosters": "piu-ts1973",
+    "piu-cockfosters-to-uxbridge": "piu-ts1973",
+    "pih-heathrow-terminal-5-to-cockfosters": "pih-ts1973",
+    "pih-cockfosters-to-heathrow-terminal-5": "pih-ts1973",
+    "vic-walthamstow-central-to-brixton": "vic-ts2009",
+    "vic-brixton-to-walthamstow-central": "vic-ts2009",
+    "wac-waterloo-to-bank": "wac-ts1992",
+    "wac-bank-to-waterloo": "wac-ts1992",
+    "dlb-bank-to-lewisham": "dlb-b07",
+    "dlb-lewisham-to-bank": "dlb-b07",
+    "dlw-bank-to-woolwich-arsenal": "dlw-b07",
+    "dlw-woolwich-arsenal-to-bank": "dlw-b07",
+    "dlt-tower-gateway-to-beckton": "dlt-b07",
+    "dlt-beckton-to-tower-gateway": "dlt-b07",
+    "dls-stratford-to-lewisham": "dls-b07",
+    "dls-lewisham-to-stratford": "dls-b07",
+    "dls-stratford-to-canary-wharf-dlr": "dls-b07",
+    "dls-canary-wharf-dlr-to-stratford": "dls-b07",
+    "dli-stratford-international-to-woolwich-arsenal": "dli-b07",
+    "dli-woolwich-arsenal-to-stratford-international": "dli-b07"
+  },
+  "services": {}
+}

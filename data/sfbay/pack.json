@@ -1,0 +1,2670 @@
+{
+  "schema": "itrain.city-pack/1",
+  "id": "sfbay",
+  "version": "0.1.0",
+  "status": "draft",
+  "name": {
+    "zh": "旧金山湾区",
+    "en": "San Francisco Bay Area",
+    "local": "San Francisco Bay Area",
+    "lang": "en"
+  },
+  "timeZone": "America/Los_Angeles",
+  "origin": {
+    "lat": 37.8,
+    "lon": -122.27,
+    "metresPerDegree": {
+      "lat": 110992.7,
+      "lon": 88070.4
+    }
+  },
+  "roadSide": {
+    "value": "right",
+    "level": "inferred",
+    "source": "design",
+    "note": "美国道路靠右行车，是常识，没有另找条文"
+  },
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-orange": {
+      "title": "Orange Line (BART)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1356012977",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "橙线：站序、启用日期、里程、轨距、供电。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-yellow": {
+      "title": "Yellow Line (BART)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1357456093",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "黄线：站序、启用日期、里程、轨距、供电。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-green": {
+      "title": "Green Line (BART)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1356013097",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "绿线：站序、启用日期、里程、轨距、供电。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-red": {
+      "title": "Red Line (BART)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1356013021",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "红线：站序、启用日期、里程、轨距、供电。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-blue": {
+      "title": "Blue Line (BART)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1356013081",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "蓝线：站序、启用日期、里程、轨距、供电。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-net": {
+      "title": "Bay Area Rapid Transit",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389935441",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "最高速度、供电、信号、司机、编组。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "stations": {
+      "title": "Category:Bay Area Rapid Transit stations",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Category:Bay_Area_Rapid_Transit_stations",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里写的站台形式和启用日期。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "bart-gtfs": {
+      "title": "BART GTFS Schedules，2027-01-11 起那一份",
+      "publisher": "San Francisco Bay Area Rapid Transit District",
+      "url": "https://www.bart.gov/dev/schedules/google_transit.zip",
+      "date": "2027-01-11 起生效",
+      "accessed": "2026-12-25",
+      "scope": "各站各时段几点开车。只写从中数出来的间隔，原表不入库。767,097 字节，SHA-256 6f254a5d3d4c728f0b96241cbc5cf87017cca1d9b290c17fda97d179c04a213f",
+      "licence": "BART Developer License Agreement：可以使用、复制、再分发，不能用它的商标",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "lotsberg": {
+      "title": "BART Tunnels and Tubes: Berkeley Hills to the Trans-Bay Tube",
+      "publisher": "The World's Longest Tunnels",
+      "url": "https://www.lotsberg.net/data/USA/bart.html",
+      "date": "没有写日期",
+      "accessed": "2026-12-25",
+      "scope": "伯克利山隧道的长度",
+      "licence": "网页，没有开放许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "osm-tags": {
+      "title": "OpenStreetMap 轨道和线路关系的标签",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "线路关系里写的线号、站名、颜色",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "extract": {
+    "title": "OpenStreetMap 全球周包 planet-261221，按字节范围只取湾区捷运",
+    "url": "https://planet.openstreetmap.org/pbf/planet-261221.osm.pbf",
+    "file": "sfbay-261221.osm.pbf",
+    "bytes": 68149,
+    "sha256": "d3f1e2314f43b1412d76c1503037f7cf0f7a8c77056c58f62999cb074c57e7ec",
+    "dataUntil": "2026-12-21T01:00:04Z",
+    "accessed": "2026-12-25",
+    "licence": "ODbL 1.0，© OpenStreetMap contributors",
+    "level": "public",
+    "relations": [
+      2851510,
+      2851512,
+      2827683,
+      2827685,
+      2851726,
+      2851728,
+      2851612,
+      2851613,
+      2851725,
+      2851727
+    ],
+    "stops": [
+      {
+        "kind": "drop",
+        "node": 5319797505,
+        "name": "Pittsburg/Bay Point Transfer",
+        "sources": [
+          "bart-gtfs",
+          "osm-tags"
+        ],
+        "official": "bart-gtfs",
+        "note": "匹兹堡-贝波因特以东只供换乘去安蒂奥克的车的站台，不能进出站，官方时刻表不单列。截至 2026-12-25"
+      },
+      {
+        "kind": "drop",
+        "node": 4024161648,
+        "name": "Pittsburg/Bay Point Transfer",
+        "sources": [
+          "bart-gtfs",
+          "osm-tags"
+        ],
+        "official": "bart-gtfs",
+        "note": "匹兹堡-贝波因特以东只供换乘去安蒂奥克的车的站台，不能进出站，官方时刻表不单列。截至 2026-12-25"
+      }
+    ],
+    "trims": [
+      {
+        "relation": 2851612,
+        "keep": [
+          "Richmond",
+          "San Francisco International Airport"
+        ],
+        "source": "bart-gtfs",
+        "note": "车在旧金山国际机场换头，再开到米尔布雷。这里只开到旧金山国际机场。2027-01-11 起那份时刻表，工作日每趟都在机场换头再开：机场发车 06:02 到 20:42、每 20 分钟一趟，米尔布雷发车 06:15 到 20:55；这些时段以外没有红线车。周末和节假日的时段没有数，未知。时段由时刻表数出来"
+      },
+      {
+        "relation": 2851613,
+        "keep": [
+          "San Francisco International Airport",
+          "Richmond"
+        ],
+        "source": "bart-gtfs",
+        "note": "车在旧金山国际机场换头，再开到米尔布雷。这里只开到旧金山国际机场。2027-01-11 起那份时刻表，工作日每趟都在机场换头再开：机场发车 06:02 到 20:42、每 20 分钟一趟，米尔布雷发车 06:15 到 20:55；这些时段以外没有红线车。周末和节假日的时段没有数，未知。时段由时刻表数出来"
+      }
+    ],
+    "straights": [
+      {
+        "relation": 2827683,
+        "from": "奥林达",
+        "to": "罗克里奇",
+        "publicM": 7071,
+        "tunnel": {
+          "name": "伯克利山隧道",
+          "lengthM": 5150,
+          "source": "lotsberg"
+        },
+        "source": "bart-gtfs",
+        "note": "伯克利山隧道这一段地图上没有折点。站距由官方时刻表文件里的线路走向数出来，23,200 英尺；那份走向在隧道里最多偏离直线 28 米，不是实测线形。隧道长 3.2 英里，也有写 3.1 英里的。线形是推定，没有查到平面图和曲线半径，在隧道里，半径未知；限速按车的最高速度推定"
+      },
+      {
+        "relation": 2827685,
+        "from": "罗克里奇",
+        "to": "奥林达",
+        "publicM": 7071,
+        "tunnel": {
+          "name": "伯克利山隧道",
+          "lengthM": 5150,
+          "source": "lotsberg"
+        },
+        "source": "bart-gtfs",
+        "note": "伯克利山隧道这一段地图上没有折点。站距由官方时刻表文件里的线路走向数出来，23,200 英尺；那份走向在隧道里最多偏离直线 28 米，不是实测线形。隧道长 3.2 英里，也有写 3.1 英里的。线形是推定，没有查到平面图和曲线半径，在隧道里，半径未知；限速按车的最高速度推定"
+      }
+    ]
+  },
+  "curve": {
+    "cantMm": {
+      "value": 150,
+      "level": "inferred",
+      "source": "lta-cdc",
+      "note": "湾区的线路规范没有查到公开的数，借新加坡的"
+    },
+    "deficiencyMm": {
+      "value": 110,
+      "level": "inferred",
+      "source": "lta-cdc",
+      "note": "湾区的线路规范没有查到公开的数，借新加坡的"
+    },
+    "factor": {
+      "value": 11.82,
+      "level": "inferred",
+      "source": "lta-cdc",
+      "note": "1435 mm 轨距的算法。这里是 1676 mm 宽轨，同样的超高倾角更小，算出来偏快约一成"
+    },
+    "note": "超高和系数借新加坡陆路交通管理局 2010 年的设计标准，取绝对上限。湾区各线实际设了多少没有查到。",
+    "sources": {
+      "lta-cdc": {
+        "title": "Civil Design Criteria for Road and Rail Transit Systems E/GD/09/106/A1",
+        "publisher": "Land Transport Authority（新加坡）",
+        "url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/civil_standards/pdf/DC_EGD09106A1_Overall.pdf",
+        "date": "2010-02",
+        "accessed": "2026-12-25",
+        "scope": "新加坡的线路设计标准，借来推湾区的弯道",
+        "licence": "政府网页，没有开放许可，只引用单条事实",
+        "level": "public",
+        "reuse": "facts"
+      }
+    }
+  },
+  "corrections": [
+    {
+      "element": "node/6131807974",
+      "tag": "name",
+      "from": "Oakland City Center - 12th Street",
+      "value": "12th Street Oakland City Center",
+      "source": "wiki-orange",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/2851510",
+      "tag": "ref",
+      "from": "Orange",
+      "value": "O",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "node/2208932544",
+      "tag": "name",
+      "from": "Oakland City Center - 12th Street",
+      "value": "12th Street Oakland City Center",
+      "source": "wiki-orange",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/2851512",
+      "tag": "ref",
+      "from": "Orange",
+      "value": "O",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "node/2208932494",
+      "tag": "name",
+      "from": "Civic Center",
+      "value": "Civic Center/UN Plaza",
+      "source": "wiki-yellow",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/2827683",
+      "tag": "from",
+      "from": "Pittsburg/Bay Point Transfer",
+      "value": "Pittsburg/Bay Point",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "relation/2827683",
+      "tag": "ref",
+      "from": "Yellow",
+      "value": "Y",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "node/3742505412",
+      "tag": "name",
+      "from": "Civic Center",
+      "value": "Civic Center/UN Plaza",
+      "source": "wiki-yellow",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/6131808861",
+      "tag": "name",
+      "from": "Oakland City Center - 12th Street",
+      "value": "12th Street Oakland City Center",
+      "source": "wiki-yellow",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/2827685",
+      "tag": "to",
+      "from": "Pittsburg/Bay Point Transfer",
+      "value": "Pittsburg/Bay Point",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "relation/2827685",
+      "tag": "ref",
+      "from": "Yellow",
+      "value": "Y",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/2851726",
+      "tag": "ref",
+      "from": "Green",
+      "value": "G",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/2851728",
+      "tag": "ref",
+      "from": "Green",
+      "value": "G",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/2851612",
+      "tag": "name",
+      "from": "BART Red Line: Richmond => SFO Airport => Millbrae",
+      "value": "BART Red Line: Richmond => SFO Airport",
+      "source": "osm-tags",
+      "note": "只收到机场这一段，名称照改"
+    },
+    {
+      "element": "relation/2851612",
+      "tag": "to",
+      "from": "Millbrae",
+      "value": "San Francisco International Airport",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "relation/2851612",
+      "tag": "ref",
+      "from": "Red",
+      "value": "R",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/2851613",
+      "tag": "name",
+      "from": "BART Red Line: Millbrae => SFO Airport => Richmond",
+      "value": "BART Red Line: SFO Airport => Richmond",
+      "source": "osm-tags",
+      "note": "只收到机场这一段，名称照改"
+    },
+    {
+      "element": "relation/2851613",
+      "tag": "from",
+      "from": "Millbrae",
+      "value": "San Francisco International Airport",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "relation/2851613",
+      "tag": "ref",
+      "from": "Red",
+      "value": "R",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/2851725",
+      "tag": "ref",
+      "from": "Blue",
+      "value": "B",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/2851727",
+      "tag": "ref",
+      "from": "Blue",
+      "value": "B",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    }
+  ],
+  "transfers": [
+    {
+      "name": "里士满",
+      "opened": {
+        "orange": "1973-01-29",
+        "red": "1973-01-29"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1388142115"
+    },
+    {
+      "name": "北埃尔塞里托",
+      "opened": {
+        "orange": "1973-01-29",
+        "red": "1973-01-29"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369904256"
+    },
+    {
+      "name": "埃尔塞里托广场",
+      "opened": {
+        "orange": "1973-01-29",
+        "red": "1973-01-29"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370913184"
+    },
+    {
+      "name": "北伯克利",
+      "opened": {
+        "orange": "1973-01-29",
+        "red": "1973-01-29"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370962713"
+    },
+    {
+      "name": "伯克利市中心",
+      "opened": {
+        "orange": "1973-01-29",
+        "red": "1973-01-29"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370908709"
+    },
+    {
+      "name": "阿什比",
+      "opened": {
+        "orange": "1973-01-29",
+        "red": "1973-01-29"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370790887"
+    },
+    {
+      "name": "麦克阿瑟",
+      "opened": {
+        "orange": "1972-09-11",
+        "yellow": "1972-09-11",
+        "red": "1972-09-11"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1392316493"
+    },
+    {
+      "name": "奥克兰 19 街",
+      "opened": {
+        "orange": "1972-09-11",
+        "yellow": "1972-09-11",
+        "red": "1972-09-11"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1371311411"
+    },
+    {
+      "name": "奥克兰 12 街市中心",
+      "opened": {
+        "orange": "1972-09-11",
+        "yellow": "1972-09-11",
+        "red": "1972-09-11"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369751700"
+    },
+    {
+      "name": "梅里特湖",
+      "opened": {
+        "orange": "1972-09-11",
+        "green": "1972-09-11",
+        "blue": "1972-09-11"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369918596"
+    },
+    {
+      "name": "弗鲁特韦尔",
+      "opened": {
+        "orange": "1972-09-11",
+        "green": "1972-09-11",
+        "blue": "1972-09-11"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1388598824"
+    },
+    {
+      "name": "体育场",
+      "opened": {
+        "orange": "1972-09-11",
+        "green": "1972-09-11",
+        "blue": "1972-09-11"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370964394"
+    },
+    {
+      "name": "圣莱安德罗",
+      "opened": {
+        "orange": "1972-09-11",
+        "green": "1972-09-11",
+        "blue": "1972-09-11"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370894324"
+    },
+    {
+      "name": "贝菲尔",
+      "opened": {
+        "orange": "1972-09-11",
+        "green": "1972-09-11",
+        "blue": "1972-09-11"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1368950883"
+    },
+    {
+      "name": "海沃德",
+      "opened": {
+        "orange": "1972-09-11",
+        "green": "1972-09-11"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369914276"
+    },
+    {
+      "name": "南海沃德",
+      "opened": {
+        "orange": "1972-09-11",
+        "green": "1972-09-11"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370910389"
+    },
+    {
+      "name": "联合市",
+      "opened": {
+        "orange": "1972-09-11",
+        "green": "1972-09-11"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1371008554"
+    },
+    {
+      "name": "弗里蒙特",
+      "opened": {
+        "orange": null,
+        "green": null
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370976104",
+      "note": "橙线：车站条目里没有找到线路站表写的 1972-09-11；绿线：车站条目里没有找到线路站表写的 1972-09-11"
+    },
+    {
+      "name": "暖泉-南弗里蒙特",
+      "opened": {
+        "orange": "2017-03-25",
+        "green": "2017-03-25"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370796876"
+    },
+    {
+      "name": "米尔皮塔斯",
+      "opened": {
+        "orange": "2020-06-13",
+        "green": "2020-06-13"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1384429358"
+    },
+    {
+      "name": "贝里埃萨-北圣何塞",
+      "opened": {
+        "orange": "2020-06-13",
+        "green": "2020-06-13"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1381594087"
+    },
+    {
+      "name": "西奥克兰",
+      "opened": {
+        "yellow": "1974-09-16",
+        "green": "1974-09-16",
+        "red": "1974-09-16",
+        "blue": "1974-09-16"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1374944984"
+    },
+    {
+      "name": "内河码头",
+      "opened": {
+        "yellow": "1976-05-27",
+        "green": "1976-05-27",
+        "red": "1976-05-27",
+        "blue": "1976-05-27"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370913992"
+    },
+    {
+      "name": "蒙哥马利街",
+      "opened": {
+        "yellow": "1973-11-05",
+        "green": "1973-11-05",
+        "red": "1973-11-05",
+        "blue": "1973-11-05"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370950275"
+    },
+    {
+      "name": "鲍威尔街",
+      "opened": {
+        "yellow": "1973-11-05",
+        "green": "1973-11-05",
+        "red": "1973-11-05",
+        "blue": "1973-11-05"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369883052"
+    },
+    {
+      "name": "市政中心-联合国广场",
+      "opened": {
+        "yellow": "1973-11-05",
+        "green": "1973-11-05",
+        "red": "1973-11-05",
+        "blue": "1973-11-05"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370897059"
+    },
+    {
+      "name": "16 街米慎",
+      "opened": {
+        "yellow": "1973-11-05",
+        "green": "1973-11-05",
+        "red": "1973-11-05",
+        "blue": "1973-11-05"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369751769"
+    },
+    {
+      "name": "24 街米慎",
+      "opened": {
+        "yellow": "1973-11-05",
+        "green": "1973-11-05",
+        "red": "1973-11-05",
+        "blue": "1973-11-05"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369195957"
+    },
+    {
+      "name": "格伦公园",
+      "opened": {
+        "yellow": "1973-11-05",
+        "green": "1973-11-05",
+        "red": "1973-11-05",
+        "blue": "1973-11-05"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1385319699"
+    },
+    {
+      "name": "巴尔博亚公园",
+      "opened": {
+        "yellow": "1973-11-05",
+        "green": "1973-11-05",
+        "red": "1973-11-05",
+        "blue": "1973-11-05"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1391596419"
+    },
+    {
+      "name": "戴利城",
+      "opened": {
+        "yellow": "1973-11-05",
+        "green": "1973-11-05",
+        "red": "1973-11-05",
+        "blue": "1973-11-05"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1381486175"
+    },
+    {
+      "name": "科尔马",
+      "opened": {
+        "yellow": "1996-02-24",
+        "red": "1996-02-24"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1376232189"
+    },
+    {
+      "name": "南旧金山",
+      "opened": {
+        "yellow": "2003-06-22",
+        "red": "2003-06-22"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370910556"
+    },
+    {
+      "name": "圣布鲁诺",
+      "opened": {
+        "yellow": "2003-06-22",
+        "red": "2003-06-22"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370893865"
+    },
+    {
+      "name": "旧金山国际机场",
+      "opened": {
+        "yellow": "2003-06-22",
+        "red": "2003-06-22"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370894013"
+    }
+  ],
+  "lines": {
+    "orange": {
+      "name": {
+        "zh": "橙线",
+        "en": "Orange Line",
+        "local": "Orange Line"
+      },
+      "ref": "O",
+      "names": [
+        {
+          "local": "Richmond",
+          "zh": "里士满",
+          "en": "Richmond",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "El Cerrito del Norte",
+          "zh": "北埃尔塞里托",
+          "en": "El Cerrito del Norte",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "El Cerrito Plaza",
+          "zh": "埃尔塞里托广场",
+          "en": "El Cerrito Plaza",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "North Berkeley",
+          "zh": "北伯克利",
+          "en": "North Berkeley",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Downtown Berkeley",
+          "zh": "伯克利市中心",
+          "en": "Downtown Berkeley",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Ashby",
+          "zh": "阿什比",
+          "en": "Ashby",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "MacArthur",
+          "zh": "麦克阿瑟",
+          "en": "MacArthur",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "19th Street Oakland",
+          "zh": "奥克兰 19 街",
+          "en": "19th Street Oakland",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "12th Street Oakland City Center",
+          "zh": "奥克兰 12 街市中心",
+          "en": "12th Street Oakland City Center",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Lake Merritt",
+          "zh": "梅里特湖",
+          "en": "Lake Merritt",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Fruitvale",
+          "zh": "弗鲁特韦尔",
+          "en": "Fruitvale",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Coliseum",
+          "zh": "体育场",
+          "en": "Coliseum",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "San Leandro",
+          "zh": "圣莱安德罗",
+          "en": "San Leandro",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Bay Fair",
+          "zh": "贝菲尔",
+          "en": "Bay Fair",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Hayward",
+          "zh": "海沃德",
+          "en": "Hayward",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "South Hayward",
+          "zh": "南海沃德",
+          "en": "South Hayward",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Union City",
+          "zh": "联合市",
+          "en": "Union City",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Fremont",
+          "zh": "弗里蒙特",
+          "en": "Fremont",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Warm Springs/South Fremont",
+          "zh": "暖泉-南弗里蒙特",
+          "en": "Warm Springs/South Fremont",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Milpitas",
+          "zh": "米尔皮塔斯",
+          "en": "Milpitas",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Berryessa/North San José",
+          "zh": "贝里埃萨-北圣何塞",
+          "en": "Berryessa/North San José",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "MacArthur",
+            "19th Street Oakland",
+            "12th Street Oakland City Center",
+            "Lake Merritt",
+            "Fruitvale",
+            "Coliseum",
+            "San Leandro",
+            "Bay Fair",
+            "Hayward",
+            "South Hayward",
+            "Union City",
+            "Fremont"
+          ],
+          "value": "1972-09-11",
+          "level": "public",
+          "source": "wiki-orange",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Richmond",
+            "El Cerrito del Norte",
+            "El Cerrito Plaza",
+            "North Berkeley",
+            "Downtown Berkeley",
+            "Ashby"
+          ],
+          "value": "1973-01-29",
+          "level": "public",
+          "source": "wiki-orange",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Warm Springs/South Fremont"
+          ],
+          "value": "2017-03-25",
+          "level": "public",
+          "source": "wiki-orange",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Milpitas",
+            "Berryessa/North San José"
+          ],
+          "value": "2020-06-13",
+          "level": "public",
+          "source": "wiki-orange",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "Richmond",
+          "El Cerrito del Norte",
+          "El Cerrito Plaza",
+          "North Berkeley",
+          "Downtown Berkeley",
+          "Ashby",
+          "MacArthur",
+          "19th Street Oakland",
+          "12th Street Oakland City Center",
+          "Lake Merritt",
+          "Fruitvale",
+          "Coliseum",
+          "San Leandro",
+          "Bay Fair",
+          "Hayward",
+          "South Hayward",
+          "Union City",
+          "Fremont",
+          "Warm Springs/South Fremont",
+          "Milpitas",
+          "Berryessa/North San José"
+        ],
+        "level": "public",
+        "source": "wiki-orange",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1676,
+        "level": "public",
+        "source": "wiki-orange",
+        "hand": "second",
+        "note": "5 英尺 6 英寸宽轨"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 82.1,
+        "level": "public",
+        "source": "wiki-orange",
+        "hand": "second",
+        "note": "条目写 51 英里，换算"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 125,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 80 英里（128.7 km/h），平时按 70 英里（113 km/h）排点。限速按 5 取整，往下取到 125"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "条目只写圣布鲁诺到机场一段是固定闭塞，全线没有写"
+      },
+      "signalSystem": {
+        "value": "ATC",
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "列车自动控制。正在换成 CBTC，还没有启用"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "每列车有司机"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写列车自动控制、有司机，没有写等级"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "yellow": {
+      "name": {
+        "zh": "黄线",
+        "en": "Yellow Line",
+        "local": "Yellow Line"
+      },
+      "ref": "Y",
+      "names": [
+        {
+          "local": "Pittsburg/Bay Point",
+          "zh": "匹兹堡-贝波因特",
+          "en": "Pittsburg/Bay Point",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "North Concord/Martinez",
+          "zh": "北康科德-马丁内斯",
+          "en": "North Concord/Martinez",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Concord",
+          "zh": "康科德",
+          "en": "Concord",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Pleasant Hill/Contra Costa Centre",
+          "zh": "普莱森特希尔-康特拉科斯塔中心",
+          "en": "Pleasant Hill/Contra Costa Centre",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Walnut Creek",
+          "zh": "沃尔纳特克里克",
+          "en": "Walnut Creek",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Lafayette",
+          "zh": "拉斐特",
+          "en": "Lafayette",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Orinda",
+          "zh": "奥林达",
+          "en": "Orinda",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Rockridge",
+          "zh": "罗克里奇",
+          "en": "Rockridge",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "MacArthur",
+          "zh": "麦克阿瑟",
+          "en": "MacArthur",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "19th Street Oakland",
+          "zh": "奥克兰 19 街",
+          "en": "19th Street Oakland",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "12th Street Oakland City Center",
+          "zh": "奥克兰 12 街市中心",
+          "en": "12th Street Oakland City Center",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "West Oakland",
+          "zh": "西奥克兰",
+          "en": "West Oakland",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Embarcadero",
+          "zh": "内河码头",
+          "en": "Embarcadero",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Montgomery Street",
+          "zh": "蒙哥马利街",
+          "en": "Montgomery Street",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Powell Street",
+          "zh": "鲍威尔街",
+          "en": "Powell Street",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Civic Center/UN Plaza",
+          "zh": "市政中心-联合国广场",
+          "en": "Civic Center/UN Plaza",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "16th Street Mission",
+          "zh": "16 街米慎",
+          "en": "16th Street Mission",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "24th Street Mission",
+          "zh": "24 街米慎",
+          "en": "24th Street Mission",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Glen Park",
+          "zh": "格伦公园",
+          "en": "Glen Park",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Balboa Park",
+          "zh": "巴尔博亚公园",
+          "en": "Balboa Park",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Daly City",
+          "zh": "戴利城",
+          "en": "Daly City",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Colma",
+          "zh": "科尔马",
+          "en": "Colma",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "South San Francisco",
+          "zh": "南旧金山",
+          "en": "South San Francisco",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "San Bruno",
+          "zh": "圣布鲁诺",
+          "en": "San Bruno",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "San Francisco International Airport",
+          "zh": "旧金山国际机场",
+          "en": "San Francisco International Airport",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "branch",
+          "what": "清早和晚上有车接着开机场和 Millbrae（米尔布雷）之间的一站",
+          "source": "bart-gtfs",
+          "note": "2027-01-11 起那份时刻表，工作日 21:04 到次日 01:14 由机场开往米尔布雷，05:06 到 05:58、21:02 到 23:48 反向，没有收。周末和节假日没有数，未知",
+          "say": "实际清早和晚上有的车还在机场和米尔布雷之间开一站，这里没收"
+        },
+        {
+          "kind": "branch",
+          "what": "匹兹堡-贝波因特以东到安蒂奥克是标准轨柴油车，要换车",
+          "source": "wiki-yellow",
+          "note": "不是同一种车、同一种轨道，没有收",
+          "say": "匹兹堡-贝波因特以东到安蒂奥克要换柴油车，这里没收"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "MacArthur",
+            "19th Street Oakland",
+            "12th Street Oakland City Center"
+          ],
+          "value": "1972-09-11",
+          "level": "public",
+          "source": "wiki-yellow",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Concord",
+            "Pleasant Hill/Contra Costa Centre",
+            "Walnut Creek",
+            "Lafayette",
+            "Orinda",
+            "Rockridge"
+          ],
+          "value": "1973-05-21",
+          "level": "public",
+          "source": "wiki-yellow",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Montgomery Street",
+            "Powell Street",
+            "Civic Center/UN Plaza",
+            "16th Street Mission",
+            "24th Street Mission",
+            "Glen Park",
+            "Balboa Park",
+            "Daly City"
+          ],
+          "value": "1973-11-05",
+          "level": "public",
+          "source": "wiki-yellow",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "West Oakland"
+          ],
+          "value": "1974-09-16",
+          "level": "public",
+          "source": "wiki-yellow",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Embarcadero"
+          ],
+          "value": "1976-05-27",
+          "level": "public",
+          "source": "wiki-yellow",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "North Concord/Martinez"
+          ],
+          "value": "1995-12-16",
+          "level": "public",
+          "source": "wiki-yellow",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Colma"
+          ],
+          "value": "1996-02-24",
+          "level": "public",
+          "source": "wiki-yellow",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Pittsburg/Bay Point"
+          ],
+          "value": "1996-12-07",
+          "level": "public",
+          "source": "wiki-yellow",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "South San Francisco",
+            "San Bruno",
+            "San Francisco International Airport"
+          ],
+          "value": "2003-06-22",
+          "level": "public",
+          "source": "wiki-yellow",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "Pittsburg/Bay Point",
+          "North Concord/Martinez",
+          "Concord",
+          "Pleasant Hill/Contra Costa Centre",
+          "Walnut Creek",
+          "Lafayette",
+          "Orinda",
+          "Rockridge",
+          "MacArthur",
+          "19th Street Oakland",
+          "12th Street Oakland City Center",
+          "West Oakland",
+          "Embarcadero",
+          "Montgomery Street",
+          "Powell Street",
+          "Civic Center/UN Plaza",
+          "16th Street Mission",
+          "24th Street Mission",
+          "Glen Park",
+          "Balboa Park",
+          "Daly City",
+          "Colma",
+          "South San Francisco",
+          "San Bruno",
+          "San Francisco International Airport"
+        ],
+        "level": "public",
+        "source": "wiki-yellow",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1676,
+        "level": "public",
+        "source": "wiki-yellow",
+        "hand": "second",
+        "note": "5 英尺 6 英寸宽轨"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-yellow",
+        "note": "公开写 86.3 km，地图量得 82.77 km，差 4.1%，超过 3% 的界线，所以不采用。原因未知"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 125,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 80 英里（128.7 km/h），平时按 70 英里（113 km/h）排点。限速按 5 取整，往下取到 125"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "条目只写圣布鲁诺到机场一段是固定闭塞，全线没有写"
+      },
+      "signalSystem": {
+        "value": "ATC",
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "列车自动控制。正在换成 CBTC，还没有启用"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "每列车有司机"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写列车自动控制、有司机，没有写等级"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "green": {
+      "name": {
+        "zh": "绿线",
+        "en": "Green Line",
+        "local": "Green Line"
+      },
+      "ref": "G",
+      "names": [
+        {
+          "local": "Berryessa/North San José",
+          "zh": "贝里埃萨-北圣何塞",
+          "en": "Berryessa/North San José",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Milpitas",
+          "zh": "米尔皮塔斯",
+          "en": "Milpitas",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Warm Springs/South Fremont",
+          "zh": "暖泉-南弗里蒙特",
+          "en": "Warm Springs/South Fremont",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Fremont",
+          "zh": "弗里蒙特",
+          "en": "Fremont",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Union City",
+          "zh": "联合市",
+          "en": "Union City",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "South Hayward",
+          "zh": "南海沃德",
+          "en": "South Hayward",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Hayward",
+          "zh": "海沃德",
+          "en": "Hayward",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Bay Fair",
+          "zh": "贝菲尔",
+          "en": "Bay Fair",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "San Leandro",
+          "zh": "圣莱安德罗",
+          "en": "San Leandro",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Coliseum",
+          "zh": "体育场",
+          "en": "Coliseum",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Fruitvale",
+          "zh": "弗鲁特韦尔",
+          "en": "Fruitvale",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Lake Merritt",
+          "zh": "梅里特湖",
+          "en": "Lake Merritt",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "West Oakland",
+          "zh": "西奥克兰",
+          "en": "West Oakland",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Embarcadero",
+          "zh": "内河码头",
+          "en": "Embarcadero",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Montgomery Street",
+          "zh": "蒙哥马利街",
+          "en": "Montgomery Street",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Powell Street",
+          "zh": "鲍威尔街",
+          "en": "Powell Street",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Civic Center/UN Plaza",
+          "zh": "市政中心-联合国广场",
+          "en": "Civic Center/UN Plaza",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "16th Street Mission",
+          "zh": "16 街米慎",
+          "en": "16th Street Mission",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "24th Street Mission",
+          "zh": "24 街米慎",
+          "en": "24th Street Mission",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Glen Park",
+          "zh": "格伦公园",
+          "en": "Glen Park",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Balboa Park",
+          "zh": "巴尔博亚公园",
+          "en": "Balboa Park",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Daly City",
+          "zh": "戴利城",
+          "en": "Daly City",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "Fremont",
+            "Union City",
+            "South Hayward",
+            "Hayward",
+            "Bay Fair",
+            "San Leandro",
+            "Coliseum",
+            "Fruitvale",
+            "Lake Merritt"
+          ],
+          "value": "1972-09-11",
+          "level": "public",
+          "source": "wiki-green",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Montgomery Street",
+            "Powell Street",
+            "Civic Center/UN Plaza",
+            "16th Street Mission",
+            "24th Street Mission",
+            "Glen Park",
+            "Balboa Park",
+            "Daly City"
+          ],
+          "value": "1973-11-05",
+          "level": "public",
+          "source": "wiki-green",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "West Oakland"
+          ],
+          "value": "1974-09-16",
+          "level": "public",
+          "source": "wiki-green",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Embarcadero"
+          ],
+          "value": "1976-05-27",
+          "level": "public",
+          "source": "wiki-green",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Warm Springs/South Fremont"
+          ],
+          "value": "2017-03-25",
+          "level": "public",
+          "source": "wiki-green",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Berryessa/North San José",
+            "Milpitas"
+          ],
+          "value": "2020-06-13",
+          "level": "public",
+          "source": "wiki-green",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "Berryessa/North San José",
+          "Milpitas",
+          "Warm Springs/South Fremont",
+          "Fremont",
+          "Union City",
+          "South Hayward",
+          "Hayward",
+          "Bay Fair",
+          "San Leandro",
+          "Coliseum",
+          "Fruitvale",
+          "Lake Merritt",
+          "West Oakland",
+          "Embarcadero",
+          "Montgomery Street",
+          "Powell Street",
+          "Civic Center/UN Plaza",
+          "16th Street Mission",
+          "24th Street Mission",
+          "Glen Park",
+          "Balboa Park",
+          "Daly City"
+        ],
+        "level": "public",
+        "source": "wiki-green",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1676,
+        "level": "public",
+        "source": "wiki-green",
+        "hand": "second",
+        "note": "5 英尺 6 英寸宽轨"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 85.3,
+        "level": "public",
+        "source": "wiki-green",
+        "hand": "second",
+        "note": "条目写 53 英里，换算"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 125,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 80 英里（128.7 km/h），平时按 70 英里（113 km/h）排点。限速按 5 取整，往下取到 125"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "条目只写圣布鲁诺到机场一段是固定闭塞，全线没有写"
+      },
+      "signalSystem": {
+        "value": "ATC",
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "列车自动控制。正在换成 CBTC，还没有启用"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "每列车有司机"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写列车自动控制、有司机，没有写等级"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "red": {
+      "name": {
+        "zh": "红线",
+        "en": "Red Line",
+        "local": "Red Line"
+      },
+      "ref": "R",
+      "names": [
+        {
+          "local": "Richmond",
+          "zh": "里士满",
+          "en": "Richmond",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "El Cerrito del Norte",
+          "zh": "北埃尔塞里托",
+          "en": "El Cerrito del Norte",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "El Cerrito Plaza",
+          "zh": "埃尔塞里托广场",
+          "en": "El Cerrito Plaza",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "North Berkeley",
+          "zh": "北伯克利",
+          "en": "North Berkeley",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Downtown Berkeley",
+          "zh": "伯克利市中心",
+          "en": "Downtown Berkeley",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Ashby",
+          "zh": "阿什比",
+          "en": "Ashby",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "MacArthur",
+          "zh": "麦克阿瑟",
+          "en": "MacArthur",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "19th Street Oakland",
+          "zh": "奥克兰 19 街",
+          "en": "19th Street Oakland",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "12th Street Oakland City Center",
+          "zh": "奥克兰 12 街市中心",
+          "en": "12th Street Oakland City Center",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "West Oakland",
+          "zh": "西奥克兰",
+          "en": "West Oakland",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Embarcadero",
+          "zh": "内河码头",
+          "en": "Embarcadero",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Montgomery Street",
+          "zh": "蒙哥马利街",
+          "en": "Montgomery Street",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Powell Street",
+          "zh": "鲍威尔街",
+          "en": "Powell Street",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Civic Center/UN Plaza",
+          "zh": "市政中心-联合国广场",
+          "en": "Civic Center/UN Plaza",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "16th Street Mission",
+          "zh": "16 街米慎",
+          "en": "16th Street Mission",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "24th Street Mission",
+          "zh": "24 街米慎",
+          "en": "24th Street Mission",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Glen Park",
+          "zh": "格伦公园",
+          "en": "Glen Park",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Balboa Park",
+          "zh": "巴尔博亚公园",
+          "en": "Balboa Park",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Daly City",
+          "zh": "戴利城",
+          "en": "Daly City",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Colma",
+          "zh": "科尔马",
+          "en": "Colma",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "South San Francisco",
+          "zh": "南旧金山",
+          "en": "South San Francisco",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "San Bruno",
+          "zh": "圣布鲁诺",
+          "en": "San Bruno",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "San Francisco International Airport",
+          "zh": "旧金山国际机场",
+          "en": "San Francisco International Airport",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "branch",
+          "what": "红线实际还从机场换头开到 Millbrae（米尔布雷），多一站",
+          "source": "bart-gtfs",
+          "note": "这里只开到旧金山国际机场。2027-01-11 起那份时刻表，工作日每趟都在机场换头再开：机场发车 06:02 到 20:42、每 20 分钟一趟，米尔布雷发车 06:15 到 20:55；这些时段以外没有红线车。周末和节假日的时段没有数，未知",
+          "say": "实际工作日每趟车还在机场换头，再开一站到米尔布雷：按 2027-01-11 起的时刻表，机场 06:02 到 20:42 发车，周末和节假日的时段未知。这里先开到旧金山国际机场"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "MacArthur",
+            "19th Street Oakland",
+            "12th Street Oakland City Center"
+          ],
+          "value": "1972-09-11",
+          "level": "public",
+          "source": "wiki-red",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Richmond",
+            "El Cerrito del Norte",
+            "El Cerrito Plaza",
+            "North Berkeley",
+            "Downtown Berkeley",
+            "Ashby"
+          ],
+          "value": "1973-01-29",
+          "level": "public",
+          "source": "wiki-red",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Montgomery Street",
+            "Powell Street",
+            "Civic Center/UN Plaza",
+            "16th Street Mission",
+            "24th Street Mission",
+            "Glen Park",
+            "Balboa Park",
+            "Daly City"
+          ],
+          "value": "1973-11-05",
+          "level": "public",
+          "source": "wiki-red",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "West Oakland"
+          ],
+          "value": "1974-09-16",
+          "level": "public",
+          "source": "wiki-red",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Embarcadero"
+          ],
+          "value": "1976-05-27",
+          "level": "public",
+          "source": "wiki-red",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Colma"
+          ],
+          "value": "1996-02-24",
+          "level": "public",
+          "source": "wiki-red",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "South San Francisco",
+            "San Bruno",
+            "San Francisco International Airport"
+          ],
+          "value": "2003-06-22",
+          "level": "public",
+          "source": "wiki-red",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "Richmond",
+          "El Cerrito del Norte",
+          "El Cerrito Plaza",
+          "North Berkeley",
+          "Downtown Berkeley",
+          "Ashby",
+          "MacArthur",
+          "19th Street Oakland",
+          "12th Street Oakland City Center",
+          "West Oakland",
+          "Embarcadero",
+          "Montgomery Street",
+          "Powell Street",
+          "Civic Center/UN Plaza",
+          "16th Street Mission",
+          "24th Street Mission",
+          "Glen Park",
+          "Balboa Park",
+          "Daly City",
+          "Colma",
+          "South San Francisco",
+          "San Bruno",
+          "San Francisco International Airport"
+        ],
+        "level": "public",
+        "source": "wiki-red",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1676,
+        "level": "public",
+        "source": "wiki-red",
+        "hand": "second",
+        "note": "5 英尺 6 英寸宽轨"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-red",
+        "note": "条目写的 38.2 英里连机场到米尔布雷来回在内，算法不同，不能直接比，也没有查到只到机场的公开数。地图量得 57.44 km"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 125,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 80 英里（128.7 km/h），平时按 70 英里（113 km/h）排点。限速按 5 取整，往下取到 125"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "条目只写圣布鲁诺到机场一段是固定闭塞，全线没有写"
+      },
+      "signalSystem": {
+        "value": "ATC",
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "列车自动控制。正在换成 CBTC，还没有启用"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "每列车有司机"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写列车自动控制、有司机，没有写等级"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "blue": {
+      "name": {
+        "zh": "蓝线",
+        "en": "Blue Line",
+        "local": "Blue Line"
+      },
+      "ref": "B",
+      "names": [
+        {
+          "local": "Dublin/Pleasanton",
+          "zh": "都柏林-普莱森顿",
+          "en": "Dublin/Pleasanton",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "West Dublin/Pleasanton",
+          "zh": "西都柏林-普莱森顿",
+          "en": "West Dublin/Pleasanton",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Castro Valley",
+          "zh": "卡斯特罗谷",
+          "en": "Castro Valley",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Bay Fair",
+          "zh": "贝菲尔",
+          "en": "Bay Fair",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "San Leandro",
+          "zh": "圣莱安德罗",
+          "en": "San Leandro",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Coliseum",
+          "zh": "体育场",
+          "en": "Coliseum",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Fruitvale",
+          "zh": "弗鲁特韦尔",
+          "en": "Fruitvale",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Lake Merritt",
+          "zh": "梅里特湖",
+          "en": "Lake Merritt",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "West Oakland",
+          "zh": "西奥克兰",
+          "en": "West Oakland",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Embarcadero",
+          "zh": "内河码头",
+          "en": "Embarcadero",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Montgomery Street",
+          "zh": "蒙哥马利街",
+          "en": "Montgomery Street",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Powell Street",
+          "zh": "鲍威尔街",
+          "en": "Powell Street",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Civic Center/UN Plaza",
+          "zh": "市政中心-联合国广场",
+          "en": "Civic Center/UN Plaza",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "16th Street Mission",
+          "zh": "16 街米慎",
+          "en": "16th Street Mission",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "24th Street Mission",
+          "zh": "24 街米慎",
+          "en": "24th Street Mission",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Glen Park",
+          "zh": "格伦公园",
+          "en": "Glen Park",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Balboa Park",
+          "zh": "巴尔博亚公园",
+          "en": "Balboa Park",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Daly City",
+          "zh": "戴利城",
+          "en": "Daly City",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "Bay Fair",
+            "San Leandro",
+            "Coliseum",
+            "Fruitvale",
+            "Lake Merritt"
+          ],
+          "value": "1972-09-11",
+          "level": "public",
+          "source": "wiki-blue",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Montgomery Street",
+            "Powell Street",
+            "Civic Center/UN Plaza",
+            "16th Street Mission",
+            "24th Street Mission",
+            "Glen Park",
+            "Balboa Park",
+            "Daly City"
+          ],
+          "value": "1973-11-05",
+          "level": "public",
+          "source": "wiki-blue",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "West Oakland"
+          ],
+          "value": "1974-09-16",
+          "level": "public",
+          "source": "wiki-blue",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Embarcadero"
+          ],
+          "value": "1976-05-27",
+          "level": "public",
+          "source": "wiki-blue",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Dublin/Pleasanton",
+            "Castro Valley"
+          ],
+          "value": "1997-05-10",
+          "level": "public",
+          "source": "wiki-blue",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "West Dublin/Pleasanton"
+          ],
+          "value": "2011-02-19",
+          "level": "public",
+          "source": "wiki-blue",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "Dublin/Pleasanton",
+          "West Dublin/Pleasanton",
+          "Castro Valley",
+          "Bay Fair",
+          "San Leandro",
+          "Coliseum",
+          "Fruitvale",
+          "Lake Merritt",
+          "West Oakland",
+          "Embarcadero",
+          "Montgomery Street",
+          "Powell Street",
+          "Civic Center/UN Plaza",
+          "16th Street Mission",
+          "24th Street Mission",
+          "Glen Park",
+          "Balboa Park",
+          "Daly City"
+        ],
+        "level": "public",
+        "source": "wiki-blue",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1676,
+        "level": "public",
+        "source": "wiki-blue",
+        "hand": "second",
+        "note": "5 英尺 6 英寸宽轨"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-blue",
+        "note": "公开写 57.5 km，地图量得 62.79 km，差 9.2%，超过 3% 的界线，所以不采用。原因未知"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 125,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 80 英里（128.7 km/h），平时按 70 英里（113 km/h）排点。限速按 5 取整，往下取到 125"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "条目只写圣布鲁诺到机场一段是固定闭塞，全线没有写"
+      },
+      "signalSystem": {
+        "value": "ATC",
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "列车自动控制。正在换成 CBTC，还没有启用"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "每列车有司机"
+      },
+      "automation": {
+        "value": 2,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写列车自动控制、有司机，没有写等级"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    }
+  }
+}

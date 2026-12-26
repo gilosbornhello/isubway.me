@@ -1,5 +1,5 @@
 import { doorOf } from '../line/metro-doors.ts'
-import type { MetroRoute, ShanghaiNetwork } from '../line/shanghai-schema.ts'
+import type { MetroNetwork, MetroRoute } from '../line/shanghai-schema.ts'
 import { text } from '../ui/text.zh.ts'
 import type { RouteLooks } from '../world/atlas.ts'
 import type { BoardText } from '../world/exterior-boards.ts'
@@ -12,7 +12,7 @@ export function roamLooks({ id }: MetroRoute): RouteLooks {
 }
 
 /** 站牌上写站名和开往哪里。环线没有终点，写内圈、外圈。不知道哪一侧的站两侧都画，牌子上说明白 */
-export function roamBoards({ stations }: Pick<ShanghaiNetwork, 'stations'>): (route: MetroRoute, station: string) => BoardText {
+export function roamBoards({ stations }: Pick<MetroNetwork, 'stations'>): (route: MetroRoute, station: string) => BoardText {
   const names = new Map(stations.map(({ id, name }) => [id, name.zh])), nameOf = (id: string) => names.get(id) ?? id, words = text.atlas.board
   return ({ id, stops, loop }, station) => {
     const last = stops.at(-1)?.station ?? station

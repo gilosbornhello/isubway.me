@@ -13,11 +13,12 @@ import { createCityUniforms } from '../../src/world/city-material.ts'
 import { zoomSceneOf } from '../../src/world/city-view.ts'
 import { createExterior, createRoutePath } from '../../src/world/exterior.ts'
 import { CHASE_AT, createZoomRig, distanceAt, type CameraPose, type ZoomScene } from '../../src/world/zoom.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 // 「回到车头」：露天时从侧后方低处跟车，看得见车身、轨道和前方，不被站棚和楼挡住。
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), 'utf8')) as T
 const network = read<ShanghaiNetwork>('shanghai/network.json'), vehicle = toVehicleData(await loadVehicle(read('vehicles/sh-01a06.json')))
-const routes = createShanghaiRoutes(network), heights = createTrackHeights(network), DEG = Math.PI / 180
+const routes = createShanghaiRoutes(network), heights = createTrackHeights(network, readRise('shanghai')), DEG = Math.PI / 180
 const pathOf = (id: string) => createRoutePath(routes.route(id), heights.along(id))
 const ELEVATED = '3-shanghai-south-railway-station-to-north-jiangyang-road', stopM = routes.route(ELEVATED).stop('3/hongkou-football-stadium').m
 const sceneAt = (id: string, m: number): ZoomScene => { const path = pathOf(id); return zoomSceneOf(path, m, eyeOf(path.frame, m)) }

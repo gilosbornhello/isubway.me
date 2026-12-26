@@ -1,0 +1,493 @@
+{
+  "city": "guangzhou",
+  "name": "广州",
+  "version": "0.1.0",
+  "network": "rails.json",
+  "reachM": {
+    "open": 400,
+    "underground": 0,
+    "station": 500,
+    "undergroundStation": 300
+  },
+  "open": {
+    "note": "游戏在离目标 1400 m 以内读真实街道，再远的读不到。这么近的大片水面、公园、花园和广场都画，和水中的岛一起算作画全，不放示意楼",
+    "reachM": 1400
+  },
+  "more": [
+    {
+      "name": "老城：荔湾、越秀，连沙面",
+      "basis": "地下段只取车站周围，沙面岛和站与站之间的老街原来是示意楼。来源里有外框，整片取。南边到珠江北岸",
+      "leastSeenM2": 40,
+      "ring": [
+        [
+          23.106,
+          113.233
+        ],
+        [
+          23.106,
+          113.245
+        ],
+        [
+          23.1105,
+          113.25
+        ],
+        [
+          23.112,
+          113.272
+        ],
+        [
+          23.113,
+          113.288
+        ],
+        [
+          23.145,
+          113.288
+        ],
+        [
+          23.145,
+          113.228
+        ],
+        [
+          23.12,
+          113.228
+        ],
+        [
+          23.1085,
+          113.229
+        ]
+      ]
+    },
+    {
+      "name": "天河",
+      "basis": "同上。东到五山，北到环城高速，南到珠江北岸",
+      "leastSeenM2": 60,
+      "ring": [
+        [
+          23.113,
+          113.288
+        ],
+        [
+          23.111,
+          113.32
+        ],
+        [
+          23.114,
+          113.36
+        ],
+        [
+          23.16,
+          113.36
+        ],
+        [
+          23.155,
+          113.288
+        ]
+      ]
+    },
+    {
+      "name": "海珠西部",
+      "basis": "同上。东到广州大道南一带，四面是珠江",
+      "leastSeenM2": 60,
+      "ring": [
+        [
+          23.106,
+          113.245
+        ],
+        [
+          23.108,
+          113.288
+        ],
+        [
+          23.107,
+          113.33
+        ],
+        [
+          23.07,
+          113.33
+        ],
+        [
+          23.07,
+          113.262
+        ],
+        [
+          23.085,
+          113.24
+        ]
+      ]
+    }
+  ],
+  "heights": [
+    {
+      "name": "老城，荔湾到东濠涌",
+      "basis": "推定。地图上写明层数的老房子，占地 130 m² 以内的中位数两层，130 到 260 m² 的中位数四层但一半在二到六层之间，取三层。边界照黄沙大道、环市路、东濠涌高架和沿江路取方框",
+      "ring": [
+        [
+          23.1055,
+          113.228
+        ],
+        [
+          23.1055,
+          113.273
+        ],
+        [
+          23.142,
+          113.273
+        ],
+        [
+          23.142,
+          113.228
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "lane",
+            "house"
+          ],
+          "underM2": 130,
+          "storeys": 2
+        },
+        {
+          "uses": [
+            "lane"
+          ],
+          "storeys": 3
+        },
+        {
+          "uses": [
+            "other"
+          ],
+          "underM2": 260,
+          "storeys": 3
+        }
+      ]
+    },
+    {
+      "name": "天河、海珠到黄埔西面",
+      "basis": "推定。城中村按五层：地图上离中心 7 到 15 km、写明层数、占地 60 到 260 m² 的约 37 栋，中位数五层，样本少",
+      "ring": [
+        [
+          23.06,
+          113.29
+        ],
+        [
+          23.06,
+          113.45
+        ],
+        [
+          23.2,
+          113.45
+        ],
+        [
+          23.2,
+          113.29
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "lane"
+          ],
+          "storeys": 5
+        },
+        {
+          "uses": [
+            "other"
+          ],
+          "underM2": 260,
+          "storeys": 5
+        }
+      ]
+    },
+    {
+      "name": "其余各区",
+      "basis": "推定。村民住宅的技术标准写明不超过三层（https://www.gz.gov.cn/attachment/7/7506/7506340/9094840.docx）",
+      "rules": [
+        {
+          "uses": [
+            "lane",
+            "house"
+          ],
+          "storeys": 3
+        },
+        {
+          "uses": [
+            "other"
+          ],
+          "underM2": 260,
+          "storeys": 3
+        }
+      ]
+    }
+  ],
+  "extracts": [],
+  "overture": {
+    "origin": {
+      "lat": 23.0,
+      "lon": 113.45
+    },
+    "segment": {
+      "title": "Overture 交通图层",
+      "publisher": "OpenStreetMap 贡献者；Overture Maps Foundation，2026-12-16.0 版",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "file": "overture-2026-12-16.0-guangzhou/segment.jsonl",
+      "date": "2026-11-29",
+      "accessed": "2026-12-25",
+      "dataUntil": "2026-11-29",
+      "scope": "志愿者绘制的地图，二手资料，不是官方测绘",
+      "license": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+      "level": "public",
+      "hand": "second",
+      "reuse": "open",
+      "caveat": "道路、桥隧、叠放次序、单行，以及地铁轨道。等级不明的没有用",
+      "query": "python -I tools/street-overture.py 2026-12-16.0 113.07 22.62 113.84 23.61 segment.jsonl segment",
+      "bytes": 149031942,
+      "sha256": "4350c0eafbdd76c15b9fe5387152486652f4f08d349d7d107457bd2b46bd8aff"
+    },
+    "base": {
+      "title": "Overture 基础图层",
+      "publisher": "OpenStreetMap 贡献者；Overture Maps Foundation，2026-12-16.0 版",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "file": "overture-2026-12-16.0-guangzhou/base.jsonl",
+      "date": "2026-11-29",
+      "accessed": "2026-12-25",
+      "dataUntil": "2026-11-29",
+      "scope": "志愿者绘制的地图，二手资料，不是官方测绘",
+      "license": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+      "level": "public",
+      "hand": "second",
+      "reuse": "open",
+      "caveat": "用地、绿地、水面、信号灯、过街、公交站、树和地铁站点。没有地铁出入口",
+      "query": "python -I tools/street-overture.py 2026-12-16.0 113.07 22.62 113.84 23.61 base.jsonl base",
+      "bytes": 65486673,
+      "sha256": "f65ab638d015aa34dfb25f97728b95c27dc09b443d5e60e85d30cbba8e3bf46f"
+    },
+    "mapped": {
+      "title": "Overture 建筑图层里来自 OpenStreetMap 的部分",
+      "publisher": "OpenStreetMap 贡献者；Overture Maps Foundation，2026-12-16.0 版",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "file": "overture-2026-12-16.0-guangzhou/mapped.jsonl",
+      "date": "2026-11-29",
+      "accessed": "2026-12-25",
+      "dataUntil": "2026-11-29",
+      "scope": "志愿者绘制的地图，二手资料，不是官方测绘",
+      "license": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+      "level": "public",
+      "hand": "second",
+      "reuse": "open",
+      "caveat": "人画的楼",
+      "query": "python -I tools/street-overture.py 2026-12-16.0 113.07 22.62 113.84 23.61 mapped.jsonl mapped",
+      "bytes": 30057991,
+      "sha256": "4a884cde5e6c93933853fcf30f32d4fce4d264cfe46bae00d23f7d9f44016ac3"
+    },
+    "supplement": [
+      {
+        "title": "OpenStreetMap 广东提取包",
+        "publisher": "Geofabrik GmbH",
+        "url": "https://download.geofabrik.de/asia/china/guangdong/guangdong-261224.osm.pbf",
+        "file": "geofabrik-guangdong-w2/guangdong.osm.pbf",
+        "date": "2026-12-24",
+        "accessed": "2026-12-25",
+        "dataUntil": "2026-12-24",
+        "scope": "志愿者绘制的地图，二手资料，不是官方测绘",
+        "license": "ODbL 1.0，© OpenStreetMap contributors",
+        "licence": "ODbL 1.0，© OpenStreetMap contributors",
+        "level": "public",
+        "hand": "second",
+        "reuse": "open",
+        "caveat": "只补 Overture 没有的车道数、环岛和地铁出入口，并照线路关系认出哪些轨道是正线",
+        "bytes": 177610128,
+        "sha256": "e643417e49b54743983c033d6e70b34a75bdf6862440f80aa607908b6df53b24"
+      }
+    ],
+    "lines": {
+      "network": [
+        "广州地铁",
+        "佛山地铁"
+      ],
+      "names": {
+        "GF": "广佛线",
+        "F2": "佛山 2 号线",
+        "F3": "佛山 3 号线",
+        "APM": "APM 线"
+      }
+    },
+    "without": [],
+    "more": [
+      {
+        "segment": {
+          "title": "Overture 交通图层，西边补取的一条",
+          "publisher": "OpenStreetMap 贡献者；Overture Maps Foundation，2026-12-16.0 版",
+          "url": "https://docs.overturemaps.org/attribution/",
+          "file": "overture-2026-12-16.0-guangzhou-west/segment.jsonl",
+          "date": "2026-11-29",
+          "accessed": "2026-12-25",
+          "dataUntil": "2026-11-29",
+          "scope": "志愿者绘制的地图，二手资料，不是官方测绘",
+          "license": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+          "licence": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+          "level": "public",
+          "hand": "second",
+          "reuse": "open",
+          "caveat": "道路、桥隧、叠放次序、单行，以及地铁轨道。等级不明的没有用",
+          "query": "python -I tools/street-overture.py 2026-12-16.0 112.985 22.96 113.07 23.17 segment.jsonl segment",
+          "bytes": 5827170,
+          "sha256": "1d34d3e3b24a7db4d1a27bfc0ce553242df6097386d5dd619353dafbc6faa407"
+        },
+        "base": {
+          "title": "Overture 基础图层，西边补取的一条",
+          "publisher": "OpenStreetMap 贡献者；Overture Maps Foundation，2026-12-16.0 版",
+          "url": "https://docs.overturemaps.org/attribution/",
+          "file": "overture-2026-12-16.0-guangzhou-west/base.jsonl",
+          "date": "2026-11-29",
+          "accessed": "2026-12-25",
+          "dataUntil": "2026-11-29",
+          "scope": "志愿者绘制的地图，二手资料，不是官方测绘",
+          "license": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+          "licence": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+          "level": "public",
+          "hand": "second",
+          "reuse": "open",
+          "caveat": "用地、绿地、水面、信号灯、过街、公交站、树和地铁站点。没有地铁出入口",
+          "query": "python -I tools/street-overture.py 2026-12-16.0 112.985 22.96 113.07 23.17 base.jsonl base",
+          "bytes": 2682319,
+          "sha256": "2aa28a204e8700d92b42984b4e0d16c8c701506ee2834084169268132031c89c"
+        },
+        "mapped": {
+          "title": "Overture 建筑图层里来自 OpenStreetMap 的部分，西边补取的一条",
+          "publisher": "OpenStreetMap 贡献者；Overture Maps Foundation，2026-12-16.0 版",
+          "url": "https://docs.overturemaps.org/attribution/",
+          "file": "overture-2026-12-16.0-guangzhou-west/mapped.jsonl",
+          "date": "2026-11-29",
+          "accessed": "2026-12-25",
+          "dataUntil": "2026-11-29",
+          "scope": "志愿者绘制的地图，二手资料，不是官方测绘",
+          "license": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+          "licence": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+          "level": "public",
+          "hand": "second",
+          "reuse": "open",
+          "caveat": "人画的楼",
+          "query": "python -I tools/street-overture.py 2026-12-16.0 112.985 22.96 113.07 23.17 mapped.jsonl mapped",
+          "bytes": 719540,
+          "sha256": "94caeacd23d8ac1e3078a6c5cc8d5dded31aaa28ceebbe6038eb41abb74b2983"
+        }
+      }
+    ]
+  },
+  "footprints": [
+    {
+      "title": "A First High-quality Vector Data of Buildings in East Asian Countries Based on a Comprehensive Large-scale Mapping Framework",
+      "publisher": "Qian Shi 等，Zenodo；经 Overture Maps Foundation 2026-12-16.0 版取得",
+      "url": "https://doi.org/10.5281/zenodo.8174931",
+      "file": "overture-2026-12-16.0-guangzhou/buildings.jsonl",
+      "date": "2026-12-16",
+      "accessed": "2026-12-25",
+      "dataUntil": "2026-12-16",
+      "scope": "只补没人画楼的地方的外框",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "licence": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "level": "inferred",
+      "note": "机器从影像上认出来的，没有逐栋核对",
+      "reuse": "open",
+      "caveat": "CC BY 4.0。机器从影像上认出来的楼房外框，只补 OpenStreetMap 没画楼的地方；本项目化简过，并去掉了压着路和轨道的，等级一律是推定",
+      "query": "python -I tools/street-overture.py 2026-12-16.0 113.07 22.62 113.84 23.61 buildings.jsonl",
+      "bytes": 581698332,
+      "sha256": "255e067b4f5a467019afdbcea99acc96a42517f4ece40128cebf6377026d325a",
+      "credit": {
+        "what": "部分楼房外框",
+        "author": "Qian Shi 等",
+        "via": "Overture Maps Foundation",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "只取沿线，化简过，去掉了压着路和轨道的"
+      }
+    },
+    {
+      "title": "A First High-quality Vector Data of Buildings in East Asian Countries Based on a Comprehensive Large-scale Mapping Framework，西边补取的一条",
+      "publisher": "Qian Shi 等，Zenodo；经 Overture Maps Foundation 2026-12-16.0 版取得",
+      "url": "https://doi.org/10.5281/zenodo.8174931",
+      "file": "overture-2026-12-16.0-guangzhou-west/buildings.jsonl",
+      "date": "2026-12-16",
+      "accessed": "2026-12-25",
+      "dataUntil": "2026-12-16",
+      "scope": "只补没人画楼的地方的外框",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "licence": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "level": "inferred",
+      "note": "机器从影像上认出来的，没有逐栋核对",
+      "reuse": "open",
+      "caveat": "CC BY 4.0。机器从影像上认出来的楼房外框，只补 OpenStreetMap 没画楼的地方；本项目化简过，并去掉了压着路和轨道的，等级一律是推定",
+      "query": "python -I tools/street-overture.py 2026-12-16.0 112.985 22.96 113.07 23.17 buildings.jsonl",
+      "bytes": 16723922,
+      "sha256": "270037a8e2928317e0809c7d3d68a2394afa68388b1f0332e105f931b124b231",
+      "credit": {
+        "what": "部分楼房外框",
+        "author": "Qian Shi 等",
+        "via": "Overture Maps Foundation",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "只取沿线，化简过，去掉了压着路和轨道的"
+      }
+    }
+  ],
+  "landCover": [
+    {
+      "title": "ESA WorldCover 2020 地表分类",
+      "publisher": "ESA WorldCover consortium；经 Overture Maps Foundation 2026-12-16.0 版取得",
+      "url": "https://esa-worldcover.org/",
+      "file": "overture-2026-12-16.0-guangzhou/land-cover.jsonl",
+      "date": "2020-12-31",
+      "accessed": "2026-12-25",
+      "dataUntil": "2020-12-31",
+      "scope": "只补没人画用地的地方的农田、树林和草地",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "licence": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "level": "inferred",
+      "note": "卫星影像自动分类，10 m 分辨率，2020 年",
+      "reuse": "open",
+      "caveat": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林和草地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。是 2020 年的样子",
+      "query": "python -I tools/street-overture.py 2026-12-16.0 113.07 22.62 113.84 23.61 land-cover.jsonl land_cover",
+      "bytes": 29036198,
+      "sha256": "14eba679a84eb75f128a56db25bad8ecd997f2dffeafd0a7e00ab21a2c304713",
+      "credit": {
+        "what": "部分农田、树林和草地",
+        "author": "© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
+        "via": "Overture Maps Foundation",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "只取没人画用地的地方，化简过，去掉了碎块"
+      }
+    },
+    {
+      "title": "ESA WorldCover 2020 地表分类，西边补取的一条",
+      "publisher": "ESA WorldCover consortium；经 Overture Maps Foundation 2026-12-16.0 版取得",
+      "url": "https://esa-worldcover.org/",
+      "file": "overture-2026-12-16.0-guangzhou-west/land-cover.jsonl",
+      "date": "2020-12-31",
+      "accessed": "2026-12-25",
+      "dataUntil": "2020-12-31",
+      "scope": "只补没人画用地的地方的农田、树林和草地",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "licence": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "level": "inferred",
+      "note": "卫星影像自动分类，10 m 分辨率，2020 年",
+      "reuse": "open",
+      "caveat": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林和草地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。是 2020 年的样子",
+      "query": "python -I tools/street-overture.py 2026-12-16.0 112.985 22.96 113.07 23.17 land-cover.jsonl land_cover",
+      "bytes": 1246259,
+      "sha256": "b466339a541c9d2ad9a11e4411295d6b21497abb14fd7e003b7db1910d01f54b",
+      "credit": {
+        "what": "部分农田、树林和草地",
+        "author": "© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
+        "via": "Overture Maps Foundation",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "只取没人画用地的地方，化简过，去掉了碎块"
+      }
+    }
+  ]
+}

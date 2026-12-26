@@ -1,0 +1,5307 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。写公开的，条目里有文字说明，公开二手，不是运营方确认；写推定的，由站台图或站台形式推；how 为 map 的在公开地图上量过；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-0-stations": {
+      "title": "重慶軌道交通環線：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95337589",
+      "date": "2026-10-30",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-1-stations": {
+      "title": "重庆轨道交通1号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93743759",
+      "date": "2026-08-02",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2-stations": {
+      "title": "重庆轨道交通2号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92629217",
+      "date": "2026-05-12",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3-stations": {
+      "title": "重庆轨道交通3号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95531632",
+      "date": "2026-11-11",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4-stations": {
+      "title": "重庆轨道交通4号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95531651",
+      "date": "2026-11-11",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5-stations": {
+      "title": "重庆轨道交通5号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95531670",
+      "date": "2026-11-11",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6-stations": {
+      "title": "重庆轨道交通6号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95531681",
+      "date": "2026-11-11",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6g-stations": {
+      "title": "重庆轨道交通6号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95531681",
+      "date": "2026-11-11",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-9-stations": {
+      "title": "重慶軌道交通9號線：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95531858",
+      "date": "2026-11-11",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-10-stations": {
+      "title": "重慶軌道交通10號線：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95587405",
+      "date": "2026-11-14",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-15-stations": {
+      "title": "重庆轨道交通15号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95723313",
+      "date": "2026-11-20",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-18-stations": {
+      "title": "重慶軌道交通18號線：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95912986",
+      "date": "2026-11-30",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-BT-stations": {
+      "title": "重庆市郊铁路璧铜线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95597644",
+      "date": "2026-11-14",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-JT-stations": {
+      "title": "重庆市郊铁路江跳线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95423860",
+      "date": "2026-11-06",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-stations": {
+      "title": "中文维基百科：重庆地铁各车站条目，一站一页",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/wiki/Category:%E9%87%8D%E5%BA%86%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E8%BD%A6%E7%AB%99",
+      "date": "每条的 page 里有修订号",
+      "accessed": "2026-12-25",
+      "scope": "车站条目里的站台图、站台说明、英文站名和开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "1": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/bishan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/jiandingpo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/daxuecheng"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/chenjiaqiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/weidianyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/laijiaqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/shuangbei"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/shijingpo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/ciqikou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/lieshimu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/yanggongqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/shapingba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/xiaolongkan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/majiayan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/gaomiaocun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/shiqiaopu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/xietaizi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/shiyoulu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/daping"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/eling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/lianglukou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/qixinggang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/jiaochangkou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/xiaoshizi"
+        ]
+      },
+      {
+        "side": "both",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目写一岛两侧：到站后先开侧式站台那边的门下客，再开岛式站台那边的门上客",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95920372",
+        "routes": [
+          "1-bishan-to-chaotianmen",
+          "1-chaotianmen-to-bishan"
+        ],
+        "stations": [
+          "1/chaotianmen"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写两座岛式站台，2 号线、3 号线各用一座，站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95471570",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong"
+        ],
+        "stations": [
+          "2/yudong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong"
+        ],
+        "stations": [
+          "2/dajiang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong"
+        ],
+        "stations": [
+          "2/baijusi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong"
+        ],
+        "stations": [
+          "2/liujiaba"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong"
+        ],
+        "stations": [
+          "2/jinjiawan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong"
+        ],
+        "stations": [
+          "2/jianqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/tiantangbao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/xinshancun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/dadukou"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/pingan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/mawangchang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/dayancun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "两座不对称的侧式站台，站台图上两股的站台都在同一边，往这边开在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95471661",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou"
+        ],
+        "stations": [
+          "2/zoo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "两座不对称的侧式站台，站台图上两股的站台都在同一边，往这边开在右。只有站台图一个依据",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95471661",
+        "routes": [
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/zoo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/yangjiaping"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/xiejiawan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/yuanjiagang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/daping"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/fotuguan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/liziba"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/niujiaotuo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/zengjiayan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/daxigou"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/huanghuayuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/linjiangmen"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-yudong-to-jiaochangkou",
+          "2-tiantangbao-to-jiaochangkou",
+          "2-jiaochangkou-to-yudong",
+          "2-jiaochangkou-to-tiantangbao"
+        ],
+        "stations": [
+          "2/jiaochangkou"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写两座岛式站台，2 号线、3 号线各用一座，站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95471570",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/yudong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2"
+        ],
+        "stations": [
+          "3/jinzhu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/jinzhu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/yuhulu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/xuetangwan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/dashancun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/huaxi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/chalukou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/jiugongli"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/qilong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/bagongli"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/chongqing-jiaotong-university"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/liugongli"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/chongqing-technology-and-business-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/sigongli"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/nanping"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/gongmao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/tongyuanju"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/lianglukou"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/niujiaotuo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/huaxinjie"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/guanyinqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/hongqihegou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/jiazhou-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/zhengjiayuanzi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2"
+        ],
+        "stations": [
+          "3/tangjiayuanzi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/tangjiayuanzi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/shiziping"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/chongqing-north-station-south-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/longtousi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/tongjiayuanzi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/jinyu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2"
+        ],
+        "stations": [
+          "3/jintonglu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/jintonglu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/yuanyang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/the-expo-garden"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2"
+        ],
+        "stations": [
+          "3/cuiyun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/cuiyun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/changfulu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2"
+        ],
+        "stations": [
+          "3/huixing"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/huixing"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/shuanglong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2",
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/bijin"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "zh-stations",
+        "note": "两说：车站条目写下行站台已经关闭，列车站前折返后停在往鱼洞方向的站台，照它到站该开左；地图的线路关系把到站的车画在下行那股，照它开右。公开地图上没有查到能接过去的渡线，停车股道换不了，没有定论",
+        "routes": [
+          "3-yudong-to-jiangbei-airport-t2"
+        ],
+        "stations": [
+          "3/jiangbei-airport-t2"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-jiangbei-airport-t2-to-yudong"
+        ],
+        "stations": [
+          "3/jiangbei-airport-t2"
+        ]
+      }
+    ],
+    "3k": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3k-jurenba-to-bijin",
+          "3k-bijin-to-jurenba"
+        ],
+        "stations": [
+          "3k/jurenba"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3k-jurenba-to-bijin",
+          "3k-bijin-to-jurenba"
+        ],
+        "stations": [
+          "3k/lianhua"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3k-jurenba-to-bijin",
+          "3k-bijin-to-jurenba"
+        ],
+        "stations": [
+          "3k/guanyuelu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3k-jurenba-to-bijin",
+          "3k-bijin-to-jurenba"
+        ],
+        "stations": [
+          "3k/gaobaohu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3k-jurenba-to-bijin",
+          "3k-bijin-to-jurenba"
+        ],
+        "stations": [
+          "3k/konggang-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3k-jurenba-to-bijin",
+          "3k-bijin-to-jurenba"
+        ],
+        "stations": [
+          "3k/shuangfengqiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写从举人坝来的车停西侧上行站台，岛式站台在右",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95546254",
+        "routes": [
+          "3k-jurenba-to-bijin"
+        ],
+        "stations": [
+          "3k/bijin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写从举人坝来的车停西侧上行站台，再反向驶出，经单渡线折返。发车也停西边那股，站台在左。停哪一股登记在 berths.json",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95546254",
+        "routes": [
+          "3k-bijin-to-jurenba"
+        ],
+        "stations": [
+          "3k/bijin"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/shimahelijiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写上下叠，4 号线和预留的 21 号线共用岛式站台，21 号线那边用假墙封着，往这边开站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95471429",
+        "routes": [
+          "4-shimahelijiao-to-huangling"
+        ],
+        "stations": [
+          "4/yudaishan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写上下叠，4 号线和预留的 21 号线共用岛式站台，21 号线那边用假墙封着，往这边开站台在右",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95471429",
+        "routes": [
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/yudaishan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/panxi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/dashiba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/daqingcun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/huahuiyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/longxi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/jiazhou-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "4-shimahelijiao-to-huangling"
+        ],
+        "stations": [
+          "4/minan-avenue"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/minan-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/chongqing-north-station-north-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/toutang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/baoshuigang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/cuntan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写普通列车停两侧的股道，中间是越行线。两座岛式站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95546443",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/heishizi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/gangcheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/taipingchong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/tangjiatuo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/tieshanping"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/luqi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/guoyuan-logistics-hub"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/yuzui"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/yanping"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/shiheqing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/fusheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/sanbanxi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/longyi-ave"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/longxing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/gaoshita"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/pufu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/tongzilin"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/shichuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-shimahelijiao-to-huangling",
+          "4-huangling-to-shimahelijiao"
+        ],
+        "stations": [
+          "4/huangling"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/tiaodeng"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/huayan-center"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/jinjianlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/zhongliangshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/banshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/huachenglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/huayan-temple"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/chongqing-west-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/fengxilu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/bashan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/shixinlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/shiqiaopu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/xietaizi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/hongyancun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/zhongshutuo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/dashiba"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu"
+        ],
+        "stations": [
+          "5/dalongshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/dalongshan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu"
+        ],
+        "stations": [
+          "5/ranjiaba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/ranjiaba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/xingfu-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/renhe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/hemulu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/chongguang"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "wiki-5-stations",
+        "note": "不止两股道或上下叠，条目没有画清楚平时停哪边",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/huxiajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/danhe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/the-expo-garden-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/yuhegou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/ganyue-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/lujiagou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/central-park-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/chunxuan-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/yuegang-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-tiaodeng-to-yuegangbeilu",
+          "5-yuegangbeilu-to-tiaodeng"
+        ],
+        "stations": [
+          "5/yuegangbeilu"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-chayuan-to-beibei"
+        ],
+        "stations": [
+          "6/beibei"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-chayuan-to-beibei"
+        ],
+        "stations": [
+          "6/southwest-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-chayuan-to-beibei"
+        ],
+        "stations": [
+          "6/zhuangyuanbei"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-chayuan-to-beibei"
+        ],
+        "stations": [
+          "6/longfengxi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-chayuan-to-beibei"
+        ],
+        "stations": [
+          "6/xiangjiagang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/caijia"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/caojiawan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/jinshansi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/lijia"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/jiuquhe"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/kangzhuang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/dazhulin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/guangdianyuan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan"
+        ],
+        "stations": [
+          "6/ranjiaba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/ranjiaba"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan"
+        ],
+        "stations": [
+          "6/dalongshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/dalongshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/huahuiyuan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/hongqihegou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/huangnibang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/hongtudi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/wulidian"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan"
+        ],
+        "stations": [
+          "6/jiangbeicheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/jiangbeicheng"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "wiki-6-stations",
+        "note": "资料推得开左，地图量出来站台在右，没有定论",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/grand-theater"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan"
+        ],
+        "stations": [
+          "6/xiaoshizi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/xiaoshizi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/shangxinjie"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/liujiaping"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/changshengqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/qiujiawan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6-beibei-to-chayuan",
+          "6-caijia-to-chayuan",
+          "6-chayuan-to-beibei",
+          "6-chayuan-to-caijia"
+        ],
+        "stations": [
+          "6/chayuan"
+        ]
+      }
+    ],
+    "6g": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "6g-lijia-to-shaheba",
+          "6g-shaheba-to-lijia"
+        ],
+        "stations": [
+          "6g/lijia"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6g-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6g-lijia-to-shaheba",
+          "6g-shaheba-to-lijia"
+        ],
+        "stations": [
+          "6g/happy-valley"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6g-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6g-lijia-to-shaheba",
+          "6g-shaheba-to-lijia"
+        ],
+        "stations": [
+          "6g/huangmaoping"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6g-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6g-lijia-to-shaheba",
+          "6g-shaheba-to-lijia"
+        ],
+        "stations": [
+          "6g/gaoyikou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6g-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6g-lijia-to-shaheba",
+          "6g-shaheba-to-lijia"
+        ],
+        "stations": [
+          "6g/international-expo-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6g-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6g-lijia-to-shaheba",
+          "6g-shaheba-to-lijia"
+        ],
+        "stations": [
+          "6g/yuelai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "6g-lijia-to-shaheba",
+          "6g-shaheba-to-lijia"
+        ],
+        "stations": [
+          "6g/wangjiazhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6g-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6g-lijia-to-shaheba",
+          "6g-shaheba-to-lijia"
+        ],
+        "stations": [
+          "6g/qingxihe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6g-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6g-lijia-to-shaheba",
+          "6g-shaheba-to-lijia"
+        ],
+        "stations": [
+          "6g/liujiayuanzi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6g-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6g-lijia-to-shaheba",
+          "6g-shaheba-to-lijia"
+        ],
+        "stations": [
+          "6g/siyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6g-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6g-lijia-to-shaheba",
+          "6g-shaheba-to-lijia"
+        ],
+        "stations": [
+          "6g/fuxing"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-6g-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6g-lijia-to-shaheba",
+          "6g-shaheba-to-lijia"
+        ],
+        "stations": [
+          "6g/hongyanping"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "zh-stations",
+        "note": "两说：车站条目写只用西侧股道，到站的车直接驶入，照它该开左；地图的线路关系把到站的车画在另一股，照它开右。公开地图上没有查到能接过去的渡线，停车股道换不了，没有定论",
+        "routes": [
+          "6g-lijia-to-shaheba"
+        ],
+        "stations": [
+          "6g/shaheba"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-6g-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6g-shaheba-to-lijia"
+        ],
+        "stations": [
+          "6g/shaheba"
+        ]
+      }
+    ],
+    "6d": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6d-chongqingdong-railway-station-to-liujiaping",
+          "6d-liujiaping-to-chongqingdong-railway-station"
+        ],
+        "stations": [
+          "6d/chongqingdong-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6d-chongqingdong-railway-station-to-liujiaping",
+          "6d-liujiaping-to-chongqingdong-railway-station"
+        ],
+        "stations": [
+          "6d/taohua-bridge"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "6d-chongqingdong-railway-station-to-liujiaping",
+          "6d-liujiaping-to-chongqingdong-railway-station"
+        ],
+        "stations": [
+          "6d/baileyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "6d-chongqingdong-railway-station-to-liujiaping",
+          "6d-liujiaping-to-chongqingdong-railway-station"
+        ],
+        "stations": [
+          "6d/liujiaping"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-9-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/huashigou"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-9-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/congyansi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-9-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/central-park-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-9-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/langui-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-9-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/chunhua-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/xingke-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/baoshenghu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/qinggangping"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/shangwanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-9-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/shipanhe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/hejialiang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/baoshuigang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-9-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "9-huashigou-to-gaotanyan"
+        ],
+        "stations": [
+          "9/toutang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/toutang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/gailanxi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/wulidian"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "9-huashigou-to-gaotanyan"
+        ],
+        "stations": [
+          "9/jiangbeicheng"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/jiangbeicheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/liujiatai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/liyuchi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/guanyinqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/mahuangliang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/lijiaping"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/hualongqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/fuhualu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/hongyancun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/tuwan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/xiaolongkan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/shapingba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/tianlilu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "9-huashigou-to-gaotanyan",
+          "9-gaotanyan-to-huashigou"
+        ],
+        "stations": [
+          "9/gaotanyan"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/wangjiazhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/yuelai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/central-park-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/central-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/central-park-east"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/lushan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/yubei-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/jiangbei-airport-t2"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写 10 号线正线在两座岛式站台的外侧，内侧给小交路，站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95722865",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/terminal-3-of-jiangbei-airport"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/changhe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/huanshan-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/shangwanlu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/sanyawan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/minxinjiayuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/chongqing-north-station-north-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/chongqing-north-station-south-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/longtousi-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/hongtudi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/liyuchi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/zengjiayan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/chongqing-peoples-auditorium"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/qixinggang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/houbao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/wanshou-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/nanhu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-10-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "10-wangjiazhuang-to-lanhua-road",
+          "10-lanhua-road-to-wangjiazhuang"
+        ],
+        "stations": [
+          "10/lanhua-road"
+        ]
+      }
+    ],
+    "15": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/jingkou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/lixuelu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/jinshansi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/happy-valley"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/chongguanglijiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/chongguang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/jinfulu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/jintonglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/guotanglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/southwest-university-of-political-science-and-law"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/baoshenghu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/shuanglonghu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写 15 号线停两座岛式站台的外侧，内侧留给 26 号线，站台在左。站台图往天堡方向画成开右，和正文不合，没有采用",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95722865",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/terminal-3-of-jiangbei-airport"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/tianbao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/longgangdadao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/fusheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/fuhuidadao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-15-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "15-jingkou-to-liangjiang-movie-city",
+          "15-liangjiang-movie-city-to-jingkou"
+        ],
+        "stations": [
+          "15/liangjiang-movie-city"
+        ]
+      }
+    ],
+    "18": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/tiaodeng-south"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/tiaodeng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/jinaoshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/funiuxi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/baijusi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/qiezixi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/babin-road-wetland-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/huaxi-industrial-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/chongqing-university-of-technology"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/lijiatuo-bridge"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/dianchang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/sichuan-fine-arts-institute"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/huangjueping"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/tanzikou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/yangjiaping"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/shipingqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/olympic-sports-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/xietaizi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-18-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "18-tiaodeng-south-to-fuhualu",
+          "18-fuhualu-to-tiaodeng-south"
+        ],
+        "stations": [
+          "18/fuhualu"
+        ]
+      }
+    ],
+    "0": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/chongqing-west-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/shangqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/fengmingshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/chongqing-library"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/tianxingqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/shapingba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/chongqing-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/yudaishan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写上下叠，普通列车停侧线，正线只给直快列车越行。照站台图，往这边开站台在右",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95471681",
+        "routes": [
+          "0-inner"
+        ],
+        "stations": [
+          "0/nanqiaosi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写上下叠，普通列车停侧线，正线只给直快列车越行。照站台图，往这边开站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95471681",
+        "routes": [
+          "0-outer"
+        ],
+        "stations": [
+          "0/nanqiaosi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/sports-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/ranjiaba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/dongbu-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/honghudonglu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "上下叠，和 4 号线共用岛式站台。地图上环线在 4 号线北边约 18 米，站台在中间，往这边开站台在右",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95471409",
+        "routes": [
+          "0-inner"
+        ],
+        "stations": [
+          "0/minan-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "上下叠，和 4 号线共用岛式站台。地图上环线在 4 号线北边约 18 米，站台在中间，往这边开站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95471409",
+        "routes": [
+          "0-outer"
+        ],
+        "stations": [
+          "0/minan-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/chongqing-north-station-south-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/yulu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/wulidian"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/danzishi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写两座岛式站台，站台图标外侧两股停车。地图上内外环相距 29 米，也是外侧，站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95471820",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/tushan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/renji"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/shangxinjie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/shanghao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/haitangxi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/luojiaba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/sigongli"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/nanhu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/haixialu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/xiejiawan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner"
+        ],
+        "stations": [
+          "0/olympic-sports-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "0-outer"
+        ],
+        "stations": [
+          "0/olympic-sports-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/chenjiaping"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-0-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "0-inner"
+        ],
+        "stations": [
+          "0/caiyunhu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "0-outer"
+        ],
+        "stations": [
+          "0/caiyunhu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "0-inner",
+          "0-outer"
+        ],
+        "stations": [
+          "0/erlang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "上下叠，照车站条目的站台图，站台在右。和外环的站台在同一边，互相说得通",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95471679",
+        "routes": [
+          "0-inner"
+        ],
+        "stations": [
+          "0/hualong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "上下叠，照车站条目的站台图，站台在左，和地图量得的一样",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95471679",
+        "routes": [
+          "0-outer"
+        ],
+        "stations": [
+          "0/hualong"
+        ]
+      }
+    ],
+    "JT": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "JT-tiaodeng-to-shengquansi",
+          "JT-shengquansi-to-tiaodeng"
+        ],
+        "stations": [
+          "JT/tiaodeng"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "JT-tiaodeng-to-shengquansi",
+          "JT-shengquansi-to-tiaodeng"
+        ],
+        "stations": [
+          "JT/shilinsi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "JT-tiaodeng-to-shengquansi",
+          "JT-shengquansi-to-tiaodeng"
+        ],
+        "stations": [
+          "JT/jiulongyuan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-JT-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "JT-tiaodeng-to-shengquansi",
+          "JT-shengquansi-to-tiaodeng"
+        ],
+        "stations": [
+          "JT/shuangfu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "JT-tiaodeng-to-shengquansi",
+          "JT-shengquansi-to-tiaodeng"
+        ],
+        "stations": [
+          "JT/xiangtang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-JT-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "JT-tiaodeng-to-shengquansi",
+          "JT-shengquansi-to-tiaodeng"
+        ],
+        "stations": [
+          "JT/jiangjin-high-speed-railway-station"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-JT-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "JT-tiaodeng-to-shengquansi",
+          "JT-shengquansi-to-tiaodeng"
+        ],
+        "stations": [
+          "JT/shengquansi"
+        ]
+      }
+    ],
+    "BT": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "BT-tongliangxi-to-bishan",
+          "BT-bishan-to-tongliangxi"
+        ],
+        "stations": [
+          "BT/tongliangxi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "BT-tongliangxi-to-bishan",
+          "BT-bishan-to-tongliangxi"
+        ],
+        "stations": [
+          "BT/tongliang-longcheng-paradise-walk"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "BT-tongliangxi-to-bishan",
+          "BT-bishan-to-tongliangxi"
+        ],
+        "stations": [
+          "BT/sci-tech-innovation-center"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "BT-tongliangxi-to-bishan",
+          "BT-bishan-to-tongliangxi"
+        ],
+        "stations": [
+          "BT/qinglong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "BT-tongliangxi-to-bishan",
+          "BT-bishan-to-tongliangxi"
+        ],
+        "stations": [
+          "BT/dalu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧，按地图上这股道旁边的站台量",
+        "routes": [
+          "BT-tongliangxi-to-bishan",
+          "BT-bishan-to-tongliangxi"
+        ],
+        "stations": [
+          "BT/hebian"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "BT-tongliangxi-to-bishan",
+          "BT-bishan-to-tongliangxi"
+        ],
+        "stations": [
+          "BT/bicheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-BT-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "BT-tongliangxi-to-bishan",
+          "BT-bishan-to-tongliangxi"
+        ],
+        "stations": [
+          "BT/bishan"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

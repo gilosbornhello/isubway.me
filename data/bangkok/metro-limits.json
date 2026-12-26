@@ -1,0 +1,72 @@
+{
+  "schema": "itrain.city-limits/1",
+  "version": "0.1.0",
+  "note": "分段限速，由 tools/city-build.ts 从 network.json 的轨道走向按弯道半径推出，全部是推定，不是这条线的真实限速。算法和上海同一套，见 data/shanghai/metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，null 是没有弯道限制，取代表列车的车速上限。没有查到这条线的设计最小半径，所以没有兜底，地图折线粗的地方可能偏低。超高和系数借新加坡陆路交通管理局 2010 年的设计标准，取绝对上限。曼谷各线实际设了多少没有查到。单轨和胶轮线不适用，那几条先只能看。",
+  "sources": {
+    "lta-cdc": {
+      "title": "Civil Design Criteria for Road and Rail Transit Systems E/GD/09/106/A1",
+      "publisher": "Land Transport Authority（新加坡）",
+      "url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/civil_standards/pdf/DC_EGD09106A1_Overall.pdf",
+      "date": "2010-02",
+      "accessed": "2026-12-25",
+      "scope": "新加坡的线路设计标准，借来推曼谷的弯道",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public"
+    },
+    "network": {
+      "title": "本城线网包：轨道走向",
+      "publisher": "OpenStreetMap contributors, ODbL 1.0",
+      "url": "data/bangkok/network.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "地图折线，半径只能估计",
+      "licence": "ODbL 1.0",
+      "level": "public"
+    },
+    "fleets": {
+      "title": "本城车辆配置：代表列车的车速上限",
+      "publisher": "isubway.me",
+      "url": "data/bangkok/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "全线最高速度，不是区间限速",
+      "licence": "本项目整理的事实",
+      "level": "inferred"
+    }
+  },
+  "method": {
+    "stepM": 10,
+    "windowM": 120,
+    "cantMm": 150,
+    "cantDeficiencyMm": 110,
+    "cantFactor": 11.82,
+    "roundKmh": 5,
+    "minLowM": 200,
+    "minHighM": 300,
+    "level": "inferred",
+    "source": "lta-cdc"
+  },
+  "network": "ad18cb0d9ad9c15de26f501417e2b17004f793b1e4429857e55871912cbe8e6a",
+  "routes": {
+  "suk-khu-khot-to-kheha": {"topKmh":80,"lengthM":51080.7,"rows":[[2260,80,null],[2470,70,240],[22430,80,null],[22940,45,111],[24850,80,null],[25080,50,114],[46480,80,null],[46690,60,184],[47610,80,null],[47810,75,279],[48330,80,null],[48530,75,278],[51080.7,80,null]]},
+  "suk-kheha-to-khu-khot": {"topKmh":80,"lengthM":52280.7,"rows":[[3750,80,null],[3950,75,280],[4460,80,null],[4660,75,282],[5540,80,null],[5740,60,187],[27170,80,null],[27390,50,114],[29280,80,null],[29780,45,109],[49790,80,null],[50000,70,242],[52280.7,80,null]]},
+  "sil-national-stadium-to-bang-wa": {"topKmh":80,"lengthM":13087.25,"rows":[[1090,80,null],[1320,45,100],[2880,80,null],[3090,70,233],[3790,80,null],[4550,45,99],[5810,80,null],[6010,75,270],[13087.25,80,null]]},
+  "sil-bang-wa-to-national-stadium": {"topKmh":80,"lengthM":13074.25,"rows":[[8500,80,null],[9270,45,99],[9980,80,null],[10190,70,228],[11720,80,null],[11950,45,99],[13074.25,80,null]]},
+  "gold-krung-thon-buri-to-khlong-san": {"topKmh":80,"lengthM":1695.62,"rows":[[290,55,143],[550,50,125],[750,40,79],[1500,80,null],[1695.62,50,128]]},
+  "gold-khlong-san-to-krung-thon-buri": {"topKmh":80,"lengthM":1707.86,"rows":[[200,50,125],[920,80,null],[1510,40,80],[1707.86,80,null]]},
+  "blue-tha-phra-to-lak-song": {"topKmh":80,"lengthM":46868.82,"rows":[[10070,80,null],[10280,70,235],[13810,80,null],[14130,70,234],[14340,55,143],[14830,75,267],[16480,80,null],[16800,60,170],[18560,80,null],[18760,70,246],[28210,80,null],[28520,55,144],[34930,80,null],[35130,75,282],[35930,80,null],[36170,50,120],[46868.82,80,null]]},
+  "blue-lak-song-to-tha-phra": {"topKmh":80,"lengthM":46818.7,"rows":[[10680,80,null],[10930,50,120],[11750,80,null],[11960,75,276],[18350,80,null],[18610,50,131],[28070,80,null],[28280,65,214],[30000,80,null],[30310,55,151],[31980,80,null],[32450,70,245],[32660,60,166],[32960,70,233],[36520,80,null],[36730,70,223],[46818.7,80,null]]},
+  "purple-khlong-bang-phai-to-tao-poon": {"topKmh":80,"lengthM":21188.24,"rows":[[15880,80,null],[16090,75,291],[21188.24,80,null]]},
+  "purple-tao-poon-to-khlong-bang-phai": {"topKmh":80,"lengthM":21184.58,"rows":[[6640,80,null],[6850,75,291],[21184.58,80,null]]},
+  "yellow-lat-phrao-to-samrong": {"topKmh":80,"lengthM":28638.64,"rows":[[240,50,132],[8830,80,null],[9040,55,152],[24720,80,null],[24960,55,140],[28638.64,80,null]]},
+  "yellow-samrong-to-lat-phrao": {"topKmh":80,"lengthM":28638.33,"rows":[[3660,80,null],[3900,55,140],[19560,80,null],[19770,55,152],[28340,80,null],[28638.33,50,132]]},
+  "pink-nonthaburi-civic-center-to-min-buri": {"topKmh":80,"lengthM":33930.72,"rows":[[240,80,null],[500,40,83],[5610,80,null],[5920,60,188],[6120,50,132],[9900,80,null],[10610,45,103],[16550,80,null],[16990,75,279],[33240,80,null],[33440,65,204],[33930.72,80,null]]},
+  "pink-min-buri-to-nonthaburi-civic-center": {"topKmh":80,"lengthM":33913.12,"rows":[[470,80,null],[670,65,204],[17170,80,null],[17380,75,269],[23260,80,null],[23540,60,185],[23960,45,103],[27750,80,null],[27960,50,132],[28240,60,188],[33380,80,null],[33640,40,83],[33913.12,80,null]]},
+  "mtt-muang-thong-thani-to-lake-muang-thong-thani": {"topKmh":80,"lengthM":2661.95,"rows":[[360,80,null],[650,45,98],[2661.95,80,null]]},
+  "mtt-lake-muang-thong-thani-to-muang-thong-thani": {"topKmh":80,"lengthM":2661.95,"rows":[[1920,80,null],[2270,45,98],[2661.95,80,null]]},
+  "suk-mo-chit-to-samrong": {"topKmh":80,"lengthM":23400.39,"rows":[[4490,80,null],[5000,45,111],[6920,80,null],[7140,50,115],[23400.39,80,null]]},
+  "suk-samrong-to-mo-chit": {"topKmh":80,"lengthM":23391.77,"rows":[[16240,80,null],[16480,45,113],[18370,80,null],[18870,45,109],[23391.77,80,null]]},
+  "blue-bang-pho-to-lak-song": {"topKmh":80,"lengthM":35865.24,"rows":[[2800,80,null],[3130,70,235],[3340,55,145],[3820,75,265],[5500,80,null],[5800,60,171],[7560,80,null],[7760,70,243],[17210,80,null],[17510,55,142],[23930,80,null],[24130,75,280],[24920,80,null],[25170,50,120],[35865.24,80,null]]},
+  "blue-lak-song-to-bang-pho": {"topKmh":80,"lengthM":35958.84,"rows":[[10680,80,null],[10930,50,120],[11750,80,null],[11960,75,276],[18350,80,null],[18610,50,131],[28070,80,null],[28280,65,214],[30000,80,null],[30310,55,151],[31980,80,null],[32450,70,245],[32660,60,166],[32960,70,233],[35958.84,80,null]]}
+  }
+}

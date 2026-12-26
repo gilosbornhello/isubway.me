@@ -27,7 +27,7 @@ export function createExteriorHalls(path: ExteriorPath, material: Material, kind
   for (const { surface } of slots) surface.mesh.visible = false
   function fill(slot: Slot, hall: Hall): void {
     const { style } = hall.design, { colour, mateColour } = hall.look, paint = (kind: number) => paintOf(style, kind, colour, mateColour), base = path.frame.at(hall.stopM)
-    slot.surface.refill(base, boundsOf(path.frame, hall, base, 45), (pen) => drawHall(createKit(pen, path.frame), hall, { own: paint(kinds.room), wall: paint(kinds.wall), open: paint(kinds.plain) }))
+    slot.surface.refill(base, boundsOf(path.frame, hall, base, 45), (pen) => drawHall(createKit(pen, path.frame), hall, { own: paint(kinds.room), wall: paint(kinds.wall), open: paint(kinds.plain) }, hall.mate ? createKit(pen, hall.mate.frame) : undefined))
     slot.hall = hall
     slot.base = base
   }

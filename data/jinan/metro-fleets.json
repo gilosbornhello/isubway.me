@@ -1,0 +1,569 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，都是中车青岛四方造的。1 号线是 4 节 B 型车，2、3 号线是 6 节 B 型车，4、6、8 号线是 6 节 A 型车。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "gb-7928": {
+      "title": "GB/T 7928-2003《地铁车辆通用技术条件》第 6.12、6.13 条",
+      "publisher": "国家标准，转载页",
+      "url": "https://m.book118.com/html/2019/0829/8041105016002045.shtm",
+      "date": "2003-12-05",
+      "accessed": "2026-12-25",
+      "scope": "没有特殊要求时的下限：0 到 40 km/h 平均加速度 0.83，常用制动 1.0，紧急制动 1.2。只见转载，不是某一条线的车",
+      "licence": "标准文本，没有写开放许可，只引用数值",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "jn-4car": {
+      "title": "“山绣齐青”的济南地铁4号线有哪些特点？开通运营首日记者为您揭秘",
+      "publisher": "新黄河（全国党媒信息公共平台）",
+      "url": "https://www.hubpd.com/hubpd/rss/cmmobile/index.html?contentId=6629298651493910118",
+      "date": "2025-12-27",
+      "accessed": "2026-12-25",
+      "scope": "4 号线车：6 节 A 型车，宽约 3 米，全长约 140 米，最高 80 km/h，GoA4 全自动运行",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "jn-6car": {
+      "title": "济南地铁6号线西段亮点抢先看！",
+      "publisher": "济南发布（澎湃号），济南市政府新闻办",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34741446",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "6 号线车：6 节 A 型车，长约 140 米，车体宽 3 米，最高 80 km/h，最高等级的全自动运行",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "jn-8car": {
+      "title": "济南地铁4号线、8号线最新进展：开始热滑",
+      "publisher": "中国新闻网山东频道（综合齐鲁壹点、山东商报）",
+      "url": "http://www.sd.chinanews.com.cn/2/2025/0328/93934.html",
+      "date": "2025-03-28",
+      "accessed": "2026-12-25",
+      "scope": "8 号线车：6 节 A2 型全自动运行列车，设计最高 100 km/h，全长约 140 米，宽约 3 米",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "jn-cars": {
+      "title": "济南地铁乘车数据发布，3号线通勤特征明显，彭家庄站客流量最多",
+      "publisher": "舜网（齐鲁壹点）",
+      "url": "http://news.e23.cn/jnnews/2023-02-27/2023022700029.html",
+      "date": "2023-02-27",
+      "accessed": "2026-12-25",
+      "scope": "济南轨道交通集团发布：1 号线车长 81.1 m，2、3 号线车长 120.30 m，车体都宽 2800 mm，最高都是 100 km/h",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-1": {
+      "title": "济南轨道交通1号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96227386",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2": {
+      "title": "济南轨道交通2号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96227461",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3": {
+      "title": "济南轨道交通3号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96227739",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "B": {},
+    "A": {}
+  },
+  "fleets": {
+    "1-4b": {
+      "line": "1",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 81.1,
+        "level": "public",
+        "source": "jn-cars",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "jn-cars",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按 B 型车的通用尺寸"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "2-6b": {
+      "line": "2",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 120.3,
+        "level": "public",
+        "source": "jn-cars",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "jn-cars",
+        "hand": "second",
+        "note": "条目写鼓形车体，最宽处 2.89 米"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按 B 型车的通用尺寸"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      }
+    },
+    "3-6b": {
+      "line": "3",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 120.3,
+        "level": "public",
+        "source": "jn-cars",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "jn-cars",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按 B 型车的通用尺寸"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    },
+    "4-6a": {
+      "line": "4",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "jn-4car",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "jn-4car",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "public",
+        "source": "jn-4car",
+        "hand": "second",
+        "note": "报道写约 140 米"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "jn-4car",
+        "hand": "second",
+        "note": "报道写约 3 米"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按 A 型车的通用尺寸"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。A 型车通用 5 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "jn-4car",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "jn-4car",
+        "hand": "second"
+      }
+    },
+    "6-6a": {
+      "line": "6",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "jn-6car",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "jn-6car",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "public",
+        "source": "jn-6car",
+        "hand": "second",
+        "note": "报道写约 140 米"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "jn-6car",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按 A 型车的通用尺寸"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。A 型车通用 5 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "jn-6car",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "jn-6car",
+        "hand": "second"
+      }
+    },
+    "8-6a": {
+      "line": "8",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "jn-8car",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "jn-8car",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "public",
+        "source": "jn-8car",
+        "hand": "second",
+        "note": "报道写约 140 米"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "jn-8car",
+        "hand": "second",
+        "note": "报道写约 3 米"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按 A 型车的通用尺寸"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。A 型车通用 5 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "jn-8car",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "jn-8car",
+        "hand": "second",
+        "note": "报道写全自动运行，没有写几级；总条目写除 1、3 号线外都是 GoA4"
+      }
+    }
+  },
+  "routes": {
+    "1-gongyanyuan-to-fangte": "1-4b",
+    "1-fangte-to-gongyanyuan": "1-4b",
+    "2-wangfuzhuang-to-pengjiazhuang": "2-6b",
+    "2-pengjiazhuang-to-wangfuzhuang": "2-6b",
+    "3-longdong-to-yaoqiang-airport-south": "3-6b",
+    "3-yaoqiang-airport-south-to-longdong": "3-6b",
+    "3-longdong-to-tantou": "3-6b",
+    "3-tantou-to-longdong": "3-6b",
+    "4-pengjiazhuang-to-shandong-first-medical-university": "4-6a",
+    "4-shandong-first-medical-university-to-pengjiazhuang": "4-6a",
+    "6-liangwang-to-shandong-university": "6-6a",
+    "6-shandong-university-to-liangwang": "6-6a",
+    "8-xingcun-lijiaoqiao-east-to-qingyuan-dajie": "8-6a",
+    "8-qingyuan-dajie-to-xingcun-lijiaoqiao-east": "8-6a"
+  },
+  "services": {}
+}

@@ -1,19 +1,23 @@
 import type { MetroSnapshot } from '../core/metro.ts'
+import { isShanghai, partialOf, viewOnlyOf } from '../line/city-facts.ts'
+import { linesFor } from '../line/joined-lines.ts'
 import { doorOf, type DoorFact } from '../line/metro-doors.ts'
 import { endsOf, lineNote, planTrip, startsOf, type TripPlan } from '../line/metro-drive.ts'
 import { fleetOf, rulesOf, serviceOf, servicesOf, terminiOf, type Fleet, type Service, type ServiceId } from '../line/metro-fleet.ts'
+import { levelName, routeNoteOf } from '../line/metro-cabs.ts'
 import type { RouteGeometry } from '../line/shanghai-route.ts'
 import type { MetroLine, ShanghaiNetwork, Structure } from '../line/shanghai-schema.ts'
 import type { StyleFact } from '../line/station-styles.ts'
 import { createCaption, createKeys, createOverlay, type DeskAction, type DeskBox, type HudAction } from './hud.ts'
 import { createDoorCard, doorLine, doorMark, openDoorBasis, type DoorTrip } from './metro-doors.ts'
-import { createFleetCard, createServicePicker, openFleetBasis } from './metro-fleet.ts'
+import { createFleetCard, createServicePicker, openFleetBasis, trainName } from './metro-fleet.ts'
 import { deskOf, guideOf, passAhead, type DoorPlan, type Tone } from './metro-guide.ts'
 import type { KeyWords } from './key-words.ts'
-import { powerNote } from './power-note.ts'
+import { powerSentence } from './power-note.ts'
 import { createPart, openPart } from './part.ts'
-import { chooseDisplay, chooseSound, stationLink, type DisplayChoice, type PictureTrouble, type Quality, type SoundActions, type SoundChoice } from './pause.ts'
+import { chooseDisplay, chooseSound, stationLink, tuning, type DisplayChoice, type PictureTrouble, type Quality, type SoundActions, type SoundChoice } from './pause.ts'
 import { button, el, openDialog } from './start.ts'
+import { autoText } from './text.metro-auto.zh.ts'
 import { settingsText } from './text.settings.zh.ts'
 import { text } from './text.zh.ts'
 import { sightNamesButton } from './sight-names.ts'
@@ -41,6 +45,8 @@ export interface MetroActions extends ZoomActions {
   readonly onRelease: (action: HudAction) => void
   readonly onLook: (look: 'front' | 'train' | 'area' | 'whole') => void
   readonly onReset: () => void
+  /** 点了角上的「资料来源」 */
+  readonly onSources: () => void
 }
 export interface MetroOptions {
   readonly network: Pick<ShanghaiNetwork, 'lines' | 'routes' | 'stations'>
@@ -99,10 +105,10 @@ export function openMetro(root: HTMLElement, { network, colourOf, factOf, credit
   let closeBasis: (() => void) | null = null, driving: Fleet | null = null, keyed: KeyWords | null = null, keyNames: Partial<Record<HudAction, string>> = words.keys
   const showBasis = (lineName: string, route: string): void => { closeBasis?.(); closeBasis = openFleetBasis(root, lineName, fleetOf(route), servicesOf(route)) }
   const showDoors = (lineName: string, trip: DoorTrip): void => { closeBasis?.(); closeBasis = openDoorBasis(root, lineName, trip, nameOf) }
-  const showStations = (lineName: string, { stations }: DoorTrip): void => { closeBasis?.(); closeBasis = openPart(root, basisPart, ({ openStationBasis }) => openStationBasis(root, lineName, stations, factOf, nameOf), { onBack: () => { closeBasis?.(); closeBasis = null } }) }
+  const showStations = (lineName: string, trip: DoorTrip): void => { closeBasis?.(); closeBasis = openPart(root, basisPart, ({ openStationBasis }) => openStationBasis(root, lineName, trip, factOf, nameOf), { onBack: () => { closeBasis?.(); closeBasis = null } }) }
   const chooser = createChooser(network, colourOf, nameOf, actions, showBasis, showDoors, showStations), keys = createKeys(codes, actions), overlay = createOverlay(keys.of), top = createTop(network.lines, nameOf)
   for (const action of DESK_ACTIONS) keys.name(action, words.keys[action])
-  const slider = createZoomSlider(actions), labels = createLabelLayer(), credit = createCredit()
+  const slider = createZoomSlider(actions), labels = createLabelLayer(), credit = createCredit(actions.onSources)
   credit.set(credited)
 
   // ---- 车外才有的 ----
@@ -249,7 +255,8 @@ function createChooser(network: MetroOptions['network'], colourOf: MetroOptions[
     write(hint, words.picking[picking])
     // 半路折返的开法，折返点外面的站不列，免得写成「通过」
     const all = route.info.stops.map(({ station }) => station), [first, last] = terminiOf(route.info, service?.id), rows = (only ? all.slice(all.indexOf(first), all.indexOf(last) + 1) : all).map((station) => {
-      const row = button(nameOf(station), 'atlas-stop', () => (picking === 'from' ? actions.onFrom(station) : actions.onTo(station)))
+      const row = button(nameOf(station), 'atlas-stop', () => (picking === 'from' ? actions.onFrom(station) : actions.onTo(station))), kana = network.stations.find(({ id }) => id === station)?.name.kana
+      if (kana) row.append(el('span', 'metro-pass-mark', kana))
       row.disabled = !(picking === 'from' ? starts.has(station) : reachable.includes(station))
       row.classList.toggle('is-outside-trip', !chosen.has(station))
       const mark = station === from ? words.from : station === to ? words.to : null
@@ -280,17 +287,24 @@ function createChooser(network: MetroOptions['network'], colourOf: MetroOptions[
       services.show(servicesOf(route.id), service?.id)
       if (shown?.route.id !== route.id) picking = 'from'
       shown = choice
-      for (const [id, chip] of chips) chip.setAttribute('aria-pressed', String(id === line))
-      write(title, lineNameOf(line))
-      write(lineSays, note ?? '')
-      write(powerSays, powerNote(line) ?? '')
-      routes.replaceChildren(...network.routes.filter((own) => own.line === line).map((own) => {
+      const joined = linesFor(network, route.info)
+      for (const [id, chip] of chips) chip.setAttribute('aria-pressed', String(joined.includes(id)))
+      write(title, joined.map(lineNameOf).join('、'))
+      // 坡度、限速、司机台哪些是推定，别的城没有逐线查过，统一说在这里
+      const reason = viewOnlyOf(line)
+      write(lineSays, [note ?? '', isShanghai() ? '' : words.cityBasis].filter(Boolean).join(' '))
+      begin.disabled = reason !== null
+      write(powerSays, powerSentence(line))
+      routes.replaceChildren(...network.routes.filter((own) => own.line === line).flatMap((own) => {
         const [first, last] = terminiOf(own, serviceOf(own.id, service?.id)?.id), pick = button(text.atlas.routeName(own.loop, nameOf(first), nameOf(last)), 'atlas-route', () => actions.onRoute(own.id))
         pick.setAttribute('aria-pressed', String(own.id === route.id))
-        return pick
+        const said = routeNoteOf(own.id)
+        return said ? [pick, el('p', 'atlas-route-note', autoText.tagged(said.value, levelName(said.level)))] : [pick]
       }))
       showStops(choice)
-      write(summary, words.summary(plan.stations.length - 1, ((plan.stopsM.at(-1) ?? 0) - (plan.stopsM[0] ?? 0)) / 1000))
+      // 开不了的原因、只收了一段的说明，就写在按钮上面，不用往下翻
+      const partial = partialOf(joined)
+      write(summary, (partial === null ? '' : `${partial}。`) + (reason === null ? words.summary(plan.stations.length - 1, ((plan.stopsM.at(-1) ?? 0) - (plan.stopsM[0] ?? 0)) / 1000) : words.viewOnly(reason)))
       assist.checked = isAssisted
       side.checked = choosesSide
     },
@@ -330,7 +344,7 @@ function createTop(lines: readonly MetroLine[], nameOf: (id: string) => string) 
       plan = next
       doors = plan.stations.map((stop) => doorOf(id, stop, service?.id))
       chooses = choosesSide
-      write(train, service ? `${service.name} · ${fleet.name}` : fleet.name)
+      write(train, service ? `${service.name} · ${trainName(fleet)}` : trainName(fleet))
       manual.hidden = !fleet.isDriverless
       passing.hidden = plan.passes.length === 0
       write(chip, lines.find(({ id }) => id === info.line)?.name.zh ?? info.line)
@@ -363,7 +377,7 @@ function createTop(lines: readonly MetroLine[], nameOf: (id: string) => string) 
 
 // ---- 暂停和到终点 ----
 
-export interface LeaveMetro { readonly onTrip: () => void; readonly onChoose: () => void; readonly onExit: () => void }
+export interface LeaveMetro { readonly onTrip: () => void; readonly onChoose: () => void; readonly onExit: () => void; /** 从练习和值守进来的，只回那一页，不写选线和首页 */ readonly isTask?: boolean }
 export interface MetroPauseData { readonly where: string; readonly isInterrupted: boolean; readonly canSection: boolean; readonly display: DisplayChoice; readonly sound: SoundChoice | null; readonly trouble: PictureTrouble | null; /** 代替「刚才离开了页面」 */ readonly why?: string | null; /** 最下面那句，不给就说不计成绩 */ readonly note?: string | undefined }
 export interface MetroPauseActions extends LeaveMetro, SoundActions {
   readonly onResume: () => void
@@ -387,8 +401,8 @@ export function openMetroPause(root: HTMLElement, { where, isInterrupted, canSec
   main.disabled = trouble === 'lost'
   return openDialog(root, 'pause', of.title, [
     el('p', 'pause-where', where), ...stationLink(actions.onStationCard), ...(trouble ? [troubleLine(trouble)] : []), ...(isInterrupted ? [el('p', 'pause-why', why ?? of.interrupted)] : []),
-    el('div', 'pause-actions', main, second(of.section, actions.onSection, canSection && !isDark), second(of.trip, actions.onTrip, !isDark), second(of.choose, actions.onChoose, !isDark), second(of.exit, actions.onExit), ...(actions.onSettings ? [second(settingsText.open, actions.onSettings)] : [])),
-    ...(isDark ? [] : [...(sound ? [chooseSound(sound, actions)] : []), chooseDisplay(display, actions)]),
+    el('div', 'pause-actions', main, second(of.section, actions.onSection, canSection && !isDark), second(of.trip, actions.onTrip, !isDark), ...(actions.isTask ? [second(words.end.back, actions.onExit)] : [second(of.choose, actions.onChoose, !isDark), second(of.exit, actions.onExit)]), ...(actions.onSettings ? [second(settingsText.open, actions.onSettings)] : [])),
+    ...(isDark ? [] : tuning(sound ? chooseSound(sound, actions) : null, chooseDisplay(display, actions))),
     el('p', 'pause-note', note ?? of.note),
   ])
 }
@@ -404,16 +418,20 @@ export interface EndFacts {
   /** 最下面那句，不给就说不计成绩 */
   readonly note?: string | undefined
   readonly station: string
+  /** 回看没打开时说为什么 */
+  readonly problem?: string
   readonly isLap: boolean
   readonly stops: number
   readonly km: number
   readonly time: string
   readonly skipped: readonly string[]
+  /** 排在最前面的一两个按钮：折返、回看。不给就照旧 */
+  readonly lead?: readonly { readonly label: string; readonly isMain: boolean; readonly onClick: () => void }[]
   readonly transfers: readonly { readonly line: string; readonly label: string; readonly name: string; readonly colour: string }[]
 }
 /** onOnward 只在前面还有路时给 */
-export function openMetroEnd(root: HTMLElement, { station, isLap, stops, km, time, skipped, transfers, review, note }: EndFacts, actions: LeaveMetro & { readonly onOnward: (() => void) | null; readonly onReverse: () => void; readonly onLine: (line: string) => void; readonly onStationCard?: () => void }): () => void {
-  const of = words.end, { onOnward } = actions
+export function openMetroEnd(root: HTMLElement, { station, isLap, stops, km, time, skipped, transfers, review, note, problem, lead = [] }: EndFacts, actions: LeaveMetro & { readonly onOnward: (() => void) | null; readonly onReverse: (() => void) | null; readonly onLine: (line: string) => void; readonly onStationCard?: () => void }): () => void {
+  const of = words.end, { onOnward, onReverse } = actions, hasMain = lead.some(({ isMain }) => isMain), kind = (isMain: boolean): string => (isMain && !hasMain ? 'menu-primary' : 'menu-secondary')
   const chips = transfers.map(({ line, label, name, colour }) => {
     const chip = button(label, 'atlas-chip is-small', () => actions.onLine(line))
     chip.style.setProperty('--line', colour)
@@ -422,10 +440,12 @@ export function openMetroEnd(root: HTMLElement, { station, isLap, stops, km, tim
   })
   return openDialog(root, 'pause metro-over', isLap ? of.lap(station) : of.title(station), [
     el('p', '', of.done(stops, km, time)), ...stationLink(actions.onStationCard), ...(skipped.length ? [el('p', 'pause-why', of.skipped(skipped.join('、')))] : []),
+    ...(problem ? [el('p', 'pause-why', problem)] : []),
     ...(review ? [review] : []),
     ...(chips.length ? [el('p', 'atlas-transfers', of.transfer, ...chips)] : []),
-    el('div', 'pause-actions', ...(onOnward ? [button(of.onward, 'menu-primary', onOnward)] : []), button(of.reverse, onOnward ? 'menu-secondary' : 'menu-primary', actions.onReverse),
-      button(of.again, 'menu-secondary', actions.onTrip), button(of.choose, 'menu-secondary', actions.onChoose), button(words.paused.exit, 'menu-secondary', actions.onExit)),
+    el('div', 'pause-actions', ...lead.map(({ label, isMain, onClick }) => button(label, isMain ? 'menu-primary' : 'menu-secondary', onClick)),
+      ...(onOnward ? [button(of.onward, kind(true), onOnward)] : []), ...(onReverse ? [button(of.reverse, kind(!onOnward), onReverse)] : []),
+      ...(actions.isTask ? [button(of.again, 'menu-primary', actions.onTrip), button(of.back, 'menu-secondary', actions.onExit)] : [button(of.again, 'menu-secondary', actions.onTrip), button(of.choose, 'menu-secondary', actions.onChoose), button(words.paused.exit, 'menu-secondary', actions.onExit)])),
     el('p', 'pause-note', note ?? words.paused.note),
   ])
 }

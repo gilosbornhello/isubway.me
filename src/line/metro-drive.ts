@@ -1,5 +1,6 @@
 import type { MetroRules } from '../core/metro.ts'
 import config from '../../data/shanghai/metro-drive.json'
+import { cityHas, isFormat, perCity } from './city-facts.ts'
 import type { RouteGeometry, ShanghaiRoutes } from './shanghai-route.ts'
 
 // 全网驾驶：把交路变成一趟车要停的站，把游戏配置变成仿真用的数。
@@ -16,7 +17,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> => typeof va
 
 /** 逐项检查配置，返回问题。没有问题是空表 */
 export function configProblems(raw: unknown): string[] {
-  if (!isRecord(raw) || raw.schema !== 'itrain.shanghai-drive/1') return ['格式不对']
+  if (!isRecord(raw) || !isFormat(raw.schema, 'drive')) return ['格式不对']
   const { version, sources, params, lineNotes } = raw, problems: string[] = []
   if (typeof version !== 'string' || !/^\d+\.\d+\.\d+$/.test(version)) problems.push('没有版本号')
   if (!isRecord(sources) || !isRecord(params) || !isRecord(lineNotes)) return [...problems, '缺少 sources、params 或 lineNotes']
@@ -41,12 +42,15 @@ function rulesFrom({ params: p }: typeof config): MetroRules {
     assistMs2: p.assistMs2.value, adviseMs2: p.adviseMs2.value, endMarginM: p.endMarginM.value,
   }
 }
+// 停准、开关门这些是游戏规则，各城共用一份；按城市分的只有每条线的说明
 export const METRO_RULES: MetroRules = rulesFrom(config)
 export const TOP_SPEED_KMH = config.params.topSpeedKmh.value
 
+const lineNotes = perCity('metro-drive', config, (raw) => (raw as { readonly lineNotes: Readonly<Record<string, { readonly value: string }>> }).lineNotes)
 /** 这条线要另外说明的话。没有为 null */
 export function lineNote(line: string): string | null {
-  const notes: Readonly<Record<string, { readonly value: string }>> = config.lineNotes
+  if (!cityHas('metro-drive')) return null
+  const notes = lineNotes()
   return Object.hasOwn(notes, line) ? notes[line]?.value ?? null : null
 }
 
@@ -57,6 +61,8 @@ export interface TripPlan {
   readonly stopsM: readonly number[]
   /** 起讫之间开过去不停的站，由近到远。站站停时是空的 */
   readonly passes: readonly { readonly station: string; readonly m: number }[]
+  /** 里程照大站车、直达车自己的中线算。取限速时要用同一条 */
+  readonly isThrough?: true
 }
 
 type Stops = Pick<RouteGeometry, 'info' | 'loop'>
@@ -82,10 +88,12 @@ export function planTrip(route: RouteGeometry, from?: string, to?: string, only?
   if (start === undefined) throw new Error(`${route.id} 没有站`)
   const ends = endsOf(route, start, only), last = to === undefined ? ends.length - 1 : ends.indexOf(to)
   if (last < 0) throw new Error(`${route.id} 从 ${start} 开不到 ${to ?? '下一站'}`)
-  const stations = [start, ...ends.slice(0, last + 1)], startM = route.stop(start).m
-  const stopsM = stations.map((station, i) => { const { m } = route.stop(station); return i > 0 && m <= startM ? m + route.lengthM : m }), endM = stopsM.at(-1) ?? startM
+  // 按第几站取里程，不按站名找：同一站走两次的线（大江户线的都厅前）两次里程不同
+  const called = route.info.stops.filter(({ station }) => !only || only.includes(station)), at = called.findIndex(({ station }) => station === start)
+  const run = [...called.slice(at), ...(route.loop ? called.slice(0, at + 1).map(({ station, m }) => ({ station, m: m + route.lengthM })) : [])].slice(0, last + 2)
+  const stations = run.map(({ station }) => station), stopsM = run.map(({ m }) => m), startM = stopsM[0] ?? 0, endM = stopsM.at(-1) ?? startM
   const passes = only ? route.info.stops.filter(({ station, m }) => !only.includes(station) && m > startM && m < endM).map(({ station, m }) => ({ station, m })) : []
-  return { stations, stopsM, passes }
+  return { stations, stopsM, passes, ...(route.isThrough && { isThrough: true }) }
 }
 
 /** 掉头：换到反方向的交路，仍在这一站。反方向从这里开不了时，退到能开的最近一站。only 是反方向要停的站 */

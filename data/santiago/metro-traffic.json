@@ -1,0 +1,28 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "平日的行车间隔，秒，由官方班次文件数出来，用周一到周四那一份（一月是暑假）。hours 是早高峰起止、晚高峰起止。2、4、5 号线高峰有一部分车隔站停，数的是经过这个站间的车，不是每站都停的车。",
+  "sources": {
+    "dtpm-gtfs": {
+      "title": "GTFS vigente（V173.20261226）",
+      "publisher": "Directorio de Transporte Público Metropolitano（智利交通部）",
+      "url": "https://www.dtpm.cl/descargas/gtfs/GTFS_20261226.zip",
+      "date": "2026-12-26 起，到 2027-01-31",
+      "accessed": "2026-12-25",
+      "scope": "七条线工作日的计划时刻，按周一到周四那一份数",
+      "licence": "官方公开下载，页面没有写许可。只留算出来的间隔，原件不进仓库",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "unknown": {},
+  "lines": {
+    "l1": {"hours": [7, 9, 18, 20], "level": "derived", "kind": "average", "source": "dtpm-gtfs", "date": "2026-12-26 起", "trains": [{"from": "san-pablo", "to": "los-dominicos", "first": "05:34", "last": "22:59"}, {"from": "los-dominicos", "to": "san-pablo", "first": "05:29", "last": "22:59"}], "zones": [{"between": ["san-pablo", "neptuno"], "am": [175, 170], "flat": [185, 175], "pm": [240, 230], "other": [300, 230]}, {"between": ["neptuno", "pajaritos"], "am": 175, "flat": [185, 175], "pm": [240, 185], "other": [300, 220]}, {"between": ["pajaritos", "manquehue"], "am": 105, "flat": 135, "pm": [115, 105], "other": [225, 195]}, {"between": ["manquehue", "los-dominicos"], "am": 150, "flat": 155, "pm": [215, 220], "other": [215, 210]}], "note": "占位"},
+    "l2": {"hours": [7, 9, 18, 20], "level": "derived", "kind": "average", "source": "dtpm-gtfs", "date": "2026-12-26 起", "trains": [{"from": "vespucio-norte", "to": "hospital-el-pino", "first": "05:23", "last": "22:58"}, {"from": "hospital-el-pino", "to": "vespucio-norte", "first": "05:23", "last": "22:58"}], "zones": [{"between": ["vespucio-norte", "hospital-el-pino"], "am": 155, "flat": 215, "pm": 170, "other": 250}], "note": "占位"},
+    "l3": {"hours": [7, 9, 18, 20], "level": "derived", "kind": "average", "source": "dtpm-gtfs", "date": "2026-12-26 起", "trains": [{"from": "plaza-quilicura", "to": "fernando-castillo-velasco", "first": "05:32", "last": "23:00"}, {"from": "fernando-castillo-velasco", "to": "plaza-quilicura", "first": "06:03", "last": "23:05"}], "zones": [{"between": ["plaza-quilicura", "plaza-ega-a"], "am": [240, 245], "flat": [285, 280], "pm": 255, "other": [320, 310]}, {"between": ["plaza-ega-a", "fernando-castillo-velasco"], "am": 480, "flat": 565, "pm": 515, "other": [525, 635]}], "note": "占位"},
+    "l4": {"hours": [7, 9, 18, 20], "level": "derived", "kind": "average", "source": "dtpm-gtfs", "date": "2026-12-26 起", "trains": [{"from": "tobalaba", "to": "plaza-de-puente-alto", "first": "05:30", "last": "22:59"}, {"from": "plaza-de-puente-alto", "to": "tobalaba", "first": "05:30", "last": "22:58"}], "zones": [{"between": ["tobalaba", "plaza-de-puente-alto"], "am": [170, 165], "flat": 280, "pm": [170, 165], "other": [255, 260]}], "note": "占位"},
+    "l4a": {"hours": [7, 9, 18, 20], "level": "derived", "kind": "average", "source": "dtpm-gtfs", "date": "2026-12-26 起", "trains": [{"from": "vicu-a-mackenna", "to": "la-cisterna", "first": "05:51", "last": "22:58"}, {"from": "la-cisterna", "to": "vicu-a-mackenna", "first": "05:50", "last": "22:58"}], "zones": [{"between": ["vicu-a-mackenna", "la-cisterna"], "am": 325, "flat": 325, "pm": 325, "other": [330, 335]}], "note": "占位"},
+    "l5": {"hours": [7, 9, 18, 20], "level": "derived", "kind": "average", "source": "dtpm-gtfs", "date": "2026-12-26 起", "trains": [{"from": "plaza-de-maip", "to": "vicente-vald-s", "first": "05:14", "last": "22:58"}, {"from": "vicente-vald-s", "to": "plaza-de-maip", "first": "05:11", "last": "22:58"}], "zones": [{"between": ["plaza-de-maip", "vicente-vald-s"], "am": 160, "flat": [200, 205], "pm": [160, 165], "other": [270, 285]}], "note": "占位"},
+    "l6": {"hours": [7, 9, 18, 20], "level": "derived", "kind": "average", "source": "dtpm-gtfs", "date": "2026-12-26 起", "trains": [{"from": "cerrillos", "to": "los-leones", "first": "06:00", "last": "23:05"}, {"from": "los-leones", "to": "cerrillos", "first": "06:00", "last": "22:56"}], "zones": [{"between": ["cerrillos", "los-leones"], "am": 255, "flat": 345, "pm": 255, "other": [340, 320]}], "note": "占位"}
+  }
+}

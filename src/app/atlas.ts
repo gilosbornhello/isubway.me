@@ -1,10 +1,11 @@
+import { routesFor } from '../line/joined-lines.ts'
 import type { VehicleData } from '../line/load.ts'
 import { trainOf } from '../line/metro-fleet.ts'
 import { areSightsNamed } from '../ui/sight-names.ts'
 import { openAtlasWait } from '../ui/atlas-wait.ts'
 import { offerUpdate } from '../ui/update.ts'
 import { openAtlas, type AtlasLook, type AtlasView } from '../ui/atlas.ts'
-import { el } from '../ui/start.ts'
+import { button, el } from '../ui/start.ts'
 import { text } from '../ui/text.zh.ts'
 import type { AtlasScene } from '../world/atlas.ts'
 import type { CityData } from '../world/city.ts'
@@ -16,12 +17,14 @@ import { createGuard } from './city-guard.ts'
 import { STEP, wheelStep, zoomKeyOf, zoomTo } from './city-input.ts'
 import { createPadMenu } from './pad-menu.ts'
 import type { Settings } from './store.ts'
-import { watchInterruptions, watchPicture } from './interruptions.ts'
+import { watchInterruptions } from './interruptions.ts'
+import { guardPicture } from './metro-picture.ts'
 
 // 全网漫游页：选线、选站、坐车看。和驾驶互不相干，不动成绩和存档。
 
 type CityModule = typeof import('./city-load.ts')
 
+/** 等待页上只有一行进度，每帧多给些时间搭，少等一两秒；再多，「返回」就按不灵了 */
 const BUILD_MS = 40
 const MAX_STEP_S = 0.25
 /** 拖一个像素转多少，弧度，与驾驶页相同 */
@@ -43,9 +46,11 @@ export interface AtlasOptions {
   /** 到全网驾驶去，先选好这条交路 */
   readonly onMetro: (route: string) => void
   readonly onError: (error: unknown) => void
+  /** 打开「资料来源」，返回值用来关掉 */
+  readonly openSources: () => () => void
 }
 
-export function openAtlasPage(root: HTMLElement, { vehicle, quality, onExit, onDrive, onMetro, onError }: AtlasOptions): () => void {
+export function openAtlasPage(root: HTMLElement, { vehicle, quality, onExit, onDrive, onMetro, onError, openSources }: AtlasOptions): () => void {
   let city: { readonly module: CityModule; readonly data: CityData } | null = null, scene: AtlasScene | null = null
   let tour: { step(nowMs: number): void; close(): void } | null = null, isClosed = false, frameId = 0
   const wait = openAtlasWait(root, { onExit, onRetry: () => { wait.say(0); load() } })
@@ -63,7 +68,7 @@ export function openAtlasPage(root: HTMLElement, { vehicle, quality, onExit, onD
     scene ??= city.module.createAtlasScene({ data: city.data, vehicle, quality, boardOf: roamBoards(city.data.network) })
     if (scene.build(BUILD_MS)) {
       wait.close()
-      tour = openTour(root, { ...city, scene, onExit, onDrive, onMetro })
+      tour = openTour(root, { ...city, scene, onExit, onDrive, onMetro, openSources })
     } else wait.say(scene.progress)
   }
 
@@ -90,11 +95,13 @@ export function openAtlasPage(root: HTMLElement, { vehicle, quality, onExit, onD
   return close
 }
 
-interface TourOptions extends Pick<AtlasOptions, 'onExit' | 'onDrive' | 'onMetro'> { readonly module: CityModule; readonly data: CityData; readonly scene: AtlasScene }
+interface TourOptions extends Pick<AtlasOptions, 'onExit' | 'onDrive' | 'onMetro' | 'openSources'> { readonly module: CityModule; readonly data: CityData; readonly scene: AtlasScene }
 
-function openTour(root: HTMLElement, { module, data: { network }, scene, onExit, onDrive, onMetro }: TourOptions): { step(nowMs: number): void; close(): void } {
-  const { routes } = scene.outdoors, roaming = roamingOf(network), rig = createZoomRig(), [first] = network.drivable
-  if (!first) throw new Error('资料里没有可以驾驶的区段')
+function openTour(root: HTMLElement, { module, data: { network }, scene, onExit, onDrive, onMetro, openSources }: TourOptions): { step(nowMs: number): void; close(): void } {
+  const { routes } = scene.outdoors, roaming = roamingOf(network), rig = createZoomRig(), [route] = roaming.routes
+  // 上海从三站挑战那一段看起；别的城从第一条交路的头一站看起
+  const first = network.drivable[0] ?? (route && { route: route.id, fromStation: route.stops[0]?.station ?? '' })
+  if (!first) throw new Error('资料里没有线路')
   const ride: AtlasRide = createRide(routes, first.route)
   let isAlone = false, lastMs: number | null = null, drawnMs = -Infinity, lastPose = '', lastKey = ''
   /** 街上的车走了多久。只在列车也在走的时候往前，倍速不影响 */
@@ -124,14 +131,15 @@ function openTour(root: HTMLElement, { module, data: { network }, scene, onExit,
   }
   const zoom = (by: number): void => rig.goTo(zoomTo(rig.target, by))
 
+  let closeSources = (): void => undefined
   const view: AtlasView = openAtlas(root, {
-    network: { ...network, routes: roaming.routes }, separate: separateInfoOf(network, routes), rates: RATES, credit: module.SHANGHAI_DATA,
+    network: { ...network, routes: roaming.routes }, separate: separateInfoOf(network, routes), rates: RATES, credit: module.dataCredit(),
     colourOf: (line) => `#${(module.LINE_COLOURS[line] ?? 0x59666c).toString(16).padStart(6, '0')}`,
   }, {
     onStep: (direction) => zoom(direction * STEP), onGoTo: (value) => rig.goTo(value),
     onLine(line) {
-      const route = roaming.routes.find((own) => own.line === line)
-      if (route && line !== ride.route.info.line) move(() => ride.choose(route.id))
+      const [route] = routesFor(roaming, line)
+      if (route && route.line !== ride.route.info.line) move(() => ride.choose(route.id))
       showAlone(true)
     },
     onRoute(id) {
@@ -144,7 +152,7 @@ function openTour(root: HTMLElement, { module, data: { network }, scene, onExit,
       if (route) move(() => { if (route.id === ride.route.id) ride.goTo(station); else ride.choose(route.id, station) })
       showAlone(isAlone)
     },
-    onPlay: () => ride.play(!ride.isPlaying && !isLost),
+    onPlay: () => ride.play(!ride.isPlaying && !picture.isDark),
     onHop: (direction) => move(() => { ride.hop(direction) }),
     onRate(next) { const rate = RATES.find((own) => own === next); if (rate) ride.setRate(rate) },
     onLook(look) {
@@ -156,34 +164,36 @@ function openTour(root: HTMLElement, { module, data: { network }, scene, onExit,
     onAlone: () => showAlone(!isAlone),
     onFlat: () => rig.setFlat(!rig.isFlat),
     onReset: rig.reset,
+    onSources() { ride.play(false); closeSources = openSources() },
     onDrive, onExit, onMetro: () => onMetro(ride.route.id),
   })
   view.window.prepend(scene.canvas)
-  const { lines } = scene.outdoors, guard = createGuard(view.window, view.window, () => (lines ? [...lines.spots, ...lines.samples] : []))
+  const { lines } = scene.outdoors, guard = createGuard(view.window.parentElement ?? view.window, view.window, () => (lines ? [...lines.spots, ...lines.samples] : []))
 
   const observer = new ResizeObserver(() => {
     scene.resize(view.window.clientWidth, view.window.clientHeight, window.devicePixelRatio)
-    drawnMs = -Infinity // 改尺寸会清空画布，马上重画
+    drawnMs = -Infinity // 新尺寸到下一次画时才换上，别等
   })
   observer.observe(view.window)
 
-  /** 显卡收走了画面：停下车说明原因，恢复后换块新画布，还在原来的地方 */
-  const notice = el('p', 'atlas-lost', text.status.contextLost)
+  /** 显卡收走了画面：停下车说明原因，恢复后换块新画布，还在原来的地方；等久了还没有，给一个重新载入 */
+  const notice = el('p', 'atlas-lost')
   notice.setAttribute('role', 'alert')
-  let isLost = false, unwatchPicture = watchPicture(scene.canvas, { onLost, onRestored })
-  function onLost(): void {
-    isLost = true
-    ride.play(false)
-    view.window.append(notice)
-  }
-  function onRestored(): void {
-    unwatchPicture()
-    scene.renew()
-    unwatchPicture = watchPicture(scene.canvas, { onLost, onRestored })
-    isLost = false
-    drawnMs = -Infinity
-    notice.remove()
-  }
+  const picture = guardPicture({
+    canvas: () => scene.canvas, renew: scene.renew,
+    onChange(trouble) {
+      ride.play(false)
+      if (trouble === 'back') {
+        drawnMs = -Infinity
+        notice.remove()
+        picture.settle()
+        return
+      }
+      const { pictureStuck, reload } = text.atlas
+      notice.replaceChildren(...(trouble === 'stuck' ? [pictureStuck, button(reload, 'menu-primary', () => window.location.reload())] : [text.status.contextLost]))
+      view.window.append(notice)
+    },
+  })
   view.window.addEventListener('wheel', (event) => {
     event.preventDefault()
     zoom(wheelStep(event))
@@ -199,7 +209,7 @@ function openTour(root: HTMLElement, { module, data: { network }, scene, onExit,
     if (key) { if (key === 'home') rig.goTo(0); else zoom(key === 'out' ? STEP : -STEP) } else if (code === 'ArrowLeft') move(() => { ride.hop(-1) })
     else if (code === 'ArrowRight') move(() => { ride.hop(1) })
     // 焦点在按钮上时，空格归那个按钮
-    else if (code === 'Space' && !(target instanceof HTMLButtonElement)) { if (!event.repeat) ride.play(!ride.isPlaying && !isLost) } else return
+    else if (code === 'Space' && !(target instanceof HTMLButtonElement)) { if (!event.repeat) ride.play(!ride.isPlaying && !picture.isDark) } else return
     event.preventDefault()
   }
   window.addEventListener('keydown', onKeyDown)
@@ -229,7 +239,7 @@ function openTour(root: HTMLElement, { module, data: { network }, scene, onExit,
       rig.advance(seconds, where)
       const { value } = rig, pose = rig.pose(where), own = poseKey(ride.m, pose), key = `${streetS} ${areSightsNamed()} ${own}`
       show()
-      if (isLost) return
+      if (picture.isDark) return
       if (key === lastKey && nowMs - drawnMs < STILL_MS) return
       // 停站时街上的车还在走，画照画；但车和镜头都没动，「自动」不拿它量快慢，停着看的画面才不会变糊
       const isStill = own === lastPose
@@ -245,7 +255,8 @@ function openTour(root: HTMLElement, { module, data: { network }, scene, onExit,
       observer.disconnect()
       window.removeEventListener('keydown', onKeyDown)
       unwatch()
-      unwatchPicture()
+      picture.close()
+      closeSources()
       view.close()
     },
   }
@@ -258,8 +269,9 @@ const poseKey = (m: number, { x, y, z, yaw, pitch, fovDeg }: CameraPose): string
 /** 监听都挂在 node 上，node 移走就一起没了 */
 function watchDrag(node: HTMLElement, onMove: (rightPx: number, downPx: number) => void): void {
   let held: { readonly id: number; readonly x: number; readonly y: number } | null = null
-  node.addEventListener('pointerdown', ({ button, pointerId, clientX: x, clientY: y }) => {
+  node.addEventListener('pointerdown', ({ target, button, pointerId, clientX: x, clientY: y }) => {
     if (button !== 0 || held) return
+    if (target instanceof Element && target.closest('button, a')) return // 接管了指针，按钮就收不到点击
     node.setPointerCapture(pointerId)
     held = { id: pointerId, x, y }
   })

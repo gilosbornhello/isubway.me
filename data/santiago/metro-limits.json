@@ -1,0 +1,72 @@
+{
+  "schema": "itrain.city-limits/1",
+  "version": "0.1.0",
+  "note": "分段限速，由 tools/city-build.ts 从 network.json 的轨道走向按弯道半径推出，全部是推定，不是这条线的真实限速。算法和上海同一套，见 data/shanghai/metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，null 是没有弯道限制，取代表列车的车速上限。没有查到这条线的设计最小半径，所以没有兜底，地图折线粗的地方可能偏低。超高和系数借新加坡陆路交通管理局 2010 年的设计标准，取绝对上限。圣地亚哥各线实际设了多少没有查到；胶轮线过弯靠导向轨，和钢轮不一样，这里照钢轮算。",
+  "sources": {
+    "lta-cdc": {
+      "title": "Civil Design Criteria for Road and Rail Transit Systems E/GD/09/106/A1",
+      "publisher": "Land Transport Authority（新加坡）",
+      "url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/civil_standards/pdf/DC_EGD09106A1_Overall.pdf",
+      "date": "2010-02",
+      "accessed": "2026-12-25",
+      "scope": "新加坡的线路设计标准，借来推圣地亚哥的弯道",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public"
+    },
+    "network": {
+      "title": "本城线网包：轨道走向",
+      "publisher": "OpenStreetMap contributors, ODbL 1.0",
+      "url": "data/santiago/network.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "地图折线，半径只能估计",
+      "licence": "ODbL 1.0",
+      "level": "public"
+    },
+    "fleets": {
+      "title": "本城车辆配置：代表列车的车速上限",
+      "publisher": "isubway.me",
+      "url": "data/santiago/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "全线最高速度，不是区间限速",
+      "licence": "本项目整理的事实",
+      "level": "inferred"
+    }
+  },
+  "method": {
+    "stepM": 10,
+    "windowM": 120,
+    "cantMm": 150,
+    "cantDeficiencyMm": 110,
+    "cantFactor": 11.82,
+    "roundKmh": 5,
+    "minLowM": 200,
+    "minHighM": 300,
+    "level": "inferred",
+    "source": "lta-cdc"
+  },
+  "network": "6fe69141d00fe18c5a5cbad879de891e80064586a15d28bf40ee07804eed19b4",
+  "routes": {
+  "l1-san-pablo-to-los-dominicos": {"topKmh":80,"lengthM":19122.34,"rows":[[1190,80,null],[1400,65,207],[13080,80,null],[13280,75,274],[19122.34,80,null]]},
+  "l1-los-dominicos-to-san-pablo": {"topKmh":80,"lengthM":19116.33,"rows":[[5840,80,null],[6050,75,276],[17670,80,null],[17890,65,204],[19116.33,80,null]]},
+  "l2-vespucio-norte-to-hospital-el-pino": {"topKmh":80,"lengthM":24512.15,"rows":[[5790,80,null],[6000,65,196],[6920,80,null],[7210,50,137],[11540,80,null],[11750,65,209],[24512.15,80,null]]},
+  "l2-hospital-el-pino-to-vespucio-norte": {"topKmh":80,"lengthM":24518.05,"rows":[[12730,80,null],[12940,65,207],[17260,80,null],[17590,50,134],[18490,80,null],[18690,65,198],[24518.05,80,null]]},
+  "l3-plaza-quilicura-to-fernando-castillo-velasco": {"topKmh":80,"lengthM":23593.53,"rows":[[200,75,266],[3810,80,null],[4020,70,253],[14890,80,null],[15180,75,258],[21780,80,null],[22140,60,183],[23593.53,80,null]]},
+  "l3-fernando-castillo-velasco-to-plaza-quilicura": {"topKmh":80,"lengthM":23593.81,"rows":[[1420,80,null],[1750,60,184],[8410,80,null],[8740,70,254],[19550,80,null],[19760,75,256],[23400,80,null],[23593.81,75,267]]},
+  "l4-tobalaba-to-plaza-de-puente-alto": {"topKmh":80,"lengthM":23862.12,"rows":[[3240,80,null],[3440,70,232],[23862.12,80,null]]},
+  "l4-plaza-de-puente-alto-to-tobalaba": {"topKmh":80,"lengthM":23860,"rows":[[20390,80,null],[20600,70,234],[23860,80,null]]},
+  "l4a-vicu-a-mackenna-to-la-cisterna": {"topKmh":80,"lengthM":8328.18,"rows":[[8328.18,80,null]]},
+  "l4a-la-cisterna-to-vicu-a-mackenna": {"topKmh":80,"lengthM":8331.54,"rows":[[8331.54,80,null]]},
+  "l5-plaza-de-maip-to-vicente-vald-s": {"topKmh":80,"lengthM":29042.78,"rows":[[4850,80,null],[5050,75,289],[7570,80,null],[7840,55,152],[8130,40,88],[12830,80,null],[13040,75,290],[18090,80,null],[18300,50,114],[29042.78,80,null]]},
+  "l5-vicente-vald-s-to-plaza-de-maip": {"topKmh":80,"lengthM":29052.87,"rows":[[10710,80,null],[10920,50,115],[20910,80,null],[21430,40,90],[24010,80,null],[24210,75,290],[29052.87,80,null]]},
+  "l6-cerrillos-to-los-leones": {"topKmh":80,"lengthM":14425.98,"rows":[[230,80,null],[430,70,256],[740,80,null],[950,70,225],[1310,80,null],[1520,55,145],[4300,80,null],[4510,70,245],[6840,80,null],[7410,65,194],[13830,80,null],[14040,60,176],[14425.98,80,null]]},
+  "l6-los-leones-to-cerrillos": {"topKmh":80,"lengthM":14422.45,"rows":[[340,80,null],[560,60,179],[7010,80,null],[7570,65,197],[9890,80,null],[10100,70,247],[12870,80,null],[13080,55,147],[13460,80,null],[13670,70,224],[13970,80,null],[14170,70,255],[14422.45,80,null]]},
+  "l1-pajaritos-to-los-dominicos": {"topKmh":80,"lengthM":17569.45,"rows":[[11530,80,null],[11730,75,276],[17569.45,80,null]]},
+  "l1-los-dominicos-to-pajaritos": {"topKmh":80,"lengthM":17475.69,"rows":[[5840,80,null],[6050,75,276],[17475.69,80,null]]},
+  "l1-san-pablo-to-manquehue": {"topKmh":80,"lengthM":17134.99,"rows":[[1190,80,null],[1400,65,207],[13080,80,null],[13280,75,274],[17134.99,80,null]]},
+  "l1-manquehue-to-san-pablo": {"topKmh":80,"lengthM":17128.26,"rows":[[3850,80,null],[4060,75,276],[15690,80,null],[15900,65,204],[17128.26,80,null]]},
+  "l3-plaza-quilicura-to-plaza-ega-a": {"topKmh":80,"lengthM":22700.32,"rows":[[200,75,266],[3810,80,null],[4020,70,253],[14890,80,null],[15180,75,258],[21780,80,null],[22140,60,183],[22700.32,80,null]]},
+  "l3-plaza-ega-a-to-plaza-quilicura": {"topKmh":80,"lengthM":22700.64,"rows":[[530,80,null],[860,60,184],[7510,80,null],[7830,70,255],[18660,80,null],[18860,75,256],[22510,80,null],[22700.64,75,267]]}
+  }
+}

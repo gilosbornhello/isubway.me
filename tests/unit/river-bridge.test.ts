@@ -14,12 +14,13 @@ import { createTrackHeights } from '../../src/world/city-heights.ts'
 import { createCityUniforms } from '../../src/world/city-material.ts'
 import { createStreetPlan } from '../../src/world/city-street-plan.ts'
 import { createExterior, createRoutePath } from '../../src/world/exterior.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 // 闵浦二桥：跨度照资料，两个方向的列车都从桁架里面过，主跨里没有墩，公路两头落地接街道。
 
 const read = <T>(name: string): T => JSON.parse(readFileSync(new URL(`../../data/shanghai/${name}.json`, import.meta.url), 'utf8')) as T
 const network = read<ShanghaiNetwork>('network'), city = read<ShanghaiCity>('city'), corridor = read<ShanghaiCorridor>('corridor')
-const routes = createShanghaiRoutes(network), heights = createTrackHeights(network), bridge = createRiverBridge(routes) ?? assert.fail('没有桥')
+const routes = createShanghaiRoutes(network), heights = createTrackHeights(network, readRise('shanghai')), bridge = createRiverBridge(routes) ?? assert.fail('没有桥')
 const WAYS = ['5-xinzhuang-to-fengxian-xincheng', '5-fengxian-xincheng-to-xinzhuang'], { size } = bridge
 const vehicle = toVehicleData(await loadVehicle(rawVehicle))
 /** 一条交路在主桥上的各点 */

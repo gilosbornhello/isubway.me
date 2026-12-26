@@ -1,13 +1,13 @@
 import { MAX_POINTS, replayMismatches, type Command, type Replay, type ScoreCard, type SimOptions, type SimState } from '../core/index.ts'
+import { PREFIX, cityKey, isKeyOf } from './store-key.ts'
 import { ACTIONS, DEFAULT_BINDINGS, rebind, type Bindings } from '../input/actions.ts'
 
 // 本机存储的唯一出入口，规则见 docs/02 第 13.4 节。
 // 读写都只经过登记过的字段，多出来的（包括任何玩家信息）存不进去。
 
-const PREFIX = 'itrain:v1:'
 const RUNS_KEY = `${PREFIX}runs`
 const MAX_RUNS = 20
-const CURVES_KEY = `${PREFIX}curves`
+const curvesKey = (): string => cityKey('curves')
 /** 每条约 40 KB */
 const MAX_CURVES = 8
 
@@ -57,6 +57,8 @@ export const DEFAULT_SETTINGS: Settings = {
 /** 挑错记录，见 docs/01 第 6.4 节。界面由 T16 做 */
 export interface ReportRecord {
   readonly lineId: string; readonly lineHash: string
+  /** 哪座城。旧记录没有，读的时候算上海，不改写 */
+  readonly city?: string
   readonly category: 'speedLimit' | 'grade' | 'curve' | 'signal' | 'station' | 'vehicle' | 'sound' | 'other'
   readonly note: string
   readonly clockS: number; readonly x: number; readonly speedMs: number
@@ -179,8 +181,10 @@ export function createStore(open: () => StorageLike, onProblemsChange?: () => vo
     const failure = write(key, text)
     if (failure !== 'full') return failure
     try {
-      if (open().getItem(CURVES_KEY) === null) return failure
-      open().removeItem(CURVES_KEY)
+      // 别的城的曲线也算，成绩和挑错比它们都要紧
+      const storage = open(), curves = Array.from({ length: storage.length }, (_, i) => storage.key(i)).filter((own) => own !== null && isKeyOf(own, 'curves'))
+      if (curves.length === 0) return failure
+      for (const own of curves) if (own !== null) storage.removeItem(own)
     } catch {
       return failure
     }
@@ -208,7 +212,7 @@ export function createStore(open: () => StorageLike, onProblemsChange?: () => vo
   const loadBest = (lineId: string, section: Section): BestRun | null =>
     load('best', bestKey(lineId, section), null, (value) => parseBest(value, lineId, section))
 
-  const loadCurves = (): CurveRecord[] => load('curves', CURVES_KEY, [], (value, onDamage) => salvage(parseCurve, value, onDamage))
+  const loadCurves = (): CurveRecord[] => load('curves', curvesKey(), [], (value, onDamage) => salvage(parseCurve, value, onDamage))
 
   return {
     loadSettings: () => load('settings', `${PREFIX}settings`, DEFAULT_SETTINGS, salvageSettings),
@@ -241,12 +245,12 @@ export function createStore(open: () => StorageLike, onProblemsChange?: () => vo
     saveCurve(curve) {
       const added = parseCurve(curve)
       let curves = [...loadCurves().filter(({ trip }) => trip !== added.trip), added].slice(-MAX_CURVES)
-      let failure = write(CURVES_KEY, JSON.stringify(curves))
+      let failure = write(curvesKey(), JSON.stringify(curves))
       while (failure === 'full' && curves.length > 1) {
         curves = curves.slice(1)
-        failure = write(CURVES_KEY, JSON.stringify(curves))
+        failure = write(curvesKey(), JSON.stringify(curves))
       }
-      return finish('curves', CURVES_KEY, failure)
+      return finish('curves', curvesKey(), failure)
     },
     loadHints: () => load('hints', `${PREFIX}hints`, [], (value, onDamage) => salvage(parseHint, value, onDamage)),
     saveHints: (hints) => save('hints', `${PREFIX}hints`, listOf(parseHint)(hints)),
@@ -377,7 +381,7 @@ const parseRun = shapeOf<RunRecord>({
 
 const shortText = textLike(/^.{1,100}$/)
 const parseReport = shapeOf<ReportRecord>({
-  lineId: packageId, lineHash: packageHash,
+  lineId: packageId, lineHash: packageHash, city: orAbsent(textLike(/^[a-z]{1,32}$/)),
   category: oneOf('speedLimit', 'grade', 'curve', 'signal', 'station', 'vehicle', 'sound', 'other'),
   note: textLike(/^[^]{0,500}$/), clockS: numberIn(0, Number.MAX_VALUE), x: anyNumber, speedMs: numberIn(0, Number.MAX_VALUE),
   evidence: listOf(shapeOf<ReportRecord['evidence'][number]>({ field: textLike(/^.{1,100}$/), level: oneOf('measured', 'public', 'inferred', 'unknown'), value: orAbsent(shortText) })),

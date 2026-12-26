@@ -1,0 +1,102 @@
+{
+  "schema": "itrain.city-limits/1",
+  "version": "0.1.0",
+  "note": "分段限速，由 tools/city-build.ts 从 network.json 的轨道走向按弯道半径推出，除了第 4 项写了来源的，全部是推定，不是这条线的真实限速。算法和上海同一套，见 data/shanghai/metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，null 是没有弯道限制，取代表列车的车速上限。没有查到这条线的设计最小半径，所以没有兜底，地图折线粗的地方可能偏低。每段的第 4 项是公开资料的来源编号：这一段有公开写明的限速（pack.json 的 caps），而且不高过弯道推定。限速的数是公开的，从哪里到哪里是照线网推的；来源是 inferred-cap 的，数也是推的。超高和系数按日本的算法取。各线实际设了多少没有查到。胶轮的南港港城线不适用，那条先只能看。",
+  "sources": {
+    "mlit": {
+      "title": "鉄道に関する技術上の基準を定める省令等の解釈基準",
+      "publisher": "国土交通省",
+      "url": "https://www.mlit.go.jp/common/001968198.pdf",
+      "date": "2026-03-31",
+      "accessed": "2026-12-25",
+      "scope": "全国通用的技术标准。曲线超高 C = G·V²/127R，G 是轨距",
+      "licence": "政府公开文件，只引用公式",
+      "level": "public"
+    },
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred"
+    },
+    "ja-chuo": {
+      "title": "Osaka Metro中央線",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111784505",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "中央线：站序、开通日期、里程、供电、信号、最高速度、运行间隔。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public"
+    },
+    "network": {
+      "title": "本城线网包：轨道走向",
+      "publisher": "OpenStreetMap contributors, ODbL 1.0",
+      "url": "data/osaka/network.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "地图折线，半径只能估计",
+      "licence": "ODbL 1.0",
+      "level": "public"
+    },
+    "fleets": {
+      "title": "本城车辆配置：代表列车的车速上限",
+      "publisher": "isubway.me",
+      "url": "data/osaka/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "全线最高速度，不是区间限速",
+      "licence": "本项目整理的事实",
+      "level": "inferred"
+    }
+  },
+  "method": {
+    "stepM": 10,
+    "windowM": 120,
+    "cantMm": 140,
+    "cantDeficiencyMm": 80,
+    "cantFactor": 11.3,
+    "roundKmh": 5,
+    "minLowM": 200,
+    "minHighM": 300,
+    "level": "inferred",
+    "source": "mlit"
+  },
+  "network": "7fe8fb9349b3ab0ac3418d54d282cd5cc00318393db266d2c7233ec5869f2b19",
+  "routes": {
+  "mid-esaka-to-nakamozu": {"topKmh":70,"lengthM":24577.03,"rows":[[5450,70,null],[5660,65,236],[6360,70,null],[6650,60,189],[10500,70,null],[10870,65,249],[11070,60,212],[12190,70,null],[12400,55,165],[14210,70,null],[14430,45,125],[19940,70,null],[20150,65,223],[24577.03,70,null]]},
+  "mid-nakamozu-to-esaka": {"topKmh":70,"lengthM":24573.67,"rows":[[4420,70,null],[4630,65,223],[10090,70,null],[10310,45,119],[12120,70,null],[12320,55,172],[13490,70,null],[13980,65,220],[17850,70,null],[18140,60,189],[18920,70,null],[19120,65,240],[24573.67,70,null]]},
+  "tani-dainichi-to-yao-minami": {"topKmh":70,"lengthM":28108.98,"rows":[[4840,70,null],[5050,55,162],[6010,70,null],[6210,55,156],[7650,70,null],[7860,65,251],[8540,70,null],[8740,50,150],[9940,70,null],[10620,50,137],[11950,70,null],[12200,45,127],[18240,70,null],[18450,55,184],[22500,70,null],[22720,50,153],[23980,70,null],[24200,45,118],[26170,70,null],[26370,50,143],[27170,70,null],[27380,65,241],[28108.98,70,null]]},
+  "tani-yao-minami-to-dainichi": {"topKmh":70,"lengthM":28118.91,"rows":[[1690,70,null],[1900,50,141],[3870,70,null],[4090,45,121],[5330,70,null],[5560,50,151],[9610,70,null],[9820,60,187],[15870,70,null],[16110,45,122],[17460,70,null],[18130,50,139],[19340,70,null],[19550,55,157],[20260,70,null],[20460,65,246],[21870,70,null],[22070,50,154],[23050,70,null],[23250,55,162],[28118.91,70,null]]},
+  "yotsu-nishi-umeda-to-suminoekoen": {"topKmh":70,"lengthM":11395.52,"rows":[[8650,70,null],[8870,60,192],[9910,70,null],[10110,55,175],[11395.52,70,null]]},
+  "yotsu-suminoekoen-to-nishi-umeda": {"topKmh":70,"lengthM":11394.84,"rows":[[1250,70,null],[1460,55,177],[2480,70,null],[2740,60,190],[11394.84,70,null]]},
+  "chuo-yumeshima-to-nagata": {"topKmh":95,"lengthM":21118.53,"rows":[[220,95,null],[440,65,219],[800,85,402],[2090,95,null],[2840,90,429],[5674.95,95,null],[7590,70,null,"ja-chuo"],[7800,65,229],[21118.53,70,null,"ja-chuo"]]},
+  "chuo-nagata-to-yumeshima": {"topKmh":95,"lengthM":21139.75,"rows":[[13270,70,null,"ja-chuo"],[13480,65,231],[15442.26,70,null,"ja-chuo"],[18210,95,null],[19040,90,432],[20280,95,null],[20670,85,394],[20880,60,197],[21139.75,95,null]]},
+  "sen-nodahanshin-to-minami-tatsumi": {"topKmh":70,"lengthM":12718.92,"rows":[[220,70,null],[420,65,244],[1410,70,null],[1620,55,157],[3240,70,null],[3470,50,141],[8480,70,null],[8680,65,223],[9720,70,null],[9970,45,118],[12718.92,70,null]]},
+  "sen-minami-tatsumi-to-nodahanshin": {"topKmh":70,"lengthM":12717.97,"rows":[[2720,70,null],[2950,45,115],[4030,70,null],[4230,65,222],[9210,70,null],[9440,50,145],[11070,70,null],[11280,55,156],[12300,70,null],[12500,65,247],[12717.97,70,null]]},
+  "sakai-tenjimbashisuji-6-chome-to-tengachaya": {"topKmh":70,"lengthM":8404.64,"rows":[[2020,70,null],[2230,65,218],[7240,70,null],[7450,55,182],[8404.64,70,null]]},
+  "sakai-tengachaya-to-tenjimbashisuji-6-chome": {"topKmh":70,"lengthM":8402.72,"rows":[[930,70,null],[1130,55,180],[6180,70,null],[6380,65,227],[8402.72,70,null]]},
+  "naga-taisho-to-kadoma-minami": {"topKmh":70,"lengthM":15006.7,"rows":[[220,65,243],[5650,70,null],[5860,50,137],[8010,70,null],[8210,55,169],[12460,70,null],[12690,50,147],[13130,55,162],[15006.7,70,null]]},
+  "naga-kadoma-minami-to-taisho": {"topKmh":70,"lengthM":15010.46,"rows":[[1860,70,null],[2320,55,162],[2520,50,152],[6760,70,null],[6970,55,167],[9110,70,null],[9320,50,140],[15010.46,70,null]]},
+  "ima-itakano-to-imazato": {"topKmh":70,"lengthM":11980.1,"rows":[[390,70,null],[600,55,173],[810,50,153],[1600,70,null],[1810,45,119],[5530,70,null],[5750,40,93],[6820,70,null],[7020,40,90],[11980.1,70,null]]},
+  "ima-imazato-to-itakano": {"topKmh":70,"lengthM":11979.99,"rows":[[4920,70,null],[5130,40,92],[6190,70,null],[6400,40,91],[10120,70,null],[10330,45,121],[11150,70,null],[11530,50,155],[11979.99,70,null]]},
+  "port-cosmosquare-to-suminoekoen": {"topKmh":55,"lengthM":7930.69,"rows":[[340,40,100],[1690,55,null],[1900,50,131],[2600,55,null],[2800,45,125],[4580,55,null],[4780,50,136],[7930.69,55,null]]},
+  "port-suminoekoen-to-cosmosquare": {"topKmh":55,"lengthM":7934.84,"rows":[[3150,55,null],[3360,50,136],[5100,55,null],[5300,45,125],[6030,55,null],[6240,50,132],[7570,55,null],[7934.84,45,105]]},
+  "mid-shin-osaka-to-tennoji": {"topKmh":70,"lengthM":11767.54,"rows":[[2970,70,null],[3170,65,235],[3880,70,null],[4170,60,186],[8020,70,null],[8380,65,250],[8580,60,212],[9700,70,null],[9910,55,166],[11767.54,70,null]]},
+  "mid-tennoji-to-shin-osaka": {"topKmh":70,"lengthM":11724.03,"rows":[[1800,70,null],[2000,55,172],[3170,70,null],[3660,65,220],[7530,70,null],[7820,60,189],[8600,70,null],[8800,65,241],[11724.03,70,null]]},
+  "tani-miyakojima-to-fuminosato": {"topKmh":70,"lengthM":12620.18,"rows":[[740,70,null],[950,65,250],[1620,70,null],[1830,50,150],[3030,70,null],[3700,50,137],[5040,70,null],[5280,45,127],[11330,70,null],[11530,55,184],[12620.18,70,null]]},
+  "tani-fuminosato-to-miyakojima": {"topKmh":70,"lengthM":12634.39,"rows":[[1040,70,null],[1250,60,187],[7300,70,null],[7540,45,123],[8880,70,null],[9550,50,139],[10770,70,null],[10970,55,156],[11690,70,null],[11890,65,248],[12634.39,70,null]]},
+  "tani-miyakojima-to-kire-uriwari": {"topKmh":70,"lengthM":17598.54,"rows":[[740,70,null],[950,65,250],[1620,70,null],[1830,50,150],[3030,70,null],[3700,50,137],[5040,70,null],[5280,45,127],[11330,70,null],[11530,55,184],[15590,70,null],[15810,50,152],[17060,70,null],[17290,45,118],[17598.54,70,null]]},
+  "tani-kire-uriwari-to-miyakojima": {"topKmh":70,"lengthM":17614.73,"rows":[[270,70,null],[500,45,121],[1740,70,null],[1970,50,152],[6020,70,null],[6230,60,187],[12280,70,null],[12520,45,123],[13860,70,null],[14530,50,139],[15750,70,null],[15950,55,157],[16670,70,null],[16870,65,248],[17614.73,70,null]]},
+  "yotsu-nishi-umeda-to-kitakagaya": {"topKmh":70,"lengthM":9999.89,"rows":[[8650,70,null],[8870,60,192],[9999.89,70,null]]},
+  "yotsu-kitakagaya-to-nishi-umeda": {"topKmh":70,"lengthM":9994.98,"rows":[[1080,70,null],[1340,60,190],[9994.98,70,null]]},
+  "chuo-cosmosquare-to-nagata": {"topKmh":95,"lengthM":18074.08,"rows":[[2630.5,95,null],[4550,70,null,"ja-chuo"],[4750,65,229],[18074.08,70,null,"ja-chuo"]]},
+  "chuo-nagata-to-cosmosquare": {"topKmh":95,"lengthM":18071.17,"rows":[[13270,70,null,"ja-chuo"],[13480,65,231],[15442.26,70,null,"ja-chuo"],[18071.17,95,null]]},
+  "ima-itakano-to-shimizu": {"topKmh":70,"lengthM":5215.29,"rows":[[390,70,null],[600,55,173],[810,50,153],[1600,70,null],[1810,45,119],[5215.29,70,null]]},
+  "ima-shimizu-to-itakano": {"topKmh":70,"lengthM":5215,"rows":[[3360,70,null],[3560,45,120],[4390,70,null],[4760,50,155],[5215,70,null]]}
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "itrain.city-limits/1",
+  "version": "0.1.0",
+  "note": "分段限速，由 tools/city-build.ts 从 network.json 的轨道走向按弯道半径推出，全部是推定，不是这条线的真实限速。算法和上海同一套，见 data/shanghai/metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，null 是没有弯道限制，取代表列车的车速上限。没有查到这条线的设计最小半径，所以没有兜底，地图折线粗的地方可能偏低。超高和系数借新加坡陆路交通管理局 2010 年的设计标准，取绝对上限。芝加哥各线实际设了多少没有查到。",
+  "sources": {
+    "lta-cdc": {
+      "title": "Civil Design Criteria for Road and Rail Transit Systems E/GD/09/106/A1",
+      "publisher": "Land Transport Authority（新加坡）",
+      "url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/civil_standards/pdf/DC_EGD09106A1_Overall.pdf",
+      "date": "2010-02",
+      "accessed": "2026-12-25",
+      "scope": "新加坡的线路设计标准，借来推芝加哥的弯道",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public"
+    },
+    "network": {
+      "title": "本城线网包：轨道走向",
+      "publisher": "OpenStreetMap contributors, ODbL 1.0",
+      "url": "data/chicago/network.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "地图折线，半径只能估计",
+      "licence": "ODbL 1.0",
+      "level": "public"
+    },
+    "fleets": {
+      "title": "本城车辆配置：代表列车的车速上限",
+      "publisher": "isubway.me",
+      "url": "data/chicago/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "全线最高速度，不是区间限速",
+      "licence": "本项目整理的事实",
+      "level": "inferred"
+    }
+  },
+  "method": {
+    "stepM": 10,
+    "windowM": 120,
+    "cantMm": 150,
+    "cantDeficiencyMm": 110,
+    "cantFactor": 11.82,
+    "roundKmh": 5,
+    "minLowM": 200,
+    "minHighM": 300,
+    "level": "inferred",
+    "source": "lta-cdc"
+  },
+  "network": "1098c0ae9e09361a2cc4356d8c7383c61a525be42799b307ce927104ef2c4512",
+  "routes": {
+  "red-howard-to-95th-dan-ryan": {"topKmh":85,"lengthM":35173.48,"rows":[[7440,85,null],[7900,45,97],[12200,85,null],[12400,70,249],[13680,85,null],[13890,60,170],[14570,85,null],[14810,45,103],[19060,85,null],[19270,60,178],[35173.48,85,null]]},
+  "red-95th-dan-ryan-to-howard": {"topKmh":85,"lengthM":35216.65,"rows":[[15770,85,null],[15970,60,174],[20240,85,null],[20480,45,105],[21160,85,null],[21370,60,170],[22640,85,null],[22850,75,259],[27150,85,null],[27610,45,98],[35216.65,85,null]]},
+  "blue-ohare-to-forest-park": {"topKmh":85,"lengthM":44613.4,"rows":[[530,85,null],[820,65,196],[1300,85,null],[1620,75,286],[17990,85,null],[18190,80,303],[18870,85,null],[19080,65,220],[26820,85,null],[27030,60,164],[27650,85,null],[27880,45,101],[28730,85,null],[28970,45,103],[44170,85,null],[44380,65,206],[44613.4,85,null]]},
+  "blue-forest-park-to-ohare": {"topKmh":85,"lengthM":44537.58,"rows":[[250,65,205],[15490,85,null],[15730,45,105],[16590,85,null],[16820,45,104],[17440,85,null],[17650,60,165],[25380,85,null],[25590,65,206],[26290,85,null],[26490,80,320],[42840,85,null],[43180,75,285],[43680,85,null],[44010,65,209],[44537.58,85,null]]},
+  "brown-kimball-to-washington-wells": {"topKmh":85,"lengthM":15473.5,"rows":[[320,40,89],[3170,85,null],[3450,60,176],[5630,85,null],[5890,55,148],[7290,85,null],[7570,55,147],[10660,85,null],[11160,60,184],[11480,45,103],[12070,85,null],[12300,45,99],[12980,85,null],[13190,65,216],[13530,85,null],[13820,65,204],[14340,85,null],[14680,50,119],[15473.5,85,null]]},
+  "brown-washington-wells-to-kimball": {"topKmh":85,"lengthM":17804.24,"rows":[[410,85,null],[640,40,84],[1030,85,null],[1260,40,86],[2000,85,null],[2230,40,84],[2620,85,null],[2850,40,84],[3400,50,120],[3900,85,null],[4190,65,205],[4580,85,null],[4780,65,216],[5460,85,null],[5680,45,100],[6260,85,null],[6730,45,102],[7080,60,184],[10200,85,null],[10490,60,166],[11900,85,null],[12160,55,147],[14360,85,null],[14630,60,179],[17450,85,null],[17804.24,40,86]]},
+  "green-harlem-lake-to-ashland-63rd": {"topKmh":85,"lengthM":30758.54,"rows":[[14560,85,null],[14790,40,84],[15740,85,null],[16030,75,266],[21680,85,null],[22420,45,92],[26030,85,null],[26260,40,92],[27160,85,null],[27400,45,106],[27870,85,null],[28210,60,175],[30758.54,85,null]]},
+  "green-ashland-63rd-to-harlem-lake": {"topKmh":85,"lengthM":30810.34,"rows":[[2380,85,null],[2720,60,178],[3220,85,null],[3450,45,104],[4340,85,null],[4570,40,92],[8200,85,null],[8940,45,94],[14530,85,null],[14830,75,266],[15810,85,null],[16040,40,85],[30810.34,85,null]]},
+  "greenc-harlem-lake-to-cottage-grove": {"topKmh":85,"lengthM":27952.9,"rows":[[14560,85,null],[14790,40,84],[15740,85,null],[16030,75,266],[21680,85,null],[22420,45,92],[26800,85,null],[27030,40,84],[27952.9,85,null]]},
+  "greenc-cottage-grove-to-harlem-lake": {"topKmh":85,"lengthM":28095.61,"rows":[[880,85,null],[1100,40,84],[5490,85,null],[6220,45,94],[11820,85,null],[12110,75,267],[13100,85,null],[13320,40,85],[28095.61,85,null]]},
+  "orange-midway-to-harold-washington-library": {"topKmh":85,"lengthM":16919.38,"rows":[[600,85,null],[800,80,303],[5680,85,null],[6000,70,245],[8110,85,null],[8380,60,184],[14360,85,null],[14600,50,115],[16180,85,null],[16480,75,267],[16710,40,83],[16919.38,85,null]]},
+  "orange-harold-washington-library-to-midway": {"topKmh":85,"lengthM":19594.65,"rows":[[410,40,84],[1160,85,null],[1380,40,83],[1780,85,null],[2000,40,84],[2950,85,null],[3250,75,266],[4880,85,null],[5120,50,116],[11090,85,null],[11360,60,185],[13490,85,null],[13800,70,235],[18690,85,null],[18900,80,328],[19594.65,85,null]]},
+  "pink-54th-cermak-to-clark-lake": {"topKmh":85,"lengthM":13795.33,"rows":[[1320,85,null],[1730,60,175],[7020,85,null],[7250,45,103],[10390,85,null],[10620,45,99],[13795.33,85,null]]},
+  "pink-clark-lake-to-54th-cermak": {"topKmh":85,"lengthM":16750.41,"rows":[[210,85,null],[440,40,84],[1170,85,null],[1400,40,85],[1790,85,null],[2020,40,84],[2770,85,null],[3000,40,85],[5760,85,null],[5990,45,100],[9130,85,null],[9370,45,102],[14640,85,null],[15060,60,172],[16750.41,85,null]]},
+  "purple-linden-to-howard": {"topKmh":85,"lengthM":6301.19,"rows":[[5590,85,null],[5790,80,315],[6090,55,151],[6301.19,85,null]]},
+  "purple-howard-to-linden": {"topKmh":85,"lengthM":6251.92,"rows":[[290,85,null],[500,65,219],[6251.92,85,null]]},
+  "yellow-dempster-skokie-to-howard": {"topKmh":85,"lengthM":7991.22,"rows":[[7991.22,85,null]]},
+  "yellow-howard-to-dempster-skokie": {"topKmh":85,"lengthM":7887.24,"rows":[[7887.24,85,null]]}
+  }
+}

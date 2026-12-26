@@ -73,7 +73,9 @@ test('余量随要放的东西变大；有真实外框的范围写 mapped，不�
 })
 
 test('查询够快：一万次以内 100 ms 左右', () => {
-  const from = performance.now()
+  // 只算自己用掉的处理器时间：整批单元十几个进程抢核时，排队等核的时间能把 30 ms 拉到 500 ms 以上，那不是查询慢
+  const from = process.cpuUsage()
   for (let i = 0; i < 10_000; i++) mask.coverAt((i * 7919) % 40_000 - 20_000, (i * 104_729) % 40_000 - 20_000, 20)
-  assert.ok(performance.now() - from < 400, `${performance.now() - from} ms`)
+  const { user, system } = process.cpuUsage(from), spentMs = (user + system) / 1000
+  assert.ok(spentMs < 400, `${spentMs} ms`)
 })

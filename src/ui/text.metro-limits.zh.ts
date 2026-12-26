@@ -1,4 +1,5 @@
 import type { MetroAtcState } from '../core/metro-atc.ts'
+import { cityLines } from '../line/city-facts.ts'
 
 // 全网限速的文字，写法见 text.zh.ts。
 
@@ -14,12 +15,12 @@ export const limitText = {
     easy: { name: '轻松开', note: '只显示限速，超了也不管，不评分。' },
     limits: { name: '按限速开', note: '超速会自动制动，到终点有成绩。' },
   },
-  source: '限速按弯道推定，不是各线真实限速。超速防护 19 条线用同一套游戏规则，不代表各线真实的信号制式。',
+  get source() { return `限速按弯道推定，不是各线真实限速。超速防护 ${cityLines()} 条线用同一套游戏规则，不代表各线真实的信号制式。` },
   label: '限速', inferred: '推定', cited: '公开资料', unknown: '未知',
   sign: (kmh: string, level: string) => `当前限速 ${kmh}，${level}`,
   drop: (m: number, kmh: number) => `前方 ${metres(m)} 降到 ${kmh}`,
   rise: (m: number, kmh: number) => `再走 ${metres(m)} 升到 ${kmh}`,
-  steady: '前方 2 km 内不变',
+  steady: '前方 2 km 内不变', stopHere: '前面还不能走',
   say: {
     service: (kmh: number) => `超过 ${kmh} km/h，正在自动制动。按 X 回零。`,
     emergency: '速度没降下来，紧急制动，等车停稳。',

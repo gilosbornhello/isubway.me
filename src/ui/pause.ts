@@ -95,11 +95,15 @@ export function openPause(root: HTMLElement, { line, pausedBy, current, canResta
       button(text.restart.exit, 'menu-secondary', actions.onExit),
       ...(actions.onSettings ? [button(settingsText.open, 'menu-secondary', actions.onSettings)] : []),
     ),
-    ...(sound ? [chooseSound(sound, actions)] : []),
-    ...(display ? [chooseDisplay(display, actions)] : []),
+    ...tuning(sound ? chooseSound(sound, actions) : null, display ? chooseDisplay(display, actions) : null),
     notice,
     el('p', 'pause-note', text.pause.note),
   ])
+}
+/** 声音和画质包在一起，手机横屏时整块挪到右边。两样都没有就什么也不放 */
+export function tuning(...parts: readonly (HTMLElement | null)[]): HTMLElement[] {
+  const own = parts.filter((part) => part !== null)
+  return own.length > 0 ? [el('div', 'pause-tune', ...own)] : []
 }
 /** 「车站介绍」小字链接，暂停和到站共用 */
 export const stationLink = (onOpen: (() => void) | undefined): HTMLElement[] => (onOpen ? [button(stationText.open, 'menu-link card-link', onOpen)] : [])

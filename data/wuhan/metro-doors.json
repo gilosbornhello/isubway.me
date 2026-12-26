@@ -1,0 +1,5593 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。写公开的，条目里有文字说明，公开二手，不是运营方确认；写推定的，由站台图或站台形式推；how 为 map 的在公开地图上量过；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-1-stations": {
+      "title": "Template:武汉地铁车站列表/1：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316086",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2-stations": {
+      "title": "Template:武汉地铁车站列表/2：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316911",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3-stations": {
+      "title": "Template:武汉地铁车站列表/3：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316100",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4-stations": {
+      "title": "Template:武汉地铁车站列表/4：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316125",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5-stations": {
+      "title": "Template:武汉地铁车站列表/5：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316138",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6-stations": {
+      "title": "Template:武汉地铁车站列表/6：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316145",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-7-stations": {
+      "title": "Template:武汉地铁车站列表/7：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95942509",
+      "date": "2026-12-01",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8-stations": {
+      "title": "Template:武汉地铁车站列表/8：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316155",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-11-stations": {
+      "title": "Template:武汉地铁车站列表/11：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93940535",
+      "date": "2026-08-18",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-12-stations": {
+      "title": "Template:武汉地铁车站列表/12：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95316893",
+      "date": "2026-10-28",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-16-stations": {
+      "title": "Template:武汉地铁车站列表/16：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=92788107",
+      "date": "2026-05-25",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-19-stations": {
+      "title": "Template:武汉地铁车站列表/19：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94839847",
+      "date": "2026-10-08",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-21-stations": {
+      "title": "Template:武汉地铁车站列表/21：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95942318",
+      "date": "2026-12-01",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-stations": {
+      "title": "中文维基百科：武汉地铁各车站条目，一站一页",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/wiki/Category:%E6%AD%A6%E6%B1%89%E5%9C%B0%E9%93%81%E8%BD%A6%E7%AB%99",
+      "date": "每条的 page 里有修订号",
+      "accessed": "2026-12-25",
+      "scope": "车站条目里的站台图、站台说明、英文站名和开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "1": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512829",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/jinghe"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512830",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/sandian"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/matoutan-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512516",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/dongwu-dadao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93477482",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/wuhuan-dadao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93477554",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/etouwan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93476350",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/zhuyehai"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93476351",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/duoluokou-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93476354",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/gutian-1st-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93477487",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/gutian-2nd-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93476358",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/gutian-3rd-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93477488",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/gutian-4th-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93477490",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/hanxi-1st-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/zongguan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95320176",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/taipingyang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93477493",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/qiaokou-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93477586",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/chongrenlu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93476521",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/liji-north-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93476524",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/youyi-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/xunlimen"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/dazhi-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/sanyang-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/huangpu-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512543",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/toudao-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94225242",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/erqi-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512540",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/xuzhouxincun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95318071",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/danshuichi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95787928",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/xinrong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512530",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/dijiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512667",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/tengzigang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512662",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/shekouxincheng"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512660",
+        "routes": [
+          "1-jinghe-to-hankou-north",
+          "1-hankou-north-to-jinghe"
+        ],
+        "stations": [
+          "1/hankou-north"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-fozuling-to-tianhe-international-airport"
+        ],
+        "stations": [
+          "2/tianhe-international-airport"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "两说：站表和车站条目信息框写岛式，应开左；车站条目的站层图画成侧式，开右。地图上两股道隔得开，中间放得下站台，按岛式推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512752",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-fozuling-to-tianhe-international-airport"
+        ],
+        "stations": [
+          "2/hangkongzongbu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "两说：站表和车站条目信息框写岛式，应开左；车站条目的站层图画成侧式，开右。地图上两股道隔得开，中间放得下站台，按岛式推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512750",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-fozuling-to-tianhe-international-airport"
+        ],
+        "stations": [
+          "2/songjiagang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-fozuling-to-tianhe-international-airport"
+        ],
+        "stations": [
+          "2/julong-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512747",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-fozuling-to-tianhe-international-airport"
+        ],
+        "stations": [
+          "2/panlongcheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92533847",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-fozuling-to-tianhe-international-airport"
+        ],
+        "stations": [
+          "2/hongtu-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512745",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-fozuling-to-tianhe-international-airport"
+        ],
+        "stations": [
+          "2/changqingcheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/jinyintan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/changqinghuayuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512508",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/changgang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95942216",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/hankou-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/fanhu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/wangjiadun-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512498",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/qingnian-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512497",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/zhongshan-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/xunlimen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/jianghan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/jiyuqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/pangxiejia"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512487",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/xiaoguishan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512486",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station"
+        ],
+        "stations": [
+          "2/hongshan-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512486",
+        "routes": [
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/hongshan-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "条目写 2 号线两条轨道夹在两座岛式站台中间，4 号线在外侧，按这个位置和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512484",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/zhongnan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512482",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/baotong-temple"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512480",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/jiedaokou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512478",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/guangbutun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93476131",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/huquan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95988572",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/yangjiawan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94840887",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/optics-valley-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94271104",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/luoxiong-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94229329",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/huazhong-university-of-science-and-technology"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512840",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/guanggu-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512825",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/jiayuan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96155916",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-jinyintan-to-wuhandong-railway-station",
+          "2-fozuling-to-tianhe-international-airport",
+          "2-wuhandong-railway-station-to-jinyintan"
+        ],
+        "stations": [
+          "2/wuhandong-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512836",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-fozuling-to-tianhe-international-airport"
+        ],
+        "stations": [
+          "2/huanglongshan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94229737",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-fozuling-to-tianhe-international-airport"
+        ],
+        "stations": [
+          "2/jinronggang-north"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512875",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-fozuling-to-tianhe-international-airport"
+        ],
+        "stations": [
+          "2/xiuhu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512821",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-fozuling-to-tianhe-international-airport"
+        ],
+        "stations": [
+          "2/canglong-east-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94229399",
+        "routes": [
+          "2-tianhe-international-airport-to-fozuling",
+          "2-fozuling-to-tianhe-international-airport"
+        ],
+        "stations": [
+          "2/fozuling"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512695",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/zhuanyang-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/dongfeng-motor-corporation"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512701",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/sports-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512644",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/sanjiaohu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512712",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/hanyang-long-distance-bus-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512720",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/sixin-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512718",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/taojialing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512716",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/longyangcun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/wangjiawan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/zongguan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95317893",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/shuangdun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/wuhan-business-district"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512699",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/yunfei-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/fanhu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512714",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/lingjiaohu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93408716",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard"
+        ],
+        "stations": [
+          "3/xianggang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93408716",
+        "routes": [
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/xianggang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95572497",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/huiji-2nd-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/zhaojiatiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512710",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/luojiazhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94225219",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/erqi-branch-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95318051",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/xingye-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95315604",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/houhu-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512586",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard",
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/citizens-home"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "wiki-3-stations",
+        "note": "不止两股道或上下叠，条目没有画清楚平时停哪边",
+        "routes": [
+          "3-zhuanyang-boulevard-to-hongtu-boulevard"
+        ],
+        "stations": [
+          "3/hongtu-boulevard"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92533847",
+        "routes": [
+          "3-hongtu-boulevard-to-zhuanyang-boulevard"
+        ],
+        "stations": [
+          "3/hongtu-boulevard"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96031165",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin"
+        ],
+        "stations": [
+          "4/bailin"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512925",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin"
+        ],
+        "stations": [
+          "4/xinmiaocun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512929",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin"
+        ],
+        "stations": [
+          "4/linzhang-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512930",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin"
+        ],
+        "stations": [
+          "4/caidian-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512936",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin"
+        ],
+        "stations": [
+          "4/fenghuang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512933",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin"
+        ],
+        "stations": [
+          "4/xinnong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512873",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin"
+        ],
+        "stations": [
+          "4/zhiyin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512938",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin"
+        ],
+        "stations": [
+          "4/jixian"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin"
+        ],
+        "stations": [
+          "4/xintian"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512630",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin"
+        ],
+        "stations": [
+          "4/huangjinkou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512628",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin"
+        ],
+        "stations": [
+          "4/mengjiapu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512627",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin"
+        ],
+        "stations": [
+          "4/yongantang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512626",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/yulong-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/wangjiawan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95317858",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/shilipu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512623",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/qilimiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512622",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/wulidun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512621",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/hanyang-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512585",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/zhongjiacun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512619",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/lanjiang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/fuxing-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目写明",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93595244",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station"
+        ],
+        "stations": [
+          "4/shouyi-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "往武汉火车站一侧写明是侧式站台，这一侧挨着岛式站台，图上没有写明，按位置推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93595244",
+        "routes": [
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/shouyi-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/wuchang-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512612",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/meiyuanxiaoqu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "条目写 2 号线两条轨道夹在两座岛式站台中间，4 号线在外侧，按这个位置和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512484",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/zhongnan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512486",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station"
+        ],
+        "stations": [
+          "4/hongshan-square"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512486",
+        "routes": [
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/hongshan-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96085410",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/chuhe-hanjie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512609",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/qingyuzui"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/dongting"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/yuejiazui"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512603",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/tieji-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512601",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/luojiagang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93476159",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/yuanlin-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512597",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/renhe-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512582",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/gongye-4th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512578",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/yangchunhu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-4-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "4-bailin-to-wuhan-railway-station",
+          "4-yulong-road-to-wuhan-railway-station",
+          "4-wuhan-railway-station-to-bailin",
+          "4-wuhan-railway-station-to-yulong-road"
+        ],
+        "stations": [
+          "4/wuhan-railway-station"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/hongxia"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/huangjiahu-wuhan-university-of-science-and-technology"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/hubei-university-of-chinese-medicine"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/baisha-6th-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/guangxia"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/zhangjiawan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/fenghuocun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/bapu-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/fuxing-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/pengliuyang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/simenkou-and-yellow-crane-tower"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/tanhualin-and-wushengmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station"
+        ],
+        "stations": [
+          "5/jiyuqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "how": "map",
+        "note": "资料没有写明开哪侧。地图上站台在车的这一侧，和站台形式一致",
+        "routes": [
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/jiyuqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/sancenglou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/sanjiao-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/xujiapeng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/yangyuan-and-tiesiyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/yujiatou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95317258",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/science-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/jianshe-2nd-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/heping-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/honggangcheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/qingyiju"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/gongrencun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/wugang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/changqian"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-5-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "5-hongxia-to-east-square-of-wuhan-railway-station",
+          "5-east-square-of-wuhan-railway-station-to-hongxia"
+        ],
+        "stations": [
+          "5/east-square-of-wuhan-railway-station"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/xincheng-11th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/matoutan-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/five-rings-sports-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/erya-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/haikou-3rd-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93514647",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/jinyinhu-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93514643",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/jinyinhu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/garden-expo-north"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93514966",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/polytechnic-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/changqinghuayuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93514741",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/yangchahu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95318043",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/shiqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94225164",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/tangjiadun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93514792",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/sanyanqiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/xianggang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512774",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/miaoli-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/dazhi-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/jianghan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512756",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/liuduqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512759",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/hanzheng-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512760",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/wusheng-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512761",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/qintai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512585",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/zhongjiacun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512783",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/maying-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512781",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/jiangang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512780",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/qianjincun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512762",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/north-international-expo-centre"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92538372",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/south-international-expo-centre"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512779",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/laoguancun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512778",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/jiangcheng-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512776",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation",
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/checheng-east-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512706",
+        "routes": [
+          "6-xincheng-11th-road-to-dongfeng-motor-corporation"
+        ],
+        "stations": [
+          "6/dongfeng-motor-corporation"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-6-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "6-dongfeng-motor-corporation-to-xincheng-11th-road"
+        ],
+        "stations": [
+          "6/dongfeng-motor-corporation"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square"
+        ],
+        "stations": [
+          "7/huangpi-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square"
+        ],
+        "stations": [
+          "7/baitai-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513035",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square"
+        ],
+        "stations": [
+          "7/qingzicun-rail-transit-industry-innovation-base"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square"
+        ],
+        "stations": [
+          "7/hengdian"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513040",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square"
+        ],
+        "stations": [
+          "7/yufu-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写双岛式，7 号线两股道夹在中间，外侧预留给 28 号线；地图上两股道只隔约 6 米，中间放不下站台，按这个位置推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95887736",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square"
+        ],
+        "stations": [
+          "7/tianyang-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513038",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square"
+        ],
+        "stations": [
+          "7/tenglong-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/julong-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513037",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/tangyunhai-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513036",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/machi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/garden-expo-north"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512692",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/garden-expo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769328",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/changmatou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/wuhan-business-district"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/wangjiadun-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512786",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/qushuilou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93408716",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen"
+        ],
+        "stations": [
+          "7/xianggang-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93408716",
+        "routes": [
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/xianggang-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/sanyang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/xujiapeng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/hubei-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769330",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/xinhe-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/pangxiejia"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769340",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/xiaodongmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-7-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/wuchang-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769337",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/ruian-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769345",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/jianan-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769318",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/hubei-university-of-technology"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96011880",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-banqiao",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-banqiao-to-julong-boulevard",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/banqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512649",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/yezhihu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769334",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/xinlucun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769373",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/dahualing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512909",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/jiangxiaketing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512911",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/tanxinpei-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512913",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/beihua-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512914",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/zhifang-avenue"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92799975",
+        "routes": [
+          "7-huangpi-square-to-qinglongshan-ditiexiaozhen",
+          "7-julong-boulevard-to-qinglongshan-ditiexiaozhen",
+          "7-qinglongshan-ditiexiaozhen-to-huangpi-square",
+          "7-qinglongshan-ditiexiaozhen-to-julong-boulevard"
+        ],
+        "stations": [
+          "7/qinglongshan-ditiexiaozhen"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里），平时用岛式站台发车",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512807",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village"
+        ],
+        "stations": [
+          "8/jintan-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里），到站在侧式站台下客",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512807",
+        "routes": [
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/jintan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/hongtu-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/tazihu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95318109",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/zhongyi-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/zhuyeshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/zhaojiatiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/huangpu-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/xujiapeng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/xudong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96171926",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/wangjiadun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/yuejiazui"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/liyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/hubei-provincial-museum-and-hubei-daily"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/zhongnan-hospital"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/shuiguohu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/hongshan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/xiaohongshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512480",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/jiedaokou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512955",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/mafangshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/wenzhi-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/wenchang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/hubei-academy-of-agricultural-sciences"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/mahu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512649",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/yezhihu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/huangjiahu-ditiexiaozhen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-8-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "8-jintan-road-to-military-athletes-village",
+          "8-military-athletes-village-to-jintan-road"
+        ],
+        "stations": [
+          "8/military-athletes-village"
+        ]
+      }
+    ],
+    "11": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96162808",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/jiangan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513081",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/ziyanghu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96113651",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/east-square-of-wuchang-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93728909",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/dingziqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512955",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/mafangshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-11-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/huquan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96113970",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/wuhan-sports-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94840887",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/optics-valley-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94229044",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/guanshan-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96155916",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/wuhandong-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769376",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/hukou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93476079",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/tongji-hospital"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93476059",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/guanggushengwuyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94228091",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/guanggu-4th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94057984",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/guanggu-5th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769371",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/guanggu-6th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769365",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/baoxie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769353",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/guanggu-7th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769378",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/changlingshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769367",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/weilai-1st-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769362",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/weilai-3rd-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94769347",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/zuoling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-11-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "11-jiangan-road-to-gedian-south-railway-station",
+          "11-gedian-south-railway-station-to-jiangan-road"
+        ],
+        "stations": [
+          "11/gedian-south-railway-station"
+        ]
+      }
+    ],
+    "12": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96152306",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/north-square-of-hankou-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95317915",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/huaanli"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95317905",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/hanxi-road-north"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95317893",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/shuangdun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95317881",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/hanxi-road-south"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95317867",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/hangang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95317858",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/shilipu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513097",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/moshuihu-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92539472",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/gangkoucun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92539904",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/fangcao-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92539907",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/sixin-middle-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92539908",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/sixin-south-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92546329",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/guoboxincheng"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92538372",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/south-international-expo-centre"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92539911",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/jiataohe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92540107",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/wuhan-academy-of-agricultural-sciences"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-12-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/guangxia"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92540106",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/hubei-academy-of-agricultural-sciences-south"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92540105",
+        "routes": [
+          "12-outer"
+        ],
+        "stations": [
+          "12/chuxiang-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92540105",
+        "routes": [
+          "12-inner"
+        ],
+        "stations": [
+          "12/chuxiang-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92540104",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/fuan-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92540103",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/ruian-street-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96113651",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/east-square-of-wuchang-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94840766",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/wuhan-no-15-senior-middle-school"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92540099",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/hejialong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92540097",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/gongzheng-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92540096",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/qinyuan-middle-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96171926",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/wangjiadun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94840738",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/tuanjie-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93476159",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/yuanlin-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94225290",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/gangduhuayuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）。站表写侧式，车站条目写 2 个岛式站台，两说不同；地图上两股道相距约 19 米，和岛式合得上",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95317258",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/science-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95318071",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/danshuichi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95317987",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/baibuting"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95318051",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/xingye-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95317961",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/houhu-4th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "双岛式，按车站条目站层图里股道和站台的位置推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95318109",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/zhongyi-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95318043",
+        "routes": [
+          "12-outer",
+          "12-inner"
+        ],
+        "stations": [
+          "12/shiqiao"
+        ]
+      }
+    ],
+    "16": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92538372",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/south-international-expo-centre"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512779",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/laoguancun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-16-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/south-taizihu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-16-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/zhuankou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-16-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/xiaojunshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-16-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/fenglin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-16-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/dajunshan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-16-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/guizihu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-16-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/mayinghe"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-16-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/xiezihe"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-16-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/wanhu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-16-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/zhoujiahe"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-16-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/shamao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-16-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "16-south-international-expo-centre-to-hannan-general-airport",
+          "16-hannan-general-airport-to-south-international-expo-centre"
+        ],
+        "stations": [
+          "16/hannan-general-airport"
+        ]
+      }
+    ],
+    "19": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "两说：站表写双岛式，车站条目信息框写 1 个岛式站台。地图上两股道只隔约 5 米，中间放不下站台，按双岛式、车停中间两股推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96114877",
+        "routes": [
+          "19-west-square-of-wuhan-railway-station-to-xinyuexi-park",
+          "19-xinyuexi-park-to-west-square-of-wuhan-railway-station"
+        ],
+        "stations": [
+          "19/west-square-of-wuhan-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93507598",
+        "routes": [
+          "19-west-square-of-wuhan-railway-station-to-xinyuexi-park",
+          "19-xinyuexi-park-to-west-square-of-wuhan-railway-station"
+        ],
+        "stations": [
+          "19/wudong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93507594",
+        "routes": [
+          "19-west-square-of-wuhan-railway-station-to-xinyuexi-park",
+          "19-xinyuexi-park-to-west-square-of-wuhan-railway-station"
+        ],
+        "stations": [
+          "19/gujiashan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92513051",
+        "routes": [
+          "19-west-square-of-wuhan-railway-station-to-xinyuexi-park",
+          "19-xinyuexi-park-to-west-square-of-wuhan-railway-station"
+        ],
+        "stations": [
+          "19/huashanxincheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93507592",
+        "routes": [
+          "19-west-square-of-wuhan-railway-station-to-xinyuexi-park",
+          "19-xinyuexi-park-to-west-square-of-wuhan-railway-station"
+        ],
+        "stations": [
+          "19/huashanhe"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-19-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "19-west-square-of-wuhan-railway-station-to-xinyuexi-park",
+          "19-xinyuexi-park-to-west-square-of-wuhan-railway-station"
+        ],
+        "stations": [
+          "19/guanggu-5th-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94229513",
+        "routes": [
+          "19-west-square-of-wuhan-railway-station-to-xinyuexi-park",
+          "19-xinyuexi-park-to-west-square-of-wuhan-railway-station"
+        ],
+        "stations": [
+          "19/xinyuexi-park"
+        ]
+      }
+    ],
+    "21": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "双岛式，按车站条目站层图里股道和站台的位置推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95318109",
+        "routes": [
+          "21-zhongyi-road-to-jintai"
+        ],
+        "stations": [
+          "21/zhongyi-road"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "wiki-21-stations",
+        "note": "不止两股道或上下叠，条目没有画清楚平时停哪边",
+        "routes": [
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/zhongyi-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95315613",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/xinchun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95315604",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/houhu-boulevard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512842",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/baibutinghuayuan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95787928",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/xinrong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512861",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/xingfuwan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512854",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/zhujiahe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-21-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/shenjiaji"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512864",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/qinglong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512865",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/gaoche"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512849",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/wuhu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512867",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/shakou"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512860",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/junmincun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512853",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/wuhan-bioengineering-institute"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512859",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/yangluo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92512848",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/yangluo-development-zone"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "车站条目的站台图写明（图是按模板画的，左右写在模板里）",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94225346",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/shigang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-21-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "21-zhongyi-road-to-jintai",
+          "21-jintai-to-zhongyi-road"
+        ],
+        "stations": [
+          "21/jintai"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

@@ -1,8 +1,8 @@
-import type { SoundMoment } from './params.ts'
+import type { Notice, SoundMoment } from './params.ts'
 
 // 只响一次的声音。比较相邻两次送来的状态得出，不另接事件：门的每个状态都长过一帧，所以不会漏，状态没变就不会重复。
 
-export type Cue = 'closeChime' | 'openChime' | 'lock' | 'openStop' | 'release'
+export type Cue = 'closeChime' | 'openChime' | 'lock' | 'openStop' | 'release' | Notice
 
 export interface Cues {
   next(now: SoundMoment): readonly Cue[]
@@ -16,7 +16,7 @@ const PRESSED = 0.12, RELEASED = 0.04
 const HOLD_S = 0.2
 
 export function createCues(): Cues {
-  let door: SoundMoment['door'] | null = null, isPressed = false, letGoS: number | null = null
+  let door: SoundMoment['door'] | null = null, isPressed = false, letGoS: number | null = null, notice: Notice | null = null
 
   function doorCue(next: SoundMoment['door']): Cue | null {
     const was = door
@@ -44,11 +44,12 @@ export function createCues(): Cues {
 
   return {
     next(now) {
-      const cue = doorCue(now.door), released = hasReleased(now)
-      return now.isOver ? [] : [...(cue ? [cue] : []), ...(released ? ['release' as const] : [])]
+      const cue = doorCue(now.door), released = hasReleased(now), was = notice
+      notice = now.notice ?? null
+      return now.isOver ? [] : [...(cue ? [cue] : []), ...(released ? ['release' as const] : []), ...(notice && notice !== was ? [notice] : [])]
     },
     reset() {
-      door = letGoS = null
+      door = letGoS = notice = null
       isPressed = false
     },
   }

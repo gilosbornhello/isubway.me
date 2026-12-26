@@ -58,7 +58,7 @@ export interface MetroDesk {
   readonly lamps: { readonly overspeed: boolean; readonly aligned: boolean; readonly locked: boolean; readonly braking: boolean; readonly emergency: boolean }
   /** 现在按了有用的，和开着的辅助进站，亮起来 */
   readonly ready: readonly DeskAction[]
-  /** 左上小窗：离停车点多远，照七成左右的力度现在最快多少；按限速开时不超过 mostKmh。太远、开着门时不显示 */
+  /** 左上小窗：离停车点多远，照七成左右的力度现在最快多少，不超过 mostKmh。太远、开着门时不显示 */
   readonly next: { readonly aheadM: number; readonly codeKmh: number } | null
 }
 /** 小窗只有三位数 */

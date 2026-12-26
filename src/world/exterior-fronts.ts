@@ -47,6 +47,8 @@ function outOf(rows: readonly Row[], y: number): number {
 }
 /** 灯面离前脸多远 */
 const LAMP_PROUD_M = 0.024
+/** 前脸连车钩最多伸出多少，停车位置和前后车的空当照它留 */
+const REACH_M = 1.3
 /** 灯的中心：离中线、离轨面、伸出车体端面多远。按 3 m 宽算。光斑也照这个放 */
 export interface LampSpot { readonly lateralM: number; readonly heightM: number; readonly outM: number }
 export function lampOf(kind: FrontKind): LampSpot {
@@ -76,6 +78,16 @@ export function drawFront(draw: Draw, kind: FrontKind, { halfM, topM, mark }: { 
     patch(x0, x1, lamp.y0, lamp.y1, look.lamp, LAMP_PROUD_M)
   }
   if (seam) patch(-0.05, 0.05, seam[0], seam[1], look.body, 0.018)
+  // 车钩：一段钩身，前面一块方的钩头。样子是示意。鼻子长的车头收在罩里，不露出来；胶轮小车没有资料，也不画
+  if (kind !== 'view' && outAt(0.72) + 0.42 < REACH_M) for (const [half, y0, y1, fromM, toM, face] of [[0.09, 0.62, 0.8, 0, 0.3, look.under], [0.19, 0.52, 0.9, 0.3, 0.42, look.mask]] as const) {
+    const back = -outAt(0.72) - fromM, front = -outAt(0.72) - toM
+    draw([[half, y0, front], [-half, y0, front], [-half, y1, front], [half, y1, front]], face)
+    draw([[half, y1, front], [-half, y1, front], [-half, y1, back], [half, y1, back]], face)
+    for (const side of [-1, 1]) {
+      const near: Vec3 = [side * half, y0, front], far: Vec3 = [side * half, y0, back], farTop: Vec3 = [side * half, y1, back], nearTop: Vec3 = [side * half, y1, front]
+      draw(side > 0 ? [far, near, nearTop, farTop] : [near, far, farTop, nearTop], face)
+    }
+  }
   if (wiper) patch(0.3, 0.34, wiper[0], wiper[1], look.under, 0.02)
   const digits = markY === null ? [] : [...(mark ?? '')].filter((letter) => letter in DIGITS), stepM = DIGIT_M * 1.5
   digits.forEach((digit, k) => {

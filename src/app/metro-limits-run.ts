@@ -1,5 +1,7 @@
 import { createMetroLog, type CurveSample, type CurveStop, type LogMark, type MetroLog } from '../core/metro-score.ts'
 import { fastestAt, guardCommand, limitAt, METRO_ATC_START, readLimits, stepMetroAtc, type MetroAtcState, type MetroLimitView, type SpeedLimit } from '../core/metro-atc.ts'
+import type { DutyState } from '../core/metro-watch.ts'
+import type { EventState } from '../core/metro-events.ts'
 import type { MetroCommand, MetroEvent, MetroRules, MetroSnapshot } from '../core/metro.ts'
 import type { ScoreCard } from '../core/score.ts'
 import type { TripPlan } from '../line/metro-drive.ts'
@@ -20,6 +22,8 @@ export interface LimitWatch {
   before(command: MetroCommand, now: MetroSnapshot, isAuto?: boolean): MetroCommand
   after(before: MetroSnapshot, now: MetroSnapshot, events: readonly MetroEvent[], handle: number): void
   sight(now: MetroSnapshot): LimitSight
+  /** 防护现在在做什么。比 sight 省事，每一步都能问 */
+  readonly intervention: MetroAtcState['intervention']
   /** 小屏上的「最快」最多写多少，不高于允许速度。轻松开不管，为 null */
   mostKmh(now: MetroSnapshot): number | null
   report(): MetroReport
@@ -36,24 +40,28 @@ export function dropFirst({ v, stop }: MetroSnapshot, { next, drop }: Pick<Limit
   return first && v * 3.6 > first.kmh && first.aheadM < stop.distanceM - v * v / (2 * assistMs2) ? first : null
 }
 
-export interface LimitMark { readonly state: MetroAtcState; readonly log: LogMark }
+/** 小屏上的「最快」不高于多少。轻松开看守不管，但也不写得比限速牌高，免得两处对不上 */
+export const mostShownKmh = (limits: readonly SpeedLimit[], { x }: Pick<MetroSnapshot, 'x'>, lengthM: number, { assistMs2 }: Pick<MetroRules, 'assistMs2'>): number => fastestAt(limits, x, lengthM, assistMs2)
 
-export interface LimitWatchOptions { readonly mode: DriveMode; readonly plan: Pick<TripPlan, 'stations' | 'stopsM'>; readonly limits: readonly SpeedLimit[]; /** 整列车长 */ readonly lengthM: number; readonly rules: MetroRules }
-export function createLimitWatch({ mode, plan: { stations, stopsM }, limits, lengthM, rules }: LimitWatchOptions): LimitWatch {
-  const log: MetroLog = createMetroLog({ stations, stopsM, limits, lengthM }), start = log.mark()
+export interface LimitMark { readonly state: MetroAtcState; readonly log: LogMark; /** 运行事件走到哪一步，见 metro-events-run.ts */ readonly events?: EventState; /** 值守做得怎样，见 metro-watch-run.ts */ readonly duty?: DutyState }
+
+export interface LimitWatchOptions { readonly mode: DriveMode; readonly plan: Pick<TripPlan, 'stations' | 'stopsM'>; readonly limits: readonly SpeedLimit[]; /** 整列车长 */ readonly lengthM: number; readonly rules: MetroRules; /** 会变的限速，每次现取。不给就一直是 limits */ readonly live?: () => readonly SpeedLimit[]; /** 见 MetroTrip */ readonly isExcused?: (station: number) => boolean }
+export function createLimitWatch({ mode, plan: { stations, stopsM }, limits, lengthM, rules, live = () => limits, isExcused }: LimitWatchOptions): LimitWatch {
+  const log: MetroLog = createMetroLog({ stations, stopsM, limits, lengthM, live, ...(isExcused && { isExcused }) }), start = log.mark()
   let state = METRO_ATC_START
   return {
     mode,
     before(command, { tick, x, v }, isAuto = false) {
       if (mode === 'easy') return command
-      const step = stepMetroAtc(state, { tick, x, v, a: log.a, handle: isAuto ? 0 : command.handle }, limitAt(limits, x, lengthM))
+      const step = stepMetroAtc(state, { tick, x, v, a: log.a, handle: isAuto ? 0 : command.handle }, limitAt(live(), x, lengthM))
       state = step.state
       log.addAtc(step.events)
       return guardCommand(state, command)
     },
     after: log.add,
-    sight: ({ x, v }) => ({ ...readLimits(limits, { x, v, a: log.a }, lengthM, rules), intervention: state.intervention, needHandleNeutral: state.needHandleNeutral }),
-    mostKmh: ({ x }) => (mode === 'limits' ? fastestAt(limits, x, lengthM, rules.assistMs2) : null),
+    get intervention() { return state.intervention },
+    sight: ({ x, v }) => ({ ...readLimits(live(), { x, v, a: log.a }, lengthM, rules), intervention: state.intervention, needHandleNeutral: state.needHandleNeutral }),
+    mostKmh: ({ x }) => (mode === 'limits' ? fastestAt(live(), x, lengthM, rules.assistMs2) : null),
     report: () => ({ samples: log.curve(), stops: log.stops(), score: mode === 'limits' ? log.score(rules) : null }),
     mark: () => ({ state, log: log.mark() }),
     rewind(mark) {

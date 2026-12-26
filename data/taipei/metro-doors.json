@@ -1,0 +1,2391 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-br": {
+      "title": "文湖線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96214171",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-r": {
+      "title": "淡水信義線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96204484",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-rx": {
+      "title": "新北投支線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96119261",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-g": {
+      "title": "松山新店線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96214207",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-gx": {
+      "title": "小碧潭支線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96216819",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-o": {
+      "title": "中和新蘆線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96214215",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-bl": {
+      "title": "板南線",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96204505",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、站台形式、开通日期、里程、最高速度、供电、车型、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-stations": {
+      "title": "Category:台北捷運車站",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/wiki/Category:台北捷運車站",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里写的开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-stations": {
+      "title": "Category:Taipei Metro stations",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Category:Taipei_Metro_stations",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里的站层表：每个站台哪条线、往哪边、开哪侧门。出自哪一版写在说明里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "r": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-r",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/guangci-fengtian-temple"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-r",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-tamsui-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/tamsui"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Xiangshan metro station，1385681129 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/xiangshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/taipei-101-world-trade-center",
+          "r/daan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Xinyi Anhe metro station，1385680930 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/xinyi-anhe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Daan Park metro station，1385680823 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/daan-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou"
+        ],
+        "stations": [
+          "r/dongmen"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/chiang-kai-shek-memorial-hall"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/dongmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou"
+        ],
+        "stations": [
+          "r/chiang-kai-shek-memorial-hall"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（NTU Hospital metro station，1385680585 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/ntu-hospital"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Taipei Main Station，1388812179 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/taipei-main-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Zhongshan metro station，1371649063 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/zhongshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Shuanglian metro station，1372139295 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/shuanglian"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Minquan West Road metro station，1371649411 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/minquan-west-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Yuanshan metro station，1385681705 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/yuanshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Jiantan metro station，1385679942 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/jiantan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Shilin metro station，1385679820 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/shilin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Zhishan metro station，1385679662 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/zhishan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Mingde metro station，1385679543 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/mingde"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Shipai metro station，1377265145 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/shipai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Qilian metro station，1384421076 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/qilian"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Qiyan metro station，1377265155 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-tamsui-to-guangci-fengtian-temple",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/qiyan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明。中文条目另写奇岩到复兴岗是全网唯一靠左行车的一段，所以对向轨道在右边",
+        "also": [
+          {
+            "source": "zh-stations",
+            "page": "https://zh.wikipedia.org/w/index.php?oldid=96208099"
+          }
+        ],
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui"
+        ],
+        "stations": [
+          "r/beitou"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "zh-stations",
+        "note": "小交路在这里折返。中文条目写这些车停 3 号站台，画面上停的是全程车那两股，开哪侧写未知。奇岩到复兴岗一段靠左行车，所以对向轨道在右边",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96208099",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "r-guangci-fengtian-temple-to-beitou",
+          "r-beitou-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/beitou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Beitou metro station，1372275019 版）",
+        "routes": [
+          "r-tamsui-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/beitou"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Fuxinggang metro station，1385680224 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-tamsui-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/fuxinggang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Zhongyi metro station，1377265179 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-tamsui-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/zhongyi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Guandu metro station，1385680388 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-tamsui-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/guandu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Zhuwei metro station，1377265196 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-tamsui-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/zhuwei"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Hongshulin station，1372342677 版）",
+        "routes": [
+          "r-guangci-fengtian-temple-to-tamsui",
+          "r-tamsui-to-guangci-fengtian-temple"
+        ],
+        "stations": [
+          "r/hongshulin"
+        ]
+      }
+    ],
+    "rx": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "中文条目写 4 号站台开右门，两份条目的站层图也都画在往新北投的车右边；英文条目文字写左，和它自己的图对不上，按中文条目",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96208099",
+        "claims": [
+          {
+            "side": "right",
+            "source": "zh-stations",
+            "page": "https://zh.wikipedia.org/w/index.php?oldid=96208099"
+          },
+          {
+            "side": "left",
+            "source": "en-stations"
+          }
+        ],
+        "routes": [
+          "rx-beitou-to-xinbeitou"
+        ],
+        "stations": [
+          "rx/beitou"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-rx",
+        "note": "中文条目写支线只用 4 号站台，地图把进站的车画在另一股上，停哪一侧没有定论",
+        "routes": [
+          "rx-xinbeitou-to-beitou"
+        ],
+        "stations": [
+          "rx/beitou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-rx",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "rx-beitou-to-xinbeitou",
+          "rx-xinbeitou-to-beitou"
+        ],
+        "stations": [
+          "rx/xinbeitou"
+        ]
+      }
+    ],
+    "g": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Xindian metro station，1368438003 版）",
+        "routes": [
+          "g-xindian-to-songshan"
+        ],
+        "stations": [
+          "g/xindian"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-g",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "g-songshan-to-xindian"
+        ],
+        "stations": [
+          "g/xindian"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-g",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-taipower-building-to-songshan"
+        ],
+        "stations": [
+          "g/nanjing-fuxing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-g",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-taipower-building-to-songshan",
+          "g-songshan-to-xindian",
+          "g-songshan-to-taipower-building"
+        ],
+        "stations": [
+          "g/songshan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Xindian District Office metro station，1373885900 版）",
+        "also": [
+          {
+            "source": "zh-stations",
+            "page": "https://zh.wikipedia.org/w/index.php?oldid=95768546"
+          }
+        ],
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-songshan-to-xindian"
+        ],
+        "stations": [
+          "g/xindian-district-office"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Qizhang metro station，1371653711 版）",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-songshan-to-xindian"
+        ],
+        "stations": [
+          "g/qizhang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Dapinglin metro station，1357703335 版）",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-songshan-to-xindian"
+        ],
+        "stations": [
+          "g/dapinglin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Jingmei metro station，1358178587 版）",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-songshan-to-xindian"
+        ],
+        "stations": [
+          "g/jingmei"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Wanlong metro station，1386913239 版）",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-songshan-to-xindian"
+        ],
+        "stations": [
+          "g/wanlong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Gongguan metro station，1373886675 版）",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-songshan-to-xindian"
+        ],
+        "stations": [
+          "g/gongguan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Taipower Building metro station，1387823870 版）",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-taipower-building-to-songshan",
+          "g-songshan-to-xindian",
+          "g-songshan-to-taipower-building"
+        ],
+        "stations": [
+          "g/taipower-building"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-taipower-building-to-songshan"
+        ],
+        "stations": [
+          "g/guting",
+          "g/ximen"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "g-songshan-to-xindian",
+          "g-songshan-to-taipower-building"
+        ],
+        "stations": [
+          "g/chiang-kai-shek-memorial-hall"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "g-songshan-to-xindian",
+          "g-songshan-to-taipower-building"
+        ],
+        "stations": [
+          "g/guting",
+          "g/ximen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-taipower-building-to-songshan"
+        ],
+        "stations": [
+          "g/chiang-kai-shek-memorial-hall"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Xiaonanmen metro station，1371639369 版）",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-taipower-building-to-songshan",
+          "g-songshan-to-xindian",
+          "g-songshan-to-taipower-building"
+        ],
+        "stations": [
+          "g/xiaonanmen"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Beimen metro station，1371639663 版）",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-taipower-building-to-songshan",
+          "g-songshan-to-xindian",
+          "g-songshan-to-taipower-building"
+        ],
+        "stations": [
+          "g/beimen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Zhongshan metro station，1371649063 版）",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-taipower-building-to-songshan",
+          "g-songshan-to-xindian",
+          "g-songshan-to-taipower-building"
+        ],
+        "stations": [
+          "g/zhongshan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Songjiang Nanjing metro station，1371654896 版）",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-taipower-building-to-songshan",
+          "g-songshan-to-xindian",
+          "g-songshan-to-taipower-building"
+        ],
+        "stations": [
+          "g/songjiang-nanjing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Nanjing Fuxing metro station，1371648096 版）",
+        "routes": [
+          "g-songshan-to-xindian",
+          "g-songshan-to-taipower-building"
+        ],
+        "stations": [
+          "g/nanjing-fuxing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Taipei Arena metro station，1373890137 版）",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-taipower-building-to-songshan",
+          "g-songshan-to-xindian",
+          "g-songshan-to-taipower-building"
+        ],
+        "stations": [
+          "g/taipei-arena"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Nanjing Sanmin metro station，1373891817 版）",
+        "routes": [
+          "g-xindian-to-songshan",
+          "g-taipower-building-to-songshan",
+          "g-songshan-to-xindian",
+          "g-songshan-to-taipower-building"
+        ],
+        "stations": [
+          "g/nanjing-sanmin"
+        ]
+      }
+    ],
+    "gx": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-gx",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "gx-qizhang-to-xiaobitan",
+          "gx-xiaobitan-to-qizhang"
+        ],
+        "stations": [
+          "gx/qizhang",
+          "gx/xiaobitan"
+        ]
+      }
+    ],
+    "o": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Nanshijiao metro station，1370956333 版）",
+        "routes": [
+          "o-nanshijiao-to-huilong"
+        ],
+        "stations": [
+          "o/nanshijiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-o",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/nanshijiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-o",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "o-nanshijiao-to-huilong"
+        ],
+        "stations": [
+          "o/songjiang-nanjing",
+          "o/daqiaotou",
+          "o/touqianzhuang",
+          "o/huilong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，上下两层",
+        "routes": [
+          "o-nanshijiao-to-huilong"
+        ],
+        "stations": [
+          "o/jingan",
+          "o/taipei-bridge"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，上下两层",
+        "routes": [
+          "o-nanshijiao-to-huilong",
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/yongan-market"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，上下两层",
+        "routes": [
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/jingan",
+          "o/taipei-bridge"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Dingxi metro station，1370906672 版）",
+        "routes": [
+          "o-nanshijiao-to-huilong",
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/dingxi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "o-nanshijiao-to-huilong"
+        ],
+        "stations": [
+          "o/guting"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/dongmen"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/guting"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "o-nanshijiao-to-huilong"
+        ],
+        "stations": [
+          "o/dongmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Zhongxiao Xinsheng metro station，1370804740 版）",
+        "routes": [
+          "o-nanshijiao-to-huilong",
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/zhongxiao-xinsheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Songjiang Nanjing metro station，1371654896 版）",
+        "routes": [
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/songjiang-nanjing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Xingtian Temple metro station，1372139164 版）",
+        "routes": [
+          "o-nanshijiao-to-huilong",
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/xingtian-temple"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Zhongshan Elementary School metro station，1376629076 版）",
+        "routes": [
+          "o-nanshijiao-to-huilong",
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/zhongshan-elementary-school"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Minquan West Road metro station，1371649411 版）",
+        "routes": [
+          "o-nanshijiao-to-huilong",
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/minquan-west-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Daqiaotou metro station，1387294232 版）",
+        "routes": [
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/daqiaotou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Cailiao metro station，1357791869 版）",
+        "routes": [
+          "o-nanshijiao-to-huilong",
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/cailiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sanchong metro station，1379663538 版）",
+        "routes": [
+          "o-nanshijiao-to-huilong",
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/sanchong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Xianse Temple metro station，1388823122 版）",
+        "routes": [
+          "o-nanshijiao-to-huilong",
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/xianse-temple"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Touqianzhuang metro station，1387328636 版）",
+        "routes": [
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/touqianzhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Xinzhuang metro station，1376702137 版）",
+        "routes": [
+          "o-nanshijiao-to-huilong",
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/xinzhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Fu Jen University metro station，1376704260 版）",
+        "routes": [
+          "o-nanshijiao-to-huilong",
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/fu-jen-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Danfeng metro station，1376704999 版）",
+        "routes": [
+          "o-nanshijiao-to-huilong",
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/danfeng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Huilong metro station，1371659685 版）",
+        "routes": [
+          "o-huilong-to-nanshijiao"
+        ],
+        "stations": [
+          "o/huilong"
+        ]
+      }
+    ],
+    "ol": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Nanshijiao metro station，1370956333 版）",
+        "routes": [
+          "ol-nanshijiao-to-luzhou"
+        ],
+        "stations": [
+          "ol/nanshijiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-o",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/nanshijiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-o",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "ol-nanshijiao-to-luzhou"
+        ],
+        "stations": [
+          "ol/songjiang-nanjing",
+          "ol/luzhou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，上下两层",
+        "routes": [
+          "ol-nanshijiao-to-luzhou"
+        ],
+        "stations": [
+          "ol/jingan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，上下两层",
+        "routes": [
+          "ol-nanshijiao-to-luzhou",
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/yongan-market"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，上下两层",
+        "routes": [
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/jingan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Dingxi metro station，1370906672 版）",
+        "routes": [
+          "ol-nanshijiao-to-luzhou",
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/dingxi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "ol-nanshijiao-to-luzhou"
+        ],
+        "stations": [
+          "ol/guting"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/dongmen"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/guting"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "ol-nanshijiao-to-luzhou"
+        ],
+        "stations": [
+          "ol/dongmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Zhongxiao Xinsheng metro station，1370804740 版）",
+        "routes": [
+          "ol-nanshijiao-to-luzhou",
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/zhongxiao-xinsheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Songjiang Nanjing metro station，1371654896 版）",
+        "routes": [
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/songjiang-nanjing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Xingtian Temple metro station，1372139164 版）",
+        "routes": [
+          "ol-nanshijiao-to-luzhou",
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/xingtian-temple"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Zhongshan Elementary School metro station，1376629076 版）",
+        "routes": [
+          "ol-nanshijiao-to-luzhou",
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/zhongshan-elementary-school"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Minquan West Road metro station，1371649411 版）",
+        "routes": [
+          "ol-nanshijiao-to-luzhou",
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/minquan-west-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Daqiaotou metro station，1387294232 版）",
+        "routes": [
+          "ol-nanshijiao-to-luzhou",
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/daqiaotou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sanchong Elementary School metro station，1376705953 版）",
+        "routes": [
+          "ol-nanshijiao-to-luzhou",
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/sanchong-elementary-school"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sanhe Junior High School metro station，1376706508 版）",
+        "routes": [
+          "ol-nanshijiao-to-luzhou",
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/sanhe-junior-high-school"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（St Ignatius High School metro station，1372140241 版）",
+        "routes": [
+          "ol-nanshijiao-to-luzhou",
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/st-ignatius-high-school"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sanmin Senior High School metro station，1376707758 版）",
+        "routes": [
+          "ol-nanshijiao-to-luzhou",
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/sanmin-senior-high-school"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Luzhou metro station，1372161085 版）",
+        "routes": [
+          "ol-luzhou-to-nanshijiao"
+        ],
+        "stations": [
+          "ol/luzhou"
+        ]
+      }
+    ],
+    "bl": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-bl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu"
+        ],
+        "stations": [
+          "bl/dingpu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-bl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/zhongxiao-dunhua"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-bl",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/sun-yat-sen-memorial-hall"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Yongning metro station，1372162020 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu"
+        ],
+        "stations": [
+          "bl/yongning"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tucheng metro station，1372162263 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu"
+        ],
+        "stations": [
+          "bl/tucheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Haishan metro station，1360128370 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu"
+        ],
+        "stations": [
+          "bl/haishan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Far Eastern Hospital metro station，1370973197 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/far-eastern-hospital"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，上下两层",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center"
+        ],
+        "stations": [
+          "bl/fuzhong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，上下两层",
+        "routes": [
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/fuzhong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center"
+        ],
+        "stations": [
+          "bl/banqiao",
+          "bl/zhongxiao-fuxing",
+          "bl/zhongxiao-dunhua",
+          "bl/houshanpi",
+          "bl/taipei-nangang-exhibition-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Banqiao station，1382365479 版）",
+        "routes": [
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/banqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Xinpu metro station，1372164323 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/xinpu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Jiangzicui metro station，1371195802 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/jiangzicui"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Longshan Temple metro station，1375299609 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/longshan-temple"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center"
+        ],
+        "stations": [
+          "bl/ximen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明，两条线同站台换乘",
+        "routes": [
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/ximen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Taipei Main Station，1388812179 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/taipei-main-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Shandao Temple metro station，1389204265 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/shandao-temple"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Zhongxiao Xinsheng metro station，1370804740 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/zhongxiao-xinsheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Zhongxiao Fuxing metro station，1370804737 版）",
+        "routes": [
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/zhongxiao-fuxing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Taipei City Hall metro station，1371203379 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/taipei-city-hall"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Yongchun metro station，1389824474 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/yongchun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Houshanpi metro station，1384328225 版）",
+        "routes": [
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/houshanpi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kunyang metro station，1360127449 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/kunyang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Nangang station，1372164988 版）",
+        "routes": [
+          "bl-dingpu-to-taipei-nangang-exhibition-center",
+          "bl-far-eastern-hospital-to-taipei-nangang-exhibition-center",
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/nangang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Taipei Nangang Exhibition Center metro station，1372137710 版）",
+        "routes": [
+          "bl-taipei-nangang-exhibition-center-to-dingpu",
+          "bl-taipei-nangang-exhibition-center-to-far-eastern-hospital"
+        ],
+        "stations": [
+          "bl/taipei-nangang-exhibition-center"
+        ]
+      }
+    ],
+    "br": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-br",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/taipei-zoo",
+          "br/daan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Muzha metro station，1372336586 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/muzha"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Wanfang Community metro station，1372336914 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/wanfang-community"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Wanfang Hospital metro station，1372338700 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/wanfang-hospital"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Xinhai metro station，1372344014 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/xinhai"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Linguang metro station，1376807867 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/linguang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Liuzhangli metro station，1376808438 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/liuzhangli"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Technology Building metro station，1376809410 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/technology-building"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Zhongxiao Fuxing metro station，1370804737 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/zhongxiao-fuxing"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Nanjing Fuxing metro station，1371648096 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/nanjing-fuxing"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Zhongshan Junior High School metro station，1372346463 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/zhongshan-junior-high-school"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Songshan Airport metro station，1371648434 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/songshan-airport"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Dazhi metro station，1376810112 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/dazhi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Jiannan Road metro station，1372164132 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/jiannan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Xihu metro station，1376993648 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/xihu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Gangqian metro station，1376995123 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/gangqian"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Wende metro station，1376995255 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/wende"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Neihu metro station，1376996168 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/neihu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Dahu Park metro station，1376996185 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/dahu-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Huzhou metro station，1376996189 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/huzhou"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Donghu metro station，1357702769 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/donghu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Nangang Software Park metro station，1376996194 版）",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center",
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/nangang-software-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "br-taipei-zoo-to-taipei-nangang-exhibition-center"
+        ],
+        "stations": [
+          "br/taipei-nangang-exhibition-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Taipei Nangang Exhibition Center metro station，1372137710 版）",
+        "routes": [
+          "br-taipei-nangang-exhibition-center-to-taipei-zoo"
+        ],
+        "stations": [
+          "br/taipei-nangang-exhibition-center"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

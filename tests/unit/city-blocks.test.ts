@@ -6,6 +6,7 @@ import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import type { ShanghaiCity, ShanghaiCorridor, ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { createBlocks, mappedBlocks, type Block } from '../../src/world/city-blocks.ts'
 import { createTrackHeights, HEIGHT_M } from '../../src/world/city-heights.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 // 示意街区和轨道高低。两样都没有资料，只要求：固定、合地形、连续、不压江河和轨道。
 
@@ -73,7 +74,7 @@ test('有资料的楼照资料：位置不动，高度用公开值，外框压�
 })
 
 test('轨道高低：地下低于地面，高架高于路面，过渡平顺，首尾和岔口接得上', () => {
-  const heights = createTrackHeights(network)
+  const heights = createTrackHeights(network, readRise('shanghai'))
   for (const info of [...network.routes].filter((r) => r.line !== 'maglev')) {
     const route = routes.route(info.id), at = heights.along(info.id)
     let last = at(0)

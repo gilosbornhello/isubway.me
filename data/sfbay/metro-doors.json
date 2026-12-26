@@ -1,0 +1,984 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "stations": {
+      "title": "Category:Bay Area Rapid Transit stations",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Category:Bay_Area_Rapid_Transit_stations",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里写的站台形式和启用日期。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "bart-stops": {
+      "title": "BART GTFS Schedules 的站台号",
+      "publisher": "San Francisco Bay Area Rapid Transit District",
+      "url": "https://www.bart.gov/dev/schedules/google_transit.zip",
+      "date": "2027-01-11 起生效",
+      "accessed": "2026-12-25",
+      "scope": "各线各方向平时停几号站台。和地图上站台的编号、位置对着看，推哪侧开门",
+      "licence": "BART Developer License Agreement：可以使用、复制、再分发，不能用它的商标",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "orange": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "orange-richmond-to-berryessa-north-san-jos",
+          "orange-berryessa-north-san-jos-to-richmond"
+        ],
+        "stations": [
+          "orange/richmond",
+          "orange/north-berkeley",
+          "orange/downtown-berkeley",
+          "orange/ashby",
+          "orange/lake-merritt"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "orange-berryessa-north-san-jos-to-richmond"
+        ],
+        "stations": [
+          "orange/berryessa-north-san-jos"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "orange-richmond-to-berryessa-north-san-jos",
+          "orange-berryessa-north-san-jos-to-richmond"
+        ],
+        "stations": [
+          "orange/el-cerrito-del-norte",
+          "orange/el-cerrito-plaza",
+          "orange/fruitvale",
+          "orange/san-leandro",
+          "orange/hayward",
+          "orange/south-hayward",
+          "orange/union-city"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "orange-richmond-to-berryessa-north-san-jos"
+        ],
+        "stations": [
+          "orange/milpitas"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "orange-richmond-to-berryessa-north-san-jos",
+          "orange-berryessa-north-san-jos-to-richmond"
+        ],
+        "stations": [
+          "orange/macarthur"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "bart-stops",
+        "note": "官方时刻表文件写停 2 号站台，地图上 2 号站台在行车方向的右边。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "orange-richmond-to-berryessa-north-san-jos"
+        ],
+        "stations": [
+          "orange/19th-street-oakland",
+          "orange/12th-street-oakland-city-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "bart-stops",
+        "note": "官方时刻表文件写停 1 号站台，地图上 1 号站台在行车方向的左边。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "orange-berryessa-north-san-jos-to-richmond"
+        ],
+        "stations": [
+          "orange/19th-street-oakland",
+          "orange/12th-street-oakland-city-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "orange-richmond-to-berryessa-north-san-jos",
+          "orange-berryessa-north-san-jos-to-richmond"
+        ],
+        "stations": [
+          "orange/coliseum",
+          "orange/bay-fair",
+          "orange/warm-springs-south-fremont"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "orange-richmond-to-berryessa-north-san-jos"
+        ],
+        "stations": [
+          "orange/berryessa-north-san-jos"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "stations",
+        "note": "条目写两座侧式站台，照它开右门；地图上两个方向量得站台都在左边，像一座岛式。对不上，不挑",
+        "routes": [
+          "orange-richmond-to-berryessa-north-san-jos",
+          "orange-berryessa-north-san-jos-to-richmond"
+        ],
+        "stations": [
+          "orange/fremont"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "orange-berryessa-north-san-jos-to-richmond"
+        ],
+        "stations": [
+          "orange/milpitas"
+        ]
+      }
+    ],
+    "yellow": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "yellow-pittsburg-bay-point-to-san-francisco-international-airport",
+          "yellow-san-francisco-international-airport-to-pittsburg-bay-point"
+        ],
+        "stations": [
+          "yellow/pittsburg-bay-point",
+          "yellow/north-concord-martinez",
+          "yellow/lafayette",
+          "yellow/orinda",
+          "yellow/rockridge",
+          "yellow/embarcadero",
+          "yellow/montgomery-street",
+          "yellow/powell-street",
+          "yellow/civic-center-un-plaza"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "yellow-pittsburg-bay-point-to-san-francisco-international-airport"
+        ],
+        "stations": [
+          "yellow/glen-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "yellow-pittsburg-bay-point-to-san-francisco-international-airport",
+          "yellow-san-francisco-international-airport-to-pittsburg-bay-point"
+        ],
+        "stations": [
+          "yellow/concord",
+          "yellow/16th-street-mission",
+          "yellow/24th-street-mission",
+          "yellow/balboa-park",
+          "yellow/south-san-francisco",
+          "yellow/san-bruno"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "yellow-san-francisco-international-airport-to-pittsburg-bay-point"
+        ],
+        "stations": [
+          "yellow/glen-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "yellow-pittsburg-bay-point-to-san-francisco-international-airport",
+          "yellow-san-francisco-international-airport-to-pittsburg-bay-point"
+        ],
+        "stations": [
+          "yellow/pleasant-hill-contra-costa-centre",
+          "yellow/west-oakland"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "yellow-san-francisco-international-airport-to-pittsburg-bay-point"
+        ],
+        "stations": [
+          "yellow/walnut-creek"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "yellow-pittsburg-bay-point-to-san-francisco-international-airport"
+        ],
+        "stations": [
+          "yellow/walnut-creek"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "yellow-pittsburg-bay-point-to-san-francisco-international-airport"
+        ],
+        "stations": [
+          "yellow/macarthur",
+          "yellow/san-francisco-international-airport"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "两座岛式站台、四股道，对面就是橙线、红线往里士满的车。地图上量得站台在右边。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "yellow-san-francisco-international-airport-to-pittsburg-bay-point"
+        ],
+        "stations": [
+          "yellow/macarthur"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "bart-stops",
+        "note": "官方时刻表文件写停 2 号站台，地图上 2 号站台在行车方向的右边。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "yellow-pittsburg-bay-point-to-san-francisco-international-airport"
+        ],
+        "stations": [
+          "yellow/19th-street-oakland",
+          "yellow/12th-street-oakland-city-center"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "bart-stops",
+        "note": "官方时刻表文件写停 3 号站台，地图上 3 号站台在行车方向的右边。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "yellow-san-francisco-international-airport-to-pittsburg-bay-point"
+        ],
+        "stations": [
+          "yellow/19th-street-oakland",
+          "yellow/12th-street-oakland-city-center"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "stations",
+        "note": "地图和条目、官方站台号对不上，差在走哪股道，不挑。条目写平时只用岛式站台上车，官方站台号也和终点车不同，照它开左门；地图画在西边那股，右边是侧式站台",
+        "routes": [
+          "yellow-pittsburg-bay-point-to-san-francisco-international-airport"
+        ],
+        "stations": [
+          "yellow/daly-city"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写中间和东边两股道夹着一座岛式站台，往北的车走东边那股。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "yellow-san-francisco-international-airport-to-pittsburg-bay-point"
+        ],
+        "stations": [
+          "yellow/daly-city"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "stations",
+        "note": "条目写三股道、一座岛式加一座侧式，没有写平时各走哪股；地图没有画站台",
+        "routes": [
+          "yellow-pittsburg-bay-point-to-san-francisco-international-airport",
+          "yellow-san-francisco-international-airport-to-pittsburg-bay-point"
+        ],
+        "stations": [
+          "yellow/colma"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "yellow-san-francisco-international-airport-to-pittsburg-bay-point"
+        ],
+        "stations": [
+          "yellow/san-francisco-international-airport"
+        ]
+      }
+    ],
+    "green": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "green-berryessa-north-san-jos-to-daly-city"
+        ],
+        "stations": [
+          "green/berryessa-north-san-jos"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "green-berryessa-north-san-jos-to-daly-city",
+          "green-daly-city-to-berryessa-north-san-jos"
+        ],
+        "stations": [
+          "green/lake-merritt",
+          "green/16th-street-mission",
+          "green/24th-street-mission",
+          "green/balboa-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "green-daly-city-to-berryessa-north-san-jos"
+        ],
+        "stations": [
+          "green/glen-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "green-daly-city-to-berryessa-north-san-jos"
+        ],
+        "stations": [
+          "green/berryessa-north-san-jos"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "green-berryessa-north-san-jos-to-daly-city",
+          "green-daly-city-to-berryessa-north-san-jos"
+        ],
+        "stations": [
+          "green/warm-springs-south-fremont",
+          "green/bay-fair",
+          "green/coliseum",
+          "green/embarcadero",
+          "green/montgomery-street",
+          "green/powell-street",
+          "green/civic-center-un-plaza"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "green-berryessa-north-san-jos-to-daly-city"
+        ],
+        "stations": [
+          "green/glen-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "green-berryessa-north-san-jos-to-daly-city"
+        ],
+        "stations": [
+          "green/milpitas"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "green-daly-city-to-berryessa-north-san-jos"
+        ],
+        "stations": [
+          "green/milpitas"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "green-berryessa-north-san-jos-to-daly-city",
+          "green-daly-city-to-berryessa-north-san-jos"
+        ],
+        "stations": [
+          "green/union-city",
+          "green/south-hayward",
+          "green/hayward",
+          "green/san-leandro",
+          "green/fruitvale",
+          "green/west-oakland"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "stations",
+        "note": "条目写两座侧式站台，照它开右门；地图上两个方向量得站台都在左边，像一座岛式。对不上，不挑",
+        "routes": [
+          "green-berryessa-north-san-jos-to-daly-city",
+          "green-daly-city-to-berryessa-north-san-jos"
+        ],
+        "stations": [
+          "green/fremont"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "stations",
+        "note": "地图和条目、官方站台号对不上，差在走哪股道，不挑。条目写到终点的蓝线、绿线停西边的侧式站台，只下客，照它开右门；地图画在中间那股，左边是岛式站台",
+        "routes": [
+          "green-berryessa-north-san-jos-to-daly-city"
+        ],
+        "stations": [
+          "green/daly-city"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写中间和东边两股道夹着一座岛式站台，往北的车走东边那股。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "green-daly-city-to-berryessa-north-san-jos"
+        ],
+        "stations": [
+          "green/daly-city"
+        ]
+      }
+    ],
+    "red": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "red-richmond-to-san-francisco-international-airport",
+          "red-san-francisco-international-airport-to-richmond"
+        ],
+        "stations": [
+          "red/richmond",
+          "red/north-berkeley",
+          "red/downtown-berkeley",
+          "red/ashby",
+          "red/16th-street-mission",
+          "red/24th-street-mission",
+          "red/balboa-park",
+          "red/south-san-francisco",
+          "red/san-bruno"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "red-san-francisco-international-airport-to-richmond"
+        ],
+        "stations": [
+          "red/glen-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "red-richmond-to-san-francisco-international-airport",
+          "red-san-francisco-international-airport-to-richmond"
+        ],
+        "stations": [
+          "red/el-cerrito-del-norte",
+          "red/el-cerrito-plaza",
+          "red/west-oakland"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "red-richmond-to-san-francisco-international-airport",
+          "red-san-francisco-international-airport-to-richmond"
+        ],
+        "stations": [
+          "red/macarthur"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "bart-stops",
+        "note": "官方时刻表文件写停 2 号站台，地图上 2 号站台在行车方向的右边。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "red-richmond-to-san-francisco-international-airport"
+        ],
+        "stations": [
+          "red/19th-street-oakland",
+          "red/12th-street-oakland-city-center"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "bart-stops",
+        "note": "官方时刻表文件写停 2 号站台，地图上 2 号站台在行车方向的右边。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "red-san-francisco-international-airport-to-richmond"
+        ],
+        "stations": [
+          "red/san-francisco-international-airport"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "bart-stops",
+        "note": "官方时刻表文件写停 1 号站台，地图上 1 号站台在行车方向的左边。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "red-san-francisco-international-airport-to-richmond"
+        ],
+        "stations": [
+          "red/19th-street-oakland",
+          "red/12th-street-oakland-city-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "red-richmond-to-san-francisco-international-airport",
+          "red-san-francisco-international-airport-to-richmond"
+        ],
+        "stations": [
+          "red/embarcadero",
+          "red/montgomery-street",
+          "red/powell-street",
+          "red/civic-center-un-plaza"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "red-richmond-to-san-francisco-international-airport"
+        ],
+        "stations": [
+          "red/glen-park"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "stations",
+        "note": "地图和条目、官方站台号对不上，差在走哪股道，不挑。条目写平时只用岛式站台上车，官方站台号也和终点车不同，照它开左门；地图画在西边那股，右边是侧式站台",
+        "routes": [
+          "red-richmond-to-san-francisco-international-airport"
+        ],
+        "stations": [
+          "red/daly-city"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写中间和东边两股道夹着一座岛式站台，往北的车走东边那股。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "red-san-francisco-international-airport-to-richmond"
+        ],
+        "stations": [
+          "red/daly-city"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "stations",
+        "note": "条目写三股道、一座岛式加一座侧式，没有写平时各走哪股；地图没有画站台",
+        "routes": [
+          "red-richmond-to-san-francisco-international-airport",
+          "red-san-francisco-international-airport-to-richmond"
+        ],
+        "stations": [
+          "red/colma"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "bart-stops",
+        "note": "官方时刻表文件写停 2 号站台，地图上 2 号站台在行车方向的左边。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "red-richmond-to-san-francisco-international-airport"
+        ],
+        "stations": [
+          "red/san-francisco-international-airport"
+        ]
+      }
+    ],
+    "blue": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "blue-dublin-pleasanton-to-daly-city"
+        ],
+        "stations": [
+          "blue/dublin-pleasanton"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "blue-dublin-pleasanton-to-daly-city",
+          "blue-daly-city-to-dublin-pleasanton"
+        ],
+        "stations": [
+          "blue/castro-valley",
+          "blue/lake-merritt",
+          "blue/16th-street-mission",
+          "blue/24th-street-mission",
+          "blue/balboa-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "blue-daly-city-to-dublin-pleasanton"
+        ],
+        "stations": [
+          "blue/glen-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "blue-daly-city-to-dublin-pleasanton"
+        ],
+        "stations": [
+          "blue/dublin-pleasanton"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "blue-dublin-pleasanton-to-daly-city",
+          "blue-daly-city-to-dublin-pleasanton"
+        ],
+        "stations": [
+          "blue/west-dublin-pleasanton",
+          "blue/bay-fair",
+          "blue/coliseum",
+          "blue/embarcadero",
+          "blue/montgomery-street",
+          "blue/powell-street",
+          "blue/civic-center-un-plaza"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "blue-dublin-pleasanton-to-daly-city"
+        ],
+        "stations": [
+          "blue/glen-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "blue-dublin-pleasanton-to-daly-city",
+          "blue-daly-city-to-dublin-pleasanton"
+        ],
+        "stations": [
+          "blue/san-leandro",
+          "blue/fruitvale",
+          "blue/west-oakland"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "stations",
+        "note": "地图和条目、官方站台号对不上，差在走哪股道，不挑。条目写到终点的蓝线、绿线停西边的侧式站台，只下客，照它开右门；地图画在中间那股，左边是岛式站台",
+        "routes": [
+          "blue-dublin-pleasanton-to-daly-city"
+        ],
+        "stations": [
+          "blue/daly-city"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写中间和东边两股道夹着一座岛式站台，往北的车走东边那股。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "blue-daly-city-to-dublin-pleasanton"
+        ],
+        "stations": [
+          "blue/daly-city"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

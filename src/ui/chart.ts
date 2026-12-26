@@ -13,6 +13,8 @@ export interface ChartData {
   readonly isPreviousStale?: boolean
   /** 限速是推定的，图例上要写明 */
   readonly isLimitInferred?: boolean
+  /** 回看时和录像连在一起：玩家挪了游标就告诉它，它也能挪游标 */
+  readonly link?: { readonly onMove: (m: number) => void; bind(moveTo: (m: number) => void): void }
 }
 
 /** 图内部的坐标，横竖各自拉伸 */
@@ -26,7 +28,7 @@ const MANY_STOPS = 4
 const MARGIN_M = 30
 const words = resultText.chart
 
-export function createChart({ samples, stops, previous, isPreviousStale = false, isLimitInferred = false }: ChartData): HTMLElement {
+export function createChart({ samples, stops, previous, isPreviousStale = false, isLimitInferred = false, link }: ChartData): HTMLElement {
   const first = samples[0]?.m ?? 0, startM = Math.min(stops[0]?.m ?? first, first), endM = Math.max(stops.at(-1)?.m ?? 0, samples.at(-1)?.m ?? 0, startM + 1)
   const whole: Range = { fromM: startM, toM: endM }, top = topOf(samples, previous ?? []), known = limitKnown(samples)
   let range = whole, cursorM = samples.at(-1)?.m ?? endM
@@ -54,7 +56,7 @@ export function createChart({ samples, stops, previous, isPreviousStale = false,
   const reading = el('p', 'chart-reading', place, speed, last, allowed, lever)
   const legend = el('p', 'chart-legend', el('span', 'chart-key is-now', words.now), ...(previous ? [el('span', 'chart-key is-before', words.before)] : []),
     ...(known === 'none' ? [] : [el('span', 'chart-key is-limit', isLimitInferred ? words.limitInferred : words.limit)]), el('span', 'chart-unit', words.unit))
-  const remarks = [previous ? (isPreviousStale ? words.staleBefore : '') : words.noBefore, words.limitMissing[known]].filter(Boolean).join('')
+  const remarks = [previous ? (isPreviousStale ? words.staleBefore : '') : link ? '' : words.noBefore, words.limitMissing[known]].filter(Boolean).join('')
 
   const x = (m: number): number => (m - range.fromM) / (range.toM - range.fromM) * WIDTH, y = (kmh: number): number => HEIGHT - kmh / top * HEIGHT
   function draw(): void {
@@ -90,23 +92,25 @@ export function createChart({ samples, stops, previous, isPreviousStale = false,
     plot.setAttribute('aria-valuetext', [place, speed, last, allowed, lever].map((node) => node.textContent).filter(Boolean).join('，'))
   }
 
+  const pick = (m: number): void => { moveTo(m); link?.onMove(cursorM) }
+  link?.bind(moveTo)
   plot.addEventListener('keydown', (event) => {
     const widthM = range.toM - range.fromM, step = { ArrowLeft: -widthM / 200, ArrowRight: widthM / 200, PageDown: -widthM / 20, PageUp: widthM / 20, Home: -Infinity, End: Infinity }[event.code]
     if (step === undefined || event.metaKey || event.ctrlKey || event.altKey) return
     event.preventDefault()
-    moveTo(cursorM + step)
+    pick(cursorM + step)
   })
   // 鼠标移过去就读数；手指按住横着拖，竖着划仍然滚动页面
   const follow = ({ clientX }: PointerEvent): void => {
     const { left, width } = plot.getBoundingClientRect()
-    if (width > 0) moveTo(range.fromM + (clientX - left) / width * (range.toM - range.fromM))
+    if (width > 0) pick(range.fromM + (clientX - left) / width * (range.toM - range.fromM))
   }
   plot.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return
     plot.setPointerCapture(event.pointerId)
     follow(event)
   })
-  plot.addEventListener('pointermove', (event) => { if (event.pointerType === 'mouse' || plot.hasPointerCapture(event.pointerId)) follow(event) })
+  plot.addEventListener('pointermove', (event) => { if ((event.pointerType === 'mouse' && !link) || plot.hasPointerCapture(event.pointerId)) follow(event) })
 
   draw()
   const head = el('div', 'chart-head', legend, ...(stops.length > MANY_STOPS ? [chooseLeg(stops, whole, (next) => {

@@ -1,6 +1,6 @@
-import { RIDES } from '../line/metro-rides.ts'
-import { loadShanghaiNetwork } from '../line/shanghai-load.ts'
-import type { ShanghaiNetwork } from '../line/shanghai-schema.ts'
+import { rides } from '../line/metro-rides.ts'
+import { loadNetwork } from '../line/city-network-load.ts'
+import type { MetroNetwork } from '../line/shanghai-schema.ts'
 import { loadStationFacts } from '../line/station-facts-load.ts'
 import type { StationFacts } from '../line/station-facts.ts'
 import { openCard, type CardBook } from '../ui/station-card.ts'
@@ -12,22 +12,27 @@ let small: Promise<StationFacts> | null = null, whole: Promise<StationFacts> | n
 
 /** 三站挑战的三座不用读线网。没读到的不记着，下次再试 */
 const loadSmall = (): Promise<StationFacts> => (small ??= loadStationFacts(null).catch((error: unknown) => { small = null; throw error }))
-const loadWhole = (network?: ShanghaiNetwork): Promise<StationFacts> => (whole ??= Promise.resolve(network ?? loadShanghaiNetwork()).then(loadStationFacts).catch((error: unknown) => { whole = null; throw error }))
+const loadWhole = (network?: MetroNetwork): Promise<StationFacts> => (whole ??= Promise.resolve(network ?? loadNetwork()).then(loadStationFacts).catch((error: unknown) => { whole = null; throw error }))
 
-function lineOf(line: string): ReturnType<CardBook['lineOf']> {
-  const own = RIDES.find(({ id }) => id === line)
-  return { label: own ? text.atlas.short(line, own.name) : line, name: own?.name ?? line, colour: own?.colour ?? '#59666c' }
+function lineOf(line: string, network?: MetroNetwork): ReturnType<CardBook['lineOf']> {
+  // 先只能看的线没有短程，名字到线网里找
+  const own = rides().find(({ id }) => id === line), name = own?.name ?? network?.lines.find(({ id }) => id === line)?.name.zh
+  return { label: name === undefined ? line : text.atlas.short(line, name), name: name ?? line, colour: own?.colour ?? '#59666c' }
 }
 
 /** 提前读好。读不到不作声 */
-export const warm = (network?: ShanghaiNetwork): void => { (network ? loadWhole(network) : loadSmall()).catch(() => undefined) }
+export const warm = (network?: MetroNetwork): void => { (network ? loadWhole(network) : loadSmall()).catch(() => undefined) }
 
-export interface CardRequest { readonly station: string; readonly stations: readonly string[]; readonly network?: ShanghaiNetwork; readonly onClose: () => void }
-export function openLoaded(root: HTMLElement, { station, stations, network, onClose }: CardRequest): () => void {
+export interface CardRequest { readonly station: string; readonly stations: readonly string[]; /** 不管 stations，全网的站都列出来 */ readonly isWhole?: boolean; readonly network?: MetroNetwork; readonly onClose: () => void }
+export function openLoaded(root: HTMLElement, { station, stations, isWhole = false, network, onClose }: CardRequest): () => void {
   async function load(): Promise<CardBook> {
+    if (isWhole) {
+      const own = network ?? await loadNetwork(), { nameOf, cardOf } = await loadWhole(own)
+      return { nameOf, cardOf, lineOf: (line) => lineOf(line, own), stations: own.lines.flatMap((line) => line.stations) }
+    }
     const wanted = [station, ...stations], first = whole ?? (network ? loadWhole(network) : loadSmall()), facts = await first
     const { nameOf, cardOf } = wanted.every(facts.has) ? facts : await loadWhole(network)
-    return { nameOf, cardOf, lineOf }
+    return { nameOf, cardOf, lineOf: (line) => lineOf(line, network) }
   }
   return openCard(root, { station, stations, load, onClose })
 }

@@ -8,7 +8,7 @@ import { createDriver, drive, IDLE, line, options, vehicle, type Driver } from '
 import { DESKTOP, shoot, shotPath } from './drive.layout.ts'
 import { soundOf, SILENT_MOMENT } from '../../src/audio/params.ts'
 import { needleAngle } from '../../src/world/gauges.ts'
-import { createRide, hear, LISTENER, readNeedles, type Ride } from './drive.trip.ts'
+import { createRide, detune, hear, judgeTone, LISTENER, readNeedles, type Ride } from './drive.trip.ts'
 import { look, untilCab, waitFor } from './loop.pilot.ts'
 
 // T08 整体验收：生产构建、默认页面，照 docs/05 的 F01–F11、X01–X04、X07 真的开。
@@ -59,8 +59,8 @@ async function shootBothSizes(page: Page, name: string): Promise<void> {
     await shoot(page, `${name}-${size.width}x${size.height}`, STEP)
   }
 }
-/** 电机这时候该发的基频，照产品的算式 */
-const motorHzOf = ({ train }: Snapshot): number => soundOf({ ...SILENT_MOMENT, speedMs: train.v }).motorHz
+/** 这时候电机和逆变器该发的音，照产品的算式。只在牵引时用，电制动时逆变器低一半 */
+const tonesOf = ({ train }: Snapshot) => soundOf({ ...SILENT_MOMENT, speedMs: train.v })
 const message = async (page: Page) => (await look(page)).message
 /** 三维表上的两根针指着现在的车速和限速。从画面像素量，1 度不到半个 km/h */
 async function checkNeedles(page: Page, { train, atc }: Snapshot): Promise<{ readonly speed: number; readonly limit: number }> {
@@ -80,6 +80,38 @@ const isOver = ({ phase }: Snapshot) => phase === 'finished' || phase === 'faile
 const within = (metres: number) => ({ phase, stop }: Snapshot) => phase === 'running' && stop.distanceM < metres
 /** 只用牵引和惰行守着一个速度 */
 const cruiseAt = (kmh: number): Driver => ({ train }) => ({ ...IDLE, handle: Math.max(0, Math.min(1000, Math.round((kmh - train.v * 3.6) * 8) * 50)) })
+
+test('听声音的判法抓得住错：电机或逆变器的音调改歪了就判错，还原又过', async (t) => {
+  const { context, page, problems } = await open(t)
+  await page.addInitScript({ content: LISTENER })
+  const ride = await startRide(page)
+  await ride.key('close')
+  await ride.drive(() => IDLE, ({ doors }) => doors.locked)
+  await page.waitForTimeout(4000) // 关门提示音的余响散掉
+  await ride.setHandle(100)
+  for (const speedMs of [4, 12]) {
+    await ride.drive(() => ({ ...IDLE, handle: 1000 }), ({ train }) => train.v > speedMs)
+    const tones = tonesOf(ride.now()), judge = async (name: string) => {
+      const judged = judgeTone(await hear(page), tones)
+      t.diagnostic(`${speedMs} m/s ${name}：最响的是${judged.loudest}，高出两侧：基频 ${judged.motorOverDb.toFixed(1)}、逆变器 ${judged.inverterOverDb.toFixed(1)} dB；${judged.faults.join('；') || '没有错'}`)
+      return judged.faults
+    }
+    assert.deepEqual(await judge('原样'), [])
+    for (const cents of [-500, 500]) {
+      await detune(page, { kind: 'motor' }, cents)
+      assert.notDeepEqual(await judge(`电机改 ${cents} 音分`), [])
+      await detune(page, { kind: 'motor' }, 0)
+    }
+    for (const cents of [-200, 200]) {
+      await detune(page, { kind: 'inverter', hz: tones.inverterHz }, cents)
+      assert.notDeepEqual(await judge(`逆变器改 ${cents} 音分`), [])
+      await detune(page, { kind: 'inverter', hz: tones.inverterHz }, 0)
+    }
+    assert.deepEqual(await judge('还原'), [])
+  }
+  assert.deepEqual(problems, [])
+  await context.close()
+})
 
 test('F01–F05、F07–F11：正式司机从徐家汇开到常熟路，两站停准，重开后段', async (t) => {
   const { context, page, problems } = await open(t)
@@ -105,20 +137,18 @@ test('F01–F05、F07–F11：正式司机从徐家汇开到常熟路，两站�
   await ride.setHandle(100)
   await ride.drive(() => ({ ...IDLE, handle: 1000 }), ({ train }) => train.v > 4)
   await shoot(page, 'depart', STEP)
-  const slow = await hear(page), slowMotorHz = motorHzOf(ride.now()), slowKmh = (await ride.check()).kmh
+  const slow = await hear(page), slowTones = tonesOf(ride.now()), slowJudged = judgeTone(slow, slowTones), slowKmh = (await ride.check()).kmh
   const slowNeedle = (await checkNeedles(page, ride.now())).speed
   assert.ok(slowNeedle > parkedNeedle + 20, '黄针动了')
   await ride.drive(() => ({ ...IDLE, handle: 1000 }), ({ train }) => train.v > 12)
   assert.ok((await checkNeedles(page, ride.now())).speed > slowNeedle + 20, '黄针接着升')
-  const fast = await hear(page), fastMotorHz = motorHzOf(ride.now()), fastKmh = (await ride.check()).kmh
-  t.diagnostic(`声音：停着 ${still.rms.toFixed(5)}；${slowKmh} km/h ${slow.rms.toFixed(4)}，最响 ${slow.toneHz.toFixed(1)} Hz，电机基频 ${slowMotorHz.toFixed(1)}；${fastKmh} km/h ${fast.rms.toFixed(4)}，最响 ${fast.toneHz.toFixed(1)} Hz，基频 ${fastMotorHz.toFixed(1)}；一格 ${fast.binHz.toFixed(2)} Hz`)
+  const fast = await hear(page), fastTones = tonesOf(ride.now()), fastJudged = judgeTone(fast, fastTones), fastKmh = (await ride.check()).kmh
+  t.diagnostic(`声音：停着 ${still.rms.toFixed(5)}；${slowKmh} km/h ${slow.rms.toFixed(4)}，最响 ${slow.toneHz.toFixed(1)} Hz（${slowJudged.loudest}），电机基频 ${slowTones.motorHz.toFixed(1)} 高出两侧 ${slowJudged.motorOverDb.toFixed(1)} dB，逆变器 ${slowTones.inverterHz.toFixed(1)} 高出 ${slowJudged.inverterOverDb.toFixed(1)}；${fastKmh} km/h ${fast.rms.toFixed(4)}，最响 ${fast.toneHz.toFixed(1)} Hz（${fastJudged.loudest}），基频 ${fastTones.motorHz.toFixed(1)} 高出两侧 ${fastJudged.motorOverDb.toFixed(1)} dB，逆变器 ${fastTones.inverterHz.toFixed(1)} 高出 ${fastJudged.inverterOverDb.toFixed(1)}；一格 ${fast.binHz.toFixed(2)} Hz`)
   // 站里留着一点底噪，停着不是全静
   assert.ok(20 * Math.log10(slow.rms / still.rms) >= 30, '停着至少比开动时轻 30 dB')
   assert.ok(slow.rms > 0.01 && fast.rms > slow.rms, '声音和黄针一起升')
-  for (const [{ toneHz, binHz }, motorHz] of [[slow, slowMotorHz], [fast, fastMotorHz]] as const) {
-    assert.ok([1, 2].some((times) => Math.abs(toneHz - motorHz * times) <= binHz), `最响的 ${toneHz} Hz 不在电机基频 ${motorHz} Hz 或二次谐波上`)
-  }
-  assert.ok(fastMotorHz > slowMotorHz && fast.toneHz > slow.toneHz, '音高和黄针一起升')
+  assert.deepEqual([slowJudged.faults, fastJudged.faults], [[], []])
+  assert.ok(fastTones.motorHz > slowTones.motorHz && fast.toneHz > slow.toneHz, '音高和黄针一起升')
 
   // F04
   await ride.drive(() => ({ ...IDLE, handle: 1000 }), ({ train }) => train.v * 3.6 > 79)

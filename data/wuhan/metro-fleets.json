@@ -1,0 +1,1303 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车。型号、节数和最高速度有公开资料；1、2、4、7、11 号线的车体尺寸有自己的资料，其余按本市同型车推定。起动没有查到各线自己的数，按国家标准的下限推定，不套上海的车。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "book-a": {
+      "title": "《城市轨道交通车辆应用技术》第 13 章 3.1 基本技术条件",
+      "publisher": "QQ 阅读",
+      "url": "https://m.inf.qq.com/read/1023727312/13",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "各型车的通用尺寸和每侧车门数，不是这批车的资料",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "cj-goa": {
+      "title": "武汉地铁5号线将取消驾驶室 真正实现全自动运行",
+      "publisher": "长江日报，荆楚网转载",
+      "url": "http://wh.cnhubei.com/yw/201708/t3878150.shtml",
+      "date": "2017-08-04",
+      "accessed": "2026-12-25",
+      "scope": "武汉地铁集团说已运营线路都是 GoA3，年底开的 8 号线也是 GoA3，阳逻线介于 GoA3 与 GoA4 之间；文中解释 GoA3 是列车自动运行、车上有列车员",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "gb-7928": {
+      "title": "GB/T 7928-2003《地铁车辆通用技术条件》第 6.12、6.13 条",
+      "publisher": "国家标准，转载页",
+      "url": "https://m.book118.com/html/2019/0829/8041105016002045.shtm",
+      "date": "2003-12-05",
+      "accessed": "2026-12-25",
+      "scope": "没有特殊要求时的下限：0 到 40 km/h 平均加速度 0.83，常用制动 1.0，紧急制动 1.2。只见转载，不是某一条线的车",
+      "licence": "标准文本，没有写开放许可，只引用数值",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wh-1a": {
+      "title": "武汉轨道交通一号线车辆",
+      "publisher": "中车株洲电力机车有限公司",
+      "url": "https://www.crrcgc.cc/zj/2013-11/24/article_0743A6DEDCA4416F8B723C3B41B74414.html",
+      "date": "2013-11-24",
+      "accessed": "2026-12-25",
+      "scope": "1 号线车：4 节，列车长 78.68 m、宽 2.8 m，直流 750 V 第三轨",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wh-1b": {
+      "title": "武汉轻轨1号线车辆",
+      "publisher": "中车长春轨道客车股份有限公司",
+      "url": "https://www.crrcgc.cc/ckgf/2016-04/28/article_3181C78A83644A3096807693F1069482.html",
+      "date": "2016-04-28",
+      "accessed": "2026-12-25",
+      "scope": "1 号线车：高 3.8 m，最高 80 km/h，常用制动不低于 1.0，紧急制动不低于 1.2",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wh-2a": {
+      "title": "武汉市轨道交通二号线车辆",
+      "publisher": "中车株洲电力机车有限公司",
+      "url": "https://www.crrcgc.cc/zj/2013-11/24/article_40454D14DB094D749DFD081EAFA5A2E0.html",
+      "date": "2013-11-24",
+      "accessed": "2026-12-25",
+      "scope": "2 号线车：4 动 2 拖，列车长 117.96 m、宽 2.8 m，直流 750 V 第三轨，最高 80 km/h",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wh-2b": {
+      "title": "Metro Car for Line 2 of Wuhan",
+      "publisher": "中国中车",
+      "url": "https://www.crrcgc.cc/en/2016-08/01/article_7AD079F9A28048758DCEF243C2160B43.html",
+      "date": "2016-08-01",
+      "accessed": "2026-12-25",
+      "scope": "2 号线车：高 3.8 m，最高 80 km/h",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wh-5": {
+      "title": "确定了！这3条地铁年内开通",
+      "publisher": "武汉市城乡建设局",
+      "url": "https://www.wuhan.gov.cn/zwgk/xxgk/zdjsxm/ssqk/202111/t20211109_1829762.shtml",
+      "date": "2021-11-09",
+      "accessed": "2026-12-25",
+      "scope": "5 号线全自动运行，等级 GoA4，列车没有传统的驾驶室。原页没有打开，取自网站自己的搜索页",
+      "licence": "政府网站，没有写开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wh-7": {
+      "title": "首列“武汉造”100公里A型地铁车辆下线",
+      "publisher": "中国新闻网",
+      "url": "http://www.chinanews.com.cn/m/cj/2017/03-28/8185606.shtml",
+      "date": "2017-03-28",
+      "accessed": "2026-12-25",
+      "scope": "7 号线车：6 节 A 型，每节长 22.8 m、宽 3 m，最高 100 km/h",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wh-11": {
+      "title": "武汉地铁11号线首列车现身",
+      "publisher": "中国青年网",
+      "url": "http://t.m.youth.cn/transfer/index/url/picture.youth.cn/qtdb/201708/t20170809_10472413.htm",
+      "date": "2017-08-09",
+      "accessed": "2026-12-25",
+      "scope": "11 号线车：6 节 A 型，列车长约 140 m、高 3.8 m、宽 3.0 m，最高 100 km/h",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-1": {
+      "title": "武汉地铁1号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115053",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2": {
+      "title": "武汉地铁2号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115071",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3": {
+      "title": "武汉地铁3号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115079",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4": {
+      "title": "武汉地铁4号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115092",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5": {
+      "title": "武汉地铁5号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115106",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6": {
+      "title": "武汉地铁6号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96155879",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-7": {
+      "title": "武汉地铁7号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96155878",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8": {
+      "title": "武汉地铁8号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96155875",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-11": {
+      "title": "武汉地铁11号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96114998",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-12": {
+      "title": "武汉地铁12号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115024",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-16": {
+      "title": "武汉地铁16号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93507536",
+      "date": "2026-07-16",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-19": {
+      "title": "武汉地铁19号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96115043",
+      "date": "2026-12-15",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-21": {
+      "title": "武汉地铁21号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95942325",
+      "date": "2026-12-01",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-city": {
+      "title": "武汉地铁",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96116110",
+      "date": "2026-12-16",
+      "accessed": "2026-12-25",
+      "scope": "总表里各线的里程、编组和最高速度，以及车辆一节和车辆配属表。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "B": {},
+    "A": {}
+  },
+  "fleets": {
+    "1-4b": {
+      "line": "1",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 78.68,
+        "level": "public",
+        "source": "wh-1a",
+        "hand": "first"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wh-1a",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wh-1b",
+        "hand": "first"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "public",
+        "source": "wh-1b",
+        "hand": "first",
+        "note": "写不低于"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "wh-1b",
+        "hand": "first",
+        "note": "写不低于"
+      }
+    },
+    "2-6b": {
+      "line": "2",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.96,
+        "level": "public",
+        "source": "wh-2a",
+        "hand": "first"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wh-2a",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wh-2b",
+        "hand": "first"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "cj-goa",
+        "hand": "second",
+        "note": "长江日报 2017-08-03 引武汉地铁集团，写已运营线路的自动化运行程度均为 GoA3。只有这一处报道，城市条目的车辆配属表也写 GoA3。车上平时有没有司机没有查到"
+      }
+    },
+    "3-6b": {
+      "line": "3",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.96,
+        "level": "inferred",
+        "source": "wh-2a",
+        "note": "没有查到这批车的数，按本市 2 号线同是 6 节的 B 型车"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "wh-2a",
+        "note": "没有查到这批车的数，按本市 2 号线同是 6 节的 B 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "wh-2b",
+        "note": "没有查到这批车的数，按本市 2 号线同是 6 节的 B 型车"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "cj-goa",
+        "hand": "second",
+        "note": "长江日报 2017-08-03 引武汉地铁集团，写已运营线路的自动化运行程度均为 GoA3。只有这一处报道，城市条目的车辆配属表也写 GoA3。车上平时有没有司机没有查到"
+      }
+    },
+    "4-6b": {
+      "line": "4",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second",
+        "note": "条目写约 118 m"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "cj-goa",
+        "hand": "second",
+        "note": "长江日报 2017-08-03 引武汉地铁集团，写已运营线路的自动化运行程度均为 GoA3。只有这一处报道，城市条目的车辆配属表也写 GoA3。车上平时有没有司机没有查到"
+      }
+    },
+    "5-6a": {
+      "line": "5",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wh-5",
+        "hand": "first"
+      }
+    },
+    "6-6a": {
+      "line": "6",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "cj-goa",
+        "hand": "second",
+        "note": "长江日报 2017-08-03 引武汉地铁集团，写已运营线路的自动化运行程度均为 GoA3。只有这一处报道，城市条目的车辆配属表也写 GoA3。车上平时有没有司机没有查到"
+      }
+    },
+    "7-6a": {
+      "line": "7",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 136.8,
+        "level": "inferred",
+        "source": "wh-7",
+        "note": "资料写每节 22.8 m，6 节相加。车钩和头车多出来的没有算，实际略长"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "wh-7",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同厂的 A 型车"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "城市条目的车辆配属表写 GoA3。2017 年那篇引武汉地铁集团的报道早于这条线开通，管不到，没有别的可靠资料印证，写推定。车上平时有没有司机没有查到"
+      }
+    },
+    "8-6a": {
+      "line": "8",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "public",
+        "source": "cj-goa",
+        "hand": "second",
+        "note": "长江日报 2017-08-03 引武汉地铁集团，写已运营线路的自动化运行程度均为 GoA3，年底开通的 8 号线也是 GoA3。只有这一处报道，城市条目的车辆配属表也写 GoA3。车上平时有没有司机没有查到"
+      }
+    },
+    "11-6a": {
+      "line": "11",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "public",
+        "source": "wh-11",
+        "hand": "second",
+        "note": "写约 140 m"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "public",
+        "source": "wh-11",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "wh-11",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-11",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "城市条目的车辆配属表写 GoA3。2017 年那篇引武汉地铁集团的报道早于这条线开通，管不到，没有别的可靠资料印证，写推定。车上平时有没有司机没有查到"
+      }
+    },
+    "12-6a": {
+      "line": "12",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-12",
+        "hand": "second",
+        "note": "湖北省政府网站也写全自动驾驶，能自动唤醒、运行、折返"
+      }
+    },
+    "16-4a": {
+      "line": "16",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second",
+        "note": "条目写市域 A 型"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 91.2,
+        "level": "inferred",
+        "source": "wh-7",
+        "note": "没有查到这批车的数，按本市 7 号线的 A 型车每节 22.8 m，4 节相加"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "wh-7",
+        "note": "没有查到这批车的数，按本市 7 号线的 A 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线的 A 型车"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-16",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "城市条目的车辆配属表写 GoA3。2017 年那篇引武汉地铁集团的报道早于这条线开通，管不到，没有别的可靠资料印证，写推定。车上平时有没有司机没有查到"
+      }
+    },
+    "19-6a": {
+      "line": "19",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second",
+        "note": "条目写市域 A 型"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线同是 6 节的 A 型车"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-19",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "城市条目的车辆配属表写 GoA3。2017 年那篇引武汉地铁集团的报道早于这条线开通，管不到，没有别的可靠资料印证，写推定。车上平时有没有司机没有查到"
+      }
+    },
+    "21-4a": {
+      "line": "21",
+      "type": {
+        "value": "A",
+        "level": "public",
+        "source": "wiki-21",
+        "hand": "second",
+        "note": "条目写市域 A 型"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-21",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 91.2,
+        "level": "inferred",
+        "source": "wh-7",
+        "note": "没有查到这批车的数，按本市 7 号线的 A 型车每节 22.8 m，4 节相加"
+      },
+      "widthM": {
+        "value": 3,
+        "level": "inferred",
+        "source": "wh-7",
+        "note": "没有查到这批车的数，按本市 7 号线的 A 型车"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "inferred",
+        "source": "wh-11",
+        "note": "没有查到这批车的数，按本市 11 号线的 A 型车"
+      },
+      "doorsPerCar": {
+        "value": 5,
+        "level": "inferred",
+        "source": "book-a",
+        "note": "每节每侧，A 型车的通用做法"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-21",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，标准只管到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      }
+    }
+  },
+  "routes": {
+    "1-jinghe-to-hankou-north": "1-4b",
+    "1-hankou-north-to-jinghe": "1-4b",
+    "2-tianhe-international-airport-to-fozuling": "2-6b",
+    "2-fozuling-to-tianhe-international-airport": "2-6b",
+    "2-jinyintan-to-wuhandong-railway-station": "2-6b",
+    "2-wuhandong-railway-station-to-jinyintan": "2-6b",
+    "3-zhuanyang-boulevard-to-hongtu-boulevard": "3-6b",
+    "3-hongtu-boulevard-to-zhuanyang-boulevard": "3-6b",
+    "4-bailin-to-wuhan-railway-station": "4-6b",
+    "4-wuhan-railway-station-to-bailin": "4-6b",
+    "4-yulong-road-to-wuhan-railway-station": "4-6b",
+    "4-wuhan-railway-station-to-yulong-road": "4-6b",
+    "5-hongxia-to-east-square-of-wuhan-railway-station": "5-6a",
+    "5-east-square-of-wuhan-railway-station-to-hongxia": "5-6a",
+    "6-xincheng-11th-road-to-dongfeng-motor-corporation": "6-6a",
+    "6-dongfeng-motor-corporation-to-xincheng-11th-road": "6-6a",
+    "7-huangpi-square-to-qinglongshan-ditiexiaozhen": "7-6a",
+    "7-qinglongshan-ditiexiaozhen-to-huangpi-square": "7-6a",
+    "7-julong-boulevard-to-banqiao": "7-6a",
+    "7-banqiao-to-julong-boulevard": "7-6a",
+    "7-julong-boulevard-to-qinglongshan-ditiexiaozhen": "7-6a",
+    "7-qinglongshan-ditiexiaozhen-to-julong-boulevard": "7-6a",
+    "8-jintan-road-to-military-athletes-village": "8-6a",
+    "8-military-athletes-village-to-jintan-road": "8-6a",
+    "11-jiangan-road-to-gedian-south-railway-station": "11-6a",
+    "11-gedian-south-railway-station-to-jiangan-road": "11-6a",
+    "12-outer": "12-6a",
+    "12-inner": "12-6a",
+    "16-south-international-expo-centre-to-hannan-general-airport": "16-4a",
+    "16-hannan-general-airport-to-south-international-expo-centre": "16-4a",
+    "19-west-square-of-wuhan-railway-station-to-xinyuexi-park": "19-6a",
+    "19-xinyuexi-park-to-west-square-of-wuhan-railway-station": "19-6a",
+    "21-zhongyi-road-to-jintai": "21-4a",
+    "21-jintai-to-zhongyi-road": "21-4a"
+  },
+  "services": {}
+}

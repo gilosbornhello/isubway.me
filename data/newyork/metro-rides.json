@@ -1,0 +1,648 @@
+{
+ "schema": "itrain.city-rides/1",
+ "version": "0.2.0",
+ "note": "首页上每条线一趟的示范短程，和练习用的几条线。选哪一段、标题怎么写是本项目定的，不是运营交路，也不是官方推荐。站名、方向、停站和里程取自 network.json，sights 由用例从资料核对。",
+ "sources": {
+  "network": {
+   "title": "本项目线网包：站序、方向、轨道、分层、换线点",
+   "publisher": "isubway.me",
+   "url": "data/newyork/network.json",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "由地图数据改编，见 network.json 的来源",
+   "licence": "OPEN NY 使用条款，MTA 开放数据，data.ny.gov",
+   "level": "public",
+   "reuse": "open"
+  }
+ },
+ "drills": [
+  "1",
+  "7",
+  "a",
+  "l",
+  "q"
+ ],
+ "rides": [
+  {
+   "id": "1",
+   "name": "1 号线",
+   "colour": "#1f8f7d",
+   "route": "1-van-cortlandt-park-242-st-to-south-ferry",
+   "from": "1/van-cortlandt-park-242-st",
+   "to": "1/238-st",
+   "stations": [
+    "范科特兰公园-242 街",
+    "238 街"
+   ],
+   "passes": [],
+   "km": 0.5,
+   "title": "从起点在高架上开出",
+   "sights": [
+    "origin",
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "范科特兰公园-242 街是起点，这一段全是高架"
+  },
+  {
+   "id": "2",
+   "name": "2 号线",
+   "colour": "#c4553b",
+   "route": "2-wakefield-241-st-to-flatbush-av-brooklyn-college",
+   "from": "2/wall-st-clark",
+   "to": "2/clark-st",
+   "stations": [
+    "华尔街（克拉克街）",
+    "克拉克街"
+   ],
+   "passes": [],
+   "km": 1.9,
+   "title": "从曼哈顿过东河，开到布鲁克林",
+   "sights": [
+    "underground"
+   ],
+   "source": "network",
+   "basis": "华尔街在曼哈顿，克拉克街在布鲁克林，这一段全在地下"
+  },
+  {
+   "id": "3",
+   "name": "3 号线",
+   "colour": "#3c6fb4",
+   "route": "3-harlem-148-st-to-new-lots-av-new-lots",
+   "from": "3/harlem-148-st",
+   "to": "3/145-st-lenox",
+   "stations": [
+    "哈莱姆-148 街",
+    "145 街（莱诺克斯大道）"
+   ],
+   "passes": [],
+   "km": 0.5,
+   "title": "从哈莱姆的起点开出",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "哈莱姆-148 街是起点"
+  },
+  {
+   "id": "4",
+   "name": "4 号线",
+   "colour": "#d08a1f",
+   "route": "4-woodlawn-to-crown-hts-utica-av",
+   "from": "4/woodlawn",
+   "to": "4/mosholu-pkwy",
+   "stations": [
+    "伍德罗恩",
+    "莫肖卢公园道"
+   ],
+   "passes": [],
+   "km": 0.9,
+   "title": "在布朗克斯的高架上开出",
+   "sights": [
+    "origin",
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "伍德罗恩是起点，这一段全是高架"
+  },
+  {
+   "id": "5",
+   "name": "5 号线",
+   "colour": "#7a9a35",
+   "route": "5-eastchester-dyre-av-to-flatbush-av-brooklyn-college",
+   "from": "5/eastchester-dyre-av",
+   "to": "5/baychester-av",
+   "stations": [
+    "伊斯彻斯特-代里大道",
+    "贝彻斯特大道"
+   ],
+   "passes": [],
+   "km": 1.3,
+   "title": "从起点在地面上开出",
+   "sights": [
+    "origin"
+   ],
+   "source": "network",
+   "basis": "伊斯彻斯特-代里大道是起点，这一段在地面"
+  },
+  {
+   "id": "6",
+   "name": "6 号线",
+   "colour": "#9b4f86",
+   "route": "6-pelham-bay-park-to-brooklyn-bridge-city-hall",
+   "from": "6/pelham-bay-park",
+   "to": "6/buhre-av",
+   "stations": [
+    "佩勒姆湾公园",
+    "布雷尔大道"
+   ],
+   "passes": [],
+   "km": 0.8,
+   "title": "从高架上的起点开出",
+   "sights": [
+    "origin",
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "佩勒姆湾公园是起点，这一段全是高架"
+  },
+  {
+   "id": "6x",
+   "name": "6 号线快车",
+   "colour": "#b57aa3",
+   "route": "6x-pelham-bay-park-to-brooklyn-bridge-city-hall",
+   "from": "6x/parkchester",
+   "to": "6x/hunts-point-av",
+   "stations": [
+    "帕克彻斯特",
+    "亨斯角大道"
+   ],
+   "passes": [],
+   "km": 3.1,
+   "title": "快车，一口气越过四站，再钻进地下",
+   "sights": [
+    "express"
+   ],
+   "source": "network",
+   "basis": "慢车在这中间停圣罗伦斯大道、莫里森大道-桑恩德维尤、埃尔德大道、惠特洛克大道四站"
+  },
+  {
+   "id": "7",
+   "name": "7 号线",
+   "colour": "#2f7fa3",
+   "route": "7-flushing-main-st-to-34-st-hudson-yards",
+   "from": "7/queensboro-plaza",
+   "to": "7/court-sq",
+   "stations": [
+    "皇后区广场",
+    "法庭广场"
+   ],
+   "passes": [],
+   "km": 0.7,
+   "title": "在皇后区的高架上开一站",
+   "sights": [
+    "hub",
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "皇后区广场能换 N、W 线；这一段全是高架"
+  },
+  {
+   "id": "7x",
+   "name": "7 号线快车",
+   "colour": "#6397ad",
+   "route": "7x-flushing-main-st-to-34-st-hudson-yards",
+   "from": "7x/junction-blvd",
+   "to": "7x/61-st-woodside",
+   "stations": [
+    "交汇林荫路",
+    "61 街-伍德赛德"
+   ],
+   "passes": [],
+   "km": 2.9,
+   "title": "快车走中间那股道，越过四站",
+   "sights": [
+    "express",
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "慢车在这中间停 90 街、82 街、74 街、69 街四站；这一段全是高架"
+  },
+  {
+   "id": "a",
+   "name": "A 线",
+   "colour": "#b0552e",
+   "route": "a-inwood-207-st-to-ozone-park-lefferts-blvd",
+   "from": "a/111-st-liberty",
+   "to": "a/ozone-park-lefferts-blvd",
+   "stations": [
+    "111 街（自由大道）",
+    "臭氧公园-莱弗茨林荫路"
+   ],
+   "passes": [],
+   "km": 0.6,
+   "title": "十节长车，开到高架上的终点",
+   "sights": [
+    "elevated",
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "代表列车 10 节；臭氧公园-莱弗茨林荫路是这个方向的终点"
+  },
+  {
+   "id": "af",
+   "name": "A 线（远洛克威）",
+   "colour": "#c98566",
+   "route": "af-inwood-207-st-to-far-rockaway-mott-av",
+   "from": "af/beach-25-st",
+   "to": "af/far-rockaway-mott-av",
+   "stations": [
+    "海滩 25 街",
+    "远洛克威-莫特大道"
+   ],
+   "passes": [],
+   "km": 0.7,
+   "title": "开到洛克威的终点",
+   "sights": [
+    "elevated",
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "远洛克威-莫特大道是这个方向的终点，这一段全是高架"
+  },
+  {
+   "id": "b",
+   "name": "B 线",
+   "colour": "#2f7fb0",
+   "route": "b-bedford-park-blvd-to-brighton-beach",
+   "from": "b/bedford-park-blvd",
+   "to": "b/kingsbridge-rd-concourse",
+   "stations": [
+    "贝德福德公园林荫路",
+    "王桥路（大广场）"
+   ],
+   "passes": [],
+   "km": 0.9,
+   "title": "从布朗克斯的起点开出",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "贝德福德公园林荫路是起点"
+  },
+  {
+   "id": "c",
+   "name": "C 线",
+   "colour": "#2f8f6a",
+   "route": "c-168-st-to-euclid-av",
+   "from": "c/81-st-museum-of-natural-history",
+   "to": "c/72-st-8-av",
+   "stations": [
+    "81 街-自然历史博物馆",
+    "72 街（第八大道）"
+   ],
+   "passes": [],
+   "km": 0.7,
+   "title": "沿着中央公园西边往南开",
+   "sights": [
+    "underground"
+   ],
+   "source": "network",
+   "basis": "两站都在中央公园西边的路底下，这一段全在地下"
+  },
+  {
+   "id": "d",
+   "name": "D 线",
+   "colour": "#4f9a52",
+   "route": "d-norwood-205-st-to-coney-island-stillwell-av",
+   "from": "d/bay-50-st",
+   "to": "d/coney-island-stillwell-av",
+   "stations": [
+    "海湾 50 街",
+    "康尼岛-斯提威尔大道"
+   ],
+   "passes": [],
+   "km": 1.4,
+   "title": "开到海边的终点康尼岛",
+   "sights": [
+    "elevated",
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "康尼岛-斯提威尔大道是这个方向的终点，这一段全是高架"
+  },
+  {
+   "id": "e",
+   "name": "E 线",
+   "colour": "#7a4fa0",
+   "route": "e-jamaica-center-york-college-to-world-trade-center",
+   "from": "e/canal-st-8-av",
+   "to": "e/world-trade-center",
+   "stations": [
+    "坚尼街（第八大道）",
+    "世界贸易中心"
+   ],
+   "passes": [],
+   "km": 1,
+   "title": "开到终点世界贸易中心",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "世界贸易中心是这个方向的终点"
+  },
+  {
+   "id": "f",
+   "name": "F 线",
+   "colour": "#8a3f6e",
+   "route": "f-jamaica-179-st-to-coney-island-stillwell-av",
+   "from": "f/smith-9-sts",
+   "to": "f/4-av-9-st",
+   "stations": [
+    "史密斯-第九街",
+    "第四大道-第九街"
+   ],
+   "passes": [],
+   "km": 0.6,
+   "title": "在布鲁克林的高架上开一站",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "这一段全是高架"
+  },
+  {
+   "id": "fx",
+   "name": "F 线快车",
+   "colour": "#b5759c",
+   "route": "fx-jamaica-179-st-to-coney-island-stillwell-av",
+   "from": "fx/jamaica-179-st",
+   "to": "fx/169-st",
+   "stations": [
+    "牙买加-179 街",
+    "169 街"
+   ],
+   "passes": [],
+   "km": 0.9,
+   "title": "从皇后区的起点开出",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "牙买加-179 街是起点；快车在这一段也是每站都停"
+  },
+  {
+   "id": "g",
+   "name": "G 线",
+   "colour": "#a0593c",
+   "route": "g-court-sq-to-church-av-culver",
+   "from": "g/court-sq",
+   "to": "g/21-st",
+   "stations": [
+    "法庭广场",
+    "21 街"
+   ],
+   "passes": [],
+   "km": 0.6,
+   "title": "五节短车，从起点开出",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "代表列车 5 节；法庭广场是起点"
+  },
+  {
+   "id": "j",
+   "name": "J 线",
+   "colour": "#3c8f96",
+   "route": "j-jamaica-center-york-college-to-broad-st",
+   "from": "j/chauncey-st",
+   "to": "j/halsey-st-jamaica",
+   "stations": [
+    "昌西街",
+    "哈尔西街（牙买加线）"
+   ],
+   "passes": [],
+   "km": 0.6,
+   "title": "在布鲁克林的高架上开一站",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "这一段全是高架"
+  },
+  {
+   "id": "z",
+   "name": "Z 线",
+   "colour": "#6fa3a6",
+   "route": "z-jamaica-center-york-college-to-broad-st",
+   "from": "z/chauncey-st",
+   "to": "z/gates-av",
+   "stations": [
+    "昌西街",
+    "盖兹大道"
+   ],
+   "passes": [],
+   "km": 1.2,
+   "title": "高峰才有的跳站车，越过一站",
+   "sights": [
+    "elevated",
+    "express"
+   ],
+   "source": "network",
+   "basis": "J 线在这中间停哈尔西街；Z 只在高峰开"
+  },
+  {
+   "id": "l",
+   "name": "L 线",
+   "colour": "#c0507a",
+   "route": "l-8-av-canarsie-to-canarsie-rockaway-pkwy",
+   "from": "l/8-av-canarsie",
+   "to": "l/6-av",
+   "stations": [
+    "第八大道（卡纳西线）",
+    "第六大道"
+   ],
+   "passes": [],
+   "km": 0.6,
+   "title": "平时系统自己开，司机看着",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "第八大道是起点；资料写这条线平时自动驾驶"
+  },
+  {
+   "id": "m",
+   "name": "M 线",
+   "colour": "#3f6f9a",
+   "route": "m-forest-hills-71-av-to-middle-village-metropolitan-av",
+   "from": "m/fresh-pond-rd",
+   "to": "m/middle-village-metropolitan-av",
+   "stations": [
+    "鲜潭路",
+    "中村-大都会大道"
+   ],
+   "passes": [],
+   "km": 0.8,
+   "title": "开到终点中村",
+   "sights": [
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "中村-大都会大道是这个方向的终点"
+  },
+  {
+   "id": "n",
+   "name": "N 线",
+   "colour": "#5f62b8",
+   "route": "n-astoria-ditmars-blvd-to-coney-island-stillwell-av",
+   "from": "n/astoria-ditmars-blvd",
+   "to": "n/astoria-blvd",
+   "stations": [
+    "阿斯托利亚-迪特马斯林荫路",
+    "阿斯托利亚林荫路"
+   ],
+   "passes": [],
+   "km": 0.7,
+   "title": "从阿斯托利亚的高架上开出",
+   "sights": [
+    "origin",
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "阿斯托利亚-迪特马斯林荫路是起点，这一段全是高架"
+  },
+  {
+   "id": "q",
+   "name": "Q 线",
+   "colour": "#2a9a9c",
+   "route": "q-96-st-second-av-to-coney-island-stillwell-av",
+   "from": "q/96-st-second-av",
+   "to": "q/86-st-second-av",
+   "stations": [
+    "96 街（第二大道）",
+    "86 街（第二大道）"
+   ],
+   "passes": [],
+   "km": 0.8,
+   "title": "从第二大道底下的起点开出",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "96 街是起点，这一段全在地下"
+  },
+  {
+   "id": "r",
+   "name": "R 线",
+   "colour": "#9b4552",
+   "route": "r-forest-hills-71-av-to-bay-ridge-95-st",
+   "from": "r/86-st-4-av",
+   "to": "r/bay-ridge-95-st",
+   "stations": [
+    "86 街（第四大道）",
+    "湾脊-95 街"
+   ],
+   "passes": [],
+   "km": 0.7,
+   "title": "开到终点湾脊",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "湾脊-95 街是这个方向的终点"
+  },
+  {
+   "id": "w",
+   "name": "W 线",
+   "colour": "#6a8fc4",
+   "route": "w-astoria-ditmars-blvd-to-whitehall-st-south-ferry",
+   "from": "w/30-av",
+   "to": "w/broadway-astoria",
+   "stations": [
+    "30 大道",
+    "百老汇（阿斯托利亚线）"
+   ],
+   "passes": [],
+   "km": 0.6,
+   "title": "在皇后区的高架上开一站",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "这一段全是高架"
+  },
+  {
+   "id": "gs",
+   "name": "42 街接驳线",
+   "colour": "#7c6f3a",
+   "route": "gs-times-sq-42-st-to-grand-central-42-st",
+   "from": "gs/times-sq-42-st",
+   "to": "gs/grand-central-42-st",
+   "stations": [
+    "时报广场-42 街",
+    "大中央-42 街"
+   ],
+   "passes": [],
+   "km": 0.7,
+   "title": "只有两站，从头开到尾",
+   "sights": [
+    "origin",
+    "terminus",
+    "hub",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "这条线只有这两站；时报广场能换好几条线"
+  },
+  {
+   "id": "fs",
+   "name": "富兰克林大道接驳线",
+   "colour": "#a07a2f",
+   "route": "fs-franklin-av-to-prospect-park",
+   "from": "fs/botanic-garden",
+   "to": "fs/prospect-park",
+   "stations": [
+    "植物园",
+    "展望公园"
+   ],
+   "passes": [],
+   "km": 1,
+   "title": "两节小车，开到终点展望公园",
+   "sights": [
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "代表列车 2 节；展望公园是这个方向的终点"
+  },
+  {
+   "id": "h",
+   "name": "洛克威公园接驳线",
+   "colour": "#5b7f3a",
+   "route": "h-broad-channel-to-rockaway-park-beach-116-st",
+   "from": "h/beach-98-st",
+   "to": "h/beach-105-st",
+   "stations": [
+    "海滩 98 街",
+    "海滩 105 街"
+   ],
+   "passes": [],
+   "km": 0.6,
+   "title": "在洛克威的高架上开一站",
+   "sights": [
+    "elevated"
+   ],
+   "source": "network",
+   "basis": "这一段全是高架"
+  },
+  {
+   "id": "si",
+   "name": "斯塔滕岛铁路",
+   "colour": "#4a6fa0",
+   "route": "si-st-george-to-tottenville",
+   "from": "si/st-george",
+   "to": "si/tompkinsville",
+   "stations": [
+    "圣乔治",
+    "汤普金斯威尔"
+   ],
+   "passes": [],
+   "km": 0.8,
+   "title": "斯塔滕岛上的铁路，从起点开出",
+   "sights": [
+    "origin"
+   ],
+   "source": "network",
+   "basis": "圣乔治是起点，这一段在地面"
+  }
+ ]
+}

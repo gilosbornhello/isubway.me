@@ -1,0 +1,2929 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.2.0",
+  "note": "代表列车，每个车次取一种平时配的。英制的数留了原值。topKmh 不是任何一段的限速。A 分部的车窄、每侧 3 门，B 分部的车宽、每侧 4 门，两种不混用。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "data/newyork/README.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "en-r188": {
+      "title": "R188 (New York City Subway car)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391513492",
+      "date": "2026-12-14",
+      "accessed": "2026-12-25",
+      "scope": "R188 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-adivision": {
+      "title": "A Division (New York City Subway)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390186014",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "A 分部的车有多宽。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-const": {
+      "title": "Template:NYCS const",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391838764",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "各车次平时配什么车。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-r142": {
+      "title": "R142 (New York City Subway car)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1384885406",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "R142 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-r143": {
+      "title": "R143 (New York City Subway car)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388234517",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "R143 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-r160": {
+      "title": "R160 (New York City Subway car)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390751519",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "R160 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-r179": {
+      "title": "R179 (New York City Subway car)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1387417440",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "R179 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-r211": {
+      "title": "R211 (New York City Subway car)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389150550",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "R211 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-r62": {
+      "title": "R62 (New York City Subway car)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386938518",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "R62 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-r62a": {
+      "title": "R62A (New York City Subway car)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1384886170",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "R62A 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-r68": {
+      "title": "R68 (New York City Subway car)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391774957",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "R68 的尺寸、车速和加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-services": {
+      "title": "List of New York City Subway services",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1348106920",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "各车次什么时候开、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-r142a": {
+      "title": "R142A (New York City Subway car)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1379628307",
+      "date": "2026-10-11",
+      "accessed": "2026-12-25",
+      "scope": "R142A 的尺寸、车速、加减速度和配在哪条线。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "R188": {},
+    "R211": {},
+    "R179": {},
+    "R160": {},
+    "R68": {},
+    "R143": {},
+    "R62A": {},
+    "R142": {},
+    "R142A": {},
+    "R62": {}
+  },
+  "fleets": {
+    "7-r188": {
+      "line": "7",
+      "type": {
+        "value": "R188",
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "note": "交流感应电动机"
+      },
+      "cars": {
+        "value": 11,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 172.11,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "note": "564 英尺 8 英寸",
+        "raw": {
+          "value": 564.667,
+          "unit": "ft"
+        }
+      },
+      "widthM": {
+        "value": 2.621,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "note": "8 英尺 7 3/16 英寸",
+        "raw": {
+          "value": 103.1875,
+          "unit": "in"
+        }
+      },
+      "heightM": {
+        "value": 3.623,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "note": "11 英尺 10 5/8 英寸",
+        "raw": {
+          "value": 142.625,
+          "unit": "in"
+        }
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r188",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "a-r211": {
+      "line": "a",
+      "type": {
+        "value": "R211",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second",
+        "note": "R211A。也用 R179"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 183.5,
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "单节车长 18.352 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 3.048,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.658,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "af-r211": {
+      "line": "af",
+      "type": {
+        "value": "R211",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second",
+        "note": "R211A。也用 R179"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 183.5,
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "单节车长 18.352 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 3.048,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.658,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "c-r179": {
+      "line": "c",
+      "type": {
+        "value": "R179",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r179",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "C 线 8 节的 R179 和 10 节的 R211 各约一半，取 8 节"
+      },
+      "lengthM": {
+        "value": 147.5,
+        "level": "inferred",
+        "source": "en-r179",
+        "note": "单节车长 18.44 m 乘 8 节"
+      },
+      "widthM": {
+        "value": 3.011,
+        "level": "public",
+        "source": "en-r179",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.395,
+        "level": "public",
+        "source": "en-r179",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r179",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r179",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r179",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r179",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r179",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "e-r160": {
+      "line": "e",
+      "type": {
+        "value": "R160",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 183.5,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "单节车长 18.352 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 2.979,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.665,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "b-r211": {
+      "line": "b",
+      "type": {
+        "value": "R211",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second",
+        "note": "R211A。也用 R68A"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 183.5,
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "单节车长 18.352 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 3.048,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.658,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "d-r68": {
+      "line": "d",
+      "type": {
+        "value": "R68",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second",
+        "note": "也用 R211A"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 182.2,
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "单节车长 22.771 m 乘 8 节"
+      },
+      "widthM": {
+        "value": 3.048,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.682,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "f-r160": {
+      "line": "f",
+      "type": {
+        "value": "R160",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 183.5,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "单节车长 18.352 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 2.979,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.665,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "fx-r160": {
+      "line": "fx",
+      "type": {
+        "value": "R160",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 183.5,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "单节车长 18.352 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 2.979,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.665,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "m-r160": {
+      "line": "m",
+      "type": {
+        "value": "R160",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second",
+        "note": "也用 R179"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 146.8,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "单节车长 18.352 m 乘 8 节"
+      },
+      "widthM": {
+        "value": 2.979,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.665,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "g-r211": {
+      "line": "g",
+      "type": {
+        "value": "R211",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second",
+        "note": "R211A 和 R211T"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 91.8,
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "单节车长 18.352 m 乘 5 节"
+      },
+      "widthM": {
+        "value": 3.048,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.658,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "j-r160": {
+      "line": "j",
+      "type": {
+        "value": "R160",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second",
+        "note": "也用 R179"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 146.8,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "单节车长 18.352 m 乘 8 节"
+      },
+      "widthM": {
+        "value": 2.979,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.665,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "z-r160": {
+      "line": "z",
+      "type": {
+        "value": "R160",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second",
+        "note": "也用 R179"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 146.8,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "单节车长 18.352 m 乘 8 节"
+      },
+      "widthM": {
+        "value": 2.979,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.665,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "l-r143": {
+      "line": "l",
+      "type": {
+        "value": "R143",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second",
+        "note": "也用 R160"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r143",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 146.8,
+        "level": "inferred",
+        "source": "en-r143",
+        "note": "单节车长 18.352 m 乘 8 节"
+      },
+      "widthM": {
+        "value": 2.979,
+        "level": "public",
+        "source": "en-r143",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.665,
+        "level": "public",
+        "source": "en-r143",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r143",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r143",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r143",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r143",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r143",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "n-r68": {
+      "line": "n",
+      "type": {
+        "value": "R68",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second",
+        "note": "也用 R46、R68A"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 182.2,
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "单节车长 22.771 m 乘 8 节"
+      },
+      "widthM": {
+        "value": 3.048,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.682,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "q-r68": {
+      "line": "q",
+      "type": {
+        "value": "R68",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second",
+        "note": "也用 R46、R68A"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 182.2,
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "单节车长 22.771 m 乘 8 节"
+      },
+      "widthM": {
+        "value": 3.048,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.682,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "r-r160": {
+      "line": "r",
+      "type": {
+        "value": "R160",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 183.5,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "单节车长 18.352 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 2.979,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.665,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r160",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r160",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "w-r68": {
+      "line": "w",
+      "type": {
+        "value": "R68",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second",
+        "note": "也用 R46、R68A"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 182.2,
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "单节车长 22.771 m 乘 8 节"
+      },
+      "widthM": {
+        "value": 3.048,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.682,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "gs-r62a": {
+      "line": "gs",
+      "type": {
+        "value": "R62A",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r62a",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-services",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 93.3,
+        "level": "inferred",
+        "source": "en-r62a",
+        "note": "单节车长 15.557 m 乘 6 节"
+      },
+      "widthM": {
+        "value": 2.621,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.624,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r62a",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "fs-r68": {
+      "line": "fs",
+      "type": {
+        "value": "R68",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 2,
+        "level": "public",
+        "source": "en-services",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 45.5,
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "单节车长 22.771 m 乘 2 节"
+      },
+      "widthM": {
+        "value": 3.048,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.682,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r68",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r68",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "h-r211": {
+      "line": "h",
+      "type": {
+        "value": "R211",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second",
+        "note": "R211A。也用 R179"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "没有查到现在几节。R46 时是 4 节 75 英尺的车，R211A 五节一组长度相近，推为 5 节"
+      },
+      "lengthM": {
+        "value": 91.8,
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "单节车长 18.352 m 乘 5 节"
+      },
+      "widthM": {
+        "value": 3.048,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.658,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "1-r62a": {
+      "line": "1",
+      "type": {
+        "value": "R62A",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r62a",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 155.6,
+        "level": "inferred",
+        "source": "en-r62a",
+        "note": "单节车长 15.557 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 2.621,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.624,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r62a",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "2-r142": {
+      "line": "2",
+      "type": {
+        "value": "R142",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r142",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 156.5,
+        "level": "inferred",
+        "source": "en-r142",
+        "note": "单节车长 15.646 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 2.621,
+        "level": "inferred",
+        "source": "en-adivision",
+        "note": "两份资料对不上：R142 条目写 8 英尺 9.5 英寸（2.680 m），A 分部条目写 8 英尺 7 3/16 英寸（2.621 m）。同一批站台上的同系列车都是 2.621 m，取它"
+      },
+      "heightM": {
+        "value": 3.624,
+        "level": "public",
+        "source": "en-r142",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-r142",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r142",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r142",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r142",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r142",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "3-r62": {
+      "line": "3",
+      "type": {
+        "value": "R62",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r62",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 155.6,
+        "level": "inferred",
+        "source": "en-r62",
+        "note": "单节车长 15.557 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 2.621,
+        "level": "public",
+        "source": "en-r62",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.624,
+        "level": "public",
+        "source": "en-r62",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-r62",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r62",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r62",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r62",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r62",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "4-r142a": {
+      "line": "4",
+      "type": {
+        "value": "R142A",
+        "level": "public",
+        "source": "en-r142a",
+        "hand": "second",
+        "note": "条目写全部配在 4 号线。这条线也有少数几列 R142"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r142a",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 156.5,
+        "level": "inferred",
+        "source": "en-r142a",
+        "note": "单节车长 15.646 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 2.621,
+        "level": "public",
+        "source": "en-r142a",
+        "hand": "second",
+        "raw": {
+          "value": 103.1875,
+          "unit": "in"
+        }
+      },
+      "heightM": {
+        "value": 3.623,
+        "level": "public",
+        "source": "en-r142a",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-r142a",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r142a",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r142a",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r142a",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r142a",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "5-r142": {
+      "line": "5",
+      "type": {
+        "value": "R142",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r142",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 156.5,
+        "level": "inferred",
+        "source": "en-r142",
+        "note": "单节车长 15.646 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 2.621,
+        "level": "inferred",
+        "source": "en-adivision",
+        "note": "两份资料对不上：R142 条目写 8 英尺 9.5 英寸（2.680 m），A 分部条目写 8 英尺 7 3/16 英寸（2.621 m）。同一批站台上的同系列车都是 2.621 m，取它"
+      },
+      "heightM": {
+        "value": 3.624,
+        "level": "public",
+        "source": "en-r142",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-r142",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r142",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r142",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r142",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r142",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "6-r62a": {
+      "line": "6",
+      "type": {
+        "value": "R62A",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r62a",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 155.6,
+        "level": "inferred",
+        "source": "en-r62a",
+        "note": "单节车长 15.557 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 2.621,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.624,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r62a",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "6x-r62a": {
+      "line": "6x",
+      "type": {
+        "value": "R62A",
+        "level": "public",
+        "source": "en-const",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r62a",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "由配车和这种车平时的列车长度推出，没有找到逐线的官方编组表"
+      },
+      "lengthM": {
+        "value": 155.6,
+        "level": "inferred",
+        "source": "en-r62a",
+        "note": "单节车长 15.557 m 乘 10 节"
+      },
+      "widthM": {
+        "value": 2.621,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.624,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r62a",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r62a",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "7x-r188": {
+      "line": "7x",
+      "type": {
+        "value": "R188",
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "note": "交流感应电动机"
+      },
+      "cars": {
+        "value": 11,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 172.11,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "note": "564 英尺 8 英寸",
+        "raw": {
+          "value": 564.667,
+          "unit": "ft"
+        }
+      },
+      "widthM": {
+        "value": 2.621,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "note": "8 英尺 7 3/16 英寸",
+        "raw": {
+          "value": 103.1875,
+          "unit": "in"
+        }
+      },
+      "heightM": {
+        "value": 3.623,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "note": "11 英尺 10 5/8 英寸",
+        "raw": {
+          "value": 142.625,
+          "unit": "in"
+        }
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r188",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r188",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    },
+    "si-r211": {
+      "line": "si",
+      "type": {
+        "value": "R211",
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "note": "R211S"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "条目没有提直线电机，按普通旋转电机"
+      },
+      "cars": {
+        "value": 5,
+        "level": "inferred",
+        "source": "en-const",
+        "note": "R211S 五节一组，推为一列一组"
+      },
+      "lengthM": {
+        "value": 91.8,
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "单节车长 18.352 m 乘 5 节"
+      },
+      "widthM": {
+        "value": 3.048,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.658,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "en-r211",
+        "note": "公开的运营最高速度是 55 mph，合 88.5 km/h。限速都取 5 的倍数，往下取到 85"
+      },
+      "startAccelMs2": {
+        "value": 1.118,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 2.5,
+          "unit": "mph/s"
+        }
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.341,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 3.0,
+          "unit": "mph/s"
+        }
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.431,
+        "level": "public",
+        "source": "en-r211",
+        "hand": "second",
+        "raw": {
+          "value": 3.2,
+          "unit": "mph/s"
+        }
+      }
+    }
+  },
+  "routes": {
+    "7-flushing-main-st-to-34-st-hudson-yards": "7-r188",
+    "7-34-st-hudson-yards-to-flushing-main-st": "7-r188",
+    "a-inwood-207-st-to-ozone-park-lefferts-blvd": "a-r211",
+    "a-ozone-park-lefferts-blvd-to-inwood-207-st": "a-r211",
+    "af-inwood-207-st-to-far-rockaway-mott-av": "af-r211",
+    "af-far-rockaway-mott-av-to-inwood-207-st": "af-r211",
+    "c-168-st-to-euclid-av": "c-r179",
+    "c-euclid-av-to-168-st": "c-r179",
+    "e-jamaica-center-york-college-to-world-trade-center": "e-r160",
+    "e-world-trade-center-to-jamaica-center-york-college": "e-r160",
+    "b-bedford-park-blvd-to-brighton-beach": "b-r211",
+    "b-brighton-beach-to-bedford-park-blvd": "b-r211",
+    "d-norwood-205-st-to-coney-island-stillwell-av": "d-r68",
+    "d-coney-island-stillwell-av-to-norwood-205-st": "d-r68",
+    "f-jamaica-179-st-to-coney-island-stillwell-av": "f-r160",
+    "f-coney-island-stillwell-av-to-jamaica-179-st": "f-r160",
+    "fx-jamaica-179-st-to-coney-island-stillwell-av": "fx-r160",
+    "fx-coney-island-stillwell-av-to-jamaica-179-st": "fx-r160",
+    "m-forest-hills-71-av-to-middle-village-metropolitan-av": "m-r160",
+    "m-middle-village-metropolitan-av-to-forest-hills-71-av": "m-r160",
+    "g-court-sq-to-church-av-culver": "g-r211",
+    "g-church-av-culver-to-court-sq": "g-r211",
+    "j-jamaica-center-york-college-to-broad-st": "j-r160",
+    "j-broad-st-to-jamaica-center-york-college": "j-r160",
+    "z-jamaica-center-york-college-to-broad-st": "z-r160",
+    "z-broad-st-to-jamaica-center-york-college": "z-r160",
+    "l-8-av-canarsie-to-canarsie-rockaway-pkwy": "l-r143",
+    "l-canarsie-rockaway-pkwy-to-8-av-canarsie": "l-r143",
+    "n-astoria-ditmars-blvd-to-coney-island-stillwell-av": "n-r68",
+    "n-coney-island-stillwell-av-to-astoria-ditmars-blvd": "n-r68",
+    "q-96-st-second-av-to-coney-island-stillwell-av": "q-r68",
+    "q-coney-island-stillwell-av-to-96-st-second-av": "q-r68",
+    "r-forest-hills-71-av-to-bay-ridge-95-st": "r-r160",
+    "r-bay-ridge-95-st-to-forest-hills-71-av": "r-r160",
+    "w-astoria-ditmars-blvd-to-whitehall-st-south-ferry": "w-r68",
+    "w-whitehall-st-south-ferry-to-astoria-ditmars-blvd": "w-r68",
+    "gs-times-sq-42-st-to-grand-central-42-st": "gs-r62a",
+    "gs-grand-central-42-st-to-times-sq-42-st": "gs-r62a",
+    "fs-franklin-av-to-prospect-park": "fs-r68",
+    "fs-prospect-park-to-franklin-av": "fs-r68",
+    "h-broad-channel-to-rockaway-park-beach-116-st": "h-r211",
+    "h-rockaway-park-beach-116-st-to-broad-channel": "h-r211",
+    "1-van-cortlandt-park-242-st-to-south-ferry": "1-r62a",
+    "1-south-ferry-to-van-cortlandt-park-242-st": "1-r62a",
+    "2-wakefield-241-st-to-flatbush-av-brooklyn-college": "2-r142",
+    "2-flatbush-av-brooklyn-college-to-wakefield-241-st": "2-r142",
+    "3-harlem-148-st-to-new-lots-av-new-lots": "3-r62",
+    "3-new-lots-av-new-lots-to-harlem-148-st": "3-r62",
+    "4-woodlawn-to-crown-hts-utica-av": "4-r142a",
+    "4-crown-hts-utica-av-to-woodlawn": "4-r142a",
+    "5-eastchester-dyre-av-to-flatbush-av-brooklyn-college": "5-r142",
+    "5-flatbush-av-brooklyn-college-to-eastchester-dyre-av": "5-r142",
+    "6-pelham-bay-park-to-brooklyn-bridge-city-hall": "6-r62a",
+    "6-brooklyn-bridge-city-hall-to-pelham-bay-park": "6-r62a",
+    "6x-pelham-bay-park-to-brooklyn-bridge-city-hall": "6x-r62a",
+    "6x-brooklyn-bridge-city-hall-to-pelham-bay-park": "6x-r62a",
+    "7x-flushing-main-st-to-34-st-hudson-yards": "7x-r188",
+    "7x-34-st-hudson-yards-to-flushing-main-st": "7x-r188",
+    "si-st-george-to-tottenville": "si-r211",
+    "si-tottenville-to-st-george": "si-r211"
+  },
+  "services": {}
+}

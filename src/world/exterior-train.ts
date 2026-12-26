@@ -4,7 +4,8 @@ import type { ExteriorPath } from './exterior-path.ts'
 import type { Section, TrackFrame, Vec3 } from './frame.ts'
 import { finish, type Finish } from './materials.ts'
 import { createPantographs, drawShoes } from './power-train.ts'
-import { createTrain, DOOR, TRAIN, type Car, type TrainLayout, type VehicleShape } from './station.ts'
+import { drawBogie, drawCooler, drawCoupling, drawDoorTrim, drawSideDisplay, drawSideLines, drawUnderfloor, type Panel } from './rail-car.ts'
+import { createTrain, DOOR, skirtOf, TRAIN, type Car, type TrainLayout, type VehicleShape } from './station.ts'
 import { createSurfaceMesh, type Corner, type Pen } from './track-mesh.ts'
 
 // 车外看的整列车。车体、车门就是站台边看到的那一列，这里补上那时看不见的：前脸、车灯、右侧门窗、转向架和车顶设备。
@@ -27,16 +28,17 @@ export interface ExteriorTrain {
 /** 漆面、玻璃和车底直接用站台边那列车的，同一列车在哪里看都是一种颜色；露天看着亮，是 exterior.ts 里的天光照出来的 */
 const LOOK = {
   ...TRAIN, frame: finish(0x2b3032, 0.8), wheel: finish(0x6a6e70, 0.5),
-  unit: finish(0x474e50, 0.7), lamp: finish(0xfff6df, 0.4, 0, 1), tail: finish(0xd63a2e, 0.4, 0, 0.8), mask: finish(0x15191b, 0.3),
+  lamp: finish(0xfff6df, 0.4, 0, 1), tail: finish(0xd63a2e, 0.4, 0, 0.8), mask: finish(0x15191b, 0.3),
   /** 前后挡风玻璃：颜色和车窗一样，略糙一点点，着色器据此不把它当成亮着灯的车窗 */
   screen: finish(0x0d1213, 0.12),
+  /** 隔着车厢看对面车门的玻璃 */
+  beyond: finish(0x59666a, 0.5, 0, 0.08),
 } as const
 const NO_MAP = [0, 0] as const
 /** 前脸伸出车体这么长。车辆包的全长比八节合计多 2.82 m，两头各分一半 */
 const NOSE_M = 1.3
-/** 转向架中心离车体中心、离车端至少多远，轴距、轮径，推定 */
-const BOGIE = { centreM: 7.85, endM: 3.2, wheelbaseM: 2.5, gaugeHalfM: 0.7525 } as const
-const WHEEL = { radiusM: 0.42, widthM: 0.13 } as const
+/** 转向架中心离车体中心、离车端至少多远，推定。轴距和轮径见 rail-car.ts */
+const BOGIE = { centreM: 7.85, endM: 3.2 } as const
 /** 胶轮车：每头一根轴，两只大胎；底下两对小轮夹着导向梁。都是推定 */
 const TYRE = { radiusM: 0.5, widthM: 0.32, lateralM: 1.07, endM: 2.4, guideM: 0.25 } as const
 /** 前脸按 3 m 宽的车画，窄车照比例收 */
@@ -52,13 +54,13 @@ export function lampSpotOf({ front, widthM }: Pick<ExteriorShape, 'front' | 'wid
 
 type Point = Vec3
 /** 四个点从正面看逆时针 */
-function panel(pen: Pen, [a, b, c, d]: readonly [Point, Point, Point, Point], face: Finish): void {
+export function panel(pen: Pen, [a, b, c, d]: readonly [Point, Point, Point, Point], face: Finish): void {
   const u = new Vector3(...c).sub(new Vector3(...a)), v = new Vector3(...d).sub(new Vector3(...b)), { x, y, z } = u.cross(v).normalize()
   const corner = (at: Point): Corner => ({ at, normal: [x, y, z], uv: NO_MAP, light: NO_MAP })
   pen(corner(a), corner(b), corner(c), corner(d), face)
 }
 /** 长方体，六面 */
-function block(pen: Pen, [x0, x1]: readonly [number, number], [y0, y1]: readonly [number, number], [z0, z1]: readonly [number, number], face: Finish): void {
+export function block(pen: Pen, [x0, x1]: readonly [number, number], [y0, y1]: readonly [number, number], [z0, z1]: readonly [number, number], face: Finish): void {
   panel(pen, [[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], face)
   panel(pen, [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], face)
   panel(pen, [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], face)
@@ -90,7 +92,7 @@ function drawNose(pen: Pen, halfM: number, topM: number, lamp: Finish): void {
   panel(pen, [[0.03, 1.98, -1.235], [-0.03, 1.98, -1.235], [0.3, 2.75, -0.765], [0.36, 2.75, -0.765]], LOOK.under)
 }
 
-function drawWheel(pen: Pen, x: number, z: number, { radiusM: r, widthM }: { readonly radiusM: number; readonly widthM: number } = WHEEL): void {
+function drawWheel(pen: Pen, x: number, z: number, { radiusM: r, widthM }: { readonly radiusM: number; readonly widthM: number }): void {
   const half = widthM / 2, count = 12
   const at = (k: number, side: number): Point => { const a = k / count * 2 * Math.PI; return [x + side * half, r + r * Math.sin(a), z + r * Math.cos(a)] }
   for (let k = 0; k < count; k++) panel(pen, [at(k, -1), at(k, 1), at(k + 1, 1), at(k + 1, -1)], LOOK.wheel)
@@ -114,12 +116,20 @@ function drawTyres(pen: Pen, lengthM: number): void {
 /** 一节车的附件，坐标与 drawCar 相同：x 向右，y 离轨面，z 往后 */
 function drawDetails(pen: Pen, car: Car, doorsM: readonly number[], { widthM, heightM: topM, isTyred = false, front, mark }: ExteriorShape, hasRightDoors: boolean, hasShoes: boolean): void {
   const lengthM = car.rearM - car.frontM, middleM = (car.frontM + car.rearM) / 2, halfM = widthM / 2, bogieM = Math.min(BOGIE.centreM, lengthM / 2 - BOGIE.endM)
+  const put: Panel = (corners, face) => panel(pen, corners, face), doors = doorsM.map((m) => m - middleM)
   if (isTyred) drawTyres(pen, lengthM)
-  else for (const bogieZ of [-bogieM, bogieM]) {
-    for (const side of [-1, 1]) block(pen, [side * 1.02 - 0.09, side * 1.02 + 0.09], [0.34, 0.66], [bogieZ - 1.75, bogieZ + 1.75], LOOK.frame)
-    for (const axle of [-0.5, 0.5]) for (const side of [-1, 1]) drawWheel(pen, side * BOGIE.gaugeHalfM, bogieZ + axle * BOGIE.wheelbaseM)
-    if (hasShoes) drawShoes(pen, bogieZ, block)
+  else {
+    for (const bogieZ of [-bogieM, bogieM]) {
+      drawBogie(put, bogieZ)
+      if (hasShoes) drawShoes(pen, bogieZ, block)
+    }
+    drawUnderfloor(put, 2 * (bogieM - 2), halfM, skirtOf({ isTyred }))
   }
+  for (const end of [-1, 1] as const) if (car.cab !== (end < 0 ? 'front' : 'rear')) drawCoupling(put, end, lengthM, halfM)
+  for (const z of doors) drawDoorTrim(put, z, halfM, DOOR)
+  drawSideLines(put, doors, lengthM, halfM, DOOR)
+  const [first = 0, second = 0] = doors
+  drawSideDisplay(put, (first + second) / 2, halfM)
   // 车端檐口以上原来是空的，站台上看不见；从上面看会漏出车里的灯
   for (const end of [-1, 1]) {
     const z = end * (lengthM / 2 - 0.27), across = [-halfM + 0.02, -halfM + 0.55, halfM - 0.55, halfM - 0.02], tops = [3.14, topM - 0.1, topM - 0.1, 3.14]
@@ -128,11 +138,10 @@ function drawDetails(pen: Pen, car: Car, doorsM: readonly number[], { widthM, he
       panel(pen, end > 0 ? [a, b, c, d] : [b, a, d, c], LOOK.under)
     })
   }
-  for (const z of [-lengthM * 0.26, lengthM * 0.26]) block(pen, [-0.95, 0.95], [topM - 0.12, topM + 0.05], [z - 1.9, z + 1.9], LOOK.unit)
+  for (const z of [-lengthM * 0.26, lengthM * 0.26]) drawCooler(put, z, topM)
   // 右侧：原来是一条通长的窗，补上窗间墙和车门。不分侧时车门常闭，直接画死
   const x = halfM + 0.012, strip = (from: number, to: number, y0: number, y1: number, face: Finish, proudM = 0): void =>
     panel(pen, [[x + proudM, y0, to], [x + proudM, y0, from], [x + proudM, y1, from], [x + proudM, y1, to]], face)
-  const doors = doorsM.map((m) => m - middleM)
   doors.forEach((z, i) => {
     strip(z - DOOR.widthM / 2 - 0.55, z + DOOR.widthM / 2 + 0.55, 1.93, 2.84, LOOK.body)
     if (hasRightDoors) {
@@ -141,6 +150,8 @@ function drawDetails(pen: Pen, car: Car, doorsM: readonly number[], { widthM, he
       strip(from, to, DOOR.bottomM, DOOR.bottomM + 0.16, LOOK.floor, 0.008)
       strip(from, to, DOOR.bottomM + 0.16, DOOR.topM - 0.14, LOOK.inside, 0.008)
       strip(from, to, DOOR.topM - 0.14, DOOR.topM, LOOK.light, 0.008)
+      // 透过门洞看见对面那扇门：两块玻璃、门缝，跟前一根立杆
+      for (const by of [-1, 1]) strip(z + by * 0.33 - 0.2, z + by * 0.33 + 0.2, DOOR.bottomM + 0.85, DOOR.topM - 0.32, LOOK.beyond, 0.01)
       strip(z - 0.02, z + 0.02, DOOR.bottomM + 0.16, DOOR.topM - 0.14, LOOK.pole, 0.012)
     } else for (const side of [-1, 1]) {
       const from = Math.min(z, z + side * DOOR.leafM), to = from + DOOR.leafM
@@ -154,11 +165,14 @@ function drawDetails(pen: Pen, car: Car, doorsM: readonly number[], { widthM, he
     const last = doors.at(-1) ?? z
     strip(last + DOOR.widthM / 2, lengthM / 2 - 0.3, 1.93, 2.84, LOOK.body)
   })
-  if (car.cab === null) return
-  const isFront = car.cab === 'front', narrow = halfM / NOSE_HALF_M, nose: Pen = (a, b, c, d, face) => {
-    const put = ({ at: [ownX, py, pz], normal: [nx, ny, nz], uv, light }: Corner, px = ownX * narrow): Corner =>
+  if (car.cab !== null) drawCabEnd(pen, car.cab, lengthM, { widthM, heightM: topM, front, mark })
+}
+/** 车头或车尾那一头的前脸，车灯照朝向分白、红。z = 0 在车中 */
+export function drawCabEnd(pen: Pen, end: 'front' | 'rear', lengthM: number, { widthM, heightM: topM, front, mark }: Pick<ExteriorShape, 'widthM' | 'heightM'> & { readonly front?: FrontKind | undefined; readonly mark?: string | undefined }): void {
+  const halfM = widthM / 2, isFront = end === 'front', narrow = halfM / NOSE_HALF_M, nose: Pen = (a, b, c, d, face) => {
+    const turned = ({ at: [ownX, py, pz], normal: [nx, ny, nz], uv, light }: Corner, px = ownX * narrow): Corner =>
       isFront ? { at: [px, py, pz - lengthM / 2], normal: [nx, ny, nz], uv, light } : { at: [-px, py, lengthM / 2 - pz], normal: [-nx, ny, -nz], uv, light }
-    pen(put(a), put(b), put(c), put(d), face)
+    pen(turned(a), turned(b), turned(c), turned(d), face)
   }
   const lamp = isFront ? LOOK.lamp : LOOK.tail
   if (front) drawFront((corners, face) => panel(nose, corners, face), front, { halfM: NOSE_HALF_M, topM, mark }, { ...LOOK, lamp })
@@ -186,7 +200,7 @@ function createRightDoors(layout: TrainLayout, widthM: number, leaf: BufferGeome
   }
 }
 
-const DETAIL_QUADS = 480
+const DETAIL_QUADS = 640
 /** hasRightDoors：右侧的门也会开。只有全网驾驶用。path 说明怎么供电，不给就不画受电弓和集电靴 */
 export function createExteriorTrain(frame: TrackFrame, vehicle: ExteriorShape, material: Material, hasRightDoors = false, path?: ExteriorPath): ExteriorTrain {
   const train = createTrain({ frame, vehicle, material }), { layout } = train, here = { x: 0, y: 0, z: 0 } as Section

@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { RIDES } from '../../src/line/metro-rides.ts'
+import { rides } from '../../src/line/metro-rides.ts'
 import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import type { ShanghaiCity, ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { streetProblems } from '../../src/line/street-scenes-check.ts'
 import { createStreetScenes, STREETS_CONFIG } from '../../src/line/street-scenes.ts'
+
+const RIDES = rides()
 
 // 沿途街景的登记表：每条线的每个区间恰好一种，说到的事实能从资料核对，写错了会报出是哪一段。
 

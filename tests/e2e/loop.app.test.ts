@@ -81,8 +81,8 @@ async function begin(page: Page, difficulty?: '体验' | '正式司机' | '规�
   // 驾驶室的脚本可能还没读完，接上键盘之前按的键页面收不到。没有三维画面时出的是说明
   await page.locator('.hud canvas').or(heading(page, '出了点问题。')).waitFor()
 }
-/** 放声音由浏览器另外去做，点完要过几十毫秒才报 running，机器忙时更久。一直不响就在这里超时 */
-const untilHeard = (page: Page) => page.waitForFunction("window.seenByTest.sounds.at(-1)?.state === 'running'")
+/** 放声音由浏览器另外去做，点完要过几十毫秒才报 running，机器忙时更久。一直不响就在这里超时。要给函数：给字符串的话，头一次没等到就得在页面里 eval，会被内容安全策略拦下 */
+const untilHeard = (page: Page) => page.waitForFunction(() => (window as unknown as { seenByTest: { sounds: { state: string }[] } }).seenByTest.sounds.at(-1)?.state === 'running')
 /** 真实时间：关门，等灯亮 */
 async function lockDoors(page: Page): Promise<void> {
   await page.keyboard.press('KeyR')

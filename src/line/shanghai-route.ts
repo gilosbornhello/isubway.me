@@ -13,6 +13,8 @@ export interface Transfer { line: string; station: string; route: string; m: num
 
 export interface RouteGeometry {
   id: string; info: MetroRoute; lengthM: number; loop: boolean
+  /** 大站车、直达车另有一条中线时，这就是那一条 */
+  isThrough: boolean
   structures: readonly StructureSpan[]
   /** 开放线路只收 0 至 lengthM；环线可用任意里程，返回的 m 归到一圈内 */
   poseAt(m: number): RoutePose
@@ -28,7 +30,8 @@ export interface RouteGeometry {
 }
 
 export interface ShanghaiRoutes {
-  route(id: string): RouteGeometry
+  /** service 是开法。不给就是站站停的车；大站车、直达车在几座站走的股道不同，里程也就不同 */
+  route(id: string, service?: string): RouteGeometry
   /** 在这座站能换到的全部交路，含本线其他方向和分支 */
   transfersAt(station: string): Transfer[]
 }
@@ -64,7 +67,7 @@ function readVertices(network: RouteData, route: MetroRoute): { vertices: Vertex
   return { vertices, structures }
 }
 
-function createRoute(network: RouteData, info: MetroRoute): RouteGeometry {
+function createRoute(network: RouteData, info: MetroRoute, isThrough: boolean): RouteGeometry {
   const { vertices, structures } = readVertices(network, info)
   const lengthM = get(vertices, vertices.length - 1).m, loop = info.loop !== null
   const stops = info.stops.map((stop, index): StopRef => ({ ...stop, index }))
@@ -103,7 +106,7 @@ function createRoute(network: RouteData, info: MetroRoute): RouteGeometry {
   }
 
   const geometry: RouteGeometry = {
-    id: info.id, info, lengthM, loop, structures, advance,
+    id: info.id, info, lengthM, loop, isThrough, structures, advance,
     poseAt(raw) {
       const m = check(raw), { x, z, segment } = pointAt(m), lap = lapOf(m)
       const [back, front] = [-HEADING_REACH_M, HEADING_REACH_M].map((d) => pointAt(loop ? m + d : Math.min(lengthM, Math.max(0, m + d))))
@@ -163,13 +166,13 @@ export function createShanghaiRoutes(network: RouteData): ShanghaiRoutes {
   const built = new Map<string, RouteGeometry>()
   return {
     // 用到哪条才展开哪条，首屏不必算全网
-    route(id) {
-      const known = built.get(id)
-      if (known) return known
+    route(id, service) {
       const info = infos.get(id)
       if (!info) throw new Error(`没有交路 ${id}`)
-      const geometry = createRoute(network, info)
-      built.set(id, geometry)
+      const through = info.through?.services.find((own) => own === service) && info.through, key = through ? `${id} through` : id, known = built.get(key)
+      if (known) return known
+      const geometry = createRoute(network, through ? { ...info, tracks: through.tracks, stops: through.stops, lengthM: through.lengthM } : info, through !== undefined)
+      built.set(key, geometry)
       return geometry
     },
     transfersAt(station) {

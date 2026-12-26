@@ -1,4 +1,5 @@
 import config from '../../data/shanghai/street-scenes.json'
+import { perCity } from './city-facts.ts'
 import type { ShanghaiNetwork } from './shanghai-schema.ts'
 
 // 沿途街景按哪一段画成什么样。登记在 street-scenes.json，按相邻两站查，上下行共用，全部是示意。
@@ -32,19 +33,23 @@ export interface StreetSize {
   /** 比这还短的一截不画 */
   readonly leastRunM: number
 }
+/** from、to 省去线号；贯通到别的线上的站要写全，如 8/xichong */
 export interface SceneRow { readonly from: string; readonly to: string; readonly kind: string }
 export type SceneNetwork = Pick<ShanghaiNetwork, 'routes'>
 
 // JSON 里的字符串推不出字面量类型。内容由 streetProblems 逐项核对
-const raw = config as unknown as { readonly street: StreetSize; readonly kinds: Readonly<Record<string, Omit<StreetKind, 'id'>>>; readonly lines: Readonly<Record<string, readonly SceneRow[]>> }
-export const STREET: StreetSize = raw.street
+interface RawConfig { readonly street: StreetSize; readonly kinds: Readonly<Record<string, Omit<StreetKind, 'id'>>>; readonly lines: Readonly<Record<string, readonly SceneRow[]>> }
+const scenes = perCity('street-scenes', config, (raw) => raw as RawConfig)
+/** 示意街道的宽窄，各城共用 */
+export const STREET: StreetSize = (config as unknown as RawConfig).street
 
 export const pairKey = (a: string, b: string): string => (a < b ? `${a} ${b}` : `${b} ${a}`)
 /** 登记的一段包含哪些相邻两站，顺着哪条交路。环线总是顺内圈往前。没有交路同时经过两站为 null */
 export function spanOf({ routes }: SceneNetwork, line: string, { from, to }: Pick<SceneRow, 'from' | 'to'>): { readonly route: string; readonly stations: readonly string[] } | null {
+  const idOf = (name: string) => (name.includes('/') ? name : `${line}/${name}`)
   for (const { id, line: own, stops, loop } of routes) {
     if (own !== line || loop === 'outer') continue
-    const list = stops.map(({ station }) => station), i = list.indexOf(`${line}/${from}`), j = list.indexOf(`${line}/${to}`)
+    const list = stops.map(({ station }) => station), i = list.indexOf(idOf(from)), j = list.indexOf(idOf(to))
     if (i < 0 || j < 0 || i === j) continue
     if (loop) return { route: id, stations: j > i ? list.slice(i, j + 1) : [...list.slice(i), ...list.slice(0, j + 1)] }
     if (i < j) return { route: id, stations: list.slice(i, j + 1) }
@@ -58,7 +63,7 @@ export interface StreetScenes {
   between(a: string, b: string): StreetKind
 }
 export function createStreetScenes(network: SceneNetwork): StreetScenes {
-  const kinds = new Map(Object.entries(raw.kinds).map(([id, kind]) => [id, { id, ...kind }])), pairs = new Map<string, StreetKind>()
+  const raw = scenes(), kinds = new Map(Object.entries(raw.kinds).map(([id, kind]) => [id, { id, ...kind }])), pairs = new Map<string, StreetKind>()
   for (const [line, rows] of Object.entries(raw.lines)) for (const row of rows) {
     const kind = kinds.get(row.kind), span = spanOf(network, line, row)
     span?.stations.forEach((station, i) => { const next = span.stations[i + 1]; if (kind && next !== undefined) pairs.set(pairKey(station, next), kind) })

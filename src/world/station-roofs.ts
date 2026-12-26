@@ -1,5 +1,6 @@
 import type { StationStyle } from '../line/station-styles.ts'
 import type { Range } from './frame.ts'
+import type { Finish } from './materials.ts'
 import { shade, type Kit } from './station-pen.ts'
 import { bays, type Paint } from './station-walls.ts'
 
@@ -111,6 +112,8 @@ const PAINTERS: Partial<Record<StationStyle['roof'], Painter>> = {
     const { range, left, right } = spot, c = midOf(spot), wing = (up: number) => [[left, 5.75 + up], [(left + c) / 2, 5.15 + up], [c, 4.8 + up], [(right + c) / 2, 5.15 + up], [right, 5.75 + up]] as const
     kit.sheet(range, wing(0), [0.95, 0.8, 0.8, 0.95].map((by) => shade(paint.roof, by)))
     kit.sheet(range, wing(0.16), [paint.roof])
+    drawPurlins(kit, range, [0.15, 0.4, 0.65, 0.9].flatMap((t) => [c + (left - c) * t, c + (right - c) * t].map((at) => [at, t < 0.5 ? 4.8 + 0.7 * t : 5.15 + 1.2 * (t - 0.5)] as const)), paint.metal)
+    for (const { fromM } of bays(range, spot.middleM, 4.8)) kit.sheet({ fromM, toM: fromM + 0.14 }, wing(-0.14), [shade(paint.roof, 0.7)])
     for (const { fromM } of bays(range, spot.middleM, 9.6)) for (const at of [(left * 1.4 + c * 0.6) / 2, (right * 1.4 + c * 0.6) / 2]) kit.rod([fromM + 0.2, c, 4.2], [fromM + 0.2, at, 5.28], 0.09, paint.accent)
   },
   /** 弧顶 */
@@ -119,6 +122,7 @@ const PAINTERS: Partial<Record<StationStyle['roof'], Painter>> = {
     kit.sheet(range, ring(0), [shade(paint.roof, 0.84)])
     kit.sheet(range, ring(0.12), arcs(0, 7, 7).map((i) => shade(paint.roof, 0.88 + 0.03 * i)))
     for (const { fromM } of bays(range, spot.middleM, 4.8)) kit.sheet({ fromM, toM: fromM + 0.2 }, ring(-0.1), [paint.accent])
+    drawPurlins(kit, range, ring(0).filter((_, i) => i > 0 && i < 8), paint.roof)
   },
   /** 一溜坡屋顶，陡的一面是玻璃 */
   saw(kit, spot, paint) {
@@ -140,7 +144,7 @@ const PAINTERS: Partial<Record<StationStyle['roof'], Painter>> = {
     strip(kit, range, c, 0.3, 5.3, paint)
     for (const { fromM } of bays(range, spot.middleM, 9.6)) kit.box({ fromM, toM: fromM + 0.5 }, [c - 1.1, c + 1.1], [4.5, 4.95], paint.roof)
   },
-  /** 一朵一朵张开的膜 */
+  /** 一朵一朵张开的膜。尖顶不过轨面 7 m：上面可能有公路桥跨过去 */
   membrane(kit, spot, paint) {
     const { range, left, right } = spot, c = midOf(spot), wide = right - left
     for (const { fromM, toM } of bays(range, spot.middleM, 9.6)) {
@@ -148,14 +152,14 @@ const PAINTERS: Partial<Record<StationStyle['roof'], Painter>> = {
         // 边沿接近方形，越往尖上越圆；四角低、边中间高
         const a = 2 * Math.PI * (i + 0.5) / 12, square = 1 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a)))
         const k = r * (r > 0.8 ? square : 1), sag = r > 0.8 ? 0.35 * (square - 1) : 0
-        return [m + Math.cos(a) * long / 2 * k, c + Math.sin(a) * wide / 2 * k, 4.95 + (1 - r) ** 1.7 * 2.6 - sag] as const
+        return [m + Math.cos(a) * long / 2 * k, c + Math.sin(a) * wide / 2 * k, 4.95 + (1 - r) ** 1.7 * 2 - sag] as const
       })
       const rings = [ring(1), ring(0.62), ring(0.3), ring(0.07)]
       for (let j = 1; j < rings.length; j++) for (let i = 0; i < 12; i++) {
         const p = rings[j - 1]?.[i], q = rings[j - 1]?.[i + 1], r = rings[j]?.[i + 1], s = rings[j]?.[i]
         if (p && q && r && s) kit.face(p, q, r, s, shade(paint.roof, 0.86 + 0.14 * Math.abs(Math.sin(Math.PI * i / 6))))
       }
-      kit.post(m, c, [4.6, 7.3], 0.09, paint.accent, 6)
+      kit.post(m, c, [4.6, 6.85], 0.09, paint.accent, 6)
     }
   },
   /** 中间镂空，两边各一条实的 */
@@ -175,7 +179,7 @@ const PAINTERS: Partial<Record<StationStyle['roof'], Painter>> = {
   },
   /** 折扇：扇骨横着跨在站台上，外沿张得最开。西岑专用 */
   fan(kit, spot, paint) {
-    const { range, left, right } = spot, c = midOf(spot), low = (l: number) => 5 + 0.1 * Math.abs(l - c), high = (l: number) => 5.5 + 2.1 * Math.abs(l - c) / (right - left) * 2
+    const { range, left, right } = spot, c = midOf(spot), low = (l: number) => 5 + 0.1 * Math.abs(l - c), high = (l: number) => 5.5 + 1.35 * Math.abs(l - c) / (right - left) * 2
     for (const { fromM, toM } of bays(range, spot.middleM, 6)) {
       const m = (fromM + toM) / 2
       for (const [a, b] of [[left, c], [c, right]] as const) {
@@ -189,6 +193,20 @@ const PAINTERS: Partial<Record<StationStyle['roof'], Painter>> = {
   },
 }
 
+/** 灯带装在一条线槽底下，每 4.8 m 一节，节与节之间断开一段，两根吊杆 */
+function drawLamps(kit: Kit, spot: RoofSpot, paint: Paint): void {
+  const at = midOf(spot)
+  strip(kit, spot.range, at, 0.09, 4.62, paint)
+  kit.sheet(spot.range, [[at - 0.09, 4.62], [at - 0.15, 4.63], [at - 0.15, 4.72], [at + 0.15, 4.72], [at + 0.15, 4.63], [at + 0.09, 4.62]], [paint.metal])
+  for (const { fromM } of bays(spot.range, spot.middleM, 4.8)) {
+    kit.box({ fromM, toM: fromM + 0.3 }, [at - 0.17, at + 0.17], [4.595, 4.74], paint.dark)
+    kit.rod([fromM + 0.15, at, 4.74], [fromM + 0.15, at, 4.92], 0.015, paint.metal)
+  }
+}
+/** 檩条：顺着站棚的几根方管，贴在顶板底下 */
+function drawPurlins(kit: Kit, range: Range, spots: readonly (readonly [number, number])[], own: Finish): void {
+  for (const [at, h] of spots) kit.sheet(range, [[at - 0.05, h + 0.02], [at - 0.05, h - 0.09], [at + 0.05, h - 0.09], [at + 0.05, h + 0.02]], [shade(own, 0.8), shade(own, 0.62), shade(own, 0.8)])
+}
 const EDGE = { beam: [5, 5.32], openwork: [4.96, 5.34], glass: [4.8, 5.05] } as Partial<Record<StationStyle['roof'], readonly [number, number]>>
 export function drawRoof(kit: Kit, spot: RoofSpot, roof: StationStyle['roof'], paint: Paint): void {
   if (spot.range.toM - spot.range.fromM < 3) return
@@ -198,5 +216,5 @@ export function drawRoof(kit: Kit, spot: RoofSpot, roof: StationStyle['roof'], p
   // 平的几种包一圈线路色的檐口，其余的檐口自己有形状，只在棚下补一条灯带
   const edge = EDGE[roof]
   if (edge) for (const [a, b] of [[spot.left - 0.06, spot.left], [spot.right, spot.right + 0.06]] as const) kit.box(spot.range, [a, b], edge, paint.line)
-  if (roof !== 'wing') strip(kit, spot.range, midOf(spot), 0.09, 4.62, paint)
+  if (roof !== 'wing') drawLamps(kit, spot, paint)
 }

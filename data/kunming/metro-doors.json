@@ -1,0 +1,2061 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。写公开的，条目里有文字说明，公开二手，不是运营方确认；写推定的，由站台图或站台形式推；how 为 map 的在公开地图上量过；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-1-stations": {
+      "title": "昆明轨道交通1号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94488208",
+      "date": "2026-09-22",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2-stations": {
+      "title": "昆明轨道交通2号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95835770",
+      "date": "2026-11-26",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3-stations": {
+      "title": "昆明轨道交通3号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95835781",
+      "date": "2026-11-26",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4-stations": {
+      "title": "昆明轨道交通4号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95835791",
+      "date": "2026-11-26",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6-stations": {
+      "title": "昆明轨道交通6号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95835806",
+      "date": "2026-11-26",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-stations": {
+      "title": "中文维基百科：昆明地铁各车站条目，一站一页",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/wiki/Category:%E6%98%86%E6%98%8E%E5%9C%B0%E9%93%81%E8%BD%A6%E7%AB%99",
+      "date": "每条的 page 里有修订号",
+      "accessed": "2026-12-25",
+      "scope": "车站条目里的站台图、站台说明、英文站名和开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "1": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：往南开左侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94488317",
+        "routes": [
+          "1-south-ring-road-to-university-town-south"
+        ],
+        "stations": [
+          "1/south-ring-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：北部汽车站方向开右侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94488317",
+        "routes": [
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/south-ring-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/kunming-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/fude"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/rixin-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/wujiaba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/changhong-west-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/xiaodongcun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/erji-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/xingyao-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/new-asia-athletics-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：往南开右侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92507977",
+        "routes": [
+          "1-south-ring-road-to-university-town-south"
+        ],
+        "stations": [
+          "1/south-coach-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：北部汽车站方向开左侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92507977",
+        "routes": [
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/south-coach-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/dounan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：往南开右侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95860348",
+        "routes": [
+          "1-south-ring-road-to-university-town-south"
+        ],
+        "stations": [
+          "1/chunrong-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：主线往北部汽车站开右侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95860348",
+        "routes": [
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/chunrong-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/tuofeng-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/lianda-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/yikang-south-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/university-town"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1-south-ring-road-to-university-town-south",
+          "1-university-town-south-to-south-ring-road"
+        ],
+        "stations": [
+          "1/university-town-south"
+        ]
+      }
+    ],
+    "1b": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：往南开左侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94488317",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "1b/south-ring-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：北部汽车站方向开右侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94488317",
+        "routes": [
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/south-ring-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/kunming-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/fude"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/rixin-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/wujiaba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/changhong-west-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/xiaodongcun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/erji-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/xingyao-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/new-asia-athletics-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：往南开右侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92507977",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "1b/south-coach-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：北部汽车站方向开左侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92507977",
+        "routes": [
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/south-coach-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/dounan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：往南开右侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95860348",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "1b/chunrong-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：支线往北部汽车站开左侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95860348",
+        "routes": [
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/chunrong-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/municipal-administration-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/yihe-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/bailong-lake"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "1b-south-ring-road-to-kunming-south-railway-station",
+          "1b-kunming-south-railway-station-to-south-ring-road"
+        ],
+        "stations": [
+          "1b/kunming-south-railway-station"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：北部汽车站方向开右侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94488317",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station"
+        ],
+        "stations": [
+          "2/south-ring-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：往南开左侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94488317",
+        "routes": [
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/south-ring-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station",
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/tangzixiang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station",
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/dongfeng-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station",
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/jiaosanqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station",
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/chuanxin-gulou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station",
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/north-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station",
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/baiyun-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station",
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/jinxing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station",
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/beichen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station",
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/linyu-bridge"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station",
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/yangchangcun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station",
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/si-jia-ying"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station",
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/longtou-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "2-south-ring-road-to-north-coach-station",
+          "2-north-coach-station-to-south-ring-road"
+        ],
+        "stations": [
+          "2/north-coach-station"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/western-hills-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/chejiabi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/pupingcun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/shizui"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/dayu-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/west-coach-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/mianshan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/changyuan-middle-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/xiyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/liangjiahe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/municipal-gymnasium-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/panjiawan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/wuyi-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/dongfeng-square"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/tuodong-stadium"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/dashuying"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/jinma-temple"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/taipingcun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/hongqiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "3-western-hills-park-to-east-coach-station",
+          "3-east-coach-station-to-western-hills-park"
+        ],
+        "stations": [
+          "3/east-coach-station"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/kunming-south-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/wujiaying"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/lianda-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/niutoushan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/xiangfeng-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/kelecun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/gucheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/meizicun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/jingui-street"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/dounan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/tami"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/guangwei"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/yuyuan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/yangfutou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/zhujiacun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/niujiezhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/hedianying"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/juhua"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/juhuacun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/dashuying"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/bailong-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：往金川路开左侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93242229",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road"
+        ],
+        "stations": [
+          "4/north-railway-station"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：往昆明南火车站开右侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93242229",
+        "routes": [
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/north-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/xiaocaiyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/sujiatang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/jindingshan-north-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/xiaotun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/haitun-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/dahegeng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "4-kunming-south-railway-station-to-jinchuan-road",
+          "4-jinchuan-road-to-kunming-south-railway-station"
+        ],
+        "stations": [
+          "4/jinchuan-road"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95189006",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/baofeng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93282893",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/dianchi-international-convention-and-exhibition-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93243365",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/fubao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93243442",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/jinjia-river"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95408373",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/zhuangjiatang-overpass"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94108484",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/xingti-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92508127",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/yuhucun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93243042",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/yinghai-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94828372",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/daba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95406785",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/guangfuluxikou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93243648",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/fuhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92597813",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/jinlan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93808589",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/yanjiadi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95465398",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/milesi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93933894",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/wuyi-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94268086",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/huashan-west-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94635209",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/yuantong-hill"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "条目写上下两层岛式，5 号线用南侧站台，往东的在下层，站台图写往世博园开右侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93242229",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden"
+        ],
+        "stations": [
+          "5/north-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "条目写上下两层岛式，5 号线用南侧站台，往西的在上层，站台图写往宝丰开左侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93242229",
+        "routes": [
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/north-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93253141",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/chuanjin-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93253196",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/shizha"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=92508147",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/bailongsi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93792460",
+        "routes": [
+          "5-baofeng-to-world-horti-expo-garden",
+          "5-world-horti-expo-garden-to-baofeng"
+        ],
+        "stations": [
+          "5/world-horti-expo-garden"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-kunming-airport-to-tangzixiang",
+          "6-tangzixiang-to-kunming-airport"
+        ],
+        "stations": [
+          "6/kunming-airport"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：右侧",
+        "routes": [
+          "6-kunming-airport-to-tangzixiang",
+          "6-tangzixiang-to-kunming-airport"
+        ],
+        "stations": [
+          "6/airport-front"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-kunming-airport-to-tangzixiang",
+          "6-tangzixiang-to-kunming-airport"
+        ],
+        "stations": [
+          "6/dabanqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-kunming-airport-to-tangzixiang",
+          "6-tangzixiang-to-kunming-airport"
+        ],
+        "stations": [
+          "6/east-coach-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-kunming-airport-to-tangzixiang",
+          "6-tangzixiang-to-kunming-airport"
+        ],
+        "stations": [
+          "6/juhua"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：塘子巷方向开右侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93851271",
+        "routes": [
+          "6-kunming-airport-to-tangzixiang"
+        ],
+        "stations": [
+          "6/dongjiao-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "站表分方向写明：机场中心方向开左侧",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=93851271",
+        "routes": [
+          "6-tangzixiang-to-kunming-airport"
+        ],
+        "stations": [
+          "6/dongjiao-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "6-kunming-airport-to-tangzixiang",
+          "6-tangzixiang-to-kunming-airport"
+        ],
+        "stations": [
+          "6/chajie"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "zh-stations",
+        "note": "两说：站表写开右侧，车站条目写到站和发车都在南边那股，照它到站该开右；地图的线路关系把到站的车画到北边那股，照它站台在左。手头的地图资料没有取渡线，停车股道换不了，没有定论",
+        "routes": [
+          "6-kunming-airport-to-tangzixiang"
+        ],
+        "stations": [
+          "6/tangzixiang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "zh-stations",
+        "note": "条目写站前折返，只用往机场中心的南侧站台，站台图写左侧开门",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94765068",
+        "routes": [
+          "6-tangzixiang-to-kunming-airport"
+        ],
+        "stations": [
+          "6/tangzixiang"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

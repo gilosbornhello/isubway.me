@@ -1,0 +1,26 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "平日的行车间隔，秒，由官方时刻表数出来。hours 是早高峰起止、晚高峰起止，推定。共用段只数自己的车。",
+  "sources": {
+    "bart-gtfs": {
+      "title": "BART GTFS Schedules，2027-01-11 起那一份",
+      "publisher": "San Francisco Bay Area Rapid Transit District",
+      "url": "https://www.bart.gov/dev/schedules/google_transit.zip",
+      "date": "2027-01-11 起生效",
+      "accessed": "2026-12-25",
+      "scope": "各站各时段几点开车。只写从中数出来的间隔，原表不入库。767,097 字节，SHA-256 6f254a5d3d4c728f0b96241cbc5cf87017cca1d9b290c17fda97d179c04a213f",
+      "licence": "BART Developer License Agreement：可以使用、复制、再分发，不能用它的商标",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "unknown": {},
+  "lines": {
+    "orange": {"hours": [6, 9, 16, 19], "level": "derived", "kind": "average", "source": "bart-gtfs", "date": "2027-01-11 起生效", "trains": [{"from": "richmond", "to": "berryessa-north-san-jos", "first": "04:44", "last": "24:27"}, {"from": "berryessa-north-san-jos", "to": "richmond", "first": "04:57", "last": "23:49"}], "zones": [{"between": ["richmond", "berryessa-north-san-jos"], "am": 1200, "flat": 1200, "pm": 1200, "other": [1200, 1195]}], "note": "占位"},
+    "yellow": {"hours": [6, 9, 16, 19], "level": "derived", "kind": "average", "source": "bart-gtfs", "date": "2027-01-11 起生效", "trains": [{"from": "pittsburg-bay-point", "to": "san-francisco-international-airport", "first": "04:57", "last": "24:11"}, {"from": "san-francisco-international-airport", "to": "pittsburg-bay-point", "first": "05:00", "last": "23:59"}], "zones": [{"between": ["pittsburg-bay-point", "san-francisco-international-airport"], "am": 600, "flat": 600, "pm": 600, "other": [1030, 1110]}], "note": "占位"},
+    "green": {"hours": [6, 9, 16, 19], "level": "derived", "kind": "average", "source": "bart-gtfs", "date": "2027-01-11 起生效", "trains": [{"from": "berryessa-north-san-jos", "to": "daly-city", "first": "04:41", "last": "18:41"}, {"from": "daly-city", "to": "berryessa-north-san-jos", "first": "04:38", "last": "19:18"}], "zones": [{"between": ["berryessa-north-san-jos", "union-city"], "am": 1200, "flat": 1200, "pm": 1200, "other": [0, 1200]}, {"between": ["union-city", "san-leandro"], "am": 1200, "flat": 1200, "pm": 1200, "other": [7200, 1200]}, {"between": ["san-leandro", "balboa-park"], "am": 1200, "flat": 1200, "pm": 1200, "other": 1200}, {"between": ["balboa-park", "daly-city"], "am": 1200, "flat": 1200, "pm": 1200, "other": [1200, 7200]}], "note": "占位"},
+    "red": {"hours": [6, 9, 16, 19], "level": "derived", "kind": "average", "source": "bart-gtfs", "date": "2027-01-11 起生效", "trains": [{"from": "richmond", "to": "san-francisco-international-airport", "first": "04:51", "last": "19:31"}, {"from": "san-francisco-international-airport", "to": "richmond", "first": "06:15", "last": "20:55"}], "zones": [{"between": ["richmond", "san-francisco-international-airport"], "am": 1200, "flat": 1200, "pm": 1200, "other": 1200}], "note": "占位"},
+    "blue": {"hours": [6, 9, 16, 19], "level": "derived", "kind": "average", "source": "bart-gtfs", "date": "2027-01-11 起生效", "trains": [{"from": "dublin-pleasanton", "to": "daly-city", "first": "04:50", "last": "24:54"}, {"from": "daly-city", "to": "dublin-pleasanton", "first": "04:48", "last": "23:52"}], "zones": [{"between": ["dublin-pleasanton", "daly-city"], "am": 1200, "flat": 1200, "pm": 1200, "other": [1175, 1215]}], "note": "占位"}
+  }
+}

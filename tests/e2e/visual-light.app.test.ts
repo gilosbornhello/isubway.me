@@ -59,6 +59,16 @@ async function picture(page: Page): Promise<Buffer> {
   await show('')
   return shot
 }
+/** 页面时钟停着，三维画面不会重画，但浏览器合成界面层要一点真时间，早了会有一两个像素差一级。连着两张一样才算合成好 */
+async function settled(page: Page): Promise<Buffer> {
+  for (let last = await picture(page), i = 0; i < 20; i++) {
+    await page.waitForTimeout(100)
+    const next = await picture(page)
+    if (next.equals(last)) return next
+    last = next
+  }
+  return assert.fail('页面时钟停着，画面却一直在变')
+}
 const pause = async (page: Page) => {
   await page.keyboard.press('Escape')
   await page.getByRole('heading', { name: '已暂停' }).waitFor()
@@ -90,16 +100,16 @@ describe('车外和全网', { concurrency: 2 }, () => {
     // 暂停时镜头照样滑到位，等它停稳
     const settle = async () => { for (let i = 0; i < 40; i++) await page.clock.fastForward(100) }
     await settle()
-    const before = await picture(page)
+    const before = await settled(page)
     await settle()
-    assert.ok(before.equals(await picture(page)), '还没丢，画面自己就在变')
+    assert.ok(before.equals(await settled(page)), '还没丢，画面自己就在变')
     await shoot(page, '车外-丢之前')
     await loseFor(page, '.hud canvas')
     await page.getByText('画面中断了，正在恢复。').waitFor()
     await page.clock.fastForward(1600)
     await page.getByText('画面恢复了').waitFor()
     await page.clock.fastForward(200)
-    assert.ok(before.equals(await picture(page)), '恢复后和原来不一样')
+    assert.ok(before.equals(await settled(page)), '恢复后和原来不一样')
     assert.deepEqual(problems, [])
     await context.close()
   })
@@ -282,19 +292,19 @@ describe('正式页面', { concurrency: 2 }, () => {
     await radio(page, '中').check() // 固定比例，前后才能逐像素比
     await page.clock.fastForward(200)
     assert.ok(!await flashing(page).isChecked())
-    const usual = await picture(page)
+    const usual = await settled(page)
     await flashing(page).check()
     assert.equal(await page.locator('.hud.is-steady').count(), 1)
-    const calm = await picture(page)
+    const calm = await settled(page)
     assert.ok(!usual.equals(calm), '画面没有变')
     await shoot(page, '暂停-减少闪烁')
     await flashing(page).uncheck()
     assert.equal(await page.locator('.hud.is-steady').count(), 0)
-    assert.ok(usual.equals(await picture(page)), '取消后没有恢复原样')
+    assert.ok(usual.equals(await settled(page)), '取消后没有恢复原样')
 
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.locator('.hud.is-steady').waitFor()
-    assert.ok(calm.equals(await picture(page)), '跟随系统和手动勾上应当一样')
+    assert.ok(calm.equals(await settled(page)), '跟随系统和手动勾上应当一样')
     await resume(page)
     await pause(page)
     assert.ok(await flashing(page).isChecked() && await flashing(page).isDisabled(), '系统要求时不能关')

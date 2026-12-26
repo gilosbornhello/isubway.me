@@ -1,6 +1,6 @@
 {
   "schema": "itrain.shanghai-doors/1",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "note": "全网驾驶里每条交路、每座站开哪一侧的门。左右都按行车方向。public 是公开的二手站表，不是运营方确认，临时调整时可能不同；inferred 是由公开资料推出来的，note 写怎么推。side 为 null 是说不准，level 写 unknown，why 写原因。站台编号另列，不能拿来推开门侧。没有列出的站一律未知。怎么改见 metro-doors.md。",
   "sources": {
     "design": { "title": "本项目推定", "publisher": "isubway.me", "url": "data/shanghai/metro-doors.md", "date": "2026-12-23", "scope": "没有资料、为了能玩而定的规则和示意画法" },
@@ -54,7 +54,7 @@
     ],
     "3": [
       { "side": "left", "level": "public", "source": "wiki-3", "routes": ["3-shanghai-south-railway-station-to-north-jiangyang-road", "3-north-jiangyang-road-to-shanghai-south-railway-station"], "stations": ["3/shanghai-south-railway-station", "3/zhongshan-park", "3/shanghai-railway-station"] },
-      { "side": "left", "level": "public", "source": "wiki-3", "routes": ["3-shanghai-south-railway-station-to-north-jiangyang-road"], "stations": ["3/north-jiangyang-road"], "note": "终到。两座侧式站台，列车站前折返，通常都停南侧站台" },
+      { "side": "left", "level": "public", "source": "wiki-3", "routes": ["3-shanghai-south-railway-station-to-north-jiangyang-road"], "stations": ["3/north-jiangyang-road"], "note": "终到。两座侧式站台，列车站前折返，通常都停南侧站台，这是现行维基条目的说法。另一份二手资料（中文百科全书）写 2015 年 8 月起启用北侧站台，到站开右侧，两份对不上，这里照较新的维基条目" },
       { "side": "right", "level": "inferred", "source": "st-north-jiangyang", "routes": ["3-north-jiangyang-road-to-shanghai-south-railway-station"], "stations": ["3/north-jiangyang-road"], "note": "推出来的：到站停南侧站台，开左侧；同一座站台反过来发车，就在右侧。线路站表只笼统写左侧" },
       { "side": "right", "level": "public", "source": "wiki-3", "routes": ["3-shanghai-south-railway-station-to-north-jiangyang-road", "3-north-jiangyang-road-to-shanghai-south-railway-station"], "stations": ["3/shilong-road", "3/longcao-road", "3/caoxi-road", "3/yishan-road", "3/hongqiao-road", "3/west-yanan-road", "3/jinshajiang-road", "3/caoyang-road", "3/zhenping-road", "3/zhongtan-road", "3/baoshan-road", "3/dongbaoxing-road", "3/hongkou-football-stadium", "3/chifeng-road", "3/dabaishu", "3/jiangwan-town", "3/west-yingao-road", "3/south-changjiang-road", "3/songfa-road", "3/zhanghuabang", "3/songbin-road", "3/shuichan-road", "3/baoyang-road", "3/youyi-road", "3/tieli-road"] }
     ],
@@ -82,7 +82,7 @@
       { "side": "left", "level": "public", "source": "wiki-7", "routes": ["7-meilan-lake-to-huamu-road", "7-huamu-road-to-meilan-lake"], "stations": ["7/panguang-road", "7/liuhang", "7/gucun-park", "7/qihua-road", "7/shanghai-university", "7/nanchen-road", "7/changzhong-road", "7/dachang-town", "7/xingzhi-road", "7/dahuasan-road", "7/xincun-road", "7/langao-road", "7/zhenping-road", "7/changshou-road", "7/jingan-temple", "7/changshu-road", "7/zhaojiabang-road", "7/dongan-road", "7/middle-longhua-road", "7/houtan", "7/changqing-road", "7/yaohua-road", "7/yuntai-road", "7/west-gaoke-road", "7/south-yanggao-road", "7/jinxiu-road", "7/fanghua-road", "7/longyang-road"] },
       { "side": "right", "level": "public", "source": "wiki-7", "routes": ["7-meilan-lake-to-huamu-road", "7-huamu-road-to-meilan-lake"], "stations": ["7/luonan-xincun", "7/changping-road"] },
       { "side": "left", "level": "public", "source": "wiki-7", "routes": ["7-huamu-road-to-meilan-lake"], "stations": ["7/meilan-lake", "7/huamu-road"], "note": "往美兰湖" },
-      { "side": "right", "level": "public", "source": "wiki-7", "routes": ["7-meilan-lake-to-huamu-road"], "stations": ["7/meilan-lake", "7/huamu-road"], "note": "往花木路" },
+      { "side": "right", "level": "public", "source": "wiki-7", "routes": ["7-meilan-lake-to-huamu-road"], "stations": ["7/meilan-lake", "7/huamu-road"], "note": "往花木路。花木路终到：资料说停到对面那一股，地图上站前没有这条渡线，画面停在旁边一股" },
       { "side": "right", "level": "public", "source": "wiki-7", "routes": ["7-huamu-road-to-meilan-lake"], "stations": ["7/shangda-road"], "note": "往美兰湖，和两端的站相反" },
       { "side": "left", "level": "public", "source": "wiki-7", "routes": ["7-meilan-lake-to-huamu-road"], "stations": ["7/shangda-road"], "note": "往花木路，和两端的站相反" }
     ],
@@ -97,7 +97,7 @@
       { "side": "right", "level": "public", "source": "wiki-9", "routes": ["9-shanghai-songjiang-railway-station-to-caolu", "9-caolu-to-shanghai-songjiang-railway-station"], "stations": ["9/songjiang-university-town", "9/dongjing", "9/sijing", "9/madang-road"] },
       { "side": "left", "level": "public", "source": "wiki-9", "routes": ["9-shanghai-songjiang-railway-station-to-caolu"], "stations": ["9/zhongchun-road", "9/guilin-road"], "note": "往曹路" },
       { "side": "right", "level": "public", "source": "wiki-9", "routes": ["9-caolu-to-shanghai-songjiang-railway-station"], "stations": ["9/zhongchun-road", "9/guilin-road"], "note": "往上海松江站" },
-      { "side": "right", "level": "public", "source": "wiki-9", "routes": ["9-shanghai-songjiang-railway-station-to-caolu"], "stations": ["9/caolu"], "note": "往曹路，终点站到达时" },
+      { "side": "right", "level": "public", "source": "wiki-9", "routes": ["9-shanghai-songjiang-railway-station-to-caolu"], "stations": ["9/caolu"], "note": "往曹路，终点站到达时。资料说停到对面那一股，地图上站前没有这条渡线，画面停在旁边一股" },
       { "side": "left", "level": "public", "source": "wiki-9", "routes": ["9-caolu-to-shanghai-songjiang-railway-station"], "stations": ["9/caolu"], "note": "往上海松江站，始发时" }
     ],
     "10": [
@@ -106,7 +106,7 @@
       { "side": "left", "level": "public", "source": "wiki-10", "routes": ["10-hangzhong-road-to-jilong-road", "10-jilong-road-to-hangzhong-road", "10-hongqiao-railway-station-to-jilong-road", "10-jilong-road-to-hongqiao-railway-station"], "stations": ["10/shuicheng-road", "10/yili-road", "10/hongqiao-road", "10/jiao-tong-university", "10/shanghai-library", "10/south-shaanxi-road", "10/laoximen", "10/yuyuan-garden", "10/east-nanjing-road", "10/tiantong-road", "10/hailun-road", "10/tongji-university", "10/guoquan-road", "10/wujiaochang", "10/jiangwan-stadium", "10/sanmen-road", "10/east-yingao-road", "10/guofan-road"] },
       { "side": "right", "level": "public", "source": "wiki-10", "routes": ["10-hongqiao-railway-station-to-jilong-road", "10-jilong-road-to-hongqiao-railway-station"], "stations": ["10/hongqiao-railway-station", "10/hongqiao-airport-terminal-1"] },
       { "side": "right", "level": "public", "source": "wiki-10", "routes": ["10-hangzhong-road-to-jilong-road", "10-jilong-road-to-hangzhong-road", "10-hongqiao-railway-station-to-jilong-road", "10-jilong-road-to-hongqiao-railway-station"], "stations": ["10/songyuan-road", "10/site-of-the-first-cpc-national-congress-xintiandi", "10/north-sichuan-road", "10/youdian-xincun", "10/siping-road", "10/shuangjiang-road", "10/west-gaoqiao", "10/gaoqiao", "10/gangcheng-road", "10/jilong-road"] },
-      { "side": "right", "level": "public", "source": "wiki-10", "routes": ["10-jilong-road-to-hangzhong-road"], "stations": ["10/hangzhong-road"], "note": "往航中路，终点站到达时" },
+      { "side": "right", "level": "public", "source": "wiki-10", "routes": ["10-jilong-road-to-hangzhong-road"], "stations": ["10/hangzhong-road"], "note": "往航中路，终点站到达时。资料说停到对面那一股，地图上站前没有这条渡线，画面停在旁边一股" },
       { "side": "left", "level": "public", "source": "wiki-10", "routes": ["10-hangzhong-road-to-jilong-road"], "stations": ["10/hangzhong-road"], "note": "往基隆路，始发时" },
       { "side": "both", "level": "public", "source": "wiki-10", "routes": ["10-hongqiao-railway-station-to-jilong-road"], "stations": ["10/hongqiao-airport-terminal-2"], "note": "往基隆路两侧都开" },
       { "side": "right", "level": "public", "source": "wiki-10", "routes": ["10-jilong-road-to-hongqiao-railway-station"], "stations": ["10/hongqiao-airport-terminal-2"], "note": "往虹桥火车站只开右侧" },
@@ -153,19 +153,21 @@
       { "side": "right", "level": "public", "source": "wiki-15", "routes": ["15-zizhu-hi-tech-park-to-gucun-park"], "stations": ["15/changfeng-park", "15/gulang-road"], "note": "往顾村公园" }
     ],
     "16": [
-      { "side": "left", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/middle-huaxia-road", "16/luoshan-road", "16/east-hangtou", "16/wild-animal-park", "16/east-huinan"] },
+      { "side": "left", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/middle-huaxia-road", "16/luoshan-road"] },
+      { "side": "left", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/east-hangtou", "16/wild-animal-park", "16/east-huinan"], "services": ["all"], "note": "普通车停外侧站线，岛式站台在左边" },
+      { "side": "right", "level": "inferred", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/east-hangtou", "16/wild-animal-park", "16/east-huinan"], "services": ["express", "direct"], "note": "不停站，只用来摆站台。推出来的：大站车、直达车走里面的正线，两座岛在两股正线的外侧，站台就在右边" },
       { "side": "right", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/east-zhoupu", "16/heshahangcheng", "16/xinchang", "16/huinan"] },
       { "side": "right", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake"], "stations": ["16/shuyuan", "16/lingang-avenue"], "note": "往滴水湖" },
       { "side": "left", "level": "public", "source": "wiki-16", "routes": ["16-dishui-lake-to-longyang-road"], "stations": ["16/shuyuan", "16/lingang-avenue"], "note": "往龙阳路" },
       { "side": "right", "level": "public", "source": "wiki-16", "routes": ["16-dishui-lake-to-longyang-road"], "stations": ["16/longyang-road"], "services": ["express"], "note": "终到，大站车停 2 站台" },
       { "side": "left", "level": "inferred", "source": "shmetro-express-2016", "routes": ["16-longyang-road-to-dishui-lake"], "stations": ["16/longyang-road"], "services": ["express"], "note": "2 号站台是公开的，左右按同一座站台反向发车推出：到站开右侧，发车就在左侧。线路站表只写到站的左右" },
-      { "side": "left", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake"], "stations": ["16/dishui-lake"], "services": ["express"], "note": "终到，大站车停 2 站台" },
+      { "side": "left", "level": "public", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake"], "stations": ["16/dishui-lake"], "services": ["express"], "note": "终到，大站车停 2 站台。资料说停 2 号站台，地图上没有这条渡线，画面停在旁边一股" },
       { "side": "right", "level": "inferred", "source": "shmetro-express-2016", "routes": ["16-dishui-lake-to-longyang-road"], "stations": ["16/dishui-lake"], "services": ["express"], "note": "2 号站台是公开的，左右按同一座站台反向发车推出：到站开左侧，发车就在右侧。线路站表只写到站的左右" },
-      { "side": null, "why": "variable", "level": "unknown", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/longyang-road"], "services": ["all"], "note": "普通车停 1、3 站台开左侧，停 4 站台开右侧，不知道这趟停哪个" },
-      { "side": null, "why": "variable", "level": "unknown", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/dishui-lake"], "services": ["all"], "note": "普通车停 1、3 站台开右侧，停 4 站台开左侧，不知道这趟停哪个" },
+      { "side": null, "why": "variable", "level": "unknown", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/longyang-road"], "services": ["all"], "note": "不知道这趟停哪个站台：停 1、3 到站开左侧，停 4 到站开右侧。几种说法并列：上海地铁 2015-05-25 写工作日用 3，双休日 2、3 交替；新民晚报 2020-06-18 写停 1；2025-05-10 的乘客帖写停 1、3、4" },
+      { "side": null, "why": "variable", "level": "unknown", "source": "wiki-16", "routes": ["16-longyang-road-to-dishui-lake", "16-dishui-lake-to-longyang-road"], "stations": ["16/dishui-lake"], "services": ["all"], "note": "不知道这趟停哪个站台：停 1、3 到站开右侧，停 4 到站开左侧。2022-01-18 的乘客图文写只用北侧的 1、2，1 停普通车" },
       { "side": "right", "level": "inferred", "source": "cctv-direct-2021", "routes": ["16-dishui-lake-to-longyang-road"], "stations": ["16/longyang-road"], "services": ["direct"], "note": "推出来的：直达车停 2 号站台是公开的，线路站表写停这座站台的车到站开右侧" },
       { "side": "left", "level": "inferred", "source": "cctv-direct-2021", "routes": ["16-longyang-road-to-dishui-lake"], "stations": ["16/longyang-road"], "services": ["direct"], "note": "2 号站台是公开的，左右按同一座站台反向发车推出：到站开右侧，发车就在左侧。线路站表只写到站的左右" },
-      { "side": "left", "level": "inferred", "source": "cctv-direct-2021", "routes": ["16-longyang-road-to-dishui-lake"], "stations": ["16/dishui-lake"], "services": ["direct"], "note": "推出来的：直达车停 2 号站台是公开的，线路站表写停这座站台的车到站开左侧" },
+      { "side": "left", "level": "inferred", "source": "cctv-direct-2021", "routes": ["16-longyang-road-to-dishui-lake"], "stations": ["16/dishui-lake"], "services": ["direct"], "note": "推出来的：直达车停 2 号站台是公开的，线路站表写停这座站台的车到站开左侧。资料说停 2 号站台，地图上没有这条渡线，画面停在旁边一股" },
       { "side": "right", "level": "inferred", "source": "cctv-direct-2021", "routes": ["16-dishui-lake-to-longyang-road"], "stations": ["16/dishui-lake"], "services": ["direct"], "note": "2 号站台是公开的，左右按同一座站台反向发车推出：到站开左侧，发车就在右侧。线路站表只写到站的左右" }
     ],
     "17": [
@@ -176,7 +178,7 @@
       { "side": "left", "level": "public", "source": "wiki-18", "routes": ["18-hangtou-to-kangwen-road", "18-kangwen-road-to-hangtou"], "stations": ["18/hangtou", "18/xiasha", "18/hetao-road", "18/shenmei-road", "18/fanrong-road", "18/zhoupu", "18/kangqiao", "18/lianxi-road", "18/beizhong-road", "18/fangxin-road", "18/longyang-road", "18/yingchun-road", "18/middle-yanggao-road", "18/minsheng-road", "18/changyi-road", "18/danyang-road", "18/jiangpu-park", "18/jiangpu-road", "18/fushun-road", "18/guoquan-road", "18/fudan-university", "18/shanghai-university-of-finance-and-economics", "18/yingao-road", "18/south-changjiang-road", "18/tongnan-road", "18/west-changjiang-road", "18/aihui-road", "18/hulan-road"] },
       { "side": "left", "level": "public", "source": "wiki-18", "routes": ["18-hangtou-to-kangwen-road"], "stations": ["18/yuqiao"], "note": "往康文路" },
       { "side": "right", "level": "public", "source": "wiki-18", "routes": ["18-kangwen-road-to-hangtou"], "stations": ["18/yuqiao"], "note": "往航头" },
-      { "side": "right", "level": "public", "source": "wiki-18", "routes": ["18-hangtou-to-kangwen-road"], "stations": ["18/pingliang-road", "18/kangwen-road"], "note": "往康文路" },
+      { "side": "right", "level": "public", "source": "wiki-18", "routes": ["18-hangtou-to-kangwen-road"], "stations": ["18/pingliang-road", "18/kangwen-road"], "note": "往康文路。康文路终到：资料说停到对面那一股，地图上站前没有这条渡线，画面停在旁边一股" },
       { "side": "left", "level": "public", "source": "wiki-18", "routes": ["18-kangwen-road-to-hangtou"], "stations": ["18/pingliang-road", "18/kangwen-road"], "note": "往航头" }
     ],
     "pujiang": [

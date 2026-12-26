@@ -7,12 +7,13 @@ import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { createTrackHeights } from '../../src/world/city-heights.ts'
 import { createCityUniforms } from '../../src/world/city-material.ts'
 import { createExterior, createRoutePath, isTrough, slotAlong, WAY_KIND, WAY_QUADS, type ExteriorPath } from '../../src/world/exterior.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 // 驾驶室往前看的线路：看得够远；从高架、地面下到隧道，先是敞开的引道，再是洞口，路面不横切进来。
 const read = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), 'utf8'))
 // 数据包已由 data:check 校验
 const network = read('shanghai/network.json') as ShanghaiNetwork, vehicle = toVehicleData(await loadVehicle(read('vehicles/sh-01a06.json')))
-const routes = createShanghaiRoutes(network), heights = createTrackHeights(network)
+const routes = createShanghaiRoutes(network), heights = createTrackHeights(network, readRise('shanghai'))
 const paths = new Map(network.routes.map(({ id }) => [id, createRoutePath(routes.route(id), heights.along(id))]))
 const depthAt = (path: ExteriorPath, m: number) => path.groundY - path.frame.at(m).y
 /** 一条交路上的引道，从浅到深或从深到浅 */

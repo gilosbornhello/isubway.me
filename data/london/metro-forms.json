@@ -1,0 +1,1468 @@
+{
+  "schema": "itrain.city-forms/1",
+  "version": "0.1.0",
+  "note": "每座站的站台形式：island 岛式，side 侧式，mixed 又有岛又有侧或不止两股道，stacked 上下叠，unknown 没有定论。公开二手。站台多宽、轨道在哪里没有写。",
+  "sources": {
+    "wiki-dlr": {
+      "title": "Docklands Light Railway",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388692804",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "码头区轻轨：里程、供电、信号、最高速度、一小时几列车。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "culg-bak": {
+      "title": "Clive's Underground Line Guides：Bakerloo line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/bakerloo.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "贝克卢线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-cen": {
+      "title": "Clive's Underground Line Guides：Central line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/central.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "中央线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-cir": {
+      "title": "Clive's Underground Line Guides：Circle line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/circle.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "环线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-dis": {
+      "title": "Clive's Underground Line Guides：District line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/district.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "区域线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-hac": {
+      "title": "Clive's Underground Line Guides：Hammersmith & City line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/hammersmith.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "哈默史密斯及城市线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-jub": {
+      "title": "Clive's Underground Line Guides：Jubilee line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/jubilee.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "银禧线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-met": {
+      "title": "Clive's Underground Line Guides：Metropolitan line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/metropolitan.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "大都会线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-nor": {
+      "title": "Clive's Underground Line Guides：Northern line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/northern.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "北线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-pic": {
+      "title": "Clive's Underground Line Guides：Piccadilly line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/piccadilly.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "皮卡迪利线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-vic": {
+      "title": "Clive's Underground Line Guides：Victoria line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/victoria.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "维多利亚线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-wac": {
+      "title": "Clive's Underground Line Guides：Waterloo & City line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/waterloo.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "滑铁卢及城市线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "lines": {
+    "bak": {
+      "source": "culg-bak",
+      "mixed": [
+        "harrow-and-wealdstone",
+        "kenton",
+        "south-kenton",
+        "north-wembley",
+        "wembley-central",
+        "willesden-junction",
+        "queens-park",
+        "oxford-circus"
+      ],
+      "side": [
+        "stonebridge-park",
+        "harlesden",
+        "kensal-green",
+        "edgware-road-bakerloo-line",
+        "marylebone",
+        "regents-park",
+        "piccadilly-circus",
+        "embankment",
+        "waterloo"
+      ],
+      "island": [
+        "kilburn-park",
+        "maida-vale",
+        "warwick-avenue",
+        "paddington",
+        "charing-cross",
+        "lambeth-north",
+        "elephant-and-castle"
+      ],
+      "stacked": [
+        "baker-street"
+      ]
+    },
+    "cen": {
+      "source": "culg-cen",
+      "mixed": [
+        "west-ruislip",
+        "ruislip-gardens",
+        "south-ruislip",
+        "northolt",
+        "greenford",
+        "perivale",
+        "hanger-lane",
+        "north-acton",
+        "white-city",
+        "mile-end",
+        "stratford",
+        "leytonstone",
+        "woodford",
+        "loughton"
+      ],
+      "side": [
+        "east-acton",
+        "holborn",
+        "leyton",
+        "snaresbrook",
+        "south-woodford",
+        "buckhurst-hill",
+        "debden",
+        "theydon-bois",
+        "epping"
+      ],
+      "island": [
+        "shepherds-bush",
+        "holland-park",
+        "queensway",
+        "lancaster-gate",
+        "marble-arch",
+        "bond-street",
+        "oxford-circus",
+        "tottenham-court-road",
+        "bank",
+        "liverpool-street",
+        "bethnal-green"
+      ],
+      "stacked": [
+        "notting-hill-gate",
+        "chancery-lane",
+        "st-pauls"
+      ]
+    },
+    "ceh": {
+      "source": "culg-cen",
+      "mixed": [
+        "ealing-broadway",
+        "north-acton",
+        "white-city",
+        "mile-end",
+        "stratford",
+        "leytonstone",
+        "hainault"
+      ],
+      "side": [
+        "west-acton",
+        "east-acton",
+        "holborn",
+        "leyton",
+        "newbury-park",
+        "barkingside",
+        "fairlop"
+      ],
+      "island": [
+        "shepherds-bush",
+        "holland-park",
+        "queensway",
+        "lancaster-gate",
+        "marble-arch",
+        "bond-street",
+        "oxford-circus",
+        "tottenham-court-road",
+        "bank",
+        "liverpool-street",
+        "bethnal-green",
+        "wanstead",
+        "redbridge",
+        "gants-hill"
+      ],
+      "stacked": [
+        "notting-hill-gate",
+        "chancery-lane",
+        "st-pauls"
+      ]
+    },
+    "cew": {
+      "source": "culg-cen",
+      "mixed": [
+        "hainault",
+        "woodford"
+      ],
+      "side": [
+        "grange-hill",
+        "chigwell",
+        "roding-valley"
+      ]
+    },
+    "cir": {
+      "source": "culg-cir",
+      "mixed": [
+        "hammersmith-h-and-c-and-circle-lines",
+        "edgware-road",
+        "baker-street",
+        "farringdon",
+        "barbican",
+        "moorgate",
+        "aldgate",
+        "tower-hill",
+        "gloucester-road",
+        "high-street-kensington"
+      ],
+      "side": [
+        "goldhawk-road",
+        "shepherds-bush-market",
+        "wood-lane",
+        "latimer-road",
+        "ladbroke-grove",
+        "westbourne-park",
+        "great-portland-street",
+        "euston-square",
+        "liverpool-street",
+        "monument",
+        "cannon-street",
+        "mansion-house",
+        "blackfriars",
+        "temple",
+        "embankment",
+        "westminster",
+        "st-jamess-park",
+        "victoria",
+        "sloane-square",
+        "south-kensington",
+        "notting-hill-gate",
+        "bayswater",
+        "paddington"
+      ],
+      "island": [
+        "royal-oak",
+        "paddington-h-and-c-and-circle-lines",
+        "kings-cross-st-pancras"
+      ]
+    },
+    "hac": {
+      "source": "culg-hac",
+      "mixed": [
+        "hammersmith-h-and-c-and-circle-lines",
+        "paddington-h-and-c-and-circle-lines",
+        "edgware-road",
+        "baker-street",
+        "farringdon",
+        "barbican",
+        "moorgate",
+        "mile-end",
+        "bromley-by-bow",
+        "west-ham",
+        "plaistow",
+        "upton-park",
+        "barking"
+      ],
+      "side": [
+        "goldhawk-road",
+        "shepherds-bush-market",
+        "wood-lane",
+        "latimer-road",
+        "ladbroke-grove",
+        "westbourne-park",
+        "great-portland-street",
+        "euston-square",
+        "liverpool-street",
+        "aldgate-east",
+        "stepney-green",
+        "bow-road",
+        "east-ham"
+      ],
+      "island": [
+        "royal-oak",
+        "kings-cross-st-pancras",
+        "whitechapel"
+      ]
+    },
+    "die": {
+      "source": "culg-dis",
+      "mixed": [
+        "ealing-broadway",
+        "acton-town",
+        "chiswick-park",
+        "turnham-green",
+        "stamford-brook",
+        "ravenscourt-park",
+        "hammersmith",
+        "barons-court",
+        "earls-court",
+        "gloucester-road",
+        "tower-hill",
+        "mile-end",
+        "bromley-by-bow",
+        "west-ham",
+        "plaistow",
+        "upton-park",
+        "barking",
+        "becontree",
+        "dagenham-east",
+        "hornchurch",
+        "upminster"
+      ],
+      "side": [
+        "ealing-common",
+        "west-kensington",
+        "sloane-square",
+        "victoria",
+        "st-jamess-park",
+        "westminster",
+        "embankment",
+        "temple",
+        "blackfriars",
+        "mansion-house",
+        "cannon-street",
+        "monument",
+        "aldgate-east",
+        "stepney-green",
+        "bow-road",
+        "east-ham"
+      ],
+      "island": [
+        "south-kensington",
+        "whitechapel",
+        "upney",
+        "dagenham-heathway",
+        "elm-park",
+        "upminster-bridge"
+      ]
+    },
+    "dir": {
+      "source": "culg-dis",
+      "mixed": [
+        "richmond",
+        "turnham-green",
+        "stamford-brook",
+        "ravenscourt-park",
+        "hammersmith",
+        "barons-court",
+        "earls-court",
+        "gloucester-road",
+        "tower-hill",
+        "mile-end",
+        "bromley-by-bow",
+        "west-ham",
+        "plaistow",
+        "upton-park",
+        "barking",
+        "becontree",
+        "dagenham-east",
+        "hornchurch",
+        "upminster"
+      ],
+      "side": [
+        "kew-gardens",
+        "west-kensington",
+        "sloane-square",
+        "victoria",
+        "st-jamess-park",
+        "westminster",
+        "embankment",
+        "temple",
+        "blackfriars",
+        "mansion-house",
+        "cannon-street",
+        "monument",
+        "aldgate-east",
+        "stepney-green",
+        "bow-road",
+        "east-ham"
+      ],
+      "island": [
+        "gunnersbury",
+        "south-kensington",
+        "whitechapel",
+        "upney",
+        "dagenham-heathway",
+        "elm-park",
+        "upminster-bridge"
+      ]
+    },
+    "diw": {
+      "source": "culg-dis",
+      "mixed": [
+        "wimbledon",
+        "east-putney",
+        "west-brompton",
+        "earls-court",
+        "gloucester-road",
+        "tower-hill",
+        "mile-end",
+        "bromley-by-bow",
+        "west-ham",
+        "plaistow",
+        "upton-park",
+        "barking"
+      ],
+      "island": [
+        "wimbledon-park",
+        "southfields",
+        "south-kensington",
+        "whitechapel"
+      ],
+      "side": [
+        "putney-bridge",
+        "parsons-green",
+        "fulham-broadway",
+        "sloane-square",
+        "victoria",
+        "st-jamess-park",
+        "westminster",
+        "embankment",
+        "temple",
+        "blackfriars",
+        "mansion-house",
+        "cannon-street",
+        "monument",
+        "aldgate-east",
+        "stepney-green",
+        "bow-road",
+        "east-ham"
+      ]
+    },
+    "dix": {
+      "source": "culg-dis",
+      "mixed": [
+        "wimbledon",
+        "east-putney",
+        "west-brompton",
+        "earls-court",
+        "high-street-kensington",
+        "edgware-road"
+      ],
+      "island": [
+        "wimbledon-park",
+        "southfields"
+      ],
+      "side": [
+        "putney-bridge",
+        "parsons-green",
+        "fulham-broadway",
+        "notting-hill-gate",
+        "bayswater",
+        "paddington"
+      ]
+    },
+    "dio": {
+      "source": "culg-dis",
+      "side": [
+        "kensington-olympia"
+      ],
+      "mixed": [
+        "earls-court",
+        "high-street-kensington"
+      ]
+    },
+    "jub": {
+      "source": "culg-jub",
+      "mixed": [
+        "stanmore",
+        "wembley-park",
+        "neasden",
+        "dollis-hill",
+        "willesden-green",
+        "kilburn",
+        "west-hampstead",
+        "finchley-road",
+        "north-greenwich",
+        "west-ham",
+        "stratford"
+      ],
+      "side": [
+        "canons-park",
+        "queensbury",
+        "kingsbury"
+      ],
+      "island": [
+        "swiss-cottage",
+        "st-johns-wood",
+        "bond-street",
+        "green-park",
+        "waterloo",
+        "southwark",
+        "london-bridge",
+        "bermondsey",
+        "canada-water",
+        "canary-wharf"
+      ],
+      "stacked": [
+        "baker-street",
+        "westminster",
+        "canning-town"
+      ]
+    },
+    "mea": {
+      "source": "culg-met",
+      "mixed": [
+        "amersham",
+        "chalfont-and-latimer",
+        "rickmansworth",
+        "moor-park",
+        "northwood",
+        "northwood-hills",
+        "pinner",
+        "north-harrow",
+        "harrow-on-the-hill",
+        "northwick-park",
+        "preston-road",
+        "wembley-park",
+        "finchley-road",
+        "baker-street",
+        "farringdon",
+        "barbican",
+        "moorgate",
+        "liverpool-street",
+        "aldgate"
+      ],
+      "side": [
+        "chorleywood",
+        "great-portland-street",
+        "euston-square"
+      ],
+      "island": [
+        "kings-cross-st-pancras"
+      ]
+    },
+    "mec": {
+      "source": "culg-met",
+      "side": [
+        "chesham",
+        "chorleywood",
+        "great-portland-street",
+        "euston-square"
+      ],
+      "mixed": [
+        "chalfont-and-latimer",
+        "rickmansworth",
+        "moor-park",
+        "northwood",
+        "northwood-hills",
+        "pinner",
+        "north-harrow",
+        "harrow-on-the-hill",
+        "northwick-park",
+        "preston-road",
+        "wembley-park",
+        "finchley-road",
+        "baker-street",
+        "farringdon",
+        "barbican",
+        "moorgate",
+        "liverpool-street",
+        "aldgate"
+      ],
+      "island": [
+        "kings-cross-st-pancras"
+      ]
+    },
+    "meu": {
+      "source": "culg-met",
+      "mixed": [
+        "uxbridge",
+        "harrow-on-the-hill",
+        "northwick-park",
+        "preston-road",
+        "wembley-park",
+        "finchley-road",
+        "baker-street",
+        "farringdon",
+        "barbican",
+        "moorgate",
+        "liverpool-street",
+        "aldgate"
+      ],
+      "side": [
+        "hillingdon",
+        "ickenham",
+        "ruislip",
+        "ruislip-manor",
+        "eastcote",
+        "rayners-lane",
+        "west-harrow",
+        "great-portland-street",
+        "euston-square"
+      ],
+      "island": [
+        "kings-cross-st-pancras"
+      ]
+    },
+    "mew": {
+      "source": "culg-met",
+      "mixed": [
+        "watford",
+        "moor-park",
+        "northwood",
+        "northwood-hills",
+        "pinner",
+        "north-harrow",
+        "harrow-on-the-hill",
+        "northwick-park",
+        "preston-road",
+        "wembley-park",
+        "finchley-road",
+        "baker-street"
+      ],
+      "side": [
+        "croxley"
+      ]
+    },
+    "nob": {
+      "source": "culg-nor",
+      "mixed": [
+        "edgware",
+        "golders-green",
+        "euston",
+        "kennington",
+        "stockwell",
+        "morden"
+      ],
+      "island": [
+        "burnt-oak",
+        "colindale",
+        "hendon-central",
+        "brent-cross",
+        "hampstead",
+        "belsize-park",
+        "chalk-farm",
+        "kings-cross-st-pancras",
+        "angel",
+        "old-street",
+        "moorgate",
+        "bank",
+        "london-bridge",
+        "clapham-north",
+        "clapham-common",
+        "clapham-south",
+        "balham",
+        "tooting-bec",
+        "tooting-broadway",
+        "colliers-wood",
+        "south-wimbledon"
+      ],
+      "stacked": [
+        "camden-town",
+        "borough"
+      ],
+      "side": [
+        "elephant-and-castle",
+        "oval"
+      ]
+    },
+    "nhb": {
+      "source": "culg-nor",
+      "mixed": [
+        "high-barnet",
+        "finchley-central",
+        "east-finchley",
+        "euston",
+        "kennington",
+        "stockwell",
+        "morden"
+      ],
+      "side": [
+        "totteridge-and-whetstone",
+        "woodside-park",
+        "west-finchley",
+        "tufnell-park",
+        "elephant-and-castle",
+        "oval"
+      ],
+      "island": [
+        "highgate",
+        "archway",
+        "kings-cross-st-pancras",
+        "angel",
+        "old-street",
+        "moorgate",
+        "bank",
+        "london-bridge",
+        "clapham-north",
+        "clapham-common",
+        "clapham-south",
+        "balham",
+        "tooting-bec",
+        "tooting-broadway",
+        "colliers-wood",
+        "south-wimbledon"
+      ],
+      "stacked": [
+        "kentish-town",
+        "camden-town",
+        "borough"
+      ]
+    },
+    "noc": {
+      "source": "culg-nor",
+      "mixed": [
+        "edgware",
+        "golders-green",
+        "kennington"
+      ],
+      "island": [
+        "burnt-oak",
+        "colindale",
+        "hendon-central",
+        "brent-cross",
+        "hampstead",
+        "belsize-park",
+        "chalk-farm",
+        "mornington-crescent",
+        "euston",
+        "goodge-street",
+        "tottenham-court-road",
+        "leicester-square",
+        "charing-cross",
+        "waterloo",
+        "nine-elms",
+        "battersea-power-station"
+      ],
+      "stacked": [
+        "camden-town"
+      ],
+      "side": [
+        "warren-street",
+        "embankment"
+      ]
+    },
+    "nhc": {
+      "source": "culg-nor",
+      "mixed": [
+        "high-barnet",
+        "finchley-central",
+        "east-finchley",
+        "kennington"
+      ],
+      "side": [
+        "totteridge-and-whetstone",
+        "woodside-park",
+        "west-finchley",
+        "tufnell-park",
+        "warren-street",
+        "embankment"
+      ],
+      "island": [
+        "highgate",
+        "archway",
+        "mornington-crescent",
+        "euston",
+        "goodge-street",
+        "tottenham-court-road",
+        "leicester-square",
+        "charing-cross",
+        "waterloo",
+        "nine-elms",
+        "battersea-power-station"
+      ],
+      "stacked": [
+        "kentish-town",
+        "camden-town"
+      ]
+    },
+    "nom": {
+      "source": "culg-nor",
+      "side": [
+        "mill-hill-east"
+      ],
+      "mixed": [
+        "finchley-central"
+      ]
+    },
+    "piu": {
+      "source": "culg-pic",
+      "mixed": [
+        "uxbridge",
+        "acton-town",
+        "turnham-green",
+        "hammersmith",
+        "barons-court",
+        "holborn",
+        "finsbury-park",
+        "arnos-grove",
+        "cockfosters"
+      ],
+      "side": [
+        "hillingdon",
+        "ickenham",
+        "ruislip",
+        "ruislip-manor",
+        "eastcote",
+        "rayners-lane",
+        "south-harrow",
+        "sudbury-hill",
+        "sudbury-town",
+        "alperton",
+        "park-royal",
+        "north-ealing",
+        "ealing-common",
+        "south-kensington",
+        "russell-square"
+      ],
+      "island": [
+        "earls-court",
+        "gloucester-road",
+        "knightsbridge",
+        "hyde-park-corner",
+        "green-park",
+        "piccadilly-circus",
+        "leicester-square",
+        "covent-garden",
+        "kings-cross-st-pancras",
+        "caledonian-road",
+        "holloway-road",
+        "arsenal",
+        "manor-house",
+        "turnpike-lane",
+        "wood-green",
+        "bounds-green",
+        "southgate",
+        "oakwood"
+      ]
+    },
+    "pih": {
+      "source": "culg-pic",
+      "side": [
+        "heathrow-terminal-5",
+        "hounslow-east",
+        "osterley",
+        "boston-manor",
+        "south-kensington",
+        "russell-square"
+      ],
+      "island": [
+        "heathrow-terminals-2-and-3",
+        "hatton-cross",
+        "hounslow-west",
+        "hounslow-central",
+        "earls-court",
+        "gloucester-road",
+        "knightsbridge",
+        "hyde-park-corner",
+        "green-park",
+        "piccadilly-circus",
+        "leicester-square",
+        "covent-garden",
+        "kings-cross-st-pancras",
+        "caledonian-road",
+        "holloway-road",
+        "arsenal",
+        "manor-house",
+        "turnpike-lane",
+        "wood-green",
+        "bounds-green",
+        "southgate",
+        "oakwood"
+      ],
+      "mixed": [
+        "northfields",
+        "south-ealing",
+        "acton-town",
+        "turnham-green",
+        "hammersmith",
+        "barons-court",
+        "holborn",
+        "finsbury-park",
+        "arnos-grove",
+        "cockfosters"
+      ]
+    },
+    "vic": {
+      "source": "culg-vic",
+      "island": [
+        "walthamstow-central",
+        "blackhorse-road",
+        "tottenham-hale",
+        "kings-cross-st-pancras",
+        "warren-street",
+        "green-park",
+        "victoria",
+        "pimlico",
+        "vauxhall",
+        "brixton"
+      ],
+      "mixed": [
+        "seven-sisters",
+        "finsbury-park",
+        "highbury-and-islington",
+        "euston",
+        "oxford-circus",
+        "stockwell"
+      ]
+    },
+    "wac": {
+      "source": "culg-wac",
+      "side": [
+        "waterloo"
+      ],
+      "island": [
+        "bank"
+      ]
+    },
+    "dlb": {
+      "source": "wiki-dlr",
+      "unknown": [
+        "bank",
+        "limehouse",
+        "westferry",
+        "heron-quays",
+        "south-quay",
+        "crossharbour",
+        "mudchute",
+        "greenwich",
+        "elverson-road",
+        "lewisham"
+      ],
+      "island": [
+        "shadwell",
+        "island-gardens",
+        "cutty-sark"
+      ],
+      "mixed": [
+        "canary-wharf-dlr"
+      ],
+      "side": [
+        "deptford-bridge"
+      ]
+    },
+    "dlw": {
+      "source": "wiki-dlr",
+      "unknown": [
+        "bank",
+        "limehouse",
+        "westferry",
+        "blackwall",
+        "east-india",
+        "west-silvertown",
+        "pontoon-dock"
+      ],
+      "island": [
+        "shadwell",
+        "canning-town",
+        "london-city-airport",
+        "king-george-v",
+        "woolwich-arsenal"
+      ],
+      "mixed": [
+        "poplar"
+      ]
+    },
+    "dlt": {
+      "source": "wiki-dlr",
+      "unknown": [
+        "tower-gateway",
+        "limehouse",
+        "westferry",
+        "blackwall",
+        "east-india",
+        "royal-victoria",
+        "custom-house",
+        "prince-regent",
+        "royal-albert",
+        "beckton-park",
+        "cyprus",
+        "gallions-reach",
+        "beckton"
+      ],
+      "island": [
+        "shadwell",
+        "canning-town"
+      ],
+      "mixed": [
+        "poplar"
+      ]
+    },
+    "dls": {
+      "source": "wiki-dlr",
+      "unknown": [
+        "stratford",
+        "pudding-mill-lane",
+        "bow-church",
+        "langdon-park",
+        "all-saints",
+        "west-india-quay",
+        "heron-quays",
+        "south-quay",
+        "crossharbour",
+        "mudchute",
+        "greenwich",
+        "elverson-road",
+        "lewisham"
+      ],
+      "side": [
+        "devons-road",
+        "deptford-bridge"
+      ],
+      "mixed": [
+        "poplar",
+        "canary-wharf-dlr"
+      ],
+      "island": [
+        "island-gardens",
+        "cutty-sark"
+      ]
+    },
+    "dli": {
+      "source": "wiki-dlr",
+      "unknown": [
+        "stratford-international",
+        "stratford",
+        "stratford-high-street",
+        "abbey-road",
+        "west-ham",
+        "west-silvertown",
+        "pontoon-dock"
+      ],
+      "island": [
+        "star-lane",
+        "canning-town",
+        "london-city-airport",
+        "king-george-v",
+        "woolwich-arsenal"
+      ]
+    }
+  },
+  "notes": {
+    "bak/harrow-and-wealdstone": "不止两股道，有的和别的线共用站台",
+    "bak/kenton": "不止两股道，有的和别的线共用站台",
+    "bak/south-kenton": "不止两股道，有的和别的线共用站台",
+    "bak/north-wembley": "不止两股道，有的和别的线共用站台",
+    "bak/wembley-central": "不止两股道，有的和别的线共用站台",
+    "bak/willesden-junction": "不止两股道，有的和别的线共用站台",
+    "bak/queens-park": "不止两股道，有的和别的线共用站台",
+    "bak/baker-street": "两个方向上下叠",
+    "bak/regents-park": "两座站台分开，都在轨道的同一边",
+    "bak/oxford-circus": "不止两股道，有的和别的线共用站台",
+    "bak/waterloo": "两座站台分开，都在轨道的同一边",
+    "cen/west-ruislip": "不止两股道，有的和别的线共用站台",
+    "cen/ruislip-gardens": "不止两股道，有的和别的线共用站台",
+    "cen/south-ruislip": "不止两股道，有的和别的线共用站台",
+    "cen/northolt": "不止两股道，有的和别的线共用站台",
+    "cen/greenford": "不止两股道，有的和别的线共用站台",
+    "cen/perivale": "不止两股道，有的和别的线共用站台",
+    "cen/hanger-lane": "不止两股道，有的和别的线共用站台",
+    "cen/north-acton": "不止两股道，有的和别的线共用站台",
+    "cen/white-city": "不止两股道，有的和别的线共用站台",
+    "cen/notting-hill-gate": "两个方向上下叠",
+    "cen/chancery-lane": "两个方向上下叠",
+    "cen/st-pauls": "两个方向上下叠",
+    "cen/mile-end": "不止两股道，有的和别的线共用站台",
+    "cen/stratford": "不止两股道，有的和别的线共用站台",
+    "cen/leytonstone": "不止两股道，有的和别的线共用站台",
+    "cen/woodford": "不止两股道，有的和别的线共用站台",
+    "cen/loughton": "不止两股道，有的和别的线共用站台",
+    "ceh/ealing-broadway": "不止两股道，有的和别的线共用站台",
+    "ceh/north-acton": "不止两股道，有的和别的线共用站台",
+    "ceh/white-city": "不止两股道，有的和别的线共用站台",
+    "ceh/notting-hill-gate": "两个方向上下叠",
+    "ceh/chancery-lane": "两个方向上下叠",
+    "ceh/st-pauls": "两个方向上下叠",
+    "ceh/mile-end": "不止两股道，有的和别的线共用站台",
+    "ceh/stratford": "不止两股道，有的和别的线共用站台",
+    "ceh/leytonstone": "不止两股道，有的和别的线共用站台",
+    "ceh/hainault": "三股道",
+    "cew/hainault": "三股道",
+    "cew/woodford": "不止两股道",
+    "cir/hammersmith-h-and-c-and-circle-lines": "不止两股道，有的和别的线共用站台",
+    "cir/edgware-road": "不止两股道，有的和别的线共用站台",
+    "cir/baker-street": "不止两股道，有的和别的线共用站台",
+    "cir/farringdon": "不止两股道，有的和别的线共用站台",
+    "cir/barbican": "不止两股道，有的和别的线共用站台",
+    "cir/moorgate": "不止两股道，有的和别的线共用站台",
+    "cir/aldgate": "不止两股道，有的和别的线共用站台",
+    "cir/tower-hill": "不止两股道，有的和别的线共用站台",
+    "cir/mansion-house": "两座站台分开，都在轨道的同一边",
+    "cir/south-kensington": "两座站台分开，都在轨道的同一边",
+    "cir/gloucester-road": "不止两股道，有的和别的线共用站台",
+    "cir/high-street-kensington": "不止两股道，有的和别的线共用站台",
+    "hac/hammersmith-h-and-c-and-circle-lines": "不止两股道，有的和别的线共用站台",
+    "hac/paddington-h-and-c-and-circle-lines": "不止两股道，有的和别的线共用站台",
+    "hac/edgware-road": "不止两股道，有的和别的线共用站台",
+    "hac/baker-street": "不止两股道，有的和别的线共用站台",
+    "hac/farringdon": "不止两股道，有的和别的线共用站台",
+    "hac/barbican": "不止两股道，有的和别的线共用站台",
+    "hac/moorgate": "不止两股道，有的和别的线共用站台",
+    "hac/mile-end": "不止两股道，有的和别的线共用站台",
+    "hac/bromley-by-bow": "不止两股道，有的和别的线共用站台",
+    "hac/west-ham": "不止两股道，有的和别的线共用站台",
+    "hac/plaistow": "不止两股道，有的和别的线共用站台",
+    "hac/upton-park": "不止两股道，有的和别的线共用站台",
+    "hac/barking": "不止两股道，有的和别的线共用站台",
+    "die/ealing-broadway": "不止两股道，有的和别的线共用站台",
+    "die/acton-town": "不止两股道，有的和别的线共用站台",
+    "die/chiswick-park": "不止两股道，有的和别的线共用站台",
+    "die/turnham-green": "不止两股道，有的和别的线共用站台",
+    "die/stamford-brook": "不止两股道，有的和别的线共用站台",
+    "die/ravenscourt-park": "不止两股道，有的和别的线共用站台",
+    "die/hammersmith": "不止两股道，有的和别的线共用站台",
+    "die/barons-court": "不止两股道，有的和别的线共用站台",
+    "die/earls-court": "不止两股道，有的和别的线共用站台",
+    "die/gloucester-road": "不止两股道，有的和别的线共用站台",
+    "die/mansion-house": "两座站台分开，都在轨道的同一边",
+    "die/tower-hill": "不止两股道，有的和别的线共用站台",
+    "die/mile-end": "不止两股道，有的和别的线共用站台",
+    "die/bromley-by-bow": "不止两股道，有的和别的线共用站台",
+    "die/west-ham": "不止两股道，有的和别的线共用站台",
+    "die/plaistow": "不止两股道，有的和别的线共用站台",
+    "die/upton-park": "不止两股道，有的和别的线共用站台",
+    "die/barking": "不止两股道，有的和别的线共用站台",
+    "die/becontree": "不止两股道，有的和别的线共用站台",
+    "die/dagenham-east": "不止两股道，有的和别的线共用站台",
+    "die/hornchurch": "不止两股道，有的和别的线共用站台",
+    "die/upminster": "不止两股道，有的和别的线共用站台",
+    "dir/richmond": "不止两股道，有的和别的线共用站台",
+    "dir/turnham-green": "不止两股道，有的和别的线共用站台",
+    "dir/stamford-brook": "不止两股道，有的和别的线共用站台",
+    "dir/ravenscourt-park": "不止两股道，有的和别的线共用站台",
+    "dir/hammersmith": "不止两股道，有的和别的线共用站台",
+    "dir/barons-court": "不止两股道，有的和别的线共用站台",
+    "dir/earls-court": "不止两股道，有的和别的线共用站台",
+    "dir/gloucester-road": "不止两股道，有的和别的线共用站台",
+    "dir/mansion-house": "两座站台分开，都在轨道的同一边",
+    "dir/tower-hill": "不止两股道，有的和别的线共用站台",
+    "dir/mile-end": "不止两股道，有的和别的线共用站台",
+    "dir/bromley-by-bow": "不止两股道，有的和别的线共用站台",
+    "dir/west-ham": "不止两股道，有的和别的线共用站台",
+    "dir/plaistow": "不止两股道，有的和别的线共用站台",
+    "dir/upton-park": "不止两股道，有的和别的线共用站台",
+    "dir/barking": "不止两股道，有的和别的线共用站台",
+    "dir/becontree": "不止两股道，有的和别的线共用站台",
+    "dir/dagenham-east": "不止两股道，有的和别的线共用站台",
+    "dir/hornchurch": "不止两股道，有的和别的线共用站台",
+    "dir/upminster": "不止两股道，有的和别的线共用站台",
+    "diw/wimbledon": "不止两股道，有的和别的线共用站台",
+    "diw/east-putney": "不止两股道，有的和别的线共用站台",
+    "diw/west-brompton": "不止两股道，有的和别的线共用站台",
+    "diw/earls-court": "不止两股道，有的和别的线共用站台",
+    "diw/gloucester-road": "不止两股道，有的和别的线共用站台",
+    "diw/mansion-house": "两座站台分开，都在轨道的同一边",
+    "diw/tower-hill": "不止两股道，有的和别的线共用站台",
+    "diw/mile-end": "不止两股道，有的和别的线共用站台",
+    "diw/bromley-by-bow": "不止两股道，有的和别的线共用站台",
+    "diw/west-ham": "不止两股道，有的和别的线共用站台",
+    "diw/plaistow": "不止两股道，有的和别的线共用站台",
+    "diw/upton-park": "不止两股道，有的和别的线共用站台",
+    "diw/barking": "不止两股道，有的和别的线共用站台",
+    "dix/wimbledon": "不止两股道，有的和别的线共用站台",
+    "dix/east-putney": "不止两股道，有的和别的线共用站台",
+    "dix/west-brompton": "不止两股道，有的和别的线共用站台",
+    "dix/earls-court": "不止两股道，有的和别的线共用站台",
+    "dix/high-street-kensington": "不止两股道，有的和别的线共用站台",
+    "dix/edgware-road": "不止两股道，有的和别的线共用站台",
+    "dio/kensington-olympia": "只有一股道给地铁用",
+    "dio/earls-court": "不止两股道，有的和别的线共用站台",
+    "dio/high-street-kensington": "不止两股道，有的和别的线共用站台",
+    "jub/stanmore": "不止两股道，有的和别的线共用站台",
+    "jub/wembley-park": "不止两股道，有的和别的线共用站台",
+    "jub/neasden": "不止两股道，有的和别的线共用站台",
+    "jub/dollis-hill": "不止两股道，有的和别的线共用站台",
+    "jub/willesden-green": "不止两股道，有的和别的线共用站台",
+    "jub/kilburn": "不止两股道，有的和别的线共用站台",
+    "jub/west-hampstead": "不止两股道，有的和别的线共用站台",
+    "jub/finchley-road": "不止两股道，有的和别的线共用站台",
+    "jub/baker-street": "两个方向上下叠",
+    "jub/westminster": "两个方向上下叠",
+    "jub/north-greenwich": "不止两股道，有的和别的线共用站台",
+    "jub/canning-town": "两个方向上下叠",
+    "jub/west-ham": "不止两股道，有的和别的线共用站台",
+    "jub/stratford": "不止两股道，有的和别的线共用站台",
+    "mea/amersham": "不止两股道，有的和别的线共用站台",
+    "mea/chalfont-and-latimer": "不止两股道，有的和别的线共用站台",
+    "mea/rickmansworth": "不止两股道，有的和别的线共用站台",
+    "mea/moor-park": "不止两股道，有的和别的线共用站台",
+    "mea/northwood": "不止两股道，有的和别的线共用站台",
+    "mea/northwood-hills": "不止两股道，有的和别的线共用站台",
+    "mea/pinner": "不止两股道，有的和别的线共用站台",
+    "mea/north-harrow": "不止两股道，有的和别的线共用站台",
+    "mea/harrow-on-the-hill": "不止两股道，有的和别的线共用站台",
+    "mea/northwick-park": "不止两股道，有的和别的线共用站台",
+    "mea/preston-road": "不止两股道，有的和别的线共用站台",
+    "mea/wembley-park": "不止两股道，有的和别的线共用站台",
+    "mea/finchley-road": "不止两股道，有的和别的线共用站台",
+    "mea/baker-street": "不止两股道，有的和别的线共用站台",
+    "mea/farringdon": "不止两股道，有的和别的线共用站台",
+    "mea/barbican": "不止两股道，有的和别的线共用站台",
+    "mea/moorgate": "不止两股道，有的和别的线共用站台",
+    "mea/liverpool-street": "不止两股道，有的和别的线共用站台",
+    "mea/aldgate": "不止两股道，有的和别的线共用站台",
+    "mec/chesham": "只有一股道、一座站台",
+    "mec/chalfont-and-latimer": "不止两股道，有的和别的线共用站台",
+    "mec/rickmansworth": "不止两股道，有的和别的线共用站台",
+    "mec/moor-park": "不止两股道，有的和别的线共用站台",
+    "mec/northwood": "不止两股道，有的和别的线共用站台",
+    "mec/northwood-hills": "不止两股道，有的和别的线共用站台",
+    "mec/pinner": "不止两股道，有的和别的线共用站台",
+    "mec/north-harrow": "不止两股道，有的和别的线共用站台",
+    "mec/harrow-on-the-hill": "不止两股道，有的和别的线共用站台",
+    "mec/northwick-park": "不止两股道，有的和别的线共用站台",
+    "mec/preston-road": "不止两股道，有的和别的线共用站台",
+    "mec/wembley-park": "不止两股道，有的和别的线共用站台",
+    "mec/finchley-road": "不止两股道，有的和别的线共用站台",
+    "mec/baker-street": "不止两股道，有的和别的线共用站台",
+    "mec/farringdon": "不止两股道，有的和别的线共用站台",
+    "mec/barbican": "不止两股道，有的和别的线共用站台",
+    "mec/moorgate": "不止两股道，有的和别的线共用站台",
+    "mec/liverpool-street": "不止两股道，有的和别的线共用站台",
+    "mec/aldgate": "不止两股道，有的和别的线共用站台",
+    "meu/uxbridge": "不止两股道，有的和别的线共用站台",
+    "meu/harrow-on-the-hill": "不止两股道，有的和别的线共用站台",
+    "meu/northwick-park": "不止两股道，有的和别的线共用站台",
+    "meu/preston-road": "不止两股道，有的和别的线共用站台",
+    "meu/wembley-park": "不止两股道，有的和别的线共用站台",
+    "meu/finchley-road": "不止两股道，有的和别的线共用站台",
+    "meu/baker-street": "不止两股道，有的和别的线共用站台",
+    "meu/farringdon": "不止两股道，有的和别的线共用站台",
+    "meu/barbican": "不止两股道，有的和别的线共用站台",
+    "meu/moorgate": "不止两股道，有的和别的线共用站台",
+    "meu/liverpool-street": "不止两股道，有的和别的线共用站台",
+    "meu/aldgate": "不止两股道，有的和别的线共用站台",
+    "mew/watford": "不止两股道，有的和别的线共用站台",
+    "mew/moor-park": "不止两股道，有的和别的线共用站台",
+    "mew/northwood": "不止两股道，有的和别的线共用站台",
+    "mew/northwood-hills": "不止两股道，有的和别的线共用站台",
+    "mew/pinner": "不止两股道，有的和别的线共用站台",
+    "mew/north-harrow": "不止两股道，有的和别的线共用站台",
+    "mew/harrow-on-the-hill": "不止两股道，有的和别的线共用站台",
+    "mew/northwick-park": "不止两股道，有的和别的线共用站台",
+    "mew/preston-road": "不止两股道，有的和别的线共用站台",
+    "mew/wembley-park": "不止两股道，有的和别的线共用站台",
+    "mew/finchley-road": "不止两股道，有的和别的线共用站台",
+    "mew/baker-street": "不止两股道，有的和别的线共用站台",
+    "nob/edgware": "不止两股道，有的和别的线共用站台",
+    "nob/golders-green": "不止两股道，有的和别的线共用站台",
+    "nob/camden-town": "两个方向上下叠",
+    "nob/euston": "不止两股道，有的和别的线共用站台",
+    "nob/borough": "两个方向上下叠",
+    "nob/kennington": "不止两股道，有的和别的线共用站台",
+    "nob/oval": "两座站台分开，都在轨道的同一边",
+    "nob/stockwell": "不止两股道，有的和别的线共用站台",
+    "nob/morden": "不止两股道，有的和别的线共用站台",
+    "nhb/high-barnet": "不止两股道，有的和别的线共用站台",
+    "nhb/finchley-central": "不止两股道，有的和别的线共用站台",
+    "nhb/east-finchley": "不止两股道，有的和别的线共用站台",
+    "nhb/tufnell-park": "两座站台分开，都在轨道的同一边",
+    "nhb/kentish-town": "两个方向上下叠",
+    "nhb/camden-town": "两个方向上下叠",
+    "nhb/euston": "不止两股道，有的和别的线共用站台",
+    "nhb/borough": "两个方向上下叠",
+    "nhb/kennington": "不止两股道，有的和别的线共用站台",
+    "nhb/oval": "两座站台分开，都在轨道的同一边",
+    "nhb/stockwell": "不止两股道，有的和别的线共用站台",
+    "nhb/morden": "不止两股道，有的和别的线共用站台",
+    "noc/edgware": "不止两股道，有的和别的线共用站台",
+    "noc/golders-green": "不止两股道，有的和别的线共用站台",
+    "noc/camden-town": "两个方向上下叠",
+    "noc/embankment": "两座站台分开，都在轨道的同一边",
+    "noc/kennington": "不止两股道，有的和别的线共用站台",
+    "nhc/high-barnet": "不止两股道，有的和别的线共用站台",
+    "nhc/finchley-central": "不止两股道，有的和别的线共用站台",
+    "nhc/east-finchley": "不止两股道，有的和别的线共用站台",
+    "nhc/tufnell-park": "两座站台分开，都在轨道的同一边",
+    "nhc/kentish-town": "两个方向上下叠",
+    "nhc/camden-town": "两个方向上下叠",
+    "nhc/embankment": "两座站台分开，都在轨道的同一边",
+    "nhc/kennington": "不止两股道，有的和别的线共用站台",
+    "nom/mill-hill-east": "只有一股道、一座站台",
+    "nom/finchley-central": "不止两股道，有的和别的线共用站台",
+    "piu/uxbridge": "不止两股道，有的和别的线共用站台",
+    "piu/acton-town": "不止两股道，有的和别的线共用站台",
+    "piu/turnham-green": "不止两股道，有的和别的线共用站台",
+    "piu/hammersmith": "不止两股道，有的和别的线共用站台",
+    "piu/barons-court": "不止两股道，有的和别的线共用站台",
+    "piu/south-kensington": "两座站台分开，都在轨道的同一边",
+    "piu/holborn": "不止两股道，有的和别的线共用站台",
+    "piu/finsbury-park": "不止两股道，有的和别的线共用站台",
+    "piu/arnos-grove": "不止两股道，有的和别的线共用站台",
+    "piu/cockfosters": "不止两股道，有的和别的线共用站台",
+    "pih/heathrow-terminal-5": "两座站台分开，都在轨道的同一边",
+    "pih/northfields": "不止两股道，有的和别的线共用站台",
+    "pih/south-ealing": "不止两股道，有的和别的线共用站台",
+    "pih/acton-town": "不止两股道，有的和别的线共用站台",
+    "pih/turnham-green": "不止两股道，有的和别的线共用站台",
+    "pih/hammersmith": "不止两股道，有的和别的线共用站台",
+    "pih/barons-court": "不止两股道，有的和别的线共用站台",
+    "pih/south-kensington": "两座站台分开，都在轨道的同一边",
+    "pih/holborn": "不止两股道，有的和别的线共用站台",
+    "pih/finsbury-park": "不止两股道，有的和别的线共用站台",
+    "pih/arnos-grove": "不止两股道，有的和别的线共用站台",
+    "pih/cockfosters": "不止两股道，有的和别的线共用站台",
+    "vic/seven-sisters": "不止两股道，有的和别的线共用站台",
+    "vic/finsbury-park": "不止两股道，有的和别的线共用站台",
+    "vic/highbury-and-islington": "不止两股道，有的和别的线共用站台",
+    "vic/euston": "不止两股道，有的和别的线共用站台",
+    "vic/oxford-circus": "不止两股道，有的和别的线共用站台",
+    "vic/stockwell": "不止两股道，有的和别的线共用站台",
+    "dlb/canary-wharf-dlr": "三股道、六个站台面，车的两边都有站台",
+    "dlw/poplar": "两座岛式站台、四股道",
+    "dlt/poplar": "两座岛式站台、四股道",
+    "dls/poplar": "两座岛式站台、四股道",
+    "dls/canary-wharf-dlr": "三股道、六个站台面，车的两边都有站台"
+  },
+  "rightIsland": [
+    {
+      "route": "nob-edgware-to-morden",
+      "station": "nob/bank",
+      "level": "public",
+      "source": "culg-nor",
+      "note": "两股隧道在这一带换了边，列车靠右走，站台仍在两股道中间，所以开左门"
+    },
+    {
+      "route": "nob-morden-to-edgware",
+      "station": "nob/bank",
+      "level": "public",
+      "source": "culg-nor",
+      "note": "两股隧道在这一带换了边，列车靠右走，站台仍在两股道中间，所以开左门"
+    },
+    {
+      "route": "nob-edgware-to-morden",
+      "station": "nob/london-bridge",
+      "level": "public",
+      "source": "culg-nor",
+      "note": "两股隧道在这一带换了边，列车靠右走，站台仍在两股道中间，所以开左门"
+    },
+    {
+      "route": "nob-morden-to-edgware",
+      "station": "nob/london-bridge",
+      "level": "public",
+      "source": "culg-nor",
+      "note": "两股隧道在这一带换了边，列车靠右走，站台仍在两股道中间，所以开左门"
+    },
+    {
+      "route": "nhb-high-barnet-to-morden",
+      "station": "nhb/bank",
+      "level": "public",
+      "source": "culg-nor",
+      "note": "两股隧道在这一带换了边，列车靠右走，站台仍在两股道中间，所以开左门"
+    },
+    {
+      "route": "nhb-morden-to-high-barnet",
+      "station": "nhb/bank",
+      "level": "public",
+      "source": "culg-nor",
+      "note": "两股隧道在这一带换了边，列车靠右走，站台仍在两股道中间，所以开左门"
+    },
+    {
+      "route": "nhb-high-barnet-to-morden",
+      "station": "nhb/london-bridge",
+      "level": "public",
+      "source": "culg-nor",
+      "note": "两股隧道在这一带换了边，列车靠右走，站台仍在两股道中间，所以开左门"
+    },
+    {
+      "route": "nhb-morden-to-high-barnet",
+      "station": "nhb/london-bridge",
+      "level": "public",
+      "source": "culg-nor",
+      "note": "两股隧道在这一带换了边，列车靠右走，站台仍在两股道中间，所以开左门"
+    },
+    {
+      "route": "vic-walthamstow-central-to-brixton",
+      "station": "vic/kings-cross-st-pancras",
+      "level": "public",
+      "source": "culg-vic",
+      "note": "两股隧道在这一带换了边，列车靠右走，站台仍在两股道中间，所以开左门"
+    },
+    {
+      "route": "vic-brixton-to-walthamstow-central",
+      "station": "vic/kings-cross-st-pancras",
+      "level": "public",
+      "source": "culg-vic",
+      "note": "两股隧道在这一带换了边，列车靠右走，站台仍在两股道中间，所以开左门"
+    },
+    {
+      "route": "vic-walthamstow-central-to-brixton",
+      "station": "vic/warren-street",
+      "level": "public",
+      "source": "culg-vic",
+      "note": "两股隧道在这一带换了边，列车靠右走，站台仍在两股道中间，所以开左门"
+    },
+    {
+      "route": "vic-brixton-to-walthamstow-central",
+      "station": "vic/warren-street",
+      "level": "public",
+      "source": "culg-vic",
+      "note": "两股隧道在这一带换了边，列车靠右走，站台仍在两股道中间，所以开左门"
+    }
+  ]
+}

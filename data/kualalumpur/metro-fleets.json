@@ -1,0 +1,690 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，别的车型写在 remark 里，没有另列。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-kjl": {
+      "title": "Kelana Jaya Line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391148211",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "格拉那再也线：轨距、供电、信号、速度、长度、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-spl": {
+      "title": "Ampang and Sri Petaling lines",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391691717",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "安邦线和大城堡线：轨距、供电、信号、速度、长度、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-kgl": {
+      "title": "Kajang Line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392964853",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "加影线：轨距、供电、信号、速度、长度、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-pyl": {
+      "title": "Putrajaya Line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391150398",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "布城线：轨距、供电、信号、速度、长度、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-sal": {
+      "title": "Shah Alam Line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392034611",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "莎阿南线：轨距、供电、信号、速度、长度、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-mrl": {
+      "title": "KL Monorail",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392407224",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "吉隆坡单轨：轨距、供电、信号、速度、长度、车型、怎么开。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-sutra": {
+      "title": "Scomi SUTRA",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1371943892",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "编组、尺寸、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "Innovia Metro 300": {},
+    "CSR Zhuzhou AMY": {},
+    "Siemens Inspiro": {},
+    "Hyundai Rotem 4-car": {},
+    "CRRC Zhuzhou LRV": {},
+    "Scomi SUTRA": {}
+  },
+  "fleets": {
+    "kjl-innovia-metro-300": {
+      "line": "kjl",
+      "remark": "还有四节编组的 ART 200。两节的短车已经不多",
+      "type": {
+        "value": "Innovia Metro 300",
+        "level": "public",
+        "source": "wiki-kjl",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "linear",
+        "level": "public",
+        "source": "wiki-kjl",
+        "hand": "second",
+        "note": "直线感应电机，反应板铺在两条钢轨中间"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-kjl",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 67.1,
+        "level": "public",
+        "source": "wiki-kjl",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "public",
+        "source": "wiki-kjl",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.5,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按小断面车估"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-kjl",
+        "hand": "second",
+        "note": "条目信息框"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "fullForceToKmh": {
+        "value": 35,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-kjl",
+        "hand": "second",
+        "note": "条目写全自动、无人驾驶，对应 GoA4"
+      }
+    },
+    "spl-csr-zhuzhou-amy": {
+      "line": "spl",
+      "type": {
+        "value": "CSR Zhuzhou AMY",
+        "level": "public",
+        "source": "wiki-spl",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-spl",
+        "note": "条目没有写直线电机，按普通电动车组"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-spl",
+        "hand": "second",
+        "note": "六节铰接，头尾两节有动力"
+      },
+      "lengthM": {
+        "value": 84,
+        "level": "public",
+        "source": "wiki-spl",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "public",
+        "source": "wiki-spl",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类车估"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写；每节只有 14 m，按两对门"
+      },
+      "topKmh": {
+        "value": 60,
+        "level": "public",
+        "source": "wiki-spl",
+        "hand": "second",
+        "note": "条目写运营 60 km/h、设计 80 km/h，取运营的"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      }
+    },
+    "agl-csr-zhuzhou-amy": {
+      "line": "agl",
+      "type": {
+        "value": "CSR Zhuzhou AMY",
+        "level": "public",
+        "source": "wiki-spl",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-spl",
+        "note": "条目没有写直线电机，按普通电动车组"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-spl",
+        "hand": "second",
+        "note": "六节铰接，头尾两节有动力"
+      },
+      "lengthM": {
+        "value": 84,
+        "level": "public",
+        "source": "wiki-spl",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "public",
+        "source": "wiki-spl",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类车估"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写；每节只有 14 m，按两对门"
+      },
+      "topKmh": {
+        "value": 60,
+        "level": "public",
+        "source": "wiki-spl",
+        "hand": "second",
+        "note": "条目写运营 60 km/h、设计 80 km/h，取运营的"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      }
+    },
+    "kgl-siemens-inspiro": {
+      "line": "kgl",
+      "type": {
+        "value": "Siemens Inspiro",
+        "level": "public",
+        "source": "wiki-kgl",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-kgl",
+        "note": "条目没有写直线电机，按普通电动车组"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-kgl",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 90.18,
+        "level": "public",
+        "source": "wiki-kgl",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.1,
+        "level": "public",
+        "source": "wiki-kgl",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车常见高度"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-kgl",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-kgl",
+        "hand": "second",
+        "note": "条目写地下 100、高架 60 km/h"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-kgl",
+        "hand": "second",
+        "note": "条目写全自动、无人驾驶，对应 GoA4"
+      }
+    },
+    "pyl-hyundai-rotem-4-car": {
+      "line": "pyl",
+      "type": {
+        "value": "Hyundai Rotem 4-car",
+        "level": "public",
+        "source": "wiki-pyl",
+        "hand": "second",
+        "note": "条目没有写型号"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-pyl",
+        "note": "条目没有写直线电机，按普通电动车组"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-pyl",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 90.2,
+        "level": "inferred",
+        "source": "wiki-kgl",
+        "note": "没有查到，按同样四节、同样宽断面的加影线车"
+      },
+      "widthM": {
+        "value": 3.1,
+        "level": "inferred",
+        "source": "wiki-kgl",
+        "note": "条目只写宽断面，按加影线的车"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车常见高度"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "wiki-kgl",
+        "note": "没有查到，按加影线的车"
+      },
+      "topKmh": {
+        "value": 90,
+        "level": "inferred",
+        "source": "wiki-pyl",
+        "note": "条目写 80 到 90 km/h，建设方的技术页写最高 100 km/h。没有定论，取条目的上头"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-pyl",
+        "hand": "second",
+        "note": "条目写全自动、无人驾驶，对应 GoA4"
+      }
+    },
+    "sal-crrc-zhuzhou-lrv": {
+      "line": "sal",
+      "type": {
+        "value": "CRRC Zhuzhou LRV",
+        "level": "public",
+        "source": "wiki-sal",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki-sal",
+        "note": "条目没有写直线电机，按普通电动车组"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "wiki-sal",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 57.6,
+        "level": "public",
+        "source": "wiki-sal",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.7,
+        "level": "public",
+        "source": "wiki-sal",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类车估"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目没有写"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "wiki-sal",
+        "note": "同一条目信息框写 70，正文表格写营运最高 80，没有定论，取低的一头"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取城市轨道车的常见值"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "wiki-sal",
+        "hand": "second",
+        "note": "条目写 GoA4，没有司机室"
+      }
+    },
+    "mrl-scomi-sutra": {
+      "line": "mrl",
+      "type": {
+        "value": "Scomi SUTRA",
+        "level": "public",
+        "source": "car-sutra",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-sutra",
+        "note": "胶轮单轨车，普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "car-sutra",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 45.4,
+        "level": "public",
+        "source": "car-sutra",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 3.08,
+        "level": "public",
+        "source": "car-sutra",
+        "hand": "second",
+        "note": "含车门"
+      },
+      "heightM": {
+        "value": 4.72,
+        "level": "public",
+        "source": "car-sutra",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "car-sutra",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 60,
+        "level": "public",
+        "source": "wiki-mrl",
+        "hand": "second",
+        "note": "条目信息框"
+      },
+      "startAccelMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "car-sutra",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.1,
+        "level": "public",
+        "source": "car-sutra",
+        "hand": "second"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "public",
+        "source": "car-sutra",
+        "hand": "second"
+      }
+    }
+  },
+  "routes": {
+    "kjl-gombak-to-putra-heights": "kjl-innovia-metro-300",
+    "kjl-putra-heights-to-gombak": "kjl-innovia-metro-300",
+    "spl-sentul-timur-to-putra-heights": "spl-csr-zhuzhou-amy",
+    "spl-putra-heights-to-sentul-timur": "spl-csr-zhuzhou-amy",
+    "agl-sentul-timur-to-ampang": "agl-csr-zhuzhou-amy",
+    "agl-ampang-to-sentul-timur": "agl-csr-zhuzhou-amy",
+    "agl-chan-sow-lin-to-ampang": "agl-csr-zhuzhou-amy",
+    "agl-ampang-to-chan-sow-lin": "agl-csr-zhuzhou-amy",
+    "kgl-kwasa-damansara-to-kajang": "kgl-siemens-inspiro",
+    "kgl-kajang-to-kwasa-damansara": "kgl-siemens-inspiro",
+    "pyl-kwasa-damansara-to-putrajaya-sentral": "pyl-hyundai-rotem-4-car",
+    "pyl-putrajaya-sentral-to-kwasa-damansara": "pyl-hyundai-rotem-4-car",
+    "sal-bandar-utama-to-johan-setia": "sal-crrc-zhuzhou-lrv",
+    "sal-johan-setia-to-bandar-utama": "sal-crrc-zhuzhou-lrv",
+    "mrl-kl-sentral-to-titiwangsa": "mrl-scomi-sutra",
+    "mrl-titiwangsa-to-kl-sentral": "mrl-scomi-sutra"
+  },
+  "services": {}
+}

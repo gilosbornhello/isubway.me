@@ -28,7 +28,7 @@ export function drawHouse(kit: Kit, hall: Hall, paint: Paint): void {
 
 /** 站台和轨道一共占多宽 */
 function widthOf(hall: Hall): readonly [number, number] {
-  const edges = [-4.5, 4.5, ...hall.sides.map(({ side, farM }) => side * farM), ...(hall.across ? [hall.across.side * hall.across.farM] : []), ...(hall.trackM === null ? [] : [hall.trackM + Math.sign(hall.trackM) * 2.6]), ...(hall.bypassM === null ? [] : [hall.bypassM + 1.8])]
+  const edges = [-4.5, 4.5, ...hall.sides.map(({ side, farM }) => side * farM), ...(hall.across ? [hall.across.side * hall.across.farM] : []), ...(hall.trackM === null ? [] : [hall.trackM + Math.sign(hall.trackM) * 2.6]), ...hall.idleM.map((m) => m + Math.sign(m) * 2.6), ...(hall.bypassM === null ? [] : [hall.bypassM + 1.8])]
   return [Math.min(...edges), Math.max(...edges)]
 }
 function drawHangingHouse(kit: Kit, hall: Hall, paint: Paint, footM: number): void {

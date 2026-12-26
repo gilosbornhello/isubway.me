@@ -1,6 +1,6 @@
 import {
   AdditiveBlending, BackSide, BoxGeometry, CanvasTexture, Color, CustomBlending, CylinderGeometry, Mesh, MeshBasicMaterial, MeshDepthMaterial, MeshStandardMaterial, OneMinusSrcAlphaFactor, PMREMGenerator, RepeatWrapping, Scene,
-  SrcAlphaFactor, SRGBColorSpace, Vector2, Vector3, ZeroFactor, type Material, type Texture, type WebGLRenderer,
+  SrcAlphaFactor, SRGBColorSpace, Vector2, Vector3, ZeroFactor, type Material, type Texture, type WebGLRenderer, type WebGLRenderTarget,
 } from 'three'
 import { BOUNCE, CENTRE_HEIGHT_M, createLampUniforms, INNER_RADIUS_M, LAMP, LAMP_DIRECT_GLSL, LAMP_GLSL, LAMP_INDIRECT_GLSL, type LampUniforms } from './lights.ts'
 
@@ -532,6 +532,17 @@ export function createStationMaterials(renderer: WebGLRenderer, signs: Texture, 
   }
 }
 
+/**
+ * 画一张环境图。画具连同着色程序留到拆环境图时再放：刚编好的程序，浏览器过一会儿还要自己回头查一遍，
+ * 当场删掉，它查不到就在控制台报一串错。留着还能给下一张环境图接着用，不必重编。占显存的草稿图当场还掉
+ */
+function bakeEnvironment(renderer: WebGLRenderer, tools: readonly { dispose(): void }[], draw: (generator: PMREMGenerator) => WebGLRenderTarget): { readonly texture: Texture; dispose(): void } {
+  const generator = new PMREMGenerator(renderer), target = draw(generator)
+  // 三方库没有单独还草稿图的办法，只能点名。换了版本找不到它，也只是晚一点还
+  ;(generator as unknown as { readonly _sourceTarget?: WebGLRenderTarget | null })._sourceTarget?.dispose()
+  return { texture: target.texture, dispose() { for (const item of [target, generator, ...tools]) item.dispose() } }
+}
+
 /** 站在站台上往四周看：灰的吊顶、墙和四条灯带，朝北画，用时按线路方向转 */
 function createStationEnvironment(renderer: WebGLRenderer): { readonly texture: Texture; dispose(): void } {
   const LENGTH_M = 160, MIDDLE_M = -6.4
@@ -545,11 +556,7 @@ function createStationEnvironment(renderer: WebGLRenderer): { readonly texture: 
     lamp.position.set(lateral - MIDDLE_M, 4.2, 0)
     scene.add(lamp)
   }
-  const generator = new PMREMGenerator(renderer)
-  const target = generator.fromScene(scene, 0.02, 0.1, 200, { position: new Vector3(0, 1.1, 0) })
-  generator.dispose()
-  for (const item of [wall, glow, room, strip]) item.dispose()
-  return { texture: target.texture, dispose: () => target.dispose() }
+  return bakeEnvironment(renderer, [wall, glow, room, strip], (generator) => generator.fromScene(scene, 0.02, 0.1, 200, { position: new Vector3(0, 1.1, 0) }))
 }
 
 /** 从道床往四周看到的隧道：暗的圆管加左上一排灯。只画一次，钢轨和水面靠它有高光 */
@@ -571,11 +578,7 @@ function createEnvironment(renderer: WebGLRenderer): { readonly texture: Texture
     lamp.position.set(LAMP.lateral, LAMP.height, z)
     scene.add(lamp)
   }
-  const generator = new PMREMGenerator(renderer)
-  const target = generator.fromScene(scene, 0.03, 0.1, 100, { position: new Vector3(0, 0.2, 0) })
-  generator.dispose()
-  for (const item of [wall, glow, tube, box]) item.dispose()
-  return { texture: target.texture, dispose: () => target.dispose() }
+  return bakeEnvironment(renderer, [wall, glow, tube, box], (generator) => generator.fromScene(scene, 0.03, 0.1, 100, { position: new Vector3(0, 0.2, 0) }))
 }
 
 // ---- 驾驶台上的字 ----
@@ -881,9 +884,5 @@ function createCabEnvironment(renderer: WebGLRenderer): { readonly texture: Text
   lamp.position.set(-0.55, 0.95, 0.1)
   front.position.set(0, 0.35, -1.45)
   scene.add(new Mesh(room, wall), lamp, front)
-  const generator = new PMREMGenerator(renderer)
-  const target = generator.fromScene(scene, 0.02, 0.05, 20)
-  generator.dispose()
-  for (const item of [wall, glow, sky, room, strip, window]) item.dispose()
-  return { texture: target.texture, dispose: () => target.dispose() }
+  return bakeEnvironment(renderer, [wall, glow, sky, room, strip, window], (generator) => generator.fromScene(scene, 0.02, 0.05, 20))
 }

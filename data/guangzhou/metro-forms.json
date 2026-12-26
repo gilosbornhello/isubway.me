@@ -1,0 +1,970 @@
+{
+  "schema": "itrain.city-forms/1",
+  "version": "1.0.0",
+  "note": "每座站的站台形式：island 岛式，side 侧式，mixed 双岛式或又有岛又有侧，stacked 上下叠。来自站表，公开二手。站台多宽、轨道在哪里没有写。",
+  "sources": {
+    "wiki-4-stations": {
+      "title": "Template:广州地铁4号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%814%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96146385",
+      "date": "2026-12-18",
+      "accessed": "2026-12-25",
+      "scope": "站序、站间里程、启用日期和站台形式。站间里程从哪里来没有注明。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-1-stations": {
+      "title": "Template:广州地铁1号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%811%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=95999760",
+      "date": "2026-12-06",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2-stations": {
+      "title": "Template:广州地铁2号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%812%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=94394936",
+      "date": "2026-09-16",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3-stations": {
+      "title": "Template:广州地铁3号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%813%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96041283",
+      "date": "2026-12-09",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5-stations": {
+      "title": "Template:广州地铁5号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%815%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=94394914",
+      "date": "2026-09-16",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6-stations": {
+      "title": "Template:广州地铁6号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%816%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=94439350",
+      "date": "2026-09-19",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-7-stations": {
+      "title": "Template:广州地铁7号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%817%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=93409064",
+      "date": "2026-07-11",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8-stations": {
+      "title": "Template:广州地铁8号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%818%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=94394939",
+      "date": "2026-09-16",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-9-stations": {
+      "title": "Template:广州地铁9号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%819%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=93370582",
+      "date": "2026-07-08",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-10-stations": {
+      "title": "Template:广州地铁10号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8110%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=95512312",
+      "date": "2026-11-10",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-11-stations": {
+      "title": "Template:广州地铁11号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8111%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96018315",
+      "date": "2026-12-07",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-12-stations": {
+      "title": "Template:广州地铁12号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8112%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96217706",
+      "date": "2026-12-24",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-13-stations": {
+      "title": "Template:广州地铁13号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8113%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96130128",
+      "date": "2026-12-17",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-14-stations": {
+      "title": "Template:广州地铁14号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8114%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=93701730",
+      "date": "2026-07-30",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-18-stations": {
+      "title": "Template:广州地铁18号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8118%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=94394926",
+      "date": "2026-09-16",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-21-stations": {
+      "title": "Template:广州地铁21号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8121%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96146391",
+      "date": "2026-12-18",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-22-stations": {
+      "title": "Template:广州地铁22号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%8122%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=95514182",
+      "date": "2026-11-10",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-apm-stations": {
+      "title": "Template:珠江新城旅客自动输送系统车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E7%8F%A0%E6%B1%9F%E6%96%B0%E5%9F%8E%E6%97%85%E5%AE%A2%E8%87%AA%E5%8A%A8%E8%BE%93%E9%80%81%E7%B3%BB%E7%BB%9F%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=95512322",
+      "date": "2026-11-10",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-f2-stations": {
+      "title": "Template:佛山地铁2号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E4%BD%9B%E5%B1%B1%E5%9C%B0%E9%93%812%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=93371342",
+      "date": "2026-07-08",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-f3-stations": {
+      "title": "Template:佛山地铁3号线车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E4%BD%9B%E5%B1%B1%E5%9C%B0%E9%93%813%E5%8F%B7%E7%BA%BF%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=96042238",
+      "date": "2026-12-09",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-gf-stations": {
+      "title": "Template:广佛地铁车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=Template%3A%E5%B9%BF%E4%BD%9B%E5%9C%B0%E9%93%81%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8&oldid=93370623",
+      "date": "2026-07-08",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期、站台形式和里程。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "lines": {
+    "4": {
+      "source": "wiki-4-stations",
+      "mixed": [
+        "huangcun",
+        "higher-education-mega-center-north",
+        "huangge"
+      ],
+      "island": [
+        "chebei",
+        "chebeinan",
+        "wanshengwei",
+        "guanzhou",
+        "xinzao",
+        "feishajiao",
+        "guanglong",
+        "dachong",
+        "tangkeng",
+        "nanheng"
+      ],
+      "side": [
+        "higher-education-mega-center-south",
+        "shiqi",
+        "haibang",
+        "dichong",
+        "dongchong",
+        "qingsheng",
+        "huangge-auto-town",
+        "jiaomen",
+        "jinzhou",
+        "nansha-passenger-port"
+      ]
+    },
+    "1": {
+      "source": "wiki-1-stations",
+      "mixed": [
+        "xilang",
+        "gongyuanqian"
+      ],
+      "side": [
+        "kengkou",
+        "huadiwan"
+      ],
+      "island": [
+        "fangcun",
+        "huangsha",
+        "changshou-lu",
+        "chen-clan-academy",
+        "ximenkou",
+        "peasant-movement-institute",
+        "martyrs-park",
+        "dongshankou",
+        "yangji",
+        "tiyu-xilu",
+        "tianhe-sports-center",
+        "guangzhou-east-railway-station"
+      ]
+    },
+    "2": {
+      "source": "wiki-2-stations",
+      "side": [
+        "guangzhou-south-railway-station",
+        "dongxiao-south",
+        "feixiang-park",
+        "baiyun-park",
+        "baiyun-culture-square",
+        "jiangxia",
+        "huangbian"
+      ],
+      "island": [
+        "shibi",
+        "huijiang",
+        "luoxi",
+        "nanzhou",
+        "jiangtai-road",
+        "changgang",
+        "jiangnanxi",
+        "the-2nd-workers-cultural-palace",
+        "haizhu-square",
+        "sun-yat-sen-memorial-hall",
+        "yuexiu-park",
+        "guangzhou-railway-station",
+        "sanyuanli"
+      ],
+      "mixed": [
+        "nanpu",
+        "gongyuanqian",
+        "xiao-gang",
+        "jiahewanggang"
+      ]
+    },
+    "3": {
+      "source": "wiki-3-stations",
+      "island": [
+        "haibang",
+        "haichong-lu",
+        "bangjiang",
+        "panyu-square",
+        "shiqiao",
+        "hanxi-changlong",
+        "dashi",
+        "xiajiao",
+        "lijiao",
+        "datang",
+        "kecun",
+        "canton-tower",
+        "zhujiang-new-town",
+        "linhexi",
+        "guangzhou-east-railway-station",
+        "yantang",
+        "meihuayuan",
+        "jingxi-nanfang-hospital",
+        "tonghe",
+        "yongtai",
+        "baiyun-dadaobei",
+        "longgui",
+        "renhe",
+        "gaozeng"
+      ],
+      "mixed": [
+        "shiqinan",
+        "tiyu-xilu",
+        "jiahewanggang"
+      ],
+      "side": [
+        "airport-north"
+      ]
+    },
+    "3b": {
+      "source": "wiki-3-stations",
+      "island": [
+        "haibang",
+        "haichong-lu",
+        "bangjiang",
+        "panyu-square",
+        "shiqiao",
+        "hanxi-changlong",
+        "dashi",
+        "xiajiao",
+        "lijiao",
+        "datang",
+        "kecun",
+        "canton-tower",
+        "zhujiang-new-town",
+        "shipaiqiao",
+        "gangding",
+        "south-china-normal-university",
+        "wushan"
+      ],
+      "mixed": [
+        "shiqinan",
+        "tiyu-xilu"
+      ],
+      "side": [
+        "tianhe-coach-terminal"
+      ]
+    },
+    "5": {
+      "source": "wiki-5-stations",
+      "island": [
+        "jiaokou",
+        "tanwei",
+        "zhongshanba",
+        "xichang",
+        "xicun",
+        "guangzhou-railway-station",
+        "xiaobei",
+        "taojin",
+        "ouzhuang",
+        "yangji",
+        "wuyangcun",
+        "liede",
+        "tancun",
+        "yuancun",
+        "keyun-lu",
+        "chebeinan",
+        "dongpu",
+        "sanxi",
+        "yuzhu",
+        "dashadi",
+        "dashadong",
+        "wenchong",
+        "shuangsha",
+        "miaotou",
+        "xiayuan",
+        "baoying-dadao",
+        "xiagang"
+      ],
+      "stacked": [
+        "zoo"
+      ],
+      "side": [
+        "zhujiang-new-town",
+        "huangpu-new-port"
+      ]
+    },
+    "6": {
+      "source": "wiki-6-stations",
+      "mixed": [
+        "xunfenggang",
+        "botanical-garden"
+      ],
+      "side": [
+        "hengsha",
+        "shabei",
+        "tanwei"
+      ],
+      "island": [
+        "hesha",
+        "ruyifang",
+        "huangsha",
+        "cultural-park",
+        "yide-lu",
+        "haizhu-square",
+        "beijing-lu",
+        "tuanyida-square",
+        "donghu",
+        "dongshankou",
+        "ouzhuang",
+        "huanghuagang",
+        "shaheding",
+        "shahe",
+        "tianpingjia",
+        "yantang",
+        "tianhe-coach-terminal",
+        "changban",
+        "longdong",
+        "kemulang",
+        "gaotangshi",
+        "huangbei",
+        "jinfeng",
+        "xiangang",
+        "suyuan",
+        "luogang",
+        "xiangxue"
+      ]
+    },
+    "7": {
+      "source": "wiki-7-stations",
+      "side": [
+        "meidi-dadao",
+        "guangzhou-south-railway-station",
+        "yanshan"
+      ],
+      "mixed": [
+        "beijiao-park"
+      ],
+      "island": [
+        "midea",
+        "nanchong",
+        "jinlong",
+        "chencun",
+        "chencunbei",
+        "dazhou",
+        "shibi",
+        "xiecun",
+        "zhongcun",
+        "hanxi-changlong",
+        "nancun-wanbo",
+        "yuangang",
+        "banqiao",
+        "higher-education-mega-center-south",
+        "shenjing",
+        "changzhou",
+        "yufengwei",
+        "dashadong",
+        "jitang",
+        "jiazhuang",
+        "kefeng-road",
+        "luogang",
+        "shuixi"
+      ]
+    },
+    "8": {
+      "source": "wiki-8-stations",
+      "side": [
+        "jiaoxin",
+        "modiesha",
+        "xingangdong",
+        "pazhou",
+        "wanshengwei"
+      ],
+      "island": [
+        "tinggang",
+        "shijing",
+        "xiaoping",
+        "shitan",
+        "julong",
+        "shangbu",
+        "tongde",
+        "ezhangtan",
+        "xicun",
+        "chen-clan-academy",
+        "hualinsi-buddhist-temple",
+        "cultural-park",
+        "tongfuxi",
+        "fenghuang-xincun",
+        "baogang-dadao",
+        "changgang",
+        "xiaogang",
+        "sun-yat-sen-university",
+        "lujiang",
+        "kecun",
+        "chigang"
+      ],
+      "mixed": [
+        "caihong-bridge"
+      ],
+      "stacked": [
+        "shayuan"
+      ]
+    },
+    "9": {
+      "source": "wiki-9-stations",
+      "island": [
+        "feieling",
+        "huadu-auto-city",
+        "guangzhou-north-railway-station",
+        "huachenglu",
+        "huaguoshan-park",
+        "huadu-square",
+        "maanshan-park",
+        "liantang",
+        "qingbu",
+        "qingtang",
+        "gaozeng"
+      ]
+    },
+    "10": {
+      "source": "wiki-10-stations",
+      "side": [
+        "xilang"
+      ],
+      "mixed": [
+        "huawei"
+      ],
+      "island": [
+        "dongsha",
+        "daganwei",
+        "gongye-avenue-south",
+        "dongxiao-south",
+        "wufeng",
+        "sun-yat-sen-university-south-entrance",
+        "binjiang-east-road",
+        "donghu",
+        "wuyangcun",
+        "yangji-east"
+      ]
+    },
+    "11": {
+      "source": "wiki-11-stations",
+      "mixed": [
+        "chisha",
+        "tianhe-park",
+        "caihong-bridge"
+      ],
+      "island": [
+        "pazhou",
+        "yuancun",
+        "huajing-road",
+        "south-china-normal-university",
+        "longkouxi",
+        "guangzhou-east-railway-station",
+        "shahe",
+        "yuntai-garden",
+        "dajinzhong-road",
+        "guangzhou-university-of-chinese-medicine",
+        "ziyuangang",
+        "liuhua",
+        "zhongshanba",
+        "ruyifang",
+        "shiweitang",
+        "fangcun",
+        "dachongkou",
+        "shachong",
+        "hedong-east",
+        "diyuan",
+        "yangang",
+        "jiangtai-road",
+        "wufeng",
+        "yijing-road",
+        "shangchong",
+        "datang",
+        "longtan"
+      ]
+    },
+    "12w": {
+      "source": "wiki-12-stations",
+      "side": [
+        "xunfenggang"
+      ],
+      "island": [
+        "xunfenggang-north",
+        "xizhou",
+        "julong",
+        "tangchong",
+        "xinshixu",
+        "baiyun-culture-square",
+        "guangzhou-gymnasium"
+      ],
+      "mixed": [
+        "guangzhou-baiyun-railway-station"
+      ]
+    },
+    "12e": {
+      "source": "wiki-12-stations",
+      "mixed": [
+        "ersha-island",
+        "chigang-pagoda",
+        "chisha"
+      ],
+      "island": [
+        "chigang",
+        "chisha-north",
+        "beishan",
+        "guanzhou",
+        "higher-education-mega-center-south"
+      ],
+      "stacked": [
+        "higher-education-mega-center-north"
+      ]
+    },
+    "13": {
+      "source": "wiki-13-stations",
+      "mixed": [
+        "tianhe-park",
+        "xintang"
+      ],
+      "island": [
+        "tangxia",
+        "chebei",
+        "tianhe-zhucun",
+        "yufengwei",
+        "shuanggang",
+        "nanhai-god-temple",
+        "xiayuan",
+        "nangang",
+        "shacun",
+        "baijiang",
+        "guanhu",
+        "xinsha"
+      ],
+      "side": [
+        "yuzhu"
+      ]
+    },
+    "14": {
+      "source": "wiki-14-stations",
+      "side": [
+        "lejia-road",
+        "zhuliao",
+        "mali",
+        "shengang"
+      ],
+      "island": [
+        "yunxiao-road",
+        "xinshixu",
+        "mawu",
+        "hebian",
+        "helong",
+        "pengbian",
+        "jiahewanggang",
+        "baiyun-dongping",
+        "xialiang",
+        "taihe",
+        "conghua-coach-terminal"
+      ],
+      "mixed": [
+        "zhongluotan",
+        "xinhe",
+        "taiping",
+        "chicao",
+        "dongfeng"
+      ]
+    },
+    "14b": {
+      "source": "wiki-14-stations",
+      "mixed": [
+        "xinhe",
+        "zhenlong"
+      ],
+      "island": [
+        "hongwei",
+        "xinnan",
+        "fengxia",
+        "sino-singapore-guangzhou-knowledge-city",
+        "hetangxia",
+        "wangcun",
+        "tangcun",
+        "zhenlongbei"
+      ]
+    },
+    "18": {
+      "source": "wiki-18-stations",
+      "island": [
+        "wanqingsha",
+        "hengli",
+        "nancun-wanbo",
+        "shaxi",
+        "longtan",
+        "modiesha",
+        "xiancun"
+      ],
+      "mixed": [
+        "panyu-square"
+      ]
+    },
+    "21": {
+      "source": "wiki-21-stations",
+      "mixed": [
+        "tianhe-park",
+        "jinkeng",
+        "zhenlongxi",
+        "zhenlong",
+        "zhucun",
+        "shantian"
+      ],
+      "island": [
+        "tangdong",
+        "huangcun",
+        "daguan-nanlu",
+        "tianhe-smart-city",
+        "shenzhoulu",
+        "science-city",
+        "suyuan",
+        "shuixi",
+        "zhongxin",
+        "kengbei",
+        "fenggang",
+        "zhonggang",
+        "zengcheng-square"
+      ],
+      "side": [
+        "changping"
+      ]
+    },
+    "22": {
+      "source": "wiki-22-stations",
+      "mixed": [
+        "panyu-square",
+        "chentougang"
+      ],
+      "island": [
+        "shiguanglu",
+        "guangzhou-south-railway-station",
+        "nanpu-west",
+        "nanjiao",
+        "xilang",
+        "fangcun"
+      ]
+    },
+    "apm": {
+      "source": "wiki-apm-stations",
+      "island": [
+        "canton-tower",
+        "haixinsha",
+        "guangzhou-opera-house",
+        "huacheng-dadao",
+        "guangzhou-women-and-childrens-medical-center",
+        "huangpu-dadao",
+        "tianhenan",
+        "tianhe-sports-center-south",
+        "linhexi"
+      ]
+    },
+    "gf": {
+      "source": "wiki-gf-stations",
+      "island": [
+        "xincheng-dong",
+        "dongping",
+        "shijilian",
+        "lanshi",
+        "kuiqi-lu",
+        "jihua-park",
+        "tongji-lu",
+        "zumiao",
+        "pujun-beilu",
+        "chaoan",
+        "guicheng",
+        "nangui-road",
+        "leigang",
+        "qiandeng-lake",
+        "financial-hi-tech-zone",
+        "longxi",
+        "jushu",
+        "xilang",
+        "hedong",
+        "shachong",
+        "yangang",
+        "shixi",
+        "nanzhou"
+      ],
+      "stacked": [
+        "shayuan"
+      ],
+      "side": [
+        "lijiao"
+      ]
+    },
+    "f2": {
+      "source": "wiki-f2-stations",
+      "island": [
+        "nanzhuang",
+        "huchong",
+        "lvdao-lake",
+        "shiwan",
+        "shagang",
+        "shiliang",
+        "dengzhou",
+        "flower-world",
+        "linyue-dong",
+        "guangzhou-south-railway-station"
+      ],
+      "mixed": [
+        "zhihui-xincheng",
+        "zhangcha",
+        "wanhua",
+        "linyue-xi"
+      ],
+      "side": [
+        "kuiqi-lu",
+        "xianchong",
+        "shizhou"
+      ]
+    },
+    "f3": {
+      "source": "wiki-f3-stations",
+      "island": [
+        "shunde-college-railway-station",
+        "shunde-oct-harbour-plus",
+        "shunde-no-1-high-school",
+        "jurong-beilu",
+        "dongle-lu",
+        "daliang-zhonglou",
+        "huanshi-bei",
+        "the-first-peoples-hospital-of-shunde",
+        "licun",
+        "gaocun",
+        "beijiao-west-railway-station",
+        "tanzhou-convention-and-exhibition-center",
+        "yuebu",
+        "dadun",
+        "dongping",
+        "wanhua",
+        "yayi-park-under-construction",
+        "zhenan",
+        "guicheng",
+        "xiyue",
+        "zhongshan-park",
+        "dunhou",
+        "foshan-railway-station",
+        "lianhe",
+        "xiaode-dong",
+        "luocun",
+        "xingye-donglu",
+        "kesheng-lu",
+        "boai-zhonglu",
+        "nanhai-university-town"
+      ],
+      "side": [
+        "lunjiao",
+        "guangjiao",
+        "foshan-university"
+      ],
+      "mixed": [
+        "beijiao-park",
+        "jihua-liulu",
+        "foshan-west-railway-station"
+      ],
+      "stacked": [
+        "diejiao"
+      ]
+    }
+  },
+  "notes": {
+    "4/huangge": "站表原文：高架一岛一侧式站台",
+    "4/higher-education-mega-center-north": "站表原文：地下一岛一侧式站台",
+    "4/huangcun": "站表原文：地下一岛一侧式站台",
+    "1/xilang": "站表原文：地面二岛一侧式站台",
+    "1/gongyuanqian": "站表原文：地下一岛两侧式月台",
+    "2/nanpu": "站表原文：地下一岛一侧式站台",
+    "2/dongxiao-south": "站表原文：地下间隔式侧式站台。开门侧以条目为准",
+    "2/gongyuanqian": "站表原文：地下西班牙式月台",
+    "2/xiao-gang": "站表原文：地下一岛一侧式站台",
+    "2/jiahewanggang": "站表原文：地下双岛式站台",
+    "3/shiqinan": "站表原文：地下双岛式站台",
+    "3/tiyu-xilu": "站表原文：地下双岛式站台",
+    "3/jiahewanggang": "站表原文：地下双岛式站台",
+    "3b/shiqinan": "站表原文：地下双岛式站台",
+    "3b/tiyu-xilu": "站表原文：地下双岛式站台",
+    "6/xunfenggang": "站表原文：高架一岛一侧式站台",
+    "6/botanical-garden": "站表原文：地下双岛式站台",
+    "7/beijiao-park": "站表原文：地下三岛式站台",
+    "8/caihong-bridge": "站表原文：地下一岛两侧式月台",
+    "10/huawei": "站表原文：地下双岛式站台",
+    "11/chisha": "站表原文：地下双岛式站台",
+    "11/tianhe-park": "站表原文：地下双岛式站台",
+    "11/caihong-bridge": "站表原文：地下双岛式站台",
+    "12w/guangzhou-baiyun-railway-station": "站表原文：地下三岛式月台",
+    "12e/ersha-island": "站表原文：地下一岛一侧式月台",
+    "12e/chigang-pagoda": "站表原文：地下双岛式站台",
+    "12e/chisha": "站表原文：地下双岛式站台",
+    "13/tianhe-park": "站表原文：地下一岛两侧式站台",
+    "13/xintang": "站表原文：地下双岛式站台",
+    "14/lejia-road": "英文条目写开左，照中英文条目的站台图推都是开右，没有定论",
+    "14/zhongluotan": "站表原文：高架双岛式站台，带待避线",
+    "14/xinhe": "站表原文：高架双岛式站台",
+    "14/taiping": "站表原文：高架双岛式站台，带待避线",
+    "14/chicao": "站表原文：高架双岛式站台，带待避线",
+    "14/dongfeng": "站表原文：地下双岛式站台",
+    "14b/xinhe": "站表原文：高架双岛式站台",
+    "14b/zhenlong": "站表原文：地下双岛式站台",
+    "18/panyu-square": "站表原文：地下双岛式站台",
+    "21/tianhe-park": "站表原文：地下双岛式站台",
+    "21/jinkeng": "站表原文：高架双岛式站台，带待避线",
+    "21/zhenlongxi": "站表原文：地下双岛式站台",
+    "21/zhenlong": "站表原文：地下双岛式站台",
+    "21/zhucun": "站表原文：高架双岛式站台，带待避线",
+    "21/shantian": "站表原文：高架双岛式站台，带待避线",
+    "22/panyu-square": "站表原文：地下双岛式站台",
+    "22/chentougang": "站表原文：地下双岛式站台，带待避线",
+    "22/fangcun": "英文条目写开右，照中英文条目的站台图推都是开左，没有定论",
+    "f2/zhihui-xincheng": "站表原文：地下双岛式站台",
+    "f2/zhangcha": "站表原文：地下双岛式站台",
+    "f2/wanhua": "站表原文：地下一岛两侧式月台",
+    "f2/linyue-xi": "站表原文：高架双岛式站台",
+    "f3/beijiao-park": "站表原文：地下三岛式站台",
+    "f3/jihua-liulu": "站表原文：地下双岛式站台",
+    "f3/foshan-west-railway-station": "站表原文：地下三岛式站台",
+    "18/xiancun": "岛式站台。终点站，地图上车从到站的那股道原路开出，岛在到站的车左边、开出的车右边，由地图站台面量得"
+  },
+  "rightIsland": []
+}

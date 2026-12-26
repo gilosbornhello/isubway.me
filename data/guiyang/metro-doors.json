@@ -1,0 +1,1387 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。写公开的，条目里有文字说明，公开二手，不是运营方确认；写推定的，由站台图或站台形式推；how 为 map 的在公开地图上量过；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-1-stations": {
+      "title": "贵阳轨道交通1号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96122450",
+      "date": "2026-12-16",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2-stations": {
+      "title": "贵阳轨道交通2号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96122542",
+      "date": "2026-12-16",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3-stations": {
+      "title": "贵阳轨道交通3号线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96122502",
+      "date": "2026-12-16",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-S1-stations": {
+      "title": "贵阳轨道交通S1线：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=93821915",
+      "date": "2026-08-09",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-stations": {
+      "title": "中文维基百科：贵阳地铁各车站条目，一站一页",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/wiki/Category:%E8%B4%B5%E9%98%B3%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E8%BD%A6%E7%AB%99",
+      "date": "每条的 page 里有修订号",
+      "accessed": "2026-12-25",
+      "scope": "车站条目里的站台图、站台说明、英文站名和开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "1": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/xiaomeng-industrial-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/qingshuijiang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/changjiang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/zhujiang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/wangchengpo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/shachong-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/guiyang-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/hebin-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/west-zhongshan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/penshuichi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/beijing-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/bageyan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/nanya-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/yaguan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/guiyangbei-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/bailuhu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/xinzhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/yangguan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/international-eco-conference-center"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "两说：线路站表写侧式，车站条目信息框写 1 个岛式站台。地图上两股道一直只隔 6 到 8 米，中间放不下岛，按侧式推",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96030749",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/guanshanhu-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/west-lincheng-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/yueshanhu-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/laowantang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/xiamaixi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "1-xiaomeng-industrial-park-to-douguan",
+          "1-douguan-to-xiaomeng-industrial-park"
+        ],
+        "stations": [
+          "1/douguan"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/north-baiyun-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/middle-baiyun-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/yunfeng-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/quanhu-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/fenglin-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/chengxin-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/west-lincheng-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/west-guanshan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/xingzhu-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/jinyang-hospital"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/south-jinyang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/chayuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/baihua-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/mawangmiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/west-beijing-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/gaicha-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/qianchun-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/west-yanan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/zilinan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/penshuichi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/yangmingci"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/shengyi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/south-baoshan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/youzhajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/guigang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/fuyuanbeilu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/senlingongyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/jianlongdong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/longdongbao-international-airport"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/xiaobi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/yunpan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-2-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "2-north-baiyun-road-to-zhongxing-road",
+          "2-zhongxing-road-to-north-baiyun-road"
+        ],
+        "stations": [
+          "2/zhongxing-road"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/luowan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/dongfeng-guiqian-international-general-hospital"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/guizhou-education-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/gaoxin-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/xintian"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/shunhai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/chadian"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/dayingpo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/guizhou-medical-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/beijing-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/qianlingshan-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/west-yanan-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/songhua-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/huaguoyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/wulichong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/taiciqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/zaojiaojing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/sifanghe-guizhou-branch-hospital-of-guangdong-provincial-hospital-of-traditional-chinese-medicine"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/ganyintang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/zhongcaosi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/shilihetan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/confucius-academy"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/guizhou-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/huaxi-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/xueshi-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/mingzhu-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/huaxinan-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/langfengguan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-3-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "3-luowan-to-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee",
+          "3-tongmuling-party-school-of-the-cpc-guizhou-provincial-committee-to-luowan"
+        ],
+        "stations": [
+          "3/tongmuling-party-school-of-the-cpc-guizhou-provincial-committee"
+        ]
+      }
+    ],
+    "S1": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-S1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "S1-zaojiaoba-to-wangchengpo",
+          "S1-wangchengpo-to-zaojiaoba"
+        ],
+        "stations": [
+          "S1/zaojiaoba"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-S1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "S1-zaojiaoba-to-wangchengpo",
+          "S1-wangchengpo-to-zaojiaoba"
+        ],
+        "stations": [
+          "S1/guian"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-S1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "S1-zaojiaoba-to-wangchengpo",
+          "S1-wangchengpo-to-zaojiaoba"
+        ],
+        "stations": [
+          "S1/dakecheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-S1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "S1-zaojiaoba-to-wangchengpo",
+          "S1-wangchengpo-to-zaojiaoba"
+        ],
+        "stations": [
+          "S1/shugu-avenue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-S1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "S1-zaojiaoba-to-wangchengpo",
+          "S1-wangchengpo-to-zaojiaoba"
+        ],
+        "stations": [
+          "S1/xingyuehu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-S1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "S1-zaojiaoba-to-wangchengpo",
+          "S1-wangchengpo-to-zaojiaoba"
+        ],
+        "stations": [
+          "S1/dalongjing"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-S1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "S1-zaojiaoba-to-wangchengpo",
+          "S1-wangchengpo-to-zaojiaoba"
+        ],
+        "stations": [
+          "S1/tianhetan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-S1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "S1-zaojiaoba-to-wangchengpo",
+          "S1-wangchengpo-to-zaojiaoba"
+        ],
+        "stations": [
+          "S1/shibanshao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-S1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "S1-zaojiaoba-to-wangchengpo",
+          "S1-wangchengpo-to-zaojiaoba"
+        ],
+        "stations": [
+          "S1/jinzhu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-S1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "S1-zaojiaoba-to-wangchengpo",
+          "S1-wangchengpo-to-zaojiaoba"
+        ],
+        "stations": [
+          "S1/zhongcaosi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-S1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "S1-zaojiaoba-to-wangchengpo",
+          "S1-wangchengpo-to-zaojiaoba"
+        ],
+        "stations": [
+          "S1/jinjiang-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-S1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "S1-zaojiaoba-to-wangchengpo",
+          "S1-wangchengpo-to-zaojiaoba"
+        ],
+        "stations": [
+          "S1/xiaohe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-S1-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "S1-zaojiaoba-to-wangchengpo",
+          "S1-wangchengpo-to-zaojiaoba"
+        ],
+        "stations": [
+          "S1/wangchengpo"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

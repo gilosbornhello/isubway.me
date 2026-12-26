@@ -6,7 +6,7 @@ import type { Browser, Page } from 'playwright'
 export const ORIGIN = 'http://127.0.0.1:4183'
 
 /** 赶在页面脚本之前装上：数显存里的东西、上下文和应用挂在窗口上的监听 */
-const COUNTERS = `(() => {
+export const COUNTERS = `(() => {
   const seen = window.glByTest = { draws: 0, buffers: 0, textures: 0, contexts: 0, listeners: 0 }, gl = WebGL2RenderingContext.prototype
   const wrap = (name, change) => { const real = gl[name]; gl[name] = function (...args) { change(args[0]); return real.apply(this, args) } }
   for (const name of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) wrap(name, () => { seen.draws++ })

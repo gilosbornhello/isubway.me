@@ -1,3 +1,4 @@
+import { CITIES, openCities } from '../line/cities.ts'
 import { button, el, openDialog } from './start.ts'
 import { type CategoryName, type LevelName, resultText } from './text.result.zh.ts'
 import { text } from './text.zh.ts'
@@ -7,6 +8,8 @@ import { text } from './text.zh.ts'
 /** 与本机存储的挑错记录同形 */
 export interface Report {
   readonly lineId: string; readonly lineHash: string
+  /** 旧记录没有，算上海 */
+  readonly city?: string
   readonly category: CategoryName; readonly note: string
   readonly clockS: number; readonly x: number; readonly speedMs: number
   readonly evidence: readonly Evidence[]
@@ -121,12 +124,14 @@ export function openReportList(root: HTMLElement, { list, onReplace }: Pick<Repo
 /** 导出的内容：只挑登记过的字段，多出来的不带 */
 export const exportOf = (reports: readonly Report[]): string => JSON.stringify({
   format: 'itrain.reports/1',
-  reports: reports.map(({ lineId, lineHash, category, note, clockS, x, speedMs, evidence, screenshot, madeAt, place }) => ({ madeAt, lineId, lineHash, place, clockS, x, speedMs, category, note, evidence, screenshot })),
+  reports: reports.map(({ lineId, lineHash, category, note, clockS, x, speedMs, evidence, screenshot, madeAt, place, city }) => ({ madeAt, city, lineId, lineHash, place, clockS, x, speedMs, category, note, evidence, screenshot })),
 }, null, 2)
 
-function describeFacts({ place, clockS, speedMs, x, madeAt }: Omit<ReportFacts, 'evidence'>): HTMLElement[] {
+/** 旧记录没有城市，都是上海的 */
+const cityOf = (id = 'shanghai'): string => CITIES.find((own) => own.id === id)?.name ?? id
+function describeFacts({ place, clockS, speedMs, x, madeAt, city }: Omit<ReportFacts, 'evidence'>): HTMLElement[] {
   return [
-    ...(place ? [el('p', 'report-line', words.where(place.line, place.route)), el('p', '', words.at(text.hud.time(clockS), place.station, place.aheadM, speedMs * 3.6))] : []),
+    ...(place ? [el('p', 'report-line', `${openCities().length > 1 ? `${cityOf(city)} · ` : ''}${words.where(place.line, place.route)}`), el('p', '', words.at(text.hud.time(clockS), place.station, place.aheadM, speedMs * 3.6))] : []),
     el('p', 'report-when', [words.mileage(x), ...(madeAt ? [new Date(madeAt).toLocaleString('zh-CN', { dateStyle: 'short', timeStyle: 'short' })] : [])].join(' · ')),
   ]
 }

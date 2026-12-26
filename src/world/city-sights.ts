@@ -2,18 +2,23 @@ import { Vector3 } from 'three'
 import { pathPoints } from '../line/shanghai-city.ts'
 import type { Rgb } from './city-geometry.ts'
 import type { LandmarkPlace } from './city-landmarks.ts'
-import { BRICK, GLASS, GOLD, polygon, rectangle, SLATE, STEEL, steps, STONE, WARM, WHITE, type Outline, type Pen } from './city-landmarks-pen.ts'
-import { SIGHT_DATA, radOf, spotOf, type Hill, type Sight, type SightPart } from './city-sights-data.ts'
+import { BRICK, GLASS, GOLD, polygon, rectangle, SLATE, STEEL, steps, STONE, WHITE, WARM, type Outline, type Pen } from './city-landmarks-pen.ts'
+import { drawHarbor, drawHarborTower } from './sight-harbor.ts'
+import { drawBowl, hongkou } from './sight-hongkou.ts'
+import { sized, windows } from './sight-skin.ts'
+import { pagodaStoreys } from './sight-street.ts'
+import { SIGHT_DATA, radOf, sightShapes, spotOf, type Hill, type Sight, type SightPart } from './city-sights-data.ts'
+import { layItems } from './sight-kit.ts'
 
 // 沿途地标的外形。位置和外框来自 OpenStreetMap，高度分公开和推定；楼形、屋顶和颜色都是抓轮廓的示意，不描摹图片。
 
 const RED: Rgb = [0.71, 0.24, 0.2], COPPER: Rgb = [0.4, 0.62, 0.53], GRASS: Rgb = [0.5, 0.63, 0.4], PALE: Rgb = [0.88, 0.89, 0.87], ASPHALT: Rgb = [0.42, 0.44, 0.45], LANTERN: Rgb = [0.93, 0.93, 0.84], CLOCK: Rgb = [0.95, 0.94, 0.88]
 
 /** 一块外框：坐标已经转到它自己的朝向，中心是原点。w、d 是外接矩形的宽和深 */
-interface Plot { readonly outline: Outline; readonly w: number; readonly d: number; readonly topM: number }
+export interface Plot { readonly outline: Outline; readonly w: number; readonly d: number; readonly topM: number }
 type Shape = (pen: Pen, plots: readonly Plot[], on: (index: number, draw: (plot: Plot) => void) => void) => void
 
-const plotOf = ({ outline, at, turnDeg, wideM, deepM, topM }: SightPart): Plot => {
+export const plotOf = ({ outline, at, turnDeg, wideM, deepM, topM }: SightPart): Plot => {
   const own = spotOf(at), c = Math.cos(radOf(turnDeg)), s = Math.sin(radOf(turnDeg))
   return { w: wideM, d: deepM, topM: topM.value, outline: pathPoints([...outline]).map(({ x, z }) => { const dx = x - own.x, dz = z - own.z; return [dx * c + dz * s, dz * c - dx * s] as const }) }
 }
@@ -93,35 +98,19 @@ const SHAPES: Readonly<Record<string, Shape>> = {
     on(0, ({ outline, topM }) => { pen.prism(outline, 0, topM - 8, STONE); pen.prism(scaled(outline, 0.86), topM - 8, topM, GLASS, STONE) })
     on(1, ({ outline, topM }) => { pen.prism(outline, 0, topM * 0.88, GLASS); pen.prism(scaled(outline, 0.8), topM * 0.88, topM * 0.95, STEEL); pen.prism(scaled(outline, 0.5), topM * 0.95, topM, WHITE) })
   },
-  'global-harbor'(pen, _, on) {
-    // 外框紧贴着高架和轨道，收进来一圈再画
-    on(0, ({ outline, topM }) => {
-      pen.prism(scaled(outline, 0.8, 0.93), 0, topM - 6, WARM, STONE)
-      for (const [x, z] of [[36, -200], [4, 10], [4, 220]] as const) pen.turn([[24, topM - 6], [24, topM + 2], [19, topM + 11], [10, topM + 17], [0.1, topM + 19]], z === 10 ? GLASS : COPPER, 24, x, z)
-    })
-  },
-  'hongkou-stadium'(pen, _, on) {
-    on(0, ({ w, d, topM }) => {
-      const a = w / 2 * 0.94, b = d / 2 * 0.94, wave = (x: number, z: number) => topM - 5 + 5 * Math.cos(2 * Math.atan2(z, x)), outer = oval(a, b, 40), inner = oval(a * 0.62, b * 0.6, 40)
-      pen.band(raised(scaled(outer, 0.96), 0), raised(scaled(outer, 0.98), 20), STONE, true, undefined, new Vector3(0, 10, 0))
-      pen.band(raised(scaled(outer, 0.98), 20), raised(oval(a * 0.52, b * 0.5, 40), 2), STEEL, true, 1)
-      pen.prism(oval(a * 0.52, b * 0.5, 40), 0, 2, GRASS)
-      pen.band(raised(outer, (x, z) => wave(x, z) - 9), raised(scaled(outer, 0.82), wave), WHITE, true, 1)
-      pen.band(raised(scaled(outer, 0.82), wave), raised(inner, (x, z) => wave(x, z) - 3), WHITE, true, 1)
-      outer.forEach(([x, z], i) => { if (i % 4 === 0) pen.strut([x * 0.97, 18, z * 0.97], [x * 0.84, wave(x, z) + 1, z * 0.84], 0.9, WHITE) })
-    })
-  },
+  'global-harbor'(pen, _, on) { on(0, (plot) => { drawHarbor(pen, plot) }) },
+  'hongkou-stadium'(pen, _, on) { on(0, (plot) => { drawBowl(pen, hongkou(plot)) }) },
   'circus-world'(pen, _, on) {
     on(0, ({ w, topM }) => {
       const r = w / 2 - 1
       pen.turn([[r, 0], [r, 5]], STONE, 32)
       pen.turn(steps(8).map((t) => { const a = t * Math.PI / 2; return [Math.max(0.1, r * Math.cos(a)), 5 + (topM - 5) * Math.sin(a)] as const }), GOLD, 32)
-      for (const turn of [0, 1, 2, 3, 4, 5, 6, 7]) for (const t of [0, 1, 2]) { const at = (k: number): Rgb => { const a = k / 3 * Math.PI / 2 * 0.96, c = turn * Math.PI / 4; return [(r + 0.5) * Math.cos(a) * Math.cos(c), 5.4 + (topM - 5) * Math.sin(a), (r + 0.5) * Math.cos(a) * Math.sin(c)] }; pen.bar(at(t), at(t + 1), 1, WHITE) }
+      for (const turn of [0, 1, 2, 3, 4, 5, 6, 7]) for (const t of [0, 1, 2]) { const at = (k: number): Rgb => { const a = k / 3 * Math.PI / 2 * 0.96, c = turn * Math.PI / 4; return [(r + 0.5) * Math.cos(a) * Math.cos(c), 5.4 + (topM - 5) * Math.sin(a), (r + 0.5) * Math.cos(a) * Math.sin(c)] }; pen.bar(at(t), at(t + 1), 1, WHITE, 1, false) }
     })
   },
   necc(pen, _, on) {
     on(0, ({ outline, topM }) => {
-      pen.prism(outline, 0, topM * 0.62, PALE, STEEL); pen.prism(scaled(outline, 0.9), topM * 0.62, topM * 0.84, STEEL, PALE)
+      pen.clad(sized(windows(), 9, 5.4), () => { pen.prism(outline, 0, topM * 0.62, PALE, STEEL) }); pen.prism(scaled(outline, 0.9), topM * 0.62, topM * 0.84, STEEL, PALE)
       pen.turn([[96, 0], [96, topM * 0.9], [80, topM], [0.1, topM]], WHITE, 40)
     })
   },
@@ -142,7 +131,7 @@ const SHAPES: Readonly<Record<string, Shape>> = {
   'oriental-sports'(pen, _, on) {
     on(0, ({ outline, topM }) => {
       shell(pen, outline, [[0.86, 0], [0.98, 12], [0.99, 20]], WHITE); shell(pen, outline, [[0.99, 20], [0.86, 29], [0.55, topM - 1], [0.1, topM]], PALE)
-      outline.slice(0, -1).forEach(([x, z]) => { const at = ([k, y]: readonly [number, number]): Rgb => [x * k, y, z * k]; pen.bar(at([0.99, 0.4]), at([1, 20]), 3, WHITE); pen.bar(at([1, 20]), at([0.6, topM - 1.6]), 3, WHITE) })
+      outline.slice(0, -1).forEach(([x, z]) => { const at = ([k, y]: readonly [number, number]): Rgb => [x * k, y, z * k]; pen.bar(at([0.99, 0.4]), at([1, 20]), 3, WHITE, 3, false); pen.bar(at([1, 20]), at([0.6, topM - 1.6]), 3, WHITE, 3, false) })
     })
     // 十三道拱肋一字排开
     on(1, ({ w, d, topM }) => { for (let i = 0; i < 13; i++) { const x = ((i + 0.5) / 13 - 0.5) * w; pen.within(x, 0, 0, () => pen.loft([[1, 0], [0.97, 9], [0.84, 17], [0.55, topM - 1], [0.2, topM]].map(([k = 0, y = 0]) => ({ y: y * (i % 2 ? 0.9 : 1), outline: rectangle(w / 13 - 0.2, d * k) })), i % 2 ? GLASS : WHITE)) } })
@@ -174,16 +163,14 @@ const SHAPES: Readonly<Record<string, Shape>> = {
   },
   'longhua-pagoda'(pen, _, on) {
     on(0, ({ topM }) => {
-      const eight = (r: number) => polygon(8, r, Math.PI / 8), storeys = 7, bodyM = topM * 0.795
-      pen.loft([{ y: 0, outline: eight(9.4) }, { y: 3.4, outline: eight(9.4) }], WARM)
-      let y = 0
-      for (let i = 0; i < storeys; i++) {
-        const highM = bodyM / storeys * (1.16 - i * 0.053), r = 6 - i * 0.42
-        pen.loft([{ y, outline: eight(r) }, { y: y + highM, outline: eight(r) }], i % 2 ? WARM : [0.78, 0.66, 0.5])
+      const eight = (r: number) => polygon(8, r, Math.PI / 8), y = topM * 0.795 * 1.001
+      pen.loft([{ y: 0, outline: eight(9.4) }, { y: 0.9, outline: eight(9.4) }], STONE)
+      pagodaStoreys(topM).forEach(({ y: from, highM, r, eaveM }, i) => {
+        const to = from + highM
+        pen.loft([{ y: from, outline: eight(r) }, { y: to, outline: eight(r) }], i % 2 ? WARM : [0.78, 0.66, 0.5])
         // 檐角往外挑、往上翘
-        pen.loft([{ y: y + highM - 0.9, outline: eight((i === 0 ? 9.9 : r + 2.4)) }, { y: y + highM - 0.5, outline: eight(r + (i === 0 ? 3.6 : 2.1)) }, { y: y + highM + 0.7, outline: eight(r * 0.95) }], SLATE)
-        y += highM
-      }
+        pen.loft([{ y: to - 0.9, outline: eight(eaveM) }, { y: to - 0.5, outline: eight(eaveM - 0.3) }, { y: to + 0.7, outline: eight(r * 0.95) }], SLATE)
+      })
       pen.loft([{ y, outline: eight(3.6) }, { y: y + 2.2, outline: eight(0.8) }], SLATE)
       pen.turn([[0.7, y + 2], [0.9, y + 4], [0.5, y + 6], [0.05, topM]], GOLD, 8)
     })
@@ -200,10 +187,6 @@ const SHAPES: Readonly<Record<string, Shape>> = {
     })
   },
 }
-/** 双塔的位置单独给，不在外框中心 */
-function drawTowers(pen: Pen, topM: number): void {
-  pen.box(0, 0, 34, 34, 0, topM * 0.74, WARM); pen.box(0, 0, 27, 27, topM * 0.74, topM * 0.85, STONE); pyramid(pen, 27, 27, topM * 0.85, topM, COPPER)
-}
 /** 教堂站在西佘山顶上，y 是山顶的高度 */
 function drawBasilica(pen: Pen, y: number, topM: number): void {
   const box = (x: number, z: number, w: number, d: number, from: number, to: number, color: Rgb) => pen.box(x, z, w, d, y + from, y + to, color)
@@ -216,9 +199,30 @@ function drawBasilica(pen: Pen, y: number, topM: number): void {
 
 /** 离山顶中心这么近（占坡脚半径的几成）是平的，教堂才站得稳 */
 const FLAT_SHARE = 0.24
-export function hillHeightM({ topM, radiusM }: Hill, awayM: number): number {
+export const hillTopM = ({ topM, riseM }: Hill): number => riseM ?? topM.value
+export function hillHeightM(hill: Hill, awayM: number): number {
+  const { radiusM } = hill
   const t = Math.max(0, Math.min(1, (awayM / radiusM.value - FLAT_SHARE) / (1 - FLAT_SHARE)))
-  return topM.value * (1 - t * t * (3 - 2 * t))
+  return hillTopM(hill) * (1 - t * t * (3 - 2 * t))
+}
+/** 山沟最多比山脊低几成。沟的位置没有资料，是推定，只为不像一个光滑的馒头 */
+const GULLY_SHARE = 0.42
+const WOODS: readonly Rgb[] = [[0.31, 0.39, 0.26], [0.32, 0.4, 0.265], [0.3, 0.38, 0.255]]
+/** 别的城的山高得多、又贴着线路，光滑的圆丘看着假：加山脊和山沟，树色深浅不一 */
+function drawWoodedHill(pen: Pen, hill: Hill): void {
+  const { x, z } = spotOf(hill.at), count = 36, radiusM = hill.radiusM.value, seed = seedOf(hill.id) * 40
+  const shares = [1, 0.9, 0.79, 0.68, 0.57, 0.46, 0.35, FLAT_SHARE, 0.001]
+  const rows = shares.map((share) => Array.from({ length: count }, (_, k) => {
+    const a = k / count * 2 * Math.PI, u = Math.max(0, (share - FLAT_SHARE) / (1 - FLAT_SHARE)), r = radiusM * share
+    const gully = 0.5 + 0.3 * Math.sin(a * 5 + seed + u * 1.6) + 0.2 * Math.sin(a * 11 - seed * 2 + u * 3)
+    return new Vector3(r * Math.cos(a), hillHeightM(hill, r) * (1 - GULLY_SHARE * gully * Math.min(1, 4 * u * (1 - u) + u)), r * Math.sin(a))
+  }))
+  pen.within(x, z, 0, () => {
+    rows.slice(1).forEach((row, i) => { row.forEach((inner, k) => {
+      const n = (k + 1) % count, outer = rows[i] ?? row
+      pen.band([outer[k], outer[n]].flatMap((v) => v ?? []), [inner, row[n]].flatMap((v) => v ?? []), WOODS[(k * 7 + i * 5 + (k * i) % 3) % WOODS.length] ?? BRICK, false, 1)
+    }) })
+  })
 }
 function drawHill(pen: Pen, hill: Hill): void {
   const { x, z } = spotOf(hill.at), count = 28, radiusM = hill.radiusM.value
@@ -239,11 +243,16 @@ function drawTrack(pen: Pen): void {
   pen.band(edge(-1), edge(1), ASPHALT, false, 1)
 }
 
+/** 每处一个数，亮灯的样子各不相同 */
+const seedOf = (id: string): number => [...id].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 997, 7) / 997
 /** 画一处，返回名字该标在哪里 */
-export function drawSight(pen: Pen, { id, name, parts, towers }: Sight): LandmarkPlace {
+export function drawSight(pen: Pen, { id, name, parts, towers, baseRiseM }: Sight): LandmarkPlace {
   const plots = parts.map(plotOf), [first] = parts
+  const { colors, sights } = sightShapes()
+  pen.seed = seedOf(id)
   if (!first) throw new Error(`${id} 没有外框`)
-  const place = spotOf(first.at), base = SIGHT_DATA.hills.reduce((top, hill) => { const at = spotOf(hill.at); return Math.max(top, hillHeightM(hill, Math.hypot(place.x - at.x, place.z - at.z))) }, 0)
+  const place = spotOf(first.at), base = baseRiseM ?? SIGHT_DATA.hills.reduce((top, hill) => { const at = spotOf(hill.at); return Math.max(top, hillHeightM(hill, Math.hypot(place.x - at.x, place.z - at.z))) }, 0)
+  pen.baseM = baseRiseM ?? 0
   const on = (index: number, draw: (plot: Plot) => void) => {
     const part = parts[index], plot = plots[index]
     if (!part || !plot) throw new Error(`${id} 没有第 ${index} 块外框`)
@@ -251,15 +260,19 @@ export function drawSight(pen: Pen, { id, name, parts, towers }: Sight): Landmar
     pen.within(x, z, radOf(part.turnDeg), () => draw(plot))
   }
   if (id === 'sheshan-basilica') on(0, ({ topM }) => drawBasilica(pen, base, topM))
+  else if (sights[id]) sights[id].parts.forEach((items, index) => { on(index, ({ outline }) => { pen.twice(() => { layItems({ pen }, items, colors, outline) }, () => { layItems({ pen }, items, colors, outline, true) }) }) })
   else SHAPES[id]?.(pen, plots, on)
-  for (const at of towers?.at ?? []) { const { x, z } = spotOf(at); pen.within(x, z, radOf(first.turnDeg), () => drawTowers(pen, towers?.topM.value ?? 0)) }
+  for (const at of towers?.at ?? []) { const { x, z } = spotOf(at); pen.within(x, z, radOf(first.turnDeg), () => drawHarborTower(pen, towers?.topM.value ?? 0)) }
+  pen.baseM = 0
   const highest = [...parts.map((part) => part.topM), ...(towers ? [towers.topM] : [])].reduce((a, b) => (b.value > a.value ? b : a))
   return { id, name, ...place, topM: base + highest.value, isHeightKnown: highest.level === 'public' }
 }
 /** 山、赛道和全部地标 */
 export function drawSights(pen: Pen): LandmarkPlace[] {
-  for (const hill of SIGHT_DATA.hills) drawHill(pen, hill)
+  pen.isCasting = false
+  for (const hill of SIGHT_DATA.hills) (hill.riseM === undefined ? drawHill : drawWoodedHill)(pen, hill)
   drawTrack(pen)
-  const natural = [...SIGHT_DATA.hills.map(({ id, name, at, topM }) => ({ id, name, ...spotOf(at), topM: topM.value, isHeightKnown: true })), ...SIGHT_DATA.lakes.map(({ id, name, at }) => ({ id, name, ...spotOf(at), topM: 0, isHeightKnown: false }))]
+  pen.isCasting = true
+  const natural = [...SIGHT_DATA.hills.map((hill) => ({ id: hill.id, name: hill.name, ...spotOf(hill.at), topM: hillTopM(hill), isHeightKnown: true })), ...SIGHT_DATA.lakes.map(({ id, name, at }) => ({ id, name, ...spotOf(at), topM: 0, isHeightKnown: false }))]
   return [...SIGHT_DATA.sights.map((sight) => drawSight(pen, sight)), ...natural]
 }

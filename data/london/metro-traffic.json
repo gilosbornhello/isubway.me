@@ -1,0 +1,173 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "工作日平均间隔，秒，由“一小时几列车”换算。一条线分成几行的，每行只数自己那种走法的车，共用的一段要相加；写了 merged 的除外。null 是没查到。",
+  "sources": {
+    "wiki-dlr": {
+      "title": "Docklands Light Railway",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388692804",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "码头区轻轨：里程、供电、信号、最高速度、一小时几列车。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "culg-bak": {
+      "title": "Clive's Underground Line Guides：Bakerloo line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/bakerloo.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "贝克卢线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-cen": {
+      "title": "Clive's Underground Line Guides：Central line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/central.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "中央线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-cir": {
+      "title": "Clive's Underground Line Guides：Circle line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/circle.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "环线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-dis": {
+      "title": "Clive's Underground Line Guides：District line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/district.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "区域线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-hac": {
+      "title": "Clive's Underground Line Guides：Hammersmith & City line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/hammersmith.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "哈默史密斯及城市线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-jub": {
+      "title": "Clive's Underground Line Guides：Jubilee line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/jubilee.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "银禧线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-met": {
+      "title": "Clive's Underground Line Guides：Metropolitan line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/metropolitan.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "大都会线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-nor": {
+      "title": "Clive's Underground Line Guides：Northern line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/northern.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "北线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-pic": {
+      "title": "Clive's Underground Line Guides：Piccadilly line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/piccadilly.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "皮卡迪利线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-vic": {
+      "title": "Clive's Underground Line Guides：Victoria line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/victoria.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "维多利亚线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "culg-wac": {
+      "title": "Clive's Underground Line Guides：Waterloo & City line",
+      "publisher": "Clive D. W. Feather",
+      "url": "https://www.davros.org/rail/culg/waterloo.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "滑铁卢及城市线：站序、站台和轨道的左右关系、里程桩、一小时几列车",
+      "licence": "作者保留版权，没有开放许可。只取单条事实，不收原表原文",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "unknown": {
+    "cew": "每小时 3 列，间隔 20 分钟。二手资料超过 15 分钟的不收",
+    "dio": "平日只有清早 6 趟、晚上 2 趟，周末每小时 3 列，超过 15 分钟的不收",
+    "mec": "每小时 2 列，间隔 30 分钟，超过 15 分钟的不收"
+  },
+  "lines": {
+    "bak": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-bak", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["harrow-and-wealdstone", "stonebridge-park"], "am": 600, "flat": 900, "pm": 600, "other": null}, {"between": ["stonebridge-park", "queens-park"], "am": 400, "flat": 450, "pm": 400, "other": null}, {"between": ["queens-park", "elephant-and-castle"], "am": 180, "flat": 225, "pm": 180, "other": null}], "note": "高峰照线路指南，平峰照线路条目 2021 年的数。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "cen": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-cen", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["west-ruislip", "northolt"], "am": 300, "flat": 400, "pm": 300, "other": null}, {"between": ["northolt", "loughton"], "am": 240, "flat": 300, "pm": 240, "other": null}, {"between": ["loughton", "epping"], "am": 514, "flat": 400, "pm": 514, "other": null}], "note": "高峰有 5 列只开到迪布顿，劳顿到迪布顿实际多一些。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "ceh": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-cen", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["ealing-broadway", "white-city"], "am": 300, "flat": 400, "pm": 300, "other": null}, {"between": ["white-city", "newbury-park"], "am": 240, "flat": 300, "pm": 240, "other": null}, {"between": ["newbury-park", "hainault"], "am": 300, "flat": 400, "pm": 300, "other": null}], "note": "去伊灵和去西赖斯利普的分开数，共用一段要相加。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "cir": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-cir", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["hammersmith-h-and-c-and-circle-lines", "edgware-road"], "am": 600, "flat": 600, "pm": 600, "other": 600}, {"between": ["edgware-road", "edgware-road"], "am": 600, "flat": 600, "pm": 600, "other": 600}], "note": "全天每小时 6 列。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "hac": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-hac", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["hammersmith-h-and-c-and-circle-lines", "plaistow"], "am": 600, "flat": 600, "pm": 600, "other": 600}, {"between": ["plaistow", "barking"], "am": 600, "flat": null, "pm": 600, "other": null}], "note": "全天每小时 6 列；平峰一半只到普拉斯托，再往前是 20 分钟，不收。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "die": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-dis", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["ealing-broadway", "upminster"], "am": 600, "flat": 600, "pm": 600, "other": null}], "note": "只数伊灵的车。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "dir": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-dis", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["richmond", "upminster"], "am": 514, "flat": 600, "pm": 514, "other": null}], "note": "只数里士满的车。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "diw": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-dis", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["wimbledon", "tower-hill"], "am": 400, "flat": 600, "pm": 400, "other": null}, {"between": ["tower-hill", "barking"], "am": 600, "flat": null, "pm": 600, "other": null}], "note": "高峰过塔丘的 6 列里有 2 列开到上敏斯特；平峰过塔丘 20 分钟一趟，不收。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "dix": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-dis", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["wimbledon", "edgware-road"], "am": 600, "flat": 600, "pm": 600, "other": null}], "note": "只数去艾奇韦尔路的车。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "jub": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-jub", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["stanmore", "wembley-park"], "am": 150, "flat": 225, "pm": 150, "other": null}, {"between": ["wembley-park", "willesden-green"], "am": 129, "flat": 180, "pm": 129, "other": null}, {"between": ["willesden-green", "north-greenwich"], "am": 120, "flat": 150, "pm": 120, "other": null}, {"between": ["north-greenwich", "stratford"], "am": 150, "flat": 150, "pm": 150, "other": null}], "note": "高峰另有 4 列从西汉普斯特德折返，威尔士登绿地到西汉普斯特德实际少 4 列。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "mea": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-met", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["amersham", "aldgate"], "am": 900, "flat": null, "pm": 900, "other": null}], "note": "平峰每小时 2 列，不收。高峰含快车。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "meu": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-met", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["uxbridge", "baker-street"], "am": 360, "flat": 450, "pm": 360, "other": null}, {"between": ["baker-street", "aldgate"], "am": 600, "flat": 450, "pm": 514, "other": null}], "note": "高峰含半快车。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "mew": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-met", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["watford", "baker-street"], "am": 450, "flat": 900, "pm": 450, "other": null}], "note": "高峰含半快车，有的开到阿尔德门。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "nob": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-nor", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["edgware", "morden"], "am": 300, "flat": 360, "pm": 300, "other": null}], "note": "只数艾奇韦尔经银行的车。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "nhb": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-nor", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["high-barnet", "morden"], "am": 300, "flat": 360, "pm": 300, "other": null}], "note": "只数高巴尼特经银行的车，高峰有 3 列其实开往磨坊山东。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "noc": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-nor", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["edgware", "kennington"], "am": 300, "flat": 360, "pm": 300, "other": null}, {"between": ["kennington", "battersea-power-station"], "am": 600, "flat": 720, "pm": 600, "other": null}], "note": "巴特锡一段高峰共 12 列、平峰共 10 列，两种走法各算一半。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "nhc": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-nor", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["high-barnet", "kennington"], "am": 300, "flat": 360, "pm": 300, "other": null}, {"between": ["kennington", "battersea-power-station"], "am": 600, "flat": 720, "pm": 600, "other": null}], "note": "巴特锡一段高峰共 12 列、平峰共 10 列，两种走法各算一半。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "nom": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-nor", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["mill-hill-east", "finchley-central"], "am": 720, "flat": 900, "pm": 720, "other": null}], "note": "平峰是来回的短途车。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "piu": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-pic", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["uxbridge", "rayners-lane"], "am": 450, "flat": null, "pm": 450, "other": null}, {"between": ["rayners-lane", "acton-town"], "am": 300, "flat": 600, "pm": 300, "other": null}, {"between": ["acton-town", "arnos-grove"], "am": 300, "flat": 400, "pm": 300, "other": null}, {"between": ["arnos-grove", "cockfosters"], "am": 400, "flat": 600, "pm": 400, "other": null}], "note": "阿克顿镇以东高峰共 24 列、平峰共 21 列，减去希思罗的 12 列。平峰到阿克斯桥 20 分钟一趟，不收。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "pih": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-pic", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["heathrow-terminal-5", "heathrow-terminals-2-and-3"], "am": 600, "flat": 600, "pm": 600, "other": null}, {"between": ["heathrow-terminals-2-and-3", "cockfosters"], "am": 300, "flat": 300, "pm": 300, "other": null}], "note": "含经 4 号航站楼的车；2、3 号航站楼以东每小时 12 列。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "vic": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-vic", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["walthamstow-central", "brixton"], "am": 100, "flat": 138, "pm": 100, "other": 120}], "note": "晚上 30 列，深夜 26 列。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "wac": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "culg-wac", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["waterloo", "bank"], "am": 195, "flat": 300, "pm": 195, "other": 360}], "note": "周末不开；21 点半前是 12 列，之后 10 列。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "dlb": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "wiki-dlr", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["bank", "lewisham"], "am": 240, "flat": 300, "pm": 240, "other": null}], "note": "高峰比平峰多四分之一。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "dlw": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "wiki-dlr", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["bank", "woolwich-arsenal"], "am": 480, "flat": 600, "pm": 480, "other": null}], "note": "高峰比平峰多四分之一。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "dlt": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "wiki-dlr", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["tower-gateway", "canning-town"], "am": 480, "flat": 600, "pm": 480, "other": null}, {"between": ["canning-town", "beckton"], "am": 240, "flat": 300, "pm": 240, "other": null}], "note": "景宁镇到贝克顿另有每小时 6 列的加开车，已算在内。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "dls": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "wiki-dlr", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["stratford", "canary-wharf-dlr"], "am": 240, "flat": 300, "pm": 240, "other": null}, {"between": ["canary-wharf-dlr", "lewisham"], "am": 480, "flat": null, "pm": null, "other": null}], "note": "只有早高峰一半的车开到路易斯罕。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"},
+    "dli": {"hours": [7, 9.5, 16, 19], "level": "secondary", "kind": "average", "source": "wiki-dlr", "date": "2026-12-25 看到的条目，时刻表生效日期未知", "zones": [{"between": ["stratford-international", "woolwich-arsenal"], "am": 480, "flat": 600, "pm": 480, "other": null}], "note": "高峰比平峰多四分之一。原文写一小时几列，换成平均间隔；高峰的钟点没有写，按 7 点到 9 点半、16 点到 19 点。早晚和深夜没有查到"}
+  }
+}

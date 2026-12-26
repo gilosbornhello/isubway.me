@@ -1,0 +1,4831 @@
+{
+  "schema": "itrain.city-pack/1",
+  "id": "chicago",
+  "version": "0.1.0",
+  "status": "draft",
+  "name": {
+    "zh": "芝加哥",
+    "en": "Chicago",
+    "local": "Chicago",
+    "lang": "en"
+  },
+  "timeZone": "America/Chicago",
+  "origin": {
+    "lat": 41.88,
+    "lon": -87.63,
+    "metresPerDegree": {
+      "lat": 111071.0,
+      "lon": 83006.2
+    }
+  },
+  "roadSide": {
+    "value": "right",
+    "level": "inferred",
+    "source": "design",
+    "note": "美国道路靠右行车，是常识，没有另找条文"
+  },
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-red": {
+      "title": "Red Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391804726",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "红线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-blue": {
+      "title": "Blue Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391223021",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "蓝线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-brown": {
+      "title": "Brown Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390227937",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "棕线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-green": {
+      "title": "Green Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390228011",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "绿线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-orange": {
+      "title": "Orange Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390227332",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "橙线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-pink": {
+      "title": "Pink Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391219258",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "粉线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-purple": {
+      "title": "Purple Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390227535",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "紫线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-yellow": {
+      "title": "Yellow Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390227781",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "黄线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-loop": {
+      "title": "The Loop (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388291201",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "高架环：四条边、西北角和东南角的道岔，各站次序。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-net": {
+      "title": "Chicago \"L\"",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1393287649",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "最高速度、供电、司机、停用的站。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "stations": {
+      "title": "Category:CTA stations",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Category:Chicago_%22L%22_stations",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里写的站台形式和启用日期。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-tags": {
+      "title": "OpenStreetMap 轨道和线路关系的标签",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "线路关系里写的线号、站名、颜色",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "extract": {
+    "title": "OpenStreetMap 全球周包 planet-261221，按字节范围只取芝加哥高架和地铁",
+    "url": "https://planet.openstreetmap.org/pbf/planet-261221.osm.pbf",
+    "file": "chicago-261221.osm.pbf",
+    "bytes": 115373,
+    "sha256": "d4af5464365a4aa3526c5c0c541108cb7a8ede0162b00a7f48128eb4bbab064b",
+    "dataUntil": "2026-12-21T01:00:04Z",
+    "accessed": "2026-12-25",
+    "licence": "ODbL 1.0，© OpenStreetMap contributors",
+    "level": "public",
+    "relations": [
+      2584584,
+      124354,
+      2672369,
+      122020,
+      120717,
+      2562970,
+      2613597,
+      2613595,
+      2613598,
+      2613596,
+      443974,
+      2578311,
+      2656069,
+      443970,
+      12594572,
+      12594573,
+      92653,
+      2400823
+    ],
+    "stops": [
+      {
+        "kind": "list",
+        "relation": 2672369,
+        "node": 9115218467,
+        "name": "UIC-Halsted",
+        "at": {
+          "after": "Clinton"
+        },
+        "sources": [
+          "osm-tags",
+          "stations"
+        ],
+        "note": "往森林公园的关系漏列，停靠点画在它自己的轨道上，对向的关系 122020 列全了。推定"
+      }
+    ]
+  },
+  "curve": {
+    "cantMm": {
+      "value": 150,
+      "level": "inferred",
+      "source": "lta-cdc",
+      "note": "芝加哥的线路规范没有查到公开的数，借新加坡的"
+    },
+    "deficiencyMm": {
+      "value": 110,
+      "level": "inferred",
+      "source": "lta-cdc",
+      "note": "芝加哥的线路规范没有查到公开的数，借新加坡的"
+    },
+    "factor": {
+      "value": 11.82,
+      "level": "public",
+      "source": "lta-cdc",
+      "hand": "first",
+      "note": "1435 mm 轨距的算法"
+    },
+    "note": "超高和系数借新加坡陆路交通管理局 2010 年的设计标准，取绝对上限。芝加哥各线实际设了多少没有查到。",
+    "sources": {
+      "lta-cdc": {
+        "title": "Civil Design Criteria for Road and Rail Transit Systems E/GD/09/106/A1",
+        "publisher": "Land Transport Authority（新加坡）",
+        "url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/civil_standards/pdf/DC_EGD09106A1_Overall.pdf",
+        "date": "2010-02",
+        "accessed": "2026-12-25",
+        "scope": "新加坡的线路设计标准，借来推芝加哥的弯道",
+        "licence": "政府网页，没有开放许可，只引用单条事实",
+        "level": "public",
+        "reuse": "facts"
+      }
+    }
+  },
+  "corrections": [
+    {
+      "element": "node/2025084475",
+      "tag": "name",
+      "from": "Cermak-Chinatown",
+      "value": "Cermak–Chinatown",
+      "source": "wiki-red",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/2025042654",
+      "tag": "name",
+      "from": "Sox-35th",
+      "value": "Sox–35th",
+      "source": "wiki-red",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/2584584",
+      "tag": "ref",
+      "from": "Red",
+      "value": "R",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "node/2025042663",
+      "tag": "name",
+      "from": "Sox-35th",
+      "value": "Sox–35th",
+      "source": "wiki-red",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/2025084479",
+      "tag": "name",
+      "from": "Cermak-Chinatown",
+      "value": "Cermak–Chinatown",
+      "source": "wiki-red",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/124354",
+      "tag": "ref",
+      "from": "Red",
+      "value": "R",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "node/6369695877",
+      "tag": "name",
+      "from": "Harlem",
+      "value": "Harlem (O'Hare)",
+      "source": "wiki-blue",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/34877711",
+      "tag": "name",
+      "from": "Western",
+      "value": "Western (O'Hare)",
+      "source": "wiki-blue",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/9115218467",
+      "tag": "name",
+      "from": "UIC-Halsted",
+      "value": "UIC–Halsted",
+      "source": "wiki-blue",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/258026066",
+      "tag": "name",
+      "from": "Western",
+      "value": "Western (Forest Park)",
+      "source": "wiki-blue",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/2074858660",
+      "tag": "name",
+      "from": "Kedzie-Homan",
+      "value": "Kedzie–Homan",
+      "source": "wiki-blue",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/2052014720",
+      "tag": "name",
+      "from": "Harlem",
+      "value": "Harlem (Forest Park)",
+      "source": "wiki-blue",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/2672369",
+      "tag": "ref",
+      "from": "Blue",
+      "value": "B",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "node/258026027",
+      "tag": "name",
+      "from": "Harlem",
+      "value": "Harlem (Forest Park)",
+      "source": "wiki-blue",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/1280853432",
+      "tag": "name",
+      "from": "Kedzie-Homan",
+      "value": "Kedzie–Homan",
+      "source": "wiki-blue",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/1280853416",
+      "tag": "name",
+      "from": "Western",
+      "value": "Western (Forest Park)",
+      "source": "wiki-blue",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/7679346701",
+      "tag": "name",
+      "from": "UIC-Halsted",
+      "value": "UIC–Halsted",
+      "source": "wiki-blue",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/2090182927",
+      "tag": "name",
+      "from": "Western",
+      "value": "Western (O'Hare)",
+      "source": "wiki-blue",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/2088630564",
+      "tag": "name",
+      "from": "Harlem",
+      "value": "Harlem (O'Hare)",
+      "source": "wiki-blue",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/122020",
+      "tag": "ref",
+      "from": "Blue",
+      "value": "B",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/120717",
+      "tag": "ref",
+      "from": "Brown",
+      "value": "Br",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "node/736686433",
+      "tag": "name",
+      "from": "Harold Washington Library-State/Van Buren",
+      "value": "Harold Washington Library",
+      "source": "wiki-brown",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/2562970",
+      "tag": "ref",
+      "from": "Brown",
+      "value": "Br",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "node/497437065",
+      "tag": "name",
+      "from": "Conservatory-Central Park Drive",
+      "value": "Conservatory–Central Park Drive",
+      "source": "wiki-green",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/3341016001",
+      "tag": "name",
+      "from": "Cermak-McCormick Place",
+      "value": "Cermak–McCormick Place",
+      "source": "wiki-green",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/2040304136",
+      "tag": "name",
+      "from": "35th-Bronzeville-IIT",
+      "value": "35th–Bronzeville–IIT",
+      "source": "wiki-green",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/2613597",
+      "tag": "ref",
+      "from": "Green",
+      "value": "G",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "node/1283483703",
+      "tag": "name",
+      "from": "35th-Bronzeville-IIT",
+      "value": "35th–Bronzeville–IIT",
+      "source": "wiki-green",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/3341015999",
+      "tag": "name",
+      "from": "Cermak-McCormick Place",
+      "value": "Cermak–McCormick Place",
+      "source": "wiki-green",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/1925444985",
+      "tag": "name",
+      "from": "Conservatory-Central Park Drive",
+      "value": "Conservatory–Central Park Drive",
+      "source": "wiki-green",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/2613595",
+      "tag": "ref",
+      "from": "Green",
+      "value": "G",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/2613598",
+      "tag": "ref",
+      "from": "Green",
+      "value": "GC",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/2613596",
+      "tag": "from",
+      "from": "Ashland/63rd",
+      "value": "Cottage Grove",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "relation/2613596",
+      "tag": "ref",
+      "from": "Green",
+      "value": "GC",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "node/736686706",
+      "tag": "name",
+      "from": "Harold Washington Library-State/Van Buren",
+      "value": "Harold Washington Library",
+      "source": "wiki-orange",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/443974",
+      "tag": "to",
+      "from": "Harold Wsahington Library-State/Van Buren",
+      "value": "Harold Washington Library",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "relation/443974",
+      "tag": "ref",
+      "from": "Orange",
+      "value": "O",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/2578311",
+      "tag": "from",
+      "from": "Harold Washington Library-State/Van Buren",
+      "value": "Harold Washington Library",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "relation/2578311",
+      "tag": "ref",
+      "from": "Orange",
+      "value": "O",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/2656069",
+      "tag": "ref",
+      "from": "Pink",
+      "value": "Pk",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/443970",
+      "tag": "ref",
+      "from": "Pink",
+      "value": "Pk",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/12594572",
+      "tag": "ref",
+      "from": "Purple",
+      "value": "P",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "relation/12594573",
+      "tag": "ref",
+      "from": "Purple",
+      "value": "P",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "node/2052893600",
+      "tag": "name",
+      "from": "Dempster-Skokie",
+      "value": "Dempster–Skokie",
+      "source": "wiki-yellow",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/734816046",
+      "tag": "name",
+      "from": "Oakton-Skokie",
+      "value": "Oakton–Skokie",
+      "source": "wiki-yellow",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/92653",
+      "tag": "from",
+      "from": "Dempster-Skokie",
+      "value": "Dempster–Skokie",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "relation/92653",
+      "tag": "ref",
+      "from": "Yellow",
+      "value": "Y",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    },
+    {
+      "element": "node/734816084",
+      "tag": "name",
+      "from": "Oakton-Skokie",
+      "value": "Oakton–Skokie",
+      "source": "wiki-yellow",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "node/734816101",
+      "tag": "name",
+      "from": "Dempster-Skokie",
+      "value": "Dempster–Skokie",
+      "source": "wiki-yellow",
+      "note": "写法和站表不同，按站表"
+    },
+    {
+      "element": "relation/2400823",
+      "tag": "to",
+      "from": "Dempster-Skokie",
+      "value": "Dempster–Skokie",
+      "source": "osm-tags",
+      "note": "起讫标签没有写、写法不同或写反，按停靠点"
+    },
+    {
+      "element": "relation/2400823",
+      "tag": "ref",
+      "from": "Yellow",
+      "value": "Y",
+      "source": "osm-tags",
+      "note": "线号写法和本资料不同，或同一个线号下还有支线，这里分开写"
+    }
+  ],
+  "transfers": [
+    {
+      "name": "霍华德",
+      "opened": {
+        "red": "1908-05-16",
+        "purple": "1908-05-16",
+        "yellow": "1908-05-16"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1386216326"
+    },
+    {
+      "name": "贝尔蒙特（红线、棕线）",
+      "opened": {
+        "red": "1900-05-31",
+        "brown": "1900-05-31"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1378076622"
+    },
+    {
+      "name": "富勒顿",
+      "opened": {
+        "red": "1900-05-31",
+        "brown": "1900-05-31"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1380213600"
+    },
+    {
+      "name": "罗斯福",
+      "opened": {
+        "red": "1943-10-17",
+        "green": "1892-06-06",
+        "greenc": "1892-06-06",
+        "orange": "1892-06-06"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1381773155",
+      "note": "红线：地下站台；高架站台 1892-06-06 启用"
+    },
+    {
+      "name": "克拉克-湖街",
+      "opened": {
+        "blue": "1951-02-25",
+        "brown": "1895-09-22",
+        "green": "1895-09-22",
+        "greenc": "1895-09-22",
+        "orange": "1895-09-22",
+        "pink": "1895-09-22"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1387375419",
+      "note": "蓝线：地下站台和同一段地铁一起启用；高架站台 1895-09-22 启用"
+    },
+    {
+      "name": "华盛顿-沃巴什",
+      "opened": {
+        "brown": "2017-08-31",
+        "green": "2017-08-31",
+        "greenc": "2017-08-31",
+        "orange": "2017-08-31",
+        "pink": "2017-08-31"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370099923"
+    },
+    {
+      "name": "亚当斯-沃巴什",
+      "opened": {
+        "brown": "1896-11-08",
+        "green": "1896-11-08",
+        "greenc": "1896-11-08",
+        "orange": "1896-11-08",
+        "pink": "1896-11-08"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1385997548"
+    },
+    {
+      "name": "哈罗德·华盛顿图书馆",
+      "opened": {
+        "brown": "1897-10-03",
+        "orange": "1897-10-03",
+        "pink": "1897-10-03"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1388267742"
+    },
+    {
+      "name": "拉萨尔-范布伦",
+      "opened": {
+        "brown": "1897-10-03",
+        "orange": "1897-10-03",
+        "pink": "1897-10-03"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1371325941"
+    },
+    {
+      "name": "昆西",
+      "opened": {
+        "brown": "1897-10-03",
+        "orange": "1897-10-03",
+        "pink": "1897-10-03"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370087338"
+    },
+    {
+      "name": "华盛顿-韦尔斯",
+      "opened": {
+        "brown": "1995-07-17",
+        "orange": "1995-07-17",
+        "pink": "1995-07-17"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370099932"
+    },
+    {
+      "name": "哈勒姆-湖街",
+      "opened": {
+        "green": "1962-10-28",
+        "greenc": "1962-10-28"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1391225633"
+    },
+    {
+      "name": "橡树园（绿线）",
+      "opened": {
+        "green": "1901-01-25",
+        "greenc": "1901-01-25"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370964347"
+    },
+    {
+      "name": "里奇兰",
+      "opened": {
+        "green": "1901-01-25",
+        "greenc": "1901-01-25"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370980070"
+    },
+    {
+      "name": "奥斯汀（绿线）",
+      "opened": {
+        "green": "1899-04-15",
+        "greenc": "1899-04-15"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1371863180"
+    },
+    {
+      "name": "森特勒尔（绿线）",
+      "opened": {
+        "green": "1899-04-15",
+        "greenc": "1899-04-15"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369775061"
+    },
+    {
+      "name": "拉勒米",
+      "opened": {
+        "green": "1894-04-29",
+        "greenc": "1894-04-29"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369918911"
+    },
+    {
+      "name": "西塞罗（绿线）",
+      "opened": {
+        "green": "1894-03-03",
+        "greenc": "1894-03-03"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369775706"
+    },
+    {
+      "name": "普瓦斯基（绿线）",
+      "opened": {
+        "green": null,
+        "greenc": null
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370086978",
+      "note": "绿线阿什兰方向：车站条目只写到年或月；绿线科蒂奇格罗夫方向：车站条目只写到年或月"
+    },
+    {
+      "name": "温室-中央公园道",
+      "opened": {
+        "green": "2001-06-30",
+        "greenc": "2001-06-30"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1383918189"
+    },
+    {
+      "name": "凯齐（绿线）",
+      "opened": {
+        "green": null,
+        "greenc": null
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1383918138",
+      "note": "绿线阿什兰方向：车站条目只写到年或月；绿线科蒂奇格罗夫方向：车站条目只写到年或月"
+    },
+    {
+      "name": "加利福尼亚（绿线）",
+      "opened": {
+        "green": "1893-11-06",
+        "greenc": "1893-11-06"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1383918070"
+    },
+    {
+      "name": "戴门（绿线）",
+      "opened": {
+        "green": "2024-08-05",
+        "greenc": "2024-08-05"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1391035091",
+      "note": "绿线阿什兰方向：1893 年启用过，1948 年关闭，这是重建后的日期；绿线科蒂奇格罗夫方向：1893 年启用过，1948 年关闭，这是重建后的日期"
+    },
+    {
+      "name": "阿什兰（绿线、粉线）",
+      "opened": {
+        "green": "1893-11-06",
+        "greenc": "1893-11-06",
+        "pink": "1893-11-06"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370665797"
+    },
+    {
+      "name": "摩根",
+      "opened": {
+        "green": "2012-05-18",
+        "greenc": "2012-05-18",
+        "pink": "2012-05-18"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1384492303",
+      "note": "绿线阿什兰方向：1893 年启用过，1948 年关闭，这是重建后的日期；绿线科蒂奇格罗夫方向：1893 年启用过，1948 年关闭，这是重建后的日期；粉线：1893 年启用过，1948 年关闭，这是重建后的日期"
+    },
+    {
+      "name": "克林顿（绿线、粉线）",
+      "opened": {
+        "green": "1909-10-16",
+        "greenc": "1909-10-16",
+        "pink": "1909-10-16"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1383917997"
+    },
+    {
+      "name": "瑟马克-麦考密克会展中心",
+      "opened": {
+        "green": "2015-02-08",
+        "greenc": "2015-02-08"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1370890477",
+      "note": "绿线阿什兰方向：1892 年启用过，1977 年关闭，这是重建后的日期；绿线科蒂奇格罗夫方向：1892 年启用过，1977 年关闭，这是重建后的日期"
+    },
+    {
+      "name": "35 街-布朗兹维尔-伊利诺伊理工",
+      "opened": {
+        "green": "1892-06-06",
+        "greenc": "1892-06-06"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369752026"
+    },
+    {
+      "name": "印第安纳",
+      "opened": {
+        "green": "1892-08-15",
+        "greenc": "1892-08-15"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369915587"
+    },
+    {
+      "name": "43 街",
+      "opened": {
+        "green": "1892-08-15",
+        "greenc": "1892-08-15"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369196256"
+    },
+    {
+      "name": "47 街（绿线）",
+      "opened": {
+        "green": "1892-08-15",
+        "greenc": "1892-08-15"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369196346"
+    },
+    {
+      "name": "51 街",
+      "opened": {
+        "green": "1892-08-28",
+        "greenc": "1892-08-28"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1369196498"
+    },
+    {
+      "name": "加菲尔德（绿线）",
+      "opened": {
+        "green": "1892-10-12",
+        "greenc": "1892-10-12"
+      },
+      "source": "stations",
+      "page": "https://en.wikipedia.org/w/index.php?oldid=1388227843"
+    }
+  ],
+  "lines": {
+    "red": {
+      "name": {
+        "zh": "红线",
+        "en": "Red Line",
+        "local": "Red Line"
+      },
+      "ref": "R",
+      "names": [
+        {
+          "local": "Howard",
+          "zh": "霍华德",
+          "en": "Howard",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Jarvis",
+          "zh": "贾维斯",
+          "en": "Jarvis",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Morse",
+          "zh": "莫尔斯",
+          "en": "Morse",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Loyola",
+          "zh": "洛约拉",
+          "en": "Loyola",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Granville",
+          "zh": "格兰维尔",
+          "en": "Granville",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Thorndale",
+          "zh": "索恩代尔",
+          "en": "Thorndale",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Bryn Mawr",
+          "zh": "布林莫尔",
+          "en": "Bryn Mawr",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Berwyn",
+          "zh": "伯温",
+          "en": "Berwyn",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Argyle",
+          "zh": "阿盖尔",
+          "en": "Argyle",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Lawrence",
+          "zh": "劳伦斯",
+          "en": "Lawrence",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Wilson",
+          "zh": "威尔逊",
+          "en": "Wilson",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Sheridan",
+          "zh": "谢里登",
+          "en": "Sheridan",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Addison",
+          "zh": "艾迪生（红线）",
+          "en": "Addison (Red)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Belmont",
+          "zh": "贝尔蒙特（红线、棕线）",
+          "en": "Belmont (Red, Brown)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Fullerton",
+          "zh": "富勒顿",
+          "en": "Fullerton",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "North/Clybourn",
+          "zh": "北大道-克莱本",
+          "en": "North/Clybourn",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Clark/Division",
+          "zh": "克拉克-迪维申",
+          "en": "Clark/Division",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Chicago",
+          "zh": "芝加哥大道（红线）",
+          "en": "Chicago (Red)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Grand",
+          "zh": "格兰德（红线）",
+          "en": "Grand (Red)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Lake",
+          "zh": "湖街",
+          "en": "Lake",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Monroe",
+          "zh": "门罗（红线）",
+          "en": "Monroe (Red)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Jackson",
+          "zh": "杰克逊（红线）",
+          "en": "Jackson (Red)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Harrison",
+          "zh": "哈里森",
+          "en": "Harrison",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Roosevelt",
+          "zh": "罗斯福",
+          "en": "Roosevelt",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Cermak–Chinatown",
+          "zh": "瑟马克-唐人街",
+          "en": "Cermak–Chinatown",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Sox–35th",
+          "zh": "白袜队-35 街",
+          "en": "Sox–35th",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "47th",
+          "zh": "47 街（红线）",
+          "en": "47th (Red)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Garfield",
+          "zh": "加菲尔德（红线）",
+          "en": "Garfield (Red)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "63rd",
+          "zh": "63 街",
+          "en": "63rd",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "69th",
+          "zh": "69 街",
+          "en": "69th",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "79th",
+          "zh": "79 街",
+          "en": "79th",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "87th",
+          "zh": "87 街",
+          "en": "87th",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "95th/Dan Ryan",
+          "zh": "95 街-丹·瑞安",
+          "en": "95th/Dan Ryan",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "Wilson",
+            "Sheridan",
+            "Belmont",
+            "Fullerton"
+          ],
+          "value": "1900-05-31",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Addison"
+          ],
+          "value": "1900-06-06",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Howard",
+            "Jarvis",
+            "Morse",
+            "Loyola",
+            "Granville",
+            "Bryn Mawr"
+          ],
+          "value": "1908-05-16",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Argyle"
+          ],
+          "value": "1908-05-16",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "1885 年就有铁路车站"
+        },
+        {
+          "stations": [
+            "Thorndale"
+          ],
+          "value": "1915-02-14",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Lawrence"
+          ],
+          "value": "1923-02-27",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "North/Clybourn",
+            "Clark/Division",
+            "Chicago",
+            "Grand",
+            "Lake",
+            "Monroe",
+            "Jackson",
+            "Harrison"
+          ],
+          "value": "1943-10-17",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Roosevelt"
+          ],
+          "value": "1943-10-17",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "地下站台；高架站台 1892-06-06 启用"
+        },
+        {
+          "stations": [
+            "Cermak–Chinatown",
+            "Sox–35th",
+            "47th",
+            "Garfield",
+            "63rd",
+            "69th",
+            "79th",
+            "87th",
+            "95th/Dan Ryan"
+          ],
+          "value": "1969-09-28",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "剪彩是 1969-09-26，这是全面通车的日期"
+        },
+        {
+          "stations": [
+            "Berwyn"
+          ],
+          "value": null,
+          "level": "unknown",
+          "source": "stations",
+          "note": "车站条目只写到年或月"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "Howard",
+          "Jarvis",
+          "Morse",
+          "Loyola",
+          "Granville",
+          "Thorndale",
+          "Bryn Mawr",
+          "Berwyn",
+          "Argyle",
+          "Lawrence",
+          "Wilson",
+          "Sheridan",
+          "Addison",
+          "Belmont",
+          "Fullerton",
+          "North/Clybourn",
+          "Clark/Division",
+          "Chicago",
+          "Grand",
+          "Lake",
+          "Monroe",
+          "Jackson",
+          "Harrison",
+          "Roosevelt",
+          "Cermak–Chinatown",
+          "Sox–35th",
+          "47th",
+          "Garfield",
+          "63rd",
+          "69th",
+          "79th",
+          "87th",
+          "95th/Dan Ryan"
+        ],
+        "level": "public",
+        "source": "wiki-red",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-red",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": 35.1,
+        "level": "public",
+        "source": "wiki-red",
+        "hand": "second",
+        "note": "条目写 21.8 英里，换算"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 55 英里（88.5 km/h），全网一个数。限速按 5 取整，往下取到 85"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到"
+      },
+      "signalSystem": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-net",
+        "note": "条目只提到红灯前的自动停车装置，没有写制式"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "1997 年取消车长，一名司机"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目没有写自动驾驶，按司机开推"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "blue": {
+      "name": {
+        "zh": "蓝线",
+        "en": "Blue Line",
+        "local": "Blue Line"
+      },
+      "ref": "B",
+      "names": [
+        {
+          "local": "O'Hare",
+          "zh": "奥黑尔",
+          "en": "O'Hare",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Rosemont",
+          "zh": "罗斯蒙特",
+          "en": "Rosemont",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Cumberland",
+          "zh": "坎伯兰",
+          "en": "Cumberland",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Harlem (O'Hare)",
+          "zh": "哈勒姆（奥黑尔支线）",
+          "en": "Harlem (O'Hare)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Jefferson Park",
+          "zh": "杰斐逊公园",
+          "en": "Jefferson Park",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Montrose",
+          "zh": "蒙特罗斯（蓝线）",
+          "en": "Montrose (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Irving Park",
+          "zh": "欧文公园（蓝线）",
+          "en": "Irving Park (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Addison",
+          "zh": "艾迪生（蓝线）",
+          "en": "Addison (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Belmont",
+          "zh": "贝尔蒙特（蓝线）",
+          "en": "Belmont (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Logan Square",
+          "zh": "洛根广场",
+          "en": "Logan Square",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "California",
+          "zh": "加利福尼亚（蓝线）",
+          "en": "California (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Western (O'Hare)",
+          "zh": "韦斯顿（奥黑尔支线）",
+          "en": "Western (O'Hare)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Damen",
+          "zh": "戴门（蓝线）",
+          "en": "Damen (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Division",
+          "zh": "迪维申",
+          "en": "Division",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Chicago",
+          "zh": "芝加哥大道（蓝线）",
+          "en": "Chicago (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Grand",
+          "zh": "格兰德（蓝线）",
+          "en": "Grand (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Clark/Lake",
+          "zh": "克拉克-湖街",
+          "en": "Clark/Lake",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Washington",
+          "zh": "华盛顿",
+          "en": "Washington",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Monroe",
+          "zh": "门罗（蓝线）",
+          "en": "Monroe (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Jackson",
+          "zh": "杰克逊（蓝线）",
+          "en": "Jackson (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "LaSalle",
+          "zh": "拉萨尔",
+          "en": "LaSalle",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Clinton",
+          "zh": "克林顿（蓝线）",
+          "en": "Clinton (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "UIC–Halsted",
+          "zh": "伊利诺伊大学-霍尔斯特德",
+          "en": "UIC–Halsted",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Racine",
+          "zh": "拉辛",
+          "en": "Racine",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Illinois Medical District",
+          "zh": "伊利诺伊医疗区",
+          "en": "Illinois Medical District",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Western (Forest Park)",
+          "zh": "韦斯顿（森林公园支线）",
+          "en": "Western (Forest Park)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Kedzie–Homan",
+          "zh": "凯齐-霍曼",
+          "en": "Kedzie–Homan",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Pulaski",
+          "zh": "普瓦斯基（蓝线）",
+          "en": "Pulaski (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Cicero",
+          "zh": "西塞罗（蓝线）",
+          "en": "Cicero (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Austin",
+          "zh": "奥斯汀（蓝线）",
+          "en": "Austin (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Oak Park",
+          "zh": "橡树园（蓝线）",
+          "en": "Oak Park (Blue)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Harlem (Forest Park)",
+          "zh": "哈勒姆（森林公园支线）",
+          "en": "Harlem (Forest Park)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Forest Park",
+          "zh": "森林公园",
+          "en": "Forest Park",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "Damen"
+          ],
+          "value": "1895-05-06",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "California",
+            "Western (O'Hare)"
+          ],
+          "value": "1895-05-25",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Forest Park"
+          ],
+          "value": "1905-03-11",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Division",
+            "Chicago",
+            "Grand",
+            "Washington",
+            "Monroe",
+            "Jackson",
+            "LaSalle"
+          ],
+          "value": "1951-02-25",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Clark/Lake"
+          ],
+          "value": "1951-02-25",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "地下站台和同一段地铁一起启用；高架站台 1895-09-22 启用"
+        },
+        {
+          "stations": [
+            "Clinton",
+            "UIC–Halsted",
+            "Racine",
+            "Illinois Medical District",
+            "Western (Forest Park)",
+            "Kedzie–Homan",
+            "Pulaski",
+            "Cicero"
+          ],
+          "value": "1958-06-22",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Oak Park",
+            "Harlem (Forest Park)"
+          ],
+          "value": "1960-03-20",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Austin"
+          ],
+          "value": "1960-12-27",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Jefferson Park",
+            "Montrose",
+            "Irving Park",
+            "Addison",
+            "Belmont",
+            "Logan Square"
+          ],
+          "value": "1970-02-01",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Rosemont",
+            "Cumberland",
+            "Harlem (O'Hare)"
+          ],
+          "value": "1983-02-27",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "O'Hare"
+          ],
+          "value": "1984-09-03",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "O'Hare",
+          "Rosemont",
+          "Cumberland",
+          "Harlem (O'Hare)",
+          "Jefferson Park",
+          "Montrose",
+          "Irving Park",
+          "Addison",
+          "Belmont",
+          "Logan Square",
+          "California",
+          "Western (O'Hare)",
+          "Damen",
+          "Division",
+          "Chicago",
+          "Grand",
+          "Clark/Lake",
+          "Washington",
+          "Monroe",
+          "Jackson",
+          "LaSalle",
+          "Clinton",
+          "UIC–Halsted",
+          "Racine",
+          "Illinois Medical District",
+          "Western (Forest Park)",
+          "Kedzie–Homan",
+          "Pulaski",
+          "Cicero",
+          "Austin",
+          "Oak Park",
+          "Harlem (Forest Park)",
+          "Forest Park"
+        ],
+        "level": "public",
+        "source": "wiki-blue",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-blue",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-blue",
+        "note": "公开写 43.3 km，地图量得 44.6 km，差 3.0%，超过 3% 的界线，所以不采用。原因未知"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 55 英里（88.5 km/h），全网一个数。限速按 5 取整，往下取到 85"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到"
+      },
+      "signalSystem": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-net",
+        "note": "条目只提到红灯前的自动停车装置，没有写制式"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "1997 年取消车长，一名司机"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目没有写自动驾驶，按司机开推"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "brown": {
+      "name": {
+        "zh": "棕线",
+        "en": "Brown Line",
+        "local": "Brown Line"
+      },
+      "ref": "Br",
+      "names": [
+        {
+          "local": "Kimball",
+          "zh": "金博尔",
+          "en": "Kimball",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Kedzie",
+          "zh": "凯齐（棕线）",
+          "en": "Kedzie (Brown)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Francisco",
+          "zh": "弗朗西斯科",
+          "en": "Francisco",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Rockwell",
+          "zh": "罗克韦尔",
+          "en": "Rockwell",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Western",
+          "zh": "韦斯顿（棕线）",
+          "en": "Western (Brown)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Damen",
+          "zh": "戴门（棕线）",
+          "en": "Damen (Brown)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Montrose",
+          "zh": "蒙特罗斯（棕线）",
+          "en": "Montrose (Brown)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Irving Park",
+          "zh": "欧文公园（棕线）",
+          "en": "Irving Park (Brown)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Addison",
+          "zh": "艾迪生（棕线）",
+          "en": "Addison (Brown)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Paulina",
+          "zh": "波利娜",
+          "en": "Paulina",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Southport",
+          "zh": "南港",
+          "en": "Southport",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Belmont",
+          "zh": "贝尔蒙特（红线、棕线）",
+          "en": "Belmont (Red, Brown)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Wellington",
+          "zh": "惠灵顿",
+          "en": "Wellington",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Diversey",
+          "zh": "戴弗西",
+          "en": "Diversey",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Fullerton",
+          "zh": "富勒顿",
+          "en": "Fullerton",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Armitage",
+          "zh": "阿米蒂奇",
+          "en": "Armitage",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Sedgwick",
+          "zh": "塞奇威克",
+          "en": "Sedgwick",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Chicago",
+          "zh": "芝加哥大道（棕线）",
+          "en": "Chicago (Brown)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Merchandise Mart",
+          "zh": "商品市场",
+          "en": "Merchandise Mart",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Clark/Lake",
+          "zh": "克拉克-湖街",
+          "en": "Clark/Lake",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Washington/Wabash",
+          "zh": "华盛顿-沃巴什",
+          "en": "Washington/Wabash",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Adams/Wabash",
+          "zh": "亚当斯-沃巴什",
+          "en": "Adams/Wabash",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Harold Washington Library",
+          "zh": "哈罗德·华盛顿图书馆",
+          "en": "Harold Washington Library",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "LaSalle/Van Buren",
+          "zh": "拉萨尔-范布伦",
+          "en": "LaSalle/Van Buren",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Quincy",
+          "zh": "昆西",
+          "en": "Quincy",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Washington/Wells",
+          "zh": "华盛顿-韦尔斯",
+          "en": "Washington/Wells",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "Clark/Lake"
+          ],
+          "value": "1895-09-22",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Adams/Wabash"
+          ],
+          "value": "1896-11-08",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Harold Washington Library",
+            "LaSalle/Van Buren",
+            "Quincy"
+          ],
+          "value": "1897-10-03",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Belmont",
+            "Wellington",
+            "Fullerton",
+            "Sedgwick",
+            "Chicago"
+          ],
+          "value": "1900-05-31",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Diversey",
+            "Armitage"
+          ],
+          "value": "1900-06-09",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Damen"
+          ],
+          "value": "1907-05-08",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Western",
+            "Montrose",
+            "Irving Park",
+            "Addison",
+            "Paulina",
+            "Southport"
+          ],
+          "value": "1907-05-18",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Kimball",
+            "Kedzie",
+            "Francisco",
+            "Rockwell"
+          ],
+          "value": "1907-12-14",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Merchandise Mart"
+          ],
+          "value": "1930-12-05",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Washington/Wells"
+          ],
+          "value": "1995-07-17",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Washington/Wabash"
+          ],
+          "value": "2017-08-31",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "Kimball",
+          "Kedzie",
+          "Francisco",
+          "Rockwell",
+          "Western",
+          "Damen",
+          "Montrose",
+          "Irving Park",
+          "Addison",
+          "Paulina",
+          "Southport",
+          "Belmont",
+          "Wellington",
+          "Diversey",
+          "Fullerton",
+          "Armitage",
+          "Sedgwick",
+          "Chicago",
+          "Merchandise Mart",
+          "Clark/Lake",
+          "Washington/Wabash",
+          "Adams/Wabash",
+          "Harold Washington Library",
+          "LaSalle/Van Buren",
+          "Quincy",
+          "Washington/Wells"
+        ],
+        "level": "public",
+        "source": "wiki-brown",
+        "hand": "second",
+        "note": "环上各站照出城方向倒过来写。州街-湖街站 2026-01-05 起拆除重建，不停，没有收"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-brown",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-brown",
+        "note": "条目没有写里程"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 55 英里（88.5 km/h），全网一个数。限速按 5 取整，往下取到 85"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到"
+      },
+      "signalSystem": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-net",
+        "note": "条目只提到红灯前的自动停车装置，没有写制式"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "1997 年取消车长，一名司机"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目没有写自动驾驶，按司机开推"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      },
+      "oneWayStops": [
+        {
+          "toward": "Kimball",
+          "stations": [
+            "Quincy",
+            "LaSalle/Van Buren",
+            "Harold Washington Library",
+            "Adams/Wabash",
+            "Washington/Wabash",
+            "Clark/Lake"
+          ],
+          "level": "public",
+          "source": "wiki-brown",
+          "note": "条目写环上逆时针开，先停华盛顿-韦尔斯、再停昆西，最后停克拉克-湖街，然后开回金博尔。所以环上除了头一站，都只有出城的车停"
+        }
+      ],
+      "loopEnd": {
+        "turn": "anticlockwise",
+        "arrive": "Washington/Wells",
+        "depart": "Washington/Wells",
+        "stations": [
+          "Washington/Wells",
+          "Quincy",
+          "LaSalle/Van Buren",
+          "Harold Washington Library",
+          "Adams/Wabash",
+          "Washington/Wabash",
+          "Clark/Lake"
+        ],
+        "rejoin": {
+          "corner": "northwest",
+          "station": "Merchandise Mart",
+          "source": "wiki-loop"
+        },
+        "level": "public",
+        "source": "wiki-brown",
+        "endLevel": "inferred",
+        "note": "进城这一程在华盛顿-韦尔斯算终点，回程从同一处起步，是照地图两条线路关系分界的地方推定的，没有查到运营方的说法。实际车不掉头，一直往前开"
+      }
+    },
+    "green": {
+      "name": {
+        "zh": "绿线阿什兰方向",
+        "en": "Green Line (Ashland/63rd)",
+        "local": "Green Line"
+      },
+      "ref": "G",
+      "names": [
+        {
+          "local": "Harlem/Lake",
+          "zh": "哈勒姆-湖街",
+          "en": "Harlem/Lake",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Oak Park",
+          "zh": "橡树园（绿线）",
+          "en": "Oak Park (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Ridgeland",
+          "zh": "里奇兰",
+          "en": "Ridgeland",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Austin",
+          "zh": "奥斯汀（绿线）",
+          "en": "Austin (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Central",
+          "zh": "森特勒尔（绿线）",
+          "en": "Central (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Laramie",
+          "zh": "拉勒米",
+          "en": "Laramie",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Cicero",
+          "zh": "西塞罗（绿线）",
+          "en": "Cicero (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Pulaski",
+          "zh": "普瓦斯基（绿线）",
+          "en": "Pulaski (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Conservatory–Central Park Drive",
+          "zh": "温室-中央公园道",
+          "en": "Conservatory–Central Park Drive",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Kedzie",
+          "zh": "凯齐（绿线）",
+          "en": "Kedzie (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "California",
+          "zh": "加利福尼亚（绿线）",
+          "en": "California (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Damen",
+          "zh": "戴门（绿线）",
+          "en": "Damen (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Ashland",
+          "zh": "阿什兰（绿线、粉线）",
+          "en": "Ashland (Green, Pink)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Morgan",
+          "zh": "摩根",
+          "en": "Morgan",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Clinton",
+          "zh": "克林顿（绿线、粉线）",
+          "en": "Clinton (Green, Pink)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Clark/Lake",
+          "zh": "克拉克-湖街",
+          "en": "Clark/Lake",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Washington/Wabash",
+          "zh": "华盛顿-沃巴什",
+          "en": "Washington/Wabash",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Adams/Wabash",
+          "zh": "亚当斯-沃巴什",
+          "en": "Adams/Wabash",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Roosevelt",
+          "zh": "罗斯福",
+          "en": "Roosevelt",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Cermak–McCormick Place",
+          "zh": "瑟马克-麦考密克会展中心",
+          "en": "Cermak–McCormick Place",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "35th–Bronzeville–IIT",
+          "zh": "35 街-布朗兹维尔-伊利诺伊理工",
+          "en": "35th–Bronzeville–IIT",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Indiana",
+          "zh": "印第安纳",
+          "en": "Indiana",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "43rd",
+          "zh": "43 街",
+          "en": "43rd",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "47th",
+          "zh": "47 街（绿线）",
+          "en": "47th (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "51st",
+          "zh": "51 街",
+          "en": "51st",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Garfield",
+          "zh": "加菲尔德（绿线）",
+          "en": "Garfield (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Halsted",
+          "zh": "霍尔斯特德（绿线）",
+          "en": "Halsted (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Ashland/63rd",
+          "zh": "阿什兰-63 街",
+          "en": "Ashland/63rd",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "Roosevelt",
+            "35th–Bronzeville–IIT"
+          ],
+          "value": "1892-06-06",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Indiana",
+            "43rd",
+            "47th"
+          ],
+          "value": "1892-08-15",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "51st"
+          ],
+          "value": "1892-08-28",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Garfield"
+          ],
+          "value": "1892-10-12",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "California",
+            "Ashland"
+          ],
+          "value": "1893-11-06",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Cicero"
+          ],
+          "value": "1894-03-03",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Laramie"
+          ],
+          "value": "1894-04-29",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Clark/Lake"
+          ],
+          "value": "1895-09-22",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Adams/Wabash"
+          ],
+          "value": "1896-11-08",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Austin",
+            "Central"
+          ],
+          "value": "1899-04-15",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Oak Park",
+            "Ridgeland"
+          ],
+          "value": "1901-01-25",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Halsted"
+          ],
+          "value": "1906-12-24",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Clinton"
+          ],
+          "value": "1909-10-16",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Harlem/Lake"
+          ],
+          "value": "1962-10-28",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Ashland/63rd"
+          ],
+          "value": "1969-05-06",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Conservatory–Central Park Drive"
+          ],
+          "value": "2001-06-30",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Morgan"
+          ],
+          "value": "2012-05-18",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "1893 年启用过，1948 年关闭，这是重建后的日期"
+        },
+        {
+          "stations": [
+            "Cermak–McCormick Place"
+          ],
+          "value": "2015-02-08",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "1892 年启用过，1977 年关闭，这是重建后的日期"
+        },
+        {
+          "stations": [
+            "Washington/Wabash"
+          ],
+          "value": "2017-08-31",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Damen"
+          ],
+          "value": "2024-08-05",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "1893 年启用过，1948 年关闭，这是重建后的日期"
+        },
+        {
+          "stations": [
+            "Pulaski",
+            "Kedzie"
+          ],
+          "value": null,
+          "level": "unknown",
+          "source": "stations",
+          "note": "车站条目只写到年或月"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "Harlem/Lake",
+          "Oak Park",
+          "Ridgeland",
+          "Austin",
+          "Central",
+          "Laramie",
+          "Cicero",
+          "Pulaski",
+          "Conservatory–Central Park Drive",
+          "Kedzie",
+          "California",
+          "Damen",
+          "Ashland",
+          "Morgan",
+          "Clinton",
+          "Clark/Lake",
+          "Washington/Wabash",
+          "Adams/Wabash",
+          "Roosevelt",
+          "Cermak–McCormick Place",
+          "35th–Bronzeville–IIT",
+          "Indiana",
+          "43rd",
+          "47th",
+          "51st",
+          "Garfield",
+          "Halsted",
+          "Ashland/63rd"
+        ],
+        "level": "public",
+        "source": "wiki-green",
+        "hand": "second",
+        "note": "加菲尔德以南分两支，另一支是科蒂奇格罗夫。州街-湖街站 2026-01-05 起拆除重建，不停，没有收"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-green",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-green",
+        "note": "条目写的 20.695 英里连两个南端在内，没有分开写。地图量得 30.76 km"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 55 英里（88.5 km/h），全网一个数。限速按 5 取整，往下取到 85"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到"
+      },
+      "signalSystem": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-net",
+        "note": "条目只提到红灯前的自动停车装置，没有写制式"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "1997 年取消车长，一名司机"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目没有写自动驾驶，按司机开推"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      },
+      "colour": {
+        "value": "#4f8f66",
+        "level": "inferred",
+        "source": "design",
+        "note": "自己定的近似绿色，只用来在地图上区分线路，不是官方配色"
+      }
+    },
+    "greenc": {
+      "name": {
+        "zh": "绿线科蒂奇格罗夫方向",
+        "en": "Green Line (Cottage Grove)",
+        "local": "Green Line"
+      },
+      "ref": "GC",
+      "names": [
+        {
+          "local": "Harlem/Lake",
+          "zh": "哈勒姆-湖街",
+          "en": "Harlem/Lake",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Oak Park",
+          "zh": "橡树园（绿线）",
+          "en": "Oak Park (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Ridgeland",
+          "zh": "里奇兰",
+          "en": "Ridgeland",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Austin",
+          "zh": "奥斯汀（绿线）",
+          "en": "Austin (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Central",
+          "zh": "森特勒尔（绿线）",
+          "en": "Central (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Laramie",
+          "zh": "拉勒米",
+          "en": "Laramie",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Cicero",
+          "zh": "西塞罗（绿线）",
+          "en": "Cicero (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Pulaski",
+          "zh": "普瓦斯基（绿线）",
+          "en": "Pulaski (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Conservatory–Central Park Drive",
+          "zh": "温室-中央公园道",
+          "en": "Conservatory–Central Park Drive",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Kedzie",
+          "zh": "凯齐（绿线）",
+          "en": "Kedzie (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "California",
+          "zh": "加利福尼亚（绿线）",
+          "en": "California (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Damen",
+          "zh": "戴门（绿线）",
+          "en": "Damen (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Ashland",
+          "zh": "阿什兰（绿线、粉线）",
+          "en": "Ashland (Green, Pink)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Morgan",
+          "zh": "摩根",
+          "en": "Morgan",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Clinton",
+          "zh": "克林顿（绿线、粉线）",
+          "en": "Clinton (Green, Pink)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Clark/Lake",
+          "zh": "克拉克-湖街",
+          "en": "Clark/Lake",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Washington/Wabash",
+          "zh": "华盛顿-沃巴什",
+          "en": "Washington/Wabash",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Adams/Wabash",
+          "zh": "亚当斯-沃巴什",
+          "en": "Adams/Wabash",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Roosevelt",
+          "zh": "罗斯福",
+          "en": "Roosevelt",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Cermak–McCormick Place",
+          "zh": "瑟马克-麦考密克会展中心",
+          "en": "Cermak–McCormick Place",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "35th–Bronzeville–IIT",
+          "zh": "35 街-布朗兹维尔-伊利诺伊理工",
+          "en": "35th–Bronzeville–IIT",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Indiana",
+          "zh": "印第安纳",
+          "en": "Indiana",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "43rd",
+          "zh": "43 街",
+          "en": "43rd",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "47th",
+          "zh": "47 街（绿线）",
+          "en": "47th (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "51st",
+          "zh": "51 街",
+          "en": "51st",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Garfield",
+          "zh": "加菲尔德（绿线）",
+          "en": "Garfield (Green)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "King Drive",
+          "zh": "金大道",
+          "en": "King Drive",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Cottage Grove",
+          "zh": "科蒂奇格罗夫",
+          "en": "Cottage Grove",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "Roosevelt",
+            "35th–Bronzeville–IIT"
+          ],
+          "value": "1892-06-06",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Indiana",
+            "43rd",
+            "47th"
+          ],
+          "value": "1892-08-15",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "51st"
+          ],
+          "value": "1892-08-28",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Garfield"
+          ],
+          "value": "1892-10-12",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Cottage Grove"
+          ],
+          "value": "1893-04-23",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "King Drive"
+          ],
+          "value": "1893-05-01",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "California",
+            "Ashland"
+          ],
+          "value": "1893-11-06",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Cicero"
+          ],
+          "value": "1894-03-03",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Laramie"
+          ],
+          "value": "1894-04-29",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Clark/Lake"
+          ],
+          "value": "1895-09-22",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Adams/Wabash"
+          ],
+          "value": "1896-11-08",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Austin",
+            "Central"
+          ],
+          "value": "1899-04-15",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Oak Park",
+            "Ridgeland"
+          ],
+          "value": "1901-01-25",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Clinton"
+          ],
+          "value": "1909-10-16",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Harlem/Lake"
+          ],
+          "value": "1962-10-28",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Conservatory–Central Park Drive"
+          ],
+          "value": "2001-06-30",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Morgan"
+          ],
+          "value": "2012-05-18",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "1893 年启用过，1948 年关闭，这是重建后的日期"
+        },
+        {
+          "stations": [
+            "Cermak–McCormick Place"
+          ],
+          "value": "2015-02-08",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "1892 年启用过，1977 年关闭，这是重建后的日期"
+        },
+        {
+          "stations": [
+            "Washington/Wabash"
+          ],
+          "value": "2017-08-31",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Damen"
+          ],
+          "value": "2024-08-05",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "1893 年启用过，1948 年关闭，这是重建后的日期"
+        },
+        {
+          "stations": [
+            "Pulaski",
+            "Kedzie"
+          ],
+          "value": null,
+          "level": "unknown",
+          "source": "stations",
+          "note": "车站条目只写到年或月"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "Harlem/Lake",
+          "Oak Park",
+          "Ridgeland",
+          "Austin",
+          "Central",
+          "Laramie",
+          "Cicero",
+          "Pulaski",
+          "Conservatory–Central Park Drive",
+          "Kedzie",
+          "California",
+          "Damen",
+          "Ashland",
+          "Morgan",
+          "Clinton",
+          "Clark/Lake",
+          "Washington/Wabash",
+          "Adams/Wabash",
+          "Roosevelt",
+          "Cermak–McCormick Place",
+          "35th–Bronzeville–IIT",
+          "Indiana",
+          "43rd",
+          "47th",
+          "51st",
+          "Garfield",
+          "King Drive",
+          "Cottage Grove"
+        ],
+        "level": "public",
+        "source": "wiki-green",
+        "hand": "second",
+        "note": "州街-湖街站 2026-01-05 起拆除重建，不停，没有收"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-green",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-green",
+        "note": "条目写的 20.695 英里连两个南端在内，没有分开写。地图量得 27.95 km"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 55 英里（88.5 km/h），全网一个数。限速按 5 取整，往下取到 85"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到"
+      },
+      "signalSystem": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-net",
+        "note": "条目只提到红灯前的自动停车装置，没有写制式"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "1997 年取消车长，一名司机"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目没有写自动驾驶，按司机开推"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      },
+      "colour": {
+        "value": "#4f8f66",
+        "level": "inferred",
+        "source": "design",
+        "note": "自己定的近似绿色，只用来在地图上区分线路，不是官方配色"
+      }
+    },
+    "orange": {
+      "name": {
+        "zh": "橙线",
+        "en": "Orange Line",
+        "local": "Orange Line"
+      },
+      "ref": "O",
+      "names": [
+        {
+          "local": "Midway",
+          "zh": "中途机场",
+          "en": "Midway",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Pulaski",
+          "zh": "普瓦斯基（橙线）",
+          "en": "Pulaski (Orange)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Kedzie",
+          "zh": "凯齐（橙线）",
+          "en": "Kedzie (Orange)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Western",
+          "zh": "韦斯顿（橙线）",
+          "en": "Western (Orange)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "35th/Archer",
+          "zh": "35 街-阿彻",
+          "en": "35th/Archer",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Ashland",
+          "zh": "阿什兰（橙线）",
+          "en": "Ashland (Orange)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Halsted",
+          "zh": "霍尔斯特德（橙线）",
+          "en": "Halsted (Orange)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Roosevelt",
+          "zh": "罗斯福",
+          "en": "Roosevelt",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Adams/Wabash",
+          "zh": "亚当斯-沃巴什",
+          "en": "Adams/Wabash",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Washington/Wabash",
+          "zh": "华盛顿-沃巴什",
+          "en": "Washington/Wabash",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Clark/Lake",
+          "zh": "克拉克-湖街",
+          "en": "Clark/Lake",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Washington/Wells",
+          "zh": "华盛顿-韦尔斯",
+          "en": "Washington/Wells",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Quincy",
+          "zh": "昆西",
+          "en": "Quincy",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "LaSalle/Van Buren",
+          "zh": "拉萨尔-范布伦",
+          "en": "LaSalle/Van Buren",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Harold Washington Library",
+          "zh": "哈罗德·华盛顿图书馆",
+          "en": "Harold Washington Library",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "Roosevelt"
+          ],
+          "value": "1892-06-06",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Clark/Lake"
+          ],
+          "value": "1895-09-22",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Adams/Wabash"
+          ],
+          "value": "1896-11-08",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Quincy",
+            "LaSalle/Van Buren",
+            "Harold Washington Library"
+          ],
+          "value": "1897-10-03",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Pulaski"
+          ],
+          "value": "1993-10-31",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Midway",
+            "Kedzie",
+            "Western",
+            "35th/Archer",
+            "Ashland",
+            "Halsted"
+          ],
+          "value": "1993-11-03",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "剪彩是 1993-10-31，这是全面通车的日期"
+        },
+        {
+          "stations": [
+            "Washington/Wells"
+          ],
+          "value": "1995-07-17",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Washington/Wabash"
+          ],
+          "value": "2017-08-31",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "Midway",
+          "Pulaski",
+          "Kedzie",
+          "Western",
+          "35th/Archer",
+          "Ashland",
+          "Halsted",
+          "Roosevelt",
+          "Adams/Wabash",
+          "Washington/Wabash",
+          "Clark/Lake",
+          "Washington/Wells",
+          "Quincy",
+          "LaSalle/Van Buren",
+          "Harold Washington Library"
+        ],
+        "level": "public",
+        "source": "wiki-orange",
+        "hand": "second",
+        "note": "环上各站照出城方向倒过来写。州街-湖街站 2026-01-05 起拆除重建，不停，没有收"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-orange",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-orange",
+        "note": "条目写 13 英里（20.9 km），没有说高架环怎么算；地图量得进城 16.9 km、出城连绕环 19.6 km，都对不上，不采用"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 55 英里（88.5 km/h），全网一个数。限速按 5 取整，往下取到 85"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到"
+      },
+      "signalSystem": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-net",
+        "note": "条目只提到红灯前的自动停车装置，没有写制式"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "1997 年取消车长，一名司机"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目没有写自动驾驶，按司机开推"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      },
+      "oneWayStops": [
+        {
+          "toward": "Midway",
+          "stations": [
+            "LaSalle/Van Buren",
+            "Quincy",
+            "Washington/Wells",
+            "Clark/Lake",
+            "Washington/Wabash",
+            "Adams/Wabash"
+          ],
+          "level": "public",
+          "source": "wiki-orange",
+          "note": "条目写在内侧那股轨道上顺时针开，经范布伦街、韦尔斯街、湖街、沃巴什大道，再开回中途机场。所以环上除了头一站，都只有出城的车停"
+        }
+      ],
+      "loopEnd": {
+        "turn": "clockwise",
+        "arrive": "Harold Washington Library",
+        "depart": "Harold Washington Library",
+        "stations": [
+          "Harold Washington Library",
+          "LaSalle/Van Buren",
+          "Quincy",
+          "Washington/Wells",
+          "Clark/Lake",
+          "Washington/Wabash",
+          "Adams/Wabash"
+        ],
+        "rejoin": {
+          "corner": "southeast",
+          "station": "Roosevelt",
+          "source": "wiki-loop"
+        },
+        "level": "public",
+        "source": "wiki-orange",
+        "endLevel": "inferred",
+        "note": "进城这一程在哈罗德·华盛顿图书馆算终点，回程从同一处起步，是照地图两条线路关系分界的地方推定的，没有查到运营方的说法。实际车不掉头，一直往前开"
+      }
+    },
+    "pink": {
+      "name": {
+        "zh": "粉线",
+        "en": "Pink Line",
+        "local": "Pink Line"
+      },
+      "ref": "Pk",
+      "names": [
+        {
+          "local": "54th/Cermak",
+          "zh": "54 街-瑟马克",
+          "en": "54th/Cermak",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Cicero",
+          "zh": "西塞罗（粉线）",
+          "en": "Cicero (Pink)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Kostner",
+          "zh": "科斯特纳",
+          "en": "Kostner",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Pulaski",
+          "zh": "普瓦斯基（粉线）",
+          "en": "Pulaski (Pink)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Central Park",
+          "zh": "中央公园大道",
+          "en": "Central Park",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Kedzie",
+          "zh": "凯齐（粉线）",
+          "en": "Kedzie (Pink)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "California",
+          "zh": "加利福尼亚（粉线）",
+          "en": "California (Pink)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Western",
+          "zh": "韦斯顿（粉线）",
+          "en": "Western (Pink)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Damen",
+          "zh": "戴门（粉线）",
+          "en": "Damen (Pink)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "18th",
+          "zh": "18 街",
+          "en": "18th",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Polk",
+          "zh": "波尔克",
+          "en": "Polk",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Ashland",
+          "zh": "阿什兰（绿线、粉线）",
+          "en": "Ashland (Green, Pink)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Morgan",
+          "zh": "摩根",
+          "en": "Morgan",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Clinton",
+          "zh": "克林顿（绿线、粉线）",
+          "en": "Clinton (Green, Pink)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Washington/Wells",
+          "zh": "华盛顿-韦尔斯",
+          "en": "Washington/Wells",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Quincy",
+          "zh": "昆西",
+          "en": "Quincy",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "LaSalle/Van Buren",
+          "zh": "拉萨尔-范布伦",
+          "en": "LaSalle/Van Buren",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Harold Washington Library",
+          "zh": "哈罗德·华盛顿图书馆",
+          "en": "Harold Washington Library",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Adams/Wabash",
+          "zh": "亚当斯-沃巴什",
+          "en": "Adams/Wabash",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Washington/Wabash",
+          "zh": "华盛顿-沃巴什",
+          "en": "Washington/Wabash",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Clark/Lake",
+          "zh": "克拉克-湖街",
+          "en": "Clark/Lake",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "Ashland"
+          ],
+          "value": "1893-11-06",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Clark/Lake"
+          ],
+          "value": "1895-09-22",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "18th",
+            "Polk"
+          ],
+          "value": "1896-04-28",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Western",
+            "Damen"
+          ],
+          "value": "1896-09-07",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Adams/Wabash"
+          ],
+          "value": "1896-11-08",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Quincy",
+            "LaSalle/Van Buren",
+            "Harold Washington Library"
+          ],
+          "value": "1897-10-03",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Kedzie",
+            "California"
+          ],
+          "value": "1902-03-10",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Pulaski"
+          ],
+          "value": "1902-06-16",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Kostner"
+          ],
+          "value": "1907-05-22",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Cicero"
+          ],
+          "value": "1907-12-16",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Clinton"
+          ],
+          "value": "1909-10-16",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "54th/Cermak"
+          ],
+          "value": "1912-08-01",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Central Park"
+          ],
+          "value": "1951-12-09",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Washington/Wells"
+          ],
+          "value": "1995-07-17",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Morgan"
+          ],
+          "value": "2012-05-18",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "1893 年启用过，1948 年关闭，这是重建后的日期"
+        },
+        {
+          "stations": [
+            "Washington/Wabash"
+          ],
+          "value": "2017-08-31",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "54th/Cermak",
+          "Cicero",
+          "Kostner",
+          "Pulaski",
+          "Central Park",
+          "Kedzie",
+          "California",
+          "Western",
+          "Damen",
+          "18th",
+          "Polk",
+          "Ashland",
+          "Morgan",
+          "Clinton",
+          "Washington/Wells",
+          "Quincy",
+          "LaSalle/Van Buren",
+          "Harold Washington Library",
+          "Adams/Wabash",
+          "Washington/Wabash",
+          "Clark/Lake"
+        ],
+        "level": "public",
+        "source": "wiki-pink",
+        "hand": "second",
+        "note": "环上各站照出城方向倒过来写。州街-湖街站 2026-01-05 起拆除重建，不停，没有收"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-pink",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-pink",
+        "note": "条目写 11.2 英里（18.0 km），没有说高架环怎么算；地图量得进城 13.8 km、出城连绕环 16.8 km，都对不上，不采用"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 55 英里（88.5 km/h），全网一个数。限速按 5 取整，往下取到 85"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到"
+      },
+      "signalSystem": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-net",
+        "note": "条目只提到红灯前的自动停车装置，没有写制式"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "1997 年取消车长，一名司机"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目没有写自动驾驶，按司机开推"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      },
+      "oneWayStops": [
+        {
+          "toward": "54th/Cermak",
+          "stations": [
+            "Washington/Wabash",
+            "Adams/Wabash",
+            "Harold Washington Library",
+            "LaSalle/Van Buren",
+            "Quincy",
+            "Washington/Wells"
+          ],
+          "level": "public",
+          "source": "wiki-pink",
+          "note": "条目写在内侧那股轨道上顺时针开，经湖街、沃巴什大道、范布伦街、韦尔斯街，再开回 54 街-瑟马克。所以环上除了头一站，都只有出城的车停"
+        }
+      ],
+      "loopEnd": {
+        "turn": "clockwise",
+        "arrive": "Clark/Lake",
+        "depart": "Clark/Lake",
+        "stations": [
+          "Clark/Lake",
+          "Washington/Wabash",
+          "Adams/Wabash",
+          "Harold Washington Library",
+          "LaSalle/Van Buren",
+          "Quincy",
+          "Washington/Wells"
+        ],
+        "rejoin": {
+          "corner": "northwest",
+          "station": "Clinton",
+          "source": "wiki-loop"
+        },
+        "level": "public",
+        "source": "wiki-pink",
+        "endLevel": "inferred",
+        "note": "进城这一程在克拉克-湖街算终点，回程从同一处起步，是照地图两条线路关系分界的地方推定的，没有查到运营方的说法。实际车不掉头，一直往前开"
+      }
+    },
+    "purple": {
+      "name": {
+        "zh": "紫线",
+        "en": "Purple Line",
+        "local": "Purple Line"
+      },
+      "ref": "P",
+      "names": [
+        {
+          "local": "Linden",
+          "zh": "林登",
+          "en": "Linden",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Central",
+          "zh": "森特勒尔（紫线）",
+          "en": "Central (Purple)",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Noyes",
+          "zh": "诺伊斯",
+          "en": "Noyes",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Foster",
+          "zh": "福斯特",
+          "en": "Foster",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Davis",
+          "zh": "戴维斯",
+          "en": "Davis",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Dempster",
+          "zh": "登普斯特",
+          "en": "Dempster",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Main",
+          "zh": "梅因",
+          "en": "Main",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "South Boulevard",
+          "zh": "南大道",
+          "en": "South Boulevard",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Howard",
+          "zh": "霍华德",
+          "en": "Howard",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "missing": [
+        {
+          "kind": "express",
+          "what": "平日高峰的快车从霍华德开进市中心，绕高架环一圈",
+          "source": "wiki-purple",
+          "note": "停站和别的时候不同，又要绕环，没有收"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "Central",
+            "Noyes",
+            "Davis",
+            "Dempster",
+            "Main",
+            "Howard"
+          ],
+          "value": "1908-05-16",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Foster"
+          ],
+          "value": "1909-01-06",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Linden"
+          ],
+          "value": "1912-04-02",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "South Boulevard"
+          ],
+          "value": "1931-07-01",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "Linden",
+          "Central",
+          "Noyes",
+          "Foster",
+          "Davis",
+          "Dempster",
+          "Main",
+          "South Boulevard",
+          "Howard"
+        ],
+        "level": "public",
+        "source": "wiki-purple",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-purple",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-purple",
+        "note": "条目写的 15 英里连高峰开进市中心的一段在内，没有分开写。地图量得 6.3 km"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 55 英里（88.5 km/h），全网一个数。限速按 5 取整，往下取到 85"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到"
+      },
+      "signalSystem": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-net",
+        "note": "条目只提到红灯前的自动停车装置，没有写制式"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "1997 年取消车长，一名司机"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目没有写自动驾驶，按司机开推"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    },
+    "yellow": {
+      "name": {
+        "zh": "黄线",
+        "en": "Yellow Line",
+        "local": "Yellow Line"
+      },
+      "ref": "Y",
+      "names": [
+        {
+          "local": "Dempster–Skokie",
+          "zh": "登普斯特-斯科基",
+          "en": "Dempster–Skokie",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Oakton–Skokie",
+          "zh": "奥克顿-斯科基",
+          "en": "Oakton–Skokie",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        },
+        {
+          "local": "Howard",
+          "zh": "霍华德",
+          "en": "Howard",
+          "level": "inferred",
+          "source": "design",
+          "note": "译名，推定"
+        }
+      ],
+      "openings": [
+        {
+          "stations": [
+            "Howard"
+          ],
+          "value": "1908-05-16",
+          "level": "public",
+          "source": "stations",
+          "hand": "second"
+        },
+        {
+          "stations": [
+            "Dempster–Skokie"
+          ],
+          "value": "1964-04-20",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "1925 年启用过，1948 年关闭，这是重新启用的日期"
+        },
+        {
+          "stations": [
+            "Oakton–Skokie"
+          ],
+          "value": "2012-04-30",
+          "level": "public",
+          "source": "stations",
+          "hand": "second",
+          "note": "1925 年启用过，1948 年关闭，这是重新启用的日期"
+        }
+      ],
+      "stationOrder": {
+        "value": [
+          "Dempster–Skokie",
+          "Oakton–Skokie",
+          "Howard"
+        ],
+        "level": "public",
+        "source": "wiki-yellow",
+        "hand": "second"
+      },
+      "gaugeMm": {
+        "value": 1435,
+        "level": "public",
+        "source": "wiki-yellow",
+        "hand": "second"
+      },
+      "runningSide": {
+        "value": "right",
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上对向轨道在行车方向的左边，各线都是。没有找到运营方的原话"
+      },
+      "tracks": {
+        "value": 2,
+        "level": "inferred",
+        "source": "osm-tags",
+        "note": "地图上两个方向各一条正线。车站多出来的股道没有收"
+      },
+      "lengthKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-yellow",
+        "note": "公开写 7.6 km，地图量得 7.99 km，差 5.1%，超过 3% 的界线，所以不采用。原因未知"
+      },
+      "stationsKm": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的站间里程"
+      },
+      "maxSpeedKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写最高 55 英里（88.5 km/h），全网一个数。限速按 5 取整，往下取到 85"
+      },
+      "block": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到"
+      },
+      "signalSystem": {
+        "value": null,
+        "level": "unknown",
+        "source": "wiki-net",
+        "note": "条目只提到红灯前的自动停车装置，没有写制式"
+      },
+      "cabSignal": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到驾驶室显示什么"
+      },
+      "crew": {
+        "value": 1,
+        "level": "public",
+        "source": "wiki-net",
+        "hand": "second",
+        "note": "1997 年取消车长，一名司机"
+      },
+      "automation": {
+        "value": 1,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目没有写自动驾驶，按司机开推"
+      },
+      "gradient": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的纵断面"
+      },
+      "sectionLimits": {
+        "value": null,
+        "level": "unknown",
+        "source": "design",
+        "note": "没有查到公开的分段限速。游戏用 metro-limits.json 的推定值"
+      }
+    }
+  }
+}

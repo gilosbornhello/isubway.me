@@ -1,0 +1,117 @@
+{
+ "schema": "itrain.city-berths/1",
+ "note": "地图的线路关系和资料写的停车股道不一样时，这里逐条登记停哪一股，构建时把中线换过去。没有来源说明停哪一股的不登记，地图没画的股道不补。写法见 docs/07 和 data/shanghai/berths.md",
+ "sources": {
+  "zh-haizhiyun": {
+   "title": "海之韵站",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=91208476",
+   "accessed": "2026-12-25",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "caveat": "二手资料，不是运营方确认"
+  },
+  "zh-jinshitan": {
+   "title": "金石滩站",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=92613327",
+   "accessed": "2026-12-25",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "caveat": "二手资料，不是运营方确认"
+  },
+  "overture-rail": {
+   "title": "Overture Maps 2026-12-16.0 交通主题的铁路线段",
+   "publisher": "Overture Maps Foundation；原始数据来自 OpenStreetMap contributors",
+   "url": "https://docs.overturemaps.org/guides/transportation/",
+   "accessed": "2026-12-25",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors，Overture Maps Foundation",
+   "level": "public",
+   "caveat": "只画了渡线的位置，没有写道岔型号。每条的编号和版本见 source/berths.json"
+  },
+  "gb-50157-turnout": {
+   "title": "GB 50157-2013《地铁设计规范》第 6.2 节条文说明：9 号道岔侧向 35 km/h",
+   "url": "https://gf.cabr-fire.com/m/article-11359.htm",
+   "accessed": "2026-12-25",
+   "licence": "只引用事实",
+   "level": "public",
+   "caveat": "条文转载页。是规范里的数，不是这几处道岔的实际限速"
+  }
+ },
+ "records": [
+  {
+   "id": "line2-haizhiyun-arrive",
+   "route": "2-dalian-north-railway-station-to-haizhiyun",
+   "station": "海之韵",
+   "track": "北侧股道",
+   "level": "public",
+   "side": "right",
+   "source": "zh-haizhiyun",
+   "evidence": [
+    "zh-haizhiyun",
+    "overture-rail"
+   ],
+   "after": 10722119766,
+   "before": null,
+   "path": [
+    {
+     "way": 1152757000,
+     "from": 10722119766,
+     "to": 10722119754
+    },
+    {
+     "way": 1152756949,
+     "from": 10722119754,
+     "to": 10722119772
+    }
+   ],
+   "turnout": {
+    "kmh": 35,
+    "source": "gb-50157-turnout",
+    "note": "站前折返要走渡线，按 9 号道岔侧向推 35 km/h。道岔在哪里照地图，也是推定，没有配线图可对",
+    "ways": [
+     1152757000
+    ]
+   },
+   "note": "条目写站前折返，平时只用北侧站台。地图的线路关系把到站的车画在南边那股，这里从渡线换到北边那股，发车也在这里",
+   "undoWhen": "地图的线路关系把到站的车也画到这一股以后，或站前折返取消以后"
+  },
+  {
+   "id": "line3-jinshitan-depart",
+   "route": "3-golden-pebble-beach-to-dalian-railway-station",
+   "station": "金石滩",
+   "track": "南侧股道",
+   "level": "public",
+   "side": "left",
+   "source": "zh-jinshitan",
+   "evidence": [
+    "zh-jinshitan",
+    "overture-rail"
+   ],
+   "after": null,
+   "before": 2493789732,
+   "path": [
+    {
+     "way": 232259055,
+     "from": 2409055432,
+     "to": 7602275996
+    },
+    {
+     "way": 813842533,
+     "from": 7602275996,
+     "to": 2493789732
+    }
+   ],
+   "turnout": {
+    "kmh": 35,
+    "source": "gb-50157-turnout",
+    "note": "站前折返要走渡线，按 9 号道岔侧向推 35 km/h。道岔在哪里照地图，也是推定，没有配线图可对",
+    "ways": [
+     813842533
+    ]
+   },
+   "note": "条目写站前折返，平时只用南侧站台。地图的线路关系把发车画在北边那股，这里改从南边那股开出，过渡线回到正线",
+   "undoWhen": "地图的线路关系把发车的车也画到这一股以后，或站前折返取消以后"
+  }
+ ]
+}

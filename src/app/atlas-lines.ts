@@ -1,10 +1,10 @@
 import type { ShanghaiRoutes, Transfer } from '../line/shanghai-route.ts'
-import type { MetroLine, MetroRoute, ShanghaiNetwork } from '../line/shanghai-schema.ts'
+import type { MetroLine, MetroNetwork, MetroRoute } from '../line/shanghai-schema.ts'
 import type { SeparateInfo } from '../ui/atlas.ts'
 
 // 哪些线坐得上漫游列车。资料包把磁浮单独放在 separateLines：它不是钢轨，也不是八节地铁，只列资料，不给开行。
 
-type Network = Pick<ShanghaiNetwork, 'lines' | 'separateLines' | 'routes' | 'stations' | 'findings'>
+type Network = Pick<MetroNetwork, 'lines' | 'separateLines' | 'routes' | 'stations' | 'findings'>
 
 export interface Roaming {
   readonly lines: readonly MetroLine[]

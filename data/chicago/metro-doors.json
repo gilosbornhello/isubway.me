@@ -1,0 +1,1175 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-purple": {
+      "title": "Purple Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390227535",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "紫线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "stations": {
+      "title": "Category:CTA stations",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Category:Chicago_%22L%22_stations",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里写的站台形式和启用日期。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "red": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "red-howard-to-95th-dan-ryan"
+        ],
+        "stations": [
+          "red/howard"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "note": "条目写两座岛式站台、四股道，没有写红线用哪股；地图上右边的站台隔 1.5 米，左边的隔着一股道。推定",
+        "routes": [
+          "red-95th-dan-ryan-to-howard"
+        ],
+        "stations": [
+          "red/howard"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "red-howard-to-95th-dan-ryan",
+          "red-95th-dan-ryan-to-howard"
+        ],
+        "stations": [
+          "red/jarvis",
+          "red/morse",
+          "red/loyola",
+          "red/granville",
+          "red/thorndale",
+          "red/bryn-mawr",
+          "red/berwyn",
+          "red/argyle",
+          "red/lawrence",
+          "red/addison-red",
+          "red/roosevelt",
+          "red/cermak-chinatown",
+          "red/sox-35th",
+          "red/47th-red",
+          "red/garfield-red",
+          "red/63rd",
+          "red/69th",
+          "red/79th",
+          "red/87th"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "red-95th-dan-ryan-to-howard"
+        ],
+        "stations": [
+          "red/lake",
+          "red/monroe-red",
+          "red/jackson-red"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "red-howard-to-95th-dan-ryan"
+        ],
+        "stations": [
+          "red/95th-dan-ryan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "red-howard-to-95th-dan-ryan",
+          "red-95th-dan-ryan-to-howard"
+        ],
+        "stations": [
+          "red/wilson"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写两座岛式站台、四股道，红线走里面两股，所以站台在车的外侧。地图上右边的站台隔 1.2 到 2.2 米，左边的要越过另一股道。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "red-howard-to-95th-dan-ryan",
+          "red-95th-dan-ryan-to-howard"
+        ],
+        "stations": [
+          "red/sheridan",
+          "red/belmont-red-brown",
+          "red/fullerton"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "red-howard-to-95th-dan-ryan"
+        ],
+        "stations": [
+          "red/north-clybourn"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "red-95th-dan-ryan-to-howard"
+        ],
+        "stations": [
+          "red/north-clybourn"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "red-howard-to-95th-dan-ryan",
+          "red-95th-dan-ryan-to-howard"
+        ],
+        "stations": [
+          "red/chicago-red",
+          "red/grand-red"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "red-howard-to-95th-dan-ryan",
+          "red-95th-dan-ryan-to-howard"
+        ],
+        "stations": [
+          "red/clark-division",
+          "red/harrison"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "red-howard-to-95th-dan-ryan"
+        ],
+        "stations": [
+          "red/lake",
+          "red/monroe-red",
+          "red/jackson-red"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "red-95th-dan-ryan-to-howard"
+        ],
+        "stations": [
+          "red/95th-dan-ryan"
+        ]
+      }
+    ],
+    "blue": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "blue-ohare-to-forest-park",
+          "blue-forest-park-to-ohare"
+        ],
+        "stations": [
+          "blue/ohare"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "blue-ohare-to-forest-park",
+          "blue-forest-park-to-ohare"
+        ],
+        "stations": [
+          "blue/rosemont",
+          "blue/cumberland",
+          "blue/harlem-ohare",
+          "blue/jefferson-park",
+          "blue/montrose-blue",
+          "blue/irving-park-blue",
+          "blue/addison-blue",
+          "blue/logan-square",
+          "blue/washington",
+          "blue/monroe-blue",
+          "blue/uic-halsted",
+          "blue/racine",
+          "blue/illinois-medical-district",
+          "blue/western-forest-park",
+          "blue/kedzie-homan",
+          "blue/pulaski-blue",
+          "blue/cicero-blue",
+          "blue/austin-blue",
+          "blue/oak-park-blue",
+          "blue/harlem-forest-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "blue-ohare-to-forest-park"
+        ],
+        "stations": [
+          "blue/belmont-blue",
+          "blue/lasalle",
+          "blue/clinton-blue",
+          "blue/forest-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "blue-forest-park-to-ohare"
+        ],
+        "stations": [
+          "blue/chicago-blue",
+          "blue/jackson-blue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "blue-forest-park-to-ohare"
+        ],
+        "stations": [
+          "blue/belmont-blue",
+          "blue/lasalle",
+          "blue/clinton-blue",
+          "blue/forest-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "blue-ohare-to-forest-park",
+          "blue-forest-park-to-ohare"
+        ],
+        "stations": [
+          "blue/division",
+          "blue/grand-blue",
+          "blue/clark-lake"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "blue-ohare-to-forest-park"
+        ],
+        "stations": [
+          "blue/chicago-blue",
+          "blue/jackson-blue"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "blue-ohare-to-forest-park",
+          "blue-forest-park-to-ohare"
+        ],
+        "stations": [
+          "blue/california-blue",
+          "blue/western-ohare",
+          "blue/damen-blue"
+        ]
+      }
+    ],
+    "brown": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "brown-kimball-to-washington-wells",
+          "brown-washington-wells-to-kimball"
+        ],
+        "stations": [
+          "brown/kimball"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "brown-kimball-to-washington-wells"
+        ],
+        "stations": [
+          "brown/kedzie-brown",
+          "brown/francisco",
+          "brown/rockwell"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "brown-washington-wells-to-kimball"
+        ],
+        "stations": [
+          "brown/kedzie-brown",
+          "brown/francisco",
+          "brown/rockwell"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "brown-kimball-to-washington-wells"
+        ],
+        "stations": [
+          "brown/western-brown"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "brown-kimball-to-washington-wells",
+          "brown-washington-wells-to-kimball"
+        ],
+        "stations": [
+          "brown/damen-brown",
+          "brown/montrose-brown",
+          "brown/irving-park-brown",
+          "brown/addison-brown",
+          "brown/paulina",
+          "brown/southport",
+          "brown/sedgwick",
+          "brown/chicago-brown",
+          "brown/merchandise-mart",
+          "brown/washington-wells"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "brown-washington-wells-to-kimball"
+        ],
+        "stations": [
+          "brown/clark-lake",
+          "brown/washington-wabash",
+          "brown/adams-wabash",
+          "brown/harold-washington-library",
+          "brown/lasalle-van-buren",
+          "brown/quincy"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "brown-washington-wells-to-kimball"
+        ],
+        "stations": [
+          "brown/western-brown"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写两座岛式站台、四股道，棕线走外面两股，所以站台在车的内侧。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "brown-kimball-to-washington-wells",
+          "brown-washington-wells-to-kimball"
+        ],
+        "stations": [
+          "brown/belmont-red-brown",
+          "brown/fullerton"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写四股道、两座侧式站台，站台在最外面，棕线走外面两股。里面两股是红线，不停这里。推定",
+        "also": [
+          {
+            "source": "wiki-purple"
+          }
+        ],
+        "routes": [
+          "brown-kimball-to-washington-wells",
+          "brown-washington-wells-to-kimball"
+        ],
+        "stations": [
+          "brown/wellington",
+          "brown/diversey",
+          "brown/armitage"
+        ]
+      }
+    ],
+    "green": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "green-harlem-lake-to-ashland-63rd"
+        ],
+        "stations": [
+          "green/harlem-lake"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "green-ashland-63rd-to-harlem-lake"
+        ],
+        "stations": [
+          "green/ashland-63rd"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "green-ashland-63rd-to-harlem-lake"
+        ],
+        "stations": [
+          "green/harlem-lake"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "green-harlem-lake-to-ashland-63rd",
+          "green-ashland-63rd-to-harlem-lake"
+        ],
+        "stations": [
+          "green/oak-park-green",
+          "green/ridgeland",
+          "green/austin-green",
+          "green/central-green",
+          "green/cicero-green",
+          "green/roosevelt",
+          "green/cermak-mccormick-place",
+          "green/35th-bronzeville-iit"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "green-harlem-lake-to-ashland-63rd"
+        ],
+        "stations": [
+          "green/ashland-63rd"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "green-harlem-lake-to-ashland-63rd",
+          "green-ashland-63rd-to-harlem-lake"
+        ],
+        "stations": [
+          "green/laramie",
+          "green/pulaski-green",
+          "green/conservatory-central-park-drive",
+          "green/kedzie-green",
+          "green/california-green"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "green-harlem-lake-to-ashland-63rd",
+          "green-ashland-63rd-to-harlem-lake"
+        ],
+        "stations": [
+          "green/damen-green",
+          "green/ashland-green-pink",
+          "green/morgan",
+          "green/clinton-green-pink",
+          "green/clark-lake",
+          "green/washington-wabash",
+          "green/adams-wabash",
+          "green/indiana",
+          "green/43rd",
+          "green/47th-green",
+          "green/51st",
+          "green/garfield-green",
+          "green/halsted-green"
+        ]
+      }
+    ],
+    "greenc": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "greenc-harlem-lake-to-cottage-grove"
+        ],
+        "stations": [
+          "greenc/harlem-lake"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "greenc-cottage-grove-to-harlem-lake"
+        ],
+        "stations": [
+          "greenc/harlem-lake"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "greenc-harlem-lake-to-cottage-grove",
+          "greenc-cottage-grove-to-harlem-lake"
+        ],
+        "stations": [
+          "greenc/oak-park-green",
+          "greenc/ridgeland",
+          "greenc/austin-green",
+          "greenc/central-green",
+          "greenc/cicero-green",
+          "greenc/roosevelt",
+          "greenc/cermak-mccormick-place",
+          "greenc/35th-bronzeville-iit"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "greenc-harlem-lake-to-cottage-grove",
+          "greenc-cottage-grove-to-harlem-lake"
+        ],
+        "stations": [
+          "greenc/laramie",
+          "greenc/pulaski-green",
+          "greenc/conservatory-central-park-drive",
+          "greenc/kedzie-green",
+          "greenc/california-green",
+          "greenc/king-drive",
+          "greenc/cottage-grove"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "greenc-harlem-lake-to-cottage-grove",
+          "greenc-cottage-grove-to-harlem-lake"
+        ],
+        "stations": [
+          "greenc/damen-green",
+          "greenc/ashland-green-pink",
+          "greenc/morgan",
+          "greenc/clinton-green-pink",
+          "greenc/clark-lake",
+          "greenc/washington-wabash",
+          "greenc/adams-wabash",
+          "greenc/indiana",
+          "greenc/43rd",
+          "greenc/47th-green",
+          "greenc/51st",
+          "greenc/garfield-green"
+        ]
+      }
+    ],
+    "orange": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "orange-midway-to-harold-washington-library",
+          "orange-harold-washington-library-to-midway"
+        ],
+        "stations": [
+          "orange/midway"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "orange-midway-to-harold-washington-library"
+        ],
+        "stations": [
+          "orange/pulaski-orange",
+          "orange/kedzie-orange",
+          "orange/western-orange",
+          "orange/35th-archer",
+          "orange/ashland-orange",
+          "orange/halsted-orange",
+          "orange/roosevelt"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "orange-harold-washington-library-to-midway"
+        ],
+        "stations": [
+          "orange/pulaski-orange",
+          "orange/kedzie-orange",
+          "orange/western-orange",
+          "orange/35th-archer",
+          "orange/ashland-orange",
+          "orange/halsted-orange",
+          "orange/roosevelt"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写两座侧式站台；地图上内圈那股道的站台在右边 1.4 米，另一座隔着外圈那股道。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "orange-harold-washington-library-to-midway"
+        ],
+        "stations": [
+          "orange/adams-wabash",
+          "orange/washington-wabash"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "orange-harold-washington-library-to-midway"
+        ],
+        "stations": [
+          "orange/clark-lake",
+          "orange/washington-wells",
+          "orange/lasalle-van-buren"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "orange-midway-to-harold-washington-library",
+          "orange-harold-washington-library-to-midway"
+        ],
+        "stations": [
+          "orange/harold-washington-library"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写两座侧式站台，东边那座管内圈轨道，橙线走内圈；那里往北开，东边是右手边。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "orange-harold-washington-library-to-midway"
+        ],
+        "stations": [
+          "orange/quincy"
+        ]
+      }
+    ],
+    "pink": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "pink-54th-cermak-to-clark-lake"
+        ],
+        "stations": [
+          "pink/54th-cermak"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "pink-clark-lake-to-54th-cermak"
+        ],
+        "stations": [
+          "pink/54th-cermak"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "pink-54th-cermak-to-clark-lake"
+        ],
+        "stations": [
+          "pink/cicero-pink",
+          "pink/kostner",
+          "pink/pulaski-pink",
+          "pink/central-park",
+          "pink/kedzie-pink",
+          "pink/california-pink",
+          "pink/western-pink",
+          "pink/damen-pink"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "pink-clark-lake-to-54th-cermak"
+        ],
+        "stations": [
+          "pink/cicero-pink",
+          "pink/kostner",
+          "pink/pulaski-pink",
+          "pink/central-park",
+          "pink/kedzie-pink",
+          "pink/california-pink",
+          "pink/western-pink",
+          "pink/damen-pink"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "pink-54th-cermak-to-clark-lake",
+          "pink-clark-lake-to-54th-cermak"
+        ],
+        "stations": [
+          "pink/18th",
+          "pink/polk",
+          "pink/ashland-green-pink",
+          "pink/morgan",
+          "pink/clinton-green-pink",
+          "pink/clark-lake"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "pink-clark-lake-to-54th-cermak"
+        ],
+        "stations": [
+          "pink/washington-wells",
+          "pink/lasalle-van-buren",
+          "pink/harold-washington-library",
+          "pink/adams-wabash",
+          "pink/washington-wabash"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "条目写两座侧式站台，东边那座管内圈轨道，粉线走内圈；那里往北开，东边是右手边。推定",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "pink-clark-lake-to-54th-cermak"
+        ],
+        "stations": [
+          "pink/quincy"
+        ]
+      }
+    ],
+    "purple": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "purple-linden-to-howard"
+        ],
+        "stations": [
+          "purple/linden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "purple-howard-to-linden"
+        ],
+        "stations": [
+          "purple/linden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "purple-linden-to-howard",
+          "purple-howard-to-linden"
+        ],
+        "stations": [
+          "purple/central-purple",
+          "purple/noyes",
+          "purple/foster",
+          "purple/south-boulevard"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "purple-linden-to-howard"
+        ],
+        "stations": [
+          "purple/davis"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "purple-linden-to-howard",
+          "purple-howard-to-linden"
+        ],
+        "stations": [
+          "purple/dempster",
+          "purple/main"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "purple-howard-to-linden"
+        ],
+        "stations": [
+          "purple/davis"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "purple-linden-to-howard"
+        ],
+        "stations": [
+          "purple/howard"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "purple-howard-to-linden"
+        ],
+        "stations": [
+          "purple/howard"
+        ]
+      }
+    ],
+    "yellow": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "yellow-dempster-skokie-to-howard"
+        ],
+        "stations": [
+          "yellow/dempster-skokie"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "yellow-howard-to-dempster-skokie"
+        ],
+        "stations": [
+          "yellow/dempster-skokie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "yellow-dempster-skokie-to-howard",
+          "yellow-howard-to-dempster-skokie"
+        ],
+        "stations": [
+          "yellow/oakton-skokie"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "note": "条目写两座岛式站台、四股道，没有写黄线用哪股；地图上右边的站台隔 1.8 米，左边的隔着一股道；同一座站台另一边停紫线。推定",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "yellow-dempster-skokie-to-howard"
+        ],
+        "stations": [
+          "yellow/howard"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "yellow-howard-to-dempster-skokie"
+        ],
+        "stations": [
+          "yellow/howard"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

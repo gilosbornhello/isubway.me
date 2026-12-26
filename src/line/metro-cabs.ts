@@ -1,12 +1,14 @@
 import config from '../../data/shanghai/metro-cabs.json'
+import type { AutoLevel } from '../core/metro-auto.ts'
+import { perCity } from './city-facts.ts'
 import { fleetOf, shapeOf, type Fleet, type TrainShape } from './metro-fleet.ts'
 
 // 各线平时怎么开、驾驶室和车头是哪一类、还能换哪列车。资料在 metro-cabs.json，核对在 metro-cabs-check.ts。
 
 export const CAB_CONFIG: unknown = config
 
-/** 自动化等级。GoA2 司机值守，GoA3 全自动但车上有人值守，GoA4 无人值守 */
-export type WayId = 'GoA2' | 'GoA3' | 'GoA4'
+/** 自动化等级。GoA1 司机自己开，GoA2 司机值守，GoA3 全自动但车上有人值守，GoA4 无人值守。上海没有 GoA1。unknown 没有查到等级，先按有司机开 */
+export type WayId = 'GoA1' | 'GoA2' | 'GoA3' | 'GoA4' | 'unknown'
 /** dial 双针表，screen 屏幕，lid 盖板操作台，open 不设司机室，view 观景车头 */
 export type CabKind = 'dial' | 'screen' | 'lid' | 'open' | 'view'
 export type FrontKind = 'upright' | 'slant' | 'blunt' | 'glass' | 'fast' | 'view'
@@ -41,26 +43,36 @@ interface RawConfig {
   readonly fronts: Readonly<Record<FrontKind, Look>>
   readonly lines: Readonly<Record<string, LineCab>>
   readonly trains: Readonly<Record<string, RawTrain>>
+  /** 交路的一句说明，只有推定的、写了出处年份的才有。放在这里不放进线网，免得改一句话就让旧录像作废 */
+  readonly routes?: Readonly<Record<string, CabFact<string>>>
 }
 // JSON 里的字符串推不出字面量类型。内容由 cabProblems 逐项核对，见 metro-cabs.test.ts
-const raw = config as unknown as RawConfig
+const cabs = perCity('metro-cabs', config, (raw) => raw as RawConfig)
 
 export function lineCabOf(line: string): LineCab {
-  const own = raw.lines[line]
+  const own = cabs().lines[line]
   if (!own) throw new Error(`${line} 没有驾驶方式`)
   return own
 }
-export const wayOf = (id: WayId): Way => raw.ways[id]
-export const cabLookOf = (kind: CabKind): Look => raw.cabs[kind]
-export const frontLookOf = (kind: FrontKind): Look => raw.fronts[kind]
-export const levelName = (level: CabLevel): string => raw.levels[level]
+/** 系统开车时照哪一档。司机自己开的线请系统代开时，和没有查到等级的线，都和有司机值守的一样按键 */
+export function autoLevelOf(line: string): AutoLevel {
+  const { value } = lineCabOf(line).way
+  return value === 'GoA1' || value === 'unknown' ? 'GoA2' : value
+}
+export const wayOf = (id: WayId): Way => cabs().ways[id]
+/** 叫法后面跟等级。没有查到等级的，叫法里已经说明白了 */
+export const wayTitle = (id: WayId): string => (id === 'unknown' ? wayOf(id).name : `${wayOf(id).name} ${id}`)
+export const routeNoteOf = (route: string): CabFact<string> | undefined => cabs().routes?.[route]
+export const cabLookOf = (kind: CabKind): Look => cabs().cabs[kind]
+export const frontLookOf = (kind: FrontKind): Look => cabs().fronts[kind]
+export const levelName = (level: CabLevel): string => cabs().levels[level]
 export function cabSourceOf(id: string): CabSource {
-  const source = raw.sources[id]
+  const source = cabs().sources[id]
   if (!source) throw new Error(`没有来源 ${id}`)
   return source
 }
 
-// ---- 自动运行的游戏参数 ----
+// ---- 自动运行的游戏参数，各城共用 ----
 
 const { play } = config
 export const AUTO_PLAY = {
@@ -75,7 +87,7 @@ export interface Train { readonly fleet: Fleet; /** 几列连着开。连着开�
 /** 这条交路能开的车，第一个是代表列车。多数线只有一种 */
 export function trainsOf(route: string): Train[] {
   const own = fleetOf(route)
-  const others = Object.entries(raw.trains).filter(([, { of }]) => of === own.id).map(([id, { name, units, model, cars, lengthM, doorsPerCar }]): Train => ({
+  const others = Object.entries(cabs().trains).filter(([, { of }]) => of === own.id).map(([id, { name, units, model, cars, lengthM, doorsPerCar }]): Train => ({
     units, facts: { model, cars, ...(lengthM ? { lengthM } : {}), ...(doorsPerCar ? { doorsPerCar } : {}) },
     // 没有写的尺寸和动力照同一条线的代表列车
     fleet: { ...own, id, name, cars: cars.value, lengthM: lengthM?.value ?? own.lengthM, doorsPerCar: doorsPerCar?.value ?? own.doorsPerCar, remark: model.note ?? null },

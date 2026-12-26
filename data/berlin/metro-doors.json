@@ -1,0 +1,1538 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "de-stations": {
+      "title": "Kategorie:U-Bahnhof in Berlin",
+      "publisher": "德文维基百科编者",
+      "url": "https://de.wikipedia.org/wiki/Kategorie:U-Bahnhof_in_Berlin",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里写的站台形式和启用日期。出自哪一页写在 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "u1": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u1-warschauer-stra-e-to-uhlandstra-e"
+        ],
+        "stations": [
+          "u1/warschauer-stra-e"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u1-warschauer-stra-e-to-uhlandstra-e",
+          "u1-uhlandstra-e-to-warschauer-stra-e"
+        ],
+        "stations": [
+          "u1/kottbusser-tor"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写岛式站台，靠右行车应开左，地图量出来站台在右边，没有定论",
+        "routes": [
+          "u1-uhlandstra-e-to-warschauer-stra-e"
+        ],
+        "stations": [
+          "u1/warschauer-stra-e"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "u1-warschauer-stra-e-to-uhlandstra-e",
+          "u1-uhlandstra-e-to-warschauer-stra-e"
+        ],
+        "stations": [
+          "u1/schlesisches-tor",
+          "u1/g-rlitzer-bahnhof",
+          "u1/prinzenstra-e",
+          "u1/hallesches-tor",
+          "u1/m-ckernbr-cke"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "u1-warschauer-stra-e-to-uhlandstra-e",
+          "u1-nollendorfplatz-to-uhlandstra-e",
+          "u1-uhlandstra-e-to-warschauer-stra-e",
+          "u1-uhlandstra-e-to-nollendorfplatz"
+        ],
+        "stations": [
+          "u1/kurf-rstendamm"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u1-warschauer-stra-e-to-uhlandstra-e",
+          "u1-uhlandstra-e-to-warschauer-stra-e"
+        ],
+        "stations": [
+          "u1/gleisdreieck",
+          "u1/kurf-rstenstra-e"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u1-warschauer-stra-e-to-uhlandstra-e"
+        ],
+        "stations": [
+          "u1/nollendorfplatz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u1-warschauer-stra-e-to-uhlandstra-e",
+          "u1-nollendorfplatz-to-uhlandstra-e",
+          "u1-uhlandstra-e-to-warschauer-stra-e",
+          "u1-uhlandstra-e-to-nollendorfplatz"
+        ],
+        "stations": [
+          "u1/wittenbergplatz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u1-uhlandstra-e-to-warschauer-stra-e",
+          "u1-uhlandstra-e-to-nollendorfplatz"
+        ],
+        "stations": [
+          "u1/uhlandstra-e"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "小交路在这里折返，这座站不止两股道，停哪股没有写",
+        "routes": [
+          "u1-nollendorfplatz-to-uhlandstra-e",
+          "u1-uhlandstra-e-to-nollendorfplatz"
+        ],
+        "stations": [
+          "u1/nollendorfplatz"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u1-uhlandstra-e-to-warschauer-stra-e"
+        ],
+        "stations": [
+          "u1/nollendorfplatz"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u1-warschauer-stra-e-to-uhlandstra-e",
+          "u1-nollendorfplatz-to-uhlandstra-e"
+        ],
+        "stations": [
+          "u1/uhlandstra-e"
+        ]
+      }
+    ],
+    "u2": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u2-pankow-to-ruhleben",
+          "u2-pankow-to-theodor-heuss-platz",
+          "u2-ruhleben-to-pankow",
+          "u2-theodor-heuss-platz-to-pankow"
+        ],
+        "stations": [
+          "u2/pankow",
+          "u2/nollendorfplatz",
+          "u2/wittenbergplatz"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u2-ruhleben-to-pankow",
+          "u2-theodor-heuss-platz-to-pankow"
+        ],
+        "stations": [
+          "u2/senefelderplatz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u2-pankow-to-ruhleben",
+          "u2-pankow-to-theodor-heuss-platz",
+          "u2-ruhleben-to-pankow",
+          "u2-theodor-heuss-platz-to-pankow"
+        ],
+        "stations": [
+          "u2/vinetastra-e",
+          "u2/klosterstra-e",
+          "u2/spittelmarkt",
+          "u2/hausvogteiplatz",
+          "u2/stadtmitte",
+          "u2/gleisdreieck"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u2-pankow-to-ruhleben",
+          "u2-pankow-to-theodor-heuss-platz"
+        ],
+        "stations": [
+          "u2/senefelderplatz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u2-pankow-to-ruhleben",
+          "u2-pankow-to-theodor-heuss-platz",
+          "u2-ruhleben-to-pankow",
+          "u2-theodor-heuss-platz-to-pankow"
+        ],
+        "stations": [
+          "u2/sch-nhauser-allee",
+          "u2/eberswalder-stra-e",
+          "u2/alexanderplatz",
+          "u2/m-rkisches-museum",
+          "u2/anton-wilhelm-amo-stra-e",
+          "u2/deutsche-oper"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u2-ruhleben-to-pankow",
+          "u2-theodor-heuss-platz-to-pankow"
+        ],
+        "stations": [
+          "u2/rosa-luxemburg-platz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u2-pankow-to-ruhleben",
+          "u2-ruhleben-to-pankow"
+        ],
+        "stations": [
+          "u2/neu-westend",
+          "u2/olympia-stadion"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u2-ruhleben-to-pankow"
+        ],
+        "stations": [
+          "u2/ruhleben"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "u2-pankow-to-ruhleben",
+          "u2-pankow-to-theodor-heuss-platz"
+        ],
+        "stations": [
+          "u2/rosa-luxemburg-platz"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写侧式站台，靠右行车应开右，地图量出来站台在左边，没有定论",
+        "routes": [
+          "u2-pankow-to-ruhleben",
+          "u2-pankow-to-theodor-heuss-platz",
+          "u2-ruhleben-to-pankow",
+          "u2-theodor-heuss-platz-to-pankow"
+        ],
+        "stations": [
+          "u2/potsdamer-platz"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "u2-pankow-to-ruhleben",
+          "u2-pankow-to-theodor-heuss-platz",
+          "u2-ruhleben-to-pankow",
+          "u2-theodor-heuss-platz-to-pankow"
+        ],
+        "stations": [
+          "u2/mendelssohn-bartholdy-park",
+          "u2/b-lowstra-e",
+          "u2/zoologischer-garten"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "u2-pankow-to-ruhleben",
+          "u2-pankow-to-theodor-heuss-platz"
+        ],
+        "stations": [
+          "u2/bismarckstra-e"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "u2-ruhleben-to-pankow",
+          "u2-theodor-heuss-platz-to-pankow"
+        ],
+        "stations": [
+          "u2/kaiserdamm"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "u2-pankow-to-ruhleben",
+          "u2-pankow-to-theodor-heuss-platz",
+          "u2-ruhleben-to-pankow",
+          "u2-theodor-heuss-platz-to-pankow"
+        ],
+        "stations": [
+          "u2/ernst-reuter-platz",
+          "u2/sophie-charlotte-platz",
+          "u2/theodor-heuss-platz"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "u2-ruhleben-to-pankow",
+          "u2-theodor-heuss-platz-to-pankow"
+        ],
+        "stations": [
+          "u2/bismarckstra-e"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "u2-pankow-to-ruhleben",
+          "u2-pankow-to-theodor-heuss-platz"
+        ],
+        "stations": [
+          "u2/kaiserdamm"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写岛式站台，靠右行车应开左，地图量出来站台在右边，没有定论",
+        "routes": [
+          "u2-pankow-to-ruhleben"
+        ],
+        "stations": [
+          "u2/ruhleben"
+        ]
+      }
+    ],
+    "u3": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "u3-warschauer-stra-e-to-krumme-lanke",
+          "u3-krumme-lanke-to-warschauer-stra-e"
+        ],
+        "stations": [
+          "u3/warschauer-stra-e"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "u3-warschauer-stra-e-to-krumme-lanke",
+          "u3-krumme-lanke-to-warschauer-stra-e"
+        ],
+        "stations": [
+          "u3/schlesisches-tor",
+          "u3/g-rlitzer-bahnhof",
+          "u3/prinzenstra-e",
+          "u3/hallesches-tor",
+          "u3/m-ckernbr-cke"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u3-warschauer-stra-e-to-krumme-lanke",
+          "u3-krumme-lanke-to-warschauer-stra-e"
+        ],
+        "stations": [
+          "u3/kottbusser-tor",
+          "u3/hohenzollernplatz",
+          "u3/heidelberger-platz",
+          "u3/breitenbachplatz",
+          "u3/podbielskiallee",
+          "u3/dahlem-dorf",
+          "u3/freie-universit-t-thielplatz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u3-krumme-lanke-to-warschauer-stra-e"
+        ],
+        "stations": [
+          "u3/krumme-lanke"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u3-warschauer-stra-e-to-krumme-lanke",
+          "u3-krumme-lanke-to-warschauer-stra-e"
+        ],
+        "stations": [
+          "u3/gleisdreieck",
+          "u3/kurf-rstenstra-e",
+          "u3/fehrbelliner-platz",
+          "u3/r-desheimer-platz",
+          "u3/oskar-helene-heim",
+          "u3/onkel-toms-h-tte"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u3-warschauer-stra-e-to-krumme-lanke"
+        ],
+        "stations": [
+          "u3/nollendorfplatz",
+          "u3/wittenbergplatz"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u3-krumme-lanke-to-warschauer-stra-e"
+        ],
+        "stations": [
+          "u3/nollendorfplatz",
+          "u3/wittenbergplatz"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "u3-warschauer-stra-e-to-krumme-lanke",
+          "u3-krumme-lanke-to-warschauer-stra-e"
+        ],
+        "stations": [
+          "u3/augsburger-stra-e"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "站点条目写明两座侧式站台，建在原来两股轨道的位置上，车走中间。只有这一份",
+        "single": true,
+        "routes": [
+          "u3-warschauer-stra-e-to-krumme-lanke",
+          "u3-krumme-lanke-to-warschauer-stra-e"
+        ],
+        "stations": [
+          "u3/spichernstra-e"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写岛式站台，靠右行车应开左，地图量出来站台在右边，没有定论",
+        "routes": [
+          "u3-warschauer-stra-e-to-krumme-lanke"
+        ],
+        "stations": [
+          "u3/krumme-lanke"
+        ]
+      }
+    ],
+    "u4": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u4-nollendorfplatz-to-innsbrucker-platz"
+        ],
+        "stations": [
+          "u4/nollendorfplatz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u4-innsbrucker-platz-to-nollendorfplatz"
+        ],
+        "stations": [
+          "u4/nollendorfplatz",
+          "u4/rathaus-sch-neberg"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u4-nollendorfplatz-to-innsbrucker-platz",
+          "u4-innsbrucker-platz-to-nollendorfplatz"
+        ],
+        "stations": [
+          "u4/viktoria-luise-platz",
+          "u4/bayerischer-platz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u4-innsbrucker-platz-to-nollendorfplatz"
+        ],
+        "stations": [
+          "u4/innsbrucker-platz"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u4-nollendorfplatz-to-innsbrucker-platz"
+        ],
+        "stations": [
+          "u4/rathaus-sch-neberg"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写岛式站台，靠右行车应开左，地图量出来站台在右边，没有定论",
+        "routes": [
+          "u4-nollendorfplatz-to-innsbrucker-platz"
+        ],
+        "stations": [
+          "u4/innsbrucker-platz"
+        ]
+      }
+    ],
+    "u5": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u5-h-now-to-hauptbahnhof",
+          "u5-hauptbahnhof-to-h-now"
+        ],
+        "stations": [
+          "u5/h-now"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u5-h-now-to-hauptbahnhof",
+          "u5-kaulsdorf-nord-to-hauptbahnhof"
+        ],
+        "stations": [
+          "u5/biesdorf-s-d"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u5-h-now-to-hauptbahnhof"
+        ],
+        "stations": [
+          "u5/louis-lewin-stra-e"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u5-h-now-to-hauptbahnhof",
+          "u5-hauptbahnhof-to-h-now"
+        ],
+        "stations": [
+          "u5/hellersdorf",
+          "u5/cottbusser-platz",
+          "u5/kienberg-g-rten-der-welt"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u5-h-now-to-hauptbahnhof",
+          "u5-kaulsdorf-nord-to-hauptbahnhof",
+          "u5-hauptbahnhof-to-h-now",
+          "u5-hauptbahnhof-to-kaulsdorf-nord"
+        ],
+        "stations": [
+          "u5/kaulsdorf-nord",
+          "u5/elsterwerdaer-platz",
+          "u5/frankfurter-allee",
+          "u5/strausberger-platz",
+          "u5/museumsinsel",
+          "u5/unter-den-linden",
+          "u5/brandenburger-tor",
+          "u5/bundestag"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u5-h-now-to-hauptbahnhof",
+          "u5-kaulsdorf-nord-to-hauptbahnhof"
+        ],
+        "stations": [
+          "u5/hauptbahnhof"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "u5-hauptbahnhof-to-h-now"
+        ],
+        "stations": [
+          "u5/louis-lewin-stra-e"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "u5-hauptbahnhof-to-h-now",
+          "u5-hauptbahnhof-to-kaulsdorf-nord"
+        ],
+        "stations": [
+          "u5/wuhletal",
+          "u5/alexanderplatz",
+          "u5/hauptbahnhof"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写岛式站台，靠右行车应开左，地图量出来站台在右边，没有定论",
+        "routes": [
+          "u5-h-now-to-hauptbahnhof",
+          "u5-kaulsdorf-nord-to-hauptbahnhof"
+        ],
+        "stations": [
+          "u5/wuhletal",
+          "u5/alexanderplatz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u5-hauptbahnhof-to-h-now",
+          "u5-hauptbahnhof-to-kaulsdorf-nord"
+        ],
+        "stations": [
+          "u5/biesdorf-s-d"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u5-h-now-to-hauptbahnhof",
+          "u5-kaulsdorf-nord-to-hauptbahnhof",
+          "u5-hauptbahnhof-to-h-now",
+          "u5-hauptbahnhof-to-kaulsdorf-nord"
+        ],
+        "stations": [
+          "u5/tierpark",
+          "u5/friedrichsfelde",
+          "u5/lichtenberg",
+          "u5/magdalenenstra-e",
+          "u5/samariterstra-e",
+          "u5/frankfurter-tor",
+          "u5/weberwiese",
+          "u5/schillingstra-e"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "u5-h-now-to-hauptbahnhof",
+          "u5-kaulsdorf-nord-to-hauptbahnhof",
+          "u5-hauptbahnhof-to-h-now",
+          "u5-hauptbahnhof-to-kaulsdorf-nord"
+        ],
+        "stations": [
+          "u5/rotes-rathaus"
+        ]
+      }
+    ],
+    "u6": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u6-kurt-schumacher-platz-to-alt-mariendorf",
+          "u6-alt-mariendorf-to-kurt-schumacher-platz"
+        ],
+        "stations": [
+          "u6/kurt-schumacher-platz",
+          "u6/afrikanische-stra-e",
+          "u6/wedding",
+          "u6/schwartzkopffstra-e",
+          "u6/naturkundemuseum",
+          "u6/friedrichstra-e",
+          "u6/kochstra-e",
+          "u6/kaiserin-augusta-stra-e",
+          "u6/ullsteinstra-e",
+          "u6/westphalweg",
+          "u6/alt-mariendorf"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u6-kurt-schumacher-platz-to-alt-mariendorf"
+        ],
+        "stations": [
+          "u6/seestra-e",
+          "u6/reinickendorfer-stra-e"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "u6-kurt-schumacher-platz-to-alt-mariendorf",
+          "u6-alt-mariendorf-to-kurt-schumacher-platz"
+        ],
+        "stations": [
+          "u6/rehberge"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "u6-alt-mariendorf-to-kurt-schumacher-platz"
+        ],
+        "stations": [
+          "u6/seestra-e",
+          "u6/reinickendorfer-stra-e"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "u6-kurt-schumacher-platz-to-alt-mariendorf",
+          "u6-alt-mariendorf-to-kurt-schumacher-platz"
+        ],
+        "stations": [
+          "u6/leopoldplatz"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "u6-alt-mariendorf-to-kurt-schumacher-platz"
+        ],
+        "stations": [
+          "u6/unter-den-linden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u6-kurt-schumacher-platz-to-alt-mariendorf",
+          "u6-alt-mariendorf-to-kurt-schumacher-platz"
+        ],
+        "stations": [
+          "u6/oranienburger-tor",
+          "u6/stadtmitte",
+          "u6/hallesches-tor",
+          "u6/platz-der-luftbr-cke",
+          "u6/tempelhof",
+          "u6/alt-tempelhof"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u6-kurt-schumacher-platz-to-alt-mariendorf"
+        ],
+        "stations": [
+          "u6/mehringdamm"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "u6-kurt-schumacher-platz-to-alt-mariendorf"
+        ],
+        "stations": [
+          "u6/unter-den-linden"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u6-alt-mariendorf-to-kurt-schumacher-platz"
+        ],
+        "stations": [
+          "u6/mehringdamm"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u6-kurt-schumacher-platz-to-alt-mariendorf",
+          "u6-alt-mariendorf-to-kurt-schumacher-platz"
+        ],
+        "stations": [
+          "u6/paradestra-e"
+        ]
+      }
+    ],
+    "u7": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "u7-rathaus-spandau-to-rudow",
+          "u7-rudow-to-rathaus-spandau"
+        ],
+        "stations": [
+          "u7/rathaus-spandau",
+          "u7/wutzkyallee",
+          "u7/zwickauer-damm",
+          "u7/rudow"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "u7-rudow-to-rathaus-spandau"
+        ],
+        "stations": [
+          "u7/grenzallee"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u7-rathaus-spandau-to-rudow",
+          "u7-rudow-to-rathaus-spandau"
+        ],
+        "stations": [
+          "u7/altstadt-spandau",
+          "u7/mehringdamm",
+          "u7/rathaus-neuk-lln"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u7-rudow-to-rathaus-spandau"
+        ],
+        "stations": [
+          "u7/parchimer-allee"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "u7-rathaus-spandau-to-rudow",
+          "u7-rudow-to-rathaus-spandau"
+        ],
+        "stations": [
+          "u7/zitadelle"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u7-rathaus-spandau-to-rudow",
+          "u7-rudow-to-rathaus-spandau"
+        ],
+        "stations": [
+          "u7/haselhorst",
+          "u7/paulsternstra-e",
+          "u7/rohrdamm",
+          "u7/siemensdamm",
+          "u7/halemweg",
+          "u7/mierendorffplatz",
+          "u7/bismarckstra-e",
+          "u7/wilmersdorfer-stra-e",
+          "u7/adenauerplatz",
+          "u7/konstanzer-stra-e",
+          "u7/fehrbelliner-platz",
+          "u7/blissestra-e",
+          "u7/eisenacher-stra-e",
+          "u7/kleistpark",
+          "u7/yorckstra-e",
+          "u7/m-ckernbr-cke",
+          "u7/karl-marx-stra-e",
+          "u7/neuk-lln",
+          "u7/blaschkoallee",
+          "u7/lipschitzallee"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u7-rathaus-spandau-to-rudow"
+        ],
+        "stations": [
+          "u7/parchimer-allee"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u7-rathaus-spandau-to-rudow",
+          "u7-rudow-to-rathaus-spandau"
+        ],
+        "stations": [
+          "u7/jakob-kaiser-platz",
+          "u7/richard-wagner-platz",
+          "u7/berliner-stra-e",
+          "u7/bayerischer-platz",
+          "u7/gneisenaustra-e",
+          "u7/s-dstern",
+          "u7/hermannplatz",
+          "u7/britz-s-d",
+          "u7/johannisthaler-chaussee"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u7-rathaus-spandau-to-rudow"
+        ],
+        "stations": [
+          "u7/jungfernheide",
+          "u7/grenzallee"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写岛式站台，靠右行车应开左，地图量出来站台在右边，没有定论",
+        "routes": [
+          "u7-rudow-to-rathaus-spandau"
+        ],
+        "stations": [
+          "u7/jungfernheide"
+        ]
+      }
+    ],
+    "u8": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u8-wittenau-to-hermannstra-e",
+          "u8-hermannstra-e-to-wittenau"
+        ],
+        "stations": [
+          "u8/wittenau"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u8-wittenau-to-hermannstra-e",
+          "u8-paracelsus-bad-to-hermannstra-e"
+        ],
+        "stations": [
+          "u8/pankstra-e"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "de-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "u8-hermannstra-e-to-wittenau",
+          "u8-hermannstra-e-to-paracelsus-bad"
+        ],
+        "stations": [
+          "u8/kottbusser-tor"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u8-wittenau-to-hermannstra-e",
+          "u8-hermannstra-e-to-wittenau"
+        ],
+        "stations": [
+          "u8/rathaus-reinickendorf"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u8-wittenau-to-hermannstra-e"
+        ],
+        "stations": [
+          "u8/karl-bonhoeffer-nervenklinik"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u8-wittenau-to-hermannstra-e",
+          "u8-paracelsus-bad-to-hermannstra-e",
+          "u8-hermannstra-e-to-wittenau",
+          "u8-hermannstra-e-to-paracelsus-bad"
+        ],
+        "stations": [
+          "u8/paracelsus-bad",
+          "u8/residenzstra-e",
+          "u8/franz-neumann-platz-am-sch-fersee",
+          "u8/osloer-stra-e",
+          "u8/gesundbrunnen",
+          "u8/bernauer-stra-e",
+          "u8/rosenthaler-platz",
+          "u8/weinmeisterstra-e",
+          "u8/jannowitzbr-cke",
+          "u8/sch-nleinstra-e",
+          "u8/hermannplatz",
+          "u8/boddinstra-e",
+          "u8/leinestra-e",
+          "u8/hermannstra-e"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u8-hermannstra-e-to-wittenau",
+          "u8-hermannstra-e-to-paracelsus-bad"
+        ],
+        "stations": [
+          "u8/alexanderplatz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "u8-hermannstra-e-to-wittenau"
+        ],
+        "stations": [
+          "u8/karl-bonhoeffer-nervenklinik"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "u8-wittenau-to-hermannstra-e",
+          "u8-paracelsus-bad-to-hermannstra-e"
+        ],
+        "stations": [
+          "u8/alexanderplatz"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "u8-wittenau-to-hermannstra-e",
+          "u8-hermannstra-e-to-wittenau"
+        ],
+        "stations": [
+          "u8/lindauer-allee"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u8-hermannstra-e-to-wittenau",
+          "u8-hermannstra-e-to-paracelsus-bad"
+        ],
+        "stations": [
+          "u8/pankstra-e"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u8-wittenau-to-hermannstra-e",
+          "u8-paracelsus-bad-to-hermannstra-e",
+          "u8-hermannstra-e-to-wittenau",
+          "u8-hermannstra-e-to-paracelsus-bad"
+        ],
+        "stations": [
+          "u8/voltastra-e",
+          "u8/heinrich-heine-stra-e",
+          "u8/moritzplatz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u8-wittenau-to-hermannstra-e",
+          "u8-paracelsus-bad-to-hermannstra-e"
+        ],
+        "stations": [
+          "u8/kottbusser-tor"
+        ]
+      }
+    ],
+    "u9": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "u9-osloer-stra-e-to-rathaus-steglitz",
+          "u9-rathaus-steglitz-to-osloer-stra-e"
+        ],
+        "stations": [
+          "u9/osloer-stra-e",
+          "u9/spichernstra-e",
+          "u9/g-ntzelstra-e",
+          "u9/schlo-stra-e",
+          "u9/rathaus-steglitz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "u9-osloer-stra-e-to-rathaus-steglitz",
+          "u9-rathaus-steglitz-to-osloer-stra-e"
+        ],
+        "stations": [
+          "u9/nauener-platz",
+          "u9/leopoldplatz",
+          "u9/amrumer-stra-e",
+          "u9/birkenstra-e",
+          "u9/turmstra-e",
+          "u9/hansaplatz",
+          "u9/zoologischer-garten",
+          "u9/kurf-rstendamm",
+          "u9/friedrich-wilhelm-platz",
+          "u9/walther-schreiber-platz"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "u9-osloer-stra-e-to-rathaus-steglitz",
+          "u9-rathaus-steglitz-to-osloer-stra-e"
+        ],
+        "stations": [
+          "u9/westhafen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "de-stations",
+        "note": "站点条目写明：两侧站台，但和岛式一样从行车方向左边下车",
+        "routes": [
+          "u9-osloer-stra-e-to-rathaus-steglitz",
+          "u9-rathaus-steglitz-to-osloer-stra-e"
+        ],
+        "stations": [
+          "u9/berliner-stra-e"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "de-stations",
+        "note": "站点条目写两个方向各在一个厅里，各有一座侧式站台；地图上量得都在行车方向右边",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "u9-osloer-stra-e-to-rathaus-steglitz",
+          "u9-rathaus-steglitz-to-osloer-stra-e"
+        ],
+        "stations": [
+          "u9/bundesplatz"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

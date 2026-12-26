@@ -1,0 +1,71 @@
+{
+ "schema": "itrain.city-berths/1",
+ "note": "地图的线路关系和资料写的停车股道不一样时，这里逐条登记停哪一股，构建时把中线换过去。没有来源说明停哪一股的不登记，地图没画的股道不补。写法见 docs/07 和 data/shanghai/berths.md",
+ "sources": {
+  "zh-bijin": {
+   "title": "碧津站",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?oldid=95546254",
+   "accessed": "2026-12-25",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "caveat": "二手资料，不是运营方确认"
+  },
+  "overture-rail": {
+   "title": "Overture Maps 2026-12-16.0 交通主题的铁路线段",
+   "publisher": "Overture Maps Foundation；原始数据来自 OpenStreetMap contributors",
+   "url": "https://docs.overturemaps.org/guides/transportation/",
+   "accessed": "2026-12-25",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors，Overture Maps Foundation",
+   "level": "public",
+   "caveat": "只画了渡线的位置，没有写道岔型号。每条的编号和版本见 source/berths.json"
+  },
+  "gb-50157-turnout": {
+   "title": "GB 50157-2013《地铁设计规范》第 6.2 节条文说明：9 号道岔侧向 35 km/h",
+   "url": "https://gf.cabr-fire.com/m/article-11359.htm",
+   "accessed": "2026-12-25",
+   "licence": "只引用事实",
+   "level": "public",
+   "caveat": "条文转载页。是规范里的数，不是这几处道岔的实际限速"
+  }
+ },
+ "records": [
+  {
+   "id": "line3k-bijin-depart",
+   "route": "3k-bijin-to-jurenba",
+   "station": "碧津",
+   "track": "西侧上行股道",
+   "level": "public",
+   "side": "left",
+   "source": "zh-bijin",
+   "evidence": [
+    "zh-bijin",
+    "overture-rail"
+   ],
+   "after": null,
+   "before": 10176419082,
+   "path": [
+    {
+     "way": 460823019,
+     "from": 6480351962,
+     "to": 10176419083
+    },
+    {
+     "way": 1112341020,
+     "from": 10176419083,
+     "to": 10176419082
+    }
+   ],
+   "turnout": {
+    "kmh": 35,
+    "source": "gb-50157-turnout",
+    "note": "出站要走单渡线。单轨道岔的侧向限速没有查到，暂按钢轨 9 号道岔的 35 km/h 推定。道岔在哪里照地图，也是推定，没有配线图可对",
+    "ways": [
+     1112341020
+    ]
+   },
+   "note": "条目写从举人坝来的车停西侧上行站台，再反向驶出，经单渡线折返。地图的线路关系把发车画在东边那股，这里改从西边那股开出",
+   "undoWhen": "地图的线路关系把发车也画到这一股以后，或站前折返取消以后"
+  }
+ ]
+}

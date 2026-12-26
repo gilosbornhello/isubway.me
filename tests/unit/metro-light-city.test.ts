@@ -12,6 +12,7 @@ import { PLATFORM_TOP } from '../../src/world/exterior-path.ts'
 import { createRoutePath } from '../../src/world/exterior.ts'
 import { createRideLight } from '../../src/world/ride-light.ts'
 import { exteriorAt, styledPath } from './station-halls.shared.ts'
+import { readRise } from '../../tools/city-rise.ts'
 
 // 城里自己的灯：闵浦二桥下层一排小灯、桥下比桥上暗；街灯的灯头亮着，灯杆不亮。
 
@@ -37,7 +38,7 @@ test('闵浦二桥：每一节下层两侧各有一盏小灯，挂在上层桥�
 })
 
 test('整座桥从头开到尾：驾驶台的日光处处是个数，桥中间不黑；桁架两头和一节多长不随窗口变', () => {
-  const routes = createShanghaiRoutes(network), bridge = createRiverBridge(routes) ?? assert.fail('没有桥'), heights = createTrackHeights(network), { size } = bridge
+  const routes = createShanghaiRoutes(network), bridge = createRiverBridge(routes) ?? assert.fail('没有桥'), heights = createTrackHeights(network, readRise('shanghai')), { size } = bridge
   for (const id of ['5-xinzhuang-to-fengxian-xincheng', '5-fengxian-xincheng-to-xinzhuang']) {
     const path = { ...createRoutePath(routes.route(id), heights.along(id)), carries: bridge.carries, trussPanelM: size.lengthM / size.panels }, light = createRideLight(), { lengthM } = routes.route(id)
     const starts: number[] = [], shades: number[] = []

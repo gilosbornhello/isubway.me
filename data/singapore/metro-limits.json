@@ -1,0 +1,70 @@
+{
+  "schema": "itrain.city-limits/1",
+  "version": "0.1.0",
+  "note": "分段限速，由 tools/city-build.ts 从 network.json 的轨道走向按弯道半径推出，全部是推定，不是这条线的真实限速。算法和上海同一套，见 data/shanghai/metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，null 是没有弯道限制，取代表列车的车速上限。没有查到这条线的设计最小半径，所以没有兜底，地图折线粗的地方可能偏低。超高和系数用新加坡陆路交通管理局 2010 年的设计标准，取绝对上限。各线实际设了多少超高没有查到。",
+  "sources": {
+    "lta-cdc": {
+      "title": "Civil Design Criteria for Road and Rail Transit Systems E/GD/09/106/A1",
+      "publisher": "Land Transport Authority",
+      "url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/civil_standards/pdf/DC_EGD09106A1_Overall.pdf",
+      "date": "2010-02",
+      "accessed": "2026-12-25",
+      "scope": "线路设计：平衡超高 11.82V²/R，整体道床超高最大 150 mm，欠超高最大 110 mm。2010 年的版本，后来有修订",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public"
+    },
+    "network": {
+      "title": "本城线网包：轨道走向",
+      "publisher": "OpenStreetMap contributors, ODbL 1.0",
+      "url": "data/singapore/network.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "地图折线，半径只能估计",
+      "licence": "ODbL 1.0",
+      "level": "public"
+    },
+    "fleets": {
+      "title": "本城车辆配置：代表列车的车速上限",
+      "publisher": "isubway.me",
+      "url": "data/singapore/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "全线最高速度，不是区间限速",
+      "licence": "本项目整理的事实",
+      "level": "inferred"
+    }
+  },
+  "method": {
+    "stepM": 10,
+    "windowM": 120,
+    "cantMm": 150,
+    "cantDeficiencyMm": 110,
+    "cantFactor": 11.82,
+    "roundKmh": 5,
+    "minLowM": 200,
+    "minHighM": 300,
+    "level": "inferred",
+    "source": "lta-cdc"
+  },
+  "network": "d907f5d5f8af135bf3292ee2404118cb96db601b8c77066a4d67b2f4319c61f6",
+  "routes": {
+  "nsl-jurong-east-to-marina-south-pier": {"topKmh":80,"lengthM":45208.33,"rows":[[45208.33,80,null]]},
+  "nsl-marina-south-pier-to-jurong-east": {"topKmh":80,"lengthM":45215.12,"rows":[[45215.12,80,null]]},
+  "ewl-pasir-ris-to-tuas-link": {"topKmh":80,"lengthM":49818.86,"rows":[[17770,80,null],[17970,75,269],[20030,80,null],[20240,75,274],[22070,80,null],[22280,75,277],[49818.86,80,null]]},
+  "ewl-tuas-link-to-pasir-ris": {"topKmh":80,"lengthM":49755.23,"rows":[[27570,80,null],[27770,75,277],[29090,80,null],[29760,75,276],[31800,80,null],[32010,75,279],[49755.23,80,null]]},
+  "cgl-tanah-merah-to-changi-airport": {"topKmh":80,"lengthM":6866.34,"rows":[[6866.34,80,null]]},
+  "cgl-changi-airport-to-tanah-merah": {"topKmh":80,"lengthM":6681.37,"rows":[[6681.37,80,null]]},
+  "nel-harbourfront-to-punggol-coast": {"topKmh":90,"lengthM":21157.92,"rows":[[4830,90,null],[5040,85,354],[21157.92,90,null]]},
+  "nel-punggol-coast-to-harbourfront": {"topKmh":90,"lengthM":21145.65,"rows":[[21145.65,90,null]]},
+  "ccl-inner": {"topKmh":75,"lengthM":36509.3,"rows":[[33990,75,null],[34190,70,253],[36509.3,75,null]]},
+  "ccl-outer": {"topKmh":75,"lengthM":36746.1,"rows":[[1020,75,null],[1230,70,253],[36746.1,75,null]]},
+  "ccb-dhoby-ghaut-to-prince-edward-road": {"topKmh":75,"lengthM":35856.37,"rows":[[1990,75,null],[2240,55,146],[35856.37,75,null]]},
+  "ccb-prince-edward-road-to-dhoby-ghaut": {"topKmh":75,"lengthM":36097.06,"rows":[[33810,75,null],[34090,50,133],[36097.06,75,null]]},
+  "dtl-bukit-panjang-to-expo": {"topKmh":80,"lengthM":41350.77,"rows":[[20830,80,null],[21060,65,212],[34210,80,null],[34600,75,282],[41000,80,null],[41350.77,75,286]]},
+  "dtl-expo-to-bukit-panjang": {"topKmh":80,"lengthM":41432.11,"rows":[[6640,80,null],[6850,75,290],[13780,80,null],[13990,75,286],[20250,80,null],[20480,65,205],[41432.11,80,null]]},
+  "tel-woodlands-north-to-bayshore": {"topKmh":90,"lengthM":40235.99,"rows":[[750,90,null],[1280,80,301],[2030,90,null],[2240,85,353],[4940,90,null],[5140,80,326],[6180,90,null],[6930,80,299],[7420,90,null],[7620,85,362],[10410,90,null],[10870,85,339],[11320,80,293],[12110,90,null],[12310,85,367],[13190,90,null],[13600,75,259],[16720,90,null],[17070,80,307],[18220,90,null],[18430,85,333],[18860,90,null],[19230,85,341],[19430,80,305],[20020,90,null],[20530,80,300],[20990,90,null],[21440,85,338],[21800,90,null],[22520,80,296],[23010,90,null],[23210,75,264],[24590,90,null],[24800,80,295],[25690,90,null],[26150,80,298],[26360,75,278],[27860,90,null],[28200,80,328],[29800,90,null],[30010,85,350],[30990,90,null],[31220,85,329],[31570,75,273],[32170,90,null],[32380,85,364],[33840,90,null],[34050,85,342],[40235.99,90,null]]},
+  "tel-bayshore-to-woodlands-north": {"topKmh":90,"lengthM":40242.68,"rows":[[6180,90,null],[6390,85,341],[7860,90,null],[8060,85,361],[8640,90,null],[8870,80,293],[9150,75,284],[10160,90,null],[10360,85,329],[12020,90,null],[12280,80,297],[13850,90,null],[14080,75,277],[14540,80,307],[15350,90,null],[15600,75,288],[16980,90,null],[17220,70,249],[17680,90,null],[17900,75,288],[18140,80,292],[18340,85,343],[18740,90,null],[19200,85,352],[19550,90,null],[20010,85,331],[20220,75,290],[20800,90,null],[21010,80,304],[21330,85,340],[21840,90,null],[22040,85,340],[23180,90,null],[23480,80,292],[26650,90,null],[26870,80,295],[27080,75,277],[27950,90,null],[28150,85,357],[28880,90,null],[29360,80,292],[29840,85,335],[32610,90,null],[32820,85,363],[33300,90,null],[34030,80,303],[35080,90,null],[35280,80,320],[37030,90,null],[37240,80,326],[38930,90,null],[39260,85,334],[39490,75,289],[40242.68,90,null]]},
+  "ccb-dhoby-ghaut-to-stadium": {"topKmh":75,"lengthM":4878.84,"rows":[[1990,75,null],[2240,55,146],[4878.84,75,null]]},
+  "ccb-stadium-to-dhoby-ghaut": {"topKmh":75,"lengthM":4865.84,"rows":[[2580,75,null],[2860,50,133],[4865.84,75,null]]}
+  }
+}

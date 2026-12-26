@@ -735,7 +735,9 @@ export const TRAIN = {
   floor: finish(0x6f7573, 0.5, 0, 0.18), inside: finish(0xc9cecb, 0.5, 0, 0.3), ceiling: finish(0xd9dcd8, 0.6, 0, 0.45), light: finish(0xffffff, 0.6, 0, 1), seat: finish(0x6d7a80, 0.5, 0, 0.25), pole: finish(0xb9c0c2, 0.3, 0.6, 0.12),
 } as const
 /** 车身各处离轨面的高度，推定 */
-const SKIN = { skirtM: 0.36, lineM: 1.5, lineTopM: 1.555, sillM: 1.95, headM: 2.82, eavesM: 3.12 } as const
+const SKIN = { lineM: 1.5, lineTopM: 1.555, sillM: 1.95, headM: 2.82, eavesM: 3.12 } as const
+/** 车体下沿离轨面。钢轮车只比地板低一点，底下露出转向架和设备；胶轮车裙板垂得低。推定 */
+export const skirtOf = ({ isTyred = false }: { readonly isTyred?: boolean }): number => (isTyred ? 0.36 : 0.88)
 /** 车端缩进这么多，两节之间留出风挡 */
 const CAR_GAP_M = 0.25
 const DOOR_OFFSET_M = 0.03
@@ -750,14 +752,14 @@ const LOCAL_FRAME: TrackFrame = {
 }
 
 /** 一节车。左侧是真的门洞，看得进车厢；门扇另画。右侧站台门常闭，画成整面 */
-export function drawCar(pen: Pen, car: Car, { widthM, heightM, doorsPerCar }: Pick<VehicleShape, 'widthM' | 'heightM' | 'doorsPerCar'>): void {
+export function drawCar(pen: Pen, car: Car, { widthM, heightM, doorsPerCar, isTyred }: Pick<VehicleShape, 'widthM' | 'heightM' | 'doorsPerCar'> & { readonly isTyred?: boolean }): void {
   const half = widthM / 2, halfM = (car.rearM - car.frontM) / 2, middleM = (car.rearM + car.frontM) / 2, inner = half - 0.09
   const toLocal = (behindM: number) => middleM - behindM
   const whole = { fromM: -halfM + (car.cab === 'rear' ? 0 : CAR_GAP_M), toM: halfM - (car.cab === 'front' ? 0 : CAR_GAP_M) }
   const run = (range: Range, outline: Shape, finishes: readonly Finish[]): void => loft(pen, LOCAL_FRAME, range, [], { outline, finishes, stepM: LONG_M })
   /** 左侧外皮：从下往上，正面朝左 */
   const skin = (range: Range, bottom: number, top: number, face: Finish): void => run(range, [[-half, bottom], [-half, top]], [face])
-  const { body, teal, under, roof, glass, floor, inside, ceiling, light, seat, pole } = TRAIN, { skirtM, lineM, lineTopM, sillM, headM, eavesM } = SKIN
+  const { body, teal, under, roof, glass, floor, inside, ceiling, light, seat, pole } = TRAIN, { lineM, lineTopM, sillM, headM, eavesM } = SKIN, skirtM = skirtOf(isTyred === undefined ? {} : { isTyred })
 
   const holes = doorsOf(car, doorsPerCar).map((doorM): Range => ({ fromM: toLocal(doorM) - DOOR.widthM / 2, toM: toLocal(doorM) + DOOR.widthM / 2 }))
   skin(whole, skirtM, DOOR.bottomM, body)
@@ -774,7 +776,7 @@ export function drawCar(pen: Pen, car: Car, { widthM, heightM, doorsPerCar }: Pi
   // 车顶从左往右；右侧从上往下
   run(whole, [[-half, eavesM], [-half + 0.14, 3.46], [-half + 0.55, heightM - 0.09], [0, heightM], [half - 0.55, heightM - 0.09], [half - 0.14, 3.46], [half, eavesM]], [body, roof, roof, roof, roof, body])
   run(whole, [[half, eavesM], [half, headM], [half, sillM], [half, lineTopM], [half, lineM], [half, skirtM]], [body, glass, body, teal, body])
-  run({ fromM: whole.fromM + 0.6, toM: whole.toM - 0.6 }, rectangle(-half + 0.25, half - 0.25, 0.12, skirtM + 0.02), [under])
+  run({ fromM: whole.fromM + 0.6, toM: whole.toM - 0.6 }, rectangle(-half + 0.25, half - 0.25, skirtM - 0.24, skirtM + 0.02), [under])
   for (const isAway of [false, true]) {
     const at = isAway ? whole.toM : whole.fromM, isCab = car.cab === (isAway ? 'front' : 'rear')
     drawCap(pen, LOCAL_FRAME, at, levelLine(-half, half, skirtM), levelLine(-half, half, eavesM), body, { isAway })
@@ -807,6 +809,8 @@ function drawLeaf(pen: Pen): void {
   face(whole, lineM, lineTopM, TRAIN.teal)
   face(whole, lineTopM, DOOR.topM + 0.04, TRAIN.leaf)
   face({ fromM: whole.fromM + 0.1, toM: whole.toM - 0.1 }, 1.72, 2.84, TRAIN.glass, 0.004)
+  // 两扇门碰头的地方各有一条黑胶边，关着时看得出门缝
+  for (const at of [whole.fromM, whole.toM - 0.022]) face({ fromM: at, toM: at + 0.022 }, DOOR.bottomM - 0.04, DOOR.topM + 0.04, TRAIN.under, 0.005)
   for (const isAway of [false, true]) {
     drawCap(pen, LOCAL_FRAME, isAway ? whole.toM : whole.fromM, levelLine(lateral, lateral + DOOR_OFFSET_M, DOOR.bottomM - 0.04), levelLine(lateral, lateral + DOOR_OFFSET_M, DOOR.topM + 0.04), TRAIN.under, { isAway })
   }
@@ -823,7 +827,7 @@ export interface Train {
   eachCar(frontM: number, origin: Section, use: (index: number, matrix: Matrix4) => void): void
   dispose(): void
 }
-export interface TrainOptions { readonly frame: TrackFrame; readonly vehicle: VehicleShape; readonly material: Material }
+export interface TrainOptions { readonly frame: TrackFrame; readonly vehicle: VehicleShape & { readonly isTyred?: boolean }; readonly material: Material }
 
 const CAR_QUADS = 700
 

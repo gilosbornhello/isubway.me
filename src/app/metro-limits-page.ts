@@ -8,7 +8,7 @@ import type { RouteGeometry } from '../line/shanghai-route.ts'
 import { createLimitSign, createModePicker } from '../ui/metro-limits.ts'
 import type { Evidence } from '../ui/report.ts'
 import { limitText } from '../ui/text.metro-limits.zh.ts'
-import { createLimitWatch, dropFirst, limitEvidence, type DriveMode, type LimitSight, type LimitWatch } from './metro-limits-run.ts'
+import { createLimitWatch, dropFirst, limitEvidence, mostShownKmh, type DriveMode, type LimitSight, type LimitWatch } from './metro-limits-run.ts'
 
 // 全网驾驶页上和限速有关的一切：选开法、挂限速牌、说哪句提示、到终点给成绩单。metro.ts 只接线。
 
@@ -27,13 +27,15 @@ export interface LimitMoment {
   readonly say: string | null
   /** 到站之前先要为降速减速时，代替「离站约多少米开始刹车」。没有为 null */
   readonly plan: string | null
-  /** 小屏上的「最快」最多写多少，轻松开为 null */
+  /** 小屏上的「最快」最多写多少，两种开法都不高于限速牌。系统在开时为 null */
   readonly mostKmh: number | null
 }
-export interface LimitedTrain { readonly rules: MetroRules; readonly lengthM: number; readonly pilot?: { readonly isOn: boolean } | undefined }
+export interface LimitedTrain { readonly rules: MetroRules; readonly lengthM: number; readonly pilot?: { readonly isOn: boolean } | undefined; /** 练习指定的开法，不管选线页上选了什么 */ readonly mode?: DriveMode | undefined; /** 路上有事时另有人看守，限速会变，也会是 0。不给就照旧 */ readonly events?: (LimitWatch & { spans(): readonly SpeedLimit[] }) | undefined }
 export interface LimitDesk {
   /** 照平时的方式开：总是守限速，「轻松开、按限速开」不能选 */
   setAuto(isAuto: boolean): void
+  readonly mode: DriveMode
+  setMode(mode: DriveMode): void
   /** 准备一趟，返回交给 metro-run.ts 的看守。lengthM 是选中的那种车整列多长；有 pilot 就是照平时的方式开 */
   begin(route: RouteGeometry, plan: TripPlan, train: LimitedTrain): LimitWatch
   /** 每画一次叫一次 */
@@ -53,7 +55,7 @@ export interface LimitDesk {
 }
 
 export function createLimitDesk(page: HTMLElement, window: HTMLElement): LimitDesk {
-  let mode: DriveMode = 'easy', isAuto = false, trip: { readonly watch: LimitWatch; readonly limits: RouteLimits; readonly spans: readonly SpeedLimit[]; readonly lengthM: number; readonly rules: MetroRules; readonly pilot: LimitedTrain['pilot'] } | null = null
+  let mode: DriveMode = 'easy', isAuto = false, trip: { readonly watch: LimitWatch; readonly limits: RouteLimits; readonly spans: () => readonly SpeedLimit[]; readonly lengthM: number; readonly rules: MetroRules; readonly pilot: LimitedTrain['pilot']; readonly hasZero: boolean } | null = null
   let held: { readonly say: string; readonly untilTick: number } | null = null
   const sign = createLimitSign(), picker = createModePicker((next) => { mode = next; picker.show(mode, isAuto) })
   picker.show(mode, isAuto)
@@ -72,27 +74,29 @@ export function createLimitDesk(page: HTMLElement, window: HTMLElement): LimitDe
     return sight.isNear && handle > 0 ? say.near(sight.soonKmh) : null
   }
 
-  const limitKmh = ({ x }: MetroSnapshot): number | null => (trip && limitAt(trip.spans, x, trip.lengthM)) || null
+  const limitKmh = ({ x }: MetroSnapshot): number | null => { const kmh = trip && limitAt(trip.spans(), x, trip.lengthM); return trip?.hasZero ? kmh : kmh || null }
 
   return {
+    get mode() { return mode },
+    setMode(next) { mode = next; picker.show(mode, isAuto) },
     setAuto(next) { isAuto = next; picker.show(mode, isAuto) },
-    begin(route, plan, { rules, lengthM, pilot }) {
-      const limits = limitsOf(route.id), spans = tripLimits(limits, plan, route.loop), watch = createLimitWatch({ mode: pilot ? 'limits' : mode, plan, limits: spans, lengthM, rules })
+    begin(route, plan, { rules, lengthM, pilot, events, mode: fixed }) {
+      const limits = limitsOf(route.id), spans = tripLimits(limits, plan, route.loop), watch = events ?? createLimitWatch({ mode: pilot ? 'limits' : fixed ?? mode, plan, limits: spans, lengthM, rules })
       held = null
-      trip = { watch, limits, spans, lengthM, rules, pilot }
+      trip = { watch, limits, spans: events ? events.spans : () => spans, lengthM, rules, pilot, hasZero: events !== undefined }
       return watch
     },
     update(now, handle) {
       if (!trip) throw new Error('还没有发车')
-      const { watch, limits, rules, pilot } = trip, isDriven = pilot?.isOn ?? false, sight = watch.sight(now), first = dropFirst(now, sight, rules), isGuarded = watch.mode === 'limits', fresh = isGuarded && !isDriven ? sayOf(now, handle, sight, rules) : null
+      const { watch, limits, rules, pilot, hasZero } = trip, isDriven = pilot?.isOn ?? false, sight = watch.sight(now), first = dropFirst(now, sight, rules), isGuarded = watch.mode === 'limits', fresh = isGuarded && !isDriven ? sayOf(now, handle, sight, rules) : null
       // 系统在开时由自动运行那边说话，这些「按 X、按 S」不是给它听的
       if (isDriven) held = null
       else if (fresh) held = { say: fresh, untilTick: now.tick + HOLD_TICKS }
       // 已经照做了、停下了就不必留着；重开后步数倒回去，也不留
       else if (held && (now.tick >= held.untilTick || now.tick < held.untilTick - HOLD_TICKS || now.v <= 0 || handle <= 0)) held = null
       const isOver = isGuarded && (sight.isOver || sight.intervention !== 'none'), isSoon = isGuarded && !isDriven && (sight.shouldBrake || sight.isNear)
-      sign.update({ limitKmh: sight.limitKmh, next: sight.next, mode: pilot ? (isDriven ? 'auto' : 'taken') : watch.mode, isCited: isCitedAt(limits, now.x), tone: isOver ? 'over' : isSoon ? 'soon' : 'plain' })
-      return { needleKmh: sight.limitKmh || limits.topKmh, isOver, say: held?.say ?? null, plan: isGuarded && !isDriven && first ? limitText.say.ahead(first.aheadM, first.kmh) : null, mostKmh: isDriven ? null : watch.mostKmh(now) }
+      sign.update({ limitKmh: sight.limitKmh, isZero: hasZero, next: sight.next, mode: pilot ? (isDriven ? 'auto' : 'taken') : watch.mode, isCited: isCitedAt(limits, now.x), tone: isOver ? 'over' : isSoon ? 'soon' : 'plain' })
+      return { needleKmh: hasZero ? sight.limitKmh : sight.limitKmh || limits.topKmh, isOver, say: held?.say ?? null, plan: isGuarded && !isDriven && first ? limitText.say.ahead(first.aheadM, first.kmh) : null, mostKmh: isDriven ? null : watch.mostKmh(now) ?? mostShownKmh(trip.spans(), now, trip.lengthM, rules) }
     },
     limitKmh,
     get isInferred() { return trip?.limits.rows.some(([, , , source]) => source === undefined) ?? true },

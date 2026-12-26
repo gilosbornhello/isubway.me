@@ -1,0 +1,160 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "各线工作日的行车间隔，秒。hours 是早高峰起止、晚高峰起止，7:00–9:00、17:00–19:30，燕房线、19 号线照运营方自己的划法；other 只算晚高峰以后到 24:00。4、14、16、17 号线由官网的时刻表逐趟数出来，是平均间隔。其余线是公告或报道里的最小间隔，只写原文说到的时段和区段。null 是没查到。两个数的，前一个是从 between 前一站往后一站，后一个反过来。八通线并在 1 号线里，大兴线并在 4 号线里，各自没有单独的车。",
+  "sources": {
+    "mtr-table": {
+      "title": "4 号线及大兴线、14 号线、16 号线、17 号线列车时刻表",
+      "publisher": "北京京港地铁有限公司",
+      "url": "https://www.mtr.bj.cn/service/line/timetable/line-4.html",
+      "date": "页面没写，查阅日 2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "25 座站工作日每一趟的发车时刻，只取算出来的间隔和首末班车",
+      "licence": "网页没有写可以转载，图片不进仓库，只引用算出来的数",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "bj-moa": {
+      "title": "通知公告：2026 年服务承诺，承诺四 科学制定列车运行间隔",
+      "publisher": "北京市轨道交通运营管理有限公司",
+      "url": "https://www.bjmoa.cn/newsInfo_8216.html",
+      "date": "2026",
+      "accessed": "2026-12-25",
+      "scope": "燕房线、大兴机场线、19 号线各时段的间隔",
+      "licence": "网页没有写可以转载，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "bj-jtw-2020": {
+      "title": "10 号线加入“双超”家族，最小运行间隔缩至 1 分 45 秒",
+      "publisher": "北京市交通委员会",
+      "url": "https://jtw.beijing.gov.cn/xxgk/dtxx/202004/t20200420_1859811.html",
+      "date": "2020-04-20",
+      "accessed": "2026-12-25",
+      "scope": "10 号线早晚高峰的最小间隔；1、5、9、10 号线 1 分 45 秒，2、6、8、13 号线和昌平线跑进 2 分",
+      "licence": "网页没有写可以转载，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "bj-2020": {
+      "title": "北京地铁开启超常超强运营，行车间隔达到全国最小",
+      "publisher": "界面新闻",
+      "url": "https://www.jiemian.com/article/4195149.html",
+      "date": "2020-04",
+      "accessed": "2026-12-25",
+      "scope": "6、15 号线高峰的最小间隔",
+      "licence": "网页没有写可以转载，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "bj-1-batong": {
+      "title": "北京地铁 1 号线（第 96229616 版）",
+      "publisher": "中文维基百科",
+      "url": "https://zh.wikipedia.org/wiki/北京地铁1号线",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "贯通运营后早晚高峰的最小间隔、区间车在哪里折返",
+      "licence": "CC BY-SA 4.0，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "bj-2": {
+      "title": "北京地铁首末班车时间和间隔",
+      "publisher": "北京旅游网",
+      "url": "https://www.visitbeijing.com.cn/article/47QsCyI28UU",
+      "date": "约 2024 年",
+      "accessed": "2026-12-25",
+      "scope": "2 号线早晚高峰和中午的间隔。由搜索服务转述，原页没有打开",
+      "licence": "网页没有写可以转载，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "bj-3-12": {
+      "title": "地铁 3 号线一期、12 号线开通",
+      "publisher": "北京市人民政府",
+      "url": "https://www.beijing.gov.cn/ywdt/gzdt/202412/t20241215_3965616.html",
+      "date": "2024-12-15",
+      "accessed": "2026-12-25",
+      "scope": "3 号线一期、12 号线平日最小间隔和首末班车",
+      "licence": "网页没有写可以转载，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "bj-9": {
+      "title": "北京地铁 9 号线（第 94231537 版）",
+      "publisher": "中文维基百科",
+      "url": "https://zh.wikipedia.org/wiki/北京地铁9号线",
+      "date": "2026-09-07",
+      "accessed": "2026-12-25",
+      "scope": "2019-12-31 起各时段的间隔",
+      "licence": "CC BY-SA 4.0，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "bj-18": {
+      "title": "北京最新地铁线网图来了！3 条（段）新地铁",
+      "publisher": "澎湃新闻",
+      "url": "https://m.thepaper.cn/newsDetail_forward_32265406",
+      "date": "2025-12",
+      "accessed": "2026-12-25",
+      "scope": "18 号线工作日的最小间隔",
+      "licence": "网页没有写可以转载，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "bj-fangshan": {
+      "title": "北京地铁房山线（第 96102108 版）",
+      "publisher": "中文维基百科",
+      "url": "https://zh.wikipedia.org/wiki/北京地铁房山线",
+      "date": "2026-12-14",
+      "accessed": "2026-12-25",
+      "scope": "早晚高峰的最小间隔、区间车在哪里折返",
+      "licence": "CC BY-SA 4.0，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    },
+    "bj-first-last": {
+      "title": "北京地铁线路图与首末班车时刻 2026",
+      "publisher": "中国吧城市库",
+      "url": "https://zgba.com/city/beijing/ditie.html",
+      "date": "2026-09-24",
+      "accessed": "2026-12-25",
+      "scope": "除 4、14、16、17 号线以外各线的首末班车。网页写明 2026 年 9 月由官网抄来，没有和官网核对",
+      "licence": "网页没有写可以转载，只引用单条事实",
+      "level": "inferred",
+      "reuse": "facts"
+    }
+  },
+  "unknown": {
+    "7": "只查到双休日的间隔（市交通委 2021-01），工作日没有查到",
+    "11": "官网打不开，报道里没有写工作日的间隔",
+    "s1": "官网打不开，报道里没有写工作日的间隔",
+    "xijiao": "百科写平日 5 到 6 分一趟，没有出处和时段，没有采用",
+    "yizhuang": "只查到 2015 年和 2020 年两种高峰说法，差近一倍，和现在的对不上",
+    "batong": "并在 1 号线里开，没有单独的车",
+    "daxing": "并在 4 号线里开，没有单独的车"
+  },
+  "lines": {
+    "1": {"hours":[7,9,17,19.5],"level":"secondary","kind":"least","source":"bj-1-batong","date":"2021-08-29 起 1 号线、八通线贯通后的运行图；之后有没有改没有查到","trains":[{"from":"pingguoyuan","to":"universal-resort","first":"05:09","last":"22:47"},{"from":"universal-resort","to":"pingguoyuan","first":"05:09","last":"22:34"}],"zones":[{"between":["pingguoyuan","gucheng"],"am":null,"flat":null,"pm":null,"other":null},{"between":["gucheng","gongzhufen"],"am":null,"flat":null,"pm":140,"other":null},{"between":["gongzhufen","guoyuan"],"am":105,"flat":null,"pm":140,"other":null},{"between":["guoyuan","universal-resort"],"am":null,"flat":null,"pm":null,"other":null}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。早高峰的区间车在公主坟和果园之间，晚高峰在古城和果园之间，别的段没有查到。早高峰 105 秒和市交通委 2020 年 4 月的说法一样。首末班车是二手网页转抄的官网数据"},
+    "2": {"hours":[7,9,17,19.5],"level":"secondary","kind":"mixed","source":"bj-2","date":"约 2024 年，生效日期未知，查阅日 2026-12-25","zones":[{"between":["inner","outer"],"am":120,"flat":270,"pm":120,"other":null}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。中午 4 分 30 秒。首末班车官网分段写，环线没有起点，没有列。早晚高峰两格是最密的一阵（least），平峰是平均（average）"},
+    "3": {"hours":[7,9,17,19.5],"level":"public","kind":"least","source":"bj-3-12","date":"2024-12-15 开通时的运行图","trains":[{"from":"dongsi-shitiao","to":"dongbabei","first":"05:35","last":"23:25"},{"from":"dongbabei","to":"dongsi-shitiao","first":"05:05","last":"22:50"}],"zones":[{"between":["dongsi-shitiao","dongbabei"],"am":240,"flat":null,"pm":240,"other":null}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。开通公告写工作日最小 4 分，没有分早晚。首末班车也由开通公告写明"},
+    "4": {"hours":[7,9,17,19.5],"level":"derived","kind":"average","source":"mtr-table","date":"生效日期未知，查阅日 2026-12-25，工作日","trains":[{"from":"anheqiaobei","to":"tiangongyuan","first":"04:58","last":"22:48"},{"from":"tiangongyuan","to":"anheqiaobei","first":"05:05","last":"22:45"}],"zones":[{"between":["anheqiaobei","xiyuan"],"am":[220,210],"flat":235,"pm":135,"other":[230,255]},{"between":["xiyuan","haidian-huangzhuang"],"am":[225,135],"flat":[235,230],"pm":135,"other":[230,265]},{"between":["haidian-huangzhuang","gongyixiqiao"],"am":[160,125],"flat":230,"pm":[135,140],"other":[215,280]},{"between":["gongyixiqiao","xingong"],"am":[150,125],"flat":255,"pm":[135,150],"other":[315,295]},{"between":["xingong","huangcun-xidajie"],"am":[190,170],"flat":325,"pm":[200,260],"other":[380,375]},{"between":["huangcun-xidajie","tiangongyuan"],"am":[280,250],"flat":320,"pm":[210,270],"other":[355,385]}],"note":"京港地铁各站时刻表的图片，认字后逐趟数：安河桥北、西苑、海淀黄庄、国家图书馆、西直门、西单、马家堡、公益西桥、新宫、黄村西大街、天宫院。每段写的是上一座查过的站发车的间隔，区间车在两座站之间哪里折返没有逐站查。4 号线和大兴线贯通，合成一条写"},
+    "5": {"hours":[7,9,17,19.5],"level":"public","kind":"least","source":"bj-jtw-2020","date":"2020-04-22 起的工作日运行图；之后有没有改没有查到","trains":[{"from":"tiantongyuan-north","to":"songjiazhuang","first":"04:59","last":"22:47"},{"from":"songjiazhuang","to":"tiantongyuan-north","first":"05:19","last":"23:10"}],"zones":[{"between":["tiantongyuan-north","songjiazhuang"],"am":105,"flat":null,"pm":null,"other":null}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。另有百科写 2 分 15 秒，没有出处和日期，没有采用。首末班车是二手网页转抄的官网数据，级别比间隔低"},
+    "6": {"hours":[7,9,17,19.5],"level":"secondary","kind":"least","source":"bj-2020","date":"2020-04 的工作日运行图；之后线路两头延长，有没有改没有查到","trains":[{"from":"jinanqiao","to":"luyang","first":"05:06","last":"22:24"},{"from":"luyang","to":"jinanqiao","first":"05:29","last":"22:44"}],"zones":[{"between":["jinanqiao","chaoyangmen"],"am":null,"flat":null,"pm":null,"other":null},{"between":["chaoyangmen","caofang"],"am":120,"flat":null,"pm":120,"other":null},{"between":["caofang","luyang"],"am":null,"flat":null,"pm":null,"other":null}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。区间车在朝阳门和草房之间最密，别的段没有查到。首末班车是二手网页转抄的官网数据"},
+    "8": {"hours":[7,9,17,19.5],"level":"public","kind":"least","source":"bj-jtw-2020","date":"2020-04-22 起的工作日运行图；之后有没有改没有查到；当时南北两段还没接通","trains":[{"from":"zhuxinzhuang","to":"yinghai","first":"05:09","last":"22:40"},{"from":"yinghai","to":"zhuxinzhuang","first":"05:06","last":"23:01"}],"zones":[{"between":["zhuxinzhuang","yinghai"],"am":120,"flat":null,"pm":null,"other":null}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。原文是“跑进 2 分间隔”。首末班车是二手网页转抄的官网数据，级别比间隔低"},
+    "9": {"hours":[7,9,17,19.5],"level":"secondary","kind":"least","source":"bj-9","date":"2019-12-31 起的工作日运行图；之后有没有改没有查到","trains":[{"from":"national-library","to":"guogongzhuang","first":"05:38","last":"23:18"},{"from":"guogongzhuang","to":"national-library","first":"04:59","last":"22:39"}],"zones":[{"between":["national-library","guogongzhuang"],"am":120,"flat":210,"pm":136,"other":240}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。市交通委 2020 年 4 月写过 1 分 45 秒，是临时加密的运行图。首末班车是二手网页转抄的官网数据"},
+    "10": {"hours":[7,9,17,19.5],"level":"public","kind":"least","source":"bj-jtw-2020","date":"2020-04-22 起的工作日运行图；之后有没有改没有查到","zones":[{"between":["inner","outer"],"am":105,"flat":null,"pm":120,"other":null}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。早高峰外环加车，内环未必这么密。另有百科写 2 分 15 秒，没有出处和日期，没有采用。首末班车官网分段写，环线没有起点，没有列"},
+    "12": {"hours":[7,9,17,19.5],"level":"public","kind":"least","source":"bj-3-12","date":"2024-12-15 开通时的运行图","trains":[{"from":"sijiqing-qiao","to":"dongbabei","first":"05:52","last":"23:25"},{"from":"dongbabei","to":"sijiqing-qiao","first":"05:23","last":"22:30"}],"zones":[{"between":["sijiqing-qiao","dongbabei"],"am":240,"flat":null,"pm":240,"other":null}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。开通公告写工作日最小 4 分，没有分早晚。首末班车也由开通公告写明"},
+    "13": {"hours":[7,9,17,19.5],"level":"public","kind":"least","source":"bj-jtw-2020","date":"2020-04-22 起的工作日运行图；之后有没有改没有查到；2025-12-27 开通 18 号线后有没有改也没有查到","trains":[{"from":"xizhimen","to":"dongzhimen","first":"05:34","last":"22:41"},{"from":"dongzhimen","to":"xizhimen","first":"05:34","last":"22:49"}],"zones":[{"between":["xizhimen","dongzhimen"],"am":120,"flat":null,"pm":null,"other":null}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。原文是“跑进 2 分间隔”。首末班车是二手网页转抄的官网数据，级别比间隔低"},
+    "14": {"hours":[7,9,17,19.5],"level":"derived","kind":"average","source":"mtr-table","date":"生效日期未知，查阅日 2026-12-25，工作日","trains":[{"from":"zhangguozhuang","to":"shangezhuang","first":"04:55","last":"22:42"},{"from":"shangezhuang","to":"zhangguozhuang","first":"04:55","last":"22:42"}],"zones":[{"between":["zhangguozhuang","dajing"],"am":[360,355],"flat":[435,365],"pm":[355,350],"other":[375,340]},{"between":["dajing","lize-business-district"],"am":[330,355],"flat":[425,365],"pm":[240,350],"other":[375,335]},{"between":["lize-business-district","dawanglu"],"am":[195,185],"flat":[410,380],"pm":[190,220],"other":[310,320]},{"between":["dawanglu","shangezhuang"],"am":[225,180],"flat":[370,405],"pm":[225,195],"other":[280,365]}],"note":"京港地铁各站时刻表的图片，认字后逐趟数：张郭庄、大井、西局、丽泽商务区、北京南站、大望路、金台路、将台、望京、善各庄。每段写的是上一座查过的站发车的间隔。早上从大瓦窑加开的车没有单分一段"},
+    "15": {"hours":[7,9,17,19.5],"level":"secondary","kind":"least","source":"bj-2020","date":"2020-04 的工作日运行图；之后有没有改没有查到","trains":[{"from":"qinghua-donglu-xikou","to":"fengbo","first":"05:29","last":"23:14"},{"from":"fengbo","to":"qinghua-donglu-xikou","first":"05:12","last":"22:10"}],"zones":[{"between":["qinghua-donglu-xikou","datunlu-east"],"am":null,"flat":null,"pm":null,"other":null},{"between":["datunlu-east","houshayu"],"am":155,"flat":null,"pm":155,"other":null},{"between":["houshayu","fengbo"],"am":null,"flat":null,"pm":null,"other":null}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。区间车在大屯路东和后沙峪之间最密，别的段没有查到。平日平峰没有查到，2026 年 4 月车展的临时运行图没有采用。首末班车是二手网页转抄的官网数据"},
+    "16": {"hours":[7,9,17,19.5],"level":"derived","kind":"average","source":"mtr-table","date":"生效日期未知，查阅日 2026-12-25，工作日","trains":[{"from":"beianhe","to":"wanpingcheng","first":"05:13","last":"22:34"},{"from":"wanpingcheng","to":"beianhe","first":"05:00","last":"22:39"}],"zones":[{"between":["beianhe","yongfeng"],"am":[370,425],"flat":[465,450],"pm":[365,430],"other":[500,440]},{"between":["yongfeng","wanpingcheng"],"am":[365,370],"flat":[475,465],"pm":[375,395],"other":[480,465]}],"note":"京港地铁几座站时刻表的图片，认字后逐趟数，每段写的是上一座查过的站发车的间隔"},
+    "17": {"hours":[7,9,17,19.5],"level":"derived","kind":"average","source":"mtr-table","date":"生效日期未知，查阅日 2026-12-25，工作日","trains":[{"from":"future-science-city-north","to":"jiahuihu","first":"05:08","last":"22:30"},{"from":"jiahuihu","to":"future-science-city-north","first":"05:19","last":"22:31"}],"zones":[{"between":["future-science-city-north","jiahuihu"],"am":365,"flat":475,"pm":[380,385],"other":[485,460]}],"note":"京港地铁几座站时刻表的图片，认字后逐趟数，每段写的是上一座查过的站发车的间隔"},
+    "18": {"hours":[7,9,17,19.5],"level":"secondary","kind":"least","source":"bj-18","date":"2025-12-27 开通时的运行图","trains":[{"from":"malianwa","to":"tiantongyuandong","first":"05:39","last":"22:49"},{"from":"tiantongyuandong","to":"malianwa","first":"05:29","last":"22:39"}],"zones":[{"between":["malianwa","tiantongyuandong"],"am":285,"flat":null,"pm":285,"other":null}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。报道只写工作日最小 4 分 45 秒，没有分早晚。首末班车是二手网页转抄的官网数据"},
+    "19": {"hours":[7,9,17,19],"level":"public","kind":"average","source":"bj-moa","date":"2026 年服务承诺","trains":[{"from":"mudanyuan","to":"xingong","first":"05:30","last":"23:10"},{"from":"xingong","to":"mudanyuan","first":"05:30","last":"23:25"}],"zones":[{"between":["mudanyuan","xingong"],"am":230,"flat":360,"pm":290,"other":360}],"note":"早高峰官方写 3 分 10 秒到 3 分 50 秒，取长的一头，也是 2025 年的写法。晚间按“平峰”写。首末班车是二手网页转抄的官网数据，级别比间隔低"},
+    "fangshan": {"hours":[7,9,17,19.5],"level":"secondary","kind":"least","source":"bj-fangshan","date":"生效日期未知，查阅日 2026-12-25","trains":[{"from":"dongguantou-south","to":"yancun-east","first":"05:47","last":"23:14"},{"from":"yancun-east","to":"dongguantou-south","first":"05:03","last":"22:19"}],"zones":[{"between":["dongguantou-south","guogongzhuang"],"am":null,"flat":null,"pm":180,"other":null},{"between":["guogongzhuang","libafang"],"am":157,"flat":null,"pm":180,"other":null},{"between":["libafang","yancun-east"],"am":null,"flat":null,"pm":180,"other":null}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。早高峰区间车在郭公庄和篱笆房之间最密。首末班车是二手网页转抄的官网数据"},
+    "changping": {"hours":[7,9,17,19.5],"level":"public","kind":"least","source":"bj-jtw-2020","date":"2020-04-22 起的工作日运行图；之后有没有改没有查到；当时南延段还没通","trains":[{"from":"changping-xishankou","to":"jimenqiao","first":"05:00","last":"22:51"},{"from":"jimenqiao","to":"changping-xishankou","first":"05:21","last":"23:21"}],"zones":[{"between":["changping-xishankou","shahe-university-park"],"am":null,"flat":null,"pm":null,"other":null},{"between":["shahe-university-park","jimenqiao"],"am":120,"flat":null,"pm":null,"other":null}],"note":"写的是官方公布的最小间隔，只到车最密的那段，不是整个高峰的平均。原文是“跑进 2 分间隔”，百科写 2 分 15 秒。区间车只到沙河高教园，再往北没有查到。首末班车是二手网页转抄的官网数据，级别比间隔低"},
+    "yanfang": {"hours":[6.5,9,17.5,19.5],"level":"public","kind":"average","source":"bj-moa","date":"2026 年服务承诺","trains":[{"from":"yancun-east","to":"yanshan","first":"05:05","last":"22:30"},{"from":"yanshan","to":"yancun-east","first":"05:30","last":"22:55"}],"zones":[{"between":["yancun-east","yanshan"],"am":300,"flat":560,"pm":300,"other":480}],"note":"首末班车是二手网页转抄的官网数据，级别比间隔低"},
+    "daxing-airport": {"hours":[7,9,17,19.5],"level":"public","kind":"average","source":"bj-moa","date":"2026 年服务承诺，周一到周四","trains":[{"from":"caoqiao","to":"daxing-airport","first":"05:30","last":"22:30"},{"from":"daxing-airport","to":"caoqiao","first":"06:00","last":"23:00"}],"zones":[{"between":["caoqiao","daxing-airport"],"am":560,"flat":560,"pm":560,"other":560}],"note":"周五 6 点到 20 点是 8 分一趟。首末班车是二手网页转抄的官网数据，级别比间隔低"}
+  }
+}

@@ -1,0 +1,4537 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。写公开的，条目里有文字说明，公开二手，不是运营方确认；写推定的，由站台图或站台形式推；how 为 map 的在公开地图上量过；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "tj-jjdoor": {
+      "title": "[新冬启元 团泊入静] 天津轨道交通津静线（团泊医学园—京华东道）POV侧...",
+      "publisher": "哔哩哔哩，一色轻尘3280（爱好者视频说明）",
+      "url": "https://www.bilibili.com/opus/1003203540312653843",
+      "date": "2024-11-24",
+      "accessed": "2026-12-25",
+      "scope": "津静线开左门：京华东道；开右门：精武、团泊健康城、团泊医学园",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-1-stations": {
+      "title": "Template:天津地铁1号线车站列表：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95817145",
+      "date": "2026-11-25",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2-stations": {
+      "title": "Template:天津地铁2号线车站列表：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95448252",
+      "date": "2026-11-07",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3-stations": {
+      "title": "Template:天津地铁3号线车站列表：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95817185",
+      "date": "2026-11-25",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4-stations": {
+      "title": "Template:天津地铁4号线车站列表：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95448239",
+      "date": "2026-11-07",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5-stations": {
+      "title": "Template:天津地铁5号线车站列表：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95817195",
+      "date": "2026-11-25",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6-stations": {
+      "title": "Template:天津地铁6号线车站列表：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95817201",
+      "date": "2026-11-25",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-7-stations": {
+      "title": "Template:天津地铁7号线车站列表：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95817123",
+      "date": "2026-11-25",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8-stations": {
+      "title": "Template:天津地铁8号线车站列表：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95864592",
+      "date": "2026-11-27",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-9-stations": {
+      "title": "Template:天津地铁9号线车站列表：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=94168342",
+      "date": "2026-09-03",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-10-stations": {
+      "title": "Template:天津地铁10号线车站列表：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95817171",
+      "date": "2026-11-25",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-11-stations": {
+      "title": "Template:天津地铁11号线车站列表：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95817177",
+      "date": "2026-11-25",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-JJ-stations": {
+      "title": "Template:天津地铁津静线车站列表：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=95823875",
+      "date": "2026-11-25",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-Z4-stations": {
+      "title": "Template:天津轨道交通Z4线车站列表：车站列表",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96122427",
+      "date": "2026-12-16",
+      "accessed": "2026-12-25",
+      "scope": "站表里的车站次序、开通日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "zh-stations": {
+      "title": "中文维基百科：天津地铁各车站条目，一站一页",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/wiki/Category:%E5%A4%A9%E6%B4%A5%E5%9C%B0%E9%93%81%E8%BD%A6%E7%AB%99",
+      "date": "每条的 page 里有修订号",
+      "accessed": "2026-12-25",
+      "scope": "车站条目里的站台图、站台说明、英文站名和开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "1": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/shuangqiaohe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/donggulu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/guoruilu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/guojiahuizhanzhongxin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/gaozhuangzi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/hongnihedong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/lilou"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/shuanglin"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/caijingdaxue"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/huashanli"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/fuxingmen"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/chentangzhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/tucheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/nanlou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/xiawafang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/xiaobailou"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/yingkoudao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/anshandao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/haiguangsi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/erweilu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/xinanjiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/xibeijiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/xizhan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/honghuli"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/qinjiandao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/benxilu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/jiayuanli"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/ruijingxinyuan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-1-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "1-shuangqiaohe-to-liuyuan",
+          "1-liuyuan-to-shuangqiaohe"
+        ],
+        "stations": [
+          "1/liuyuan"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/binhai-international-airport"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/konggangjingjiqu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/guoshanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/dengzhoulu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/yudongcheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/cuifuxincun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/jingjianglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/shunchiqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/yuanyangguojizhongxin"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/tianjin-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/jianguodaoyifengqu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/dongnanjiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/gulou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/xinanjiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/guangkaisimalu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/changhonggongyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/xianyanglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/jieyuanxidao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/bianxing"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-2-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "2-binhai-international-airport-to-caozhuang",
+          "2-caozhuang-to-binhai-international-airport"
+        ],
+        "stations": [
+          "2/caozhuang"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/nanzhan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/yangwuzhuang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/xuefugongyequ"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/gaoxinqu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/daxuecheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/huayuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/wangdingdi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/hongqinanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/zhoudengjinianguan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/tianta"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/wujiayao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/xikanglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/yingkoudao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/hepinglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/jinwanguangchang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/tianjin-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/jinshiqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/zhongshanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/beizhan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/tiedonglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/zhangxingzhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/yixingfu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/tianshili"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/huabeijituan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/fengchanhe"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-3-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "3-nanzhan-to-xiaodian",
+          "3-xiaodian-to-nanzhan"
+        ],
+        "stations": [
+          "3/xiaodian"
+        ]
+      }
+    ],
+    "4": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao",
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/xinxingcun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao",
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/minhangdaxue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao",
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/hangshuanglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao",
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/yuejinbeilu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao",
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/dengzhounanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao",
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/shaliunanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao",
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/wandonglu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao",
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/taichanglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao",
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/chenglindao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao",
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/liuweilu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao",
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/xuzhoudao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao",
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/hepinglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao",
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/jinjie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写只用东侧那股，往北到站，岛式站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94237415",
+        "routes": [
+          "4-xinxingcun-to-dongnanjiao"
+        ],
+        "stations": [
+          "4/dongnanjiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写站前单渡线折返，受渡线方向限制只用东侧那股。发车也停东边那股，往南开，岛式站台在右。停哪一股登记在 berths.json",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94237415",
+        "routes": [
+          "4-dongnanjiao-to-xinxingcun"
+        ],
+        "stations": [
+          "4/dongnanjiao"
+        ]
+      }
+    ],
+    "4n": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表分方向写明：往小街开右侧。车站条目写两个方向都用西边那股，地图把往小街的车画在东边那股。手头的地图资料没有取渡线，停车股道没有换",
+        "routes": [
+          "4n-xizhan-to-xiaojie"
+        ],
+        "stations": [
+          "4n/xizhan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表分方向写明：往西站开左侧",
+        "routes": [
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/xizhan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表分方向写明：往小街开右侧。车站条目写两个方向都用西边那股，地图把往小街的车画在东边那股。手头的地图资料没有取渡线，停车股道没有换",
+        "routes": [
+          "4n-xizhan-to-xiaojie"
+        ],
+        "stations": [
+          "4n/tongchengshangwuquxiyuzhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表分方向写明：往西站开左侧",
+        "routes": [
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/tongchengshangwuquxiyuzhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/xigugongyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/beiyangqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/baimiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/liutan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/tianmu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/nancang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/guoyuannandao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/beicang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/yanjidao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/xizhaozhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/shuangjie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/chailou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/langyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "4n-xizhan-to-xiaojie",
+          "4n-xiaojie-to-xizhan"
+        ],
+        "stations": [
+          "4n/xiaojie"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/beichenkejiyuanbei"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/danhebeidao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/beichendao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/zhiyedaxue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/huaihedao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/liaohebeidao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/yixingfubei"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/zhangxingzhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/zhichenglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/siyuanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/jianchangdao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/jinzhonghedajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/yueyahe"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/xingfugongyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/jingjianglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表分方向写明：往京华东道开左侧",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao"
+        ],
+        "stations": [
+          "5/chenglindao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表分方向写明：往北辰科技园北开右侧",
+        "routes": [
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/chenglindao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表分方向写明：往京华东道开左侧",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao"
+        ],
+        "stations": [
+          "5/jintanglu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表分方向写明：往北辰科技园北开右侧",
+        "routes": [
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/jintanglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/zhigu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/xiawafang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/xinanlou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/wenhuazhongxin"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表分方向写明：往京华东道开右侧",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao"
+        ],
+        "stations": [
+          "5/tianjinbinguan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表分方向写明：往北辰科技园北开左侧",
+        "routes": [
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/tianjinbinguan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表分方向写明：往京华东道开右侧",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao"
+        ],
+        "stations": [
+          "5/zhongliuyiyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表分方向写明：往北辰科技园北开左侧",
+        "routes": [
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/zhongliuyiyuan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/tiyuzhongxin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/lingbinlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/changlinglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/zhongyiyifuyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/liqizhuangnan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-5-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "5-beichenkejiyuanbei-to-jinghuadongdao",
+          "5-jinghuadongdao-to-beichenkejiyuanbei"
+        ],
+        "stations": [
+          "5/jinghuadongdao"
+        ]
+      }
+    ],
+    "6": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/nansunzhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/nanhezhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/dabizhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/jinzhongjie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/xuzhuangzi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/jinzhonghedajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/minquanmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/beininggongyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/beizhan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/xinkaihe"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/waiyuanfuzhong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/tiantailu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/beiyunhe"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/beizhulin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/xizhan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/fuxinglu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/renminyiyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/changhonggongyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/yibindao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/anshanxidao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/tiantuo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/yizhongxinyiyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/hongqinanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/yingfengdao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/nancuiping"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/shuishanggongyuandonglu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表分方向写明：往渌水道开右侧",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao"
+        ],
+        "stations": [
+          "6/zhongliuyiyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表分方向写明：往南孙庄开左侧",
+        "routes": [
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/zhongliuyiyuan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表分方向写明：往渌水道开右侧",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao"
+        ],
+        "stations": [
+          "6/tianjinbinguan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表分方向写明：往南孙庄开左侧",
+        "routes": [
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/tianjinbinguan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/wenhuazhongxin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/leyuandao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/jianshanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/yidaeryuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/meijiangdao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/zuojiangdao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/meijianggongyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/meijianghuizhanzhongxin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/jiefangnanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/dongtinglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/meilinlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-6-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "6-nansunzhuang-to-lushuidao",
+          "6-lushuidao-to-nansunzhuang"
+        ],
+        "stations": [
+          "6/lushuidao"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目的站台图把另一股标成备用站台，发车停的是这一股，岛式站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94237414",
+        "routes": [
+          "7-gulou-to-saidalu"
+        ],
+        "stations": [
+          "7/gulou"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "zh-stations",
+        "note": "两说：车站条目的站台图把到站那股标成备用站台，照它到站停发车那股，该开右；地图的线路关系把到站的车画在备用的那股，照它开左。手头的地图资料没有取渡线，停车股道换不了，没有定论",
+        "routes": [
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/gulou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/fuandajie"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/haiguangsi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/tianjindaxueliulitai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/nankaidaxuebalitai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/tianta"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/zhongliuyiyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/lijiangdao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/wanglanzhuang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/meijianghuizhanzhongxinnan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/zhangdaokou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/xinghuadao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/hongyuandao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/lubeilu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-7-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "7-gulou-to-saidalu",
+          "7-saidalu-to-gulou"
+        ],
+        "stations": [
+          "7/saidalu"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写平时只用南侧站台，往东开，岛式站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95970507",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi"
+        ],
+        "stations": [
+          "8/zhongbei"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "zh-stations",
+        "note": "两说：车站条目写站前折返，平时只用南侧站台，照它到站该开右；地图的线路关系把到站的车画在北边那股，照它开左。手头的地图资料没有取渡线，停车股道换不了，没有定论",
+        "routes": [
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/zhongbei"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/fujianglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/nanniwanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/leshandao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/l-shuigongyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/lanpinglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/anshanxidao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/nanfenglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/tianjindaxueliulitai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/xikanglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/chengdudao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/machangdao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/renmingongyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/xiawafang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/xiangjiangdao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/tucheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/lishuidao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/meijiangdaodong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/nanzhuqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/yishanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/changtaihedong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/lushuidao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/shuanggang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/jinghedao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/jinglidao-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/tianjindaxuebeiyangyuanxiaoqu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/haihejiaoyuyuanqu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/nankaidaxuejinnanxiaoqu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-8-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi",
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/hehuinanlu"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "zh-stations",
+        "note": "两说：车站条目写站前折返，平时只用北侧站台，照它到站该开右；地图的线路关系把到站的车画在南边那股，照它开左。手头的地图资料没有取渡线，停车股道换不了，没有定论",
+        "routes": [
+          "8-zhongbei-to-xianshuiguxi"
+        ],
+        "stations": [
+          "8/xianshuiguxi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写平时只用北侧站台，往西开，岛式站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=96132238",
+        "routes": [
+          "8-xianshuiguxi-to-zhongbei"
+        ],
+        "stations": [
+          "8/xianshuiguxi"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/donghailu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/convention-and-exhibition-center"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/taihulu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/shiminguangchang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/taida"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/tanggu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/hujiayuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/gangguangongsi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/junliangcheng"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/xiaodongzhuang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/donglikaifaqu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/xinli"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/zhangguizhuang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/erhaoqiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/yihaoqiao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/zhongshanmen"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/dongxinglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/zhigu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/shiyijinglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/dawangzhuang"
+        ]
+      },
+      {
+        "side": "both",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-9-stations",
+        "note": "站表写两侧都开",
+        "routes": [
+          "9-donghailu-to-tianjin-station",
+          "9-tianjin-station-to-donghailu"
+        ],
+        "stations": [
+          "9/tianjin-station"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/yudongcheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/laoshandao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/xiangshandao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/wanshandao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/shaliunanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/fangshandao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/jinmaochanyeyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/longhandao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/huanyudao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/liulinlu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表分方向写明：往于台开右侧",
+        "routes": [
+          "10-yudongcheng-to-yutai"
+        ],
+        "stations": [
+          "10/caijingdaxue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表分方向写明：往屿东城开左侧",
+        "routes": [
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/caijingdaxue"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/weishanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/magangchang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/chunhailu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/nanzhuqiao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/youyinanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/jiangwanerzhilu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/lijiangdao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/changlinglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/yaohuanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-10-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "10-yudongcheng-to-yutai",
+          "10-yutai-to-yudongcheng"
+        ],
+        "stations": [
+          "10/yutai"
+        ]
+      }
+    ],
+    "11": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目写平时只用南侧站台，往东开，岛式站台在左",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=94237617",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu"
+        ],
+        "stations": [
+          "11/shuishanggongyuanxilu"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "zh-stations",
+        "note": "两说：车站条目写站前折返，平时只用南侧站台，照它到站该开右；地图的线路关系把到站的车画在北边那股，照它开左。手头的地图资料没有取渡线，停车股道换不了，没有定论",
+        "routes": [
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/shuishanggongyuanxilu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/nankaidaxuebalitai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/wujiayao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/tonglou"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/yingbinguan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/wenhuazhongxin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/yidaeryuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/lishuidao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表原文：左侧",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/neijianglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/chentang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/dongjiangdao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/xueyuanbeilu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/haihedonglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/huanyudao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/xueliannanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/zhaoyuanlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/dongliwentizhongxin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/xunhailu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/dongliyijinglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/donglisanjinglu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-11-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "11-shuishanggongyuanxilu-to-dongliliujinglu",
+          "11-dongliliujinglu-to-shuishanggongyuanxilu"
+        ],
+        "stations": [
+          "11/dongliliujinglu"
+        ]
+      }
+    ],
+    "JJ": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-JJ-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "JJ-jinghuadongdao-to-tuanboyixueyuan",
+          "JJ-tuanboyixueyuan-to-jinghuadongdao"
+        ],
+        "stations": [
+          "JJ/jinghuadongdao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "tj-jjdoor",
+        "note": "爱好者拍的全程视频写这一站开右门，两个方向没有分开写。每日新报 2024-09-27 写精武站两个方向从东西两侧分别上楼，是侧式站台，对得上",
+        "routes": [
+          "JJ-jinghuadongdao-to-tuanboyixueyuan",
+          "JJ-tuanboyixueyuan-to-jinghuadongdao"
+        ],
+        "stations": [
+          "JJ/jingwu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "tj-jjdoor",
+        "note": "爱好者拍的全程视频写这一站开右门，两个方向没有分开写，按侧式站台两个方向都在右边推",
+        "routes": [
+          "JJ-jinghuadongdao-to-tuanboyixueyuan",
+          "JJ-tuanboyixueyuan-to-jinghuadongdao"
+        ],
+        "stations": [
+          "JJ/tuanbojiankangcheng"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-JJ-stations",
+        "note": "没有写明开哪侧，按站台形式和靠右行车推",
+        "routes": [
+          "JJ-jinghuadongdao-to-tuanboyixueyuan",
+          "JJ-tuanboyixueyuan-to-jinghuadongdao"
+        ],
+        "stations": [
+          "JJ/tuanboyixueyuan"
+        ]
+      }
+    ],
+    "Z4": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-Z4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "Z4-zhaishang-to-beitang",
+          "Z4-beitang-to-zhaishang"
+        ],
+        "stations": [
+          "Z4/zhaishang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-Z4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "Z4-zhaishang-to-beitang",
+          "Z4-beitang-to-zhaishang"
+        ],
+        "stations": [
+          "Z4/hanguyiyuan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-Z4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "Z4-zhaishang-to-beitang",
+          "Z4-beitang-to-zhaishang"
+        ],
+        "stations": [
+          "Z4/zhongxinyugang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "zh-stations",
+        "note": "车站条目信息框、正文和站台图都写侧式站台。线路站表的开门一列写左侧，和它不合，没有采用",
+        "page": "https://zh.wikipedia.org/w/index.php?oldid=95233727",
+        "routes": [
+          "Z4-zhaishang-to-beitang",
+          "Z4-beitang-to-zhaishang"
+        ],
+        "stations": [
+          "Z4/yushadao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-Z4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "Z4-zhaishang-to-beitang",
+          "Z4-beitang-to-zhaishang"
+        ],
+        "stations": [
+          "Z4/hangmugongyuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-Z4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "Z4-zhaishang-to-beitang",
+          "Z4-beitang-to-zhaishang"
+        ],
+        "stations": [
+          "Z4/ruanjianyuan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-Z4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "Z4-zhaishang-to-beitang",
+          "Z4-beitang-to-zhaishang"
+        ],
+        "stations": [
+          "Z4/l-chuangyuan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-Z4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "Z4-zhaishang-to-beitang",
+          "Z4-beitang-to-zhaishang"
+        ],
+        "stations": [
+          "Z4/heshunlu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-Z4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "Z4-zhaishang-to-beitang",
+          "Z4-beitang-to-zhaishang"
+        ],
+        "stations": [
+          "Z4/zhongxinshengtaicheng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-Z4-stations",
+        "note": "站表的开门一列写明",
+        "routes": [
+          "Z4-zhaishang-to-beitang",
+          "Z4-beitang-to-zhaishang"
+        ],
+        "stations": [
+          "Z4/beitang"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

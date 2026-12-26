@@ -1,0 +1,888 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，别的车型写在 remark 里，没有另列。topKmh 是全网最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-red": {
+      "title": "Red Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391804726",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "红线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-blue": {
+      "title": "Blue Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391223021",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "蓝线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-brown": {
+      "title": "Brown Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390227937",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "棕线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-green": {
+      "title": "Green Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390228011",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "绿线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-orange": {
+      "title": "Orange Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390227332",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "橙线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-pink": {
+      "title": "Pink Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391219258",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "粉线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-purple": {
+      "title": "Purple Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390227535",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "紫线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-yellow": {
+      "title": "Yellow Line (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390227781",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "黄线：站序、里程、轨距、供电、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-net": {
+      "title": "Chicago \"L\"",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1393287649",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "最高速度、供电、司机、停用的站。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-cars": {
+      "title": "Chicago \"L\" rolling stock",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390281852",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "车辆尺寸。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-5000": {
+      "title": "5000-series (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1376793443",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "5000 型车：尺寸、车门、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-2600": {
+      "title": "2600-series (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391702105",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "2600 型车：尺寸、车门、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-3200": {
+      "title": "3200-series (CTA)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390298881",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "3200 型车：尺寸、车门、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "5000-series": {},
+    "2600-series": {},
+    "3200-series": {}
+  },
+  "fleets": {
+    "red-5000-series": {
+      "line": "red",
+      "type": {
+        "value": "5000-series",
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-5000",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-red",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.68,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 48 英尺 3 英寸（14.71 m），8 节相加"
+      },
+      "widthM": {
+        "value": 2.84,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "窗台处 9 英尺 4 英寸，车门处窄 8 英寸"
+      },
+      "heightM": {
+        "value": 3.66,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "从钢轨顶面算 12 英尺"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写 55 英里（88.5 km/h），按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "blue-2600-series": {
+      "line": "blue",
+      "type": {
+        "value": "2600-series",
+        "level": "public",
+        "source": "car-2600",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-2600",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-blue",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.68,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 48 英尺 3 英寸（14.71 m），8 节相加"
+      },
+      "widthM": {
+        "value": 2.84,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "窗台处 9 英尺 4 英寸，车门处窄 8 英寸"
+      },
+      "heightM": {
+        "value": 3.66,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "从钢轨顶面算 12 英尺"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "inferred",
+        "source": "car-2600",
+        "note": "条目写每节四扇，两侧各半"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写 55 英里（88.5 km/h），按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "brown-3200-series": {
+      "line": "brown",
+      "type": {
+        "value": "3200-series",
+        "level": "public",
+        "source": "car-3200",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-3200",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-brown",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.68,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 48 英尺 3 英寸（14.71 m），8 节相加"
+      },
+      "widthM": {
+        "value": 2.84,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "窗台处 9 英尺 4 英寸，车门处窄 8 英寸"
+      },
+      "heightM": {
+        "value": 3.66,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "从钢轨顶面算 12 英尺"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "inferred",
+        "source": "car-3200",
+        "note": "条目写每节四扇，两侧各半"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写 55 英里（88.5 km/h），按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "green-5000-series": {
+      "line": "green",
+      "type": {
+        "value": "5000-series",
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-5000",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-green",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 88.26,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 48 英尺 3 英寸（14.71 m），6 节相加"
+      },
+      "widthM": {
+        "value": 2.84,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "窗台处 9 英尺 4 英寸，车门处窄 8 英寸"
+      },
+      "heightM": {
+        "value": 3.66,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "从钢轨顶面算 12 英尺"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写 55 英里（88.5 km/h），按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "greenc-5000-series": {
+      "line": "greenc",
+      "type": {
+        "value": "5000-series",
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-5000",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-green",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 88.26,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 48 英尺 3 英寸（14.71 m），6 节相加"
+      },
+      "widthM": {
+        "value": 2.84,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "窗台处 9 英尺 4 英寸，车门处窄 8 英寸"
+      },
+      "heightM": {
+        "value": 3.66,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "从钢轨顶面算 12 英尺"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写 55 英里（88.5 km/h），按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "orange-2600-series": {
+      "line": "orange",
+      "type": {
+        "value": "2600-series",
+        "level": "public",
+        "source": "car-2600",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-2600",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki-orange",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.68,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 48 英尺 3 英寸（14.71 m），8 节相加"
+      },
+      "widthM": {
+        "value": 2.84,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "窗台处 9 英尺 4 英寸，车门处窄 8 英寸"
+      },
+      "heightM": {
+        "value": 3.66,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "从钢轨顶面算 12 英尺"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "inferred",
+        "source": "car-2600",
+        "note": "条目写每节四扇，两侧各半"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写 55 英里（88.5 km/h），按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "pink-5000-series": {
+      "line": "pink",
+      "type": {
+        "value": "5000-series",
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-5000",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-pink",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 58.84,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 48 英尺 3 英寸（14.71 m），4 节相加"
+      },
+      "widthM": {
+        "value": 2.84,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "窗台处 9 英尺 4 英寸，车门处窄 8 英寸"
+      },
+      "heightM": {
+        "value": 3.66,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "从钢轨顶面算 12 英尺"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写 55 英里（88.5 km/h），按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "purple-5000-series": {
+      "line": "purple",
+      "type": {
+        "value": "5000-series",
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-5000",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-purple",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 88.26,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 48 英尺 3 英寸（14.71 m），6 节相加"
+      },
+      "widthM": {
+        "value": 2.84,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "窗台处 9 英尺 4 英寸，车门处窄 8 英寸"
+      },
+      "heightM": {
+        "value": 3.66,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "从钢轨顶面算 12 英尺"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写 55 英里（88.5 km/h），按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    },
+    "yellow-5000-series": {
+      "line": "yellow",
+      "type": {
+        "value": "5000-series",
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "car-5000",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 2,
+        "level": "public",
+        "source": "wiki-yellow",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 29.42,
+        "level": "inferred",
+        "source": "wiki-cars",
+        "note": "一节 48 英尺 3 英寸（14.71 m），2 节相加"
+      },
+      "widthM": {
+        "value": 2.84,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "窗台处 9 英尺 4 英寸，车门处窄 8 英寸"
+      },
+      "heightM": {
+        "value": 3.66,
+        "level": "public",
+        "source": "wiki-cars",
+        "hand": "second",
+        "note": "从钢轨顶面算 12 英尺"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 85,
+        "level": "inferred",
+        "source": "wiki-net",
+        "note": "条目写 55 英里（88.5 km/h），按 5 取整，往下取"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按普通钢轮地铁的一般数推"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用制动大三成"
+      }
+    }
+  },
+  "routes": {
+    "red-howard-to-95th-dan-ryan": "red-5000-series",
+    "red-95th-dan-ryan-to-howard": "red-5000-series",
+    "blue-ohare-to-forest-park": "blue-2600-series",
+    "blue-forest-park-to-ohare": "blue-2600-series",
+    "brown-kimball-to-washington-wells": "brown-3200-series",
+    "brown-washington-wells-to-kimball": "brown-3200-series",
+    "green-harlem-lake-to-ashland-63rd": "green-5000-series",
+    "green-ashland-63rd-to-harlem-lake": "green-5000-series",
+    "greenc-harlem-lake-to-cottage-grove": "greenc-5000-series",
+    "greenc-cottage-grove-to-harlem-lake": "greenc-5000-series",
+    "orange-midway-to-harold-washington-library": "orange-2600-series",
+    "orange-harold-washington-library-to-midway": "orange-2600-series",
+    "pink-54th-cermak-to-clark-lake": "pink-5000-series",
+    "pink-clark-lake-to-54th-cermak": "pink-5000-series",
+    "purple-linden-to-howard": "purple-5000-series",
+    "purple-howard-to-linden": "purple-5000-series",
+    "yellow-dempster-skokie-to-howard": "yellow-5000-series",
+    "yellow-howard-to-dempster-skokie": "yellow-5000-series"
+  },
+  "services": {}
+}

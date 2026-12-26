@@ -1,4 +1,5 @@
 import config from '../../data/shanghai/metro-forms.json'
+import { isFormat, perCity } from './city-facts.ts'
 import type { FleetSource } from './metro-fleet.ts'
 
 // 每个分线站的站台形式。资料在 metro-forms.json。形式和开门侧是两件事，画站台要两样一起看。
@@ -18,7 +19,7 @@ interface RightIsland { readonly route: string; readonly station: string; readon
 type LineForms = { readonly source: string } & { readonly [form in PlatformForm]?: readonly string[] }
 interface RawConfig { readonly sources: Readonly<Record<string, FleetSource>>; readonly lines: Readonly<Record<string, LineForms>>; readonly notes: Readonly<Record<string, string>>; readonly rightIsland: readonly RightIsland[] }
 // JSON 里的字符串推不出字面量类型。内容由 formProblems 逐项核对，见 metro-forms.test.ts
-const raw = config as unknown as RawConfig
+const forms = perCity('metro-forms', config, (raw) => createForms(raw as RawConfig))
 
 const FORMS = ['island', 'side', 'mixed', 'stacked', 'unknown'] as const satisfies readonly PlatformForm[]
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -31,7 +32,7 @@ interface Pack {
 }
 /** 逐项检查，返回问题。每条线的每座站恰好一种形式 */
 export function formProblems(data: unknown, { lines, routes }: Pack): string[] {
-  if (!isRecord(data) || data.schema !== 'itrain.shanghai-forms/1' || !isRecord(data.sources) || !isRecord(data.lines) || !isRecord(data.notes)) return ['格式不对']
+  if (!isRecord(data) || !isFormat(data.schema, 'forms') || !isRecord(data.sources) || !isRecord(data.lines) || !isRecord(data.notes)) return ['格式不对']
   const { sources, lines: own, notes } = data, problems: string[] = [], isKnown = (id: unknown): boolean => isText(id) && Object.hasOwn(sources, id)
   for (const [id, source] of Object.entries(sources)) for (const key of ['title', 'publisher', 'url', 'date', 'scope']) if (!isRecord(source) || !isText(source[key])) problems.push(`来源 ${id} 缺 ${key}`)
   for (const id of Object.keys(own)) if (!lines.some((line) => line.id === id)) problems.push(`没有线路 ${id}`)
@@ -55,15 +56,15 @@ export function formProblems(data: unknown, { lines, routes }: Pack): string[] {
 }
 
 const ABSENT: PlatformFormFact = { form: 'unknown', level: 'unknown', source: null }
-const FACTS = new Map<string, PlatformFormFact>(Object.entries(raw.lines).flatMap(([line, own]) => FORMS.flatMap((form) => (own[form] ?? []).map((name) => {
+const createForms = (raw: RawConfig) => ({ raw, facts: new Map<string, PlatformFormFact>(Object.entries(raw.lines).flatMap(([line, own]) => FORMS.flatMap((form) => (own[form] ?? []).map((name) => {
   const station = `${line}/${name}`, note = raw.notes[station]
   return [station, { form, level: form === 'unknown' ? 'unknown' : 'public', source: own.source, ...(note !== undefined && { note }) }] as const
-}))))
+})))) })
 
 /** 这座站的站台形式。站名用分线站编号，如 11/huaqiao；没有登记的是 unknown */
-export const platformFormOf = (station: string): PlatformFormFact => FACTS.get(station) ?? ABSENT
+export const platformFormOf = (station: string): PlatformFormFact => forms().facts.get(station) ?? ABSENT
 export function formSourceOf(id: string): FleetSource {
-  const source = raw.sources[id]
+  const source = forms().raw.sources[id]
   if (!source) throw new Error(`没有来源 ${id}`)
   return source
 }
@@ -73,5 +74,5 @@ export function berthKindOf(route: string, station: string, side: 'left' | 'righ
   if (form === 'unknown' || side === null || side === 'both') return null
   if (form !== 'mixed') return form === 'island' ? 'island' : 'side'
   // 又有岛又有侧：靠右行车，岛在两条轨道中间，开左是岛、开右是侧。例外逐条登记
-  return side === 'left' || raw.rightIsland.some((item) => item.route === route && item.station === station) ? 'island' : 'side'
+  return side === 'left' || forms().raw.rightIsland.some((item) => item.route === route && item.station === station) ? 'island' : 'side'
 }

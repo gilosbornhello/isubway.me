@@ -1,0 +1,28 @@
+{
+  "schema": "itrain.shanghai-weather/1",
+  "version": "1.1.0",
+  "note": "雨天轮轨黏着用的数。只管露天的地面段和高架段，洞里不变。没有查到上海地铁自己的实测值，下面是通用资料加推定，不代表任何一条线或任何一种车。level：public 是公开资料直接写的，inferred 是推定，写了怎么来的。",
+  "sources": {
+    "tud-2019": { "title": "课程讲义：轨道车辆制动设计用的黏着系数", "publisher": "德累斯顿工业大学，经萨克森州教育门户公开", "url": "https://bildungsportal.sachsen.de/opal/oer/5EZgmoSIAirM", "date": "2019 夏季学期", "accessed": "2026-12-24", "scope": "写明轨道车辆制动设计取 0.12 至 0.15；通用值，不针对地铁或某种车" },
+    "tud-formula": { "title": "课程公式集：轮胎和轮轨的黏着系数", "publisher": "德累斯顿工业大学，经萨克森州教育门户公开", "url": "https://bildungsportal.sachsen.de/opal/oer/10eOwX_Whz9UQ", "date": "未注明", "accessed": "2026-12-24", "scope": "轮轨制动 0.12 至 0.15；橡胶轮胎在湿路面 0.40 至 0.60；通用值" },
+    "stdaily-2026": { "title": "湿滑时轮轨黏着降低的报道", "publisher": "科技日报", "url": "https://www.stdaily.com/web/gdxw/2026-08/03/content_558430.html", "date": "2026-08-03", "accessed": "2026-12-24", "scope": "写湿滑时轮轨黏着系数可能降到干燥时的 60% 以下；二手报道，不是上海地铁的测量" },
+    "umt-2024": { "title": "城市轨道交通车辆防滑保护控制技术", "publisher": "城市轨道交通研究（同济大学）", "url": "https://umt1998.tongji.edu.cn/article/doi/10.16037/j.1007-869x.2024.02.039", "date": "2024 年第 2 期", "accessed": "2026-12-25", "scope": "电制动和空气制动都按蠕滑率和减速度判断滑行，用降低制动力去配合轮轨的实际黏着；只读到摘要，没有读全文" },
+    "wiki-wsp": { "title": "Slippery rail / Wheel slide protection", "publisher": "英文维基百科", "url": "https://en.wikipedia.org/wiki/Slippery_rail", "date": "未注明", "accessed": "2026-12-24", "scope": "写明某根轴要抱死时松开那根轴的制动，牵引时也能防空转；通用说明" }
+  },
+  "steel": {
+    "dryMu": { "value": 0.15, "level": "public", "source": "tud-2019", "note": "取制动设计范围的上端" },
+    "wetToDry": { "value": 0.6, "level": "public", "source": "stdaily-2026", "note": "原文是“可能下降至 60% 以下”，这里取 60%，不取更低，免得雨天开不了" },
+    "wetMu": { "value": 0.09, "level": "inferred", "note": "0.15 × 60%。两份资料说的不是同一种车、同一次测量，乘在一起只是推定" },
+    "driveShare": { "value": 0.6667, "level": "inferred", "note": "按六节里四节有电机算。各线动拖比不同，没有逐线查到，统一用这个" },
+    "brakeShare": { "value": 1, "level": "inferred", "note": "每根轴都有制动" },
+    "keep": { "value": 0.9, "level": "inferred", "note": "打滑后防滑装置一松一紧，平均留住九成。没有查到公开数值" }
+  },
+  "tyre": {
+    "wetMu": { "value": 0.4, "level": "public", "source": "tud-formula", "note": "浦江线是橡胶轮，取湿路面范围的下端。按这个数，常用制动和牵引都不会打滑" },
+    "driveShare": { "value": 0.6667, "level": "inferred", "note": "同上，没有查到" },
+    "brakeShare": { "value": 1, "level": "inferred", "note": "同上" },
+    "keep": { "value": 0.9, "level": "inferred", "note": "同上" }
+  },
+  "slideControl": { "level": "public", "source": "umt-2024", "also": "wiki-wsp", "note": "查到车轮要抱死就松一点制动，转起来再加上。游戏不逐根轴算，只把一松一紧平均成留住九成（见 keep，推定）" },
+  "wetTrack": { "level": "inferred", "note": "线网资料写地面和高架的段落都算淋雨。高架站有雨棚的那一段也这样算，没有逐站区分；没有写结构的段落按不淋雨算。" }
+}

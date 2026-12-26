@@ -1,0 +1,2434 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠左行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "en-stations": {
+      "title": "Category:MTR stations",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Category:MTR_stations",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里的站层表：每个站台哪条线、往哪边、开哪侧门。出自哪一版写在说明里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "twl": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tsuen Wan station，1385372351 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central",
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/tsuen-wan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tai Wo Hau station，1371203256 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central",
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/tai-wo-hau"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kwai Hing station，1376016543 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central",
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/kwai-hing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kwai Fong station，1385837055 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central",
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/kwai-fong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lai King station，1376016381 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central"
+        ],
+        "stations": [
+          "twl/lai-king"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lai King station，1376016381 版）",
+        "routes": [
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/lai-king"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "twl-tsuen-wan-to-central",
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/mei-foo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lai Chi Kok station，1376016172 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central",
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/lai-chi-kok"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Cheung Sha Wan station，1376016104 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central",
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/cheung-sha-wan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sham Shui Po station，1370901007 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central",
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/sham-shui-po"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Prince Edward station，1376015953 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central"
+        ],
+        "stations": [
+          "twl/prince-edward"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Prince Edward station，1376015953 版）",
+        "routes": [
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/prince-edward"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Mong Kok station，1372515461 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central"
+        ],
+        "stations": [
+          "twl/mong-kok"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Mong Kok station，1372515461 版）",
+        "routes": [
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/mong-kok"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Yau Ma Tei station，1388066732 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central",
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/yau-ma-tei"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Jordan station，1390919614 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central",
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/jordan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tsim Sha Tsui station，1391906481 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central",
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/tsim-sha-tsui"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Admiralty station (MTR)，1385371329 版）",
+        "routes": [
+          "twl-tsuen-wan-to-central"
+        ],
+        "stations": [
+          "twl/admiralty"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Admiralty station (MTR)，1385371329 版）",
+        "routes": [
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/admiralty"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "twl-tsuen-wan-to-central",
+          "twl-central-to-tsuen-wan"
+        ],
+        "stations": [
+          "twl/central"
+        ]
+      }
+    ],
+    "ktl": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Whampoa station，1376017005 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng"
+        ],
+        "stations": [
+          "ktl/whampoa"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "ktl-tiu-keng-leng-to-whampoa"
+        ],
+        "stations": [
+          "ktl/whampoa"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Ho Man Tin station，1392244249 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng",
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/ho-man-tin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Yau Ma Tei station，1388066732 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng",
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/yau-ma-tei"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Mong Kok station，1372515461 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng"
+        ],
+        "stations": [
+          "ktl/mong-kok"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Mong Kok station，1372515461 版）",
+        "routes": [
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/mong-kok"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Prince Edward station，1376015953 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng"
+        ],
+        "stations": [
+          "ktl/prince-edward"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Prince Edward station，1376015953 版）",
+        "routes": [
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/prince-edward"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Shek Kip Mei station，1378626453 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng",
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/shek-kip-mei"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写观塘线是岛式站台、开右侧",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng"
+        ],
+        "stations": [
+          "ktl/kowloon-tong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kowloon Tong station，1386216300 版）",
+        "routes": [
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/kowloon-tong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lok Fu station，1371275571 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng",
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/lok-fu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Wong Tai Sin station，1376017391 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng",
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/wong-tai-sin"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Diamond Hill station，1392710676 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng",
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/diamond-hill"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng",
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/choi-hung"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kowloon Bay station，1371277278 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng",
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/kowloon-bay"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Ngau Tau Kok station，1376017719 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng",
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/ngau-tau-kok"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kwun Tong station，1384672222 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng",
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/kwun-tong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lam Tin station，1385507563 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng",
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/lam-tin"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Yau Tong station，1386921909 版）",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng"
+        ],
+        "stations": [
+          "ktl/yau-tong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Yau Tong station，1386921909 版）",
+        "routes": [
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/yau-tong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "ktl-whampoa-to-tiu-keng-leng",
+          "ktl-ho-man-tin-to-tiu-keng-leng"
+        ],
+        "stations": [
+          "ktl/tiu-keng-leng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tiu Keng Leng station，1374714220 版）",
+        "routes": [
+          "ktl-tiu-keng-leng-to-whampoa",
+          "ktl-tiu-keng-leng-to-ho-man-tin"
+        ],
+        "stations": [
+          "ktl/tiu-keng-leng"
+        ]
+      }
+    ],
+    "isl": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kennedy Town station，1385372071 版）",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan",
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/kennedy-town"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（HKU station，1375700850 版）",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan",
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/hku"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sai Ying Pun station，1381079618 版）",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan",
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/sai-ying-pun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sheung Wan station，1379550068 版）",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan",
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/sheung-wan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Central station (MTR)，1384673111 版）",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan"
+        ],
+        "stations": [
+          "isl/central"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Central station (MTR)，1384673111 版）",
+        "routes": [
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/central"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Admiralty station (MTR)，1385371329 版）",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan"
+        ],
+        "stations": [
+          "isl/admiralty"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Admiralty station (MTR)，1385371329 版）",
+        "routes": [
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/admiralty"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目的站层表按层写，上下两层各一座单侧站台，表里站台紧挨着的那一行是它的开门侧，按此读",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan"
+        ],
+        "stations": [
+          "isl/wan-chai"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目的站层表按层写，上下两层各一座单侧站台，表里站台紧挨着的那一行是它的开门侧，按此读",
+        "routes": [
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/causeway-bay",
+          "isl/tin-hau",
+          "isl/sai-wan-ho"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目的站层表按层写，上下两层各一座单侧站台，表里站台紧挨着的那一行是它的开门侧，按此读",
+        "routes": [
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/wan-chai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目的站层表按层写，上下两层各一座单侧站台，表里站台紧挨着的那一行是它的开门侧，按此读",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan"
+        ],
+        "stations": [
+          "isl/causeway-bay",
+          "isl/tin-hau",
+          "isl/sai-wan-ho"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Fortress Hill station，1371065140 版）",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan",
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/fortress-hill"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（North Point station，1385409377 版）",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan"
+        ],
+        "stations": [
+          "isl/north-point"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（North Point station，1385409377 版）",
+        "routes": [
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/north-point"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Quarry Bay station，1390899116 版）",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan",
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/quarry-bay"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tai Koo station，1376014523 版）",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan",
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/tai-koo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Shau Kei Wan station，1376013704 版）",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan",
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/shau-kei-wan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Heng Fa Chuen station，1371004358 版）",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan",
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/heng-fa-chuen"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "isl-kennedy-town-to-chai-wan",
+          "isl-chai-wan-to-kennedy-town"
+        ],
+        "stations": [
+          "isl/chai-wan"
+        ]
+      }
+    ],
+    "tkl": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（North Point station，1385409377 版）",
+        "routes": [
+          "tkl-north-point-to-po-lam"
+        ],
+        "stations": [
+          "tkl/north-point"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（North Point station，1385409377 版）",
+        "routes": [
+          "tkl-po-lam-to-north-point"
+        ],
+        "stations": [
+          "tkl/north-point"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Quarry Bay station，1390899116 版）",
+        "routes": [
+          "tkl-north-point-to-po-lam",
+          "tkl-po-lam-to-north-point"
+        ],
+        "stations": [
+          "tkl/quarry-bay"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Yau Tong station，1386921909 版）",
+        "routes": [
+          "tkl-north-point-to-po-lam"
+        ],
+        "stations": [
+          "tkl/yau-tong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Yau Tong station，1386921909 版）",
+        "routes": [
+          "tkl-po-lam-to-north-point"
+        ],
+        "stations": [
+          "tkl/yau-tong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tiu Keng Leng station，1374714220 版）",
+        "routes": [
+          "tkl-north-point-to-po-lam",
+          "tkl-po-lam-to-north-point"
+        ],
+        "stations": [
+          "tkl/tiu-keng-leng"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tseung Kwan O station，1372980055 版）",
+        "routes": [
+          "tkl-north-point-to-po-lam",
+          "tkl-po-lam-to-north-point"
+        ],
+        "stations": [
+          "tkl/tseung-kwan-o"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Hang Hau station，1371000520 版）",
+        "routes": [
+          "tkl-north-point-to-po-lam",
+          "tkl-po-lam-to-north-point"
+        ],
+        "stations": [
+          "tkl/hang-hau"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "tkl-north-point-to-po-lam"
+        ],
+        "stations": [
+          "tkl/po-lam"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Po Lam station，1392709293 版）",
+        "routes": [
+          "tkl-po-lam-to-north-point"
+        ],
+        "stations": [
+          "tkl/po-lam"
+        ]
+      }
+    ],
+    "tkb": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（North Point station，1385409377 版）",
+        "routes": [
+          "tkb-north-point-to-lohas-park"
+        ],
+        "stations": [
+          "tkb/north-point"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（North Point station，1385409377 版）",
+        "routes": [
+          "tkb-lohas-park-to-north-point"
+        ],
+        "stations": [
+          "tkb/north-point"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Quarry Bay station，1390899116 版）",
+        "routes": [
+          "tkb-north-point-to-lohas-park",
+          "tkb-lohas-park-to-north-point"
+        ],
+        "stations": [
+          "tkb/quarry-bay"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Yau Tong station，1386921909 版）",
+        "routes": [
+          "tkb-north-point-to-lohas-park"
+        ],
+        "stations": [
+          "tkb/yau-tong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Yau Tong station，1386921909 版）",
+        "routes": [
+          "tkb-lohas-park-to-north-point"
+        ],
+        "stations": [
+          "tkb/yau-tong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tiu Keng Leng station，1374714220 版）",
+        "routes": [
+          "tkb-north-point-to-lohas-park",
+          "tkb-tiu-keng-leng-to-lohas-park",
+          "tkb-lohas-park-to-north-point",
+          "tkb-lohas-park-to-tiu-keng-leng"
+        ],
+        "stations": [
+          "tkb/tiu-keng-leng"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tseung Kwan O station，1372980055 版）",
+        "routes": [
+          "tkb-north-point-to-lohas-park",
+          "tkb-tiu-keng-leng-to-lohas-park",
+          "tkb-lohas-park-to-north-point",
+          "tkb-lohas-park-to-tiu-keng-leng"
+        ],
+        "stations": [
+          "tkb/tseung-kwan-o"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "tkb-north-point-to-lohas-park",
+          "tkb-tiu-keng-leng-to-lohas-park",
+          "tkb-lohas-park-to-north-point",
+          "tkb-lohas-park-to-tiu-keng-leng"
+        ],
+        "stations": [
+          "tkb/lohas-park"
+        ]
+      }
+    ],
+    "tcl": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "tcl-hong-kong-to-tung-chung",
+          "tcl-hong-kong-to-tsing-yi",
+          "tcl-tung-chung-to-hong-kong",
+          "tcl-tsing-yi-to-hong-kong"
+        ],
+        "stations": [
+          "tcl/hong-kong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写东涌线是岛式站台、开右侧",
+        "routes": [
+          "tcl-hong-kong-to-tung-chung",
+          "tcl-hong-kong-to-tsing-yi"
+        ],
+        "stations": [
+          "tcl/kowloon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kowloon station (MTR)，1392711237 版）",
+        "routes": [
+          "tcl-tung-chung-to-hong-kong",
+          "tcl-tsing-yi-to-hong-kong"
+        ],
+        "stations": [
+          "tcl/kowloon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Olympic station，1378511677 版）",
+        "routes": [
+          "tcl-hong-kong-to-tung-chung",
+          "tcl-hong-kong-to-tsing-yi",
+          "tcl-tung-chung-to-hong-kong",
+          "tcl-tsing-yi-to-hong-kong"
+        ],
+        "stations": [
+          "tcl/olympic"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Nam Cheong station，1392223036 版）",
+        "routes": [
+          "tcl-hong-kong-to-tung-chung",
+          "tcl-hong-kong-to-tsing-yi",
+          "tcl-tung-chung-to-hong-kong",
+          "tcl-tsing-yi-to-hong-kong"
+        ],
+        "stations": [
+          "tcl/nam-cheong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lai King station，1376016381 版）",
+        "routes": [
+          "tcl-hong-kong-to-tung-chung",
+          "tcl-hong-kong-to-tsing-yi"
+        ],
+        "stations": [
+          "tcl/lai-king"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lai King station，1376016381 版）",
+        "routes": [
+          "tcl-tung-chung-to-hong-kong",
+          "tcl-tsing-yi-to-hong-kong"
+        ],
+        "stations": [
+          "tcl/lai-king"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tsing Yi station，1378534652 版）",
+        "routes": [
+          "tcl-hong-kong-to-tung-chung"
+        ],
+        "stations": [
+          "tcl/tsing-yi"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "小交路在这里折返，这座站不止两股道，停哪股没有写",
+        "routes": [
+          "tcl-hong-kong-to-tsing-yi",
+          "tcl-tsing-yi-to-hong-kong"
+        ],
+        "stations": [
+          "tcl/tsing-yi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写往香港的 4 号站台开左侧",
+        "routes": [
+          "tcl-tung-chung-to-hong-kong"
+        ],
+        "stations": [
+          "tcl/tsing-yi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sunny Bay station，1372991589 版）",
+        "routes": [
+          "tcl-hong-kong-to-tung-chung",
+          "tcl-tung-chung-to-hong-kong"
+        ],
+        "stations": [
+          "tcl/sunny-bay"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "tcl-hong-kong-to-tung-chung",
+          "tcl-tung-chung-to-hong-kong"
+        ],
+        "stations": [
+          "tcl/tung-chung"
+        ]
+      }
+    ],
+    "ael": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Hong Kong station，1376019077 版）",
+        "routes": [
+          "ael-hong-kong-to-asiaworld-expo"
+        ],
+        "stations": [
+          "ael/hong-kong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "ael-asiaworld-expo-to-hong-kong"
+        ],
+        "stations": [
+          "ael/hong-kong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kowloon station (MTR)，1392711237 版）",
+        "routes": [
+          "ael-hong-kong-to-asiaworld-expo",
+          "ael-asiaworld-expo-to-hong-kong"
+        ],
+        "stations": [
+          "ael/kowloon"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tsing Yi station，1378534652 版）",
+        "routes": [
+          "ael-hong-kong-to-asiaworld-expo"
+        ],
+        "stations": [
+          "ael/tsing-yi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tsing Yi station，1378534652 版）",
+        "routes": [
+          "ael-asiaworld-expo-to-hong-kong"
+        ],
+        "stations": [
+          "ael/tsing-yi"
+        ]
+      },
+      {
+        "side": "both",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写车的两边各有一座站台，左右两侧都开",
+        "routes": [
+          "ael-hong-kong-to-asiaworld-expo",
+          "ael-asiaworld-expo-to-hong-kong"
+        ],
+        "stations": [
+          "ael/airport"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "ael-hong-kong-to-asiaworld-expo"
+        ],
+        "stations": [
+          "ael/asiaworld-expo"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（AsiaWorld–Expo station，1371275692 版）。写开右，地图量出来站台在左边，说法相反，没有定论",
+        "routes": [
+          "ael-asiaworld-expo-to-hong-kong"
+        ],
+        "stations": [
+          "ael/asiaworld-expo"
+        ]
+      }
+    ],
+    "drl": [
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sunny Bay station，1372991589 版）。写开右，地图量出来站台在左边，说法相反，没有定论",
+        "routes": [
+          "drl-sunny-bay-to-disneyland-resort"
+        ],
+        "stations": [
+          "drl/sunny-bay"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "drl-disneyland-resort-to-sunny-bay"
+        ],
+        "stations": [
+          "drl/sunny-bay"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "drl-sunny-bay-to-disneyland-resort"
+        ],
+        "stations": [
+          "drl/disneyland-resort"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Disneyland Resort station，1370906794 版）",
+        "routes": [
+          "drl-disneyland-resort-to-sunny-bay"
+        ],
+        "stations": [
+          "drl/disneyland-resort"
+        ]
+      }
+    ],
+    "sil": [
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写岛式站台，靠左行车应开右，地图量出来站台在左边，没有定论",
+        "routes": [
+          "sil-admiralty-to-south-horizons"
+        ],
+        "stations": [
+          "sil/admiralty"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "sil-south-horizons-to-admiralty"
+        ],
+        "stations": [
+          "sil/admiralty"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "sil-admiralty-to-south-horizons",
+          "sil-south-horizons-to-admiralty"
+        ],
+        "stations": [
+          "sil/south-horizons"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Ocean Park station，1370805891 版）",
+        "routes": [
+          "sil-admiralty-to-south-horizons",
+          "sil-south-horizons-to-admiralty"
+        ],
+        "stations": [
+          "sil/ocean-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Wong Chuk Hang station，1391648218 版）",
+        "routes": [
+          "sil-admiralty-to-south-horizons",
+          "sil-south-horizons-to-admiralty"
+        ],
+        "stations": [
+          "sil/wong-chuk-hang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lei Tung station，1390682649 版）",
+        "routes": [
+          "sil-admiralty-to-south-horizons",
+          "sil-south-horizons-to-admiralty"
+        ],
+        "stations": [
+          "sil/lei-tung"
+        ]
+      }
+    ],
+    "eal": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Admiralty station (MTR)，1385371329 版）",
+        "routes": [
+          "eal-admiralty-to-lo-wu",
+          "eal-admiralty-to-sheung-shui",
+          "eal-lo-wu-to-admiralty",
+          "eal-sheung-shui-to-admiralty"
+        ],
+        "stations": [
+          "eal/admiralty"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目的站层表按层写，上下两层各一座单侧站台，表里站台紧挨着的那一行是它的开门侧，按此读",
+        "routes": [
+          "eal-admiralty-to-lo-wu",
+          "eal-admiralty-to-sheung-shui"
+        ],
+        "stations": [
+          "eal/exhibition-centre"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目的站层表按层写，上下两层各一座单侧站台，表里站台紧挨着的那一行是它的开门侧，按此读",
+        "routes": [
+          "eal-lo-wu-to-admiralty",
+          "eal-sheung-shui-to-admiralty"
+        ],
+        "stations": [
+          "eal/exhibition-centre"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写 2022 年启用的新站台是岛式、开右侧",
+        "routes": [
+          "eal-admiralty-to-lo-wu",
+          "eal-admiralty-to-sheung-shui"
+        ],
+        "stations": [
+          "eal/hung-hom"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Hung Hom station，1387315235 版）",
+        "routes": [
+          "eal-lo-wu-to-admiralty",
+          "eal-sheung-shui-to-admiralty"
+        ],
+        "stations": [
+          "eal/hung-hom"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "eal-admiralty-to-lo-wu",
+          "eal-admiralty-to-sheung-shui",
+          "eal-lo-wu-to-admiralty",
+          "eal-sheung-shui-to-admiralty"
+        ],
+        "stations": [
+          "eal/mong-kok-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kowloon Tong station，1386216300 版）",
+        "routes": [
+          "eal-admiralty-to-lo-wu",
+          "eal-admiralty-to-sheung-shui",
+          "eal-lo-wu-to-admiralty",
+          "eal-sheung-shui-to-admiralty"
+        ],
+        "stations": [
+          "eal/kowloon-tong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tai Wai station，1373070427 版）",
+        "routes": [
+          "eal-admiralty-to-lo-wu",
+          "eal-admiralty-to-sheung-shui",
+          "eal-lo-wu-to-admiralty",
+          "eal-sheung-shui-to-admiralty"
+        ],
+        "stations": [
+          "eal/tai-wai"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "eal-admiralty-to-lo-wu",
+          "eal-admiralty-to-sheung-shui",
+          "eal-lo-wu-to-admiralty",
+          "eal-sheung-shui-to-admiralty"
+        ],
+        "stations": [
+          "eal/sha-tin"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "eal-lo-wu-to-admiralty"
+        ],
+        "stations": [
+          "eal/lo-wu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "eal-admiralty-to-lo-wu",
+          "eal-admiralty-to-sheung-shui",
+          "eal-lo-wu-to-admiralty",
+          "eal-sheung-shui-to-admiralty"
+        ],
+        "stations": [
+          "eal/fo-tan",
+          "eal/tai-po-market"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（University station (MTR)，1371009150 版）",
+        "routes": [
+          "eal-admiralty-to-lo-wu",
+          "eal-admiralty-to-sheung-shui",
+          "eal-lo-wu-to-admiralty",
+          "eal-sheung-shui-to-admiralty"
+        ],
+        "stations": [
+          "eal/university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "eal-admiralty-to-lo-wu",
+          "eal-admiralty-to-sheung-shui",
+          "eal-lo-wu-to-admiralty",
+          "eal-sheung-shui-to-admiralty"
+        ],
+        "stations": [
+          "eal/tai-wo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Fanling station，1370973168 版）",
+        "routes": [
+          "eal-admiralty-to-lo-wu",
+          "eal-admiralty-to-sheung-shui",
+          "eal-lo-wu-to-admiralty",
+          "eal-sheung-shui-to-admiralty"
+        ],
+        "stations": [
+          "eal/fanling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sheung Shui station，1385509626 版）",
+        "routes": [
+          "eal-admiralty-to-lo-wu",
+          "eal-admiralty-to-sheung-shui",
+          "eal-lo-wu-to-admiralty",
+          "eal-sheung-shui-to-admiralty"
+        ],
+        "stations": [
+          "eal/sheung-shui"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lo Wu station，1371945119 版）",
+        "routes": [
+          "eal-admiralty-to-lo-wu"
+        ],
+        "stations": [
+          "eal/lo-wu"
+        ]
+      }
+    ],
+    "elm": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Admiralty station (MTR)，1385371329 版）",
+        "routes": [
+          "elm-admiralty-to-lok-ma-chau",
+          "elm-lok-ma-chau-to-admiralty"
+        ],
+        "stations": [
+          "elm/admiralty"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目的站层表按层写，上下两层各一座单侧站台，表里站台紧挨着的那一行是它的开门侧，按此读",
+        "routes": [
+          "elm-admiralty-to-lok-ma-chau"
+        ],
+        "stations": [
+          "elm/exhibition-centre"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目的站层表按层写，上下两层各一座单侧站台，表里站台紧挨着的那一行是它的开门侧，按此读",
+        "routes": [
+          "elm-lok-ma-chau-to-admiralty"
+        ],
+        "stations": [
+          "elm/exhibition-centre"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写 2022 年启用的新站台是岛式、开右侧",
+        "routes": [
+          "elm-admiralty-to-lok-ma-chau"
+        ],
+        "stations": [
+          "elm/hung-hom"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Hung Hom station，1387315235 版）",
+        "routes": [
+          "elm-lok-ma-chau-to-admiralty"
+        ],
+        "stations": [
+          "elm/hung-hom"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "elm-admiralty-to-lok-ma-chau",
+          "elm-lok-ma-chau-to-admiralty"
+        ],
+        "stations": [
+          "elm/mong-kok-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kowloon Tong station，1386216300 版）",
+        "routes": [
+          "elm-admiralty-to-lok-ma-chau",
+          "elm-lok-ma-chau-to-admiralty"
+        ],
+        "stations": [
+          "elm/kowloon-tong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tai Wai station，1373070427 版）",
+        "routes": [
+          "elm-admiralty-to-lok-ma-chau",
+          "elm-lok-ma-chau-to-admiralty"
+        ],
+        "stations": [
+          "elm/tai-wai"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "elm-admiralty-to-lok-ma-chau",
+          "elm-lok-ma-chau-to-admiralty"
+        ],
+        "stations": [
+          "elm/sha-tin"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "elm-admiralty-to-lok-ma-chau",
+          "elm-lok-ma-chau-to-admiralty"
+        ],
+        "stations": [
+          "elm/fo-tan",
+          "elm/tai-po-market"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（University station (MTR)，1371009150 版）",
+        "routes": [
+          "elm-admiralty-to-lok-ma-chau",
+          "elm-lok-ma-chau-to-admiralty"
+        ],
+        "stations": [
+          "elm/university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "elm-admiralty-to-lok-ma-chau",
+          "elm-lok-ma-chau-to-admiralty"
+        ],
+        "stations": [
+          "elm/tai-wo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Fanling station，1370973168 版）",
+        "routes": [
+          "elm-admiralty-to-lok-ma-chau",
+          "elm-lok-ma-chau-to-admiralty"
+        ],
+        "stations": [
+          "elm/fanling"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sheung Shui station，1385509626 版）",
+        "routes": [
+          "elm-admiralty-to-lok-ma-chau",
+          "elm-lok-ma-chau-to-admiralty"
+        ],
+        "stations": [
+          "elm/sheung-shui"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "elm-admiralty-to-lok-ma-chau",
+          "elm-lok-ma-chau-to-admiralty"
+        ],
+        "stations": [
+          "elm/lok-ma-chau"
+        ]
+      }
+    ],
+    "tml": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "岛式站台；前后各站的站层表都写这一段靠右行车、开左侧，照此推",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/wu-kai-sha",
+          "tml/ma-on-shan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Heng On station，1371004364 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/heng-on"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tai Shui Hang station，1371203242 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/tai-shui-hang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Shek Mun station，1370901680 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/shek-mun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（City One station，1370896840 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/city-one"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sha Tin Wai station，1370900327 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/sha-tin-wai"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Che Kung Temple station，1376018136 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/che-kung-temple"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tai Wai station，1373070427 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/tai-wai"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Hin Keng station，1371007517 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/hin-keng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Diamond Hill station，1392710676 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/diamond-hill"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kai Tak station，1391297261 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/kai-tak"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sung Wong Toi station，1374643805 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/sung-wong-toi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（To Kwa Wan station，1374644130 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun"
+        ],
+        "stations": [
+          "tml/to-kwa-wan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目的站层表按层写，上下两层各一座单侧站台，表里站台紧挨着的那一行是它的开门侧，按此读",
+        "routes": [
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/to-kwa-wan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Ho Man Tin station，1392244249 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/ho-man-tin"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Hung Hom station，1387315235 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/hung-hom"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（East Tsim Sha Tsui station，1391906891 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/east-tsim-sha-tsui"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Austin station (MTR)，1392219551 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/austin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Nam Cheong station，1392223036 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/nam-cheong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/mei-foo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tsuen Wan West station，1371004525 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/tsuen-wan-west"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kam Sheung Road station，1390273584 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/kam-sheung-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Yuen Long station，1370803461 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/yuen-long"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Long Ping station，1371275739 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/long-ping"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tin Shui Wai station，1371000019 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/tin-shui-wai"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Siu Hong station，1376677294 版）",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/siu-hong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "tml-wu-kai-sha-to-tuen-mun",
+          "tml-tuen-mun-to-wu-kai-sha"
+        ],
+        "stations": [
+          "tml/tuen-mun"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

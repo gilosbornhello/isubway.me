@@ -1,0 +1,1740 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠左行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki-suk": {
+      "title": "Sukhumvit Line",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1393228700",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "素坤逸线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-blue": {
+      "title": "Blue Line (Bangkok)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392795207",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "蓝线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-purple": {
+      "title": "Purple Line (Bangkok)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392795986",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "紫线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-pink": {
+      "title": "Pink Line (Bangkok)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392796329",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "粉红线和蒙通他尼支线：站序、站台形式、开通日期、里程、供电、信号、最高速度、各时段班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-stations": {
+      "title": "Category:BTS Skytrain stations",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/Category:BTS_Skytrain_stations",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里的站层表（开哪侧门）和各线开通日期。出自哪一页写在每条的说明或 page 里。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-19",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "suk": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Khu Khot，修订号 1371204069）",
+        "routes": [
+          "suk-khu-khot-to-kheha",
+          "suk-kheha-to-khu-khot"
+        ],
+        "stations": [
+          "suk/khu-khot"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "suk-khu-khot-to-kheha",
+          "suk-kheha-to-khu-khot"
+        ],
+        "stations": [
+          "suk/yaek-kor-por-aor",
+          "suk/royal-thai-air-force-museum",
+          "suk/bhumibol-adulyadej-hospital",
+          "suk/saphan-mai",
+          "suk/sai-yud",
+          "suk/bang-bua"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "suk-khu-khot-to-kheha"
+        ],
+        "stations": [
+          "suk/phahon-yothin-59",
+          "suk/11th-infantry-regiment",
+          "suk/pu-chao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "suk-kheha-to-khu-khot"
+        ],
+        "stations": [
+          "suk/royal-forest-department",
+          "suk/kasetsart-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "suk-kheha-to-khu-khot",
+          "suk-samrong-to-mo-chit"
+        ],
+        "stations": [
+          "suk/saphan-khwai",
+          "suk/ratchathewi",
+          "suk/chit-lom",
+          "suk/phloen-chit",
+          "suk/asok",
+          "suk/bang-chak",
+          "suk/udom-suk"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "suk-khu-khot-to-kheha",
+          "suk-mo-chit-to-samrong"
+        ],
+        "stations": [
+          "suk/bang-na"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-suk",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "suk-kheha-to-khu-khot"
+        ],
+        "stations": [
+          "suk/phahon-yothin-59",
+          "suk/11th-infantry-regiment",
+          "suk/pu-chao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-suk",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "suk-khu-khot-to-kheha"
+        ],
+        "stations": [
+          "suk/royal-forest-department",
+          "suk/kasetsart-university"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-suk",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "suk-khu-khot-to-kheha",
+          "suk-kheha-to-khu-khot"
+        ],
+        "stations": [
+          "suk/sena-nikhom",
+          "suk/ratchayothin",
+          "suk/phahon-yothin-24",
+          "suk/chang-erawan",
+          "suk/royal-thai-naval-academy",
+          "suk/pak-nam",
+          "suk/srinagarindra",
+          "suk/phraek-sa",
+          "suk/sai-luat",
+          "suk/kheha"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-suk",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "suk-khu-khot-to-kheha",
+          "suk-mo-chit-to-samrong",
+          "suk-kheha-to-khu-khot",
+          "suk-samrong-to-mo-chit"
+        ],
+        "stations": [
+          "suk/mo-chit",
+          "suk/ari",
+          "suk/sanam-pao",
+          "suk/victory-monument",
+          "suk/phaya-thai",
+          "suk/nana",
+          "suk/phrom-phong",
+          "suk/thong-lo",
+          "suk/ekkamai",
+          "suk/phra-khanong",
+          "suk/on-nut",
+          "suk/punnawithi",
+          "suk/bearing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-suk",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "suk-khu-khot-to-kheha",
+          "suk-mo-chit-to-samrong"
+        ],
+        "stations": [
+          "suk/saphan-khwai",
+          "suk/ratchathewi",
+          "suk/chit-lom",
+          "suk/phloen-chit",
+          "suk/asok",
+          "suk/bang-chak",
+          "suk/udom-suk"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-suk",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "suk-kheha-to-khu-khot",
+          "suk-samrong-to-mo-chit"
+        ],
+        "stations": [
+          "suk/bang-na"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "suk-khu-khot-to-kheha",
+          "suk-kheha-to-khu-khot"
+        ],
+        "stations": [
+          "suk/wat-phra-sri-mahathat",
+          "suk/ha-yaek-lat-phrao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Siam，修订号 1381258007）",
+        "routes": [
+          "suk-khu-khot-to-kheha",
+          "suk-mo-chit-to-samrong"
+        ],
+        "stations": [
+          "suk/siam"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Siam，修订号 1381258007）",
+        "routes": [
+          "suk-kheha-to-khu-khot",
+          "suk-samrong-to-mo-chit"
+        ],
+        "stations": [
+          "suk/siam"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-suk",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "suk-khu-khot-to-kheha",
+          "suk-mo-chit-to-samrong",
+          "suk-kheha-to-khu-khot",
+          "suk-samrong-to-mo-chit"
+        ],
+        "stations": [
+          "suk/samrong"
+        ]
+      }
+    ],
+    "sil": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（National Stadium，修订号 1370957179）",
+        "routes": [
+          "sil-national-stadium-to-bang-wa",
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/national-stadium"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Siam，修订号 1381258007）",
+        "routes": [
+          "sil-national-stadium-to-bang-wa"
+        ],
+        "stations": [
+          "sil/siam"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Siam，修订号 1381258007）",
+        "routes": [
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/siam"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Ratchadamri，修订号 1370978379）",
+        "routes": [
+          "sil-national-stadium-to-bang-wa",
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/ratchadamri"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sala Daeng，修订号 1370892791）",
+        "routes": [
+          "sil-national-stadium-to-bang-wa",
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/sala-daeng"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Chong Nonsi，修订号 1382117160）",
+        "routes": [
+          "sil-national-stadium-to-bang-wa",
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/chong-nonsi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Saint Louis，修订号 1370891369）",
+        "routes": [
+          "sil-national-stadium-to-bang-wa",
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/saint-louis"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Surasak，修订号 1371201789）",
+        "routes": [
+          "sil-national-stadium-to-bang-wa",
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/surasak"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Saphan Taksin，修订号 1370896212）",
+        "routes": [
+          "sil-national-stadium-to-bang-wa"
+        ],
+        "stations": [
+          "sil/saphan-taksin"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Saphan Taksin，修订号 1370896212）",
+        "routes": [
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/saphan-taksin"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "en-stations",
+        "note": "站点条目的站层表写侧式站台、开右侧，和靠左行车相反，没有定论",
+        "routes": [
+          "sil-national-stadium-to-bang-wa",
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/krung-thon-buri"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Wongwian Yai，修订号 1370799857）",
+        "routes": [
+          "sil-national-stadium-to-bang-wa",
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/wongwian-yai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Pho Nimit，修订号 1370811978）",
+        "routes": [
+          "sil-national-stadium-to-bang-wa",
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/pho-nimit"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Talat Phlu，修订号 1371204318）",
+        "routes": [
+          "sil-national-stadium-to-bang-wa",
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/talat-phlu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Wutthakat，修订号 1370800374）",
+        "routes": [
+          "sil-national-stadium-to-bang-wa",
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/wutthakat"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Bang Wa，修订号 1370800011）",
+        "routes": [
+          "sil-national-stadium-to-bang-wa",
+          "sil-bang-wa-to-national-stadium"
+        ],
+        "stations": [
+          "sil/bang-wa"
+        ]
+      }
+    ],
+    "gold": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "gold-krung-thon-buri-to-khlong-san"
+        ],
+        "stations": [
+          "gold/krung-thon-buri"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写岛式站台，靠左行车应开右，地图量出来站台在左边，没有定论",
+        "routes": [
+          "gold-khlong-san-to-krung-thon-buri"
+        ],
+        "stations": [
+          "gold/krung-thon-buri"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Charoen Nakhon，修订号 1370892305）",
+        "routes": [
+          "gold-krung-thon-buri-to-khlong-san",
+          "gold-khlong-san-to-krung-thon-buri"
+        ],
+        "stations": [
+          "gold/charoen-nakhon"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Khlong San，修订号 1371203794）",
+        "routes": [
+          "gold-krung-thon-buri-to-khlong-san",
+          "gold-khlong-san-to-krung-thon-buri"
+        ],
+        "stations": [
+          "gold/khlong-san"
+        ]
+      }
+    ],
+    "blue": [
+      {
+        "call": 1,
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目写上层是岛式站台，靠左行车应开右侧",
+        "routes": [
+          "blue-tha-phra-to-lak-song"
+        ],
+        "stations": [
+          "blue/tha-phra"
+        ]
+      },
+      {
+        "call": 2,
+        "side": "right",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目写上层是岛式站台，靠左行车应开右侧",
+        "routes": [
+          "blue-lak-song-to-tha-phra"
+        ],
+        "stations": [
+          "blue/tha-phra"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-lak-song-to-tha-phra"
+        ],
+        "stations": [
+          "blue/charan-13",
+          "blue/fai-chai",
+          "blue/bang-khun-non",
+          "blue/bang-yi-khan",
+          "blue/sirindhorn",
+          "blue/bang-phlat",
+          "blue/bang-o"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/bang-phai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song"
+        ],
+        "stations": [
+          "blue/phetkasem-48"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/phasi-charoen",
+          "blue/bang-khae",
+          "blue/lak-song"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-blue",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/bang-pho"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-blue",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song"
+        ],
+        "stations": [
+          "blue/bang-phai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-blue",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/phetkasem-48"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Tao Poon，修订号 1371277594）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/tao-poon"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Bang Sue，修订号 1370800003）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/bang-sue"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kamphaeng Phet，修订号 1371199412）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/kamphaeng-phet"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Chatuchak Park，修订号 1370892552）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/chatuchak-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Phahon Yothin，修订号 1370811843）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/phahon-yothin"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lat Phrao，修订号 1371327502）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/lat-phrao"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Ratchadaphisek，修订号 1370978383）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/ratchadaphisek"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sutthisan，修订号 1371202010）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/sutthisan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Huai Khwang，修订号 1371014271）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/huai-khwang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Thailand Cultural Centre，修订号 1371326041）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/thailand-cultural-centre"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Phra Ram 9，修订号 1370812049）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/phra-ram-9"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Phetchaburi，修订号 1370811912）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/phetchaburi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sukhumvit，修订号 1370914553）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/sukhumvit"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Queen Sirikit National Convention Centre，修订号 1380729807）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/queen-sirikit-national-convention-centre"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Khlong Toei，修订号 1371203832）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/khlong-toei"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lumphini，修订号 1371276687）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song"
+        ],
+        "stations": [
+          "blue/lumphini"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lumphini，修订号 1371276687）",
+        "routes": [
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/lumphini"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Si Lom，修订号 1370906775）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song"
+        ],
+        "stations": [
+          "blue/si-lom"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Si Lom，修订号 1370906775）",
+        "routes": [
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/si-lom"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sam Yan，修订号 1370893274）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song"
+        ],
+        "stations": [
+          "blue/sam-yan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sam Yan，修订号 1370893274）",
+        "routes": [
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/sam-yan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Hua Lamphong，修订号 1371011171）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/hua-lamphong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Wat Mangkon，修订号 1370797316）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song"
+        ],
+        "stations": [
+          "blue/wat-mangkon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Wat Mangkon，修订号 1370797316）",
+        "routes": [
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/wat-mangkon"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sam Yot，修订号 1370893286）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song"
+        ],
+        "stations": [
+          "blue/sam-yot"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sam Yot，修订号 1370893286）",
+        "routes": [
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/sam-yot"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Sanam Chai，修订号 1370894627）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/sanam-chai"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Itsaraphap，修订号 1381384587）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/itsaraphap"
+        ]
+      },
+      {
+        "call": 2,
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目写下层是侧式站台，靠左行车应开左侧",
+        "routes": [
+          "blue-tha-phra-to-lak-song"
+        ],
+        "stations": [
+          "blue/tha-phra"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目写下层是侧式站台，靠左行车应开左侧",
+        "routes": [
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/tha-phra"
+        ]
+      },
+      {
+        "call": 1,
+        "side": "left",
+        "level": "inferred",
+        "source": "en-stations",
+        "note": "条目写下层是侧式站台，靠左行车应开左侧",
+        "routes": [
+          "blue-lak-song-to-tha-phra"
+        ],
+        "stations": [
+          "blue/tha-phra"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Bang Wa，修订号 1370800011）",
+        "routes": [
+          "blue-tha-phra-to-lak-song",
+          "blue-bang-pho-to-lak-song",
+          "blue-lak-song-to-tha-phra",
+          "blue-lak-song-to-bang-pho"
+        ],
+        "stations": [
+          "blue/bang-wa"
+        ]
+      }
+    ],
+    "purple": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-purple",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "purple-khlong-bang-phai-to-tao-poon",
+          "purple-tao-poon-to-khlong-bang-phai"
+        ],
+        "stations": [
+          "purple/khlong-bang-phai",
+          "purple/talad-bang-yai",
+          "purple/sam-yaek-bang-yai",
+          "purple/bang-phlu",
+          "purple/bang-rak-yai",
+          "purple/bang-rak-noi-tha-it",
+          "purple/sai-ma",
+          "purple/phra-nang-klao-bridge",
+          "purple/yaek-nonthaburi-1",
+          "purple/bang-krasor",
+          "purple/nonthaburi-civic-center",
+          "purple/ministry-of-public-health",
+          "purple/yaek-tiwanon",
+          "purple/wong-sawang",
+          "purple/bang-son"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "purple-khlong-bang-phai-to-tao-poon",
+          "purple-tao-poon-to-khlong-bang-phai"
+        ],
+        "stations": [
+          "purple/tao-poon"
+        ]
+      }
+    ],
+    "yellow": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lat Phrao，修订号 1371327502）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/lat-phrao"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Phawana，修订号 1370811890）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/phawana"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Chok Chai 4，修订号 1370895226）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/chok-chai-4"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lat Phrao 71，修订号 1371327492）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/lat-phrao-71"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lat Phrao 83，修订号 1371327499）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/lat-phrao-83"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Mahat Thai，修订号 1371193750）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/mahat-thai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Lat Phrao 101，修订号 1371327489）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/lat-phrao-101"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Bang Kapi，修订号 1370799685）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/bang-kapi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Yaek Lam Sali，修订号 1370801168）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/yaek-lam-sali"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Si Kritha，修订号 1370906764）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/si-kritha"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Hua Mak，修订号 1371011189）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/hua-mak"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Kalantan，修订号 1371198236）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/kalantan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Si Nut，修订号 1370906782）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/si-nut"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Srinagarindra 38，修订号 1370911484）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/srinagarindra-38"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Suan Luang Rama IX，修订号 1379874739）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/suan-luang-rama-ix"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Si Udom，修订号 1370906808）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/si-udom"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Si Iam，修订号 1370906758）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/si-iam"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Si La Salle，修订号 1370906772）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/si-la-salle"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Si Bearing，修订号 1370906748）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/si-bearing"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Si Dan，修订号 1370906754）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/si-dan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Si Thepha，修订号 1370906795）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/si-thepha"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Thipphawan，修订号 1371326528）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/thipphawan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-stations",
+        "note": "站点条目的站层表写明（Samrong，修订号 1371201509）",
+        "routes": [
+          "yellow-lat-phrao-to-samrong",
+          "yellow-samrong-to-lat-phrao"
+        ],
+        "stations": [
+          "yellow/samrong"
+        ]
+      }
+    ],
+    "pink": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-pink",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "pink-nonthaburi-civic-center-to-min-buri",
+          "pink-min-buri-to-nonthaburi-civic-center"
+        ],
+        "stations": [
+          "pink/nonthaburi-civic-center",
+          "pink/khae-rai",
+          "pink/sanambin-nam",
+          "pink/samakkhi",
+          "pink/royal-irrigation-department",
+          "pink/yaek-pak-kret",
+          "pink/pak-kret-bypass",
+          "pink/chaeng-watthana-pak-kret-28",
+          "pink/chaeng-watthana-14",
+          "pink/government-complex",
+          "pink/national-telecom",
+          "pink/lak-si",
+          "pink/rajabhat-phranakhon",
+          "pink/ram-inthra-3",
+          "pink/lat-pla-khao",
+          "pink/ram-inthra-kor-mor-4",
+          "pink/maiyalap",
+          "pink/vacharaphol",
+          "pink/ram-inthra-kor-mor-6",
+          "pink/khu-bon",
+          "pink/ram-inthra-kor-mor-9",
+          "pink/outer-ring-road-ram-inthra",
+          "pink/nopparat",
+          "pink/bang-chan",
+          "pink/setthabutbamphen",
+          "pink/min-buri-market",
+          "pink/min-buri",
+          "pink/wat-phra-sri-mahathat"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-pink",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "pink-nonthaburi-civic-center-to-min-buri",
+          "pink-min-buri-to-nonthaburi-civic-center"
+        ],
+        "stations": [
+          "pink/si-rat"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-pink",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "pink-nonthaburi-civic-center-to-min-buri",
+          "pink-min-buri-to-nonthaburi-civic-center"
+        ],
+        "stations": [
+          "pink/muang-thong-thani"
+        ]
+      }
+    ],
+    "mtt": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "wiki-pink",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "mtt-muang-thong-thani-to-lake-muang-thong-thani",
+          "mtt-lake-muang-thong-thani-to-muang-thong-thani"
+        ],
+        "stations": [
+          "mtt/muang-thong-thani"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "wiki-pink",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "mtt-muang-thong-thani-to-lake-muang-thong-thani",
+          "mtt-lake-muang-thong-thani-to-muang-thong-thani"
+        ],
+        "stations": [
+          "mtt/impact-muang-thong-thani"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "wiki-pink",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "mtt-muang-thong-thani-to-lake-muang-thong-thani",
+          "mtt-lake-muang-thong-thani-to-muang-thong-thani"
+        ],
+        "stations": [
+          "mtt/lake-muang-thong-thani"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

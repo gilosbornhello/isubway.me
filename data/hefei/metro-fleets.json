@@ -1,0 +1,842 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车。节数和最高速度有公开资料；没有查到的尺寸按 B 型车的平台尺寸推定；起动和制动按厂家公开的平台指标或国家标准的下限推定，不套上海的车。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "civas": {
+      "title": "CIVAS 城市轨道交通车辆平台：A 型车和 B 型车的典型参数",
+      "publisher": "中车南京浦镇车辆有限公司",
+      "url": "https://www.crrcgc.cc/pz/2016-05/15/article_455830B74E13456CB2174BF53B51FFB7.html",
+      "date": "2016-05-15",
+      "accessed": "2026-12-25",
+      "scope": "厂家写的同一平台车的一般指标：0 到 40 km/h 平均加速度不低于 1.0，常用制动 1.0，紧急制动 1.3。不是某一条线的车",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "gb-7928": {
+      "title": "GB/T 7928-2003《地铁车辆通用技术条件》第 6.12、6.13 条",
+      "publisher": "国家标准，转载页",
+      "url": "https://m.book118.com/html/2019/0829/8041105016002045.shtm",
+      "date": "2003-12-05",
+      "accessed": "2026-12-25",
+      "scope": "没有特殊要求时的下限：0 到 40 km/h 平均加速度 0.83，常用制动 1.0，紧急制动 1.2。只见转载，不是某一条线的车",
+      "licence": "标准文本，没有写开放许可，只引用数值",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "hf-spec": {
+      "title": "合肥市轨道交通6号线一期、7号线一期、S1线工程OA基础网络系统集成及安装用户需求书，第一章，表 1.1-1、1.2-1、1.3-1",
+      "publisher": "合肥市轨道交通集团有限公司（豆丁网转载）",
+      "url": "https://www.docin.com/p-4916065621.html",
+      "date": "2025-04",
+      "accessed": "2026-12-25",
+      "scope": "三条线初步设计阶段的车站中心里程和站距，站名是工程名。只见转载",
+      "licence": "版权保护，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "wiki-1": {
+      "title": "合肥轨道交通1号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96173120",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-2": {
+      "title": "合肥轨道交通2号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96173122",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-3": {
+      "title": "合肥轨道交通3号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96173124",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-4": {
+      "title": "合肥轨道交通4号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96173127",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-5": {
+      "title": "合肥轨道交通5号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96173130",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-6": {
+      "title": "合肥轨道交通6号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96173132",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-7": {
+      "title": "合肥轨道交通7号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96173134",
+      "date": "2026-12-20",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-8": {
+      "title": "合肥轨道交通8号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96177786",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-S1": {
+      "title": "合肥轨道交通S1号线",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96225258",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "该版本的线路信息框和车辆、信号、供电几节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki-city": {
+      "title": "合肥轨道交通",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?oldid=96224888",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "总表里各线的里程、编组和最高速度，以及车辆一节、历史一节。编者汇编，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "xinhua-6": {
+      "title": "合肥地铁6号线开通报道",
+      "publisher": "新华网安徽（转合肥晚报）",
+      "url": "http://www.ah.xinhuanet.com/20251226/5bbdd9f1582a4c70a3a7db5c91fc1dd3/c.html",
+      "date": "2025-12-26",
+      "accessed": "2026-12-25",
+      "scope": "每列车配安全员（司机）全程值守；市博物馆站暂缓开放",
+      "licence": "新闻版权归原媒体，没有开放许可",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "classes": {
+    "B": {}
+  },
+  "fleets": {
+    "1-6b": {
+      "line": "1",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车平台每节 19.52 m，6 节相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "heightM": {
+        "value": 3.805,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-1",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "2-6b": {
+      "line": "2",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车平台每节 19.52 m，6 节相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "heightM": {
+        "value": 3.805,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-2",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "3-6b": {
+      "line": "3",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车平台每节 19.52 m，6 节相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "heightM": {
+        "value": 3.805,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-3",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "4-6b": {
+      "line": "4",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车平台每节 19.52 m，6 节相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "heightM": {
+        "value": 3.805,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-4",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "5-6b": {
+      "line": "5",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车平台每节 19.52 m，6 节相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "heightM": {
+        "value": 3.805,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-5",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      }
+    },
+    "6-6b": {
+      "line": "6",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车平台每节 19.52 m，6 节相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "heightM": {
+        "value": 3.805,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-6",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "inferred",
+        "source": "xinhua-6",
+        "note": "有全自动运行功能，但每列车都有安全员（司机）全程值守，按有人值守推为 GoA3"
+      }
+    },
+    "7-6b": {
+      "line": "7",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车平台每节 19.52 m，6 节相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "heightM": {
+        "value": 3.805,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "wiki-7",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "inferred",
+        "source": "hf-spec",
+        "note": "按全自动运行建设。没有查到有没有人值守，同城的 6 号线每列车有安全员，照它推为 GoA3"
+      }
+    },
+    "8-6b": {
+      "line": "8",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.12,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车平台每节 19.52 m，6 节相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "heightM": {
+        "value": 3.805,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "wiki-8",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到牵引曲线，指标只到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "civas",
+        "note": "没有查到这批车的数，按同一厂家公开的平台车指标"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "inferred",
+        "source": "wiki-city",
+        "note": "城市条目引用的报道，标题写 8 号线是安徽省首条全自动运行地铁。没有查到有没有人值守，同城的 6 号线每列车有安全员，照它推为 GoA3"
+      }
+    },
+    "s1-4b": {
+      "line": "S1",
+      "type": {
+        "value": "B",
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second",
+        "note": "条目写市域 B 型车"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki-city",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 78.08,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车平台每节 19.52 m，4 节相加"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "heightM": {
+        "value": 3.805,
+        "level": "inferred",
+        "source": "civas",
+        "note": "条目没有写，按 B 型车的平台尺寸推定"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "每节每侧。B 型车通用 4 组，没有查到这批车自己的数"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "wiki-S1",
+        "hand": "second",
+        "note": "全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限。这条线最高 120 km/h，起步可能没有这么猛"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到牵引曲线，指标只到 40 km/h，按过了它开始变慢推定"
+      },
+      "serviceBrakeMs2": {
+        "value": 1,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.2,
+        "level": "inferred",
+        "source": "gb-7928",
+        "note": "没有查到这批车的数，按国家标准的下限"
+      },
+      "automation": {
+        "value": "GoA3",
+        "level": "inferred",
+        "source": "hf-spec",
+        "note": "按全自动运行建设。没有查到有没有人值守，同城的 6 号线每列车有安全员，照它推为 GoA3"
+      }
+    }
+  },
+  "routes": {
+    "1-zhangwa-to-jiulianwei": "1-6b",
+    "1-jiulianwei-to-zhangwa": "1-6b",
+    "2-nangang-to-cuozhen": "2-6b",
+    "2-cuozhen-to-nangang": "2-6b",
+    "3-sheng-ertong-yiyuan-xinqu-to-xiangchenglu": "3-6b",
+    "3-xiangchenglu-to-sheng-ertong-yiyuan-xinqu": "3-6b",
+    "4-shaomaigang-to-hefei-integrated-free-trade-zone": "4-6b",
+    "4-hefei-integrated-free-trade-zone-to-shaomaigang": "4-6b",
+    "5-guiyanglu-to-jiqiao-road": "5-6b",
+    "5-jiqiao-road-to-guiyanglu": "5-6b",
+    "6-qinglonggang-to-longtang": "6-6b",
+    "6-longtang-to-qinglonggang": "6-6b",
+    "7-sheng-wenhuahefeiyiguan-to-feicuigongyuan": "7-6b",
+    "7-feicuigongyuan-to-sheng-wenhuahefeiyiguan": "7-6b",
+    "8-yilijing-to-beicheng-gaotiezhan": "8-6b",
+    "8-beicheng-gaotiezhan-to-yilijing": "8-6b",
+    "S1-shengzhongyiyuan-xiqu-to-xinqiao-terminal-2": "s1-4b",
+    "S1-xinqiao-terminal-2-to-shengzhongyiyuan-xiqu": "s1-4b"
+  },
+  "services": {}
+}

@@ -1,0 +1,641 @@
+{
+  "city": "beijing",
+  "name": "北京",
+  "version": "0.1.0",
+  "network": "rails.json",
+  "reachM": {
+    "open": 400,
+    "underground": 0,
+    "station": 500,
+    "undergroundStation": 300
+  },
+  "open": {
+    "note": "游戏在离目标 1400 m 以内读真实街道，再远的读不到。这么近的大片水面、公园、花园和广场都画，和水中的岛一起算作画全，不放示意楼",
+    "reachM": 1400
+  },
+  "more": [
+    {
+      "name": "二环以内",
+      "basis": "地下段只取车站周围，站与站之间原来是示意楼，会在胡同和宫殿里立起成排的板楼。这一片来源里有外框，整片取",
+      "leastSeenM2": 60,
+      "ring": [
+        [
+          39.9415,
+          116.3492
+        ],
+        [
+          39.9481,
+          116.37
+        ],
+        [
+          39.9481,
+          116.4166
+        ],
+        [
+          39.9458,
+          116.4285
+        ],
+        [
+          39.903,
+          116.429
+        ],
+        [
+          39.9,
+          116.44
+        ],
+        [
+          39.87,
+          116.438
+        ],
+        [
+          39.8694,
+          116.345
+        ],
+        [
+          39.9,
+          116.344
+        ],
+        [
+          39.9027,
+          116.3491
+        ]
+      ]
+    }
+  ],
+  "bare": [
+    {
+      "basis": "不收的一片：岸上不收楼，也不放示意楼；水面和绿地照画",
+      "ring": [
+        [
+          39.9066,
+          116.3738
+        ],
+        [
+          39.9222,
+          116.3738
+        ],
+        [
+          39.9222,
+          116.3842
+        ],
+        [
+          39.9066,
+          116.3842
+        ]
+      ]
+    }
+  ],
+  "heights": [
+    {
+      "name": "宫殿、坛庙和两侧的公园",
+      "basis": "推定。殿和门没写高度的按两层高的坡顶房，400 m² 以下的廊庑和值房按一层；查得到公开高度的几栋写在 known",
+      "ring": [
+        [
+          39.9088,
+          116.3868
+        ],
+        [
+          39.9112,
+          116.3868
+        ],
+        [
+          39.9112,
+          116.385
+        ],
+        [
+          39.9222,
+          116.385
+        ],
+        [
+          39.9222,
+          116.3966
+        ],
+        [
+          39.9088,
+          116.3966
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "house",
+            "lane",
+            "slab",
+            "tower",
+            "other",
+            "office",
+            "works",
+            "shop",
+            "shed",
+            "public"
+          ],
+          "underM2": 400,
+          "storeys": 1,
+          "as": "lane",
+          "isFirm": true
+        },
+        {
+          "uses": [
+            "house",
+            "lane",
+            "slab",
+            "tower",
+            "other",
+            "office",
+            "works",
+            "shop",
+            "mall",
+            "public"
+          ],
+          "storeys": 2,
+          "as": "other",
+          "isFirm": true
+        }
+      ]
+    },
+    {
+      "name": "天坛",
+      "basis": "推定，同宫殿",
+      "ring": [
+        [
+          39.8735,
+          116.399
+        ],
+        [
+          39.8735,
+          116.415
+        ],
+        [
+          39.8895,
+          116.415
+        ],
+        [
+          39.8895,
+          116.399
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "house",
+            "lane",
+            "slab",
+            "tower",
+            "other",
+            "office",
+            "works",
+            "shop",
+            "shed",
+            "public"
+          ],
+          "underM2": 400,
+          "storeys": 1,
+          "as": "lane",
+          "isFirm": true
+        },
+        {
+          "uses": [
+            "house",
+            "lane",
+            "slab",
+            "tower",
+            "other",
+            "office",
+            "works",
+            "shop",
+            "mall",
+            "public"
+          ],
+          "storeys": 2,
+          "as": "other",
+          "isFirm": true
+        }
+      ]
+    },
+    {
+      "name": "老城，二环以内",
+      "basis": "推定，不照附近写明的推，那些多半是大楼。地图上这一片写明层数或高度的约 3300 栋里，占地 500 m² 以下的各类中位数都是一层，只有塔楼例外；500 到 1500 m² 的板楼两层、其他三层；再大的四五层。没写明的大块不当塔楼，也不当厂房。地图上这里写明层数、占地不到 500 m² 的约 180 栋，中位数是一层；北京市文保单位建设控制地带的规定里，可保留平房地带限高 3.3 m（https://www.beijing.gov.cn/gongkai/zfxxgk/zc/gz/202112/W020211217746172803442.pdf）。边界照二环路，外城几个角照大致走向连",
+      "ring": [
+        [
+          39.9415,
+          116.3492
+        ],
+        [
+          39.9481,
+          116.37
+        ],
+        [
+          39.9481,
+          116.4166
+        ],
+        [
+          39.9458,
+          116.4285
+        ],
+        [
+          39.903,
+          116.429
+        ],
+        [
+          39.9,
+          116.44
+        ],
+        [
+          39.87,
+          116.438
+        ],
+        [
+          39.8694,
+          116.345
+        ],
+        [
+          39.9,
+          116.344
+        ],
+        [
+          39.9027,
+          116.3491
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "house",
+            "lane",
+            "shop",
+            "school",
+            "public"
+          ],
+          "underM2": 500,
+          "storeys": 1,
+          "isFirm": true
+        },
+        {
+          "uses": [
+            "slab",
+            "tower",
+            "other",
+            "office",
+            "works"
+          ],
+          "underM2": 500,
+          "storeys": 1,
+          "as": "lane",
+          "isFirm": true
+        },
+        {
+          "uses": [
+            "slab",
+            "house"
+          ],
+          "underM2": 1500,
+          "storeys": 2,
+          "isFirm": true
+        },
+        {
+          "uses": [
+            "works"
+          ],
+          "storeys": 2,
+          "as": "other",
+          "isFirm": true
+        },
+        {
+          "uses": [
+            "office"
+          ],
+          "underM2": 1500,
+          "storeys": 3,
+          "isFirm": true
+        },
+        {
+          "uses": [
+            "other",
+            "school"
+          ],
+          "underM2": 3500,
+          "storeys": 3,
+          "isFirm": true
+        },
+        {
+          "uses": [
+            "tower"
+          ],
+          "storeys": 5,
+          "as": "slab",
+          "isFirm": true
+        }
+      ]
+    },
+    {
+      "name": "二环到五环",
+      "basis": "推定。密集的小房子和独立小房按一层：地图上离中心 3 到 15 km、写明层数、占地 260 m² 以内的约 200 栋，四分之三是一层。占地大些的当楼房，不改。边界照五环路取方框",
+      "ring": [
+        [
+          39.779,
+          116.205
+        ],
+        [
+          39.779,
+          116.539
+        ],
+        [
+          40.021,
+          116.539
+        ],
+        [
+          40.021,
+          116.205
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "house",
+            "lane"
+          ],
+          "underM2": 260,
+          "storeys": 1
+        },
+        {
+          "uses": [
+            "other"
+          ],
+          "underM2": 260,
+          "storeys": 1,
+          "as": "lane"
+        }
+      ]
+    },
+    {
+      "name": "五环以外",
+      "basis": "推定。村里的房子，密集的按一层，独立的按两层；市里的规定是檐口原则上不超过 7.2 m，延庆的办法写明不超过两层（https://www.beijing.gov.cn/zhengce/gfxwj/201905/W020190522395635563933.docx）。地图上这里写明的小楼中位数是两层，但集中在几处",
+      "rules": [
+        {
+          "uses": [
+            "lane"
+          ],
+          "storeys": 1
+        },
+        {
+          "uses": [
+            "other"
+          ],
+          "underM2": 260,
+          "storeys": 2
+        }
+      ]
+    }
+  ],
+  "known": [
+    {
+      "name": "人民大会堂",
+      "at": [
+        39.90346,
+        116.3875
+      ],
+      "heightM": 46.5,
+      "source": "https://en.wikipedia.org/wiki/Great_Hall_of_the_People",
+      "note": "中央最高点，两翼低一些；地图只有一个外框，整栋按这个高度"
+    },
+    {
+      "name": "国家博物馆",
+      "at": [
+        39.90371,
+        116.39532
+      ],
+      "heightM": 42.5,
+      "source": "https://www.ourchinastory.com/cn/9207"
+    },
+    {
+      "name": "毛主席纪念堂",
+      "at": [
+        39.90111,
+        116.39154
+      ],
+      "heightM": 33.6,
+      "source": "https://www.chinanews.com.cn/cul/2013/11-24/5539815.shtml"
+    },
+    {
+      "name": "天安门城楼",
+      "at": [
+        39.90735,
+        116.39172
+      ],
+      "heightM": 34.7,
+      "source": "https://www.ourchinastory.com/cn/7074",
+      "note": "连城台的总高"
+    },
+    {
+      "name": "午门",
+      "at": [
+        39.91217,
+        116.39172
+      ],
+      "heightM": 12,
+      "source": "https://m.maigoo.com/citiao/119375.html",
+      "note": "城台的高度。通高 37.95 m（https://www.bjnews.com.cn/detail/1790725819019684.html），但地图的外框连两翼一起画，整片拉到通高会成一堵高墙"
+    },
+    {
+      "name": "太和殿",
+      "at": [
+        39.91593,
+        116.39062
+      ],
+      "heightM": 35.05,
+      "source": "https://m.maigoo.com/citiao/119375.html",
+      "note": "连台基的通高，殿本身 26.92 m。台基没有单独画"
+    },
+    {
+      "name": "正阳门城楼",
+      "at": [
+        39.89921,
+        116.39162
+      ],
+      "heightM": 42,
+      "source": "https://www.sohu.com/a/297470288_709072",
+      "note": "通高，楼本身 33 m"
+    },
+    {
+      "name": "正阳门箭楼",
+      "at": [
+        39.89799,
+        116.39189
+      ],
+      "heightM": 38,
+      "source": "https://www.sohu.com/a/297470288_709072",
+      "note": "连城台的通高，楼本身 26 m"
+    },
+    {
+      "name": "钟楼",
+      "at": [
+        39.94105,
+        116.38964
+      ],
+      "heightM": 47.95,
+      "source": "https://zh.wikipedia.org/wiki/北京钟楼",
+      "note": "通高"
+    }
+  ],
+  "extracts": [],
+  "overture": {
+    "origin": {
+      "lat": 39.8,
+      "lon": 116.2
+    },
+    "segment": {
+      "title": "Overture 交通图层",
+      "publisher": "OpenStreetMap 贡献者；Overture Maps Foundation，2026-12-16.0 版",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "file": "overture-2026-12-16.0-beijing/segment.jsonl",
+      "date": "2026-11-29",
+      "accessed": "2026-12-25",
+      "dataUntil": "2026-11-29",
+      "scope": "志愿者绘制的地图，二手资料，不是官方测绘",
+      "license": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+      "level": "public",
+      "hand": "second",
+      "reuse": "open",
+      "caveat": "道路、桥隧、叠放次序、单行，以及地铁轨道。等级不明的没有用",
+      "query": "python -I tools/street-overture.py 2026-12-16.0 115.94 39.47 116.77 40.27 segment.jsonl segment",
+      "bytes": 135129455,
+      "sha256": "4eab9acfa926e6207bac92e74a4437a08d84ffe64cf9cf20e6e872b603633267"
+    },
+    "base": {
+      "title": "Overture 基础图层",
+      "publisher": "OpenStreetMap 贡献者；Overture Maps Foundation，2026-12-16.0 版",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "file": "overture-2026-12-16.0-beijing/base.jsonl",
+      "date": "2026-11-29",
+      "accessed": "2026-12-25",
+      "dataUntil": "2026-11-29",
+      "scope": "志愿者绘制的地图，二手资料，不是官方测绘",
+      "license": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+      "level": "public",
+      "hand": "second",
+      "reuse": "open",
+      "caveat": "用地、绿地、水面、信号灯、过街、公交站、树和地铁站点。没有地铁出入口",
+      "query": "python -I tools/street-overture.py 2026-12-16.0 115.94 39.47 116.77 40.27 base.jsonl base",
+      "bytes": 55586869,
+      "sha256": "140a48158983b2799e7dd44471adfb1813d5f6bbd6288328cdb018ca82114202"
+    },
+    "mapped": {
+      "title": "Overture 建筑图层里来自 OpenStreetMap 的部分",
+      "publisher": "OpenStreetMap 贡献者；Overture Maps Foundation，2026-12-16.0 版",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "file": "overture-2026-12-16.0-beijing/mapped.jsonl",
+      "date": "2026-11-29",
+      "accessed": "2026-12-25",
+      "dataUntil": "2026-11-29",
+      "scope": "志愿者绘制的地图，二手资料，不是官方测绘",
+      "license": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors, Overture Maps Foundation",
+      "level": "public",
+      "hand": "second",
+      "reuse": "open",
+      "caveat": "人画的楼",
+      "query": "python -I tools/street-overture.py 2026-12-16.0 115.94 39.47 116.77 40.27 mapped.jsonl mapped",
+      "bytes": 28435885,
+      "sha256": "279d0ee2779607ecaf6ea0c8d8871d014abd67318ce3fba8b4f6208fea3e738e"
+    },
+    "supplement": [
+      {
+        "title": "OpenStreetMap 北京提取包",
+        "publisher": "Geofabrik GmbH",
+        "url": "https://download.geofabrik.de/asia/china/beijing/beijing-261224.osm.pbf",
+        "file": "geofabrik-beijing-w2/beijing.osm.pbf",
+        "date": "2026-12-24",
+        "accessed": "2026-12-25",
+        "dataUntil": "2026-12-24",
+        "scope": "志愿者绘制的地图，二手资料，不是官方测绘",
+        "license": "ODbL 1.0，© OpenStreetMap contributors",
+        "licence": "ODbL 1.0，© OpenStreetMap contributors",
+        "level": "public",
+        "hand": "second",
+        "reuse": "open",
+        "caveat": "只补 Overture 没有的车道数、环岛和地铁出入口，并照线路关系认出哪些轨道是正线。内容截至 2026-12-24，13 号线拆分和 2026-12-26 开通的段落之后重查",
+        "bytes": 37580503,
+        "sha256": "df73aca634788b693188b77c3236e67b6ce7c28eb2216010e61478c70e9cb2ab"
+      }
+    ],
+    "lines": {
+      "network": "北京地铁",
+      "names": {
+        "L1": "首都机场线",
+        "24;L2": "亦庄线",
+        "25N": "房山线",
+        "25S": "燕房线",
+        "27": "昌平线",
+        "4S": "大兴线",
+        "1E": "八通线",
+        "地铁 大兴机场线: 大兴机场 -> 草桥": "大兴机场线",
+        "地铁 大兴机场线: 草桥 -> 大兴机场": "大兴机场线",
+        "地铁 12号线: 东坝北 → 四季青桥": "12 号线",
+        "地铁 12号线: 四季青桥 → 东坝北": "12 号线",
+        "S1;26": "S1 线",
+        "西郊": "西郊线"
+      }
+    },
+    "without": []
+  },
+  "footprints": [
+    {
+      "title": "A First High-quality Vector Data of Buildings in East Asian Countries Based on a Comprehensive Large-scale Mapping Framework",
+      "publisher": "Qian Shi 等，Zenodo；经 Overture Maps Foundation 2026-12-16.0 版取得",
+      "url": "https://doi.org/10.5281/zenodo.8174931",
+      "file": "overture-2026-12-16.0-beijing/buildings.jsonl",
+      "date": "2026-12-16",
+      "accessed": "2026-12-25",
+      "dataUntil": "2026-12-16",
+      "scope": "只补没人画楼的地方的外框",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "licence": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "level": "inferred",
+      "note": "机器从影像上认出来的，没有逐栋核对",
+      "reuse": "open",
+      "caveat": "CC BY 4.0。机器从影像上认出来的楼房外框，只补 OpenStreetMap 没画楼的地方；本项目化简过，并去掉了压着路和轨道的，等级一律是推定",
+      "query": "python -I tools/street-overture.py 2026-12-16.0 115.94 39.47 116.77 40.27 buildings.jsonl",
+      "bytes": 367475547,
+      "sha256": "8a44ebda639c3227818e887ef8f287bd2419e87fb2d8bbfdf61cc79604d37022",
+      "credit": {
+        "what": "部分楼房外框",
+        "author": "Qian Shi 等",
+        "via": "Overture Maps Foundation",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "只取沿线，化简过，去掉了压着路和轨道的"
+      }
+    }
+  ],
+  "landCover": [
+    {
+      "title": "ESA WorldCover 2020 地表分类",
+      "publisher": "ESA WorldCover consortium；经 Overture Maps Foundation 2026-12-16.0 版取得",
+      "url": "https://esa-worldcover.org/",
+      "file": "overture-2026-12-16.0-beijing/land-cover.jsonl",
+      "date": "2020-12-31",
+      "accessed": "2026-12-25",
+      "dataUntil": "2020-12-31",
+      "scope": "只补没人画用地的地方的农田、树林和草地",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "licence": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "level": "inferred",
+      "note": "卫星影像自动分类，10 m 分辨率，2020 年",
+      "reuse": "open",
+      "caveat": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林和草地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。是 2020 年的样子",
+      "query": "python -I tools/street-overture.py 2026-12-16.0 115.94 39.47 116.77 40.27 land-cover.jsonl land_cover",
+      "bytes": 25535809,
+      "sha256": "d008136f42feff468756c263615dc3a5be5dc7eeea74626960dbba1cebb4e553",
+      "credit": {
+        "what": "部分农田、树林和草地",
+        "author": "© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
+        "via": "Overture Maps Foundation",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "只取没人画用地的地方，化简过，去掉了碎块"
+      }
+    }
+  ]
+}
