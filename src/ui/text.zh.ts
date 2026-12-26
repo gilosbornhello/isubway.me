@@ -209,7 +209,7 @@ export const text = {
     get touchHint() { return `两指并拢，看车外和${cityName()}` },
     loading: (progress: number) => (progress > 0 ? `正在搭城市 ${Math.round(progress * 100)}%` : '正在读城市资料'),
     failed: '城市资料没有读到，再拉一次重试',
-    home: '回驾驶室 0', whole: '看全城', flat: '等轴', reset: '复位角度',
+    home: '回驾驶室', whole: '看全城', flat: '等轴', reset: '复位角度',
     card: '行车读数',
     yourTrain: '你的列车',
     at: (station: string) => `停在 ${station}`,

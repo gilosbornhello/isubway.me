@@ -3,6 +3,7 @@ import type { CityChoice } from '../line/cities.ts'
 import { rides, type Ride } from '../line/metro-rides.ts'
 import type { Line } from '../line/schema.ts'
 import { cityButton } from './city-pick.ts'
+import { installHint } from './full-screen.ts'
 import { handbookText } from './text.handbook-entry.zh.ts'
 import { practiceEntry } from './text.practice-entry.zh.ts'
 import { settingsText } from './text.settings.zh.ts'
@@ -76,7 +77,7 @@ export function openStart(root: HTMLElement, data: StartData, actions: StartActi
 
   const page = el('main', `menu start${isHome ? ' is-home' : ''}${bare ? ' is-plain' : ''}`,
     ...(isHome ? [
-      drawHero(data, actions),
+      drawHero(data, actions), ...installHint(),
       ...(actions.onRide ? [chooseRide(actions.onRide)] : []),
       bare ? notice : el('section', 'start-trial', notice, el('div', 'trial-body',
         el('div', 'trial-name', el('p', 'trial-kind', text.home.trial), title, lineName, grade),

@@ -1,5 +1,6 @@
 import { el, button, openDialog } from './start.ts'
 import { settingsText, touchText } from './text.settings.zh.ts'
+import { text } from './text.zh.ts'
 
 // 触屏操作：左边一列按钮，右边拉杆和紧急制动。各占自己的一栏，不压驾驶窗。只显示和转告，不判断能不能做。
 
@@ -13,6 +14,10 @@ export interface TouchDeckOptions {
   readonly onPress: (action: TouchAction, timeMs: number) => void
   readonly onRelease: (action: TouchAction, timeMs: number) => void
 }
+/** 手机上按键把台面的灯盖住了，这两盏另外放一份：停准了没有，门关好了没有 */
+export type TouchLamps = Readonly<Record<(typeof LAMPS)[number], boolean>>
+const LAMPS = ['aligned', 'locked'] as const
+
 export interface TouchDeck {
   /** 放进 .hud 里 */
   readonly nodes: readonly HTMLElement[]
@@ -20,7 +25,7 @@ export interface TouchDeck {
   readonly lever: HTMLElement
   readonly track: HTMLElement
   /** position 是 -1 至 1 */
-  update(position: number, percent: string, ready: readonly string[], pressed: readonly string[]): void
+  update(position: number, percent: string, ready: readonly string[], pressed: readonly string[], lamps: TouchLamps): void
   rename(names: TouchDeckOptions['names']): void
   isHeld(action: TouchAction): boolean
   releaseAll(): void
@@ -63,15 +68,18 @@ export function createTouchDeck({ names, whenReady, onPress, onRelease }: TouchD
     node.setAttribute('aria-label', words.deck)
     node.addEventListener('contextmenu', (event) => event.preventDefault()) // 长按会弹菜单，还会打断按住
   }
+  const signs = LAMPS.map((name) => ({ name, node: el('span', '', text.hud.lamps[name]) })), lights = el('div', 'touch-lamps', ...signs.map(({ node }) => node))
+  lights.setAttribute('aria-hidden', 'true') // 读屏软件在仪表里读
   let shown = ''
   return {
-    nodes: [left, right], lever, track,
-    update(position, percent, ready, pressed) {
-      const next = `${position} ${percent} ${ready.join()} ${pressed.join()}`
+    nodes: [left, right, lights], lever, track,
+    update(position, percent, ready, pressed, lamps) {
+      const next = `${position} ${percent} ${ready.join()} ${pressed.join()} ${LAMPS.map((name) => lamps[name]).join()}`
       if (next === shown) return
       shown = next
       knob.style.top = `${(1 - position) * 50}%`
       percentNow.textContent = percent
+      for (const { name, node } of signs) node.classList.toggle('is-on', lamps[name])
       for (const [action, node] of nodes) {
         node.classList.toggle('is-ready', ready.includes(action))
         node.classList.toggle('is-down', pressed.includes(action))
@@ -88,7 +96,7 @@ export function createTouchDeck({ names, whenReady, onPress, onRelease }: TouchD
     },
     isHeld: (action) => held.has(action),
     releaseAll() { for (const action of [...held]) { held.delete(action); onRelease(action, performance.now()) } },
-    close() { for (const node of [left, right]) node.remove() },
+    close() { for (const node of [left, right, lights]) node.remove() },
   }
 }
 

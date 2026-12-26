@@ -6,6 +6,7 @@ import { stripOfLine } from '../line/station-facts-strip.ts'
 import { openHud, type HudHint, type LeftRefusal } from '../ui/hud.ts'
 import { openPause, type LeaveActions, type PictureTrouble } from '../ui/pause.ts'
 import { openPart } from '../ui/part.ts'
+import { fullKeys } from '../ui/full-screen.ts'
 import { touchText } from '../ui/text.settings.zh.ts'
 import { text } from '../ui/text.zh.ts'
 import { CAB_KEYS } from '../world/cab.ts'
@@ -174,7 +175,7 @@ export function openDrive(root: HTMLElement, { packages: { linePackage, line, ve
     })
     city.label()
     hud.placeControls(scene.cabControls())
-    controls.update(desk.ready, handle)
+    controls.update(desk.ready, handle, desk.lamps)
   }
 
   /** 现在为什么不能看左侧；能看为 null */
@@ -356,7 +357,7 @@ export function openDrive(root: HTMLElement, { packages: { linePackage, line, ve
     },
   }
   const { buttons } = touchText, flag = createFlag(bindings.report[0], () => { game.press('report', 'flag', performance.now()) })
-  hud.window.parentElement?.querySelector('.hud-guide')?.append(flag)
+  hud.window.parentElement?.querySelector('.hud-guide')?.append(...fullKeys('hud-key'), flag)
   const controls = createControls({
     root, hud: hud.window.parentElement ?? root, window: hud.window, names: buttons, whenReady: ['requestOverride', 'releaseEmergency'],
     bindings: () => bindings, handle: () => game.view.handle, press: watched.press, release: watched.release, move: game.move,

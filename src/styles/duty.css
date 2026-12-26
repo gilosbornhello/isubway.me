@@ -53,7 +53,7 @@
 dialog.duty-turn[open] { width: min(440px, 94vw); margin: auto 24px 24px auto; padding: 20px 24px; }
 dialog.duty-turn::backdrop { background: none; }
 /* 换端时台面已经不管事，只留车 */
-.metro:has(~ dialog.duty-turn) :is(.hud-desk, .hud-guide, .hud-caption, .zoom-tools, .zoom-card, .metro-limit, .strip-key, .strip-list, .touch-left, .touch-right) { visibility: hidden; }
+.metro:has(~ dialog.duty-turn) :is(.hud-desk, .hud-guide, .hud-caption, .zoom-tools, .zoom-card, .metro-limit, .strip-key, .strip-list, .touch-left, .touch-right, .touch-lamps) { visibility: hidden; }
 .duty-turn-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; font-size: 15px; }
 .duty-steps { display: grid; gap: 2px; margin: 10px 0 8px; list-style: none; }
 .duty-steps li { padding: 4px 0 4px 28px; color: var(--quiet); position: relative; }
@@ -68,7 +68,7 @@ dialog.duty-turn::backdrop { background: none; }
 
 /* 回看：驾驶界面都收起来，只留画面和下面一条 */
 .metro.is-replay { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
-.metro.is-replay :is(.metro-panel, .metro-top, .hud-guide, .hud-desk, .hud-readings, .metro-limit, .duty-strip, .zoom-tools, .zoom-card, .metro-pilot, .strip-list, .strip-key, .touch-left, .touch-right) { display: none !important; }
+.metro.is-replay :is(.metro-panel, .metro-top, .hud-guide, .hud-desk, .hud-readings, .metro-limit, .duty-strip, .zoom-tools, .zoom-card, .metro-pilot, .strip-list, .strip-key, .touch-left, .touch-right, .touch-lamps) { display: none !important; }
 /* 站在站台上看时，拉远拉近不管用 */
 .metro.is-on-platform .zoom-strip { display: none; }
 .metro.is-replay .metro-stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }

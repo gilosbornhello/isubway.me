@@ -1,6 +1,6 @@
 /* 触屏：三维画面铺满整个屏幕，顶栏、按键、拉杆都半透明浮在上面，躲开刘海。选择器带 #app，压过各页自己的媒体查询，不用一条条加码 */
 .hud { touch-action: none; }
-.metro:not(.is-driving) :is(.touch-left, .touch-right) { display: none !important; }
+.metro:not(.is-driving) :is(.touch-left, .touch-right, .touch-lamps) { display: none !important; }
 
 :root { --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px); --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); }
 @media (pointer: coarse) { #app :is(.metro, .atlas, .hud:not(.metro-stage)) { height: 100dvh; } }
@@ -10,7 +10,7 @@
   --bar: 52px; --glass: rgb(12 19 21 / 0.66); --lever: 92px; --red-size: 84px;
   --l: max(10px, var(--safe-l)); --r: max(10px, var(--safe-r)); --b: max(8px, var(--safe-b));
   /* 顶栏右边那几颗按键一共多宽。「资料」排在它们左边 */
-  --keys: 188px;
+  --keys: 188px; --full: 0px;
   /* 顶栏下面第一行的高低；滑杆右边、拉杆左边 */
   --y: calc(var(--safe-t) + var(--bar) + 8px); --in-l: calc(var(--l) + 62px); --in-r: calc(var(--r) + var(--lever) + 10px); --sign: 172px;
   grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
@@ -45,8 +45,12 @@
   & .hud-guide .key-pause { width: 50px; }
   /* 三站那一段这颗写的是「看左侧站台」，五个字 */
   &:not(.metro-stage) { --keys: 198px; & .key-view { width: 88px; } }
+  &:has(.key-full) { --full: 48px; }
+  /* 四个字折成两行 */
+  & .hud-guide .key-full { font-size: 14px; line-height: 1.2; white-space: normal; }
+
   & .strip { z-index: 5; }
-  & .strip-key { box-sizing: border-box; top: calc(var(--safe-t) + (var(--bar) - 44px) / 2); right: calc(var(--r) + var(--keys) + 4px); justify-content: center; width: 50px; min-height: 44px; padding: 0; background: none; font-size: 15px; }
+  & .strip-key { box-sizing: border-box; top: calc(var(--safe-t) + (var(--bar) - 44px) / 2); right: calc(var(--r) + var(--keys) + var(--full) + 4px); justify-content: center; width: 50px; min-height: 44px; padding: 0; background: none; font-size: 15px; }
   & :is(.strip-key, .hud-guide, .zoom-tool, .metro-pilot) kbd { display: none; }
 
   /* ---- 一句提示和报站：在天空那一块，夹在滑杆和限速牌中间 ---- */
@@ -85,6 +89,7 @@
   & .zoom-tools { left: calc(var(--l) + 240px); right: calc(var(--in-r) + var(--red-size) + 10px); top: auto; bottom: calc(var(--b) + 26px); flex-wrap: wrap; justify-content: center; gap: 4px; }
   &:has(.touch-openRight:not([hidden])) .zoom-tools { left: calc(var(--l) + 326px); }
   & .zoom-tool { padding: 0 11px; }
+  & .tool-key { display: none; }
   & .zoom-credit { left: calc(var(--l) + 240px); right: calc(var(--in-r) + var(--red-size) + 10px); bottom: 0; width: fit-content; margin: 0 auto; text-align: center; }
   & .zoom-card { left: var(--in-l); top: calc(var(--y) + 60px); min-width: 0; background: var(--glass); }
   &:has(.metro-pilot:not([hidden])) .zoom-card { display: none; }
@@ -103,6 +108,7 @@
   }
 }
 
+.touch-lamps { display: none; }
 .touch-left, .touch-right { touch-action: none; -webkit-touch-callout: none; }
 .menu .touch-key { min-width: 44px; min-height: 58px; padding: 2px 0; border: 1px solid rgb(233 238 236 / 0.5); border-radius: 8px; background: rgb(18 25 27 / 0.72); color: var(--text); font-size: 17px; line-height: 1.2; touch-action: none; user-select: none; -webkit-user-select: none; }
 .touch-key[hidden] { display: none; }
@@ -144,7 +150,8 @@
     & .metro-line { flex: 0 99 auto; min-width: max-content; }
     & .metro-toward { font-size: 14px; }
     & .metro-now { gap: 6px; }
-    & .metro-label { font-size: 13px; }
+    /* 站名最长时先收「停在」「下一站」这几个字 */
+    & .metro-label { flex: 0 999 auto; min-width: 0; overflow: hidden; font-size: 13px; white-space: nowrap; }
     & .metro-next, & .metro-distance { font-size: 18px; }
     & .metro-distance { min-width: 60px; }
     & .hud-top dd { font-size: 17px; }
@@ -181,9 +188,12 @@
     &:has(.touch-openRight:not([hidden])) > .touch-left { grid-template-columns: repeat(3, 66px); }
     & > .touch-right { gap: 8px; padding-top: 5px; }
 
-    & :is(.zoom-tools, .zoom-credit) { left: calc(var(--l) + 170px); }
-    &:has(.touch-openRight:not([hidden])) :is(.zoom-tools, .zoom-credit) { left: calc(var(--l) + 216px); }
-    & .zoom-tools { bottom: calc(var(--b) + 34px); }
+    & .zoom-tools { left: calc(var(--l) + 170px); }
+    &:has(.touch-openRight:not([hidden])) .zoom-tools { left: calc(var(--l) + 216px); }
+    /* 署名一行写完：放在最下面一条，车外时按键往上让 */
+    &:has(.hud-desk.is-outside) { --b: max(20px, var(--safe-b)); }
+    & .zoom-credit { left: var(--l); right: var(--r); white-space: nowrap; }
+    & .zoom-tools { bottom: calc(var(--b) + 14px); }
     /* 远近用两指和滑杆，只留回驾驶室和地标名 */
     & .zoom-tool:not(.is-main, .sight-names) { display: none; }
     & .zoom-tool { padding: 0 8px; font-size: 14px; }
@@ -204,6 +214,13 @@
   }
   .menu .touch-key { min-height: 46px; font-size: 15px; }
   .menu .touch-emergency { font-size: 14px; }
+  /* 暂停页右边一栏在大字号时已经满了，全屏放到标题那一行 */
+  .pause:has(.pause-tune) .key-full { position: absolute; left: 116px; top: 8px; min-height: 44px; }
+  /* 停准、门关好：驾驶室里在速度表右边，车外在紧急制动上面 */
+  .hud.is-touch .touch-lamps { position: absolute; z-index: 4; left: calc(50% + 21.5dvh); bottom: calc(var(--b) + 26px); display: grid; gap: 4px; pointer-events: none; }
+  .hud.is-touch:has(.hud-desk.is-outside) .touch-lamps { left: auto; right: var(--in-r); bottom: calc(var(--b) + var(--red-size) + 6px); width: var(--red-size); }
+  .touch-lamps span { padding: 0 3px; border-radius: 3px; background: rgb(12 19 21 / 0.8); color: var(--quiet); font-size: 12px; line-height: 18px; text-align: center; white-space: nowrap; }
+  .touch-lamps .is-on { background: #3fe08a; color: var(--ink); font-weight: 600; }
   /* 选线页的地图只剩一条，窄的那几台连地标名也不放 */
   #app .metro:not(.is-driving) .zoom-tool:not(.sight-names) { display: none; }
   @media (max-width: 780px) { #app .metro:not(.is-driving) .zoom-tools { display: none; } }
@@ -269,3 +286,8 @@
   dialog.menu { overscroll-behavior: contain; }
   :is(input, textarea, select, .sources-url) { user-select: text; -webkit-user-select: text; }
 }
+
+/* 不支持全屏的手机上那一句 */
+.menu .full-hint { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0 24px; color: var(--quiet); font-size: 14px; }
+.pause-display .full-hint { padding: 0; }
+.full-hint .menu-link { flex: none; min-width: 44px; min-height: 44px; }

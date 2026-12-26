@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, posix, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -119,6 +120,30 @@ function warmList(): Plugin {
     } },
   }
 }
+/** 加到主屏幕用的清单和图标。文件名要带内容哈希，发布时才能长期缓存，所以不放 public */
+function homeScreen(): Plugin {
+  const nameOf = (stem: string, ending: string, source: string | Buffer): string => `assets/${stem}-${createHash('sha256').update(source).digest('hex').slice(0, 8)}.${ending}`
+  const icons = [180, 192, 512].map((size) => {
+    const source = readFileSync(new URL(`src/styles/icon-${size}.png`, import.meta.url))
+    return { size, source, fileName: nameOf(`icon-${size}`, 'png', source) }
+  })
+  const source = JSON.stringify({
+    name: 'isubway.me', short_name: 'isubway.me', lang: 'zh-CN', start_url: '/', scope: '/', display: 'fullscreen', orientation: 'landscape', background_color: '#12191b', theme_color: '#12191b',
+    icons: icons.filter(({ size }) => size > 180).map(({ size, fileName }) => ({ src: `/${fileName}`, sizes: `${size}x${size}`, type: 'image/png' })),
+  })
+  const manifest = nameOf('app', 'webmanifest', source)
+  return {
+    name: 'itrain-home-screen', apply: 'build',
+    generateBundle() {
+      for (const icon of icons) this.emitFile({ type: 'asset', fileName: icon.fileName, source: icon.source })
+      this.emitFile({ type: 'asset', fileName: manifest, source })
+    },
+    transformIndexHtml: () => [
+      { tag: 'link', attrs: { rel: 'manifest', href: `/${manifest}` }, injectTo: 'head' },
+      { tag: 'link', attrs: { rel: 'apple-touch-icon', href: `/${icons[0]?.fileName ?? ''}` }, injectTo: 'head' },
+    ],
+  }
+}
 const fail = (path: string): never => { throw new Error(`构建结果里没有 ${path}`) }
 
 const CAB_COMMON = /\/src\/(?:app\/(?:metro-calls|city-input|city-guard)|ui\/(?:hud|pause|zoom)|world\/(?:zoom|city-frame))\.ts$/
@@ -126,7 +151,7 @@ const CAB_COMMON = /\/src\/(?:app\/(?:metro-calls|city-input|city-guard)|ui\/(?:
 const BASE = /\/src\/line\/(?:schema|hash|city-facts)\.ts$/
 
 export default defineConfig({
-  plugins: [jsonPacks(), streetTiles(), lightShaders(), warmList()],
+  plugins: [jsonPacks(), streetTiles(), lightShaders(), warmList(), homeScreen()],
   // 端口被占就报错，不悄悄换端口，免得测到别的服务
   server: { host: '127.0.0.1', port: 5183, strictPort: true },
   preview: { host: '127.0.0.1', port: 4183, strictPort: true },

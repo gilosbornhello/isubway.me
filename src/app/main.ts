@@ -11,6 +11,7 @@ import { connectPage } from './page.ts'
 import { debugPart } from './parts.ts'
 import { createStore } from './store.ts'
 import { warmNow } from './warm.ts'
+import { watchFullScreen } from '../ui/full-screen.ts'
 import { openPart } from '../ui/part.ts'
 
 /** 写进回放，只供查问题时知道是哪一版录的 */
@@ -22,6 +23,8 @@ const root = document.querySelector<HTMLElement>('#app')
 if (!root) throw new Error('#app missing')
 root.replaceChildren() // 收走「没有载入完」那一句
 const host = root
+
+watchFullScreen()
 
 const store = createStore(() => window.localStorage)
 // 光开首页的，回到上次选的那座城

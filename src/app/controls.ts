@@ -6,7 +6,7 @@ import { attachLever, positionOf, watchTouchView } from '../input/touch.ts'
 import { keyWords, type InputSource, type KeyWords } from '../ui/key-words.ts'
 import { text } from '../ui/text.zh.ts'
 import { touchText } from '../ui/text.settings.zh.ts'
-import type { TouchAction, TouchDeck, TouchDeckOptions } from '../ui/touch.ts'
+import type { TouchAction, TouchDeck, TouchDeckOptions, TouchLamps } from '../ui/touch.ts'
 import { moveIn, readPads, type MenuPage } from './pad-menu.ts'
 import { touchPart } from './parts.ts'
 
@@ -49,7 +49,7 @@ export interface ControlsOptions {
 export interface Controls {
   /** 每帧一次，在走仿真之前 */
   poll(nowMs: number): void
-  update(ready: readonly string[], handle: Handle): void
+  update(ready: readonly string[], handle: Handle, lamps: TouchLamps): void
   rename(names: TouchDeckOptions['names']): void
   /** 键位改了 */
   rekey(): void
@@ -147,8 +147,8 @@ export function createControls(options: ControlsOptions): Controls {
 
   return {
     poll: pad.poll,
-    update(ready, handle) {
-      deck?.update(positionOf(handle), text.hud.percent(handle / 10), ready, (Object.keys(touchText.buttons) as TouchAction[]).filter((action) => deck?.isHeld(action)))
+    update(ready, handle, lamps) {
+      deck?.update(positionOf(handle), text.hud.percent(handle / 10), ready, (Object.keys(touchText.buttons) as TouchAction[]).filter((action) => deck?.isHeld(action)), lamps)
     },
     rename(next) {
       names = next

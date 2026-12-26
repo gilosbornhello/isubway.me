@@ -1,5 +1,6 @@
 import type { Snapshot } from '../core/index.ts'
 import type { LineData } from '../line/load.ts'
+import { fullKeys, installHint } from './full-screen.ts'
 import { button, el, noticeOf, openDialog } from './start.ts'
 import { settingsText } from './text.settings.zh.ts'
 import { stationText } from './text.stations.zh.ts'
@@ -127,6 +128,7 @@ export function chooseDisplay({ quality, reduceFlashing, isReducedBySystem }: Di
   return el('div', 'pause-display',
     el('fieldset', '', el('legend', '', text.pause.quality), ...choices),
     el('label', '', flashing, isReducedBySystem ? text.pause.reducedBySystem : text.pause.reduceFlashing),
+    ...fullKeys('menu-link'), ...installHint(),
   )
 }
 

@@ -139,7 +139,9 @@ export function openZoom(host: HTMLElement, { stations }: { readonly stations: r
   hint.setAttribute('role', 'status')
   hint.dataset.touch = words.touchHint // 触屏上由 touch.css 换成这一句
   const flat = button(words.flat, 'zoom-tool', actions.onFlat)
-  const tools = el('div', 'zoom-tools', button(words.home, 'zoom-tool is-main', actions.onHome), button(words.whole, 'zoom-tool', actions.onWhole), flat, sightNamesButton(), button(words.reset, 'zoom-tool', actions.onReset))
+  const home = button(words.home, 'zoom-tool is-main', actions.onHome)
+  home.append(el('span', 'tool-key', ' 0')) // 键盘上的键，触屏不写
+  const tools = el('div', 'zoom-tools', home, button(words.whole, 'zoom-tool', actions.onWhole), flat, sightNamesButton(), button(words.reset, 'zoom-tool', actions.onReset))
   keepToItself(tools)
   const place = el('p', 'zoom-place'), speed = el('p', 'zoom-speed'), limit = el('p', 'zoom-limit'), handleAt = el('p', 'zoom-handle')
   const card = el('section', 'zoom-card', place, el('div', 'zoom-numbers', speed, limit), handleAt)

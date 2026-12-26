@@ -1,3 +1,4 @@
+import { fullKeys } from './full-screen.ts'
 import { linesFor } from '../line/joined-lines.ts'
 import type { MetroLine, MetroRoute, ShanghaiNetwork, Structure } from '../line/shanghai-schema.ts'
 import { button, el, openDialog } from './start.ts'
@@ -126,7 +127,7 @@ export function openAtlas(root: HTMLElement, { network, separate, colourOf, rate
   // ---- 看法 ----
   const looks = (['whole', 'area', 'train', 'front'] as const).map((look) => button(words.looks[look], 'zoom-tool', () => actions.onLook(look)))
   const alone = button(words.alone, 'zoom-tool', actions.onAlone), flat = button(text.zoom.flat, 'zoom-tool', actions.onFlat)
-  const tools = el('div', 'zoom-tools', ...looks, alone, flat, sightNamesButton(), button(text.zoom.reset, 'zoom-tool', actions.onReset))
+  const tools = el('div', 'zoom-tools', ...looks, alone, flat, sightNamesButton(), button(text.zoom.reset, 'zoom-tool', actions.onReset), ...fullKeys('zoom-tool'))
   keepToItself(tools)
   const layer = el('div', 'zoom is-atlas', labels.node, slider.node, tools, credit.node), view = el('div', 'atlas-window', layer)
   const page = el('main', 'menu atlas', panel, view, ride)

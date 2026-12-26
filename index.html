@@ -7,6 +7,11 @@
       content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- 从主屏幕打开就没有地址栏，见 vite.config.ts 的 homeScreen -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="isubway.me" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>isubway.me</title>
     <!-- 不给图标的话，浏览器会去要 /favicon.ico，控制台出现 404 -->
     <link rel="icon" type="image/svg+xml" href="/src/styles/icon.svg" />

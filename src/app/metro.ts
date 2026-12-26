@@ -1,3 +1,4 @@
+import { fullKeys } from '../ui/full-screen.ts'
 import type { SoundDesk } from '../audio/desk.ts'
 import type { MetroEvent, MetroSnapshot } from '../core/metro.ts'
 import { DWELL_S, LEAD_S } from '../core/metro-duty.ts'
@@ -418,7 +419,7 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     })
   }
   const flag = reporter && createFlag(bindings.report[0], report)
-  if (flag) view.root.querySelector('.hud-guide')?.append(flag)
+  view.root.querySelector('.hud-guide')?.append(...fullKeys('hud-key'), ...(flag ? [flag] : []))
 
   /** 先占好位置，脚本读到了再填。按限速开才有成绩单；轻松开、系统开过的一趟，card 是 null */
   function reviewOf(plan: TripPlan, own: CurveLog, at: MetroSnapshot): HTMLElement {
@@ -664,7 +665,7 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
         reading: { speedKmh: Math.abs(now.v) * 3.6, limitKmh: limited.needleKmh, topKmh: fleet.topKmh, handle, lamps: limited.isOver ? { ...lamps, overspeed: true } : lamps, next: job?.isBlind ? null : next, ready, pressed: CAB_KEYS.filter((key) => down.has(key)), timeS: now.timeS, isSteady: isSteady(), isVirtual: fleet.isDriverless, choosesSide, isAuto: system.isAuto, cover: controls.cover, aim: job?.isBlind ? { ...system.aim, target: null } : system.aim },
       }, streetS, !isLive()) // 暂停时隔一阵也重画，「自动」不拿它量快慢
       view.placeControls(scene.cabControls())
-      controls.update(ready, handle)
+      controls.update(ready, handle, lamps)
     } else scene.render(m, pose, value, undefined, streetS)
     const own = run ? [run.plan.stations[run.now.stop.index - 1], run.plan.stations[run.now.stop.index]].flatMap((id) => id ?? []) : [choice.from, choice.to]
     view.labels(value < ZOOM.outside ? [] : scene.label({ own, line: choice.route.info.line, places: areSightsNamed(), asideText: text.atlas.separateSpot, trainText: text.metro.train }, MOST_LABELS, guard.blocked))
