@@ -123,13 +123,13 @@ function warmList(): Plugin {
 /** 加到主屏幕用的清单和图标。文件名要带内容哈希，发布时才能长期缓存，所以不放 public */
 function homeScreen(): Plugin {
   const nameOf = (stem: string, ending: string, source: string | Buffer): string => `assets/${stem}-${createHash('sha256').update(source).digest('hex').slice(0, 8)}.${ending}`
-  const icons = [180, 192, 512].map((size) => {
-    const source = readFileSync(new URL(`src/styles/icon-${size}.png`, import.meta.url))
-    return { size, source, fileName: nameOf(`icon-${size}`, 'png', source) }
+  const icons = [{ size: 180, purpose: null }, { size: 192, purpose: 'any' }, { size: 512, purpose: 'any' }, { size: 512, purpose: 'maskable' }].map(({ size, purpose }) => {
+    const stem = `icon-${purpose === 'maskable' ? 'mask-' : ''}${size}`, source = readFileSync(new URL(`src/styles/${stem}.png`, import.meta.url))
+    return { size, purpose, source, fileName: nameOf(stem, 'png', source) }
   })
   const source = JSON.stringify({
     name: 'isubway.me', short_name: 'isubway.me', lang: 'zh-CN', start_url: '/', scope: '/', display: 'fullscreen', orientation: 'landscape', background_color: '#12191b', theme_color: '#12191b',
-    icons: icons.filter(({ size }) => size > 180).map(({ size, fileName }) => ({ src: `/${fileName}`, sizes: `${size}x${size}`, type: 'image/png' })),
+    icons: icons.filter(({ purpose }) => purpose !== null).map(({ size, purpose, fileName }) => ({ src: `/${fileName}`, sizes: `${size}x${size}`, type: 'image/png', purpose })),
   })
   const manifest = nameOf('app', 'webmanifest', source)
   return {

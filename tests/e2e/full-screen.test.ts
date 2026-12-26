@@ -147,6 +147,36 @@ describe('手机、平板横过来全屏玩', { concurrency: 3 }, () => {
     await end()
   })
 
+  test('带刘海的手机首页：背景画铺到屏幕两边，标题、按钮和字留在安全区里', async () => {
+    for (const [width, height] of [[667, 331], [844, 390], [932, 430]] as const) {
+      const { page, end } = await visit('', { size: { width, height } }), cdp = await page.context().newCDPSession(page)
+      await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { left: 59, right: 59, bottom: 21 } })
+      await page.locator('.home-hero').waitFor()
+      const { hero, wide, out } = await page.evaluate(() => {
+        const box = document.querySelector('.home-hero')?.getBoundingClientRect(), nodes = [...document.querySelectorAll('.start :is(h1, h2, p, button, label, svg)')]
+        return { hero: box && [box.left, box.right], wide: document.documentElement.scrollWidth, out: nodes.filter((node) => { const { left, right, width: own } = node.getBoundingClientRect(); return own > 0 && (left < 58.5 || right > innerWidth - 58.5) }).map((node) => node.textContent) }
+      })
+      assert.deepEqual([hero, wide, out], [[0, width], width, []], `${width}×${height}`)
+      await shoot(page, `首页-${width}`)
+      await end()
+    }
+  })
+
+  test('网站清单和主屏幕图标都取得到：大小对得上，有留安全边的一张，合计不超过 40 KB', async () => {
+    const { page, end } = await visit()
+    const [manifest = '', apple = ''] = await page.locator('link[rel=manifest], link[rel=apple-touch-icon]').evaluateAll((nodes) => nodes.map((node) => (node as HTMLLinkElement).href).sort())
+    const icons = await page.evaluate(async ([list, touch]) => {
+      const { icons: listed } = await (await fetch(list)).json() as { icons: { src: string; sizes: string; purpose: string }[] }
+      return Promise.all([{ src: touch, sizes: '180x180', purpose: 'apple' }, ...listed].map(async ({ src, sizes, purpose }) => {
+        const blob = await (await fetch(src)).blob(), { width, height } = await createImageBitmap(blob)
+        return { purpose, sizes, real: `${width}x${height}`, bytes: blob.size }
+      }))
+    }, [manifest, apple] as const)
+    assert.deepEqual(icons.map(({ purpose, real }) => `${purpose} ${real}`), ['apple 180x180', 'any 192x192', 'any 512x512', 'maskable 512x512'])
+    assert.ok(icons.every(({ sizes, real }) => sizes === real) && icons.reduce((sum, { bytes }) => sum + bytes, 0) <= 40_000, JSON.stringify(icons))
+    await end()
+  })
+
   test('电脑：点开始不全屏，提示栏多一颗全屏按钮，点了才进', async () => {
     const { page, end } = await visit('?ride=3', { touch: false, size: { width: 1440, height: 900 } })
     await arriveInCab(page)

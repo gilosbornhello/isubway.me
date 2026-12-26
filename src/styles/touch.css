@@ -276,6 +276,9 @@
 
 /* 刘海两边：菜单一类的页让开，底色照样铺到边 */
 #app :is(.start, .loading, .practice, .book, .atlas-wait) { border: solid transparent; border-width: 0 var(--safe-r) 0 var(--safe-l); }
+/* 首页一节一节让：背景画和底色从边框底下铺到屏幕边，字和按钮留在里面 */
+#app .is-home { border: 0; }
+#app .is-home > * { border-inline: solid transparent; border-inline-width: var(--safe-l) var(--safe-r); background-origin: border-box; }
 #app .metro:not(.is-driving) { padding-left: var(--safe-l); }
 #app .metro:not(.is-driving) .zoom-tools { margin-right: var(--safe-r); }
 #app dialog.menu { max-width: calc(100vw - 2 * max(var(--safe-l), var(--safe-r))); }
