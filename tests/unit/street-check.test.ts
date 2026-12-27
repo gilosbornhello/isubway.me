@@ -6,6 +6,7 @@ import { packLine } from '../../src/line/shanghai-geo.ts'
 import type { Track } from '../../src/line/shanghai-schema.ts'
 import type { Flat, RealBuilding, RealRoad, StreetTile } from '../../src/line/street-tiles.ts'
 import { checkStreets, decodeAll, LIMITS, readStreetFiles, tileProblems } from '../../tools/street-check.ts'
+import { besideSights, reachFrom, steps, type CityConfig } from '../../tools/street-source.ts'
 
 const DIR = fileURLToPath(new URL('../../data/shanghai/streets/', import.meta.url))
 const flat = (...points: [number, number][]): Flat[] => points.map(([x, z]) => ({ x, z }))
@@ -61,4 +62,21 @@ test('街道校验：范围里自己断掉的小片算零碎，被取数范围�
   assert.match(tileProblems(tiles, none).problems.join(), /零碎/)
   assert.match(tileProblems(tiles, none, () => true).problems.join(), /零碎/)
   assert.deepEqual(tileProblems(tiles, none, (x) => x % 1000 < 150).problems, [])
+})
+
+test('取数范围：地标离车站远的，另外照圆心和半径取一圈，不写就取不到', () => {
+  const origin = { lat: 35.7, lon: 139.72, metresPerDegree: { lat: 111_000, lon: 90_000 } }
+  const rails = { schema: 'itrain.rails/1' as const, attribution: '', license: '', origin, tracks: [{ structure: 'underground' as const, isMain: true, points: packLine([[0, 0], [100_000, 0]]) }], stops: [{ name: '站', x: 0, z: 0, isOpen: false }] }
+  const base = { reachM: { open: 400, underground: 0, station: 500, undergroundStation: 300 } } as CityConfig, temple = { basis: '测试', places: [{ name: '寺', at: [35.709, 139.72] as const, reachM: 700 }] }
+  const has = (config: CityConfig, x: number, z: number) => reachFrom(rails, config).has(steps(x), steps(z))
+  assert.deepEqual([has(base, 0, -250), has(base, 0, -999)], [true, false])
+  assert.deepEqual([has({ ...base, around: temple }, 0, -999), has({ ...base, around: temple }, 600, -999), has({ ...base, around: temple }, 800, -999)], [true, true, false])
+})
+
+test('街道：地标旁边写了 clearM 才不放示意楼，沾到一点边也算', () => {
+  const place = ({ lat, lon }: { lat: number; lon: number }): [number, number] => [steps(lon), steps(lat)]
+  const box = (x: number) => ({ x0: steps(x), z0: 0, x1: steps(x + 125), z1: steps(125) }), config = (clearM?: number) => ({ around: { basis: '', ...(clearM && { clearM }), places: [{ name: '塔', at: [60, 0], reachM: 500 }] } }) as unknown as CityConfig // 只用到这几项
+  const isBeside = besideSights({ config: config(400), place })
+  assert.deepEqual([0, 390, 410, -500, -540].map((x) => isBeside(box(x))), [true, true, false, true, false])
+  assert.equal(besideSights({ config: config(), place })(box(0)), false)
 })

@@ -1,19 +1,22 @@
 import { fullKeys } from '../ui/full-screen.ts'
 import type { SoundDesk } from '../audio/desk.ts'
 import type { MetroEvent, MetroSnapshot } from '../core/metro.ts'
-import { DWELL_S, LEAD_S } from '../core/metro-duty.ts'
+import { DWELL_S, LEAD_S, planDuty } from '../core/metro-duty.ts'
 import { plannedTurnS, turnSteps } from '../core/turnback.ts'
 import { DEFAULT_BINDINGS, type Bindings } from '../input/actions.ts'
 import { attachKeyboard, type KeySink } from '../input/keyboard.ts'
-import { cityId, partialOf, viewOnlyOf } from '../line/city-facts.ts'
+import { cityId, partialOf, rideLineName, viewOnlyOf } from '../line/city-facts.ts'
 import { linesFor, routesFor } from '../line/joined-lines.ts'
 import type { VehicleData } from '../line/load.ts'
 import { doorOf, sidesOf, type DoorSide } from '../line/metro-doors.ts'
+import { dwellsOf } from '../line/metro-dwell.ts'
+import { isRestAfter, nextDepartS, shiftS } from '../line/metro-shift.ts'
 import { endsOf, METRO_RULES, opposite, planTrip, startsOf, type TripPlan } from '../line/metro-drive.ts'
-import { fleetOf, rulesOf, serviceOf, servicesOf, terminiOf, type ServiceId } from '../line/metro-fleet.ts'
+import { fleetOf, rulesOf, serviceOf, servicesOf, terminiOf, type Fleet, type ServiceId } from '../line/metro-fleet.ts'
 import type { Ride } from '../line/metro-rides.ts'
 import { trainSoundOf } from '../line/metro-sound.ts'
-import { trainOf } from '../line/metro-cabs.ts'
+import { lineCabOf, shapeOfTrain, trainOf, wayOf } from '../line/metro-cabs.ts'
+import { aheadOf } from '../line/metro-laid.ts'
 import { stripOfRoute, type LimitAt } from '../line/station-facts-strip.ts'
 import type { StationStyles } from '../line/station-styles.ts'
 import { openMetro, openMetroEnd, openMetroPause, openPictureLost, type LeaveMetro, type MetroChoice } from '../ui/metro.ts'
@@ -25,6 +28,10 @@ import { el, noticeOf } from '../ui/start.ts'
 import { dutyText } from '../ui/text.duty.zh.ts'
 import { autoText } from '../ui/text.metro-auto.zh.ts'
 import { limitText } from '../ui/text.metro-limits.zh.ts'
+import { shiftText } from '../ui/text.shift.zh.ts'
+import { useFormerRules } from '../line/former-rules.ts'
+import { limitsOf, tripLimits } from '../line/metro-limits.ts'
+import type { RouteGeometry } from '../line/shanghai-route.ts'
 import { text } from '../ui/text.zh.ts'
 import { CAB_KEYS, type CabWords } from '../world/cab.ts'
 import { createHeadTurn, gustOf, leanOf, swayOf, type Sway } from '../world/camera.ts'
@@ -33,6 +40,7 @@ import { CHASE_AT, createZoomRig, cutOf, zoomFor, ZOOM } from '../world/zoom.ts'
 import { roamingOf } from './atlas-lines.ts'
 import { createGuard } from './city-guard.ts'
 import { STEP, wheelStep, zoomKeyOf, zoomTo } from './city-input.ts'
+import { START_REACH_M } from '../line/street-tiles-load.ts'
 import { createAtlasScene, dataCredit } from './city-load.ts'
 import { watchInterruptions } from './interruptions.ts'
 import { createControls } from './controls.ts'
@@ -50,21 +58,27 @@ import { gripOf } from '../line/metro-weather.ts'
 import { createWeatherDesk } from './metro-weather-desk.ts'
 import { aimLimits, createEventDesk, freshSeed, withEvents } from './metro-events-desk.ts'
 import type { EventWatch } from './metro-events-run.ts'
-import { watchEvents, worldOf } from './metro-events-world.ts'
+import { gatesFor, watchEvents, worldOf } from './metro-events-world.ts'
 import { clockOf, watchTraffic, type TrafficWatch } from './metro-traffic-run.ts'
+import type { Transfer } from '../line/shanghai-route.ts'
 import { besideRoute, USUAL_CLOCK_S, zonesOf, type Traffic } from '../line/metro-traffic.ts'
 import { stationText } from '../ui/text.stations.zh.ts'
 import type { PlayerSettings } from './player-settings.ts'
-import type { DutySave, Tape, TripRecord, TripSetup } from './journal.ts'
+import type { DutySave, ShiftMark, Tape, TripRecord, TripSetup } from './journal.ts'
 import type { JournalStore } from './journal-store.ts'
 import type { AutoPilot } from './metro-auto-run.ts'
-import { tapeKeyOf } from './tape-key.ts'
+import { ageOf, tapeKeyOf } from './tape-key.ts'
+import { brakeText } from '../ui/text.brake.zh.ts'
+import { createBrakeDesk } from './brake-desk.ts'
+import { createMateDesk } from './mate-desk.ts'
+import { stampNow } from './passport.ts'
 import { sharedSections } from './journal.ts'
+import { createShiftDesk, createShiftPick } from './shift-desk.ts'
 import { createTripDesk, type Timing } from './trip-desk.ts'
 import { openTurnDesk, type TurnDesk } from './turn-desk.ts'
 import type { ReplayDesk } from './replay-desk.ts'
 import type { Settings } from './store.ts'
-import { boardsFor, inkOf, looksFor } from './metro-stations.ts'
+import { boardsFor, inkOf, looksFor, withBareGates } from './metro-stations.ts'
 import { attachStrip } from './provenance-strip.ts'
 import { openStationCard, prepareStationCards } from './station-card.ts'
 import { replayPart, reportPart, resultPart } from './parts.ts'
@@ -78,6 +92,7 @@ import { createFlag, createReporter, labelFlag, minuteNow, shotOf } from './repo
 export { loadStationStyles } from '../line/station-styles.ts'
 export { loadCityData } from './city-load.ts'
 
+/** 头一站这么近的街道先读 */
 const MAX_PIXEL_RATIO = 2, MAX_STEP_S = 0.25, MOST_LABELS = 22
 /** 暂停、选车时画面不动，隔这么久画一次 */
 const STILL_MS = 100
@@ -110,11 +125,25 @@ export function createMetroPage(root: HTMLElement, { data, styles, vehicle, ride
   const roaming = roamingOf(data.network), firstId = ride?.route ?? (opening?.kind === 'trip' ? opening.route : route ?? data.network.drivable[0]?.route), first = data.network.routes.find(({ id }) => id === firstId), scene = createAtlasScene({ data, vehicle, quality: display.quality, boardOf: boardsFor(data.network, (station) => roaming.transfersAt(scene.outdoors.routes, station)), cab: cabWords(() => metroBindings(settings?.values.bindings ?? DEFAULT_BINDINGS)), cabStyle: first && cabStyleFor(first.line, trainOf(first.id, null)) })
   if (opening?.kind === 'replay') replayPart.prefetch() // 搭城市时就读好，进去时不闪一下暂停页
   let tour: { step(nowMs: number): void; close(): void } | null = null
+  // 头一幅在哪里先算出来：搭城市的时候那一带的街道就在读，搭好以后第一幅要摆的也先摆好
+  const { routes } = scene.outdoors, opens = first && { route: routes.route(first.id), service: ride ? ride.service && serviceOf(first.id, ride.service) : serviceOf(first.id), train: trainOf(first.id, null) }
+  const startM = opens ? opens.route.stop(ride?.from ?? opens.route.info.stops[0]?.station ?? '').m : 0
+  if (ride && opens) { const { x, z } = opens.route.poseAt(startM); data.streets?.hurry?.(true); void data.streets?.want(x, z, START_REACH_M) }
+  function settle(): boolean {
+    if (!opens) return true
+    const { route: { info }, service, train } = opens, rig = createZoomRig()
+    scene.setRoute(info.id, { id: train.fleet.id, shape: shapeOfTrain(train, info.line) }, withBareGates(info.id, looksFor(info, service?.id, styles)))
+    rig.jump(ride ? 0 : 1)
+    // 页面都是固定定位，root 自己没有高度；开车时画面铺满窗口
+    scene.resize(window.innerWidth, window.innerHeight, Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO))
+    return scene.prepare(startM, rig.pose(scene.whereAt(startM)), rig.value)
+  }
   return {
-    build: (budgetMs) => (scene.build(budgetMs) ? 1 : Math.min(0.99, scene.progress)),
-    open() { tour = openTour(root, { data, styles, scene, ride, route, task, display, sound: sound ?? null, store: store ?? null, player: settings ?? null, journal: journal ?? null, opening, onExit, openSources }) },
+    build: (budgetMs) => (scene.build(budgetMs) && settle() ? 1 : Math.min(0.99, scene.progress)),
+    open() { data.streets?.hurry?.(false); tour = openTour(root, { data, styles, scene, ride, route, task, display, sound: sound ?? null, store: store ?? null, player: settings ?? null, journal: journal ?? null, opening, onExit, openSources }) },
     step: (nowMs) => tour?.step(nowMs),
     close() {
+      data.streets?.hurry?.(false)
       tour?.close()
       scene.dispose()
     },
@@ -122,6 +151,7 @@ export function createMetroPage(root: HTMLElement, { data, styles, vehicle, ride
 }
 
 type Scene = ReturnType<typeof createAtlasScene>
+type Gates = Pick<TripSetup, 'gatesM'>
 function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, route, task, display, sound, store, player, journal, opening, onExit, openSources }: Pick<MetroPageOptions, 'data' | 'styles' | 'ride' | 'onExit' | 'openSources'> & { readonly scene: Scene; readonly route: string | null; readonly task: MetroTask | null; readonly display: MetroDisplay; readonly sound: SoundDesk | null; readonly store: MetroStore | null; readonly player: PlayerSettings | null; readonly journal: JournalStore | null; readonly opening: MetroOpening | null }): { step(nowMs: number): void; close(): void } {
   const { routes } = scene.outdoors, roaming = roamingOf(network), rig = createZoomRig()
   let bindings = metroBindings(player?.values.bindings ?? DEFAULT_BINDINGS), head = createHeadTurn({ recenters: player?.values.cameraRecenter ?? true })
@@ -138,6 +168,8 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
   let lastMs: number | null = null, drawnMs = -Infinity, isClosed = false
   /** 正在开指定的那趟短程。接着开、换线以后就不是了 */
   let isLesson = false
+  /** 顶上那条头一次填了字才知道多高，窗口跟着变矮。填好再量一遍才画，不然头一帧是拉扁的 */
+  let isFitted = false
   /** 练习做完了，正摆着成绩 */
   let isEnded = false
   /** 这一趟听起来的样子和报站。选车时没有 */
@@ -148,6 +180,8 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
   let pilot: AutoPilot | undefined, turn: TurnDesk | null = null
   /** 路上别的车。练习里没有 */
   let traffic: TrafficWatch | null = null
+  /** 这一趟各站的站台门 */
+  let gates: Gates = {}
   /** 刚开完的一趟，能回看；正在回看 */
   let done: { readonly record: TripRecord; readonly tape: Tape } | null = null, replay: ReplayDesk | null = null
   /** 街上的车、站台上的人看的钟，跟着游戏时间 */
@@ -185,8 +219,8 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     return choiceOf(fits.id, station)
   }
   /** 场景换成这条交路和它的车。没变就什么都不做 */
-  function dress({ route, service }: MetroChoice): void {
-    scene.setRoute(route.id, { id: auto.trainOf(route.id).fleet.id, shape: auto.shapeOf(route) }, looksFor(route.info, service?.id, styles, besideRoute(routes, route)?.id))
+  function dress({ route, service }: MetroChoice, hasGates = true): void {
+    scene.setRoute(route.id, { id: auto.trainOf(route.id).fleet.id, shape: auto.shapeOf(route) }, withBareGates(route.id, looksFor(route.info, service?.id, styles, besideRoute(routes, route)?.id, hasGates)))
     scene.setCab(auto.cabOf(route))
     scene.highlight(route.info.line)
   }
@@ -210,17 +244,40 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
   view.window.prepend(scene.canvas)
   const limits = createLimitDesk(view.root, view.window), weather = createWeatherDesk(({ weather: kind, hour }) => { scene.setWeather(kind, hour === 'night'); drawnMs = -Infinity }), events = createEventDesk(view.root, view.window, nameOf, weather.nodes), job = task && createTaskDesk(view.root, view.window, task)
   const lineNameOf = (line: string): string => network.lines.find(({ id }) => id === line)?.name.zh ?? line
-  const auto = createAutoDesk({ root, page: view.root, window: view.window, nameOf, lineNameOf, onTrain: () => choose(choice), onUsual: limits.setAuto, bindings: () => bindings, isLive: () => isLive() && run !== null, say })
-  const trips = createTripDesk({ window: view.window, store: journal, networkHash: network.hash, shared: sharedSections(roaming.routes), nameOf, lineNameOf, say })
-  view.root.querySelector('.metro-go')?.append(createTimedStart((departS) => begin({ startS: departS - LEAD_S, departS, legs: [] })))
+  const auto = createAutoDesk({ root, page: view.root, window: view.window, nameOf, lineNameOf, onTrain: () => choose(choice), onUsual(isUsual) { limits.setAuto(isUsual); if (!run) showBrakes(isUsual) }, bindings: () => bindings, isLive: () => isLive() && run !== null, say })
+  const shifts = createShiftDesk(nameOf)
+  const trips = createTripDesk({ shiftOf: () => shifts.mark, window: view.window, store: journal, networkHash: network.hash, shared: sharedSections(roaming.routes), nameOf, lineNameOf, say }), mates = createMateDesk(journal, nameOf), brakes = createBrakeDesk(journal)
+  /** 从「上一个班」进来的，选线页上选班，不选单趟 */
+  const shiftPick = opening?.kind !== 'shift' ? null : createShiftPick({
+    hasOld: () => journal?.loadDuty() != null,
+    lastsS({ departS, rounds }) {
+      const { route, service } = choice, plan = planTrip(route, choice.from, choice.to, service?.stops), { fleet } = auto.trainOf(route.id), rules = rulesOf(fleet)
+      const { stops } = planDuty({ stopsM: plan.stopsM, limits: tripLimits(limitsOf(route.id), plan, route.loop), lengthM: fleet.lengthM }, rules, departS, departS, dwellsOf(routes, plan.stations))
+      return { isLoop: route.loop, seconds: shiftS({ route, back: routes.route(route.info.opposite, service?.id), departS, tripS: (stops.at(-1)?.arriveS ?? departS) - departS, turnS: route.loop ? 0 : plannedTurnS(turnOf(fleet)), of: tripsIn(rounds) }) }
+    },
+    onBegin({ departS, rounds }) {
+      const { route, from, service } = choice
+      if (route.loop) choice = choiceOf(route.id, from, undefined, service?.id) // 环线总要绕满一圈
+      begin({ startS: departS - LEAD_S, departS, legs: [] }, freshSeed(), undefined, { of: tripsIn(rounds), isUsual: auto.isUsual, legs: [] })
+    },
+  })
+  const tripsIn = (rounds: number): number => (choice.route.loop ? rounds : rounds * 2)
+  if (shiftPick) {
+    view.root.querySelector('.metro-begin')?.replaceWith(shiftPick.go)
+    view.root.querySelector('.metro-mode')?.remove() // 在班上总是按限速开
+  }
+  view.root.querySelector('.metro-go')?.append(shiftPick?.node ?? createTimedStart((departS) => begin({ startS: departS - LEAD_S, departS, legs: [] })), brakes.node, mates.node)
   const unread = el('p', 'metro-trip-note is-basis')
   view.root.querySelector('.metro-trip')?.append(unread)
   const { lines } = scene.outdoors, guard = createGuard(view.root, view.window, () => (lines ? [...lines.spots, ...lines.samples] : []))
 
   // ---- 选车 ----
 
+  function showBrakes(isUsual: boolean): void { brakes.show(choice.route.info.line, isUsual) }
   function choose(next: MetroChoice): void {
     run = null
+    useFormerRules(false)
+    shifts.begin(null)
     limits.leave()
     events.leave()
     sound?.stop()
@@ -233,6 +290,8 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     dress(next)
     view.showChoice(next, assist, choosesSide, auto.trainOf(next.route.id).fleet)
     auto.show(next.route)
+    showBrakes(auto.isUsual)
+    shiftPick?.show()
     const { basis, guessed } = zonesOf(next.route, USUAL_CLOCK_S.day), { headway, headwayNote, someUnread } = stationText.strip
     unread.hidden = basis !== 'unknown' && guessed.length === 0
     unread.textContent = `${headway}：${basis === 'unknown' ? headwayNote.unknown() : someUnread}`
@@ -253,33 +312,40 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
 
   // ---- 开车 ----
 
-  const setupOf = ({ route, service, from, to }: MetroChoice, seed: number, timing: Timing | null): TripSetup => ({ route: route.id, service: service?.id ?? null, from, to, train: auto.trainOf(route.id).fleet.id, mode: limits.mode, isUsual: auto.isUsual, choosesSide, busy: events.busy, seed, sky: weather.sky, clock: clockOf(weather.sky.hour, timing) })
+  const setupOf = ({ route, service, from, to }: MetroChoice, seed: number, timing: Timing | null, { gatesM }: Gates = gatesFor(planTrip(route, from, to, service?.stops).stations, { route: route.id, service: service?.id })): TripSetup => ({ route: route.id, service: service?.id ?? null, from, to, train: auto.trainOf(route.id).fleet.id, mode: limits.mode, isUsual: auto.isUsual, choosesSide, busy: events.busy, seed, sky: weather.sky, clock: clockOf(weather.sky.hour, timing), ...(gatesM && { gatesM }) })
   const trafficOf = ({ route, service }: MetroChoice, stations: readonly string[], { seed, clock }: TripSetup, seen: EventWatch | undefined): TrafficWatch | null =>
-    (clock ? watchTraffic({ routes, route, stations, only: service?.stops, clock, seed, breaks: scene.breaks(fleetOf(route.info.opposite).lengthM), ...(seen && { events: seen.events }) }) : null)
-  /** 不给 timing 就不按时刻表。seed 定下路上有哪些事，接着开时照原来的。tape 是上次录到哪里 */
-  function begin(timing: Timing | null = null, seed = freshSeed(), tape?: string): void {
+    (clock ? watchTraffic({ routes, route, stations, only: service?.stops, clock, seed, breaks: scene.breaks(fleetOf(route.info.opposite).lengthM), halts: scene.halts(), ...(seen && { events: seen.events }) }) : null)
+  /** 不给 timing 就不按时刻表。seed 定下路上有哪些事，接着开时照原来的。tape 是上次录到哪里，past 是那一趟的设定：以前的记录没有站台门，照旧不画、不管 */
+  function begin(timing: Timing | null = null, seed = freshSeed(), tape?: string, shift: ShiftMark | null = null, past?: Gates): void {
     // 按时刻表开、手册里点区间也走到这里。先只能看的线一律停在选线页，那里写着原因
     if (viewOnlyOf(choice.route.info.line) !== null) { openChooser(); return }
     if (player && !player.mayStart(root)) return
     closeOver()
     notice = null
     isLesson = false
-    dress(choice)
+    shifts.begin(shift)
+    if (shift) { limits.setMode('limits'); auto.restore(shifts.isUsual(choice.route.info.line), auto.trainOf(choice.route.id).fleet.id) }
+    dress(choice, past === undefined || past.gatesM !== undefined)
     const plan = planTrip(choice.route, choice.from, choice.to, choice.service?.stops)
     sides = sidesOf(choice.route.id, plan.stations, choice.service?.id)
-    const setup = setupOf(choice, seed, timing)
-    const { fleet } = auto.trainOf(choice.route.id), rules = rulesOf(fleet), { lengthM } = fleet, curve = log = createCurveLog(plan, nameOf)
-    const { tape: recorder, ...pace } = trips.begin({ setup, isKept: job === null, route: choice.route, plan, rules, lengthM, timing, ...(tape !== undefined && { tape }) })
+    const setup = setupOf(choice, seed, timing, past)
+    gates = setup
+    const { fleet } = auto.trainOf(choice.route.id), rules = rulesOf(fleet), { lengthM } = fleet, curve = log = createCurveLog(plan, nameOf), dwellS = dwellsOf(routes, plan.stations)
+    const { tape: recorder, ...pace } = trips.begin({ setup, isKept: job === null, route: choice.route, plan, rules, lengthM, timing, dwellS, ...(tape !== undefined && { tape }) })
+    mates.begin(setup, timing !== null, job === null && events.busy === 'calm')
     const grip = weather.begin(choice.route, plan, fleet), duty = task?.kind === 'duty' ? task : undefined, seen = events.begin(choice.route, plan, { rules, lengthM, seed }, duty), happenings = seen && duty && job ? job.watch(seen, plan.stations.length) : seen
     traffic = task?.kind === 'drill' ? null : trafficOf(choice, plan.stations, setup, happenings)
-    pilot = auto.begin(choice.route, plan, { ...pace, live: happenings && (() => aimLimits(happenings.spans())), isDuty: duty !== undefined })
+    pilot = auto.begin(choice.route, plan, { ...pace, dwellS, misses: shifts.misses(seed, plan.stations.length), live: happenings && (() => aimLimits(happenings.spans())), isDuty: duty !== undefined, ...(setup.gatesM && { gatesM: setup.gatesM }) })
     const watch = limits.begin(choice.route, plan, { rules, lengthM, pilot, events: happenings, mode: task?.kind === 'drill' ? 'limits' : undefined })
     job?.begin(choice.route, plan, rules, fleet)
+    brakes.begin(choice.route.info.line, !job && !pilot)
     review = null
-    run = createMetroRun({ plan, rules, pilot, watch, tape: recorder, ...(job?.begins && { begins: job.begins }), ...worldOf(happenings, grip), sides, choosesSide, assist, onEvent, onStep(now, handle, isAuto) { curve.note(now, handle, limits.limitKmh(now)); trips.onStep(now, isAuto); if (run) job?.step(now, run.save().drive) }, onReport: report, onPause, onView: () => goTo(rig.target > ZOOM.opened ? LOOKS.front : LOOKS.train), onAssist(next) { assist = next; say(text.metro.say.assist(next)) } })
+    run = createMetroRun({ plan, rules, pilot, watch, tape: recorder, ...(job?.begins && { begins: job.begins }), ...worldOf(happenings, grip, setup), sides, choosesSide, assist, onEvent, onStep(now, handle, isAuto) { if (pilot) shifts.note(now, isAuto, askOf(now)); brakes.note(now, handle); curve.note(now, handle, limits.limitKmh(now)); trips.onStep(now, isAuto); if (run) job?.step(now, run.save().drive) }, onReport: report, onPause, onView: () => goTo(rig.target > ZOOM.opened ? LOOKS.front : LOOKS.train), onAssist(next) { assist = next; say(text.metro.say.assist(next)) } })
     view.showDrive(choice, plan, choosesSide, fleet)
+    isFitted = false
     controls.rename(touchNames())
     openSound(plan)
+    if (shift?.isUsual && !auto.isUsual) say(wayOf(lineCabOf(choice.route.info.line).way.value).manual?.value ?? shiftText.byHand)
     head.reset()
     rig.reset()
     rig.goTo(0)
@@ -295,26 +361,30 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     choice = choiceOf(route, from, to, service ?? undefined)
   }
   /** 接着开上次存下的那一趟：照录带走回原处，停在暂停页上 */
-  function resumeDuty({ setup, startS, departS, legs, tape, pilot: mark }: DutySave): void {
-    const timing: Timing = { startS, departS, legs }
+  function resumeDuty({ setup, startS, departS, legs, dwell, tape, pilot: mark, shift }: DutySave): void {
+    const timing: Timing = { startS, departS, legs, isOldDwell: dwell === undefined }
     dressAs(setup)
-    begin(timing, setup.seed, tape.text)
+    begin(timing, setup.seed, tape.text, shift, setup)
     if (!run) return // 休息提醒没让开
-    if (!trips.catchUp(run, tape)) { begin(timing); say(dutyText.stale); return }
+    if (!trips.catchUp(run, tape)) { begin({ startS, departS, legs }, setup.seed, undefined, shift); say(dutyText.stale); return }
     if (mark) pilot?.restore(mark)
     notice = null
     caller?.clear()
     if (run.now.tick > 0) run.pause('player')
   }
+  /** 这一站能换的别的线，每条线一次 */
+  function othersAt(station: string, line: string): Transfer[] { return roaming.transfersAt(routes, station).filter((other, i, all) => other.line !== line && all.findIndex((own) => own.line === other.line) === i) }
+  /** 站名不同或要出站的，写上那边叫什么 */
+  function viaName({ station, walk }: Transfer, from: string, name: string): string { return walk !== 'outside' && nameOf(station) === nameOf(from) ? name : text.atlas.transferVia(name, nameOf(station), walk === 'outside') }
   /** 换成这一趟的车、线路和报站。上一趟的余音不带过来 */
   function openSound(plan: TripPlan): void {
-    const { route, service } = choice, { info } = route, { fleet } = auto.trainOf(route.id), lineOf = lineNameOf
+    const { route, service } = choice, { info } = route, { fleet } = auto.trainOf(route.id), lineOf = (line: string) => rideLineName(lineNameOf(line))
     heard = createRideSound({ route, fleet, rules: rulesOf(fleet), depthAt(m) { const { groundY, train } = scene.whereAt(m); return groundY - train.y } })
     caller?.clear()
     caller = createCaller({
       trip: {
         plan, sides, lineName: lineOf(info.line), loop: info.loop, terminal: nameOf(terminiOf(info, service?.id)[1]), serviceName: service?.id === 'express' || service?.id === 'direct' ? service.name : null, nameOf,
-        transfersAt: (station) => [...new Set(roaming.transfersAt(routes, station).flatMap(({ line }) => (line === info.line ? [] : [lineOf(line)])))],
+        transfersAt: (station) => othersAt(station, info.line).map((other) => viaName(other, station, lineOf(other.line))),
       },
       now: () => run?.now.tick ?? 0, show: view.caption, say: (words) => sound?.say(words),
     })
@@ -330,7 +400,7 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     review = null
     sound?.reset()
     caller?.clear()
-    if (isTrip) caller?.begin()
+    if (isTrip) { caller?.begin(); mates.again(); shifts.again() }
   }
 
   function say(words: string, isWrongSide = false): void {
@@ -339,7 +409,13 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
   function onEvent(event: MetroEvent): void {
     const { say: words } = text.metro
     if (run) trips.onEvent(event, run.now)
+    if (event.type === 'departed') brakes.departed()
+    const told = run && [event.type === 'doorOpened' ? brakes.opened(run.now) : '', mates.onEvent(event, run.now) ?? ''].join('')
     if (trips.isCatchingUp) { if (event.type === 'doorOpened' && run) log?.opened(event.stop, run.now); return }
+    if (event.type === 'departed' && run && !job && !pilot) {
+      const [fromM = 0, toM = 0] = run.plan.stopsM.slice(event.stop), ahead = aheadOf(choice.route, fromM, toM)
+      if (ahead) say(brakeText.ahead(stationAt(event.stop + 1), ahead.km, ahead.laid))
+    }
     if (event.type === 'departed' || event.type === 'skipped') caller?.departed(event.stop + 1)
     else if (event.type === 'doorOpened') { caller?.opened(event.stop); if (run) log?.opened(event.stop, run.now) }
     // 停在通过站的站台上：有站台，只是这趟不停
@@ -350,9 +426,10 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     else if (event.type === 'doorRefused') { if (event.reason === 'wrongSide') say(words.wrongSide[event.side], true); else say(words.refused[event.reason]) }
     else if (event.type === 'skipped') say(words.skipped(stationAt(event.stop)))
     else if (event.type === 'endBrake') say(words.endBrake)
-    else if (event.type === 'doorClosed' || event.type === 'doorOpened') { notice = null; if (event.type === 'doorClosed' && run && trips.save(run, pilot) === false) say(dutyText.unsaved) }
+    else if (event.type === 'doorClosed' || event.type === 'doorOpened') { notice = null; if (event.type === 'doorClosed' && run && trips.save(run, pilot) === false) say(dutyText.unsaved); if (told) say(told) }
     else if (event.type === 'finished') { player?.tripDone(); finish() }
   }
+  const askOf = (now: MetroSnapshot): string | null => { const asks = pilot?.ask(now) ?? null; return asks === 'close' && (pilot?.closeInS(now) ?? 0) > 0 ? null : asks }
   const stationAt = (stop: number): string => nameOf(run?.plan.stations[stop] ?? '')
 
   const leave: LeaveMetro = {
@@ -374,7 +451,7 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     const isSaved = trips.save(run, pilot), dutyNote = isSaved === null ? undefined : isSaved ? dutyText.paused : dutyText.unsaved
     const { now: { stop, v, door } } = run, station = stationAt(stop.index), isAt = v === 0 && (stop.alignment === 'ok' || !door.locked)
     closeDialog = openMetroPause(root, {
-      where: isAt ? text.metro.paused.standing(station) : text.metro.paused.where(station, text.metro.distance(stop.distanceM)), isInterrupted: pausedBy === 'interrupted', note: dutyNote ?? auto.note(run.now) ?? limits.note, canSection: run.canSection,
+      where: isAt ? text.metro.paused.standing(station) : text.metro.paused.where(station, text.metro.distance(stop.distanceM)), isInterrupted: pausedBy === 'interrupted', note: dutyNote ?? auto.note(run.now) ?? limits.note, canSection: run.canSection, extra: brakes.extra,
       display: { quality, reduceFlashing, isReducedBySystem: lessMotion.matches }, trouble: picture.trouble, why: controls.notice,
       sound: sound && { ...sound.settings, hasVoice: sound.hasVoice, trouble: sound.trouble },
     }, {
@@ -422,16 +499,17 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
   view.root.querySelector('.hud-guide')?.append(...fullKeys('hud-key'), ...(flag ? [flag] : []))
 
   /** 先占好位置，脚本读到了再填。按限速开才有成绩单；轻松开、系统开过的一趟，card 是 null */
-  function reviewOf(plan: TripPlan, own: CurveLog, at: MetroSnapshot): HTMLElement {
+  function reviewOf(plan: TripPlan, own: CurveLog, at: MetroSnapshot, { record, tape }: { readonly record: TripRecord; readonly tape: Tape }): HTMLElement {
     const driven = auto.driven(at), met = job ? job.result(events.result()) : events.result()
     // 全程系统开的只说明，不列停准和曲线
     if (driven?.isAllAuto) { if (met) driven.note.append(met); return driven.note }
     const box = document.createElement('div'), { route, service } = choice, { samples, stops } = own
     const memory = driven || met || weather.weather === 'rain' ? null : store && rememberCurve(store, `${route.id}:${service?.id ?? 'all'}:${plan.stations[0] ?? ''}>${plan.stations.at(-1) ?? ''}`, `${network.hash}+${auto.trainOf(route.id).fleet.id}`), previous = memory?.finish(samples) ?? null, card = driven ? null : limits.card(), { isInferred } = limits
+    const against = mates.finish(record, { hash: tape.key, total: card?.total ?? null })
     // 存不下就当面说，不然玩家以为下次还能对照
     const unsaved = memory && store ? store.problems.filter(({ area, reason }) => area === 'curves' && reason !== 'damaged') : []
     box.className = 'journey-place'
-    resultPart.load().then(({ describeJourney }) => { box.replaceWith(...(driven ? [driven.note] : []), withEvents(describeJourney({ samples, stops, previous, card, isLimitInferred: isInferred }), met), ...(unsaved.length > 0 ? [noticeOf(unsaved)] : [])) }).catch((error: unknown) => {
+    resultPart.load().then(({ describeJourney }) => { box.replaceWith(...(driven ? [driven.note] : []), withEvents(describeJourney({ samples, stops, previous: against?.previous ?? previous, previousName: against?.previous ? against.name : undefined, card, isLimitInferred: isInferred }), met), ...(against ? [against.node] : []), ...(unsaved.length > 0 ? [noticeOf(unsaved)] : [])) }).catch((error: unknown) => {
       console.error(error)
       box.textContent = text.review.failed
     })
@@ -454,14 +532,31 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     if (run) finish() // 到站页刚才让位给说明，再打开
   }
 
+  const turnOf = (fleet: Fleet) => turnSteps(fleet.isDriverless ? 'system' : 'cab', fleet.lengthM, rulesOf(fleet).doorCloseS)
+  /** 下一程计划几点开：平时收拾好就走，在班上还要歇一会儿、对上行车间隔。返回从计划到站算起几秒 */
+  function restOf(route: RouteGeometry, turnS: number): number {
+    const endS = trips.nextTiming(0, 0)?.departS, { done } = shifts
+    return done === null || endS === undefined ? turnS : nextDepartS(route, endS + turnS, isRestAfter(done, route.loop)) - endS
+  }
+  /** 在班上不用干等，钟拨到发车前一会儿 */
+  const skipped = (timing: Timing | null): Timing | null => (timing && shifts.done !== null ? { ...timing, startS: Math.max(timing.startS, (timing.departS ?? timing.startS) - LEAD_S) } : timing)
   /** 环线接着绕下一圈，不用换端 */
-  function lapAgain(): void { begin(trips.nextTiming(DWELL_S, DWELL_S)) }
+  function lapAgain(): void { const [dwellS = DWELL_S] = dwellsOf(routes, [choice.from]), restS = restOf(choice.route, dwellS); begin(skipped(trips.nextTiming(dwellS, restS)), undefined, undefined, shifts.turned(null)) }
+  /** 往回开的那一程，先存下，走开了也能从那里接 */
+  function backTrip() {
+    if (!run) return null
+    const { route, service } = choice, { fleet } = auto.trainOf(route.id), station = run.plan.stations.at(-1) ?? choice.to
+    const back = opposite(routes, route.id, station, service ? serviceOf(route.info.opposite, service.id)?.stops : undefined), next = route.loop ? choice : choiceOf(back.route.id, back.from, run.plan.stations[0], service?.id)
+    const steps = turnOf(fleet), turnS = route.loop ? dwellsOf(routes, [choice.from])[0] ?? DWELL_S : plannedTurnS(steps), restS = restOf(next.route, turnS), seed = freshSeed(), timing = trips.nextTiming(0, restS)
+    const saved = timing && { ...timing, startS: (timing.departS ?? timing.startS) - LEAD_S }
+    const isSaved = trips.saveNext(setupOf(next, seed, saved), route.info.line, rulesOf(fleet), saved)
+    return { isSaved, next, station, fleet, steps, turnS, restS, seed, timing }
+  }
   /** 换到另一头，再往回开到这一趟的起点 */
   function turnBack(): void {
-    if (!run) return
-    const { route, service } = choice, { fleet } = auto.trainOf(route.id), station = run.plan.stations.at(-1) ?? choice.to
-    const back = opposite(routes, route.id, station, service ? serviceOf(route.info.opposite, service.id)?.stops : undefined), next = choiceOf(back.route.id, back.from, run.plan.stations[0], service?.id)
-    const steps = turnSteps(fleet.isDriverless ? 'system' : 'cab', fleet.lengthM, rulesOf(fleet).doorCloseS), restS = plannedTurnS(steps), seed = freshSeed(), timing = trips.nextTiming(0, restS)
+    const own = backTrip()
+    if (!own) return
+    const { next, station, fleet, steps, turnS, restS, seed, timing } = own
     closeOver()
     rig.reset()
     rig.goTo(LOOKS.train)
@@ -471,38 +566,40 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
       onTurned(elapsedS) {
         rig.orbit(-desk.turnedRad, 0) // 换到反方向的交路，默认朝向正好差半圈，画面不跳
         choice = next
-        begin(trips.nextTiming(elapsedS, restS), seed)
+        begin(skipped(trips.nextTiming(elapsedS, restS)), seed, undefined, shifts.turned({ tookS: Math.round(elapsedS), planS: turnS }))
       },
       onLeave: onExit,
     })
     closeDialog = desk.close
     turn = desk
-    const saved = timing && { ...timing, startS: (timing.departS ?? timing.startS) - LEAD_S }
-    trips.saveNext(setupOf(next, seed, saved), route.info.line, rulesOf(fleet), saved)
   }
 
   function finish(problem?: string): void {
     if (!run) return
     const { plan, tally, now } = run, station = plan.stations.at(-1) ?? choice.to, { route, service } = choice
-    const others = roaming.transfersAt(routes, station).filter(({ line }) => line !== route.info.line), isLap = route.loop && plan.stations[0] === station
+    const others = othersAt(station, route.info.line), isLap = route.loop && plan.stations[0] === station
     // 环线没绕完就开回起点，把这一圈补上
     const onward = isLap ? null : (route.loop ? plan.stations[0] : endsOf(route, station, service?.stops).at(-1)) ?? null
     closeOver()
     if (!review && log) {
-      const { review: duty, unsaved, ...kept } = trips.finish(run, log, pilot?.driven(now).autoS ?? 0), own = reviewOf(plan, log, now)
+      const { review: duty, unsaved, ...kept } = trips.finish(run, log, pilot?.driven(now).autoS ?? 0), own = reviewOf(plan, log, now, kept)
       done = kept
+      brakes.finish()
+      const { autoS } = kept.record, sheet = shifts.finish(kept.record, limits.card()?.total ?? null, autoS > 0)
+      const isKept = shifts.done === null || backTrip()?.isSaved !== false
       review = document.createElement('div')
       review.className = 'journey-all'
-      review.append(...(unsaved ? [unsaved] : []), ...(duty ? [duty] : []), own)
+      const stamped = journal && !job ? stampNow(journal, network) : []
+      review.append(...(isKept ? [] : [el('p', 'duty-unsaved', dutyText.unsaved)]), ...(sheet ? [sheet] : []), ...(stamped.length > 0 ? [el('p', 'journey-stamp', dutyText.stamped(stamped.map(({ name }) => name)))] : []), ...(unsaved ? [unsaved] : []), ...(duty ? [duty] : []), own)
     }
-    const { isTimed } = trips, lead = job ? [] : isLap ? (isTimed ? [{ label: dutyText.turn.lap, isMain: true, onClick: lapAgain }] : []) : route.loop ? [] : [{ label: dutyText.turn.offer, isMain: isTimed, onClick: turnBack }]
+    const { isTimed } = trips, isOver = shifts.at !== null && shifts.done === null, lead = job || isOver ? [] : isLap ? (isTimed ? [{ label: dutyText.turn.lap, isMain: true, onClick: lapAgain }] : []) : route.loop ? [] : [{ label: dutyText.turn.offer, isMain: isTimed, onClick: turnBack }]
     const start = (next: MetroChoice) => () => { choice = next; begin() }
     const again = job ? null : done, watchIt = again ? [{ label: dutyText.replay.open, isMain: false, onClick: () => watchTrip(again.record, again.tape, finish) }] : []
     closeDialog = openMetroEnd(root, {
       ...(review && { review }), lead: [...lead, ...watchIt], note: auto.note(now) ?? limits.note, station: nameOf(station), isLap, ...(problem !== undefined && { problem }), stops: tally.served, km: (now.x - (plan.stopsM[0] ?? now.x)) / 1000, time: text.hud.time(now.timeS), skipped: tally.skipped.map(stationAt),
-      transfers: job ? [] : others.filter(({ line }, i) => others.findIndex((other) => other.line === line) === i).map(({ line }) => { const name = network.lines.find(({ id }) => id === line)?.name.zh ?? line; return { line, name, label: text.atlas.short(line, name), colour: colourOf(line) } }),
+      transfers: job || shifts.at !== null ? [] : others.map((other) => { const { line } = other, name = network.lines.find(({ id }) => id === line)?.name.zh ?? line; return { line, name: viaName(other, station, name), label: viaName(other, station, text.atlas.short(line, name)), colour: colourOf(line) } }),
     }, {
-      ...leave, onStationCard: () => showStation(station, plan.stations), onOnward: onward === null || job ? null : start(choiceOf(route.id, station, onward, service?.id)),
+      ...leave, onStationCard: () => showStation(station, plan.stations), onOnward: onward === null || job || shifts.at !== null ? null : start(choiceOf(route.id, station, onward, service?.id)),
       // 反方向有自己的停站表，开法不变
       onReverse: isTimed || job ? null : () => {
         const back = opposite(routes, route.id, station, service ? serviceOf(route.info.opposite, service.id)?.stops : undefined)
@@ -539,8 +636,10 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
 
   /** 从手册来的：先照当时的选法把车和线路摆好，再换成录像 */
   function openPast(record: TripRecord, tape: Tape): void {
+    // 换限速、换信号以前录的，画面、牌子和看守都照当时的
+    useFormerRules(ageOf(tape.key, network.hash, record.setup, rulesOf(trainOf(record.setup.route, record.setup.train).fleet)) === 'former')
     dressAs(record.setup)
-    begin()
+    begin(null, undefined, undefined, null, record.setup)
     caller?.clear()
     run?.pause('player')
     watchTrip(record, tape, onExit)
@@ -601,7 +700,7 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     const kmh = run && limits.limitKmh(run.now), level = run && limits.evidence(run.now).level
     return kmh && level && level !== 'unknown' ? { kmh, level } : null
   }
-  const detachStrip = attachStrip({ window: view.window, isLive: () => run !== null && !run.now.finished && isLive(), read: () => run && { ...stripOfRoute(choice.route, run.now.x, limitAt), mainRail: scene.outdoors.city.mainRailNote() }, power: () => powerNote(choice.route.info.line), partial: () => partialOf(linesFor(network, choice.route.info)), parts: () => powerParts(choice.route.info.line), notes: () => (traffic ? trafficNotes(traffic.plan, besideRoute(routes, choice.route) !== undefined, lineNameOf) : []) })
+  const detachStrip = attachStrip({ window: view.window, isLive: () => run !== null && !run.now.finished && isLive(), read: () => run && { ...stripOfRoute(choice.route, run.now.x, limitAt), mainRail: scene.outdoors.city.mainRailNote() }, power: () => powerNote(choice.route.info.line), partial: () => partialOf(linesFor(network, choice.route.info)), parts: () => powerParts(choice.route.info.line), notes: () => [...topNotes(choice.route.info.line), ...(traffic ? trafficNotes(traffic.plan, besideRoute(routes, choice.route) !== undefined, lineNameOf) : []), ...mates.note] })
   prepareStationCards(network)
   lessMotion.addEventListener('change', applySteady)
   applySteady()
@@ -625,6 +724,7 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
   } else if (ride && (player?.mayStart(root) ?? true)) {
     begin()
     isLesson = true
+    brakes.begin(choice.route.info.line, false) // 短程是教人开的，照旧提示
     rig.jump(0)
   } else {
     choose(choice)
@@ -638,9 +738,12 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     const passing = scene.passing(), gust = passing ? gustOf({ ...passing, closingMs: speedMs + passing.speedMs }, amount * passing.share) : null
     return { sway: { lateralM: sway.lateralM + (gust?.lateralM ?? 0), heightM: sway.heightM, rollRad: sway.rollRad + leanOf(speedMs, curvature) + (gust?.rollRad ?? 0) } }
   }
+  /** 车头在哪里。选车时是起点站 */
+  const standM = (): number => (run ? run.motion().x : choice.route.stop(choice.from).m)
   function draw(nowMs: number, seconds: number): void {
-    const m = run ? run.motion().x : choice.route.stop(choice.from).m, gaze = { ...head.at(nowMs), ...swayAt(m) }
+    const m = standM(), gaze = { ...head.at(nowMs), ...swayAt(m) }
     guard.update(nowMs, seconds, rig.value)
+    if (!run) mates.offer(setupOf(choice, 0, null))
     // 仿真一步一跳，中间按画面时间补，不超过仿真走到的时刻。暂停时两样都不走，街上的车就停着
     if (run) streetS = isLive() && !run.now.finished ? Math.max(run.now.timeS - 0.1, Math.min(run.now.timeS, streetS + seconds)) : turn ? streetS + seconds : streetS
     const where = scene.whereAt(m, guard.whole ?? undefined, gaze)
@@ -656,10 +759,11 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
       caller?.update()
       const { now, handle, assist: isAssisted } = run, { fleet } = auto.trainOf(choice.route.id), system = auto.update(now), event = events.update(now, system.isAuto, system.guide?.asks ?? null), wet = weather.update(now, system.isAuto), told = job?.update(now, system.isAuto, system.guide?.asks ?? null) ?? null, due = job?.due(now) ?? null
       if (due === 'next') { run.restartTrip(); rewound(true) } else if (due === 'end' && !isEnded) { isEnded = true; run.pause('player') }
-      const doors = { side: sides[now.stop.index] ?? null, chooses: choosesSide }
+      const doors = { side: sides[now.stop.index] ?? null, chooses: choosesSide, gateM: gates.gatesM?.[now.stop.index] ?? null }
       if (notice && (now.tick >= notice.untilTick || (notice.isWrongSide && now.door.state !== 'closed'))) notice = null
-      const desk = deskOf(now, handle, isAssisted, rulesOf(fleet), doors, limited.mostKmh), { lamps, next } = desk, ready = system.guide ? readyFor(desk.ready, system.guide.asks) : desk.ready, down = new Set<string>([...view.pressed(), ...keyed.values()])
-      view.update({ now, handle, assist: isAssisted, isOutside, structure: choice.route.poseAt(choice.route.loop ? m : Math.max(0, Math.min(choice.route.lengthM, m))).structure, notice: event.isFirst && event.line !== null ? event.line : told?.isWhole && !now.emergency ? told.line : notice?.text ?? wet ?? limited.say ?? (system.guide?.asks ? null : event.line ?? told?.line ?? null), plan: limited.plan, doors, teaches: isLesson && (now.stop.index === 0 || (now.stop.index === 1 && now.door.state === 'closed')), auto: system.guide && { ...system.guide, ready } })
+      const pace = replay || system.isAuto ? null : trips.pace(now), desk = deskOf(now, handle, isAssisted, rulesOf(fleet), doors, limited.mostKmh, pace), { lamps, next } = desk, ready = system.guide ? readyFor(desk.ready, system.guide.asks) : desk.ready, down = new Set<string>([...view.pressed(), ...keyed.values()])
+      view.update({ now, handle, assist: isAssisted, isOutside, structure: scene.shownAt(choice.route.loop ? m : Math.max(0, Math.min(choice.route.lengthM, m))), notice: event.isFirst && event.line !== null ? event.line : told?.isWhole && !now.emergency ? told.line : notice?.text ?? wet ?? limited.say ?? (system.guide?.asks ? null : event.line ?? told?.line ?? null), plan: limited.plan, saysBrake: brakes.says, pace, doors, teaches: isLesson && (now.stop.index === 0 || (now.stop.index === 1 && now.door.state === 'closed')), auto: system.guide && { ...system.guide, ready } })
+      if (!isFitted) { isFitted = true; resize() }
       scene.render(m, pose, value, {
         doorProgress: turn?.doorProgress ?? run.motion().doorProgress, doorSide: run.motion().doorSide, gaze, visits: turn?.visits(run.visits, streetS) ?? run.visits, others: traffic?.at(run.motion().timeS, m, run.leaves) ?? [],
         reading: { speedKmh: Math.abs(now.v) * 3.6, limitKmh: limited.needleKmh, topKmh: fleet.topKmh, handle, lamps: limited.isOver ? { ...lamps, overspeed: true } : lamps, next: job?.isBlind ? null : next, ready, pressed: CAB_KEYS.filter((key) => down.has(key)), timeS: now.timeS, isSteady: isSteady(), isVirtual: fleet.isDriverless, choosesSide, isAuto: system.isAuto, cover: controls.cover, aim: job?.isBlind ? { ...system.aim, target: null } : system.aim },
@@ -671,19 +775,22 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     view.labels(value < ZOOM.outside ? [] : scene.label({ own, line: choice.route.info.line, places: areSightsNamed(), asideText: text.atlas.separateSpot, trainText: text.metro.train }, MOST_LABELS, guard.blocked))
   }
 
+  resize() // 不等浏览器来通知：那要到头一帧画完以后，一改尺寸又清空了
   return {
     step(nowMs) {
       const seconds = Math.max(0, Math.min(MAX_STEP_S, (nowMs - (lastMs ?? nowMs)) / 1000))
       controls.poll(nowMs)
       run?.frame(nowMs)
       const isStill = !isLive() && !turn && nowMs - drawnMs < STILL_MS
-      if (isStill || picture.isDark) return
+      if (isStill || picture.isDark || !scene.isReady(standM(), run ? rig.value : 1)) return
       lastMs = nowMs
       drawnMs = nowMs
       draw(nowMs, seconds)
     },
     close() {
       isClosed = true
+      useFormerRules(false)
+      if (journal && run && !job) stampNow(journal, network) // 半路走的，开过的段也算
       reporter?.close()
       closeOver()
       controls.close()
@@ -707,6 +814,12 @@ function trafficNotes({ basis, headwayS, leastS, isPatched, joined, undrawn }: T
   const { headway, headwayNote, minutes, noTrains, least, patched, others, othersNote, joinedNote, undrawnNote, sharedNote } = stationText.strip, isAlone = joined.length + undrawn.length === 0 && !isShared
   const often = headwayS === 0 ? noTrains : leastS === null || basis === 'unknown' ? headwayNote[basis](minutes(headwayS)) : least(headwayNote[basis](minutes(leastS)))
   return [[headway, often + (isPatched ? patched : '')], [others, othersNote + (joined.length > 0 ? joinedNote : '') + (undrawn.length > 0 ? undrawnNote(undrawn.map(nameOf)) : '') + (isAlone ? '' : sharedNote)]]
+}
+
+/** 最高速度几份资料说法不一的线，并列写出来，不只写取的那个 */
+function topNotes(line: string): (readonly [string, string])[] {
+  const { claims, value } = lineCabOf(line).topKmh
+  return claims ? [[stationText.strip.top, stationText.strip.topSaid(claims, value)]] : []
 }
 
 /** 台面上那颗「暂停」写暂停的第二个键，平时是 P */

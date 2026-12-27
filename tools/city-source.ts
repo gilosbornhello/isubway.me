@@ -13,6 +13,8 @@ import { BESIDE_M, addStops, dropStops, listStops } from './city-stops.ts'
 import { dropStrays } from './city-strays.ts'
 import { mirrorTracks } from './city-mirrors.ts'
 import { swapTracks } from './city-swaps.ts'
+import { splitAtChanges } from './city-changes.ts'
+import { leaveLoops } from './city-loops.ts'
 import { cutEnds, trimTracks } from './city-trims.ts'
 import { readPbf } from './street-pbf.ts'
 
@@ -51,7 +53,7 @@ const world = {
   nodesOf: nodesOfWay, tagsOf: (id: number) => pack.ways.find((way) => way.id === id)?.tags ?? extraOf('way', id)?.tags ?? {},
 }
 /** 截到尽头站的，要知道是哪条线、车多长 */
-const trims = extract.trims ?? [], fleets = trims.length > 0 ? (JSON.parse(readFileSync(cityUrl(city, 'metro-fleets.json'), 'utf8')) as { fleets: Record<string, { line: string; lengthM: { value: number | null } }> }).fleets : {}
+const trims = extract.trims ?? [], fleets = trims.length > 0 ? (JSON.parse(readFileSync(cityUrl(city, 'metro-fleets.json'), 'utf8')) as { fleets: Record<string, { line: string; cars: { value: number | null }; lengthM: { value: number | null } }> }).fleets : {}
 const lineOfRelation = (id: number): string => { const ref = extractRef(id); return Object.entries(lines).find(([line, own]) => (own.ref ?? line) === ref)?.[0] ?? fail(`关系 ${id} 的线号 ${ref} 没有登记`) }
 const ends = { ...world, missingOf: (id: number) => (lines[lineOfRelation(id)]?.missing ?? []).map(({ what, note }) => `${what}${note}`).join(), trainM: (id: number) => { const line = lineOfRelation(id), longM = Object.values(fleets).filter((own) => own.line === line).map(({ lengthM }) => lengthM.value ?? fail(`${line} 的车多长没有写`)); return longM.length > 0 ? Math.max(...longM) : fail(`${line} 没有登记车`) } }
 const kept = trimTracks(mirrorTracks(swapTracks(listed, extract.swaps ?? [], world), extract.mirrors ?? [], world), trims, ends), relationOf = (id: number) => ({ ...rawRelation(id), members: [...kept.get(id) ?? []] })
@@ -86,6 +88,9 @@ for (const { id, members } of relations) {
   }
 }
 const unsettled = new Set<number>(), placedNotes = new Map([...addStops(raw, edits, unsettled), ...edits.flatMap((own): [number, string][] => (own.kind === 'list' ? [[own.node, own.instead === undefined ? '位置用地图上这条轨道的停靠点；关系漏列了这一站，推定' : '位置用地图上这条轨道的停靠点；关系列的是离轨道太远的同名点，推定']] : []))])
+const renamed = (id: number) => corrections?.find(({ element, tag }) => element === `node/${id}` && tag === 'name')?.value ?? nameOf(id)
+leaveLoops(raw, trims, { ...ends, nameOf: renamed })
+splitAtChanges(raw, trims, { refs: Object.fromEntries(Object.entries(lines).map(([line, own]) => [line, own.ref ?? line])), cars: Object.fromEntries(Object.keys(lines).map((line) => [line, Object.values(fleets).filter((own) => own.line === line).map(({ cars }) => cars.value)])), nameOf: renamed })
 const { file: _file, relations: _relations, joins: _joins, ...from } = extract
 const source: CitySourceFile = { schema: 'itrain.city-source/1', name: 'metro', attribution: ATTRIBUTION, license: LICENSE, snapshot: from, elements: compactElements(raw).map((own) => ({ ...own, tags: { ...own.tags, ...addedTags(own.id) } })) }
 const { elements, ...head } = source

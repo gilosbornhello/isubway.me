@@ -4,6 +4,10 @@ import type { AreaKind, BuildingUse, Flat, RailPlatform, RailPoint, RealArea, Re
 export const TILE_FORMAT = 3
 /** 后面多一段国铁。没有国铁的格子仍写成上面那种 */
 export const TILE_FORMAT_RAIL = 4
+/** 楼里有坐标粗一倍的：先几栋照旧的，再几栋粗的，轮着来，每一截前面写有几栋。后一种带国铁。没有粗楼的格子仍写成上面两种 */
+export const TILE_FORMAT_COARSE = 5, TILE_FORMAT_COARSE_RAIL = 6
+/** 粗的那种，一步等于几个 0.25 m */
+export const COARSE = 2
 export const TILE_M = 1000
 export const STEP_M = 0.25
 /** 覆盖标记一格的边长；一格街道有 8 × 8 个 */
@@ -15,6 +19,13 @@ export const USES: readonly BuildingUse[] = ['house', 'lane', 'slab', 'tower', '
 export const CLASSES: readonly RoadClass[] = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'residential', 'service', 'pedestrian', 'footway', 'cycleway']
 export const SPOTS: readonly SpotKind[] = ['crossing', 'signal', 'busStop', 'tree', 'subwayEntrance', 'pole', 'gate']
 export const AREAS: readonly AreaKind[] = ['park', 'grass', 'wood', 'garden', 'farmland', 'water', 'pitch', 'parking', 'plaza', 'construction', 'railway', 'residential', 'industrial', 'commercial', 'school']
+/** 后来加的种类。接在两倍 AREAS 的后面编号，旧文件里的号不变 */
+const LATER_AREAS: readonly AreaKind[] = ['wetland']
+/** 种类和是不是推的合成一个数 */
+export function areaCode(kind: AreaKind, isSeen: boolean): number {
+  const at = AREAS.indexOf(kind)
+  return at >= 0 ? at + (isSeen ? AREAS.length : 0) : (AREAS.length + LATER_AREAS.indexOf(kind)) * 2 + (isSeen ? 1 : 0)
+}
 export const USAGES: readonly RealTrack['usage'][] = ['unknown', 'main', 'branch', 'industrial']
 export const ROLES: readonly RealTrack['role'][] = ['unknown', 'through', 'siding', 'yard', 'spur', 'crossover']
 export const POWERS: readonly RealTrack['power'][] = ['unknown', 'overhead', 'none']
@@ -58,13 +69,14 @@ export function* decodeTile(bytes: Uint8Array, i: number, j: number): Generator<
     return own
   }
   const format = uint()
-  if (format !== TILE_FORMAT && format !== TILE_FORMAT_RAIL) throw new Error('街道数据的格式版本不对')
+  const hasCoarse = format === TILE_FORMAT_COARSE || format === TILE_FORMAT_COARSE_RAIL, hasRail = format === TILE_FORMAT_RAIL || format === TILE_FORMAT_COARSE_RAIL
+  if (format !== TILE_FORMAT && !hasRail && !hasCoarse) throw new Error('街道数据的格式版本不对')
   const metaBytes = uint()
   metaEnd = placeAt = at + metaBytes
   if (metaEnd > bytes.length) throw new Error('街道数据在半截断了')
   const west = i * STEPS, north = j * STEPS
-  let x = 0, z = 0
-  const flat = (): Flat => ({ x: (west + x) * STEP_M, z: (north + z) * STEP_M })
+  let x = 0, z = 0, unit = 1
+  const flat = (): Flat => ({ x: (west + x * unit) * STEP_M, z: (north + z * unit) * STEP_M })
   const step = (): Flat => { x += int(); z += int(); return flat() }
   const restart = (): void => { x = 0; z = 0 }
   /** 一条线：每条的头一点接着上一条的头一点差分。四个角的楼多半是平行四边形，第三条边只存它和第一条边差多少 */
@@ -91,14 +103,15 @@ export function* decodeTile(bytes: Uint8Array, i: number, j: number): Generator<
   yield
 
   const buildings: RealBuilding[] = [], buildingCount = uint()
-  for (let n = 0; n < buildingCount; n++) {
-    const head = uint(), heightM = uint() * STEP_M, name = named(uint()), ring = path(uint(), true)
+  for (let otherX = 0, otherZ = 0; buildings.length < buildingCount; unit = unit === 1 ? COARSE : 1, [x, z, otherX, otherZ] = [otherX, otherZ, x, z]) for (let left = hasCoarse ? uint() : buildingCount; left > 0; left--) {
+    const n = buildings.length, head = uint(), heightM = uint() * STEP_M, name = named(uint()), ring = path(uint(), true)
     buildings.push({ id: ownId(i, j, n), ring, heightM, heightLevel: head & 1 ? 'public' : 'inferred', use: pick(USES, head >> 3), useLevel: head & 2 ? 'public' : 'inferred', ...(head & 4 ? { outlineLevel: 'inferred' as const } : {}), ...name })
     if (n % PAUSE_EVERY === 0) yield
   }
   yield
 
   restart()
+  unit = 1
   const table: number[] = [], junctions: RealJunction[] = [], junctionCount = uint()
   for (let n = 0; n < junctionCount; n++) {
     const head = uint(), own = step(), id = pointId(west + x, north + z)
@@ -129,7 +142,7 @@ export function* decodeTile(bytes: Uint8Array, i: number, j: number): Generator<
   restart()
   const areas: RealArea[] = [], areaCount = uint()
   for (let n = 0; n < areaCount; n++) {
-    const head = uint(), isSeen = head >= AREAS.length, kind = pick(AREAS, isSeen ? head - AREAS.length : head), name = named(uint())
+    const head = uint(), later = head - AREAS.length * 2, isSeen = later >= 0 ? later % 2 === 1 : head >= AREAS.length, kind = later >= 0 ? pick(LATER_AREAS, later >> 1) : pick(AREAS, isSeen ? head - AREAS.length : head), name = named(uint())
     areas.push({ id: ownId(i, j, n), kind, ring: path(uint()), ...(isSeen ? { outlineLevel: 'inferred' as const, outlineReason: kind === 'railway' ? 'tracks' as const : 'imagery' as const } : {}), ...name })
     if (n % PAUSE_EVERY === 0) yield
   }
@@ -152,7 +165,7 @@ export function* decodeTile(bytes: Uint8Array, i: number, j: number): Generator<
     for (let n = 0, count = uint(); n < count; n++) { const head = uint(), own = ref(uint()), line = path(uint()); platforms.push({ id: ownId(i, j, n), shape: head & 1 ? 'area' : 'line', points: line, layer: (head >> 1) - LAYER_ZERO, ...own }) }
     return { tracks, points, platforms }
   }
-  const own = format === TILE_FORMAT_RAIL ? { rail: rail() } : {}
+  const own = hasRail ? { rail: rail() } : {}
   if (at !== metaEnd || placeAt !== bytes.length) throw new Error('街道数据多出一截')
   return { key: tileKey(i, j), box: [i * TILE_M, j * TILE_M, (i + 1) * TILE_M, (j + 1) * TILE_M], buildings, roads, junctions, spots, areas, ...own }
 }

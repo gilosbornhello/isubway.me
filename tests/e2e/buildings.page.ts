@@ -31,8 +31,10 @@ export async function open(width: number, height: number, isReal = true): Promis
   document.body.replaceChildren(scene.canvas)
   const { outdoors } = scene, draw = outdoors.render.bind(outdoors)
   outdoors.render = (renderer, ...rest) => { screen = renderer; draw(renderer, ...rest) } // 记下画布，自己摆镜头时用
-  const { city } = outdoors, update = city.update.bind(city)
+  // 正常画走 prepare，自己摆镜头时走 update
+  const { city } = outdoors, update = city.update.bind(city), prepare = city.prepare.bind(city)
   city.update = (view) => { focus = view.focus; update(view) }
+  city.prepare = (view) => { focus = view.focus; return prepare(view) }
   let longestMs = 0
   for (let isDone = false; !isDone;) { const fromMs = performance.now(); isDone = scene.build(0); longestMs = Math.max(longestMs, performance.now() - fromMs) }
   return longestMs

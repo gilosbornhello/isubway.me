@@ -1,7 +1,7 @@
 import { DoubleSide, type IUniform, type ShaderMaterial, type Texture } from 'three'
 import { HALL_M, SHOP_M } from './building-parts.ts'
 import { DARKEN, GROUND, SHADED, SHADED_IN } from './city-ground.ts'
-import { make, type CityUniforms } from './city-material.ts'
+import { make, MAKE_WAY, SLOT_POINTS, slotGapIn, type CityUniforms } from './city-material.ts'
 import { BUILT, HERE } from './city-style.ts'
 import { pale, snowOn } from './snow.ts'
 
@@ -13,28 +13,28 @@ import { pale, snowOn } from './snow.ts'
 export const FORM = { texels: 8, perRow: 64, rows: 256 } as const
 /** 镜头低于 lowM 时，一直在的楼隔 fromM + 楼高 × perM 就收掉，升到 highM 全部长回来。推定，按天边只剩几个像素定 */
 export const GONE = { fromM: 4000, perM: 45, lowM: 32, highM: 90 } as const
+/** 让给真楼的示意楼，隔真楼画到的距离的几倍才慢慢长回来。推定：近了会在真街区后面冒出一圈高楼，全不画天边又是空的 */
+export const BACK = { from: 2.2, to: 2.8 } as const
 export type PatchMode = 'roof' | 'shadow' | 'contact'
 export interface BuildingUniforms { readonly forms: { value: Texture }; readonly signs: { value: Texture | null }; /** 近处部件看得见的距离打几折 */ readonly partScale: { value: number }; /** 真楼画到多远，再远换回示意的 */ readonly realM: { value: number } }
 
 /** 楼的共用部分：取样子、下沉、让开视线 */
-const FORMS = `
-  uniform highp sampler2D forms; uniform float realM;
+const FORMS = `${MAKE_WAY}
+  uniform highp sampler2D forms; uniform float realM; uniform float slotDug[${SLOT_POINTS}];
+  ${slotGapIn('dugGap', 'a.z * slotDug[i - 1] > 0.0 || b.z * slotDug[i] > 0.0')}
   vec4 form(float id, int k) { int n = int(id + 0.5); return texelFetch(forms, ivec2((n % ${FORM.perRow}) * ${FORM.texels} + k, n / ${FORM.perRow}), 0); }
   ${/* x 是长起来多少，y 是压到多高，z 是跟着下面垫着的那一栋降了多少。mode：1 一直在，2 这里另有真楼、近了让开，4 自己就是真楼、远了收起 */ ''}
   vec3 standing(float id) {
     vec4 where = form(id, 0); float mode = form(id, 4).w, baseM = form(id, 7).w;
     float awayM = distance(where.xy, focusAt.xz), grown = mod(mode, 2.0) > 0.5 ? 1.0 : 1.0 - smoothstep(reachM * 0.88, reachM, awayM), radiusM = where.z * 0.9;
-    if (mod(floor(mode * 0.5), 2.0) > 0.5) grown *= smoothstep(realM * 0.8, realM * 0.92, awayM);
+    if (mod(floor(mode * 0.5), 2.0) > 0.5) grown *= smoothstep(realM * ${BACK.from.toFixed(1)}, realM * ${BACK.to.toFixed(1)}, awayM);
     ${/* 镜头低的时候，几公里外的楼只剩天边一线，矮的先慢慢收掉，高的留得远。升高了又长回来 */ ''}
     if (mod(mode, 2.0) > 0.5) { float goneM = ${GONE.fromM.toFixed(1)} + where.w * ${GONE.perM.toFixed(1)}; grown *= 1.0 - smoothstep(goneM * 0.75, goneM, awayM) * (1.0 - smoothstep(${GONE.lowM.toFixed(1)}, ${GONE.highM.toFixed(1)}, eyeAt.y)); }
     if (mode > 3.5) grown *= 1.0 - smoothstep(realM * 0.86, realM, awayM);
-    ${/* 地铁从楼下穿过时，剖口上方的楼跟着沉下去 */ ''}
-    grown *= smoothstep(0.0, 9.0, slotGap(where.xy, radiusM + 10.0) - radiusM);
-    ${/* 挡在镜头和目标之间的楼压低，让出视线；镜头也不会钻进楼里 */ ''}
-    vec2 sight = focusAt.xz - eyeAt.xz;
-    float t = clamp(dot(where.xy - eyeAt.xz, sight) / max(dot(sight, sight), 1.0), 0.0, 1.0), sideM = distance(where.xy, eyeAt.xz + sight * t) - where.z;
-    float clearM = max(2.0, mix(eyeAt.y, focusAt.y, t) - 6.0), blocks = 1.0 - smoothstep(12.0, 60.0, sideM), topM = where.w * grown;
-    return vec3(grown, topM - max(0.0, topM - clearM) * blocks, max(0.0, baseM * grown - clearM) * blocks);
+    ${/* 地铁从楼下穿过时，剖口上方的楼跟着沉下去。路堑本来就敞着，边上的真楼已经让开了，不沉 */ ''}
+    grown *= smoothstep(0.0, 9.0, (mode > 3.5 ? dugGap(where.xy, radiusM + 10.0) : slotGap(where.xy, radiusM + 10.0)) - radiusM);
+    float topM = where.w * grown;
+    return vec3(grown, makeWay(where.xy, where.z, topM), baseM > 0.0 ? baseM * grown - makeWay(where.xy, where.z, baseM * grown) : 0.0);
   }`
 const FLATS = `
   flat varying vec4 vWall; flat varying vec4 vForm; flat varying vec4 vSkin; flat varying vec4 vTrim; flat varying vec4 vRoof; flat varying vec4 vHole; flat varying vec4 vRail; flat varying vec4 vMore; flat varying vec3 vOut;`
@@ -42,7 +42,6 @@ const PASS = 'vForm = form(id, 1); vSkin = form(id, 2); vTrim = form(id, 3); vRo
 
 /** 片段里共用的画法 */
 const DRAW = `
-  ${GROUND}
   float dice(float a, float b, float c) {
     uint h = uint(int(a)) * 0x27d4eb2du ^ uint(int(b)) * 0x165667b1u ^ (uint(int(c)) + 1u) * 0x9e3779b1u;
     h = (h ^ (h >> 15)) * 0x85ebca6bu; h = (h ^ (h >> 13)) * 0xc2b2ae35u;
@@ -92,7 +91,7 @@ const INSIDE = `
 
 const wallFragment = () => `
   uniform sampler2D signs; ${FLATS} varying vec2 vPlace;
-  ${DRAW} ${INSIDE}
+  ${GROUND} ${DRAW} ${INSIDE}
   void main() {
     float lengthM = vWall.x, bays = vWall.y, role = vWall.z, wallNo = vWall.w, seed = vForm.x, storeyM = vForm.z, style = vForm.w, groundM = vSkin.w, baseM = vMore.w, topM = vRoof.w, wear = vMore.z;
     float shops = step(0.1, fract(role)), litShare = vMore.y, openM = groundM > 0.5 ? 2.95 : 2.62, signM = groundM > 0.5 ? 0.98 : clamp(storeyM * (1.0 + vHole.y) - 2.72, 0.5, 0.98), shopM = shops * (openM + signM);
@@ -269,7 +268,7 @@ const patchVertex = (mode: PatchMode) => `
 const PATCH_PASSED = 'flat varying vec4 vForm; flat varying vec4 vRoof; flat varying vec4 vSkin; flat varying vec4 vKind; varying vec3 vNormal; varying vec2 vPlace; varying float vEdge;'
 
 export const roofMaterial = (uniforms: CityUniforms, own: BuildingUniforms): ShaderMaterial => make(uniforms, patchVertex('roof'), `
-  ${PATCH_PASSED} ${DRAW}
+  ${PATCH_PASSED} ${GROUND} ${DRAW}
   void main() {
     float kind = vKind.y, seed = vForm.x, foot = footM(); vec3 n = normalize(vNormal), c = vRoof.rgb, view = normalize(vAt - eyeAt); if (dot(n, view) > 0.0 && kind > 1.5) n = -n;
     vec2 wide = max(fwidth(vPlace), vec2(1e-4)), at = vPlace; float grime = noise(vAt.xz / 5.0 + seed) * 0.6 + noise(vAt.xz / 1.3) * 0.4;
@@ -286,7 +285,8 @@ export const roofMaterial = (uniforms: CityUniforms, own: BuildingUniforms): Sha
       float row = share(at.y / 0.34, 0.24, wide.y / 0.34), wave = at.x / 0.27;
       c *= 1.0 - 0.3 * row; c *= 0.9 + 0.2 * mix(0.5, 0.5 + 0.5 * sin(wave * 6.2832), clear(0.6, wide.x));
       c *= 0.88 + 0.24 * mix(0.5, hash(floor(vec2(wave, at.y / 0.34)) + seed), clear(0.5, foot)) * 0.6 + 0.12 * grime;
-      c = mix(c, vec3(0.42, 0.45, 0.38), smoothstep(0.66, 0.82, grime) * 0.4 * clear(2.0, foot));
+      ${/* 青苔。上釉的黄琉璃瓦不长苔，长了就像两层面叠在一起 */ ''}
+      c = mix(c, vec3(0.42, 0.45, 0.38), smoothstep(0.66, 0.82, grime) * 0.4 * clear(2.0, foot) * (1.0 - smoothstep(0.15, 0.25, vRoof.g - vRoof.b)));
     } else if (kind < 2.5) { c = vSkin.rgb * (0.94 + 0.08 * grime); c *= 1.0 - 0.1 * (1.0 - share(vAt.y / 0.075, 0.82, fwidth(vAt.y) / 0.075)); }
     else if (kind < 3.5) {
       c *= 1.0 - 0.16 * share(at.x / 0.45, 0.22, wide.x / 0.45) - 0.05 * share(at.y / 6.0, 0.02, wide.y / 6.0); c *= 0.95 + 0.1 * grime;
@@ -336,7 +336,7 @@ export const partMaterial = (uniforms: CityUniforms, own: BuildingUniforms): Sha
     put(place);
   }`, `
   uniform sampler2D signs; varying vec3 vNormal; varying vec3 vSpot; flat varying vec4 vCode; flat varying vec4 vDye; flat varying vec3 vSize; flat varying float vFace;
-  ${DRAW}
+  ${GROUND} ${DRAW}
   void main() {
     float kind = vCode.x, pick = vCode.y; vec3 n = normalize(vNormal), view = normalize(vAt - eyeAt), c = vDye.rgb, glow = vec3(0.0);
     bool isFront = vFace < 0.5, isSide = vFace > 0.5 && vFace < 1.5, isTop = vFace > 1.5 && vFace < 2.5;

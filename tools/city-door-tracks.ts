@@ -2,6 +2,7 @@
 // 开门侧和对向轨道对不对得上。每座城开放之前跑一遍，可疑的先另找来源。只打印，不写盘、不联网；还有没查过的，退出码是 1。
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import type { CityPack } from '../src/line/city-pack.ts'
 import type { DoorSide } from '../src/line/metro-doors.ts'
 import { createShanghaiRoutes, type RouteGeometry } from '../src/line/shanghai-route.ts'
 import type { ShanghaiNetwork } from '../src/line/shanghai-schema.ts'
@@ -45,12 +46,14 @@ const isLooked = ({ also, claims, single }: Rule): boolean => also !== undefined
 const SAYS: Readonly<Record<Exclude<Verdict, 'fits'>, string>> = {
   'no-room': '开门侧就是对向轨道，中间放不下站台。画面上这一段不画对向轨道，不改数据', 'back-to-island': '两股中间有岛的宽度，资料却写开外侧。先另找来源', 'odd-hand': '对向轨道在不该在的一边。先看是不是靠另一边走',
 }
-const SIDES = { left: '左门', right: '右门', both: '两侧', null: '未知' } as const, LEFT_HAND = new Set(['tokyo'])
+const SIDES = { left: '左门', right: '右门', both: '两侧', null: '未知' } as const
 
 function survey(city: string): number {
   const read = (name: string): unknown => JSON.parse(readFileSync(cityUrl(city, `${name}.json`), 'utf8'))
   const network = read('network') as ShanghaiNetwork, routes = createShanghaiRoutes(network), names = new Map(network.stations.map(({ id, name }) => [id, name.zh])) // 格式由 data:check 核对
   const rules = Object.values((read('metro-doors') as { lines: Record<string, Rule[]> }).lines).flat(), found = new Map<Verdict, Map<string, string>>()
+  // 首尔有的线靠左、有的靠右，同一趟车半路还会换，所以逐线看资料包，不按城
+  const { lines } = read('pack') as CityPack, isLeft = (station: string): boolean => lines[station.split('/')[0] ?? '']?.runningSide.value === 'left'
   let seen = 0, waiting = 0
   for (const { id } of network.routes) {
     const route = routes.route(id)
@@ -61,7 +64,7 @@ function survey(city: string): number {
       if (!gap) continue
       seen++
       for (const rule of own) {
-        const verdict = verdictOf(rule.side, gap, LEFT_HAND.has(city)), all = found.get(verdict) ?? new Map<string, string>(), key = `${station} ${rule.side} ${Math.round(gap.offM)}`
+        const verdict = verdictOf(rule.side, gap, isLeft(station)), all = found.get(verdict) ?? new Map<string, string>(), key = `${station} ${rule.side} ${Math.round(gap.offM)}`
         if (verdict === 'fits' || all.has(key)) continue
         const isOpen = verdict !== 'no-room' && !isLooked(rule)
         if (isOpen) waiting++

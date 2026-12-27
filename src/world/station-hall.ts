@@ -1,7 +1,10 @@
+import type { GateRowId } from '../line/gate-gaps.ts'
+import type { PlatformGate } from '../line/metro-gates.ts'
 import type { StationLevel, StationStyle } from '../line/station-styles.ts'
 import type { RouteGeometry } from '../line/shanghai-route.ts'
 import { boardMarksOf, isIslandLook, isTrough, PLATFORM_TOP, platformSides, reachOf, type ExteriorPath, type StopLook } from './exterior-path.ts'
 import type { Range } from './frame.ts'
+import { railAtOf } from './rail-gauge.ts'
 import { mateEdgeM, type Mate } from './rail-mate.ts'
 
 // 一座站的布局：站台多宽，楼梯、直梯、柱子、长椅摆在哪。只算位置，不画；几何、乘客都照它来。
@@ -58,8 +61,14 @@ export interface Hall extends Range {
   readonly isUnder: boolean
   /** 正在下坡进洞的站：挡墙夹着，只有窄站台，层次照原来的画 */
   readonly isNarrow: boolean
+  /** 站台门，没有就不画 */
+  readonly gate: PlatformGate | null
+  /** 先不画的几排站台门，见 gate-gaps.ts */
+  readonly bare: readonly GateRowId[]
   /** 胶轮车的走行带 */
   readonly isGuideway: boolean
+  /** 钢轨中心离轨道中线多远，跟轨距走 */
+  readonly railAtM: number
   readonly topM: number
   readonly sides: readonly HallSide[]
   /** 对向轨道，或者站里挨着站台的另一股，照资料的中线画，站台边、对面的站台跟着它弯。没有就是示意的直轨 */
@@ -171,7 +180,7 @@ function layOut(path: ExteriorPath, index: number, stopM: number): Hall {
   // 对向轨道画不进站的，也不另外示意一条假的。岛的另一边是别的线、别的股道的，照旧示意；那边已经有一股照资料画了的，就不再示意
   const isMade = isIsland && mated?.kind !== 'blocked' && !(path.besides && path.besides.gapM(middleM, 0, at) < farM + nearM + 5)
   return {
-    fromM, toM, middleM, stopM, design, look, isUnder, isNarrow, isGuideway: path.berth?.isGuideway ?? false, topM: PLATFORM_TOP.topM + (deep.length > 0 ? PLATFORM_TOP.deepM : 0), sides, footAt,
+    fromM, toM, middleM, stopM, design, look, isUnder, isNarrow, gate: look.gate ?? null, bare: look.bareGates ?? [], isGuideway: path.berth?.isGuideway ?? false, railAtM: railAtOf(path), topM: PLATFORM_TOP.topM + (deep.length > 0 ? PLATFORM_TOP.deepM : 0), sides, footAt,
     mate: isAcross || isBetween ? (isIdle ? idle.beside : path.mate ?? null) : null, trackM: isBetween ? mated.offM : isMade ? at * (farM + nearM) : isAcross ? mated.offM : isSide && isAcrossFree ? -at * sideM : null, across: isSide && isAcrossFree ? { side: at === 1 ? -1 : 1, nearM: sideM + nearM, farM: sideM + nearM + 4.8, roof: roofOn(at === 1 ? -1 : 1) } : null,
     idleM: isUnder ? [] : path.besides?.list.flatMap((own) => own.offsetAt(middleM) ?? []) ?? [],
     bypassM: !isUnder && !idle && style.sights.includes('bypass') && isIsland && at === -1 ? 6.3 : null,

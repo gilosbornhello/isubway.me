@@ -12,10 +12,10 @@ const DATA = new URL('../data/', import.meta.url)
 
 /** 每份资料给玩家看的名字，先列的先写。没列到的用文件名 */
 const PACK_NAMES: Readonly<Record<string, string>> = {
-  'lines/cn-shanghai-1/line.json': '三站线路', 'vehicles/sh-01a06.json': '三站列车', 'stations/cn-shanghai-1.json': '三站车站卡',
+  'lines/cn-shanghai-1/line.json': '三站线路', 'vehicles/sh-01a06.json': '三站列车', 'stations/cn-shanghai-1.json': '三站车站卡', 'dwell/dwell.json': '停站秒数',
   'shanghai/network.json': '全网线路', 'shanghai/corrections.json': '停靠站更正', 'shanghai/city.json': '城市', 'shanghai/corridor.json': '三站沿线',
-  'shanghai/metro-doors.json': '开门侧', 'shanghai/metro-forms.json': '站台形式', 'shanghai/metro-power.json': '供电方式', 'shanghai/metro-fleets.json': '全网车辆', 'shanghai/metro-drive.json': '全网开法', 'shanghai/metro-limits.json': '全网限速', 'shanghai/metro-cabs.json': '各线驾驶室和开法', 'shanghai/metro-stations.json': '车站造型',
-  'shanghai/track-rise.json': '轨道高低', 'shanghai/metro-sound.json': '声音', 'shanghai/metro-weather.json': '雨天黏着', 'shanghai/metro-traffic.json': '行车间隔', 'shanghai/metro-rides.json': '首页短程', 'shanghai/street-scenes.json': '沿线街景', 'shanghai/minpu-bridge.json': '闵浦二桥', 'shanghai/streets/source.json': '沿线街道',
+  'shanghai/metro-doors.json': '开门侧', 'shanghai/metro-forms.json': '站台形式', 'shanghai/metro-gates.json': '站台门', 'shanghai/metro-power.json': '供电方式', 'shanghai/metro-fleets.json': '全网车辆', 'shanghai/metro-drive.json': '全网开法', 'shanghai/metro-limits.json': '全网限速', 'shanghai/metro-cabs.json': '各线驾驶室和开法', 'shanghai/metro-stations.json': '车站造型',
+  'shanghai/track-rise.json': '轨道高低', 'shanghai/metro-sound.json': '声音', 'shanghai/metro-weather.json': '雨天黏着', 'shanghai/metro-traffic.json': '行车间隔', 'shanghai/metro-rides.json': '首页短程', 'shanghai/metro-transfers.json': '站名不同的换乘', 'shanghai/street-scenes.json': '沿线街景', 'shanghai/minpu-bridge.json': '闵浦二桥', 'shanghai/streets/source.json': '沿线街道',
   'shanghai/research/lines-01-09.json': '1–9 号线逐站资料', 'shanghai/research/lines-10-18-pujiang.json': '10–18 号线和浦江线逐站资料',
 }
 /** 原始快照的来源已写在线网包里；种子和生成物同源，逐站资料的精简版也是 */
@@ -57,7 +57,7 @@ export function sourceListOf(packs: readonly { readonly file: string; readonly d
   }
   // 街道目录里列了几家，这里就有几家；几座城用到同一家只列一次
   const credits = new Map((city === 'shanghai' ? streetIndexes() : [streetIndexOf(city)].filter((index) => index !== null)).flatMap((index) => index.credits).map((credit) => [`${credit.url} ${credit.name}`, credit]))
-  const cutoff = packs.flatMap(({ data }) => (isRecord(data) ? [textOf(data.cutoff)] : [])).find((said) => said !== undefined)
+  const until = packs.flatMap(({ data }) => (isRecord(data) ? [textOf(data.cutoff)] : [])).find((said) => said !== undefined), cutoff = [until, dwellFile().gaps[city]].flatMap((said) => said ?? []).join('。') || undefined
   const manifest = JSON.parse(readFileSync(new URL(`${city}/manifest.json`, DATA), 'utf8')) as { readonly attribution?: string; readonly license?: string; readonly licenseUrl?: string; readonly dataUrl?: string; readonly credits?: SourceList['more'] }
   return {
     schema: 'itrain.sources/1', attribution: manifest.attribution ?? '', license: manifest.license ?? '', licenseUrl: manifest.licenseUrl ?? '', copyrightUrl: manifest.dataUrl ?? '', ...(cutoff !== undefined && { cutoff }), ...(manifest.credits && { more: manifest.credits }), credits: [...credits.values()],
@@ -65,17 +65,22 @@ export function sourceListOf(packs: readonly { readonly file: string; readonly d
   }
 }
 
+interface DwellSources { readonly sources: Readonly<Record<string, unknown>>; readonly default: { readonly source: string }; readonly cities: Readonly<Record<string, { readonly source: string }>>; readonly gaps: Readonly<Record<string, string>> }
+const DWELL = 'dwell/dwell.json', dwellFile = (): DwellSources => JSON.parse(readFileSync(new URL(DWELL, DATA), 'utf8')) as DwellSources
+/** 停站秒数各城放在一份里，每座城只列自己用到的那条来源 */
+function dwellPackOf(city: string): { file: string; data: unknown } { const { sources, cities, default: usual } = dwellFile(), { source } = cities[city] ?? usual; return { file: DWELL, data: { sources: { [source]: sources[source] } } } }
+
 /** 读入 data/ 下全部资料包，登记过名字的在前，其余按文件名 */
 export function readPacks(): { file: string; data: unknown }[] {
   const order = Object.keys(PACK_NAMES), rank = (file: string) => { const at = order.indexOf(file); return at < 0 ? order.length : at }
   return readdirSync(DATA, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.json') && !SKIPPED.test(file))
-    .sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : 1)).map((file) => ({ file, data: JSON.parse(readFileSync(new URL(file, DATA), 'utf8')) as unknown }))
+    .sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : 1)).map((file) => ({ file, data: JSON.parse(readFileSync(new URL(file, DATA), 'utf8')) as unknown })).concat(dwellPackOf('shanghai'))
 }
 /** 一座城自己的资料：人写的、工具写的都算，原始快照、街道格子和总表自己不算 */
 export function readCityPacks(city: string): { file: string; data: unknown }[] {
   const files = readdirSync(new URL(`${city}/`, DATA)).filter((file) => file.endsWith('.json') && !/^(manifest|sources)\.json$/.test(file)), streets = existsSync(new URL(`${city}/streets/source.json`, DATA)) ? ['streets/source.json'] : []
   // 城市资料里登记得最全，放最后：别的几份用到了哪条，先写哪份
-  return [...files.filter((file) => file !== 'pack.json').sort(), ...streets, 'pack.json'].map((file) => ({ file: `${city}/${file}`, data: JSON.parse(readFileSync(new URL(`${city}/${file}`, DATA), 'utf8')) as unknown }))
+  return [...[...files.filter((file) => file !== 'pack.json').sort(), ...streets, 'pack.json'].map((file) => ({ file: `${city}/${file}`, data: JSON.parse(readFileSync(new URL(`${city}/${file}`, DATA), 'utf8')) as unknown })), dwellPackOf(city)]
 }
 const streetIndexOf = (city: string): StreetIndex | null => { const file = new URL(`${city}/streets/index.json`, DATA); return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) as StreetIndex : null }
 /** 接进程序的各城，上海除外 */

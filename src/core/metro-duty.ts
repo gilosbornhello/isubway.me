@@ -1,3 +1,4 @@
+import type { AutoLevel } from './metro-auto.ts'
 import { idealRun, plannedRunS, type IdealRun, type MetroTrip } from './metro-score.ts'
 import type { MetroEvent, MetroRules, MetroSnapshot } from './metro.ts'
 import { isOnTime } from './on-time.ts'
@@ -8,7 +9,7 @@ export { isOnTime, ON_TIME_S } from './on-time.ts'
 // 按时刻表开一趟：由推算时分排出每站几点到、几点开，再记下实际几点到、几点开。
 // 时刻是推定的，不是任何一条线真实的时刻表。只看仿真，不改仿真；钟由发车时刻加步数算出，不问现在几点。
 
-/** 停一站计划多久。开门、上下客、关门最少 11.5 秒，其余是余量，晚了可以从这里赶。推定 */
+/** 没有另给时，停一站计划多久。开门、上下客、关门最少 11.5 秒，其余是余量，晚了可以从这里赶。推定 */
 export const DWELL_S = 25
 /** 坐进驾驶室到第一站发车。游戏约定 */
 export const LEAD_S = 30
@@ -24,8 +25,8 @@ export interface DutyPlan {
 }
 
 export type DutyTrip = Pick<MetroTrip, 'stopsM' | 'limits' | 'lengthM'>
-/** departS 是第一站几点开 */
-export function planDuty(trip: DutyTrip, rules: MetroRules, startS: number, departS = startS + LEAD_S): DutyPlan {
+/** departS 是第一站几点开；dwellS 是每站停多久，不给就都是 DWELL_S */
+export function planDuty(trip: DutyTrip, rules: MetroRules, startS: number, departS = startS + LEAD_S, dwellS?: readonly number[]): DutyPlan {
   const { stopsM } = trip, last = stopsM.length - 1
   const runs = stopsM.slice(1).map((toM, i) => {
     const ideal = idealRun(stopsM[i] ?? 0, toM, trip, rules)
@@ -35,11 +36,16 @@ export function planDuty(trip: DutyTrip, rules: MetroRules, startS: number, depa
   const stops = stopsM.map((_, i): DutyTimes => {
     if (i === 0) return { arriveS: null, departS }
     const arriveS = clockS + (runs[i - 1]?.runS ?? 0)
-    clockS = arriveS + DWELL_S
+    clockS = arriveS + (dwellS?.[i] ?? DWELL_S)
     return { arriveS, departS: i === last ? null : clockS }
   })
   return { startS, stops, runs }
 }
+
+/** 从开始关门到能起步，还要这么久，提前这些才正点走。值守的线要按的几下都算在玩家手上，不多留，免得照提示按反而早发 */
+const CLOSE_AHEAD_S: Readonly<Record<AutoLevel, number>> = { GoA2: 3, GoA3: 5, GoA4: 5 }
+/** 系统开车时，每一站到第几步才该关门。终点是 0 */
+export const closeAtTicks = ({ startS, stops }: Pick<DutyPlan, 'startS' | 'stops'>, level: AutoLevel): number[] => stops.map(({ departS }) => (departS === null ? 0 : Math.round((departS - startS - CLOSE_AHEAD_S[level]) / STEP_S)))
 
 /** 照计划，离开第 leg 站后走到 x 该用多久，秒 */
 export function plannedElapsedS({ runs }: Pick<DutyPlan, 'runs'>, leg: number, x: number): number {

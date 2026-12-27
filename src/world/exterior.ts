@@ -11,6 +11,8 @@ import { createExteriorTrain, type ExteriorShape, type PlacedCar } from './exter
 import { createExteriorWay, WAY_KIND } from './exterior-way.ts'
 import type { Range, Section } from './frame.ts'
 import { LAMP } from './materials.ts'
+import { createGates } from './station-gates.ts'
+import { layoutTrain } from './station.ts'
 import type { MetroVisit } from './metro-crowd.ts'
 import { railGlsl } from './rail-shade.ts'
 import { createRideLight, RIDE_GLSL, type RideLight } from './ride-light.ts'
@@ -214,9 +216,10 @@ export interface ExteriorOptions {
 export function createExterior({ path, vehicle, uniforms, boards: texts, light = createRideLight() }: ExteriorOptions): Exterior {
   const group = new Group(), paint = createMaterial(uniforms, light, true), ground = createMaterial(uniforms, light, false), hallPaint = createMaterial(uniforms, light, false, true), halos = createLampHalos(uniforms, vehicle)
   const otherPaint = createMaterial(uniforms, light, true, false, true), others = createOtherTrains(path, otherPaint, uniforms)
-  const train = createExteriorTrain(path.frame, vehicle, paint, path.looks !== undefined && !path.isShut, path), way = createExteriorWay(path, ground), halls = createExteriorHalls(path, hallPaint, WAY_KIND), boards = texts && path.stopsM.length > 0 ? createStopBoards(path, texts) : null
+  const train = createExteriorTrain(path.frame, vehicle, paint, path.looks !== undefined && !path.isShut, path), way = createExteriorWay(path, ground), halls = createExteriorHalls(path, hallPaint, layoutTrain(vehicle).doors, WAY_KIND), boards = texts && path.stopsM.length > 0 ? createStopBoards(path, texts) : null
   const crowd = halls.meshes.length > 0 ? createExteriorCrowd(path, vehicle, uniforms) : null
-  group.add(...train.objects, way.mesh, ...halls.meshes, halos.mesh, others.group, ...(crowd?.objects ?? []), ...(boards ? [boards.mesh] : []))
+  const gates = path.looks?.some(({ gate }) => gate) ? createGates(path, vehicle, paint) : null
+  group.add(...train.objects, way.mesh, ...halls.meshes, ...halls.gateMeshes, ...(gates?.objects ?? []), halos.mesh, others.group, ...(crowd?.objects ?? []), ...(boards ? [boards.mesh] : []))
   const rangeOf = (frontM: number, isCab = false): Range => {
     const at = Math.round(frontM / SHIFT_M) * SHIFT_M, { behindM, aheadM } = isCab ? CAB_WINDOW : WINDOW
     return { fromM: Math.max(path.frame.fromM, at - behindM), toM: Math.min(path.frame.toM, at + aheadM) }
@@ -243,6 +246,7 @@ export function createExterior({ path, vehicle, uniforms, boards: texts, light =
       const isDark = uniforms.night.value > 0.5 || light.eyeSky < 0.6 || path.groundY - path.frame.at(frontM).y > 5
       others.update({ trains, frontM, origin, toM: range.toM, glare: light.isSteady ? GLARE.steady : GLARE.usual, isDark })
       halos.place(grown > 0.5 && !isCab ? train.cars() : [])
+      gates?.update({ halls: halls.shown(), frontM, doorProgress, doorSide, origin, lidM, others: others.shown().map(({ train }) => train) })
       crowd?.place({ halls: halls.shown(), visits, timeS, origin, lidM, inside: lit, awayM, cars: grown > 0 ? train.cars() : [] })
     },
     dispose() {
@@ -250,6 +254,7 @@ export function createExterior({ path, vehicle, uniforms, boards: texts, light =
       train.dispose()
       way.dispose()
       crowd?.dispose()
+      gates?.dispose()
       boards?.dispose()
       halos.dispose()
       others.dispose()

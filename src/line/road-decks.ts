@@ -5,7 +5,7 @@ export interface RoadDeckPoint { readonly x: number; readonly y: number; readonl
 export interface RoadDeckPack { readonly schema: string; /** 每五个数一点，都是和上一点的差：x、z、y、半宽（0.1 m）、车道数 */ readonly lines: readonly (readonly number[])[] }
 const SCHEMA = 'itrain.road-decks/1'
 
-export const unpackDecks = ({ lines }: RoadDeckPack): RoadDeckPoint[][] => lines.map((row) => {
+export const unpackDecks = ({ lines }: Pick<RoadDeckPack, 'lines'>): RoadDeckPoint[][] => lines.map((row) => {
   const now = [0, 0, 0, 0, 0]
   return Array.from({ length: row.length / 5 }, (_, i) => { for (let k = 0; k < 5; k++) now[k] = (now[k] ?? 0) + (row[i * 5 + k] ?? 0); const [x = 0, z = 0, y = 0, half = 0, lanes = 1] = now; return { x: x / 10, y: y / 10, z: z / 10, halfM: half / 10, lanes } })
 })

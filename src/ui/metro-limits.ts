@@ -26,7 +26,7 @@ export function createModePicker(onMode: (mode: Mode) => void): { readonly node:
 }
 
 export type SignTone = 'plain' | 'soon' | 'over'
-export interface SignMoment extends Pick<MetroLimitView, 'limitKmh' | 'next'> { readonly mode: Mode | keyof typeof words.autoModes; readonly isCited: boolean; readonly tone: SignTone; /** 0 是不许开，不是没有资料 */ readonly isZero?: boolean }
+export interface SignMoment extends Pick<MetroLimitView, 'limitKmh' | 'next'> { readonly mode: Mode | keyof typeof words.autoModes; readonly isCited: boolean; readonly isSecondary?: boolean; readonly tone: SignTone; /** 0 是不许开，不是没有资料 */ readonly isZero?: boolean }
 export function createLimitSign(): { readonly node: HTMLElement; update(moment: SignMoment | null): void } {
   const kmh = el('strong', 'metro-limit-kmh'), level = el('span', 'metro-limit-level'), next = el('p', 'metro-limit-next'), mode = el('p', 'metro-limit-mode')
   const node = el('section', 'metro-limit', el('p', 'metro-limit-now', el('span', '', words.label), kmh, level), next, mode)
@@ -36,7 +36,7 @@ export function createLimitSign(): { readonly node: HTMLElement; update(moment: 
     update(moment) {
       if (node.hidden !== (moment === null)) node.hidden = moment === null
       if (!moment) return
-      const { limitKmh, next: change, isCited, tone, isZero = false } = moment, shown = limitKmh > 0 || isZero ? String(limitKmh) : words.unknown, from = isCited ? words.cited : words.inferred
+      const { limitKmh, next: change, isCited, isSecondary = false, tone, isZero = false } = moment, shown = limitKmh > 0 || isZero ? String(limitKmh) : words.unknown, from = isSecondary ? words.secondary : isCited ? words.cited : words.inferred
       if (kmh.textContent !== shown || level.textContent !== from) {
         write(kmh, shown)
         write(level, from)

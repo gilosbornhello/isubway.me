@@ -16,7 +16,8 @@ const USELESS_MPH = 55
 
 /** 车次在地图上的写法。同一个 ref 有几条支线的不用分：不在我们中线 4 米以内的自然套不上 */
 const REFS: Readonly<Record<string, RegExp>> = { af: /^A$/, fx: /^<F>$/, '6x': /^<6>$/, '7x': /^<7>$/, gs: /^S$/, fs: /^S$/, h: /^S$/, si: /^SIR$/ }
-const refOf = (line: string): RegExp => REFS[line] ?? new RegExp(`^${line.toUpperCase()}$`)
+/** 这个车次在地图关系里的线号 */
+export const refOf = (line: string): RegExp => REFS[line] ?? new RegExp(`^${line.toUpperCase()}$`)
 
 interface Piece { readonly x: number; readonly z: number; readonly dx: number; readonly dz: number; readonly longM: number; readonly mph: number | null; readonly bare: boolean }
 

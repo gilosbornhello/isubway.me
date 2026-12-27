@@ -6,7 +6,7 @@ import type { Block } from './city-blocks.ts'
 import { chance } from './city-districts.ts'
 import { resample, type Flat, type Point } from './city-geometry.ts'
 import type { Street } from './city-street-plan.ts'
-import type { DeckLine } from './street-deck.ts'
+import { isStreetDeck, type DeckLine } from './street-deck.ts'
 import type { RoadDeckPoint } from '../line/road-decks.ts'
 
 // 真实道路上的车流和黄浦江上的泊船。路和江的走向照资料，车和船是示意。
@@ -46,7 +46,7 @@ function streetOf(points: readonly Point[], id: number, kind: StreetKind, more: 
 /** 高架路和匝道，一幅一条。编号照给的先后，宽的在先；全程只有一条车道的，车也只排一列 */
 export const deckStreets = (lines: readonly (readonly RoadDeckPoint[])[], firstId: number): DeckLine[] => lines.map((points, i) => ({ ...streetOf(points, firstId + i, EXPRESS, { speedKmh: EXPRESS_KMH, lanes: points.every(({ lanes }) => lanes > 1) ? 2 : 1 }), points }))
 /** 太短的一截桥面上不放车 */
-export const isDriven = ({ lengthM }: Street): boolean => lengthM >= LEAST_M
+export const isDriven = (deck: DeckLine): boolean => deck.lengthM >= LEAST_M && !isStreetDeck(deck)
 /** firstId 接在沿途街道的编号后面，种子不重 */
 export function roadTraffic(decks: readonly (readonly Point[])[], grounds: readonly (readonly Flat[])[], corridor: ShanghaiCorridor, firstId: number): Street[] {
   const lift = (line: readonly Flat[], y: number): Point[] => line.map(({ x, z }) => ({ x, y, z }))

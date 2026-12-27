@@ -50,7 +50,7 @@ export type SpotKind = 'crossing' | 'signal' | 'busStop' | 'tree' | 'subwayEntra
  */
 export interface RealSpot { readonly kind: SpotKind; readonly at: Flat; readonly headingRad: number; readonly name?: string }
 
-export type AreaKind = 'park' | 'grass' | 'wood' | 'garden' | 'farmland' | 'water' | 'pitch' | 'parking' | 'plaza' | 'construction' | 'railway' | 'residential' | 'industrial' | 'commercial' | 'school'
+export type AreaKind = 'park' | 'grass' | 'wood' | 'garden' | 'farmland' | 'water' | 'pitch' | 'parking' | 'plaza' | 'construction' | 'railway' | 'residential' | 'industrial' | 'commercial' | 'school' | 'wetland'
 /** 环的规矩同楼。大片会在格子边上切开，带洞的已切成不带洞的几块，所以边不一定是真的边界。同一格里按先后叠放，后面的在上面 */
 export interface RealArea {
   readonly id: number; readonly kind: AreaKind; readonly ring: readonly Flat[]; readonly name?: string
@@ -122,5 +122,9 @@ export interface StreetTiles {
   want(x: number, z: number, reachM: number): Promise<void>
   /** 这里的楼有没有画全，决定要不要补示意。不用等 want。答否的地方 near 里也可能有真的路和零星的楼，示意要让开 */
   covers(x: number, z: number): boolean
+  /** 水、湿地、树林和水中的小村：不等 want 读完就知道不该放示意楼，从远处看也不放。读不到这一格时仍然算 */
+  isBare(x: number, z: number): boolean
+  /** 等待页后面没有画面要让，解码不必一帧只用几毫秒。揭开时要关掉 */
+  hurry?(isHurried: boolean): void
   dispose(): void
 }

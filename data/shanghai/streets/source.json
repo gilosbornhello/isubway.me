@@ -8,6 +8,52 @@
     "underground": 300,
     "station": 500
   },
+  "around": {
+    "basis": "东方体育中心一带照线路和车站的远近取不全，其余几站四周来源里没有楼，旁边都会立起 40 m 以上的示意楼。用 tools/street-sketch.ts --around 查出来的。离这几处 300 m 以内不放示意楼，来源里没有楼就空着",
+    "clearM": 300,
+    "places": [
+      {
+        "name": "东方体育中心",
+        "at": [
+          31.15948,
+          121.47468
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "上海南站",
+        "at": [
+          31.1551,
+          121.42483
+        ],
+        "reachM": 500
+      },
+      {
+        "name": "光明路",
+        "at": [
+          31.29829,
+          121.11191
+        ],
+        "reachM": 600
+      },
+      {
+        "name": "嘉定西",
+        "at": [
+          31.37964,
+          121.22342
+        ],
+        "reachM": 600
+      },
+      {
+        "name": "昌吉东路",
+        "at": [
+          31.29512,
+          121.19531
+        ],
+        "reachM": 600
+      }
+    ]
+  },
   "open": {
     "note": "游戏在离目标 1400 m 以内读真实街道，再远的读不到。这么近的大片水面、公园、花园和广场都画，和水中的岛一起算作画全，不放示意楼",
     "reachM": 1400
@@ -38,6 +84,320 @@
     }
   ],
   "heights": [
+    {
+      "name": "柳博小区",
+      "basis": "推定。47 栋都是多层，房源写共 6 层（https://m.anjuke.com/sh/community/5706/ ，https://sh.jiwu.com/esf/37012820.html ）",
+      "ring": [
+        [
+          31.2648,
+          121.5797
+        ],
+        [
+          31.2648,
+          121.5817
+        ],
+        [
+          31.2667,
+          121.5817
+        ],
+        [
+          31.2667,
+          121.5797
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "tower"
+          ],
+          "storeys": 6,
+          "as": "slab",
+          "isFirm": true
+        }
+      ]
+    },
+    {
+      "name": "逸流公寓",
+      "basis": "推定。房源写 35、36、37、38 层，各楼不同，取 36 层（https://sh.esf.58.com/esfxq/s5876/ ）",
+      "ring": [
+        [
+          31.2393,
+          121.4163
+        ],
+        [
+          31.2393,
+          121.4175
+        ],
+        [
+          31.2397,
+          121.4175
+        ],
+        [
+          31.2397,
+          121.4163
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "tower"
+          ],
+          "storeys": 36,
+          "isFirm": true
+        }
+      ]
+    },
+    {
+      "name": "丽都城假日景苑",
+      "basis": "推定。小区写总高 12 层，房源另有 6、11、14 层的，分不清是哪一栋（https://shanghai.anjuke.com/community/view/117090 ）",
+      "ring": [
+        [
+          31.014,
+          121.4035
+        ],
+        [
+          31.014,
+          121.4059
+        ],
+        [
+          31.0158,
+          121.4059
+        ],
+        [
+          31.0158,
+          121.4035
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "tower"
+          ],
+          "storeys": 12,
+          "isFirm": true
+        }
+      ]
+    },
+    {
+      "name": "米兰诺贵都",
+      "basis": "推定。二手房多写 19 层，新房介绍另有写 15、18 层的（https://m.fang.com/esf/sh/AGT_428902402.html ）",
+      "ring": [
+        [
+          31.1032,
+          121.2261
+        ],
+        [
+          31.1032,
+          121.2278
+        ],
+        [
+          31.1051,
+          121.2278
+        ],
+        [
+          31.1051,
+          121.2261
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "tower"
+          ],
+          "storeys": 19,
+          "isFirm": true
+        }
+      ]
+    },
+    {
+      "name": "上缝小区",
+      "basis": "推定。房源写共 6 层（https://sh.ke.com/xiaoqu/5011000015817/ ）",
+      "ring": [
+        [
+          31.1727,
+          121.4404
+        ],
+        [
+          31.1727,
+          121.4415
+        ],
+        [
+          31.1733,
+          121.4415
+        ],
+        [
+          31.1733,
+          121.4404
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "tower"
+          ],
+          "storeys": 6,
+          "as": "slab",
+          "isFirm": true
+        }
+      ]
+    },
+    {
+      "name": "新闵小区",
+      "basis": "推定。房源写共 6 层（https://www.fang.com/xiaoqu/sh-1210353306/ ）",
+      "ring": [
+        [
+          31.0052,
+          121.4192
+        ],
+        [
+          31.0052,
+          121.4204
+        ],
+        [
+          31.0072,
+          121.4204
+        ],
+        [
+          31.0072,
+          121.4192
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "tower"
+          ],
+          "storeys": 6,
+          "as": "slab",
+          "isFirm": true
+        }
+      ]
+    },
+    {
+      "name": "招商海德花园",
+      "basis": "推定。写多层，3 到 6 层都有，分不清是哪一栋，取 6 层（https://shanghai.anjuke.com/community/view/200940 ，https://sh.ke.com/xiaoqu/5011000013408/ ）",
+      "ring": [
+        [
+          31.3911,
+          121.4168
+        ],
+        [
+          31.3911,
+          121.4206
+        ],
+        [
+          31.3946,
+          121.4206
+        ],
+        [
+          31.3946,
+          121.4168
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "tower"
+          ],
+          "storeys": 6,
+          "as": "slab",
+          "isFirm": true
+        }
+      ]
+    },
+    {
+      "name": "虹南大楼",
+      "basis": "推定。房源写 20 层（https://sh.esf.fang.com/loupan/1210773624.htm ）",
+      "ring": [
+        [
+          31.1968,
+          121.4135
+        ],
+        [
+          31.1968,
+          121.4143
+        ],
+        [
+          31.1975,
+          121.4143
+        ],
+        [
+          31.1975,
+          121.4135
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "tower"
+          ],
+          "storeys": 20,
+          "isFirm": true
+        }
+      ]
+    },
+    {
+      "name": "佘山假日半岛",
+      "basis": "推定。写 7 到 11 层，取 11 层（https://sh.focus.cn/loupan/11789.html ）",
+      "ring": [
+        [
+          31.0859,
+          121.227
+        ],
+        [
+          31.0859,
+          121.2278
+        ],
+        [
+          31.0871,
+          121.2278
+        ],
+        [
+          31.0871,
+          121.227
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "tower"
+          ],
+          "storeys": 11,
+          "isFirm": true
+        }
+      ]
+    },
+    {
+      "name": "上院",
+      "basis": "推定。写小高层，约 11 层（https://m.anjuke.com/sh/community/819327/ ）",
+      "ring": [
+        [
+          30.9414,
+          121.4464
+        ],
+        [
+          30.9414,
+          121.4475
+        ],
+        [
+          30.9427,
+          121.4475
+        ],
+        [
+          30.9427,
+          121.4464
+        ]
+      ],
+      "rules": [
+        {
+          "uses": [
+            "tower"
+          ],
+          "storeys": 11,
+          "isFirm": true
+        }
+      ]
+    },
     {
       "name": "内环一带",
       "basis": "推定。里弄早期多为两层，后来也有三层（https://www.thepaper.cn/newsDetail_forward_10654446）；地图上中心 3 km 内写明层数的，60 到 130 m² 中位数两层，更大的三到四层。边界照内环取方框",
@@ -95,6 +455,327 @@
       ]
     }
   ],
+  "known": [
+    {
+      "name": "国际航运金融大厦",
+      "at": [
+        31.24181,
+        121.52053
+      ],
+      "heightM": 232,
+      "source": "https://zh.wikipedia.org/wiki/上海市摩天大樓列表",
+      "note": "地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 2000
+    },
+    {
+      "name": "上海东锦江希尔顿逸林酒店",
+      "at": [
+        31.21307,
+        121.52989
+      ],
+      "heightM": 207,
+      "source": "https://zh.wikipedia.org/wiki/上海市摩天大樓列表",
+      "note": "地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 1800
+    },
+    {
+      "name": "力宝广场",
+      "at": [
+        31.22622,
+        121.47122
+      ],
+      "heightM": 204,
+      "source": "https://zh.wikipedia.org/wiki/上海市摩天大樓列表",
+      "note": "地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 1700
+    },
+    {
+      "name": "上海龙之梦大酒店",
+      "at": [
+        31.21284,
+        121.42583
+      ],
+      "heightM": 218,
+      "source": "https://zh.wikipedia.org/wiki/上海市摩天大樓列表",
+      "note": "53 层，和长宁龙之梦（238 m）是两座楼。地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 1800
+    },
+    {
+      "name": "时代金融中心",
+      "at": [
+        31.24328,
+        121.50219
+      ],
+      "heightM": 269,
+      "source": "https://zh.wikipedia.org/wiki/上海市摩天大樓列表",
+      "note": "地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 2200
+    },
+    {
+      "name": "国际饭店",
+      "at": [
+        31.2356,
+        121.467
+      ],
+      "heightM": 83.75,
+      "source": "https://www.maigoo.com/citiao/276507.html",
+      "note": "写 83.8 m；维基百科的上海高楼表写 84 m。楼顶是一级级收进去的，整栋按这个高度",
+      "use": "office"
+    },
+    {
+      "name": "上海宾馆",
+      "at": [
+        31.22007,
+        121.43979
+      ],
+      "heightM": 91,
+      "source": "https://zh.wikipedia.org/wiki/上海市摩天大樓列表",
+      "note": "地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 1200
+    },
+    {
+      "name": "上海世博洲际酒店",
+      "at": [
+        31.20133,
+        121.50072
+      ],
+      "heightM": 177,
+      "source": "https://zh.wikipedia.org/wiki/上海市摩天大樓列表",
+      "note": "地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 1300
+    },
+    {
+      "name": "新金桥大厦",
+      "at": [
+        31.24798,
+        121.58727
+      ],
+      "heightM": 212,
+      "source": "https://zh.wikipedia.org/wiki/上海市摩天大樓列表",
+      "note": "连塔尖",
+      "use": "office"
+    },
+    {
+      "name": "北外滩来福士东塔",
+      "at": [
+        31.25464,
+        121.50369
+      ],
+      "heightM": 264,
+      "source": "https://zh.wikipedia.org/wiki/上海市摩天大樓列表",
+      "note": "表里写作上海国际航运中心东塔。另一处写 263 m：https://bbs.co188.com/thread-10268391-1-1.html 。画面先用 264",
+      "use": "office"
+    },
+    {
+      "name": "北外滩来福士西塔",
+      "at": [
+        31.25443,
+        121.50223
+      ],
+      "heightM": 264,
+      "source": "https://zh.wikipedia.org/wiki/上海市摩天大樓列表",
+      "note": "同东塔，263 和 264 m 两种说法。地图上西塔和裙房只有一个外框，塔楼占地照东塔的外框推，放在坐标那里",
+      "use": "office",
+      "towerM2": 2300,
+      "isTowerAt": true
+    },
+    {
+      "name": "1788国际中心",
+      "at": [
+        31.22433,
+        121.43905
+      ],
+      "heightM": 93.5,
+      "source": "https://www.smartshanghai.com/venue/18121/1788_international_center_nanjing_xi_lu",
+      "note": "写的是 29 层，按每层 3.2 m 加 0.6 m 换算，没有查到米数。地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 2200,
+      "isReckoned": true
+    },
+    {
+      "name": "中山万博国际中心",
+      "at": [
+        31.19891,
+        121.41788
+      ],
+      "heightM": 93.5,
+      "source": "https://m.sh.centanet.com/xiezilou/loupan/02121003038.html",
+      "note": "多处写 24 层，另有写 28 层的；层高写 3.8 到 3.9 m。画面先用 24 层乘 3.9 m，没有查到总高",
+      "use": "office",
+      "isReckoned": true
+    },
+    {
+      "name": "海粟文化广场 A 栋",
+      "at": [
+        31.21212,
+        121.41437
+      ],
+      "heightM": 60,
+      "source": "https://m.thepaper.cn/newsDetail_forward_29447704",
+      "note": "写接近 60 m，A 栋 13 层",
+      "use": "office"
+    },
+    {
+      "name": "海粟文化广场 B 栋",
+      "at": [
+        31.21253,
+        121.41468
+      ],
+      "heightM": 51.5,
+      "source": "https://zhuanlan.zhihu.com/p/641345599",
+      "note": "写 12 层、标准层高 4.3 m，相乘得来",
+      "use": "office",
+      "isReckoned": true
+    },
+    {
+      "name": "海粟文化广场 C 栋",
+      "at": [
+        31.21265,
+        121.41532
+      ],
+      "heightM": 21.5,
+      "source": "https://zhuanlan.zhihu.com/p/641345599",
+      "note": "写 5 层，借用 A、B 栋的层高 4.3 m 相乘",
+      "use": "office",
+      "isReckoned": true
+    },
+    {
+      "name": "嘉杰国际广场",
+      "at": [
+        31.26043,
+        121.47791
+      ],
+      "heightM": 87,
+      "source": "https://baike.baidu.com/item/嘉杰国际广场/1974333",
+      "note": "多处写 27 层，另有写 25、29、31 层的；画面先用 27 层。没有查到米数，按每层 3.2 m 加 0.6 m 换算。地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 1500,
+      "isReckoned": true
+    },
+    {
+      "name": "金象大厦",
+      "at": [
+        31.26323,
+        121.47383
+      ],
+      "heightM": 77.5,
+      "source": "https://sh.focus.cn/loupan/11153/xiangqing.html",
+      "note": "24 层。没有查到米数，按每层 3.2 m 加 0.6 m 换算",
+      "use": "tower",
+      "isReckoned": true
+    },
+    {
+      "name": "上海通联大厦",
+      "at": [
+        31.25775,
+        121.43848
+      ],
+      "heightM": 58.25,
+      "source": "https://baike.baidu.com/item/通联大厦/205190",
+      "note": "多处写 18 层，房天下写 25 层；画面先用 18 层。没有查到米数，按每层 3.2 m 加 0.6 m 换算",
+      "use": "office",
+      "isReckoned": true
+    },
+    {
+      "name": "上海明捷万丽酒店",
+      "at": [
+        31.25763,
+        121.41618
+      ],
+      "heightM": 67.75,
+      "source": "https://baike.baidu.com/item/上海明捷万丽酒店/3146072",
+      "note": "写 21 层，另有写 20 层的；画面先用 21 层。没有查到米数，按每层 3.2 m 加 0.6 m 换算。地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 1500,
+      "isReckoned": true
+    },
+    {
+      "name": "上海宏安瑞士大酒店",
+      "at": [
+        31.22651,
+        121.44246
+      ],
+      "heightM": 93.5,
+      "source": "https://baike.baidu.com/item/上海宏安瑞士大酒店/7316657",
+      "note": "只查到客房最高在 29 层，总层数没有查到，实际可能更高。没有查到米数，按每层 3.2 m 加 0.6 m 换算。地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 1400,
+      "isReckoned": true
+    },
+    {
+      "name": "怡景大厦 A 幢",
+      "at": [
+        31.2751,
+        121.47353
+      ],
+      "heightM": 71,
+      "source": "https://baike.baidu.com/item/怡景大厦/3630092",
+      "note": "两幢，房源都写 22 层。没有查到米数，按每层 3.2 m 加 0.6 m 换算",
+      "use": "tower",
+      "isReckoned": true
+    },
+    {
+      "name": "怡景大厦 B 幢",
+      "at": [
+        31.27554,
+        121.47368
+      ],
+      "heightM": 71,
+      "source": "https://baike.baidu.com/item/怡景大厦/3630092",
+      "note": "同 A 幢",
+      "use": "tower",
+      "isReckoned": true
+    },
+    {
+      "name": "柏树大厦",
+      "at": [
+        31.29243,
+        121.4844
+      ],
+      "heightM": 96.5,
+      "source": "OpenStreetMap 上海提取包，building:levels",
+      "note": "地图写整栋 30 层，没有写米数，按每层 3.2 m 加 0.6 m 换算。地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 1800,
+      "isReckoned": true
+    },
+    {
+      "name": "上海华敏翰尊国际大厦",
+      "at": [
+        31.21738,
+        121.42912
+      ],
+      "heightM": 90.25,
+      "source": "OpenStreetMap 上海提取包，building:levels",
+      "note": "地图写整栋 28 层，没有写米数，按每层 3.2 m 加 0.6 m 换算。地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 1800,
+      "isReckoned": true
+    },
+    {
+      "name": "第一百货 C 馆",
+      "at": [
+        31.23764,
+        121.47074
+      ],
+      "heightM": 71.0,
+      "source": "OpenStreetMap 上海提取包，building:levels",
+      "note": "地图写整栋 22 层，没有写米数，按每层 3.2 m 加 0.6 m 换算。地图只有连裙房在内的一个外框，塔楼占地是推的，放在正中",
+      "use": "office",
+      "towerM2": 1800,
+      "isReckoned": true
+    }
+  ],
+  "pieces": {
+    "note": "公开。地图上把楼分了裙房、塔楼几段并各写了高度的，照段画；段没画全的地方当裙房，高度是推定"
+  },
   "extracts": [
     {
       "title": "OpenStreetMap 上海提取包",
@@ -171,18 +852,18 @@
       "date": "2020-12-31",
       "accessed": "2026-12-25",
       "dataUntil": "2020-12-31",
-      "scope": "只补没人画用地的地方的农田、树林和草地",
+      "scope": "只补没人画用地的地方的农田、树林、草地和湿地",
       "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
       "licence": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
       "level": "inferred",
       "note": "卫星影像自动分类，10 m 分辨率，2020 年",
       "reuse": "open",
-      "caveat": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林和草地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。是 2020 年的样子",
+      "caveat": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林、草地和湿地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。另用来判断哪里是水、湿地和树林，那里不放示意楼。是 2020 年的样子",
       "query": "python -I tools/street-overture.py 2026-12-16.0 120.949 30.900 121.936 31.420 land-cover.jsonl land_cover",
       "bytes": 19279974,
       "sha256": "f59677b6a88abcdf11f743fabe6c1d372b976103e3891a8d1b19f9a2bcd0480f",
       "credit": {
-        "what": "部分农田、树林和草地",
+        "what": "部分农田、树林、草地和湿地",
         "author": "© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
         "via": "Overture Maps Foundation",
         "license": "CC BY 4.0",

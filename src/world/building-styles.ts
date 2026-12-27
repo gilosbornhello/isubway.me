@@ -73,14 +73,18 @@ const mixed = (a: Rgb, b: Rgb, t: number): Rgb => [a[0] + (b[0] - a[0]) * t, a[1
 /** 旧画面是浅而柔的，颜色往上提一点才接得上 */
 const soft = (value: number): Rgb => mixed(hex(value), [0.93, 0.92, 0.9], 0.16)
 
+const isIn = ({ within }: BuildingType, x: number, z: number): boolean => !within || within.some(([atX, atZ, reachM]) => Math.hypot(atX - x, atZ - z) < reachM)
+/** 这一片远处示意的楼最高多少：宫殿里不会冒出高楼 */
+export const farMostM = (types: readonly BuildingType[], x: number, z: number): number => types.reduce((least, type) => (type.farMostM !== undefined && type.farMostM < least && isIn(type, x, z) ? type.farMostM : least), Infinity)
+
 /** 照这座城自己的资料：先按用途和高度挑一类，同一片多半相同 */
-export function lookHere({ types }: { readonly types: readonly BuildingType[] }, use: BuildingUse, heightM: number, isPitchable: boolean, estate: (use: number) => number, own: (use: number) => number, { x, z, planM2, isWhole, isAtStreet }: { readonly x: number; readonly z: number; readonly planM2: number; /** 每栋都得有一类；只写了几类的城，剩下的照上海 */ readonly isWhole: boolean; readonly isAtStreet: () => boolean }): Look | null {
-  const fits = types.filter(({ uses, heightM: [low, high], planM2: [least, most] = [0, Infinity], within, atStreet }) => uses.includes(use) && heightM >= low && heightM < high && planM2 >= least && planM2 < most && (!within || within.some(([atX, atZ, reachM]) => Math.hypot(atX - x, atZ - z) < reachM)) && (!atStreet || isAtStreet()))
+export function lookHere({ types }: { readonly types: readonly BuildingType[] }, use: BuildingUse, heightM: number, isPitchable: boolean, estate: (use: number) => number, own: (use: number) => number, { x, z, planM2, wholeDeepM, deepM, isWhole, isAtStreet }: { readonly wholeDeepM: number; readonly x: number; readonly z: number; readonly planM2: number; /** 做得成坡屋顶的外形有多深，做不成的是无穷大 */ readonly deepM: number; /** 每栋都得有一类；只写了几类的城，剩下的照上海 */ readonly isWhole: boolean; readonly isAtStreet: () => boolean }): Look | null {
+  const near = types.filter((type) => { const { uses, heightM: [low, high], planM2: [least, most] = [0, Infinity], deepM: [thin, thick] = [0, Infinity], atStreet } = type; return uses.includes(use) && heightM >= low && heightM < high && planM2 >= least && planM2 < most && wholeDeepM >= thin && wholeDeepM < thick && isIn(type, x, z) && (!atStreet || isAtStreet()) }), only = near.filter(({ alone }) => alone), fits = only.length > 0 ? only : near
   // 矮的楼一片一片像，高楼各是各的
   let left = (heightM < 30 && own(16) < 0.6 ? estate : own)(20) * Math.max(isWhole ? 0 : 1, fits.reduce((sum, { share }) => sum + share, 0))
   const type = fits.find(({ share }) => (left -= share) < 0) ?? (isWhole ? types[0] : null)
   if (!type) return null // 各种用途和高度都有，由 street-style-check.ts 查
-  const groundM = heightM < type.groundM * 1.6 ? 0 : type.groundM, upperM = heightM - groundM, shade = 0.94 + 0.12 * own(2), top = isPitchable ? from(type.tops, own(5)) : 'flat', wall = hex(inkOf(from(type.walls, own(1))))
+  const groundM = heightM < type.groundM * 1.6 ? 0 : type.groundM, upperM = heightM - groundM, shade = 0.94 + 0.12 * own(2), top = isPitchable || deepM < (type.pitchDeepM ?? 0) ? from(type.tops, own(5)) : 'flat', wall = hex(inkOf(from(type.walls, own(1))))
   return {
     ...type, style: type.draw as Style, own: type, hasShops: type.shops, roofKind: top, groundM, storeyM: upperM / Math.max(1, Math.round(upperM / type.storeyM)), wall: [wall[0] * shade, wall[1] * shade, wall[2] * shade], trim: hex(inkOf(from(type.trims, own(9)))), roof: hex(inkOf(from(type.roofs, own(6)))),
     period: 0, span: 1, phase: 0, closed: 0, cooled: 0, parapetM: top === 'flat' ? type.parapetM : 0,

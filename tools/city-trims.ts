@@ -88,7 +88,7 @@ function offsetOf(a: { readonly lat: number; readonly lon: number }, b: { readon
 }
 
 /** 照成员次序走一遍，每条轨道的点按行车方向排。接不上返回 null */
-function walk(ways: readonly number[], nodesOf: (way: number) => readonly number[]): { way: number; nodes: readonly number[] }[] | null {
+export function walk(ways: readonly number[], nodesOf: (way: number) => readonly number[]): { way: number; nodes: readonly number[] }[] | null {
   const [first] = ways
   if (first === undefined) return null
   for (const start of [[...nodesOf(first)], [...nodesOf(first)].reverse()]) {

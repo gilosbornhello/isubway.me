@@ -9,8 +9,9 @@ const units: Readonly<Record<DrillId, (score: number) => string>> = {
 }
 
 export const practiceText = {
-  title: '练习和值守', note: '短短一段，专练一样；或者看着自动开的车跑一趟。', exit: '回首页',
+  title: '练习和值守', note: '短短一段，专练一样；或者看着自动开的车跑一趟。', exit: '回首页', shift: '上一个班',
   drills: '专项练习', duty: '值守', where: '在哪条线', minutes: (from: number, to: number) => `约 ${from === to ? from : `${from}–${to}`} 分钟`,
+  leg: (line: string, from: string, to: string, km: number) => `${line}：${from} → ${to}，${km} 公里`,
   go: (name: string) => `开始：${name}`,
   best: (words: string) => `最好：${words}`, noBest: '还没有成绩',
   names: { align: '连续对标十次', blind: '不看距离对标', eco: '最省电', smooth: '最平稳', ontime: '按时到站' } satisfies Record<DrillId, string>,

@@ -6,6 +6,7 @@ import { createProjection, unpackLine } from '../../src/line/shanghai-geo.ts'
 import { UNKNOWN_FIELDS, type MetroRoute, type ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { buildNetwork } from '../../tools/shanghai-network.ts'
 import { decodeGeo, type SourceFile } from '../../tools/shanghai-source.ts'
+import { plainShanghai } from '../helpers/plain-network.ts'
 import { isSwapped, MOVED, rawAt } from './shanghai-berths.shared.ts'
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), 'utf8'))
@@ -13,6 +14,8 @@ const net: ShanghaiNetwork = read('shanghai/network.json')
 const metro: SourceFile = read('shanghai/source/metro.json')
 /** 不套用停靠站纠错的结果，用来检验原图事实；net 是纠错后的运行时数据 */
 const untouched = buildNetwork(metro, read('lines/cn-shanghai-1/alignment.seed.json').origin, { version: 'test', attribution: 'x', license: 'x', licenseUrl: 'x', dataUrl: 'x' })
+/** 没套结构资料之前的，用来核原始标签和逐点线形 */
+const plain = plainShanghai(net)
 const stationOf = new Map(net.stations.map((s) => [s.id, s]))
 const nameOf = (id: string) => stationOf.get(id)?.name.zh ?? assert.fail(id)
 const routesOf = (line: string) => net.routes.filter((r) => r.line === line)
@@ -91,11 +94,11 @@ function walkSource(route: MetroRoute) {
   return { points, along, at, stops: relation.stops ?? [] }
 }
 
-for (const [label, network] of [['原图', untouched], ['运行时', net]] as const) test(`${label}：线形逐点取自关系成员，误差不超过 1 cm；停靠点里程误差不超过 5 cm`, () => {
+for (const [label, network] of [['原图', untouched], ['运行时', plain]] as const) test(`${label}：线形逐点取自关系成员，误差不超过 1 cm；停靠点里程误差不超过 5 cm`, () => {
   for (const route of network.routes) {
     const raw = walkSource(route)
     // 换过股道的几段另由 shanghai-berths.test.ts 对公开轨道核；其余每一点照旧对关系成员。原图没有换，id 对不上表
-    const id = network === net ? route.id : '', moved = MOVED[id]
+    const id = network === plain ? route.id : '', moved = MOVED[id]
     const all = route.tracks.flatMap((i, k) => unpackLine(network.tracks[i]?.points ?? []).slice(k === 0 ? 0 : 1))
     let along = 0
     const built = all.filter((p, i) => { const q = all[i - 1]; if (q) along += Math.hypot(p[0] - q[0], p[1] - q[1]) / 100; return rawAt(id, along) !== null })
@@ -151,7 +154,7 @@ test('地下、高架、地面、未知只按标签判断，layer 异常不当�
   const added: SourceFile = read('shanghai/source/corrections/berths.json')
   const tagsIn = ({ elements }: SourceFile) => new Map(elements.filter((e) => e.type === 'way').map((e) => [e.id, e.tags]))
   const mapped = tagsIn(metro), addedTags = tagsIn(added)
-  for (const track of net.tracks) {
+  for (const track of plain.tracks) {
     const tagsOf = track.part ? addedTags : mapped
     const tags = tagsOf.get(track.way) ?? assert.fail()
     if (track.part && track.level === 'inferred') {
@@ -168,7 +171,9 @@ test('地下、高架、地面、未知只按标签判断，layer 异常不当�
   }
   assert.equal(net.tracks.find((t) => t.way === 1555339501)?.layerTag, '-51')
   assert.ok(net.findings.some((f) => f.line === '8' && f.note.includes('-51')))
-  assert.equal(net.tracks.find((t) => t.way === 1356811212)?.structure, 'unknown', '穿过楼体不等于地下')
+  // 地图标签只说穿过楼体；两头都是地面，另一份资料按地面写，等级推定
+  assert.equal(plain.tracks.find((t) => t.way === 1356811212)?.structure, 'unknown', '穿过楼体不等于地下')
+  assert.deepEqual([net.tracks.find((t) => t.way === 1356811212)].map((t) => [t?.structure, t?.level]), [['surface', 'inferred']])
 })
 
 test('站名更正有依据；原图里疑似缺站只列待核，不编位置', () => {

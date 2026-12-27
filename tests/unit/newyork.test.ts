@@ -5,6 +5,7 @@ import { cityFleetOf, cityProblems } from '../../src/line/city-pack.ts'
 import { cityUrl } from '../../tools/city-network.ts'
 import { BUILT, buildCity, cityGaps, readFiles } from '../../tools/city-packs.ts'
 import { cityOf, lineFiles, rideBoth } from '../helpers/city.ts'
+import { plainCity } from '../helpers/plain-network.ts'
 
 // 纽约 7 号线慢车：轨道来自州政府开放数据，不是 OpenStreetMap；快车没做。还没有接进游戏。
 // 全网做完后只留 7 号线再核对，断言一字没改；全网的在 newyork-network.test.ts
@@ -20,7 +21,7 @@ test('重建两遍逐字节一样，也和仓库里的一样；来源写全，�
 
 test('轨道、车站和署名都来自州开放数据，不署 OpenStreetMap；停靠点是推出来的，标推定', () => {
   assert.equal(network.attribution, 'MTA 开放数据，data.ny.gov')
-  assert.ok(network.tracks.every(({ source }) => source === 'ny-open-data'))
+  assert.ok(plainCity('newyork', network.hash).tracks.every(({ source }) => source === 'ny-open-data'))
   assert.ok(network.routes.every(({ stops }) => stops.every(({ node, placed }) => node === null && placed?.level === 'inferred' && placed.offsetM < 12)))
 })
 
@@ -52,7 +53,7 @@ test('英制原值都在，换算对得上；快车写明没做；超高用纽�
   const fleet = cityFleetOf(files.fleets, OUT) as Record<string, { value: unknown; raw?: unknown }>
   assert.deepEqual([fleet.startAccelMs2?.raw, fleet.lengthM?.raw], [{ value: 2.5, unit: 'mph/s' }, { value: 564.667, unit: 'ft' }])
   assert.deepEqual([line.maxSpeedKmh.value, line.maxSpeedKmh.raw, fleet.topKmh?.value], [88.5, { value: 55, unit: 'mph' }, 85])
-  assert.deepEqual(line.missing?.map(({ kind }) => kind), ['express'])
+  assert.deepEqual(line.missing?.map(({ kind }) => kind), ['express', 'station'])
   assert.deepEqual([pack.curve.cantMm.value, pack.curve.deficiencyMm.value, limits.method.cantFactor], [165.1, 0, 11.3])
 })
 

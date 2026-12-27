@@ -40,7 +40,7 @@ export function fitWhole(points: readonly Flat[], width: number, height: number,
       for (const w of walls) room = Math.min(room, Math.max(w.left - sx, sx - w.right, w.top - sy, sy - w.bottom))
       if (room < 0) return -1
     }
-    return room + tall / 2 + wide / 10
+    return room + tall / 2 + wide / 8
   }
 
   for (let scale: number = SCALE.least; scale < SCALE.most; scale *= SCALE.step) {

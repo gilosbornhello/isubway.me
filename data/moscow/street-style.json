@@ -243,9 +243,11 @@
   "usual": "beam",
   "kinds": {
    "beam": {"deck": "ballast", "lowM": [2, 2], "sideM": 2.7, "farM": 2.6, "everyM": 18, "legs": {"outM": 0.2, "alongM": 1.1, "acrossM": 1.1, "beamM": 1}, "edge": {"topM": 0.9, "isOpen": true, "color": "#7f8689"}, "color": "#b3b1aa", "pier": "#a9a7a0", "level": "inferred", "source": "project", "note": "普通的混凝土梁桥，两柱一排"},
+   "girder": {"deck": "ballast", "isSingle": true, "lowM": [1.6, 1.6], "sideM": 2.7, "farM": 2.6, "everyM": 42, "legs": {"outM": 0.2, "alongM": 1.1, "acrossM": 1.1, "beamM": 1}, "edge": {"topM": 1.8, "isOpen": false, "color": "#6f7a7e"}, "color": "#6f7a7e", "pier": "#a9a7a0", "level": "inferred", "source": "project", "note": "大跨钢梁，只用在过华沙公路的一孔。真桥跨度未知，两次搜索都没有查到。这里的 42 米是推定：两条车行道紧挨着，合起来宽 39 米，中间没有能立柱子的隔离带，照地图上两边能立墩的最近位置量。梁高 3.4 米，约为跨度的十二分之一，也是推定；轨面以下只有 1.6 米，给桥下的车留高度，其余高出桥面，在两边"},
    "butovo": {"deck": "slab", "lowM": [2, 2], "sideM": 2.5, "farM": 2.5, "everyM": 27, "legs": {"outM": 1.2, "alongM": 1.6, "acrossM": 2.2, "beamM": 1.1, "isOne": true}, "edge": {"topM": 1, "isOpen": false, "color": "#4f9a94"}, "color": "#5aa39c", "pier": "#a5a6a3", "level": "inferred", "source": "project", "note": "绿松石色的箱梁，丁字形的灰色独柱墩；尺寸是推的"}
   },
   "spans": [
+   {"line": "mcc", "from": "mcc/zil", "to": "mcc/verkhniye-kotly", "kind": "girder", "moreM": [-1829.1, -177.4], "level": "inferred", "source": "project", "note": "中央环线过华沙公路的一孔，在上科特雷站外。起讫照地图上的路边推，真桥的墩在哪未知"},
    {"line": "12", "from": "12/ulitsa-skobelevskaya", "to": "12/buninskaya-alleya", "kind": "butovo", "moreM": [700, 300], "level": "inferred", "source": "butovo", "note": "斯科别列夫街到布宁林荫道走在高架上；往北多出去的一段到出洞口，多长是照全长 3.7 公里推的"}
   ],
   "level": "inferred",
@@ -258,5 +260,16 @@
   "level": "inferred",
   "source": "taxi-2013",
   "note": "2013 年起市里的出租车要黄色；私家车颜色是推的"
+ },
+ "ground": {
+  "level": "inferred", "source": "project", "note": "门前的石板跟着上面人行道；院子里的车道、小路和楼脚一圈铺沥青、厂区铺 6 米的混凝土路板，是推的。院子大半是草地，没有用地资料处只算三成硬地，也是推的",
+  "openPaved": 0.3,
+  "works": {"lay": "slab", "color": "#a5a39d", "tileM": [6, 6]},
+  "shops": {"lay": "paver", "color": "#a9a7a2", "tileM": [0.9, 0.6]},
+  "homes": {"lay": "tar", "color": "#8c8c89"},
+  "school": {"lay": "tar", "color": "#8f8f8c"},
+  "plaza": {"lay": "paver", "color": "#a8a49e", "tileM": [0.6, 0.6], "band": {"color": "#85827d", "everyM": 7.2}},
+  "edge": {"lay": "tar", "color": "#93938f"},
+  "path": {"lay": "tar", "color": "#8d8d8a"}
  }
 }

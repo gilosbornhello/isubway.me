@@ -24,8 +24,8 @@ async function driveTo(page: Page, station: string, leftM: number): Promise<void
 const outside = async (page: Page) => { await page.keyboard.press('KeyC'); await frames(page, 12) }
 
 describe('5 号线过闵浦二桥', { concurrency: 2 }, () => {
-  test('首页短程 ?ride=5：江川路往西渡', async () => {
-    const { page, end } = await visit('?ride=5')
+  test('首页可选的一段 ?ride=5-bridge：江川路往西渡', async () => {
+    const { page, end } = await visit('?ride=5-bridge')
     await arriveInCab(page)
     for (const [s, name] of [[-90, '往西渡-上桥前'], [80, '往西渡-桥里']] as const) { await driveTo(page, '西渡', spanM - startM - s); await shoot(page, name) }
     await outside(page)

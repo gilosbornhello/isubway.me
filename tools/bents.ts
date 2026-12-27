@@ -8,21 +8,24 @@ import { createShanghaiRoutes } from '../src/line/shanghai-route.ts'
 import type { MetroNetwork, ShanghaiNetwork } from '../src/line/shanghai-schema.ts'
 import { createStreetScenes } from '../src/line/street-scenes.ts'
 import type { StreetStyle } from '../src/line/street-style.ts'
-import { type Bent, bentOf, gapsOf, layBridges, legsOf, ownBridges } from '../src/world/bridge-style.ts'
+import { type Bent, bentOf, gapsOf, layBridges, legsOf, legTopOf, ownBridges } from '../src/world/bridge-style.ts'
 import { createTrackHeights } from '../src/world/city-heights.ts'
 import { dressCity } from '../src/world/city-style.ts'
-import { bridgeRuns, levelled, openTracks, thinned } from '../src/world/city-viaducts.ts'
+import { levelled, openTracks, thinned } from '../src/world/city-viaducts.ts'
 import type { Deck } from '../src/world/city-geometry.ts'
 import { footOf } from '../src/world/street-piers.ts'
 import { nearestOn, spotOn, type Road } from '../src/world/street-net.ts'
 import { turned } from '../src/world/street-side.ts'
 import { createFloor, linesOf, type Floor, type Harm } from './street-floor.ts'
+import { METRO_LOW_M } from '../src/world/main-rail-metro.ts'
 import { readRise } from './city-rise.ts'
 import { decodeAll, readStreetFiles } from './street-check.ts'
 
 const CITIES = ['newyork', 'tokyo', 'moscow']
 /** 找空地时一根柱子最多横着挪多少，每次多少；两根至少隔这么远 */
 const MOST_M = 14, STEP_M = 0.5, LEAST_GAP_M = 2.4
+/** 只立一根细的，从正中往外依次试 */
+const ASIDES_M: readonly number[] = Array.from({ length: 13 }, (_, i) => Math.ceil(i / 2) * (i % 2 ? 0.5 : -0.5) || 0)
 /** 一边的路太宽跨不过去：两根都立在另一边，离桥边最近的不超过这么远；只有窄窄一条隔离带的，正中一根。都比两边各一根难看，最后才用 */
 const ONE_SIDE_M = 2.5, UNDER_M = 3, LAST_COST = 30
 /** 顺着桥每次挪多少。最多挪半个排距 */
@@ -44,13 +47,16 @@ const readJson = (city: string, name: string): unknown => JSON.parse(readFileSyn
 
 /** 一排里几根柱子能立在哪几处，各抵挪了几米。拱和桁架只在原处 */
 export function optionsOf({ kind, by, ...pier }: Bent, floor: Floor, way: Way | null): Option[] {
-  const { isOne, acrossM, alongM: thickM } = kind.legs, halfM = acrossM / 2, endM = Math.max(0, thickM - acrossM) / 2, isFixed = kind.lowM[0] !== kind.lowM[1] || kind.truss !== undefined, [l, r] = legsOf(kind, by), middle = (l + r) / 2, half = (r - l) / 2, out: Option[] = []
-  const harm = (alongM: number, asideM: number): boolean => (endM ? [-endM, 0, endM] : [0]).some((m) => ![null, 'alley'].includes(floor.harmAt(footOf(pier, alongM + m, Math.round(asideM * 10) / 10), halfM)))
+  const { isOne, acrossM, alongM: thickM } = kind.legs, halfM = acrossM / 2, endM = Math.max(0, thickM - acrossM) / 2, isFixed = kind.lowM[0] !== kind.lowM[1] || kind.truss !== undefined || kind.isSingle === true, [l, r] = legsOf(kind, by), middle = (l + r) / 2, half = (r - l) / 2, topM = pier.y - legTopOf(kind), out: Option[] = []
+  const harm = (alongM: number, asideM: number): boolean => (endM ? [-endM, 0, endM] : [0]).some((m) => ![null, 'alley'].includes(floor.harmAt(footOf(pier, alongM + m, Math.round(asideM * 10) / 10), halfM, topM)))
+  // 横梁也不许从底下那条地铁的车上扫过去。只托自己一股的，正在纵梁底下那一截不算：它比纵梁低不了多少，碰着的话是两股道本来就挤
+  const isTracked = (alongM: number, legs: readonly number[], isSlim = false): boolean => { const { beam: [from, to], beamM } = bentOf(kind, by, { alongM, isSlim, legs }), n = Math.ceil(to - from); return beamM > 0 && Array.from({ length: n + 1 }, (_, i) => from + (to - from) * i / n)
+    .some((off) => (by[1] - by[0] >= 1 || Math.abs(off) > kind.farM) && floor.isTracked(footOf(pier, alongM, off), topM - beamM, topM)) }
   const count = isFixed ? 0 : Math.floor(kind.everyM * 0.5 / SLIDE_M)
   for (let k = -count; k <= count; k++) {
-    const alongM = k * SLIDE_M, built = (legs: readonly number[]): number => legs.reduce((sum, off) => { const at = footOf(pier, alongM, off); return sum + (floor.isBuilt(at) ? BUILT_COST : 0) + (floor.isCorner(at, halfM) ? CORNER_COST : 0) + (floor.harmAt(at, halfM) === 'alley' ? ALLEY_COST : 0) }, 0)
+    const alongM = k * SLIDE_M, built = (legs: readonly number[]): number => legs.reduce((sum, off) => { const at = footOf(pier, alongM, off); return sum + (floor.isBuilt(at) ? BUILT_COST : 0) + (floor.isCorner(at, halfM) ? CORNER_COST : 0) + (floor.harmAt(at, halfM, topM) === 'alley' ? ALLEY_COST : 0) }, 0)
     let best: Option | null = null
-    const see = (legs: readonly number[], costM: number): void => { const all = costM + built(legs); if (!best || all < best.costM) best = { alongM, costM: all, spot: { alongM, isSlim: false, legs: legs.map((v) => Math.round(v * 10) / 10) } } }
+    const see = (legs: readonly number[], costM: number): void => { if (isTracked(alongM, legs)) return; const all = costM + built(legs); if (!best || all < best.costM) best = { alongM, costM: all, spot: { alongM, isSlim: false, legs: legs.map((v) => Math.round(v * 10) / 10) } } }
     const own = way && targetsOf(footOf(pier, alongM, 0), pier.turnRad, way)
     if (own) for (const left of own.left) for (const right of own.right) { const legs = [left.off, right.off] as const; if (legs[0] < middle - 0.5 && legs[1] > middle + 0.5 && legs.every((off) => !harm(alongM, off))) see(legs, left.cost + right.cost) }
     // 照街的做法立得下就不再找别处；找空地慢，隔两步找一次
@@ -69,6 +75,8 @@ export function optionsOf({ kind, by, ...pier }: Bent, floor: Floor, way: Way | 
         }
       }
     }
+    // 紧挨着低得多的一股，两根柱子怎么放横梁都会碰着它的车：只立一根，托梁收窄。一排要托几股的不行
+    if (!best && by[1] - by[0] < 1) { const off = ASIDES_M.find((m) => !harm(alongM, m) && !isTracked(alongM, m ? [m] : [], true)); if (off !== undefined) best = { alongM, costM: LAST_COST + Math.abs(off) + built([off]), spot: { alongM, isSlim: true, legs: off ? [off] : [] } } }
     if (best) out.push(best)
   }
   return out
@@ -98,17 +106,20 @@ function settle(chain: readonly { readonly at: number; readonly everyM: number; 
       const m = at + own.alongM
       // 前面全省掉的，照第一排该在的地方算这一跨
       let cost = i === 0 ? 0 : i * GONE_COST + spanCost(m - (chain[0]?.at ?? 0) + everyM, everyM, mostM), from: Node | null = null
-      for (let back = 1; back <= 12 && back <= i; back++) for (const node of rows[i - back] ?? []) { const all = node.cost + (back - 1) * GONE_COST + spanCost(m - node.at, everyM, mostM); if (all < cost) { cost = all; from = node } }
+      for (let back = 1; back <= i && (back <= 12 || !from); back++) for (const node of rows[i - back] ?? []) { const all = node.cost + (back - 1) * GONE_COST + spanCost(m - node.at, everyM, mostM); if (all < cost) { cost = all; from = node } }
       return { i, own, at: m, cost: cost + own.costM + Math.abs(own.alongM) * (i === 0 || i === chain.length - 1 ? END_COST : ALONG_COST), from }
     }))
   }
   const out: (Option | null)[] = chain.map(() => null), last = chain.at(-1)?.at ?? 0, everyM = chain.at(-1)?.everyM ?? 1, mostM = mostOf(everyM)
   let best: Node | null = null, bestCost = Infinity
-  for (const row of rows.slice(-12)) for (const node of row) { const all = node.cost + (node.i === chain.length - 1 ? 0 : (chain.length - 1 - node.i) * GONE_COST + spanCost(last - node.at + everyM, everyM, mostM)); if (all < bestCost) { best = node; bestCost = all } }
+  // 末尾连着十几排都没处立的，从还立得下的那一排往前接
+  for (const row of rows.slice(Math.min(-12, rows.reduce((last, own, i) => (own.length ? i : last), 0) - rows.length))) for (const node of row) { const all = node.cost + (node.i === chain.length - 1 ? 0 : (chain.length - 1 - node.i) * GONE_COST + spanCost(last - node.at + everyM, everyM, mostM)); if (all < bestCost) { best = node; bestCost = all } }
   for (let node = best; node; node = node.from) out[node.i] = node.own
   return out
 }
 
+/** 这一排和前一排之间照几米一跨排。大梁只有它自己那一孔照大的 */
+const bayOf = (own: Bent | undefined, last: Bent | undefined): number => (own?.kind.isSingle && last && !last.kind.isSingle ? last.kind.everyM : own?.kind.everyM ?? 1)
 export interface StreetRow { readonly street: string; readonly line: string; readonly at: Stand | null; readonly level: string; readonly source: string; readonly note: string; bents: number; lane: number; kerb: number; else: number; gone: number; widthM: number }
 type Before = Record<Harm, number>
 export function planBents(city: string) {
@@ -121,11 +132,11 @@ export function planBents(city: string) {
   if (!kind) throw new Error('没有街景')
   dressCity(style, roadSide.value)
   layBridges(bridges, network)
-  const work = ownBridges(bridgeRuns(levelled(openTracks(network, createTrackHeights(network, readRise(city))))), thinned)
+  const heights = createTrackHeights(network, readRise(city)), sunk = openTracks(network, heights, METRO_LOW_M), work = ownBridges(levelled(openTracks(network, heights)), thinned, sunk)
   let step = work.next()
   while (!step.done) step = work.next()
   layBridges(undefined, network)
-  const bents = step.value?.bents ?? [], floor = createFloor(tiles, bents, kind), lineAt = linesNear(network), { streets } = bridges
+  const bents = step.value?.bents ?? [], floor = createFloor(tiles, bents, kind, sunk), lineAt = linesNear(network), { streets } = bridges
   const names = bents.map((bent) => { const at = footOf(bent, 0, (bent.by[0] + bent.by[1]) / 2), road = floor.streetAt(at, bent.turnRad); return { road, line: lineAt(at) } })
   const rowOf = (street: string, line: string) => streets?.rows.find((row) => row.street === street && row.lines.includes(line)) ?? null
   const wayOf = (i: number): Way | null => {
@@ -134,8 +145,8 @@ export function planBents(city: string) {
     const { leastM, kerbM, apartM } = streets
     return { road, kerbM, apartM, at: rowOf(road.name ?? '', line)?.at ?? (road.halfM * 2 >= leastM ? 'lane' : 'kerb') }
   }
-  const far = new Map<number, PierSpot | null>(), gaps = new Map<number, Map<number, null>>(), before: Before = { lane: 0, parked: 0, zebra: 0, cross: 0, rail: 0, kerb: 0, alley: 0 }, after: Before = { ...before }
-  const harmOf = (bent: Bent, spot?: PierSpot): Harm | null => { for (const off of bentOf(bent.kind, bent.by, spot).legs) { const harm = floor.harmAt(footOf(bent, spot?.alongM ?? 0, off), bent.kind.legs.acrossM / 2); if (harm) return harm } return null }
+  const far = new Map<number, PierSpot | null>(), gaps = new Map<number, Map<number, null>>(), before: Before = { lane: 0, parked: 0, zebra: 0, cross: 0, rail: 0, metro: 0, kerb: 0, alley: 0 }, after: Before = { ...before }
+  const harmOf = (bent: Bent, spot?: PierSpot): Harm | null => { for (const off of bentOf(bent.kind, bent.by, spot).legs) { const harm = floor.harmAt(footOf(bent, spot?.alongM ?? 0, off), bent.kind.legs.acrossM / 2, bent.y - legTopOf(bent.kind)); if (harm) return harm } return null }
   const rows = new Map<string, StreetRow>(), lines = new Map<string, { bents: number; gone: number }>()
   let along = 0, aside = 0, gone = 0, widestM = 0, first = 0
   const mostOf = (everyM: number): number => streets?.mostM ?? everyM * MOST_BAYS, chains: { readonly i: number; readonly at: number; readonly everyM: number; readonly options: Option[] }[][] = []
@@ -147,12 +158,13 @@ export function planBents(city: string) {
       if (!a || !b || a.kind !== b.kind && (a.kind.truss || b.kind.truss) || gapM > Math.max(a.kind.everyM, b.kind.everyM) * 2.2 && !a.kind.truss || Math.cos(a.turnRad - b.turnRad) < 0.7) break
       chain.push({ i, at: (chain.at(-1)?.at ?? 0) + gapM })
     }
-    chains.push(chain.map(({ i, at }) => ({ i, at, everyM: bents[i]?.kind.everyM ?? 1, options: optionsOf(bents[i] as Bent, floor, wayOf(i)) }))) // chain 里都是现成的序号
+    chains.push(chain.map(({ i, at }) => ({ i, at, everyM: bayOf(bents[i], bents[i - 1]), options: optionsOf(bents[i] as Bent, floor, wayOf(i)) }))) // chain 里都是现成的序号
     first += chain.length
   }
   // 桁架两孔之间不能没有墩，放不下也照原样立
   const spotAt = (bent: Bent, own: Option | null): PierSpot | null | undefined => (own ? (own.costM === 0 && !own.alongM && !harmOf(bent) ? undefined : own.spot) : bent.kind.truss ? undefined : null)
   const nameOf = (own: Bent['kind']): string => Object.entries(bridges.kinds).find(([, k]) => k === own)?.[0] ?? ''
+  const stuck = chains.flat().filter(({ options }) => options.length === 0).flatMap(({ i }) => bents[i] ?? [])
   let picked: (Option | null)[][] = [], spans: DeckSpan[] = []
   // 并排的几条轨有的跳过中间一排，光看相邻两排量不出那一跨。排完沿桥面量，过长的把两头往里收，再排
   const limits = new Map<number, { readonly side: number; readonly leastM: number }[]>()
@@ -161,11 +173,15 @@ export function planBents(city: string) {
     far.clear()
     const at = new Map<number, number>()
     chains.forEach((chain, n) => chain.forEach(({ i }, k) => { const bent = bents[i], own = picked[n]?.[k] ?? null, spot = bent && spotAt(bent, own); at.set(i, own?.alongM ?? 0); if (spot !== undefined) far.set(i, spot) }))
-    spans = deckSpans(step.value?.decks ?? [], bents, far, lineAt, nameOf)
+    // 大梁两边立着的那两片也在桥面里，薄薄的，不走车，不量
+    spans = deckSpans((step.value?.decks ?? []).filter(({ halfM }) => halfM > 0.5), bents, far, lineAt, nameOf)
     const over = spans.filter(({ ends: [a, b], longM }) => { const from = bents[a ?? -1], to = bents[b ?? -1]; return from && to && [from, to].every(({ kind: own }) => own.lowM[0] === own.lowM[1]) && longM > mostOf(Math.max(from.kind.everyM, to.kind.everyM)) })
     if (!over.length) break
     for (const { ends: [a, b], longM } of over) {
       if (a === null || b === null) continue
+      // 中间那排哪儿都立不下，两头再怎么收也短不下来，不逼
+      const from = bents[a] as Bent, to = bents[b] as Bent, middle = { x: (from.x + to.x) / 2, z: (from.z + to.z) / 2 } // 上面刚查过
+      if (stuck.some((own) => Math.abs(own.y - from.y) < 3 && Math.hypot(own.x - middle.x, own.z - middle.z) < longM / 2)) continue
       const inward = (i: number, j: number): { readonly i: number; readonly side: number; readonly outM: number } => { const own = bents[i] as Bent, to = bents[j] as Bent, side = Math.sign((to.x - own.x) * Math.cos(own.turnRad) + (to.z - own.z) * Math.sin(own.turnRad)); return { i, side, outM: -(at.get(i) ?? 0) * side } } // ends 里都是现成的序号
       // 往外挪得多的那一头往里收
       const [end] = [inward(a, b), inward(b, a)].sort((p, q) => q.outM - p.outM)
@@ -245,22 +261,22 @@ function linesNear(network: MetroNetwork): (at: Flat) => string {
 }
 
 /** 各城的桥种类用在说明里的叫法 */
-const NAMES: Readonly<Record<string, string>> = { steel: '钢板梁', cased: '钢架包混凝土', arch: '混凝土拱', frame: '混凝土框架', truss: '桁架', beam: '混凝土梁', butovo: '箱梁', '': '桥头一小段，中间没有柱子' }
+const NAMES: Readonly<Record<string, string>> = { steel: '钢板梁', cased: '钢架包混凝土', arch: '混凝土拱', frame: '混凝土框架', truss: '桁架', beam: '混凝土梁', girder: '大跨钢梁', butovo: '箱梁', '': '桥头一小段，中间没有柱子' }
 const AT = { lane: '车道线上', kerb: '路缘里侧' } as const, LEVEL: Readonly<Record<string, string>> = { public: '公开', inferred: '推定' }
 const docOf = ({ tally: { bents, before, after, aside, along, gone, mostM, widestM }, rows, lines, longest, style }: ReturnType<typeof planBents>): string => {
   const { streets, kinds } = style.bridges ?? { kinds: {} }, { sources } = style as unknown as { readonly sources: Readonly<Record<string, { readonly title: string }>> }, titleOf = (id: string): string => sources[id]?.title ?? id // 格式由各自的用例查
-  const told = (own: Before): string => `${own.lane} | ${own.parked} | ${own.zebra} | ${own.cross} | ${own.rail} | ${own.kerb} | ${own.alley}`
+  const told = (own: Before): string => `${own.lane} | ${own.parked} | ${own.zebra} | ${own.cross} | ${own.rail} | ${own.metro} | ${own.kerb} | ${own.alley}`
   return `# 高架的柱子立在哪
 
 © OpenStreetMap contributors，ODbL 1.0。由 \`tools/bents.ts\` 生成，街道、线网、桥的资料或规则改了就重跑它。
 
 - **一排排的位置是推定**：每一排实际立在哪里没有逐排查。先照 \`street-style.json\` 里那种桥的排距排，再照下面的规则落脚。
-- **不碍着什么**：车走的线两边各 1.3 m（公交车半宽）、停着的车、斑马线、路口中间、国铁股道中线两侧各 2.44 m。又大又斜的路口，离中心 9 m 以外、没有车经过的边角可以立；交通局的资料里，默特尔大道与百老汇路口的柱子就立在路口里。另外不骑在路缘上；大院、编组场和停车场里的小路没有画车流，实在没有别处才立。
+- **不碍着什么**：车走的线两边各 1.3 m（公交车半宽）、停着的车、斑马线、路口中间、国铁股道中线两侧各 2.44 m，桥从另一条地铁上面过的，底下那条也照这么宽让（推定）。又大又斜的路口，离中心 9 m 以外、没有车经过的边角可以立；交通局的资料里，默特尔大道与百老汇路口的柱子就立在路口里。另外不骑在路缘上；大院、编组场和停车场里的小路没有画车流，实在没有别处才立。
 ${streets ? `- **压在街上面的，照那条街的真实做法**：车道线上，或者路缘里侧的人行道边上，左右各一根。${streets.note}。` : '- **这座城没有查到高架顺着街走、柱子立在车行道里的地方**：桥中线正下方没有顺着走的街，碍着的都是横穿的路。'}
-- **立不下怎么办**：整排顺着桥挪，最多挪半个排距；再不行换同一条街上的另一种站法；还不行找最近的空地；最后才省掉这一排。一串几排放在一起排，跨度尽量匀。${streets ? `最长一跨不过 ${streets.mostM} m（推定）。` : `这座城没有查到最长能跨多少，按平常排距的两倍（${Object.values(kinds).filter(({ truss }) => !truss).map(({ everyM }) => `${everyM * MOST_BAYS} m`).join('、')}）推。`}轨道、桥面、车站都不动。
+- **立不下怎么办**：整排顺着桥挪，最多挪半个排距；再不行换同一条街上的另一种站法；还不行找最近的空地；最后才省掉这一排。一串几排放在一起排，跨度尽量匀。${streets ? `最长一跨不过 ${streets.mostM} m（推定）。` : `这座城没有查到最长能跨多少，按平常排距的两倍（${Object.values(kinds).filter(({ truss, isSingle }) => !truss && !isSingle).map(({ everyM }) => `${everyM * MOST_BAYS} m`).join('、')}）推${Object.values(kinds).some(({ isSingle }) => isSingle) ? '；只跨一孔的大梁照资料里写明的那一段' : ''}。`}轨道、桥面、车站都不动。
 
-| | 车走的线 | 停着的车 | 斑马线 | 路口中间 | 国铁 | 骑着路缘 | 小路 |
-|---|---|---|---|---|---|---|---|
+| | 车走的线 | 停着的车 | 斑马线 | 路口中间 | 国铁 | 底下的地铁 | 骑着路缘 | 小路 |
+|---|---|---|---|---|---|---|---|---|
 | 照排距硬排 | ${told(before)} |
 | 现在 | ${told(after)} |
 

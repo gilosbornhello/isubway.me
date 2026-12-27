@@ -4,7 +4,7 @@ import type { CityMask } from '../line/shanghai-mask.ts'
 // 城市用的几个基本形：贴地的带子、有厚度的桥面、面、单位盒子和海面贴图。只算顶点，不碰材质。坐标 x 东、y 上、z 南。
 
 export interface Flat { readonly x: number; readonly z: number }
-export interface Point extends Flat { readonly y: number }
+export interface Point extends Flat { readonly y: number; /** 不是 1435 mm 的轨道：钢轨中心离中线多远 */ readonly railAtM?: number }
 export type Rgb = readonly [r: number, g: number, b: number]
 
 /** 折线在每一点的横向，指向行进方向右侧；转角处按夹角放大，最多两倍，急弯才不会甩出尖角 */
@@ -91,7 +91,8 @@ export function areaGeometry(areas: readonly Area[]): BufferGeometry {
 
 export interface Deck { readonly points: readonly Point[]; readonly halfM: number; readonly depthM: number; readonly color: Rgb; /** 每一点各自多厚，拱桥用 */ readonly depths?: readonly number[] }
 /** 桥面：顶、两侧和底 */
-export function deckGeometry(decks: readonly Deck[]): BufferGeometry {
+/** isFromAbove：只从高处看，桥底一面不要 */
+export function deckGeometry(decks: readonly Deck[], isFromAbove = false): BufferGeometry {
   const out = new Builder()
   for (const { points, halfM, depthM, color, depths } of decks) {
     const sides = acrossOf(points), side: Rgb = [color[0] * 0.92, color[1] * 0.92, color[2] * 0.92]
@@ -105,7 +106,7 @@ export function deckGeometry(decks: readonly Deck[]): BufferGeometry {
         out.add(at(0.7, low), [0, -1, 0], side), out.add(at(-0.7, low), [0, -1, 0], side),
         out.add(at(-1, low), left, side), out.add(at(-1, p.y), left, side),
       ]
-      for (const k of [0, 2, 4, 6]) if (last) out.quad(last[k] ?? 0, row[k] ?? 0, row[k + 1] ?? 0, last[k + 1] ?? 0)
+      for (const k of isFromAbove ? [0, 2, 6] : [0, 2, 4, 6]) if (last) out.quad(last[k] ?? 0, row[k] ?? 0, row[k + 1] ?? 0, last[k + 1] ?? 0)
       last = row
     })
   }
@@ -121,6 +122,9 @@ export function resample<T extends Flat>(line: readonly T[], stepM: number, betw
     return Array.from({ length: count }, (_, k) => (k + 1 === count ? b : between(a, b, (k + 1) / count)))
   })
 }
+
+/** 第 i 行第 j 列的格子合成一个数当键：全网几万处挨个查，拼成文字太慢。正负各容一百万格 */
+export const cellKey = (i: number, j: number): number => (i + 2 ** 20) * 2 ** 21 + j + 2 ** 20
 
 const RAMP_M = 170
 /** 高架路：端点接着另一段的保持高度，没有接续的一头落到地面 */
@@ -167,6 +171,31 @@ export function boxGeometry(): BufferGeometry {
   face([1, 0, 0], [[h, 0, h], [h, 0, -h], [h, 1, -h], [h, 1, h]])
   face([-1, 0, 0], [[-h, 0, -h], [-h, 0, h], [-h, 1, h], [-h, 1, -h]])
   return out.build().setAttribute('roof', new BufferAttribute(new Float32Array(roof), 2))
+}
+
+/** 楼只画看得见的面：两个墙面、一头山墙，朝哪边由着色器照镜头（影子照太阳）转过去，见 city-building.ts 的 FACING */
+export function facingBoxGeometry(): BufferGeometry {
+  const out = new Builder(), white: Rgb = [1, 1, 1], roof: number[] = [], h = 0.5
+  const put = (normal: Rgb, [x, y, z]: Rgb, ridge = 0, slope = 0) => { roof.push(ridge, slope); return out.add({ x, y, z }, normal, white) }
+  const face = (normal: Rgb, corners: readonly Rgb[], slope = 0) => {
+    const [a = 0, b = 0, c = 0, d = 0] = corners.map((at) => put(normal, at, slope !== 0 && at[2] === 0 ? 1 : 0, slope))
+    out.quad(a, b, c, d)
+  }
+  face([0, 1, 0], [[-h, 1, h], [h, 1, h], [h, 1, 0], [-h, 1, 0]], 1)
+  face([0, 1, 0], [[-h, 1, 0], [h, 1, 0], [h, 1, -h], [-h, 1, -h]], -1)
+  const [a = 0, b = 0, c = 0] = [-h, 0, h].map((z) => put([1, 0, 0], [h, 1, z], z === 0 ? 1 : 0))
+  out.index.push(a, b, c)
+  face([0, 0, 1], [[-h, 0, h], [h, 0, h], [h, 1, h], [-h, 1, h]])
+  face([1, 0, 0], [[h, 0, h], [h, 0, -h], [h, 1, -h], [h, 1, h]])
+  return out.build().setAttribute('roof', new BufferAttribute(new Float32Array(roof), 2))
+}
+/** 小得只剩一种颜色的楼只要轮廓对：从斜上方看，方盒子的轮廓是六边形，四个三角形。写的是镜头在东南上方时的六个角 */
+export const HULL_MARK = 2
+export function hullGeometry(): BufferGeometry {
+  const out = new Builder(), h = 0.5, corners: readonly Rgb[] = [[-h, 1, -h], [-h, 1, h], [-h, 0, h], [h, 0, h], [h, 0, -h], [h, 1, -h]]
+  for (const [x, y, z] of corners) out.add({ x, y, z }, [0, 1, 0], [1, 1, 1])
+  for (let i = 1; i < corners.length - 1; i++) out.index.push(0, i, i + 1)
+  return out.build().setAttribute('roof', new BufferAttribute(Float32Array.from(corners.flatMap(() => [0, HULL_MARK])), 2))
 }
 
 export interface Extent { readonly westM: number; readonly eastM: number; readonly northM: number; readonly southM: number }

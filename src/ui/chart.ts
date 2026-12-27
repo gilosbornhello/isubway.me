@@ -11,6 +11,8 @@ export interface ChartData {
   readonly previous: readonly CurveSample[] | null
   /** 上次开的时候资料还是旧的 */
   readonly isPreviousStale?: boolean
+  /** 虚线是哪一遍。不写是「上次」 */
+  readonly previousName?: string | undefined
   /** 限速是推定的，图例上要写明 */
   readonly isLimitInferred?: boolean
   /** 回看时和录像连在一起：玩家挪了游标就告诉它，它也能挪游标 */
@@ -28,7 +30,7 @@ const MANY_STOPS = 4
 const MARGIN_M = 30
 const words = resultText.chart
 
-export function createChart({ samples, stops, previous, isPreviousStale = false, isLimitInferred = false, link }: ChartData): HTMLElement {
+export function createChart({ samples, stops, previous, isPreviousStale = false, previousName = words.before, isLimitInferred = false, link }: ChartData): HTMLElement {
   const first = samples[0]?.m ?? 0, startM = Math.min(stops[0]?.m ?? first, first), endM = Math.max(stops.at(-1)?.m ?? 0, samples.at(-1)?.m ?? 0, startM + 1)
   const whole: Range = { fromM: startM, toM: endM }, top = topOf(samples, previous ?? []), known = limitKnown(samples)
   let range = whole, cursorM = samples.at(-1)?.m ?? endM
@@ -54,7 +56,7 @@ export function createChart({ samples, stops, previous, isPreviousStale = false,
   }))
   const place = el('span', 'chart-place'), speed = el('strong', ''), last = el('span', ''), allowed = el('span', ''), lever = el('span', '')
   const reading = el('p', 'chart-reading', place, speed, last, allowed, lever)
-  const legend = el('p', 'chart-legend', el('span', 'chart-key is-now', words.now), ...(previous ? [el('span', 'chart-key is-before', words.before)] : []),
+  const legend = el('p', 'chart-legend', el('span', 'chart-key is-now', words.now), ...(previous ? [el('span', 'chart-key is-before', previousName)] : []),
     ...(known === 'none' ? [] : [el('span', 'chart-key is-limit', isLimitInferred ? words.limitInferred : words.limit)]), el('span', 'chart-unit', words.unit))
   const remarks = [previous ? (isPreviousStale ? words.staleBefore : '') : link ? '' : words.noBefore, words.limitMissing[known]].filter(Boolean).join('')
 
@@ -85,7 +87,7 @@ export function createChart({ samples, stops, previous, isPreviousStale = false,
     if (own) dot.style.top = `${y(own.speedKmh)}%`
     place.textContent = of.place(cursorM - startM, stop?.name ?? '', (stop?.m ?? cursorM) - cursorM)
     speed.textContent = own ? of.speed(own.speedKmh) : of.missing
-    last.textContent = old ? of.before(old.speedKmh) : ''
+    last.textContent = old ? of.before(previousName, old.speedKmh) : ''
     allowed.textContent = own ? of.limit(own.limitKmh) : ''
     lever.textContent = own ? of.handle(own.handle) : ''
     plot.setAttribute('aria-valuenow', String(Math.round(cursorM - startM)))

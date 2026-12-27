@@ -1,7 +1,7 @@
 import type { Block, BlockKind } from './city-blocks.ts'
 import type { Flat } from './city-geometry.ts'
 import { areaM2, frameOf, planOf, roofOf, spotIn, tidied, type Frame, type Outline, type Patch, type Ring } from './building-shape.ts'
-import { lookHere, lookOf, styleFor, type Look } from './building-styles.ts'
+import { farMostM, lookHere, lookOf, styleFor, type Look } from './building-styles.ts'
 import { BUILT, HERE } from './city-style.ts'
 
 // 一栋楼：外圈、高度、样子，再拆成墙和屋面。有资料的照资料的外圈，没有的在给定的长方形里挑一种轮廓，后面同一套画法。
@@ -46,8 +46,8 @@ export type FacesStreet = ((wall: FrontWall, isAny?: boolean) => boolean) & { /*
 
 function bodyOf(outer: Ring, holes: readonly Ring[], baseM: number, topM: number, use: BuildingUse, seed: number, estateSeed: number, facesStreet?: FacesStreet): Body | null {
   if (outer.length < 3) return null
-  const frame = frameOf(outer), planM2 = areaM2(outer), own = pickOf(seed), estate = pickOf(estateSeed), heightM = topM - baseM, style = styleFor(use, heightM, planM2, estate(20)), isPitchable = holes.length === 0 && outer.length <= 14 && frame.deepM < (style === 'works' ? 70 : style === 'station' ? 40 : 19)
-  const look = (BUILT && lookHere(BUILT, use, heightM, isPitchable, estate, own, { x: frame.x, z: frame.z, planM2, isWhole: HERE !== null, isAtStreet: () => facesStreet !== undefined && sidesOf(outer).some((wall) => facesStreet(wall)) })) ?? lookOf(style, heightM, isPitchable, estate, own)
+  const frame = frameOf(outer), planM2 = areaM2(outer), own = pickOf(seed), estate = pickOf(estateSeed), heightM = topM - baseM, style = styleFor(use, heightM, planM2, estate(20)), deepM = holes.length === 0 ? frame.deepM : Infinity, isPitchable = outer.length <= 14 && deepM < (style === 'works' ? 70 : style === 'station' ? 40 : 19)
+  const look = (BUILT && lookHere(BUILT, use, heightM, isPitchable, estate, own, { x: frame.x, z: frame.z, planM2, wholeDeepM: frame.deepM, deepM, isWhole: HERE !== null, isAtStreet: () => facesStreet !== undefined && sidesOf(outer).some((wall) => facesStreet(wall)) })) ?? lookOf(style, heightM, isPitchable, estate, own)
   const { patches, riseM } = roofOf(outer, holes, topM, look.roofKind), c = Math.cos(frame.turnRad), s = Math.sin(frame.turnRad), made: Wall[] = []
   // 示意的铺子前后都开；有资料的只开朝街的，本来就是店却没靠着街的开正面
   const canShop = baseM === 0 && heightM >= LEAST_SHOP_M && (facesStreet && !look.own ? look.hasShops || SHOP_STYLES.has(style) : look.hasShops)
@@ -75,7 +75,9 @@ const OUTLINES: Readonly<Record<BlockKind, Outline>> = { lane: 'lane', slab: 'jo
 const USES: Readonly<Record<BlockKind, BuildingUse>> = { lane: 'lane', slab: 'slab', tower: 'tower', podium: 'mall', office: 'office', shed: 'works', mass: 'other', mapped: 'other', crown: 'crown', shop: 'shop', house: 'house' }
 /** 示意街区里的一栋 */
 export function schematicBody(block: Block): Body | null {
-  const { x, z, eastWestM, northSouthM, heightM, baseM, turnRad, tone, kind, estate } = block, seed = seedOf(Math.round(x * 4), Math.round(z * 4), Math.floor(tone * 4096)), own = pickOf(seed)
+  const { x, z, eastWestM, northSouthM, baseM, turnRad, tone, kind, estate } = block, mostM = BUILT ? farMostM(BUILT.types, x, z) : Infinity, heightM = Math.min(block.heightM, mostM)
+  if (baseM > 0 && mostM < Infinity) return null // 压低以后，叠在上面的不要了
+  const seed = seedOf(Math.round(x * 4), Math.round(z * 4), Math.floor(tone * 4096)), own = pickOf(seed)
   const estateSeed = estate ?? seedOf(Math.floor(x / ESTATE_M), Math.floor(z / ESTATE_M), 5), plan = planOf(OUTLINES[kind], eastWestM, northSouthM, (use) => (kind === 'tower' || kind === 'slab' ? dice(estateSeed, use, 9) : own(use + 40)))
   const toCity = (list: readonly (readonly [number, number])[]): Flat[] => list.map(([right, down]) => spotIn(block, right, down))
   // 低矮的大楼不都是商场

@@ -25,6 +25,8 @@ export interface TrafficOptions {
   readonly only?: readonly string[] | undefined
   readonly clock: TripClock; readonly seed: number
   readonly breaks?: Breaks
+  /** 见 TrafficTrip */
+  readonly halts?: readonly number[] | undefined
   /** 这一趟路上的事，里面有没有「前车未走」 */
   readonly events?: readonly PlannedEvent[]
 }
@@ -47,26 +49,32 @@ export function leftAt(leaves: readonly LeaveNote[], timeS: number, startS: numb
   return left
 }
 
-export function watchTraffic({ routes, route, stations, only, clock: { startS, departS }, seed, breaks, events = [] }: TrafficOptions): TrafficWatch {
-  const plan = planTraffic({ routes, route, plan: { stations }, only, clockS: startS, departS, seed, breaks }), { flows, ahead, headwayS } = plan, event = events.find((own) => own.kind === 'ahead')
-  const looks = new Map([route, ...flows.map((flow) => flow.route)].map((own) => { const train = trainOf(own.id, null); return [own.id, { fleet: train.fleet.id, shape: shapeOfTrain(train, own.info.line) }] }))
+export function watchTraffic({ routes, route, stations, only, clock: { startS, departS }, seed, breaks, halts, events = [] }: TrafficOptions): TrafficWatch {
+  const plan = planTraffic({ routes, route, plan: { stations }, only, clockS: startS, departS, seed, breaks, halts }), { flows, ahead, headwayS } = plan, event = events.find((own) => own.kind === 'ahead')
+  const looks = new Map<string, Pick<OtherTrain, 'fleet' | 'shape'>>()
+  /** 车头上写着线号，所以线不同就算另一种车 */
+  function lookOf(own: RouteGeometry, line: string): Pick<OtherTrain, 'fleet' | 'shape'> {
+    const key = `${own.id}|${line}`, known = looks.get(key), train = trainOf(own.id, null), look = known ?? { fleet: `${train.fleet.id}|${line}`, shape: shapeOfTrain(train, line) }
+    if (!known) looks.set(key, look)
+    return look
+  }
   /** 停着的那一站开哪一侧门。没有资料就两侧一起 */
-  function sideOf({ id, info, lengthM, loop }: RouteGeometry, { stopsM }: LineRun, stop: number): DoorSide | null {
+  function sideOf({ id, info, lengthM, loop }: RouteGeometry, { stopsM }: LineRun, stop: number, way: OtherTrain['way']): DoorSide | null {
+    // 对向的车每站都排了，停的地方又挪过，照第几站认
+    if (way !== 'ahead') { const own = info.stops[stop % info.stops.length]; return own ? doorOf(id, own.station).side : null }
     const anyM = stopsM[stop] ?? 0, m = loop ? anyM - Math.floor(anyM / lengthM) * lengthM : anyM, at = info.stops.find((own) => Math.abs(own.m - m) < 1)
     return at ? doorOf(id, at.station).side : null
   }
-  const trainFrom = (own: RouteGeometry, run: LineRun, way: OtherTrain['way'], { x, v, stop, door, shown = 1 }: Place): OtherTrain[] => {
-    const look = looks.get(own.id)
-    return look ? [{ ...look, way, frontM: x, speedMs: v, door, doorSide: door > 0 ? sideOf(own, run, stop) : null, shown }] : []
-  }
+  const trainFrom = (own: RouteGeometry, run: LineRun, way: OtherTrain['way'], { x, v, stop, door, shown = 1 }: Place, line = own.info.line, id?: string): OtherTrain[] =>
+    [{ ...(id !== undefined && { id }), ...lookOf(own, line), way, frontM: x, speedMs: v, door, doorSide: door > 0 ? sideOf(own, run, stop, way) : null, shown }]
   const inside = ({ loop, lengthM }: RouteGeometry, m: number): number => (loop ? m : Math.max(0, Math.min(lengthM, m)))
   return {
     plan,
     at(timeS, frontM, leaves) {
       const clockS = startS + timeS, here = route.poseAt(inside(route, frontM))
-      const facing = flows.flatMap(({ route: own, options }, i) => flowAt(options, clockS).flatMap((place) => {
+      const facing = flows.flatMap(({ route: own, options, lineOf }, i) => flowAt(options, clockS).flatMap((place) => {
         const { x, z } = own.poseAt(inside(own, place.x))
-        return Math.hypot(x - here.x, z - here.z) < NEAR_M ? trainFrom(own, options.run, i === 0 ? 'opposite' : 'beside', place) : []
+        return Math.hypot(x - here.x, z - here.z) < NEAR_M ? trainFrom(own, options.run, own === flows[0]?.route ? 'opposite' : 'beside', place, lineOf(place.id), `${i} ${place.id}`) : []
       }))
       const closed = event && leaves.find(({ kind, stop, timeS: at }) => kind === 'closed' && stop === event.stop && at <= timeS)
       const front = aheadAt(ahead, clockS, leftAt(leaves, timeS, startS), event && { event, startS: closed ? startS + closed.timeS : null })

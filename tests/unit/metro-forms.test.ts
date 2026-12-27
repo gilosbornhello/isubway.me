@@ -9,7 +9,7 @@ const network = JSON.parse(readFileSync(new URL('../../data/shanghai/network.jso
 test('523 个分线站各有一种站台形式和来源；没登记的未知，不猜', () => {
   assert.deepEqual(formProblems(FORM_CONFIG, network), [])
   assert.equal(network.lines.reduce((sum, { stations }) => sum + stations.length, 0), 523)
-  for (const [station, form] of [['11/huaqiao', 'side'], ['3/north-jiangyang-road', 'side'], ['7/huamu-road', 'island'], ['9/caolu', 'island'], ['17/hongqiao-railway-station', 'island'], ['10/hangzhong-road', 'island'], ['18/longyang-road', 'island'], ['18/yuqiao', 'side'], ['11/caoyang-road', 'stacked'], ['14/caoyang-road', 'mixed'], ['6/gangcheng-road', 'mixed'], ['4/nanpu-bridge', 'stacked']] as const) {
+  for (const [station, form] of [['11/huaqiao', 'side'], ['3/north-jiangyang-road', 'side'], ['7/huamu-road', 'island'], ['9/caolu', 'island'], ['17/hongqiao-railway-station', 'island'], ['10/hangzhong-road', 'island'], ['18/longyang-road', 'island'], ['18/yuqiao', 'side'], ['11/caoyang-road', 'stacked'], ['14/caoyang-road', 'mixed'], ['6/gangcheng-road', 'mixed'], ['4/nanpu-bridge', 'stacked'], ['pujiang/shendu-highway', 'mixed'], ['pujiang/huizhen-road', 'island'], ['pujiang/sanlu-highway', 'side']] as const) {
     const fact = platformFormOf(station)
     assert.deepEqual([fact.form, fact.level], [form, 'public'], station)
     assert.match(formSourceOf(fact.source ?? '').url, /^https:/)

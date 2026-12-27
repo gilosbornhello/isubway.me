@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { metroRoom } from '../../src/world/main-rail-metro.ts'
+import { metroBeside } from '../../src/world/main-rail-near.ts'
 import { mainRailAround, MOST, PART, planMainRail, RAIL_M, type MainRailData, type MainTrack } from '../../src/world/main-rail.ts'
 
 const track = (id: number, x: number, from: number, to: number, own: Partial<MainTrack> = {}): MainTrack => ({ id, points: [{ x, z: from }, { x, z: to }], power: 'overhead', bridge: false, tunnel: false, layer: 0, ends: [-1, -1], ...own })
@@ -66,3 +68,55 @@ test('国铁站台：头顶已有资料里的雨棚或站房，就不再搭示�
 })
 
 test('国铁股道：没有数据就什么都不画', () => assert.deepEqual(mainRailAround(planMainRail({ ...bare, tracks: [] }), { x: 0, z: 0 }), { quads: [], boxes: [] }))
+
+test('国铁路堤：旁边贴着地有地铁就立挡墙，坡脚不伸进地铁的道床；另一边照旧放坡', () => {
+  const tracks = [track(1, 0, -300, -100, { ends: [-1, 7] }), track(2, 0, -100, 100, { bridge: true, layer: 1, ends: [7, 8] })], metro = [{ x: 14, y: 0.6, z: -320 }, { x: 5, y: 0.6, z: -80 }]
+  const banks = (besideAt?: MainRailData['besideAt']) => mainRailAround(planMainRail({ ...bare, tracks, ...(besideAt && { besideAt }) }), { x: 0, z: -200 }).quads.filter(({ part }) => part === PART.bank || part === PART.wall)
+  const spill = (list: ReturnType<typeof banks>) => list.flatMap(({ corners }) => corners).filter(({ x, y, z }) => y < 0.1 && x > 14 - 9 * (z + 320) / 240 - 3).length
+  assert.ok(spill(banks()) > 0, '不让的话坡脚本来会伸过去')
+  assert.equal(spill(banks(metroBeside([metro]))), 0)
+  const west = (list: ReturnType<typeof banks>) => Math.min(...list.flatMap(({ corners }) => corners.map(({ x }) => x)))
+  assert.equal(west(banks(metroBeside([metro]))), west(banks()))
+  // 高架桥从上面过，不用让
+  assert.equal(spill(banks(metroBeside([metro.map((p) => ({ ...p, y: 9 }))]))), spill(banks()))
+})
+
+const spotsBy = (data: MainRailData) => planMainRail(data).runs.flatMap(({ track: { id, bridge }, spots }) => spots.map((p) => ({ ...p, id, bridge }))).sort((a, b) => a.z - b.z)
+test('国铁接着地铁走的是同一股道：接头处高低一样，再高的桥也从那里按坡度起', () => {
+  // 地铁高架 11 米，从南边来到 z = 0 为止；国铁长桥写着第三层，自己算是 18 米
+  const metro = metroRoom([[{ x: 0, y: 11, z: 400 }, { x: 0, y: 11, z: 0 }]]), tracks = [track(1, 0, -900, 0, { bridge: true, layer: 3, ends: [7, -1] }), track(2, 0, -1800, -900, { bridge: true, layer: 3, ends: [-1, 7] })]
+  const high = spotsBy({ ...bare, tracks, metro })
+  assert.ok(Math.abs((high.at(-1)?.y ?? 0) - 11) < 0.02, `${high.at(-1)?.y}`)
+  high.slice(1).forEach((p, i) => { const q = high[i]; if (q) assert.ok(Math.abs(p.y - q.y) <= Math.abs(p.z - q.z) * 0.021 + 0.02, `${q.z} 到 ${p.z}`) })
+  assert.equal(high[0]?.y, 18)
+  assert.equal(spotsBy({ ...bare, tracks }).at(-1)?.y, 18, '不看地铁的话本来差 7 米')
+  // 朝向不接着的不算
+  assert.equal(spotsBy({ ...bare, tracks, metro: metroRoom([[{ x: 400, y: 11, z: 0 }, { x: 0, y: 11, z: 0 }]]) }).at(-1)?.y, 18)
+})
+test('国铁接着地铁走：平面上差的十几厘米往里匀开，接头处轨不错开，远处照资料', () => {
+  const metro = metroRoom([[{ x: 0.3, y: 11, z: 400 }, { x: 0.3, y: 11, z: 0 }]]), spots = spotsBy({ ...bare, tracks: [track(1, 0, -900, 0, { bridge: true, layer: 3 })], metro }), end = spots.at(-1)
+  assert.ok(end && Math.abs(end.x - 0.3) < 1e-6 && Math.abs(end.z) < 1e-6, JSON.stringify(end))
+  assert.ok(spots.filter(({ z }) => z < -61).every(({ x }) => Math.abs(x) < 1e-9) && spots.some(({ x }) => x > 0.05 && x < 0.25))
+})
+test('国铁和贴着地的地铁相交：桥抬到车碰不着，地铁在路堑里的架小桥，都在地面的从底下过', () => {
+  const across = (y: number) => metroRoom([[{ x: -300, y, z: 0 }, { x: 300, y, z: 0 }]]), at = (own: Partial<MainTrack>, y: number) => spotsBy({ ...bare, tracks: [track(1, 0, -600, 600, own)], metro: across(y) }), near = (list: ReturnType<typeof at>, m: number) => list.filter(({ z }) => Math.abs(z) < m)
+  // 地图上写着是桥，底下没有路也要抬
+  assert.ok(Math.min(...spotsBy({ ...bare, tracks: [track(1, 0, -40, 40, { bridge: true, layer: 1 })], metro: across(0.3) }).map(({ y }) => y)) >= 6)
+  const over = near(at({}, -2), 6)
+  assert.ok(over.length > 1 && over.some(({ bridge }) => bridge) && over.every(({ y }) => y - 1.7 > -2 + 3.8), JSON.stringify(over))
+  assert.equal(near(at({}, 0.3), 3.4).length, 0)
+  assert.ok(near(at({}, 0.3), 30).length > 0 && near(at({}, 8), 10).length > 0, '高架从上面过的照旧')
+})
+test('国铁站台、雨棚和支柱给旁边的地铁让出车身', () => {
+  const metro = [{ x: 12.4, y: 0.8, z: -300 }, { x: 8.2, y: 0.8, z: 300 }], xAt = (z: number) => 12.4 - 4.2 * (z + 300) / 600
+  const parts = (own?: Partial<MainRailData>) => mainRailAround(planMainRail({ ...bare, tracks: [track(1, 0, -300, 300), track(2, 16, -300, 300)], platforms: [{ id: 1, shape: 'area', points: [{ x: 2, z: -150 }, { x: 10, z: -150 }, { x: 10, z: 150 }, { x: 2, z: 150 }] }], ...own }), { x: 5, z: 0 })
+  const bitten = ({ quads, boxes }: ReturnType<typeof parts>) => [...quads.filter(({ part }) => part === PART.tile || part === PART.edge).flatMap(({ corners }) => corners), ...boxes.filter(({ y, high }) => y < 4 && high > 4)].filter(({ x, z }) => Math.abs(x - xAt(z)) < 1.55).length
+  assert.ok(bitten(parts()) > 0, '不让的话本来会伸过来')
+  assert.equal(bitten(parts({ metro: metroRoom([metro]) })), 0)
+})
+test('国铁引道半坡上碰到路，不硬落到路面：桥头没有台阶，够高的从路上跨过去', () => {
+  const tracks = [track(1, 0, -900, 0, { ends: [-1, 7] }), track(2, 0, 0, 400, { bridge: true, layer: 1, ends: [7, -1] })], at = (z: number) => spotsBy({ ...bare, tracks, roadsOn: ({ id }) => (id === 1 ? [{ x: 0, z }] : []) })
+  for (const z of [-20, -300, -700]) at(z).forEach((p, i, all) => { const q = all[i - 1]; if (q) assert.ok(Math.abs(p.y - q.y) <= Math.abs(p.z - q.z) * 0.021 + 0.05, `路在 ${z}：${q.z} 到 ${p.z} 差 ${(p.y - q.y).toFixed(2)}`) })
+  assert.ok(at(-20).some(({ id, bridge }) => id === 1 && bridge) && at(-300).every(({ id, bridge }) => id !== 1 || !bridge))
+  assert.ok(Math.min(...at(-700).map(({ y }) => y)) < 0.15, '落到地面以后的才是平交道口')
+})

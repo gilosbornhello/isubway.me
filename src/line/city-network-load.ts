@@ -1,14 +1,15 @@
 import { readJson, readPack, type ReadJson } from './city-entry.ts'
 import { openedCity, openedCredit } from './opened-city.ts'
+import { splitGroups, splitsNow } from './metro-transfers.ts'
 import { loadShanghaiNetwork, SHANGHAI_DATA } from './shanghai-load.ts'
 import type { MetroNetwork, ShanghaiCity, ShanghaiCorridor } from './shanghai-schema.ts'
 import { validateNetwork } from './shanghai-validate.ts'
 
-// 现在开的城的线网。上海照旧走 shanghai-load.ts。
+// 现在开的城的线网。上海照旧走 shanghai-load.ts，读完再把要出站换乘的同名站拆开。
 
 export async function loadNetwork(read: ReadJson = readJson): Promise<MetroNetwork> {
   const own = openedCity()
-  if (!own) return loadShanghaiNetwork(read)
+  if (!own) return splitGroups(await loadShanghaiNetwork(read), splitsNow())
   const raw = await readPack(own, 'network', own.entry.network, read), { counts, attribution } = own.manifest
   const problems = validateNetwork(raw, { counts, attribution })
   if (problems.length > 0) throw new Error(`${own.entry.id} 的线网不合格：\n${problems.slice(0, 20).map(({ rule, path, message }) => `[${rule}] ${path}：${message}`).join('\n')}`)

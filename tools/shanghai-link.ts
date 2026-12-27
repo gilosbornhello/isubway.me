@@ -13,7 +13,7 @@ const SAME_POINT_M = 0.02
 export function buildSampleLink(network: NetworkDraft, polyline: readonly { m: number; x: number; y: number }[], line: Line): ShanghaiNetwork['sampleLink'] {
   const [section] = DRIVABLE
   if (!section) throw new Error('没有登记样板段')
-  const routes = createShanghaiRoutes(network), route = routes.route(section.route)
+  const routes = createShanghaiRoutes({ ...network, hash: undefined }) /* 对照表照地图原线量 */, route = routes.route(section.route)
   const pairs = polyline.map(({ m, x, y }): [number, number] => {
     const hit = route.project(x, -y)
     if (hit.offsetM > SAME_POINT_M) throw new Error(`样板折点 ${m} 离全网线形 ${hit.offsetM.toFixed(3)} m，两份资料已不是同一条线`)

@@ -3,10 +3,11 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { looksFor } from '../../src/app/metro-stations.ts'
 import { mostShownKmh } from '../../src/app/metro-limits-run.ts'
+import { trainsOf } from '../../src/line/metro-cabs.ts'
 import { doorOf } from '../../src/line/metro-doors.ts'
 import { fleetOf, rulesOf, servicesOf } from '../../src/line/metro-fleet.ts'
 import { platformFormOf } from '../../src/line/metro-forms.ts'
-import { powerOf } from '../../src/line/metro-power.ts'
+import { powerOf, powerSourceOf } from '../../src/line/metro-power.ts'
 import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { doorLine } from '../../src/ui/metro-doors.ts'
 import { trainName } from '../../src/ui/metro-fleet.ts'
@@ -51,7 +52,9 @@ test('供电：画了接触网的说支柱和悬挂，有第三轨的才说第�
     assert.equal(own !== null && own.says.includes('断开'), powerOf(id)?.value === 'third-rail', id)
     if (own) assert.match(own.says, /示意/)
   }
-  assert.ok(powerNote('18') && powerParts('18'), '没有定论的线两句都有')
+  // 18 号线有定论了：不再说未知，说接触网，来源查得到。没有定论的说法见 power-doubt.test.ts
+  assert.equal(powerNote('18'), null)
+  assert.deepEqual([powerParts('18')?.name, powerSourceOf(powerOf('18')?.source ?? '').publisher], ['接触网', '人民日报'])
 })
 
 test('节数是推定的 14 条交路，车名里节数后面标推定；别的不标', () => {
@@ -63,6 +66,20 @@ test('节数是推定的 14 条交路，车名里节数后面标推定；别的�
     if (!isGuess) assert.equal(trainName(fleet), fleet.name)
   }
   assert.equal(trainName(fleetOf('4-inner')), '6 节（推定）A 型车')
+})
+
+test('换了一款车，节数、车长、门数和它们的等级都是这款车自己的，不照代表列车写', () => {
+  const others = drivable.flatMap(({ id }) => trainsOf(id).slice(1))
+  assert.deepEqual([...new Set(others.map(({ fleet }) => trainName(fleet)))].sort(), ['6 节 C 型车', '两列 3 节 A 型车连着开'].sort())
+  for (const { fleet, facts } of others) {
+    for (const key of ['cars', 'lengthM', 'doorsPerCar'] as const) {
+      const own = facts?.[key]
+      if (!own) continue
+      assert.equal(fleet.facts[key].value, fleet[key], `${fleet.id} ${key}`)
+      assert.equal(fleet.facts[key].level, own.level === 'inferred' || own.level === 'unknown' ? 'inferred' : 'public', `${fleet.id} ${key}`)
+      assert.equal(fleet.facts[key].source, own.sources[0], `${fleet.id} ${key}`)
+    }
+  }
 })
 
 test('轻松开：驾驶台小窗的“最快”不高于限速牌；看守照旧不管', () => {

@@ -22,7 +22,7 @@ import { openStationCard } from './station-card.ts'
 import { hasWebGl2, showCrash, showLoadFailed, showLoading } from './status.ts'
 import { showReports } from './reporter.ts'
 import type { Store } from './store.ts'
-import { mayWarm, warmLater, warmNow } from './warm.ts'
+import { isSlowHome, mayWarm, warmLater, warmNow } from './warm.ts'
 
 /** 没有三维画面时，车站介绍先翻到这一站，再由玩家挑别的 */
 const FIRST_STATION = '1/xujiahui'
@@ -106,15 +106,19 @@ export function openApp(root: HTMLElement, { load, store, build, launch = null, 
     /** 三站挑战、短程、练习都要有资料才放出来，不借上海的 */
     const cities = openCities(), hasTrial = isShanghai(), hasRides = cityHas('metro-rides') && rides().length > 0
     const cityWays = { ...(hasRides && { onRide: openMetro, onPractice }), onCity: (id: string) => { keepCity(id); window.location.assign(cityHref(id, window.location.pathname)) } }
+    /** 城市护照的小结，别的城不用读线网 */
+    const stampedIn = (id: string) => { const stamps = journal.loadStamps(id); return stamps && { count: Object.keys(stamps.lines).length, of: stamps.of } }
     function showStart(): void {
       onHome()
       const isMissingNow = isCityMissing && !hasSaidMissing
       hasSaidMissing = true
       const { history: { runs }, problems } = game.view, duty = journal.loadDuty()?.where
       const resume = duty ? { label: dutyText.resume.open, note: dutyText.resume.note(duty.line, duty.from, duty.to, duty.station, duty.isAt, gapOf(duty.lateS)), onOpen: () => openMetro(null, null, { opening: { kind: 'resume' } }) } : null
-      show(() => withPad(openStart(root, { line: linePackage, difficulty: game.settings.difficulty, lastRun: runs.at(-1) ?? null, problems, ...(cities.length > 1 && { cities: { now: cityId(), all: cities } }), isCityMissing: isMissingNow, bare: hasTrial ? null : { credit: cityCredit() } }, { onDifficulty, onStart, onAtlas, onMetro, onHandbook, ...cityWays, resume, onSettings, onSources, reports: { count: store.loadReports().length, onOpen: () => show(() => showReports(root, store, showStart)) } })))
+      show(() => withPad(openStart(root, { line: linePackage, difficulty: game.settings.difficulty, lastRun: runs.at(-1) ?? null, problems, ...(cities.length > 1 && { cities: { now: cityId(), all: cities.map((own) => ({ ...own, stamped: stampedIn(own.id) })) } }), isCityMissing: isMissingNow, bare: hasTrial ? null : { credit: cityCredit() } }, { onDifficulty, onStart, onAtlas, onMetro, onHandbook, ...cityWays, resume, onSettings, onSources, reports: { count: store.loadReports().length, onOpen: () => show(() => showReports(root, store, showStart)) } })))
       whenIdle(() => {
         if (!mayWarm()) return
+        // 网慢时只备开车要的，别的点开再说，不去抢
+        if (isSlowHome()) { warmLater('metro'); return }
         drivePart.load().then(() => whenIdle(() => { if (root.querySelector('.start')) warmLater('metro') })).catch(() => undefined) // 全网的多，排在驾驶室后面。已经开车了就不抢
         settingsPart.prefetch()
         sourcesPart.load().then(({ prepareSources }) => prepareSources()).catch(() => undefined) // 之后断网也列得全
@@ -148,7 +152,7 @@ export function openApp(root: HTMLElement, { load, store, build, launch = null, 
     /** 选一样练习或值守，开完回到这一页 */
     function onPractice(): void {
       show(() => {
-        const close = openPart(root, practicePart, ({ openPracticePage }) => openPracticePage(root, { onTask: (task) => openMetro(null, null, { task, onExit: onPractice }), onExit: showStart }), { onBack: showStart })
+        const close = openPart(root, practicePart, ({ openPracticePage }) => openPracticePage(root, { onTask: (task) => openMetro(null, null, { task, onExit: onPractice }), onShift: () => openMetro(null, null, { opening: { kind: 'shift' }, onExit: onPractice }), onExit: showStart }), { onBack: showStart })
         const detach = attachPadMenu(root, () => { const node = root.querySelector<HTMLElement>('.practice'); return node && { node, first: '.practice-card' } })
         return () => { detach(); close() }
       })

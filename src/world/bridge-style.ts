@@ -1,4 +1,5 @@
 import type { BridgeKind, StreetStyle } from '../line/street-style.ts'
+import { isHeld } from '../line/span-bridges.ts'
 import { createShanghaiRoutes } from '../line/shanghai-route.ts'
 import type { PierPlan, PierSpot } from '../line/pier-plan.ts'
 import type { MetroNetwork } from '../line/shanghai-schema.ts'
@@ -6,6 +7,7 @@ import { Vector3, type BufferGeometry } from 'three'
 import type { Block } from './city-blocks.ts'
 import { createBars } from './city-bridge.ts'
 import type { Deck, Flat, Point, Rgb } from './city-geometry.ts'
+import { bridgeRuns } from './city-viaducts.ts'
 import { inkOf } from './city-style.ts'
 import { ticks, type Range } from './frame.ts'
 
@@ -20,6 +22,10 @@ const SUNK_M = 0.46
 const LEAST_HALF_M = 2.3
 /** 高低差这么多就不是同一座桥 */
 const STACK_M = 2.5
+/** 并排的两股高低差过了这么多，就不架在同一道横梁上：高的那股的梁会伸进低的那股的车里 */
+const LEVEL_M = 0.9
+/** 车顶连设备离轨面多高，和 main-rail-metro.ts 同一个数 */
+const CAR_M = 4
 /** 拱的柱子挪开以后，架在上面的横梁多高 */
 const CROSS_M = 1.2
 /** 柱子放不下、空过去的是第几排。拱要跨过它连成一孔 */
@@ -55,8 +61,8 @@ export function bridgeAt({ x, z }: Flat): Spot | null {
     const a = line[i - 1]
     if (!a || Math.abs(a.x - x) + Math.abs(a.z - z) > ON_M * 3) return
     const dx = b.x - a.x, dz = b.z - a.z, long2 = dx * dx + dz * dz || 1, on = ((x - a.x) * dx + (z - a.z) * dz) / long2, t = Math.max(0, Math.min(1, on)), awayM = Math.hypot(a.x + dx * t - x, a.z + dz * t - z)
-    if (awayM < near) { near = awayM; // 桁架有头有尾，还没走到的地方照平常的桥立柱子
-      out = kind.truss && (i === 1 ? on < 0 : i === line.length - 1 && on > 1) ? { kind: plain, alongM: null } : { kind, span, gaps, alongM: a.m + (b.m - a.m) * t } }
+    if (awayM < near) { near = awayM; // 有头有尾，还没走到的地方照平常的桥立柱子。拱要连着画到头，不截
+      out = !isVault(kind) && (i === 1 ? on < 0 : i === line.length - 1 && on > 1) ? { kind: plain, alongM: null } : { kind, span, gaps, alongM: a.m + (b.m - a.m) * t } }
   })
   return out
 }
@@ -89,6 +95,11 @@ export function beamOf(kind: BridgeKind, by: readonly [number, number]): readonl
   const [l, r] = legsOf(kind, by), { outM, acrossM, isOne } = kind.legs
   return isOne ? [by[0] - outM, by[1] + outM] : [l - acrossM / 2, r + acrossM / 2]
 }
+/** from 处还是、to 处已经不是，换过来的那一点 */
+function seamOf(isStill: (at: number) => boolean, from: number, to: number): number {
+  for (let i = 0; i < 12; i++) { const middle = (from + to) / 2; if (isStill(middle)) from = middle; else to = middle }
+  return to
+}
 /** 把一段按桥的种类分开。null 是没有自己的资料，照原来的画 */
 export function partsOf(at: (m: number) => Flat, { fromM, toM }: Range): { readonly range: Range; readonly kind: BridgeKind }[] | null {
   if (!usual) return null
@@ -96,6 +107,7 @@ export function partsOf(at: (m: number) => Flat, { fromM, toM }: Range): { reado
   marks.slice(1).forEach((to, i) => {
     const from = marks[i] ?? to, kind = bridgeAt(at((from + to) / 2))?.kind, last = out.at(-1)
     if (kind && last?.kind === kind) last.range = { fromM: last.range.fromM, toM: to }
+    else if (kind && last && (kind.isSingle || last.kind.isSingle)) { const m = seamOf((t) => bridgeAt(at(t))?.kind === last.kind, from - 5, (from + to) / 2); last.range = { fromM: last.range.fromM, toM: m }; out.push({ range: { fromM: m, toM: to }, kind }) }
     else if (kind) out.push({ range: { fromM: from, toM: to }, kind })
   })
   return out
@@ -112,6 +124,8 @@ export interface Bent extends Point { readonly kind: BridgeKind; readonly by: re
 /** 柱子往外、往里挪过以后横梁从哪到哪 */
 export function bentOf(kind: BridgeKind, by: readonly [number, number], spot?: PierSpot): { readonly legs: readonly number[]; readonly beam: readonly [number, number]; readonly beamM: number } {
   const { acrossM, isOne, beamM } = kind.legs, usualLegs = legsOf(kind, by), legs = spot?.legs.length ? spot.legs : isOne ? [usualLegs[0]] : usualLegs, [l, r] = beamOf(kind, by)
+  // 紧挨着一条低得多的股道：只有一根，托梁只够托住自己的纵梁，车从旁边过得去
+  if (spot?.isSlim) { const [at = 0] = spot.legs; return { legs: [at], beam: [Math.min(-kind.farM, at - acrossM / 2), Math.max(kind.farM, at + acrossM / 2)], beamM: beamM || CROSS_M } }
   // 拱平常没有横梁，柱子挪开了才要一根
   return { legs, beam: [Math.min(l, ...legs.map((x) => x - acrossM / 2)), Math.max(r, ...legs.map((x) => x + acrossM / 2))], beamM: beamM || (spot ? CROSS_M : 0) }
 }
@@ -177,25 +191,28 @@ function trussesOf(bents: readonly Bent[]): BufferGeometry | null {
 const RIBS = 6
 interface Piece { readonly kind: BridgeKind; readonly points: Point[]; readonly depths: number[] }
 const isVault = ({ lowM: [middle, leg] }: BridgeKind): boolean => middle !== leg
-/** 全市那一份：桥面和柱子。bridges 是已经取平的一段段桥。没有自己的资料时是 null */
-export function* ownBridges(bridges: readonly (readonly Point[])[], thin: (line: readonly Point[]) => Point[]): Generator<void, { readonly decks: Deck[]; readonly piers: Block[]; readonly bents: readonly Bent[]; readonly trusses: BufferGeometry | null } | null> {
+/** 全市那一份：桥面和柱子。tracks 是已经取平的一段段露天轨道，贴着地的也要：旁边低下去的股道，横梁要让开。sunk 是连路堑里的也算上的那一份，只用来让。没有自己的资料时是 null */
+export function* ownBridges(tracks: readonly (readonly Point[])[], thin: (line: readonly Point[]) => Point[], sunk: readonly (readonly Point[])[] = []): Generator<void, { readonly decks: Deck[]; readonly piers: Block[]; readonly bents: readonly Bent[]; readonly trusses: BufferGeometry | null } | null> {
   if (!usual) return null
-  const cells = new Map<string, { readonly a: Point; readonly b: Point }[]>(), stood = new Map<string, (Point & { readonly kind: BridgeKind; readonly halfM: number })[]>(), pieces: Piece[] = [], bents: Bent[] = []
-  for (const line of bridges) line.forEach((b, i) => { const a = line[i - 1]; if (a) keep(cells, keyOf((a.x + b.x) / 2, (a.z + b.z) / 2), { a, b }) })
+  const bridges = bridgeRuns(tracks), cells = new Map<string, { readonly a: Point; readonly b: Point }[]>(), stood = new Map<string, (Point & { readonly kind: BridgeKind; readonly halfM: number })[]>(), pieces: Piece[] = [], bents: Bent[] = []
+  for (const line of [...tracks, ...sunk]) line.forEach((b, i) => { const a = line[i - 1]; if (a) keep(cells, keyOf((a.x + b.x) / 2, (a.z + b.z) / 2), { a, b }) })
   /** 一排两根柱子，旁边一起架着的几股道都托住 */
-  const stand = ({ kind, span }: Spot, bent: number, p: Point, ux: number, uz: number): void => {
-    const offs = [0]
+  const stand = ({ kind, span }: Spot, bent: number, p: Point, ux: number, uz: number, isMust = false): void => {
+    const offs = [0], lows: number[] = []
     let isStood = false
     around(cells, p, ({ a, b }) => {
       const dx = b.x - a.x, dz = b.z - a.z, t = ((p.x - a.x) * dx + (p.z - a.z) * dz) / (dx * dx + dz * dz || 1)
-      if (t < 0 || t > 1 || Math.abs(a.y + (b.y - a.y) * t - p.y) > STACK_M) return
-      offs.push((a.z + dz * t - p.z) * ux - (a.x + dx * t - p.x) * uz)
+      const y = a.y + (b.y - a.y) * t, off = (a.z + dz * t - p.z) * ux - (a.x + dx * t - p.x) * uz
+      if (t < 0 || t > 1 || y > p.y + LEVEL_M) return
+      // 低得够不着横梁的，从底下过就是
+      if (y < p.y - LEVEL_M) { if (y + CAR_M > p.y - legTopOf(kind) - (kind.legs.beamM || CROSS_M)) lows.push(off) }
+      else offs.push(off)
     })
-    // 一股挨一股，隔得不远的都算这一排：车站里中间那股离两边远，也要托住
-    const reach = (side: 1 | -1): number => side * offs.map((v) => v * side).sort((v, w) => v - w).reduce((last, v) => (v - last < TWIN_M && v < TWIN_M * 2 ? Math.max(last, v) : last), 0), by = [reach(-1), reach(1)] as const
+    // 一股挨一股，隔得不远的都算这一排：车站里中间那股离两边远，也要托住。中间夹着一条低下去的，横梁跨不过去，各立各的
+    const reach = (side: 1 | -1): number => side * offs.map((v) => v * side).sort((v, w) => v - w).reduce((last, v) => (v - last < TWIN_M && v < TWIN_M * 2 && !lows.some((low) => low * side > last && low * side < v) ? Math.max(last, v) : last), 0), by = [reach(-1), reach(1)] as const
     const [from, to] = beamOf(kind, by), middle = { x: p.x - uz * (from + to) / 2, z: p.z + ux * (from + to) / 2 }
-    // 附近有一排，而且那一排托得住这一股，才不再立
-    around(stood, middle, ({ x, y, z, kind: own, halfM }) => { const dx = p.x - x, dz = p.z - z; if (Math.abs(y - p.y) < STACK_M && Math.abs(dx * ux + dz * uz) < Math.min(own.everyM, kind.everyM) * 0.6 && Math.abs(dz * ux - dx * uz) < halfM) isStood = true })
+    // 附近有一排，而且那一排托得住这一股，才不再立。桁架的墩在两孔接头，旁边有平常的柱子也要立
+    around(stood, middle, ({ x, y, z, kind: own, halfM }) => { const dx = p.x - x, dz = p.z - z; if ((own.truss || !kind.truss) && (!isMust || own === kind) && Math.abs(y - p.y) < LEVEL_M && Math.abs(dx * ux + dz * uz) < Math.min(own.everyM, kind.everyM) * 0.6 && Math.abs(dz * ux - dx * uz) < halfM) isStood = true })
     if (isStood) return
     keep(stood, keyOf(middle.x, middle.z), { ...middle, y: p.y, kind, halfM: (to - from) / 2 })
     bents.push({ ...p, kind, by, turnRad: Math.atan2(uz, ux), span, bent })
@@ -209,11 +226,17 @@ export function* ownBridges(bridges: readonly (readonly Point[])[], thin: (line:
       const middle = bridgeAt({ x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 }), longM = Math.hypot(b.x - a.x, b.z - a.z) || 1, count = Math.ceil(longM / (middle && isVault(middle.kind) ? 1 : 3.3)), ux = (b.x - a.x) / longM, uz = (b.z - a.z) / longM
       for (let k = i === 1 ? 0 : 1; k <= count; k++) {
         if (steps++ % 400 === 399) yield
-        const t = k / count, p: Point = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }, spot = bridgeAt(p)
+        const t = k / count
+        let p: Point = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }
+        const spot = bridgeAt(p)
         if (!spot) continue
         const { kind, alongM } = spot, m = alongM ?? wentM + longM * t, bent = bentNoOf(kind, m), ribOf = ({ everyM }: BridgeKind): number => Math.round(m / everyM * RIBS), rib = ribOf(kind), put = (own: Piece): void => { own.points.push(p); own.depths.push(lowOf(own.kind, ribOf(own.kind) / RIBS * own.kind.everyM, spot.gaps) - SUNK_M) }
         if (piece?.kind !== kind) {
+          // 两种桥接头的地方底下要有一排，不然前后两个半跨连成一大跨。拱和桁架的头一排自己有准位置
+          const last = piece?.kind, single = [kind, last].find((own) => own?.isSingle), from = Math.max(0, k - 1) / count
+          if (single) { const s = seamOf((v) => bridgeAt({ x: a.x + (b.x - a.x) * v, z: a.z + (b.z - a.z) * v })?.kind === last, from, t); p = { x: a.x + (b.x - a.x) * s, y: a.y + (b.y - a.y) * s, z: a.z + (b.z - a.z) * s } }
           if (piece) put(piece)
+          if (last && [kind, last].every((own) => !isVault(own) && !own.truss)) stand(single ? { ...spot, kind: single } : spot, bent, p, ux, uz, single !== undefined)
           piece = { kind, points: [], depths: [] }
           pieces.push(piece)
           put(piece)
@@ -226,12 +249,19 @@ export function* ownBridges(bridges: readonly (readonly Point[])[], thin: (line:
     }
   }
   const decks = pieces.filter(({ points }) => points.length > 1).map(({ kind, points, depths }): Deck => ({ points: (isVault(kind) ? points : thin(points)).map((p) => ({ ...p, y: p.y - SUNK_M })), halfM: kind.farM, depthM: kind.lowM[0] - SUNK_M, color: rgbOf(kind.color), ...(isVault(kind) && { depths }) }))
+  for (const own of pieces) {
+    const { kind, points } = own, [a, b] = [points[0], points.at(-1)]
+    if (!kind.isSingle || !a || !b) continue
+    // 大梁高出桥面的那一截，只在整座桥的两边，两股道中间没有
+    const longM = Math.hypot(b.x - a.x, b.z - a.z) || 1, nx = (a.z - b.z) / longM, nz = (b.x - a.x) / longM, [mate = 0] = pieces.flatMap((twin) => { const [c, d] = [twin.points[0], twin.points.at(-1)]; if (twin === own || twin.kind !== kind || !c || !d) return []; const off = ((c.x + d.x - a.x - b.x) * nx + (c.z + d.z - a.z - b.z) * nz) / 2; return Math.abs(off) < TWIN_M ? [off] : [] })
+    for (const side of [-1, 1]) if (side * mate <= 0) decks.push({ points: thin(points).map((p) => ({ x: p.x + nx * side * (kind.sideM - 0.16), z: p.z + nz * side * (kind.sideM - 0.16), y: p.y + kind.edge.topM - 0.05 })), halfM: 0.13, depthM: kind.edge.topM + SUNK_M, color: rgbOf(kind.edge.color) })
+  }
   yield
   const piers: Block[] = []
   for (const [i, bent] of bents.entries()) {
     if (i % 1000 === 999) yield
     const spot = plan?.far.get(i)
-    if (spot === null) continue
+    if (spot === null || isHeld(bent)) continue
     const own = standOf(bent, spot)
     keep(stands, keyOf(own.x, own.z), own)
     piers.push(...blocksOf(own, bent.y))

@@ -5,9 +5,15 @@
   .metro-go:has(.duty-start) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .metro-go:has(.duty-start) .metro-trip { grid-column: 1 / 3; }
 }
+/* 小窗口开大字：三个开关只留名字，省出几行给车站列表，和手机横屏一样 */
+@media (min-height: 501px) and (max-height: 720px) { :root[data-large-text='true'] .metro-go .metro-assist span { display: none; } }
 /* 两颗发车按钮并排，放在别的选项下面 */
 .menu .metro-go:has(.duty-start) .metro-begin { grid-area: 6 / 2 / 7 / 3; min-height: 52px; }
 .menu .duty-start .duty-begin { flex: 1; min-height: 44px; padding: 0 12px; white-space: nowrap; }
+.shift-start select:first-child { flex: 1; min-width: 0; }
+.shift-start p { flex: 0 0 100%; margin: 0; }
+.metro-go .shift-start { flex-wrap: wrap; grid-column: 1 / 3; }
+.menu .metro-go:has(.shift-start) .metro-begin { grid-area: 7 / 1 / 8 / 3; }
 .duty-start select { min-height: 44px; padding: 0 6px; border: 1px solid var(--quiet); border-radius: 3px; background: var(--ink); color: var(--text); font: inherit; font-size: 15px; }
 
 /* 在限速牌左边：左上角是远近滑杆和自动运行的小台 */
@@ -23,6 +29,9 @@
 .duty-strip[data-tone='good'] .duty-late { color: var(--teal); }
 .hud:has(.hud-desk.is-outside) .duty-strip { top: 74px; }
 
+/* 报站的字让到钟下面：终点站名长的线，字会伸到钟底下 */
+.hud:has(.duty-strip:not([hidden])) .hud-caption { top: 92px; }
+.hud:has(.hud-desk.is-outside):has(.duty-strip:not([hidden])) .hud-caption { top: 152px; }
 .duty-unsaved { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 8px; padding: 8px 12px; border-left: 5px solid var(--warm); background: var(--panel); }
 .duty-end { display: grid; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
 .duty-sum { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 18px; }
@@ -101,9 +110,19 @@ dialog.duty-turn::backdrop { background: none; }
   .metro-go:has(.duty-start) :is(.metro-mode, .metro-trip) { grid-column: 1 / 5; }
   .metro-go:has(.duty-start) .duty-start { grid-area: 2 / 3 / 3 / 4; }
   .menu .duty-start .duty-begin { padding: 0 6px; font-size: 14px; }
-  .duty-start select { display: none; }
+  .duty-start:not(.shift-start) select { display: none; }
   .menu .metro-go:has(.duty-start) .metro-begin { grid-area: 2 / 4 / 3 / 5; min-height: 44px; padding: 4px 6px; font-size: 16px; }
   .metro-go:has(.duty-start) .metro-summary { grid-area: 3 / 1 / 4 / 5; }
+  /* 平常选线：刹车提示和停几站同一行，一左一右，不另占一行；开法的说明让给它。手柄、开门侧那一行仍留给主按钮 */
+  .metro-go:has(.duty-start) .metro-brakes { grid-area: 3 / 1 / 4 / 5; justify-self: start; }
+  .metro-go:has(.duty-start):has(.metro-brake) .metro-summary { justify-self: end; }
+  .metro-go:has(.duty-start):has(.metro-brake) .metro-mode-note { display: none; }
+  /* 选班那一栏字长，占满一行；刹车提示放到「路上」左边的空处 */
+  .metro-go:has(.shift-start) .metro-summary { display: none; }
+  .metro-go:has(.shift-start) .shift-start { grid-area: 3 / 1 / 4 / 5; }
+  .metro-go:has(.shift-start) .metro-brakes { grid-area: 1 / 1 / 2 / 3; }
+  .menu .metro-go:has(.shift-start) .metro-begin { grid-area: 2 / 4 / 3 / 5; }
+  .shift-start p { display: none; }
   .duty-steps { grid-template-columns: 1fr 1fr; margin: 4px 0; }
   .replay .chart-legs, .replay .chart-legend, .replay .chart-remark { display: none; }
   .replay { padding: 2px 10px 4px; }
@@ -123,3 +142,14 @@ dialog.duty-turn::backdrop { background: none; }
   .duty-strip { right: 168px; gap: 0 8px; max-width: calc(100% - 262px); padding: 2px 8px 3px; }
   .duty-strip > :is(.duty-plan, small) { grid-column: 1 / 3; justify-self: start; max-width: 100%; overflow: hidden; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
 }
+
+.journey-stamp { color: var(--teal); font-size: 16px; }
+
+/* 和自己比 */
+.mate { padding-top: 10px; }
+.mate h2 { font-size: 17px; }
+.mate table { border-collapse: collapse; margin-top: 6px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.mate :is(th, td) { padding: 4px 24px 4px 0; border-top: 1px solid var(--rule); font-weight: 400; text-align: left; }
+.mate thead th { border: 0; color: var(--quiet); font-size: 13px; }
+.mate-kept { padding: 8px 0; color: var(--teal); }
+.mate-kept button { margin-left: 10px; min-height: 44px; }

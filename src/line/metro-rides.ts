@@ -29,13 +29,19 @@ export interface Ride {
   readonly passes: readonly string[]
   readonly km: number
   readonly title: string
+  /** 开得久的才有：照提示开大约几分钟，首页写出来 */
+  readonly minutes: number | null
   readonly sights: readonly RideSight[]
 }
 
 // JSON 里的字符串推不出字面量类型。内容由 rideProblems 逐项核对
-interface RawConfig { readonly rides: readonly (Omit<Ride, 'line' | 'service'> & { readonly service?: ServiceId })[] }
+type RawRide = Omit<Ride, 'line' | 'service' | 'minutes'> & { readonly service?: ServiceId; readonly line?: string; readonly minutes?: number }
+interface RawConfig { readonly rides: readonly RawRide[]; readonly options?: readonly RawRide[] }
+const listOf = (raws: readonly RawRide[] = []): readonly Ride[] => raws.map(({ service, line, minutes, ...ride }) => ({ ...ride, line: line ?? ride.id, service: service ?? null, minutes: minutes ?? null }))
 /** 这座城的全部短程，次序就是首页的次序 */
-export const rides = perCity('metro-rides', config, (raw): readonly Ride[] => (raw as RawConfig).rides.map(({ service, ...ride }) => ({ ...ride, line: ride.id, service: service ?? null })))
+export const rides = perCity('metro-rides', config, (raw) => listOf((raw as RawConfig).rides))
+/** 首页另外列出的可选段，开得比短程久。没有的城是空表 */
+export const optionalRides = perCity('metro-rides', config, (raw) => listOf((raw as RawConfig).options))
 
 /** 只认登记过的编号，一个字都不能差；别的一律 null */
-export const rideOf = (id: string | null): Ride | null => rides().find((ride) => ride.id === id) ?? null
+export const rideOf = (id: string | null): Ride | null => [...rides(), ...optionalRides()].find((ride) => ride.id === id) ?? null

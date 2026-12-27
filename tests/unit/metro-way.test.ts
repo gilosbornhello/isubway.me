@@ -73,3 +73,24 @@ test('下地的坡道：先是两面挡墙的敞开引道，路面在这里让�
   assert.ok(tunnel.some(({ kind }) => kind === WAY_KIND.lining), '进洞以后没有管片')
   assert.ok(slotAlong(path, down.toM + 7, down.toM + 200, 0).every(({ halfM }) => halfM === 0), '洞顶的路面没合上')
 })
+
+test('站台上面有平桥：站棚到桥边断开，不横在桥面的街上；桥以外照常有棚', () => {
+  const newyork = read('newyork/network.json') as ShanghaiNetwork, id = 'b-bedford-park-blvd-to-brighton-beach', lined = createShanghaiRoutes(newyork).route(id), city = createTrackHeights(newyork, readRise('newyork')), stop = newyork.routes.find((route) => route.id === id)?.stops.find(({ station }) => station === 'b/newkirk-plaza')
+  assert.ok(stop)
+  const lids = city.lids(id), whole = createRoutePath(lined, city.along(id)), fromM = stop.m - 120
+  // 站棚底比轨面高 4.9 m，桥两头的栏板不算
+  const covered = (path: ExteriorPath) => cabSees(path, fromM).points.filter(({ lateral, height }) => Math.abs(lateral) > 2.5 && Math.abs(lateral) < 6 && height > 4.85 && height < 5.6).map(({ aheadM }) => fromM + aheadM).filter((m) => m > stop.m - 110 && m < stop.m)
+  const isUnder = (m: number) => lids.some((lid) => m > lid.fromM + 0.5 && m < lid.toM - 0.5)
+  assert.ok(covered(whole).some(isUnder), '不给平桥时棚子从上面过，量得出来')
+  const cut = covered({ ...whole, lids })
+  assert.deepEqual(cut.filter(isUnder), [])
+  assert.ok(cut.length > 0)
+})
+
+test('剖口分得清揭开的和本来敞着的：路堑里的几段记作 isCut，旁边的真楼不跟着沉；洞里和别的城没有', () => {
+  const newyork = read('newyork/network.json') as ShanghaiNetwork, id = 'b-bedford-park-blvd-to-brighton-beach', city = createTrackHeights(newyork, readRise('newyork')), cuttings = city.cuttings(id), whole = createRoutePath(createShanghaiRoutes(newyork).route(id), city.along(id)), cut = { ...whole, cuttings }
+  const own = cuttings.find(({ fromM, toM }) => toM - fromM > 150) ?? assert.fail(), spots = slotAlong(cut, own.fromM + 20, own.toM - 20, 0)
+  assert.ok(spots.some(({ halfM }) => halfM > 0) && spots.every(({ isCut }) => isCut))
+  assert.ok(slotAlong(whole, own.fromM + 20, own.toM - 20, 0).every(({ isCut }) => !isCut))
+  for (const path of paths.values()) assert.ok(slotAlong(path, 500, 900, 1).every(({ isCut }) => !isCut))
+})

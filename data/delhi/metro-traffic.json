@@ -1,0 +1,57 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "工作日的行车间隔，秒。除机场快线外，由 2019 年起用的时刻表数出来：早 8 到 10 点、白天 11 到 16 点、晚 17 到 20 点各有几趟车，两个方向取较密的一头。时刻表是 2019 年的，现在的班次可能更密，等级写推定。早晚高峰的钟点是推定。",
+  "sources": {
+    "en-airport": {
+      "title": "Airport Express Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390241107",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "gtfs": {
+      "title": "Delhi Metro GTFS（2019 到 2025 年的时刻表）",
+      "publisher": "德里地铁公司，经德里开放交通数据发布；取自 GitHub 上的公开副本",
+      "url": "https://github.com/KunalK0a2/Delhi_Metro_Route_Planner",
+      "date": "2019-01-01 起用",
+      "accessed": "2026-12-25",
+      "scope": "各线工作日发车间隔。只数车次，原表没有收进来",
+      "licence": "原网站要登记才给下载，没有登记；公开副本没有写许可，只引用数出来的间隔",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "pti": {
+      "title": "Delhi Metro Pink Line ridership rises 18.5 pc as circular route cuts travel time",
+      "publisher": "PTI，ThePrint 转发",
+      "url": "https://theprint.in/india/delhi-metro-pink-line-ridership-rises-18-5-pc-as-circular-route-cuts-travel-time-for-commuters/3124801/",
+      "date": "2026",
+      "accessed": "2026-12-25",
+      "scope": "环线 46 列车、高峰平均 4 分 57 秒一趟。原文打不开，只看到检索结果里的摘录",
+      "licence": "新闻网页，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "unknown": {
+    "l8n": "2026 年 3 月才开通，数得到的时刻表里没有，也没有查到公开的间隔",
+    "l7b": "2026 年 3 月起支线单独开车，间隔没有查到"
+  },
+  "lines": {
+    "l1": {"hours": [8, 10, 17, 20], "kind": "average", "level": "derived", "source": "gtfs", "date": "2019-01-01 起用的时刻表，工作日", "zones": [{"between": ["rithala", "dilshad-garden"], "am": 379, "flat": 409, "pm": 284, "other": null}, {"between": ["dilshad-garden", "shaheed-sthal-new-bus-adda"], "am": 400, "flat": 409, "pm": 390, "other": null}]},
+    "l2": {"hours": [8, 10, 17, 20], "kind": "average", "level": "derived", "source": "gtfs", "date": "2019-01-01 起用的时刻表，工作日", "zones": [{"between": ["samaypur-badli", "vishwavidyalaya"], "am": 300, "flat": 330, "pm": 295, "other": null}, {"between": ["vishwavidyalaya", "qutab-minar"], "am": 148, "flat": 145, "pm": 149, "other": null}, {"between": ["qutab-minar", "millennium-city-centre-gurugram"], "am": 206, "flat": 133, "pm": 208, "other": null}]},
+    "l3": {"hours": [8, 10, 17, 20], "kind": "average", "level": "derived", "source": "gtfs", "date": "2019-01-01 起用的时刻表，工作日", "zones": [{"between": ["noida-electronic-city", "yamuna-bank"], "am": 343, "flat": 340, "pm": 338, "other": null}, {"between": ["yamuna-bank", "dwarka-kakrola"], "am": 168, "flat": 172, "pm": 165, "other": null}, {"between": ["dwarka-kakrola", "dwarka-sector-21"], "am": 168, "flat": 172, "pm": 165, "other": null}]},
+    "l3b": {"hours": [8, 10, 17, 20], "kind": "average", "level": "derived", "source": "gtfs", "date": "2019-01-01 起用的时刻表，工作日", "zones": [{"between": ["yamuna-bank", "vaishali"], "am": 343, "flat": 340, "pm": 338, "other": null}]},
+    "l5": {"hours": [8, 10, 17, 20], "kind": "average", "level": "derived", "source": "gtfs", "date": "2019-01-01 起用的时刻表，工作日", "zones": [{"between": ["inderlok", "ashok-park-main"], "am": 514, "flat": 581, "pm": 540, "other": null}, {"between": ["ashok-park-main", "mundka"], "am": 277, "flat": 290, "pm": 275, "other": null}, {"between": ["mundka", "brigadier-hoshiyar-singh-bahadurgarh-city-park"], "am": 277, "flat": 290, "pm": 275, "other": null}]},
+    "l5b": {"hours": [8, 10, 17, 20], "kind": "average", "level": "derived", "source": "gtfs", "date": "2019-01-01 起用的时刻表，工作日", "zones": [{"between": ["kirti-nagar", "ashok-park-main"], "am": 514, "flat": 581, "pm": 540, "other": null}]},
+    "l6": {"hours": [8, 10, 17, 20], "kind": "average", "level": "derived", "source": "gtfs", "date": "2019-01-01 起用的时刻表，工作日", "zones": [{"between": ["kashmere-gate", "badarpur-border"], "am": 215, "flat": 245, "pm": 212, "other": null}, {"between": ["badarpur-border", "raja-nahar-singh"], "am": 480, "flat": 474, "pm": 450, "other": null}]},
+    "l8": {"hours": [8, 10, 17, 20], "kind": "average", "level": "derived", "source": "gtfs", "date": "2019-01-01 起用的时刻表，工作日", "zones": [{"between": ["botanical-garden", "janakpuri-west"], "am": 313, "flat": 383, "pm": 309, "other": null}, {"between": ["janakpuri-west", "krishna-park-extension"], "am": 626, "flat": 766, "pm": 618, "other": null}], "note": "贾纳克普里西以西 2025 年才开，条目写隔一趟车开过去一趟，按东面的间隔加倍"},
+    "l9": {"hours": [8, 10, 17, 20], "kind": "average", "level": "derived", "source": "gtfs", "date": "2019-01-01 起用的时刻表，工作日", "zones": [{"between": ["dwarka-kakrola", "dhansa-bus-stand"], "am": 720, "flat": 857, "pm": 720, "other": null}]},
+    "lax": {"hours": [8, 10, 17, 20], "kind": "average", "level": "public", "source": "en-airport", "date": "2024", "zones": [{"between": ["yashobhoomi-dwarka-sector-25", "new-delhi"], "am": 600, "flat": 900, "pm": 600, "other": null}]},
+    "l7": {"hours": [8, 10, 17, 20], "kind": "average", "level": "derived", "source": "pti", "date": "2026", "zones": [{"between": ["inner", "outer"], "am": 297, "flat": 346, "pm": 297, "other": null}], "note": "高峰是报道写的平均 4 分 57 秒；白天的数由 2019 年起用的时刻表在老的一段上数出来，环线通了以后变没变没有查到"}
+  }
+}

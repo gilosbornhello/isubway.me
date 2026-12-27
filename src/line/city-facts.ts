@@ -1,10 +1,10 @@
 // 现在开的是哪座城。十份资料的模块各自默认带着上海的一份；开别的城时，由那座城的入口把它的文件交到这里。
 // 一个页面只开一座城，换城要重新载入页面，所以不会有两座城的资料混在一起。
 
-export type CityFile = 'metro-doors' | 'metro-fleets' | 'metro-limits' | 'metro-power' | 'metro-forms' | 'metro-drive' | 'metro-rides' | 'metro-cabs' | 'metro-sound' | 'metro-stations' | 'metro-traffic' | 'street-scenes' | 'city-trees' | 'city-sights' | 'sight-shapes' | 'street-style' | 'track-rise'
+export type CityFile = 'metro-doors' | 'metro-fleets' | 'metro-limits' | 'metro-power' | 'metro-forms' | 'metro-gates' | 'gate-gaps' | 'metro-drive' | 'metro-rides' | 'metro-cabs' | 'metro-sound' | 'metro-stations' | 'metro-traffic' | 'metro-transfers' | 'street-scenes' | 'city-trees' | 'city-sights' | 'sight-shapes' | 'street-style' | 'track-rise' | 'span-bridges'
 /** 城市密度从这里往外降，x 东、z 南，m */
 export interface CityCentre { readonly x: number; readonly z: number }
-export interface CityData { readonly id: string; readonly name?: string; /** 地图的署名 */ readonly credit?: string; /** 能开、能看的线有几条 */ readonly lines?: number; /** 先只能看的线和原因 */ readonly viewOnly?: Readonly<Record<string, string>>; /** 只收了一段的线和说明 */ readonly partial?: Readonly<Record<string, string>>; /** 界面上说“几条”什么。不写是地铁 */ readonly lineWord?: string; /** 选线键上的短名，照线名截不好的才写 */ readonly shorts?: Readonly<Record<string, string>>; readonly centre?: CityCentre; readonly files: Readonly<Partial<Record<CityFile, unknown>>> }
+export interface CityData { readonly id: string; readonly name?: string; /** 地图的署名 */ readonly credit?: string; /** 能开、能看的线有几条 */ readonly lines?: number; /** 先只能看的线和原因 */ readonly viewOnly?: Readonly<Record<string, string>>; /** 只收了一段的线和说明 */ readonly partial?: Readonly<Record<string, string>>; /** 界面上说“几条”什么。不写是地铁 */ readonly lineWord?: string; /** 列的是车次、不是线的城，线路数后面写这个，如“个车次” */ readonly runWord?: string; /** 线名带括号别名、顶栏放不下的城 */ readonly cutsAlias?: true; /** 选线键上的短名，照线名截不好的才写 */ readonly shorts?: Readonly<Record<string, string>>; readonly centre?: CityCentre; readonly files: Readonly<Partial<Record<CityFile, unknown>>> }
 
 let now: CityData | null = null
 /** 已经有人问过现在是哪座城，或读过它的资料 */
@@ -18,6 +18,8 @@ export function openCity(city: CityData): void {
 export function resetCity(city: CityData | null = null): void { now = city; isSettled = false }
 /** 同一种资料各城格式相同，只是格式名不同：上海写 itrain.shanghai-…，别的城写 itrain.city-… */
 export const isFormat = (schema: unknown, kind: string): boolean => schema === `itrain.shanghai-${kind}/1` || schema === `itrain.city-${kind}/1`
+/** 现在这座城的资料，原样交给后台线程用。上海是 null */
+export function cityNow(): CityData | null { isSettled = true; return now }
 export function cityId(): string { isSettled = true; return now?.id ?? 'shanghai' }
 export const isShanghai = (): boolean => cityId() === 'shanghai'
 /** 界面上写的城市名和线数 */
@@ -25,8 +27,12 @@ export const cityName = (): string => (isShanghai() ? '上海' : now?.name ?? ci
 export const cityLines = (): number => (isShanghai() ? 19 : now?.lines ?? 0)
 /** 几条“地铁”。有磁浮和有轨电车的城改个说法 */
 export const cityLineWord = (): string => (isShanghai() ? '地铁' : now?.lineWord ?? '地铁')
+/** “14 条线”“30 个车次”这样的一截 */
+export const cityCount = (word = '线'): string => `${cityLines()} ${(isShanghai() ? null : now?.runWord) ?? `条${word}`}`
 /** 选线键上写什么。没有另取短名的是 null */
 export const shortOf = (line: string): string | null => (isShanghai() ? null : now?.shorts?.[line] ?? null)
+/** 开车时顶栏和报站里的线名。别名写全了会把“开往哪里”挤掉 */
+export const rideLineName = (name: string): string => (!isShanghai() && now?.cutsAlias ? name.replace(/（[^（）]*）$/, '') : name)
 /** 首页要写的地图署名。首页还没有读线网，所以不从 city-network-load.ts 取。上海首页写自己的一句，这里是空的 */
 export const cityCredit = (): string => now?.credit ?? ''
 /** 这条线先只能看的原因。能开的是 null */

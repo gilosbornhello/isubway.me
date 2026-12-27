@@ -5,7 +5,7 @@ import type { CityEntry } from '../../src/line/city-entry.ts'
 import { openEntry } from '../../src/line/city-entry.ts'
 import { resetCity } from '../../src/line/city-facts.ts'
 import { loadNetwork } from '../../src/line/city-network-load.ts'
-import { openCities } from '../../src/line/cities.ts'
+import { CITIES } from '../../src/line/cities.ts'
 import { routesFor } from '../../src/line/joined-lines.ts'
 import { fleetOf } from '../../src/line/metro-fleet.ts'
 import { limitsOf } from '../../src/line/metro-limits.ts'
@@ -15,7 +15,7 @@ import { dialMaxKmh, GAUGE, needleAngle, scaleOf } from '../../src/world/gauges.
 const read = async (url: string): Promise<unknown> => JSON.parse(await readFile(new URL(url), 'utf8'))
 after(() => resetCity())
 
-for (const { id, name } of openCities()) test(`${name}：每条线的车速上限和限速，两根针都不顶到头`, async () => {
+for (const { id, name } of CITIES) test(`${name}：每条线的车速上限和限速，两根针都不顶到头`, async () => {
   resetCity()
   if (id !== 'shanghai') {
     const entries = Object.values(await import(`../../src/line/cities/${id}.ts`) as Record<string, unknown>), entry = entries.find((own): own is CityEntry => typeof own === 'object' && own !== null && 'files' in own)

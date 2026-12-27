@@ -2,6 +2,7 @@ import { partsOf } from './bridge-style.ts'
 import type { ExteriorPath } from './exterior-path.ts'
 import { ticks, type Range } from './frame.ts'
 import { finish, type Finish } from './materials.ts'
+import { drawnIn, drawnInOf, railAtOf } from './rail-gauge.ts'
 import { banded, brick, railFinish, SLEEPER_M, type RailView, lay } from './rail-view.ts'
 import { type Pen, type Shape } from './track-mesh.ts'
 
@@ -20,8 +21,6 @@ type Palette = ReturnType<typeof paletteOf>
 /** 露天、区间一套，站厅里一套：着色器靠它分开打光 */
 const PALETTES = { plain: paletteOf(0), room: paletteOf(2) } as const
 
-/** 钢轨中心离轨道中线：标准轨距 1435 加一个轨头宽 */
-const RAIL_AT_M = 0.7525
 /** 轨底高度。钢轨高 176 mm，见国标 60 kg/m 轨 */
 const FOOT_M = -0.176
 const TIE_TOP_M = FOOT_M - 0.012
@@ -36,15 +35,15 @@ export function drawRailBed(pen: Pen, path: ExteriorPath, own: BedPart): void {
   else drawBed(pen, path, own, own.zone === 'level' ? 'ballast' : 'slab')
 }
 function drawBed(pen: Pen, path: ExteriorPath, { part, zone, isRoom, view }: BedPart, deck: 'ties' | 'ballast' | 'slab'): void {
-  const { frame } = path, look = isRoom ? PALETTES.room : PALETTES.plain, isTies = deck === 'ties', isLoose = deck === 'ballast'
+  const { frame } = path, railAtM = railAtOf(path), { loose, ties, raised: slab, sunken, raisedFar, sunkenFar } = shapesOf(drawnInOf(path)), look = isRoom ? PALETTES.room : PALETTES.plain, isTies = deck === 'ties', isLoose = deck === 'ballast'
   const wide = banded(part, view, ...WIDE), pull = (range: Range, stepM: number, outline: Shape, finishes: readonly Finish[]): void => lay(pen, frame, range, [], { outline, finishes, stepM, tileM: 1 })
-  if (isTies) for (const range of banded(part, view, ...MIDDLE).far) pull(range, 12, TIES, [TIMBER])
-  else if (wide.near) pull(wide.near, 6, isLoose ? LOOSE : zone === 'cut' && !isRoom ? SUNKEN : RAISED, isLoose ? [look.ballast] : slabFaces(look, zone === 'cut' && !isRoom))
-  if (!isTies) for (const range of wide.far) pull(range, 12, isLoose ? LOOSE : zone === 'cut' && !isRoom ? SUNKEN_FAR : RAISED_FAR, [isLoose ? look.ballast : look.slab])
+  if (isTies) for (const range of banded(part, view, ...MIDDLE).far) pull(range, 12, ties, [TIMBER])
+  else if (wide.near) pull(wide.near, 6, isLoose ? loose : zone === 'cut' && !isRoom ? sunken : slab, isLoose ? [look.ballast] : slabFaces(look, zone === 'cut' && !isRoom))
+  if (!isTies) for (const range of wide.far) pull(range, 12, isLoose ? loose : zone === 'cut' && !isRoom ? sunkenFar : raisedFar, [isLoose ? look.ballast : look.slab])
 
   const middle = banded(part, view, ...MIDDLE)
   for (const side of [-1, 1]) {
-    const c = side * RAIL_AT_M
+    const c = side * railAtM
     if (middle.near) pull(middle.near, 6, railOf(c), [look.foot, look.foot, look.rust, look.side, look.side, look.dull, look.head, look.dull, look.side, look.side, look.rust, look.foot, look.foot])
     // 远处：两个侧面和轨顶。轨顶略宽一点，看着才不断
     for (const range of middle.far) for (const own of banded(range, view, ...WIDE).far) pull(own, 12, [[c - 0.045, FOOT_M], [c - 0.045, 0], [c + 0.045, 0], [c + 0.045, FOOT_M]], [look.rust, look.head, look.rust])
@@ -69,6 +68,18 @@ const RAISED = measured([[-1.42, -0.42], [-1.4, -0.31], ...PLINTH, [1.4, -0.31],
 /** 盾构里道床一直铺到管壁 */
 const SUNKEN = measured([[-1.72, -0.31], ...PLINTH, [1.72, -0.31]])
 const RAISED_FAR = measured([[-1.42, -0.42], [-1.06, -0.2], [1.06, -0.2], [1.42, -0.42]]), SUNKEN_FAR = measured([[-1.72, -0.31], [-1.06, -0.2], [1.06, -0.2], [1.72, -0.31]])
+/** 换了轨距的断面。远处和道砟只有一整面横跨中间，两根钢轨里面各添一个点，着色器的横坐标才对得上 */
+const shapes = new Map<number, { readonly loose: Shape; readonly ties: Shape; readonly raised: Shape; readonly sunken: Shape; readonly raisedFar: Shape; readonly sunkenFar: Shape }>([[0, { loose: LOOSE, ties: TIES, raised: RAISED, sunken: SUNKEN, raisedFar: RAISED_FAR, sunkenFar: SUNKEN_FAR }]])
+function shapesOf(byM: number): NonNullable<ReturnType<typeof shapes.get>> {
+  const known = shapes.get(byM)
+  if (known) return known
+  const split = (outline: Shape): Shape => { const half = outline.length / 2, h = outline[half]?.[1] ?? 0; return drawnIn([...outline.slice(0, half), [-0.4, h], [0.4, h], ...outline.slice(half)], byM) }
+  // 盾构里两边仍铺到管壁
+  const toWall = (narrow: Shape, own: Shape): Shape => narrow.map((p, i) => (i === 0 || i === narrow.length - 1 ? own[i === 0 ? 0 : own.length - 1] ?? p : p))
+  const made = { loose: split(LOOSE), ties: drawnIn(TIES, byM), raised: drawnIn(RAISED, byM), sunken: toWall(drawnIn(SUNKEN, byM), SUNKEN), raisedFar: split(RAISED_FAR), sunkenFar: toWall(split(SUNKEN_FAR), SUNKEN_FAR) }
+  shapes.set(byM, made)
+  return made
+}
 function slabFaces(look: Palette, isSunken: boolean): Finish[] {
   const middle = [look.slab, look.slab, look.slab, look.slab, look.slab, look.drain, look.slab, look.slab, look.slab, look.slab, look.slab]
   return isSunken ? [look.slab, ...middle, look.slab] : [look.slab, look.slab, ...middle, look.slab, look.slab]
@@ -76,19 +87,22 @@ function slabFaces(look: Palette, isSunken: boolean): Finish[] {
 /** 轨底、轨腰、轨头。从左下绕到右下。轨头顶面只有中间一条被车轮磨亮，两边发暗 */
 const railOf = (c: number): Shape => [[c - 0.075, FOOT_M], [c - 0.075, FOOT_M + 0.012], [c - 0.009, FOOT_M + 0.03], [c - 0.009, -0.05], [c - 0.036, -0.04], [c - 0.034, -0.002], [c - 0.022, 0], [c + 0.022, 0], [c + 0.034, -0.002], [c + 0.036, -0.04], [c + 0.009, -0.05], [c + 0.009, FOOT_M + 0.03], [c + 0.075, FOOT_M + 0.012], [c + 0.075, FOOT_M]]
 
-function drawSleepers(pen: Pen, { frame }: ExteriorPath, range: Range, look: Palette, isLoose: boolean, isTies: boolean): void {
+const SLEEPER: Shape = [[-1.25, -0.23], [-1.22, TIE_TOP_M], [1.22, TIE_TOP_M], [1.25, -0.23]]
+function drawSleepers(pen: Pen, path: ExteriorPath, range: Range, look: Palette, isLoose: boolean, isTies: boolean): void {
+  const { frame } = path, railAtM = railAtOf(path), byM = drawnInOf(path), { ties } = shapesOf(byM), sleeper = drawnIn(SLEEPER, byM)
   for (const m of ticks({ fromM: range.fromM + 0.12, toM: range.toM - 0.12 }, SLEEPER_M)) {
     const half = isLoose ? 0.12 : 0.145, own = { fromM: m - half, toM: m + half }
-    if (isTies) { lay(pen, frame, own, [], { outline: TIES, finishes: [TIMBER], stepM: 6 }); continue }
-    if (isLoose) { lay(pen, frame, own, [], { outline: [[-1.25, -0.23], [-1.22, TIE_TOP_M], [1.22, TIE_TOP_M], [1.25, -0.23]], finishes: [look.sleeper], stepM: 6 }); continue }
-    for (const side of [-1, 1]) lay(pen, frame, own, [], { outline: [[side * RAIL_AT_M - 0.31, -0.2], [side * RAIL_AT_M - 0.3, TIE_TOP_M], [side * RAIL_AT_M + 0.3, TIE_TOP_M], [side * RAIL_AT_M + 0.31, -0.2]], finishes: [look.sleeper], stepM: 6 })
+    if (isTies) { lay(pen, frame, own, [], { outline: ties, finishes: [TIMBER], stepM: 6 }); continue }
+    if (isLoose) { lay(pen, frame, own, [], { outline: sleeper, finishes: [look.sleeper], stepM: 6 }); continue }
+    for (const side of [-1, 1]) lay(pen, frame, own, [], { outline: [[side * railAtM - 0.31, -0.2], [side * railAtM - 0.3, TIE_TOP_M], [side * railAtM + 0.3, TIE_TOP_M], [side * railAtM + 0.31, -0.2]], finishes: [look.sleeper], stepM: 6 })
   }
 }
 
 /** 扣件：一块底板，钢轨两边各一根弹条和一颗螺栓 */
-function drawFasteners(pen: Pen, { frame }: ExteriorPath, range: Range, look: Palette): void {
+function drawFasteners(pen: Pen, path: ExteriorPath, range: Range, look: Palette): void {
+  const { frame } = path, railAtM = railAtOf(path)
   for (const m of ticks({ fromM: range.fromM + 0.1, toM: range.toM - 0.1 }, SLEEPER_M)) for (const side of [-1, 1]) {
-    const c = side * RAIL_AT_M
+    const c = side * railAtM
     lay(pen, frame, { fromM: m - 0.08, toM: m + 0.08 }, [], { outline: [[c - 0.18, FOOT_M + 0.004], [c + 0.18, FOOT_M + 0.004]], finishes: [look.plate], stepM: 6 })
     // 弹条压着轨底，往外斜下去
     for (const by of [-1, 1]) lay(pen, frame, { fromM: m - 0.05, toM: m + 0.05 }, [], { outline: [[c + by * 0.05, FOOT_M + 0.045], [c + by * 0.1, FOOT_M + 0.045], [c + by * 0.14, FOOT_M + 0.004]], finishes: [look.clip], stepM: 6 })
@@ -97,10 +111,11 @@ function drawFasteners(pen: Pen, { frame }: ExteriorPath, range: Range, look: Pa
 
 /** 绝缘接头：钢轨两侧各一块鱼尾板，四颗螺栓。示意，每 300 m 一处 */
 const JOINT_M = 300
-function drawJoints(pen: Pen, { frame }: ExteriorPath, range: Range, look: Palette): void {
+function drawJoints(pen: Pen, path: ExteriorPath, range: Range, look: Palette): void {
+  const { frame } = path, railAtM = railAtOf(path)
   for (const m of ticks(range, JOINT_M)) for (const side of [-1, 1]) {
     if (m + 0.5 > range.toM || m - 0.5 < range.fromM) continue
-    const c = side * RAIL_AT_M
+    const c = side * railAtM
     lay(pen, frame, { fromM: m + 0.296, toM: m + 0.304 }, [], { outline: [[c - 0.036, 0.0015], [c + 0.036, 0.0015]], finishes: [look.clip], stepM: 6 })
     for (const by of [-1, 1]) {
       brick(pen, frame, { fromM: m - 0.16, toM: m + 0.76 }, by < 0 ? [c - 0.028, c - 0.01] : [c + 0.01, c + 0.028], [FOOT_M + 0.03, -0.052], look.plate)
@@ -111,9 +126,10 @@ function drawJoints(pen: Pen, { frame }: ExteriorPath, range: Range, look: Palet
 
 /** 焊缝：每 25 m 一处，轨顶一道发蓝的印子，轨腰外面一圈没打磨掉的焊瘤。25 m 是常见的标准轨长，真实位置未知 */
 const WELD_M = 25
-function drawWelds(pen: Pen, { frame }: ExteriorPath, range: Range, look: Palette): void {
+function drawWelds(pen: Pen, path: ExteriorPath, range: Range, look: Palette): void {
+  const { frame } = path, railAtM = railAtOf(path)
   for (const own of ticks(range, WELD_M)) for (const side of [-1, 1]) {
-    const m = own + 0.3, c = side * RAIL_AT_M
+    const m = own + 0.3, c = side * railAtM
     if (m + 0.1 > range.toM) continue
     lay(pen, frame, { fromM: m - 0.05, toM: m + 0.05 }, [], { outline: [[c - 0.034, 0.0015], [c + 0.034, 0.0015]], finishes: [look.weld], stepM: 6 })
     for (const by of [-1, 1]) brick(pen, frame, { fromM: m - 0.035, toM: m + 0.035 }, by < 0 ? [c - 0.024, c - 0.008] : [c + 0.008, c + 0.024], [FOOT_M + 0.02, -0.045], look.weld)

@@ -14,18 +14,21 @@ import { bridgeRuns, levelled, openTracks, piersAlong } from '../src/world/city-
 import { berthOf, createRoutePath, withMate } from '../src/world/exterior-path.ts'
 import { createBesides } from '../src/world/rail-beside.ts'
 import { PIER_EVERY_M, pierHalfM, TWIN_M } from '../src/world/rail-bridge.ts'
-import { createGround, findSpot, footOf, LEG, SLIM_M } from '../src/world/street-piers.ts'
+import { createGround, findSpot, footOf, LEG, SLIM_M, underTracks } from '../src/world/street-piers.ts'
+import { METRO_LOW_M, metroRoom } from '../src/world/main-rail-metro.ts'
 import { readRise } from './city-rise.ts'
 import { decodeAll, readStreetFiles } from './street-check.ts'
 
-/** 三维里能开、又有街道的城。北京等它的线路接好再加 */
-const OPENED = ['shanghai', 'shenzhen', 'guangzhou']
+/** 三维里能开、又有街道的城。街上自己的高架写进 street-style.json 的几座另有 tools/bents.ts 管 */
+const OPENED = ['shanghai', 'shenzhen', 'guangzhou', 'beijing']
 /** 轨面离地不到这么高的不是桥，见 exterior-way.ts */
 const LEAST_Y = 3
 /** 起终点外面还画多远；环线车会跑过一圈多 */
 const PAST_M = 400, LAPS = 2
-interface Tally { piers: number; onRoad: number; onCross: number; onRail: number; moved: number; slim: number; one: number; pair: number; gone: number; still: number }
-const zero = (): Tally => ({ piers: 0, onRoad: 0, onCross: 0, onRail: 0, moved: 0, slim: 0, one: 0, pair: 0, gone: 0, still: 0 })
+/** 墩顶在轨面以下多少，和 city.ts 画的一致 */
+const PIER_TOP_M = 2
+interface Tally { piers: number; onRoad: number; onCross: number; onRail: number; onMetro: number; moved: number; slim: number; one: number; pair: number; gone: number; still: number }
+const zero = (): Tally => ({ piers: 0, onRoad: 0, onCross: 0, onRail: 0, onMetro: 0, moved: 0, slim: 0, one: 0, pair: 0, gone: 0, still: 0 })
 
 export function planPiers(city: string) {
   const dir = new URL(`../data/${city}/`, import.meta.url), network = JSON.parse(readFileSync(new URL('network.json', dir), 'utf8')) as ShanghaiNetwork, problems: string[] = []
@@ -34,23 +37,25 @@ export function planPiers(city: string) {
   const tiles = decodeAll(readStreetFiles(fileURLToPath(new URL('streets', dir))), problems)
   if (problems.length) throw new Error(problems.join('\n'))
   const roads = tiles.flatMap((own) => own.roads), junctions = tiles.flatMap((own) => own.junctions), tracks = tiles.flatMap(({ rail }) => rail?.tracks ?? [])
+  const heights = createTrackHeights(network, readRise(city)), metro = metroRoom(openTracks(network, heights, METRO_LOW_M))
   const ground = createGround({ roads, junctions, tracks }), only = { onRoad: createGround({ roads, junctions: [] }), onCross: createGround({ roads: [], junctions }), onRail: createGround({ roads: [], junctions: [], tracks }) }
-  const place = (tally: Tally, wideM: number, at: (alongM: number, asideM: number) => Flat): PierSpot | null | undefined => {
-    const spot = findSpot(wideM, at, ground), half = wideM / 2, foot = at(0, 0)
+  const place = (tally: Tally, topM: number, wideM: number, at: (alongM: number, asideM: number) => Flat): PierSpot | null | undefined => {
+    const isBlocked = underTracks(metro, topM, at), spot = findSpot(wideM, at, ground, isBlocked), half = wideM / 2, foot = at(0, 0)
     tally.piers++
     for (const kind of ['onRoad', 'onCross', 'onRail'] as const) if (only[kind].clearOf(foot, half) < half) tally[kind]++
+    if (isBlocked(0, -half, half, false)) tally.onMetro++
     if (!spot) { tally.gone++; return null }
     const { alongM, isSlim, legs } = spot, reach = (legs.length ? LEG.wideM : isSlim ? SLIM_M : wideM) / 2
-    if ((legs.length ? legs : [0]).some((aside) => ground.clearOf(at(alongM, aside), reach) < reach)) tally.still++
+    if ((legs.length ? legs : [0]).some((aside) => ground.clearOf(at(alongM, aside), reach) < reach || isBlocked(alongM, aside - reach, aside + reach, false))) tally.still++
     if (!alongM && !isSlim && !legs.length) return undefined
     if (legs.length) tally[legs.length === 1 ? 'one' : 'pair']++
     else tally[isSlim ? 'slim' : 'moved']++
     return spot
   }
 
-  const heights = createTrackHeights(network, readRise(city)), far = new Map<number, PierSpot | null>(), farTally = zero()
-  piersAlong(bridgeRuns(levelled(openTracks(network, heights))), { topM: 2, wideM: 2.4, thickM: 1.8 }).forEach((pier, i) => {
-    const spot = place(farTally, pier.northSouthM, (alongM, asideM) => footOf(pier, alongM, asideM))
+  const far = new Map<number, PierSpot | null>(), farTally = zero()
+  piersAlong(bridgeRuns(levelled(openTracks(network, heights))), { topM: PIER_TOP_M, wideM: 2.4, thickM: 1.8 }).forEach((pier, i) => {
+    const spot = place(farTally, pier.baseM + pier.heightM, pier.northSouthM, (alongM, asideM) => footOf(pier, alongM, asideM))
     if (spot !== undefined) far.set(i, spot)
   })
 
@@ -74,7 +79,7 @@ export function planPiers(city: string) {
       besides?.list.forEach((beside, i) => { const aside = beside.offsetAt(m); if (aside !== null && besides.hasPier(m, aside)) lanes.set(BESIDE_LANE + i, { on: beside.frame, asideOf: 0 }) })
       for (const [lane, { on, asideOf }] of [...lanes].sort(([a], [b]) => a - b)) {
         if (on.at(m).y < LEAST_Y) continue
-        const spot = place(nearTally, 2 * pierHalfM(Math.abs(asideOf)), (alongM, asideM) => { const [x, , z] = on.at(m + alongM).place(asideOf + asideM, 0); return { x, z } })
+        const spot = place(nearTally, on.at(m).y - PIER_TOP_M, 2 * pierHalfM(Math.abs(asideOf)), (alongM, asideM) => { const [x, , z] = on.at(m + alongM).place(asideOf + asideM, 0); return { x, z } })
         if (spot !== undefined) moves.set(pierKey(index, lane), spot)
       }
     }
@@ -83,19 +88,19 @@ export function planPiers(city: string) {
   return { pack: { schema: PIER_SCHEMA, attribution: '© OpenStreetMap contributors', license: 'ODbL 1.0', far: packMoves(far), near }, far: farTally, near: nearTally, ground }
 }
 
-const rowOf = (name: string, { piers, onRoad, onCross, onRail, still, moved, slim, one, pair, gone }: Tally): string => `| ${[name, piers, onRoad, onCross, onRail, still, moved, slim, one, pair, gone].join(' | ')} |`
+const rowOf = (name: string, { piers, onRoad, onCross, onRail, onMetro, still, moved, slim, one, pair, gone }: Tally): string => `| ${[name, piers, onRoad, onCross, onRail, onMetro, still, moved, slim, one, pair, gone].join(' | ')} |`
 function docOf(far: Tally, near: Tally): string {
-  return `# 桥墩让开街道和国铁
+  return `# 桥墩让开街道、国铁和底下的地铁
 
 © OpenStreetMap contributors，ODbL 1.0。由 \`tools/piers.ts\` 生成，街道、线网或规则改了就重跑它。
 
 - **位置全是推定**：桥墩实际立在哪里没有公开资料。先按 ${PIER_EVERY_M} m 一根排，再照下面的规则让开，规则在 \`src/world/street-piers.ts\`。
-- **让开什么**：地面上的车行道、路口中心 9 m 以内，和国铁股道中线两侧各 2.44 m（直线建筑限界半宽，公开标准）。桥上和地下的不算。
+- **让开什么**：地面上的车行道、路口中心 9 m 以内，和国铁股道中线两侧各 2.44 m（直线建筑限界半宽，公开标准）；桥从另一条地铁上面过的，底下那条也照这么宽让（推定）。桥上和地下的不算。
 - **怎么让**：先在原处找，再顺着桥前后挪，最多 12 m。每一处依次试：正中一根、正中一根细的、桥面底下偏一点立一根、两边各一根加横梁、紧挨着桥立一根。都放不下就不画，这一跨加长。轨道、桥面、车站都不动。
 - **远的**是全城那一层，每根一次；**近的**是列车前后那一段，按交路分开算，同一座桥上下行会各算一次；大站车走的股道不同，另算一份。站里没有车走的几股也算在内。
 
-| 哪一层 | 共几根 | 原来压车行道 | 压路口 | 压国铁 | 现在还压着 | 只挪了位置 | 改细 | 偏一根 | 两边各一根 | 不画 |
-|---|---|---|---|---|---|---|---|---|---|---|
+| 哪一层 | 共几根 | 原来压车行道 | 压路口 | 压国铁 | 压底下的地铁 | 现在还压着 | 只挪了位置 | 改细 | 偏一根 | 两边各一根 | 不画 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
 ${rowOf('远的', far)}
 ${rowOf('近的', near)}
 

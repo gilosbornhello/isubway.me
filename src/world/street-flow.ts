@@ -1,7 +1,7 @@
 import type { StreetKind } from '../line/street-scenes.ts'
 import { chance } from './city-districts.ts'
 import type { Flat } from './city-geometry.ts'
-import { BIKE, CRUISE_MS, CYCLE_S, isEntering, isSketch, laneKey, laneOffM, lanesOf, milesOf, PHASE_S, spotOn, STOP_M, type LaneRef, type Net, type Node, type Road } from './street-net.ts'
+import { BIKE, CRUISE_MS, CYCLE_S, isEntering, isSketch, laneKey, laneOffM, lanesOf, milesOf, PHASE_S, spotOn, STOP_M, type LaneRef, type Lift, type Net, type Node, type Road } from './street-net.ts'
 
 // 车和骑车的人怎么走。不逐帧推演：位置直接由时间算出来，同一时刻总是同一批，跳到哪一刻都行。
 // 每条车道每个周期放同样多的车，第 i 辆比前一辆晚 lagS 起步、落后 gapM。自由行驶、排队、放行三条曲线取最靠后的一条，
@@ -45,11 +45,15 @@ export interface Run {
   readonly toLane: string | null
   next: Run | null
   previous: Run | null
+  /** 一路上抬起来的几段 */
+  readonly lifts: readonly Lift[]
   readonly box: readonly [west: number, north: number, east: number, south: number]
 }
 export type VehicleKind = 'sedan' | 'suv' | 'van' | 'taxi' | 'bus' | 'truck' | 'sprinkler' | 'sweeper' | 'ebike' | 'bike' | 'trike'
 export const VEHICLE_M: Readonly<Record<VehicleKind, number>> = { sedan: 4.6, suv: 4.7, van: 5, taxi: 4.6, bus: 11.4, truck: 8.6, sprinkler: 8.2, sweeper: 5.6, ebike: 1.75, bike: 1.7, trike: 2.4 }
 export interface Mover extends Flat {
+  /** 路面多高 */
+  readonly y: number
   readonly id: string
   readonly kind: VehicleKind
   readonly turnRad: number
@@ -102,10 +106,10 @@ export function createRuns(net: Net): Run[] {
 }
 
 const TOUCH_M = { car: 2.3, rider: 1.45 } as const, SAMPLE_M = 3, CELL_M = 3
-/** 资料里有些路并得太近，或者交叉处没有路口：小路让大路，挤在一起的车道不放车。每隔一会儿让出来一次 */
+/** 资料里有些路并得太近，或者交叉处没有路口：小路让大路，挤在一起的车道不放车。抬起来的路排在最前，汇进来的匝道让它。每隔一会儿让出来一次 */
 export function* settleRuns(runs: readonly Run[]): Generator<void> {
-  const cells = new Map<number, { readonly x: number; readonly z: number; readonly run: Run }[]>(), keyOf = (i: number, j: number) => i * 1_000_003 + j
-  const order = [...runs].sort((a, b) => b.road.rank - a.road.rank || (a.lane === BIKE ? 1 : 0) - (b.lane === BIKE ? 1 : 0) || a.road.id - b.road.id)
+  const cells = new Map<number, { readonly x: number; readonly y: number; readonly z: number; readonly run: Run }[]>(), keyOf = (i: number, j: number) => i * 1_000_003 + j
+  const order = [...runs].sort((a, b) => b.lifts.length - a.lifts.length || b.road.rank - a.road.rank || (a.lane === BIKE ? 1 : 0) - (b.lane === BIKE ? 1 : 0) || a.road.id - b.road.id)
   for (const [k, run] of order.entries()) {
     if (k % 40 === 39) yield
     if (run.cap === 0) continue
@@ -113,18 +117,18 @@ export function* settleRuns(runs: readonly Run[]): Generator<void> {
     let isBlocked = false
     // 转弯的一段在路口里，由相位分开
     for (let m = run.bendM + 4; m < run.lengthM - 1 && !isBlocked; m += SAMPLE_M) {
-      const p = spotOn(run, m), i = Math.floor(p.x / CELL_M), j = Math.floor(p.z / CELL_M)
-      own.push({ x: p.x, z: p.z, i, j })
+      const p = spotOn(run, m), y = highOf(run, p), i = Math.floor(p.x / CELL_M), j = Math.floor(p.z / CELL_M)
+      own.push({ x: p.x, y, z: p.z, i, j })
       for (let a = i - 1; a <= i + 1 && !isBlocked; a++) for (let b = j - 1; b <= j + 1 && !isBlocked; b++) for (const other of cells.get(keyOf(a, b)) ?? []) {
         const nearM = run.lane === BIKE || other.run.lane === BIKE ? TOUCH_M.rider : TOUCH_M.car
-        if (Math.hypot(other.x - p.x, other.z - p.z) < nearM) { isBlocked = true; break }
+        if (Math.abs(other.y - y) < 3 && Math.hypot(other.x - p.x, other.z - p.z) < nearM) { isBlocked = true; break }
       }
     }
     if (isBlocked) { run.cap = 0; continue }
-    for (const { x, z, i, j } of own) { const key = keyOf(i, j), list = cells.get(key); if (list) list.push({ x, z, run }); else cells.set(key, [{ x, z, run }]) }
+    for (const { x, y, z, i, j } of own) { const key = keyOf(i, j), list = cells.get(key); if (list) list.push({ x, y, z, run }); else cells.set(key, [{ x, y, z, run }]) }
   }
 }
-interface Spotted extends Flat { readonly i: number; readonly j: number }
+interface Spotted extends Flat { readonly y: number; readonly i: number; readonly j: number }
 
 function follow(net: Net, start: LaneRef, feeder: LaneRef | null, from: Node | null): Run {
   const { road, way, lane } = start, pace = lane === BIKE ? RIDER : CAR, points: Flat[] = []
@@ -140,9 +144,10 @@ function follow(net: Net, start: LaneRef, feeder: LaneRef | null, from: Node | n
     }
   }
   let own = start, toS: number | null = null, toLane: string | null = null
-  const visited = new Set<string>()
+  const visited = new Set<string>(), lifts = new Set<Lift>()
   for (;;) {
     visited.add(laneKey(own))
+    if (own.road.lift) lifts.add(own.road.lift)
     const node = nodeAt(net, own.road, own.way, 'to'), isStop = own.road.stop[own.way === 1 ? 1 : 0], toM = tailOf(own.road, own.way) - (isStop ? STOP_M : 0), fromM = Math.min(headOf(own.road, own.way), toM - 1)
     points.push(...laneLine(own.road, own.way, own.lane, fromM, toM))
     const next = node?.moves.get(laneKey(own))
@@ -159,7 +164,7 @@ function follow(net: Net, start: LaneRef, feeder: LaneRef | null, from: Node | n
   const arm = feeder && from ? from.arms.find(({ enter }) => enter?.road === feeder.road && isEntering(enter) === feeder.way) : undefined
   const fromS = from && feeder ? from.startS + (arm?.phase ?? 0) * PHASE_S : toS !== null && isWave ? toS - lengthM / pace.cruiseMs - 8 : chance(road.id, way * 8 + lane, 210) * CYCLE_S
   const xs = points.map((p) => p.x), zs = points.map((p) => p.z), run: Run = {
-    key: laneKey(start), road, lane, row: lane === BIKE ? BIKE : lanesOf(road, way) - 1 - lane, pace, points, at, lengthM, bendM, slow, spanM: bendM / slow + lengthM - bendM, fromS, toS, count, feeder, before: feeder?.road ?? null, cap: count, next: null, previous: null, toLane,
+    key: laneKey(start), road, lane, row: lane === BIKE ? BIKE : lanesOf(road, way) - 1 - lane, pace, points, at, lengthM, bendM, slow, spanM: bendM / slow + lengthM - bendM, fromS, toS, count, feeder, before: feeder?.road ?? null, cap: count, next: null, previous: null, toLane, lifts: [...lifts],
     box: [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)],
   }
   run.cap = roomOf(run)
@@ -254,12 +259,13 @@ export function moversNear(runs: readonly Run[], { x, z }: Flat, reachM: number,
         const cx = a.x - Math.cos(turnRad) * halfM - Math.sin(turnRad) * sideM, cz = a.z - Math.sin(turnRad) * halfM + Math.cos(turnRad) * sideM
         if (Math.hypot(cx - x, cz - z) > reachM) continue
         const mine = chance(road.salt, i * 16 + row, 213), theirs = run.before ? chance(run.before.salt, i * 16 + row, 213) : mine
-        out.push({ id: `${run.key}:${batch}:${i}`, kind, x: cx, z: cz, turnRad, speedMs, isBraking: speedMs < 0.4 || speedMs / factor - (before - then) / 0.3 < -0.22, bend: run.slow < 1 && m < run.bendM ? (run.slow < 0.65 ? 1 : -1) : 0, rolledM: m, shown, tone: since < 0.5 ? theirs : mine })
+        out.push({ id: `${run.key}:${batch}:${i}`, kind, x: cx, y: highOf(run, { x: cx, z: cz }), z: cz, turnRad, speedMs, isBraking: speedMs < 0.4 || speedMs / factor - (before - then) / 0.3 < -0.22, bend: run.slow < 1 && m < run.bendM ? (run.slow < 0.65 ? 1 : -1) : 0, rolledM: m, shown, tone: since < 0.5 ? theirs : mine })
       }
     }
   }
   return out
 }
+const highOf = ({ lifts }: Run, at: Flat): number => Math.max(0, ...lifts.map((lift) => lift(at)))
 /** 刚过起点，车尾还在前一程上：顺着前一程的方向 */
 function tailRad(run: Run, a: Flat, m: number, halfM: number): number {
   const start = spotOn(run, 0), backM = halfM * 1.7 - m, tail = backM > 0 ? { x: start.x - Math.cos(start.turnRad) * backM, z: start.z - Math.sin(start.turnRad) * backM } : spotOn(run, m - halfM * 1.7)

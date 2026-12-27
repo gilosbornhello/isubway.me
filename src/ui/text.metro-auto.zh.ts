@@ -22,14 +22,18 @@ export const autoText = {
   /** 手柄控制器上的叫法 */
   padKeys: { confirm: '手柄 A', toggle: '手柄 Back' },
   takeOver: '接手', handBack: '交还系统',
-  press: { open: '开门', close: '关门', confirm: '确认', depart: '发车', check: '确认', resume: '继续开' } satisfies Record<AutoAsk, string>,
+  press: { align: '接手', open: '开门', close: '关门', confirm: '确认', depart: '发车', check: '确认', resume: '继续开' } satisfies Record<AutoAsk, string>,
   ask: {
+    align: '这次停短了一点。按“接手”，再按住慢速对位挪过去，停准了可以交还。',
     open: '停准了。按“开门”。', close: '上下客好了。按“关门”。', confirm: '门关好了。看一眼，按“确认”。', depart: '都好了。按“发车”，列车自己开。',
     check: '有一扇门提示再看一眼。没事就按“确认”，列车接着走。', resume: '紧急制动停下来了。看清没事，按“继续开”。',
   } satisfies Record<AutoAsk, string>,
   going: (station: string) => `列车自己在开，下一站${station}。想自己开，按“接手”或推一下手柄。`,
   braking: (station: string) => `快到${station}了，列车自己刹车、对准。`,
-  opening: '正在开门。', closing: '正在关门。', boarding: '乘客上下车。', leaving: '门关好了，马上发车。', aligning: '列车自己慢慢对准。', stopping: '列车正在停下。', recovering: '刚才紧急制动了，过几秒自己接着开。',
+  opening: '正在开门。', closing: '正在关门。', boarding: '乘客上下车。',
+  closesIn: (seconds: number) => `乘客上下车，还停 ${seconds} 秒。`,
+  canClose: (seconds: number) => `停站还剩 ${seconds} 秒。想早点走，现在就可以按“关门”。`,
+  leaving: '门关好了，马上发车。', aligning: '列车自己慢慢对准。', stopping: '列车正在停下。', recovering: '刚才紧急制动了，过几秒自己接着开。',
   tookOver: '接手了，手柄从现在的位置接着走。', handedBack: '交还系统了。',
 
   /** 暂停页和到站页最下面那句 */
@@ -47,7 +51,8 @@ export const autoText = {
 
   basisTitle: (line: string) => `${line}：怎么开，驾驶室什么样`,
   caveat: '驾驶室和车头都是示意：只照资料分大类，没有描任何一种真车，也没有用标志和涂装。查不到的写推定或未知。',
-  rows: { way: '平时', later: '变化', signal: '信号', topKmh: '最高速度', cab: '驾驶室', front: '车头', steps: '你要做的', manual: '手动开', model: '代表车', cars: '节数', lengthM: '全长', doorsPerCar: '车门' },
+  rows: { way: '平时', later: '变化', signal: '信号', topKmh: '最高速度', cab: '驾驶室', front: '车头', steps: '你要做的', manual: '手动开', byHand: '真线路上', dwell: '停站', model: '代表车', cars: '节数', lengthM: '全长', doorsPerCar: '车门' },
+  dwell: (ordinary: number, transfer: number, hub: number) => (ordinary === hub ? `每站 ${ordinary} 秒` : transfer === hub ? `普通站 ${ordinary} 秒，换乘站 ${transfer} 秒` : `普通站 ${ordinary} 秒，两条线的换乘站 ${transfer} 秒，更大的站 ${hub} 秒`),
   steps: (steps: readonly string[]) => steps.join('；'),
   value: (key: string, value: string | number): string => (key === 'topKmh' ? `${value} km/h` : key === 'lengthM' ? `${value} m` : key === 'cars' ? `${value} 节` : key === 'doorsPerCar' ? `每节每侧 ${value} 个` : String(value)),
   cite: (note: string, numbers: readonly number[]) => `${note}${note && !/[。；]$/.test(note) ? '。' : ''}来源 ${numbers.join('、')}`,

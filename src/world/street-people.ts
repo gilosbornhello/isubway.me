@@ -4,7 +4,7 @@ import type { Flat } from './city-geometry.ts'
 import { tideShare, type Tide } from './street-flow.ts'
 import { zebrasOf, type Fixture, type Zebra } from './street-furnish.ts'
 import type { Body } from './street-models.ts'
-import { CYCLE_S, isSketch, milesOf, PHASE_S, spotOn, type Net, type Road } from './street-net.ts'
+import { CYCLE_S, isSketch, milesOf, PHASE_S, spotOn, type Lift, type Net, type Road } from './street-net.ts'
 import { cornersOf, KERB_M } from './street-paint.ts'
 
 // 街上的人：沿人行道走的、过街的、等车的。只在人行道和绿灯时的斑马线上，不进车道、不翻护栏、不进轨道。
@@ -14,8 +14,8 @@ import { cornersOf, KERB_M } from './street-paint.ts'
 const CELL_M = 3, KINDS_OF_PEOPLE = 16
 /** 每种街上人有多密。推定 */
 const CROWD: Readonly<Record<string, number>> = { centre: 0.95, lane: 0.72, avenue: 0.56, estate: 0.62, campus: 0.66, tech: 0.36, works: 0.14, port: 0.05, river: 0.42, park: 0.46, town: 0.36, village: 0.22, field: 0.07 }
-interface Walk { readonly points: readonly Flat[]; readonly at: readonly number[]; readonly lengthM: number; readonly cells: number; readonly crowd: number; readonly isLoose: readonly [boolean, boolean]; readonly middle: Flat; readonly reachM: number; /** 走的人左右各能散开多少 */ readonly roomM: number; readonly seed: number; readonly isQuiet: boolean }
-export interface Footways { readonly walks: readonly Walk[]; readonly zebras: readonly Zebra[] }
+interface Walk { readonly points: readonly Flat[]; readonly at: readonly number[]; readonly lengthM: number; readonly cells: number; readonly crowd: number; readonly isLoose: readonly [boolean, boolean]; readonly middle: Flat; readonly reachM: number; /** 走的人左右各能散开多少 */ readonly roomM: number; readonly seed: number; readonly isQuiet: boolean; /** 抬起来的路 */ readonly lift?: Lift }
+export interface Footways { readonly walks: readonly Walk[]; readonly zebras: readonly Zebra[]; /** 一直站着等的，见 street-gates.ts */ readonly waits?: readonly Body[] }
 
 /** 走的人的中线离人行道外沿多远。街具靠着路缘，不去挤 */
 const lineIn = (walkM: number): number => Math.max(Math.min(1.12, walkM * 0.42), walkM - (HERE?.roads.walk.lineM ?? walkM))
@@ -38,7 +38,7 @@ export function footwaysOf(net: Net, isBuilt?: (at: Flat) => boolean): Footways 
     const own = arcs.get(`${road.id}:${end}`), crowd = (CROWD[road.kind.id] ?? 0.4) * (isSketch(road) && side === -1 ? 0.35 : 1) * (road.rank <= 2 ? 0.7 : 1)
     const points = [...(own ?? []), ...sideLine(road, side, walkM - lineIn(walkM))], at = milesOf(points), lengthM = at.at(-1) ?? 0, middle = points[points.length >> 1]
     if (lengthM < 30 || !middle) continue
-    walks.push({ points, at, lengthM, cells: KINDS_OF_PEOPLE * Math.max(1, Math.round(lengthM / KINDS_OF_PEOPLE / CELL_M)), crowd, isLoose: [!own && !isMidEnd(net, road, end), !linked.has(`${road.id}:${1 - end}`) && !isMidEnd(net, road, end === 0 ? 1 : 0)], middle, reachM: Math.max(...points.map((p) => Math.hypot(p.x - middle.x, p.z - middle.z))), roomM: Math.min(0.72, lineIn(walkM) - 0.3), seed: road.id % 1e9 * 2 + end, isQuiet: isSketch(road) && side === -1 })
+    walks.push({ points, at, lengthM, cells: KINDS_OF_PEOPLE * Math.max(1, Math.round(lengthM / KINDS_OF_PEOPLE / CELL_M)), crowd, isLoose: [!own && !isMidEnd(net, road, end), !linked.has(`${road.id}:${1 - end}`) && !isMidEnd(net, road, end === 0 ? 1 : 0)], middle, reachM: Math.max(...points.map((p) => Math.hypot(p.x - middle.x, p.z - middle.z))), roomM: Math.min(0.72, lineIn(walkM) - 0.3), seed: road.id % 1e9 * 2 + end, isQuiet: isSketch(road) && side === -1, ...(road.lift && { lift: road.lift }) })
   }
   return { walks, zebras: [...net.nodes.values()].flatMap(zebrasOf) }
 }
@@ -64,7 +64,7 @@ function pauseOf(group: number, stream: number, timeS: number): { readonly lateS
   return t < stopS ? { lateS: t, still: fade(t, 0.6) * fade(stopS - t, 0.6) } : { lateS: Math.max(0, stopS - (t - stopS) / CATCH), still: 0 }
 }
 
-export function* peopleNear({ walks, zebras }: Footways, stops: readonly Fixture[], { x, z }: Flat, reachM: number, timeS: number, tide: Tide): Generator<Body> {
+export function* peopleNear({ walks, zebras, waits = [] }: Footways, stops: readonly Fixture[], { x, z }: Flat, reachM: number, timeS: number, tide: Tide): Generator<Body> {
   const share = tideShare(tide), pauses = STREAMS.map((_, stream) => Array.from({ length: KINDS_OF_PEOPLE / 2 }, (_, group) => pauseOf(group, stream, timeS)))
   for (const walk of walks) {
     if (Math.hypot(walk.middle.x - x, walk.middle.z - z) > reachM + walk.reachM) continue
@@ -78,7 +78,7 @@ export function* peopleNear({ walks, zebras }: Footways, stops: readonly Fixture
         const offM = (isOn ? 1 : -1) * (aside * roomM + 0.16 * still), p = spotOn(walk, Math.max(0, Math.min(lengthM, m)), offM)
         if (Math.hypot(p.x - x, p.z - z) > reachM) continue
         const shown = Math.min(walk.isLoose[0] ? fade(m, 5) : 1, walk.isLoose[1] ? fade(lengthM - m, 5) : 1), tone = chance(who + Math.round(aside * 40), stream, 271)
-        if (shown > 0.03) yield { x: p.x, y: KERB_M, z: p.z, turnRad: p.turnRad + (isOn ? 0 : Math.PI) + still * (tone < 0.5 ? 0.9 : -0.7), tone, stepRad: wentM / 0.72 * Math.PI + tone * 27, stride: 1 - still, shown }
+        if (shown > 0.03) yield { x: p.x, y: KERB_M + (walk.lift?.(p) ?? 0), z: p.z, turnRad: p.turnRad + (isOn ? 0 : Math.PI) + still * (tone < 0.5 ? 0.9 : -0.7), tone, stepRad: wentM / 0.72 * Math.PI + tone * 27, stride: 1 - still, shown }
       }
     }
     yield* lingering(walk, { x, z }, reachM, share)
@@ -87,6 +87,7 @@ export function* peopleNear({ walks, zebras }: Footways, stops: readonly Fixture
     const middle = spotOn(zebra.road, zebra.m)
     if (Math.hypot(middle.x - x, middle.z - z) <= reachM) yield* crossing(zebra, timeS, share)
   }
+  for (const own of waits) if (own.tone < share * 1.4 && Math.hypot(own.x - x, own.z - z) <= reachM) yield own
   for (const stop of stops) if (Math.hypot(stop.x - x, stop.z - z) <= reachM) for (let i = 0; i < 7; i++) {
     // 等车的人站在棚下，身子轻轻晃
     const seed = Math.round(stop.x * 4) ^ Math.round(stop.z * 4)
@@ -103,10 +104,10 @@ function* lingering({ lengthM, crowd, seed, isQuiet, roomM, ...line }: Walk, { x
     if (chance(seed, i, 288) > crowd * share * 0.42) continue
     const m = (i + 0.35 + 0.5 * chance(seed, i, 289)) * EVERY_M, isPair = chance(seed, i, 290) < 0.5, p = spotOn(line, m, roomM + 0.24)
     if (Math.hypot(p.x - x, p.z - z) > reachM) continue
-    const c = Math.cos(p.turnRad), s = Math.sin(p.turnRad), tone = chance(seed, i, 291)
+    const c = Math.cos(p.turnRad), s = Math.sin(p.turnRad), tone = chance(seed, i, 291), y = KERB_M + (line.lift?.(p) ?? 0)
     // 单个的背靠墙朝着街，两个的面对面
-    if (!isPair) yield { x: p.x, y: KERB_M, z: p.z, turnRad: p.turnRad - Math.PI / 2 + (tone - 0.5), tone, stepRad: 0, stride: 0, shown: 1 }
-    else for (const sign of [1, -1]) yield { x: p.x + c * 0.42 * sign, y: KERB_M, z: p.z + s * 0.42 * sign, turnRad: p.turnRad + (sign === 1 ? Math.PI : 0), tone: (tone + sign * 0.31 + 1) % 1, stepRad: 0, stride: 0, shown: 1 }
+    if (!isPair) yield { x: p.x, y, z: p.z, turnRad: p.turnRad - Math.PI / 2 + (tone - 0.5), tone, stepRad: 0, stride: 0, shown: 1 }
+    else for (const sign of [1, -1]) yield { x: p.x + c * 0.42 * sign, y, z: p.z + s * 0.42 * sign, turnRad: p.turnRad + (sign === 1 ? Math.PI : 0), tone: (tone + sign * 0.31 + 1) % 1, stepRad: 0, stride: 0, shown: 1 }
   }
 }
 

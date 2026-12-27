@@ -1,0 +1,76 @@
+{
+  "schema": "itrain.city-power/1",
+  "version": "0.1.0",
+  "note": "正线怎么给列车供电。",
+  "sources": {
+    "btc-cars": {
+      "title": "부산교통공사_전동차 호선별 주요제원",
+      "publisher": "부산교통공사",
+      "url": "https://www.data.go.kr/data/15072688/fileData.do",
+      "date": "2026-07-28",
+      "accessed": "2026-12-25",
+      "scope": "官方：1 到 4 号线车辆的轨距、供电、长宽高、车门、车载信号",
+      "licence": "이용허락범위 제한 없음（公共数据门户：使用范围不限）",
+      "level": "public",
+      "reuse": "open"
+    },
+    "it-bgl": {
+      "title": "부산-김해경전철 1000호대 전동차",
+      "publisher": "IT위키 编者",
+      "url": "https://itwiki.kr/w/부산-김해경전철_1000호대_전동차",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "釜山—金海线列车的尺寸、最高速度、加减速度。个人编写的百科，二手",
+      "licence": "没有查到许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "lines": {
+    "b1": {
+      "value": "catenary",
+      "level": "public",
+      "source": "btc-cars",
+      "hand": "first",
+      "note": "直流 1500 V，架空接触网"
+    },
+    "b2": {
+      "value": "catenary",
+      "level": "public",
+      "source": "btc-cars",
+      "hand": "first",
+      "note": "直流 1500 V，架空接触网"
+    },
+    "b3": {
+      "value": "catenary",
+      "level": "public",
+      "source": "btc-cars",
+      "hand": "first",
+      "note": "直流 1500 V，架空接触网"
+    },
+    "b4": {
+      "value": "guide-rail",
+      "level": "public",
+      "source": "btc-cars",
+      "hand": "first",
+      "note": "直流 750 V，第三轨。胶轮车没有走行钢轨，供电轨立在走行道边上"
+    },
+    "bgl": {
+      "value": "third-rail",
+      "level": "public",
+      "source": "it-bgl",
+      "hand": "second",
+      "note": "直流 750 V，第三轨，下面接触"
+    }
+  },
+  "rails": {
+    "bgl": {
+      "contact": {
+        "value": "bottom",
+        "level": "public",
+        "source": "it-bgl",
+        "note": "条目写下面接触。二手资料"
+      }
+    }
+  }
+}

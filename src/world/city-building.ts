@@ -1,8 +1,10 @@
 import type { ShaderMaterial } from 'three'
 import { pierInk } from './bridge-style.ts'
+import { HULL_MARK } from './city-geometry.ts'
 import type { BlockKind } from './city-layouts.ts'
 import { DARKEN, GROUND, SHADED, SHADED_IN } from './city-ground.ts'
-import { CUT_FACE, make, SLOT_POINTS, type CityUniforms } from './city-material.ts'
+import { CUT_FACE, make, MAKE_WAY, SLOT_POINTS, type CityUniforms } from './city-material.ts'
+import { TINY } from './city-sight.ts'
 import { pale, snowOn } from './snow.ts'
 
 // 远处粗块和桥墩的材质。每个实例只有八个数，颜色、窗面和屋顶都由高度和色调现算。近处的楼见 building-herd.ts，树见 green-*.ts。
@@ -24,6 +26,7 @@ const NEAR_TRAIN = `
     if (awayM > 700.0) return 1.0;
     for (int i = 1; i < ${SLOT_POINTS}; i++) {
       vec2 a = slot[i - 1].xy, along = slot[i].xy - a, from = at - a;
+      if (dot(along, along) < 0.01) continue;
       float t = dot(from, along) / max(dot(along, along), 0.01), aside = dot(from - along * t, vec2(-along.y, along.x)) / max(length(along), 0.1);
       if (length(from - along * clamp(t, 0.0, 1.0)) < 9.0) return 0.0;
       if (t < -0.1 || t > 1.1) continue;
@@ -52,23 +55,26 @@ export const pierCode = (deckM: number, asideM: number, tone: number): number =>
 /** 每个实例：at 是 x、z、底高、转角；size 是东西、高、南北、种类和色调（桥墩见 pierCode）。roof 只有顶面有：1 是屋脊、前后哪一坡 */
 const TRACK_SPOT = `
   vec2 trackSpot() { float k = floor(size.w / ${DECK_SPAN}.0); return at.xy - vec2(-sin(at.w), cos(at.w)) * (k > ${ASIDE_LEFT}.0 ? ${ASIDE_LEFT}.0 - k : k); }`
+/** 只交看得见的面，朝哪边在这里定：楼身照镜头，影子照太阳（受光的几面压到地上，正好是整块影子）。转半圈，面的正反不变；六边形是左右翻，翻一边时两个方向对调，正反才不变 */
+const FACING = (toward: string) => `
+  vec2 toward = ${toward}, side = vec2(dot(toward, vec2(c, s)) < 0.0 ? -1.0 : 1.0, dot(toward, vec2(-s, c)) < 0.0 ? -1.0 : 1.0);
+  if (roof.y > ${(HULL_MARK - 0.5).toFixed(1)}) corner.xz = side * (side.x * side.y < 0.0 ? corner.zx : corner.xz);
+  else if (abs(n.y) < 0.5) { float turn = abs(n.x) > 0.5 ? side.x : side.y; corner.xz *= turn; n.xz *= turn; }`
 const boxVertex = (role: BoxRole, mode: 'body' | 'shadow' | 'contact') => `
   attribute vec4 at; attribute vec4 size; attribute vec2 roof;
   varying vec3 vNormal; varying float vCode; varying vec3 vLocal; varying float vTopM; varying vec3 vFull;
-  ${role === 'pier' ? NEAR_TRAIN + CUT_PIER + TRACK_SPOT : ''}
+  ${role === 'pier' ? NEAR_TRAIN + CUT_PIER + TRACK_SPOT : MAKE_WAY}
   void main() {
     float awayM = distance(at.xy, focusAt.xz), grown = ${GROW[role]};
     ${/* 地铁从楼下穿过时，剖口上方的楼跟着沉下去 */ ''}
     float radiusM = length(size.xz) * 0.45;
     ${role === 'pier' ? '' : 'grown *= smoothstep(0.0, 9.0, slotGap(at.xy, radiusM + 10.0) - radiusM);'}
     float baseM = at.z * grown, topM = (at.z + size.y) * grown;
-    ${role === 'pier' ? `vCut = isCut(at.xy, mod(floor(size.w), ${DECK_SPAN}.0) / 10.0) ? 1.0 : 0.0; if (vCut > 0.5) topM = coverM.x > ${(CUT_DOWN_M + LEAST_STUB_M).toFixed(1)} ? coverM.x - ${CUT_DOWN_M.toFixed(1)} : 0.0;` : `${/* 挡在镜头和目标之间的楼压低，让出视线；镜头也不会钻进楼里 */ ''}
-    vec2 sight = focusAt.xz - eyeAt.xz;
-    float t = clamp(dot(at.xy - eyeAt.xz, sight) / max(dot(sight, sight), 1.0), 0.0, 1.0), sideM = distance(at.xy, eyeAt.xz + sight * t) - length(size.xz) * 0.5;
-    float clearM = max(2.0, mix(eyeAt.y, focusAt.y, t) - 6.0), blocks = 1.0 - smoothstep(12.0, 60.0, sideM);
-    topM = mix(topM, min(topM, clearM), blocks); baseM = min(baseM, topM);`}
+    ${role === 'pier' ? `vCut = isCut(at.xy, mod(floor(size.w), ${DECK_SPAN}.0) / 10.0) ? 1.0 : 0.0; if (vCut > 0.5) topM = coverM.x > ${(CUT_DOWN_M + LEAST_STUB_M).toFixed(1)} ? coverM.x - ${CUT_DOWN_M.toFixed(1)} : 0.0;` : `topM = makeWay(at.xy, length(size.xz) * 0.5, topM); baseM = min(baseM, topM);`}
     float c = cos(at.w), s = sin(at.w);
-    vec3 local = vec3(position.x * size.x, mix(baseM, topM, position.y), position.z * size.z), n = normal;
+    vec3 corner = position, n = normal;
+    ${role === 'far' && mode !== 'contact' ? FACING(mode === 'shadow' ? 'sun.xz' : 'eyeAt.xz - at.xy') : ''}
+    vec3 local = vec3(corner.x * size.x, mix(baseM, topM, corner.y), corner.z * size.z);
     ${role === 'pier' ? '' : `${/* 里弄和低矮的老楼是坡顶，其余平顶 */ ''}
     float kind = floor(size.w), riseM = (kind < 0.5 || kind > 9.5 || (kind > 6.5 && kind < 7.5 && size.y < 14.0 && fract(size.w) < 0.6)) && size.x > size.z * 0.9 ? min(3.6, size.z * 0.26) * grown : 0.0;
     local.y += roof.x * riseM;
@@ -84,7 +90,7 @@ const boxVertex = (role: BoxRole, mode: 'body' | 'shadow' | 'contact') => `
 const PASSED = 'varying vec3 vNormal; varying float vCode; varying vec3 vLocal; varying float vTopM; varying vec3 vFull;'
 
 /** 粗块并了好几座楼，要更大才算看得清 */
-const FAR_SEEN = 'smoothstep(2.0, 30.0, pxPerRad * max(vFull.x, vFull.z) / length(vSeen))'
+const FAR_SEEN = `smoothstep(${TINY.fadePx.toFixed(1)}, 30.0, pxPerRad * max(vFull.x, vFull.z) / length(vSeen))`
 /** 一座楼在画面上有多大，决定还看不看得见 */
 const SEEN = 'smoothstep(1.2, 14.0, pxPerRad * max(vFull.x, vFull.z) / length(vSeen))'
 

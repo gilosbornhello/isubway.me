@@ -1,0 +1,91 @@
+{
+ "schema": "itrain.dwell/1",
+ "note": "每站停多久：从停稳到起步，秒。普通站、两条线的换乘站、三条线以上的大站各一个数，另有逐站数的用逐站的。自动驾驶、准点时刻表和路上别的车都用它；玩家自己开，想早关门就早关。",
+ "sources": {
+  "tozai-2019": {
+   "title": "列車運行実績データの分析に基づく総合的な遅延対策に関する研究",
+   "publisher": "千葉工業大学 学位論文，山村明義",
+   "url": "https://cit.repo.nii.ac.jp/record/290/",
+   "date": "2019-03",
+   "accessed": "2026-12-25",
+   "scope": "表 2.1 列出东西线 16 站早高峰的计划停站秒数，25 到 60 秒；论文没有写其他线逐站的数"
+  },
+  "mk-2016": {
+   "title": "Машинист поезда метро из-за действий пассажиров сократил стоянку на станции",
+   "publisher": "Московский комсомолец",
+   "url": "https://www.mk.ru/moscow/2016/04/18/mashinist-poezda-metro-izza-deystviy-passazhirov-sokratil-stoyanku-na-stancii.html",
+   "date": "2016-04-18",
+   "accessed": "2026-12-25",
+   "scope": "转述工会代表：上下客一般 20 到 30 秒，看是不是换乘站和什么时段"
+  },
+  "ny-2006": {
+   "title": "How Long Do the Subway Doors Stay Open?",
+   "publisher": "The Physics Factbook",
+   "url": "https://hypertextbook.com/facts/2006/subwaydoors.shtml",
+   "date": "2006",
+   "accessed": "2026-12-25",
+   "scope": "学生实测，转述规定是 30 秒，量到的多在 12 到 21 秒；不是官方时刻资料"
+  }
+ },
+ "default": {
+  "ordinaryS": 30,
+  "transferS": 40,
+  "hubS": 50,
+  "level": "inferred",
+  "source": "tozai-2019",
+  "note": "没有查到公开秒数，推定，比照东京东西线"
+ },
+ "cities": {
+  "tokyo": {
+   "ordinaryS": 30,
+   "transferS": 40,
+   "hubS": 50,
+   "level": "inferred",
+   "source": "tozai-2019",
+   "note": "东西线 16 站用论文里的计划秒数，其余站推定，比照东西线",
+   "stations": {
+    "tozai/baraki-nakayama": 25,
+    "tozai/myoden": 30,
+    "tozai/gyotoku": 30,
+    "tozai/minami-gyotoku": 35,
+    "tozai/urayasu": 35,
+    "tozai/kasai": 35,
+    "tozai/nishi-kasai": 40,
+    "tozai/minami-sunamachi": 50,
+    "tozai/toyocho": 50,
+    "tozai/kiba": 45,
+    "tozai/monzen-nakacho": 45,
+    "tozai/kayabacho": 60,
+    "tozai/nihombashi": 50,
+    "tozai/otemachi": 45,
+    "tozai/takebashi": 30,
+    "tozai/kudanshita": 40
+   },
+   "stationsNote": "早高峰的计划停站，两个方向都照用"
+  },
+  "moscow": {
+   "ordinaryS": 25,
+   "transferS": 30,
+   "hubS": 30,
+   "level": "public",
+   "hand": "second",
+   "source": "mk-2016",
+   "note": "公开的说法是 20 到 30 秒，看是不是换乘站；按站分档是本项目取的"
+  },
+  "newyork": {
+   "ordinaryS": 30,
+   "transferS": 30,
+   "hubS": 30,
+   "level": "inferred",
+   "source": "ny-2006",
+   "note": "只有不可靠的来源说规定是 30 秒，推定；官方时刻数据多半不写停站"
+  }
+ },
+ "gaps": {
+  "shanghai": "照平时的开法开完全程，和公开时分差 15% 以上、还说不清原因的线：5 号线快 16%，16 号线快 21%。4 号线早上 9 点前后，对向车每站平均停约 80 秒，太久：3、4 号线的车次穿插着排，一圈要凑成穿插周期的整数倍。只影响对向车，改停站秒数以前就有",
+  "beijing": "照平时的开法开完全程，和公开时分差 15% 以上、还说不清原因的线：2 号线快 22%，16 号线快 21%，S1 线快 23%，西郊线快 24%",
+  "guangzhou": "照平时的开法开完全程，和公开时分差 15% 以上、还说不清原因的线：14 号线快车快 30%，18 号线快 19%",
+  "newyork": "照平时的开法开完全程，和公开时分差 15% 以上、还说不清原因的线：Z 线慢 16%，7 线快车快 16%，42 街接驳线快 23%，洛克威接驳线快 17%",
+  "moscow": "照平时的开法开完全程，和公开时分差 15% 以上、还说不清原因的线：4A 线快 24%，中央环线快 17%"
+ }
+}

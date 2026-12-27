@@ -1,9 +1,9 @@
 {
 "schema":"itrain.city-track-rise/1",
 "version":"1.0.0",
-"note":"轨道画多高用的两样，全部是推定，不是实测。platforms 是每条线的站台从停车点往后、往前多少米，这一段轨道放平。roads 是轨道桥底下真有路的地方：[线网包 tracks 的下标, 离这段轨道起点多少米, car 走汽车或 walk 只走人和自行车]，那里抬到够净高。waters 是露天轨道跨过的水面：[tracks 的下标, 从多少米, 到多少米]，贴着地的一段画成小桥。",
-"sources":{"design":{"title":"本项目推定","publisher":"本项目","url":"tools/city-rise.ts","date":"2026-12-25","accessed":"2026-12-25","scope":"由 metro-fleets.json 的车长、network.json 的轨道和 streets/ 的道路算出","licence":"ODbL 1.0，© OpenStreetMap contributors","level":"inferred"}},
-"network":"be928ce9b0aca2f79edaff601e40f012c145bb7d7a60af286ce7bd19109d9c49",
+"note":"轨道画多高用的两样，全部是推定，不是实测。platforms 是每条线的站台从停车点往后、往前多少米，这一段轨道放平。roads 是轨道桥底下真有路的地方：[线网包 tracks 的下标, 离这段轨道起点多少米, car 走汽车或 walk 只走人和自行车]，那里抬到够净高。waters 是露天轨道跨过的水面：[tracks 的下标, 从多少米, 到多少米]，贴着地的一段画成小桥。grades 是查到的各线最大坡度，‰，画面最陡 40‰；没列的线照推定的 30‰。逐条依据见 source/supplements/track-grades.json。",
+"sources":{"design":{"title":"本项目推定","publisher":"本项目","url":"tools/city-rise.ts","date":"2026-12-25","accessed":"2026-12-25","scope":"由 metro-fleets.json 的车长、network.json 的轨道和 streets/ 的道路算出","licence":"ODbL 1.0，© OpenStreetMap contributors","level":"inferred"},"gongkong-linear":{"title":"传统地铁与直线电机地铁无缝线路设计比较（中国工控网）","publisher":"中国工控网","url":"http://www.gongkong.com/article/200611/36614.html","date":"2006-11","accessed":"2026-12-25","scope":"广州 4、5、6 号线直线电机的最大坡度：一般 50‰，困难 55‰。文章，不是运营方确认","licence":"只引用事实，不转载原文","level":"public"},"gongkong-1":{"title":"广州地铁1号线曲线钢轨轨底坡的调整（中国工控网）","publisher":"中国工控网","url":"http://www.gongkong.com/article/200610/35734.html","date":"2006-10","accessed":"2026-12-25","scope":"1 号线线路条件：最大坡度 30‰。文章，不是运营方确认","licence":"只引用事实，不转载原文","level":"public"}},
+"network":"76b5717df5a3a6a5436104096f520b856a037b5c5641d9ea3f56f29caffbf997",
 "platforms":{"1":[144,14],"2":[144,14],"3":[124,12],"4":[76,10],"5":[111,11],"6":[76,10],"7":[123,12],"8":[144,14],"9":[123,12],"10":[123,12],"11":[190,18],"13":[190,18],"14":[124,12],"18":[165,16],"21":[124,12],"22":[165,16],"3b":[124,12],"12w":[144,14],"12e":[144,14],"14b":[124,12],"apm":[30,10],"gf":[82,10],"f2":[124,12],"f3":[124,12]},
 "roads":[
 [13,391,"car"],
@@ -657,5 +657,6 @@
 [627,594,891],
 [663,2488,2785],
 [664,457,462]
-]
+],
+"grades":{"1":30,"4":50,"5":50,"6":50}
 }

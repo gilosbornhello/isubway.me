@@ -1,0 +1,407 @@
+{
+  "schema": "itrain.shanghai-gates/1",
+  "version": "1.1.0",
+  "note": "每个分线站的站台门：high 高的，到顶或接近到顶；half 半高；none 查到没有装；unknown 没有查到。逐站列名，不按线一刀切。种类来自维基百科，都是公开二手，不是运营方确认；没有列出的线和站一律未知，画面不画。门的样子、颜色、一扇多宽都是示意。",
+  "sources": {
+    "wiki-high": {
+      "title": "月台幕門",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=月台幕門&oldid=95909341",
+      "date": "2026-11-29",
+      "scope": "“上海地铁”一节：哪些线、哪几段装了高的或半高的，1 号线地面和高架段各站的高度。二手资料，不是运营方确认"
+    },
+    "wiki-half": {
+      "title": "月台閘門",
+      "publisher": "中文维基百科编者",
+      "url": "https://zh.wikipedia.org/w/index.php?title=月台閘門&oldid=96134286",
+      "date": "2026-12-17",
+      "scope": "半高站台门的车站名单，2 号线从 1.2 米换成 1.5 米的照片说明。二手资料，不是运营方确认"
+    },
+    "gb-50157": {
+      "title": "地铁设计规范 GB 50157-2013 第 9.3.1、26.3.3 条",
+      "publisher": "国家标准，网站转载",
+      "url": "https://gf.cabr-fire.com/m/article-11380.htm",
+      "date": "2013-08-08",
+      "scope": "有站台门时停车误差取 ±0.3 米以内；门洞净宽不小于车门宽加停车误差；高的不低于 2 米，半高的不低于 1.2 米。设计要求，不是哪一座站的实测"
+    },
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "data/shanghai/metro-gates.json",
+      "date": "2026-12-25",
+      "scope": "没有资料的尺寸，推定"
+    }
+  },
+  "play": {
+    "toleranceM": {
+      "value": 0.3,
+      "level": "public",
+      "source": "gb-50157",
+      "note": "停车点前后这么近，站台门才跟着车门开。规范写的是停车误差，不是查到的联锁动作条件"
+    },
+    "highM": {
+      "value": 2.5,
+      "level": "inferred",
+      "source": "design",
+      "note": "没有查到各站的高度，规范只写不低于 2 米"
+    },
+    "halfM": {
+      "value": 1.5,
+      "level": "inferred",
+      "source": "design",
+      "note": "资料里没有写高度的半高门用这个数"
+    }
+  },
+  "lines": {
+    "1": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "2004 年起，上海马戏城站最早",
+        "stations": ["shanghai-circus-world", "yanchang-road", "north-zhongshan-road", "shanghai-railway-station", "hanzhong-road", "xinzha-road", "peoples-square", "site-of-the-first-cpc-national-congress-south-huangpi-road", "south-shaanxi-road", "changshu-road", "hengshan-road", "xujiahui", "shanghai-indoor-stadium", "caobao-road", "shanghai-south-railway-station"]
+      },
+      {
+        "kind": "half",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "also": ["wiki-half"],
+        "heightM": 1.5,
+        "heightLevel": "public",
+        "since": "2009 年起",
+        "stations": ["fujin-road", "west-youyi-road", "baoan-highway", "xinzhuang"]
+      },
+      {
+        "kind": "half",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "also": ["wiki-half"],
+        "heightM": 1.2,
+        "heightLevel": "public",
+        "since": "2009 年起",
+        "stations": ["gongfu-xincun", "hulan-road", "tonghe-xincun", "gongkang-road", "pengpu-xincun", "wenshui-road", "jinjiang-park", "lianhua-road", "waihuanlu"]
+      }
+    ],
+    "2": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "note": "东延伸地下段和西延伸二、三期",
+        "stations": ["lingkong-road", "chuansha", "east-huaxia-road", "middle-chuangxin-road", "tangzhen", "guanglan-road", "jinke-road", "zhangjiang-hi-tech-park", "hongqiao-airport-terminal-2", "hongqiao-railway-station", "national-exhibition-and-convention-center", "panxiang-road-shanghai-national-accounting-institute"]
+      },
+      {
+        "kind": "half",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "also": ["wiki-half"],
+        "heightM": 1.5,
+        "heightLevel": "public",
+        "since": "2009 年起，2021 年 4 月起换成现在的",
+        "note": "地下站也是半高：通风口在车道上方，装到顶的就不通风",
+        "stations": ["longyang-road", "century-park", "shanghai-science-and-technology-museum", "century-avenue", "south-pudong-road", "lujiazui", "east-nanjing-road", "peoples-square", "west-nanjing-road", "jingan-temple", "jiangsu-road", "zhongshan-park", "loushanguan-road", "weining-road", "beixinjing", "songhong-road"]
+      },
+      {
+        "kind": "half",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-half",
+        "heightM": 1.5,
+        "heightLevel": "inferred",
+        "note": "只查到是半高，没有查到高度",
+        "stations": ["pudong-airport-terminal-1-and-2", "haitiansan-road", "yuandong-avenue"]
+      }
+    ],
+    "3": [
+      {
+        "kind": "half",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-half",
+        "heightM": 1.5,
+        "heightLevel": "inferred",
+        "also": ["wiki-high"],
+        "since": "2015 年初起，2024 年 1 月起更换",
+        "note": "全部车站。换过以后多高没有查到",
+        "stations": ["north-jiangyang-road", "shanghai-railway-station", "shanghai-south-railway-station", "tieli-road", "youyi-road", "baoyang-road", "shuichan-road", "songbin-road", "zhanghuabang", "songfa-road", "south-changjiang-road", "west-yingao-road", "jiangwan-town", "dabaishu", "chifeng-road", "hongkou-football-stadium", "dongbaoxing-road", "baoshan-road", "zhongtan-road", "zhenping-road", "caoyang-road", "jinshajiang-road", "zhongshan-park", "west-yanan-road", "hongqiao-road", "yishan-road", "caoxi-road", "longcao-road", "shilong-road"]
+      }
+    ],
+    "4": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "note": "资料写到“地下站”“高架站”，哪些站在地下照本项目的线网资料",
+        "stations": ["yishan-road", "hailun-road", "linping-road", "dalian-road", "yangshupu-road", "pudong-avenue", "century-avenue", "xiangcheng-road", "lancun-road", "tangqiao", "nanpu-bridge", "south-xizang-road", "luban-road", "damuqiao-road", "dongan-road", "shanghai-stadium", "shanghai-indoor-stadium"]
+      },
+      {
+        "kind": "half",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-half",
+        "heightM": 1.5,
+        "heightLevel": "inferred",
+        "also": ["wiki-high"],
+        "since": "2015 年初起，后来更换",
+        "note": "和 3 号线共用的高架段。换过以后多高没有查到",
+        "stations": ["hongqiao-road", "west-yanan-road", "zhongshan-park", "jinshajiang-road", "caoyang-road", "zhenping-road", "zhongtan-road", "baoshan-road", "shanghai-railway-station"]
+      }
+    ],
+    "5": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "note": "南延段地下站。资料写到“地下站”“高架站”，哪些站在地下照本项目的线网资料",
+        "stations": ["fengxian-xincheng", "jinhai-lake", "wangyuan-road", "huanchengdong-road"]
+      },
+      {
+        "kind": "half",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-half",
+        "heightM": 1.5,
+        "heightLevel": "inferred",
+        "since": "后来加装，年份没有查到",
+        "note": "高架和地面站。只查到是半高，没有查到高度",
+        "stations": ["minhang-development-zone", "wenjing-road", "huaning-road", "jinping-road", "dongchuan-road", "jianchuan-road", "beiqiao", "zhuanqiao", "yindu-road", "chunshen-road", "fengpu-avenue", "xiaotang", "xidu", "jiangchuan-road", "xinzhuang"]
+      }
+    ],
+    "6": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "note": "资料写到“地下站”“高架站”，哪些站在地下照本项目的线网资料",
+        "stations": ["oriental-sports-center", "south-lingyan-road", "shangnan-road", "west-huaxia-road", "gaoqing-road", "dongming-road", "west-gaoke-road", "linyi-xincun", "shanghai-childrens-medical-center", "lancun-road", "pudian-road", "century-avenue", "yuanshen-sports-centre", "minsheng-road", "beiyangjing-road", "deping-road", "yunshan-road", "jinqiao-road", "boxing-road"]
+      },
+      {
+        "kind": "half",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "heightM": 1.2,
+        "heightLevel": "public",
+        "also": ["wiki-half"],
+        "since": "后来加装，年份没有查到",
+        "note": "北段高架站",
+        "stations": ["wulian-road", "jufeng-road", "dongjing-road", "wuzhou-avenue", "zhouhai-road", "south-waigaoqiao-free-trade-zone", "hangjin-road", "north-waigaoqiao-free-trade-zone", "gangcheng-road"]
+      }
+    ],
+    "7": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "note": "资料写到“地下站”“高架站”，哪些站在地下照本项目的线网资料",
+        "stations": ["panguang-road", "liuhang", "gucun-park", "qihua-road", "shanghai-university", "nanchen-road", "shangda-road", "changzhong-road", "dachang-town", "xingzhi-road", "dahuasan-road", "xincun-road", "langao-road", "zhenping-road", "changshou-road", "changping-road", "jingan-temple", "changshu-road", "zhaojiabang-road", "dongan-road", "middle-longhua-road", "houtan", "changqing-road", "yaohua-road", "yuntai-road", "west-gaoke-road", "south-yanggao-road", "jinxiu-road", "fanghua-road", "longyang-road", "huamu-road"]
+      },
+      {
+        "kind": "half",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-half",
+        "heightM": 1.5,
+        "heightLevel": "inferred",
+        "since": "开通时",
+        "note": "北延伸高架站。只查到是半高，没有查到高度",
+        "stations": ["meilan-lake", "luonan-xincun"]
+      }
+    ],
+    "8": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "note": "资料写到“地下站”“高架站”，哪些站在地下照本项目的线网资料",
+        "stations": ["luheng-road", "lingzhao-xincun", "oriental-sports-center", "yangsi", "chengshan-road", "yaohua-road", "china-art-museum", "south-xizang-road", "lujiabang-road", "laoximen", "dashijie", "peoples-square", "qufu-road", "zhongxing-road", "north-xizang-road", "hongkou-football-stadium", "quyang-road", "siping-road", "anshan-xincun", "jiangpu-road", "huangxing-road", "middle-yanji-road", "huangxing-park", "xiangyin-road", "nenjiang-road", "shiguang-road"]
+      },
+      {
+        "kind": "half",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-half",
+        "heightM": 1.5,
+        "heightLevel": "inferred",
+        "since": "开通时",
+        "note": "南延伸高架站。只查到是半高，没有查到高度",
+        "stations": ["shendu-highway", "lianhang-road", "jiangyue-road", "pujiang-town"]
+      }
+    ],
+    "9": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "note": "资料写到“地下站”“高架站”，哪些站在地下照本项目的线网资料",
+        "stations": ["shanghai-songjiang-railway-station", "zuibaichi-park", "songjiang-sports-center", "songjiang-xincheng", "jiuting", "zhongchun-road", "qibao", "xingzhong-road", "hechuan-road", "caohejing-hi-tech-park", "guilin-road", "yishan-road", "xujiahui", "zhaojiabang-road", "jiashan-road", "dapuqiao", "madang-road", "lujiabang-road", "xiaonanmen", "shangcheng-road", "century-avenue", "middle-yanggao-road", "fangdian-road", "lantian-road", "taierzhuang-road", "jinqiao", "jinji-road", "jinhai-road", "gutang-road", "minlei-road", "caolu"]
+      },
+      {
+        "kind": "half",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-half",
+        "heightM": 1.5,
+        "heightLevel": "inferred",
+        "since": "开通时",
+        "note": "高架站。另有 2009 年加装的说法。只查到是半高，没有查到高度",
+        "stations": ["songjiang-university-town", "dongjing", "sheshan", "sijing"]
+      }
+    ],
+    "11": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "note": "资料写到“地下站”“高架站”，哪些站在地下照本项目的线网资料",
+        "stations": ["disney-resort", "yuqiao", "kangheng-road", "pusan-road", "east-sanlin", "sanlin", "oriental-sports-center", "longyao-road", "yunjin-road", "longhua", "shanghai-swimming-center", "xujiahui", "jiao-tong-university", "jiangsu-road", "longde-road", "caoyang-road", "fengqiao-road", "zhenru", "shanghai-west-railway-station", "liziyuan", "qilianshan-road", "wuwei-road", "taopu-xincun", "shanghai-circuit"]
+      },
+      {
+        "kind": "half",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-half",
+        "heightM": 1.5,
+        "heightLevel": "inferred",
+        "since": "开通时",
+        "note": "高架和地面站。嘉定北往迪士尼方向的站台是高的，另写。只查到是半高，没有查到高度",
+        "stations": ["kangxin-highway", "xiuyan-road", "luoshan-road", "nanxiang", "chenxiang-highway", "malu", "jiading-xincheng", "baiyin-road", "west-jiading", "north-jiading", "shanghai-automobile-city", "anting", "zhaofeng-road", "guangming-road", "huaqiao", "east-changji-road"]
+      },
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-half",
+        "since": "开通时",
+        "note": "只有往迪士尼方向的站台",
+        "routes": ["11-north-jiading-to-disney-resort"],
+        "stations": ["north-jiading"]
+      }
+    ],
+    "16": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "note": "资料写到“地下站”“高架站”，哪些站在地下照本项目的线网资料",
+        "stations": ["dishui-lake", "lingang-avenue", "huinan"]
+      },
+      {
+        "kind": "half",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-half",
+        "heightM": 1.5,
+        "heightLevel": "inferred",
+        "since": "开通时",
+        "note": "高架站。只查到是半高，没有查到高度",
+        "stations": ["shuyuan", "east-huinan", "wild-animal-park", "xinchang", "east-hangtou", "heshahangcheng", "east-zhoupu", "luoshan-road", "middle-huaxia-road", "longyang-road"]
+      }
+    ],
+    "10": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "note": "高架站也是高的",
+        "stations": ["hangzhong-road", "ziteng-road", "longbai-xincun", "longxi-road", "shuicheng-road", "yili-road", "songyuan-road", "hongqiao-road", "jiao-tong-university", "shanghai-library", "south-shaanxi-road", "site-of-the-first-cpc-national-congress-xintiandi", "laoximen", "yuyuan-garden", "east-nanjing-road", "tiantong-road", "north-sichuan-road", "hailun-road", "youdian-xincun", "siping-road", "tongji-university", "guoquan-road", "wujiaochang", "jiangwan-stadium", "sanmen-road", "east-yingao-road", "xinjiangwancheng", "guofan-road", "hongqiao-railway-station", "hongqiao-airport-terminal-2", "hongqiao-airport-terminal-1", "shanghai-zoo", "shuangjiang-road", "west-gaoqiao", "gaoqiao", "gangcheng-road", "jilong-road"]
+      }
+    ],
+    "12": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "stations": ["qixin-road", "hongxin-road", "gudai-road", "donglan-road", "hongmei-road", "hongcao-road", "guilin-park", "caobao-road", "longcao-road", "longhua", "middle-longhua-road", "damuqiao-road", "jiashan-road", "south-shaanxi-road", "west-nanjing-road", "hanzhong-road", "qufu-road", "tiantong-road", "international-cruise-terminal", "tilanqiao", "dalian-road", "jiangpu-park", "ningguo-road", "longchang-road", "aiguo-road", "fuxing-island", "donglu-road", "jufeng-road", "north-yanggao-road", "jinjing-road", "shenjiang-road", "jinhai-road"]
+      }
+    ],
+    "13": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "note": "世博段几站 2015 年重新开放时装的",
+        "stations": ["zhangjiang-road", "xuelin-road", "zhongke-road", "middle-huaxia-road", "lianxi-road", "chenchun-road", "beicai", "xianan-road", "huapeng-road", "dongming-road", "chengshan-road", "changqing-road", "shibo-avenue", "world-expo-museum", "madang-road", "site-of-the-first-cpc-national-congress-xintiandi", "middle-huaihai-road", "west-nanjing-road", "shanghai-natural-history-museum", "hanzhong-road", "jiangning-road", "changshou-road", "wuning-road", "longde-road", "jinshajiang-road", "daduhe-road", "zhenbei-road", "south-qilianshan-road", "fengzhuang", "west-jinshajiang-road", "jinyun-road"]
+      }
+    ],
+    "14": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "stations": ["guiqiao-road", "jinyue-road", "pudong-football-stadium", "yunshun-road", "huangyang-road", "lantian-road", "yunshan-road", "xiepu-road", "changyi-road", "yuanshen-road", "pudong-avenue", "south-pudong-road", "lujiazui", "yuyuan-garden", "dashijie", "site-of-the-first-cpc-national-congress-south-huangpi-road", "jingan-temple", "wuding-road", "wuning-road", "caoyang-road", "zhongning-road", "zhenru", "tongchuan-road", "zhenguang-road", "zhenxin-xincun", "dingbian-road", "jiayi-road", "lintao-road", "lexiu-road", "fengbang"]
+      }
+    ],
+    "15": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "stations": ["zizhu-hi-tech-park", "yongde-road", "yuanjiang-road", "shuangbai-road", "shujian-road", "jingxi-road", "south-hongmei-road", "jinghong-road", "zhumei-road", "luoxiu-road", "east-china-university-of-science-and-technology", "shanghai-south-railway-station", "guilin-park", "guilin-road", "wuzhong-road", "yaohong-road", "hongbaoshi-road", "loushanguan-road", "changfeng-park", "daduhe-road", "north-meiling-road", "tongchuan-road", "shanghai-west-railway-station", "east-wuwei-road", "gulang-road", "qian-road", "nanda-road", "fengxiang-road", "jinqiu-road", "gucun-park"]
+      }
+    ],
+    "17": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "note": "高架站也是高的",
+        "stations": ["hongqiao-railway-station", "national-exhibition-and-convention-center", "panlong-road", "huijin-road", "qingpu-xincheng", "caoying-road", "dianshanhu-avenue", "xuying-road", "xujingbeicheng", "middle-jiasong-road", "zhaoxiang", "zhujiajiao", "oriental-land", "xicen"]
+      }
+    ],
+    "18": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "stations": ["hangtou", "xiasha", "hetao-road", "shenmei-road", "fanrong-road", "zhoupu", "kangqiao", "yuqiao", "lianxi-road", "beizhong-road", "fangxin-road", "longyang-road", "yingchun-road", "middle-yanggao-road", "minsheng-road", "changyi-road", "danyang-road", "pingliang-road", "jiangpu-park", "jiangpu-road", "fushun-road", "guoquan-road", "fudan-university", "shanghai-university-of-finance-and-economics", "yingao-road", "south-changjiang-road", "tongnan-road", "west-changjiang-road", "aihui-road", "hulan-road", "kangwen-road"]
+      }
+    ],
+    "pujiang": [
+      {
+        "kind": "high",
+        "level": "public",
+        "hand": "second",
+        "source": "wiki-high",
+        "since": "开通时",
+        "note": "高架站也是高的",
+        "stations": ["huizhen-road", "dongchengyi-road", "puhang-road", "minrui-road", "sanlu-highway", "shendu-highway"]
+      }
+    ]
+  }
+}

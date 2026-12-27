@@ -11,12 +11,12 @@ const TYRED = ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', 'lb']
 /** 地图把两个方向画在同一条轨道上的线。地图补齐、或另有来源分得开两股道，才能放开 */
 const ONE_TRACK = ['l1', 'l2', 'l3', 'l4', 'l6', 'l7', 'l8', 'l9', 'l12']
 const { files, network, pack } = testCityRows('mexicocity', { transfers: [28, 0], viewOnly: DRAWN_GUIDEWAYS.includes('tyred-rail') ? ONE_TRACK : [...TYRED.slice(0, -1), 'l12', 'lb'], rows: [
-  row('l1', "Pantitlán", "Observatorio", 20, '9NM-22', 80, [0, 17, 3], 2, 1.3, 1.1),
+  row('l1', "Pantitlán", "Observatorio", 20, '9NM-22', 80, [0, 19, 1], 2, 1.3, 1.1),
   row('l2', "Cuatro Caminos", "Tasqueña", 24, '9NM-02', 80, [0, 23, 1], 2, 1.3, 1.1),
   row('l3', "Indios Verdes", "Universidad", 21, '9NM-79', 80, [0, 20, 1], 2, 1.3, 1.1),
   row('l4', "Martín Carrera", "Santa Anita", 10, '6NM-73AR', 80, [0, 10, 0], 2, 1.3, 1.1),
   row('l5', "Politécnico", "Pantitlán", 13, '9MP-68', 80, [0, 12, 1], 2, 1.3, 1.1),
-  row('l6', "El Rosario", "Martín Carrera", 11, '9NM-79', 80, [0, 10, 1], 2, 1.3, 1.1),
+  row('l6', "El Rosario", "Martín Carrera", 11, '6NM-73BR', 80, [0, 10, 1], 2, 1.3, 1.1),
   row('l7', "El Rosario", "Barranca del Muerto", 14, '9NM-02', 80, [0, 13, 1], 2, 1.3, 1.1),
   row('l8', "Garibaldi/Lagunilla", "Constitución de 1917", 19, '9MP-82', 80, [0, 18, 1], 2, 1.3, 1.1),
   row('l9', "Pantitlán", "Tacubaya", 12, '9NC-82', 80, [0, 11, 1], 2, 1.3, 1.1),

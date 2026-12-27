@@ -14,6 +14,6 @@ export interface Surface {
 export const PLACES = ['works', 'shops', 'homes', 'school', 'plaza', 'edge', 'path'] as const
 export type Place = (typeof PLACES)[number]
 export type GroundStyle = { readonly [K in Place]?: Surface } & {
-  /** 用地未知的地方有几成是硬地，铺法同 edge；其余是草地。过半时里面的路铺沥青，不画土路和菜地 */
+  /** 用地未知的地方有几成是硬地，铺法同 edge；其余是草地；只铺城里，郊外还是草。过两成时里面的路铺沥青，不画土路和菜地 */
   readonly openPaved: number
 }

@@ -8,13 +8,14 @@ import { GROUND, readQuiet } from './street-areas.ts'
 import { isWalk } from './street-roads.ts'
 import { awayFrom, boxOf, centreOf, createGrid, isInRing } from './street-shape.ts'
 import { alignmentText } from './street-align.ts'
-import { metres, steps, type City } from './street-source.ts'
+import { besideSights, metres, steps, type City } from './street-source.ts'
+import { MOST_WILD, SAMPLES, type WildAt } from './street-wild.ts'
 
-export interface Coverage { /** 这一圈里有没有不算有数据的小格 */ isBlank(ring: readonly Step[]): boolean; coverOf(i: number, j: number): string; text: string; summary: string }
+export interface Coverage { /** 这一圈里有没有不算有数据的小格 */ isBlank(ring: readonly Step[]): boolean; coverOf(i: number, j: number): string; /** 从远处看也不放示意楼的小格 */ bareOf(i: number, j: number): string; text: string; summary: string }
 
-const CELL = steps(COVER_M), SIDE = STEPS / CELL, SAMPLES = 8
+const CELL = steps(COVER_M), SIDE = STEPS / CELL
 /** 本来就没有楼的地方 */
-const OPEN: ReadonlySet<AreaKind> = new Set<AreaKind>(['park', 'grass', 'wood', 'garden', 'farmland', 'water', 'pitch', 'plaza', 'railway', 'construction'])
+const OPEN: ReadonlySet<AreaKind> = new Set<AreaKind>(['park', 'grass', 'wood', 'garden', 'farmland', 'water', 'pitch', 'plaza', 'railway', 'construction', 'wetland'])
 /** 只画了站房和车棚，不算这一片有楼 */
 const MINOR: ReadonlySet<BuildingUse> = new Set<BuildingUse>(['station', 'shed'])
 /** 空地以外的部分，楼占到这么多算画了。只有人画的数据时，稀多半是没画完；有机器外框补过的，稀就是真的稀，村子也算 */
@@ -26,7 +27,7 @@ const LEAST_AROUND = 5
 const SIDE_M = 300, EVERY_M = 50, LEAST_GAP_M = 300
 
 /** openLand：不画、但确实没有楼的地方，比如机场里面 */
-export function coverageOf(city: City, tiles: readonly DraftTile[], openLand: readonly (readonly Step[])[] = [], islands: readonly (readonly Step[])[] = []): Coverage {
+export function coverageOf(city: City, tiles: readonly DraftTile[], openLand: readonly (readonly Step[])[] = [], islands: readonly (readonly Step[])[] = [], /** 水、湿地滩涂和树林，见 street-wild.ts */ wildAt: WildAt = () => null): Coverage {
   const walls = createGrid<DraftBuilding>(steps(200)), open = createGrid<readonly Step[]>(steps(400)), lanes = createGrid<{ a: Step; b: Step; half: number; isDrive: boolean }>(steps(200))
   for (const ring of openLand) open.add(ring, boxOf(ring))
   for (const { buildings, areas, roads } of tiles) {
@@ -44,13 +45,14 @@ export function coverageOf(city: City, tiles: readonly DraftTile[], openLand: re
       if (!city.reach.has(x, z)) continue
       all++
       if (nearWalls.some(({ ring }) => isInRing(ring, x, z))) built++
-      else if (nearOpen.some((ring) => isInRing(ring, x, z)) || nearLanes.some((lane) => awayFrom(x, z, lane.a, lane.b) <= lane.half)) empty++
+      else if (wildAt(x, z) || nearOpen.some((ring) => isInRing(ring, x, z)) || nearLanes.some((lane) => awayFrom(x, z, lane.a, lane.b) <= lane.half)) empty++
     }
     if (all < SAMPLES * SAMPLES / 4) continue
     inside.add(`${i},${j}`)
     enough.set(`${i},${j}`, empty / all >= MOST_OPEN || built / (all - empty) >= leastBuilt)
   }
-  const bare = city.far ? bareCells(tiles, [...islands, ...city.bare, ...readQuiet(city)]) : new Set<string>()
+  const bare = city.far ? bareCells(tiles, [...islands, ...city.bare, ...readQuiet(city)], wildAt) : new Set<string>(), isBeside = besideSights(city)
+  for (const tile of tiles) for (let a = 0; a < SIDE; a++) for (let b = 0; b < SIDE; b++) { const i = tile.i * SIDE + a, j = tile.j * SIDE + b; if (isBeside({ x0: i * CELL, z0: j * CELL, x1: (i + 1) * CELL, z1: (j + 1) * CELL })) bare.add(`${i},${j}`) }
   const isFull = (i: number, j: number): boolean => {
     const own = enough.get(`${i},${j}`)
     if (own !== false) return own ?? false
@@ -59,6 +61,7 @@ export function coverageOf(city: City, tiles: readonly DraftTile[], openLand: re
     return around >= LEAST_AROUND
   }
   const full = new Set([...inside].filter((key) => { const [i = 0, j = 0] = key.split(',').map(Number); return isFull(i, j) })), hasKey = (key: string): boolean => full.has(key) || bare.has(key), share = `${(full.size / Math.max(1, inside.size) * 100).toFixed(1)}%`
+  const hamlets = hamletsIn(full, bare, walls)
   const lines = linesText(city, walls, lanes, (x, z) => hasKey(`${Math.floor(x / CELL)},${Math.floor(z / CELL)}`))
   return {
     isBlank(ring) {
@@ -69,36 +72,56 @@ export function coverageOf(city: City, tiles: readonly DraftTile[], openLand: re
       }
       return false
     },
-    coverOf(i, j) {
-      let out = ''
-      for (let b = 0; b < SIDE; b++) for (let a = 0; a < SIDE; a += 4) {
-        let digit = 0
-        for (let k = 0; k < 4; k++) if (hasKey(`${i * SIDE + a + k},${j * SIDE + b}`)) digit |= 1 << k
-        out += digit.toString(16)
-      }
-      return out
-    },
+    coverOf: (i, j) => marksOf(i, j, hasKey),
+    bareOf: (i, j) => marksOf(i, j, (key) => bare.has(key) || hamlets.has(key)),
     text: `# ${city.config.name}：沿线街道覆盖率\n\n由 \`tools/street-build.ts\` 生成，不要手改。标准见 README.md 的「哪里算有数据」。全部范围内 ${share} 的 ${COVER_M} m 小格算有数据。\n\n${city.rails ? '只列地面和高架段，长度是单股道的，两个方向各算一次；' : city.config.reachM.underground === 0 ? '每条线算一个方向，长是全长；地下区间只取了车站周围，其余各列只算取了的地方；' : '每条线算一个方向；'}楼和路都按两侧 ${SIDE_M} m 内算，路是车行路中线总长，不含地下。空白指沿线连续 ${LEAST_GAP_M} m 以上、两侧多数小格没有楼的地方（多半既没画用地，影像也看不出是农田或树林），那里画示意，已有的楼、路和用地仍是真的。\n\n${lines}${city.alignment ? `\n## 和线网对位\n\n${alignmentText(city.alignment)}。\n${offText(city)}` : ''}${city.config.later ? `\n## 以后可以补\n\n${city.config.later.map((own) => `- ${own}`).join('\n')}\n` : ''}`,
-    summary: `覆盖：${full.size} / ${inside.size} 个 ${COVER_M} m 小格算有数据（${share}）${city.far ? `；另有 ${[...bare].filter((key) => !full.has(key)).length} 格是水面、岛、公园和广场，也不放示意楼` : ''}`,
+    summary: `覆盖：${full.size} / ${inside.size} 个 ${COVER_M} m 小格算有数据（${share}）${city.far ? `；另有 ${[...bare].filter((key) => !full.has(key)).length} 格是水面、岛、湿地、树林、公园和广场，也不放示意楼` : ''}`,
   }
 }
 
-/** 大半是水面、岛、公园和广场的小格，不管取没取到楼都算画全：空着也比立一栋没有的楼好。岛只要沾上就按一半算，岛外一圈是水 */
+/** 一格 64 个小格的标记，每四个并成一个十六进制数字 */
+function marksOf(i: number, j: number, isOn: (key: string) => boolean): string {
+  let out = ''
+  for (let b = 0; b < SIDE; b++) for (let a = 0; a < SIDE; a += 4) {
+    let digit = 0
+    for (let k = 0; k < 4; k++) if (isOn(`${i * SIDE + a + k},${j * SIDE + b}`)) digit |= 1 << k
+    out += digit.toString(16)
+  }
+  return out
+}
+
+/** 往四面各看这么多小格，过半是水和树林的算水中、林中的小村；真楼都不到这么高 */
+const HAMLET_REACH = 3, HAMLET_MOST_M = 15
+/** 楼画全了、但不该先放示意楼占位的：海湾里的小村只有两层的房子，读到之前立一排高楼，从远处看就是错的 */
+function hamletsIn(full: ReadonlySet<string>, bare: ReadonlySet<string>, walls: ReturnType<typeof createGrid<DraftBuilding>>): Set<string> {
+  const all = (2 * HAMLET_REACH + 1) ** 2, out = new Set<string>()
+  for (const key of full) {
+    if (bare.has(key)) continue
+    const [i = 0, j = 0] = key.split(',').map(Number)
+    let count = 0
+    for (let a = -HAMLET_REACH; a <= HAMLET_REACH; a++) for (let b = -HAMLET_REACH; b <= HAMLET_REACH; b++) if (bare.has(`${i + a},${j + b}`)) count++
+    if (count * 2 > all && !walls.near({ x0: i * CELL, z0: j * CELL, x1: (i + 1) * CELL, z1: (j + 1) * CELL }).some(({ heightM }) => heightM >= HAMLET_MOST_M)) out.add(key)
+  }
+  return out
+}
+
+/** 大半是水面、岛、湿地、树林、公园和广场的小格，不管取没取到楼都算画全：空着也比立一栋没有的楼好。岛只要沾上就按一半算，岛外一圈是水 */
 const MOST_BARE = 0.7, MOST_BARE_BY_ISLAND = 0.5
-export function bareCells(tiles: readonly DraftTile[], islands: readonly (readonly Step[])[]): Set<string> {
+export function bareCells(tiles: readonly DraftTile[], islands: readonly (readonly Step[])[], wildAt: WildAt = () => null): Set<string> {
   const ground = createGrid<readonly Step[]>(steps(400)), isles = createGrid<readonly Step[]>(steps(400)), out = new Set<string>()
   for (const { areas } of tiles) for (const { kind, ring } of areas) if (GROUND.has(kind)) ground.add(ring, boxOf(ring))
   for (const ring of islands) isles.add(ring, boxOf(ring))
   for (const tile of tiles) for (let a = 0; a < SIDE; a++) for (let b = 0; b < SIDE; b++) {
     const i = tile.i * SIDE + a, j = tile.j * SIDE + b, box = { x0: i * CELL, z0: j * CELL, x1: (i + 1) * CELL, z1: (j + 1) * CELL }, nearGround = ground.near(box), nearIsles = isles.near(box)
-    if (nearGround.length + nearIsles.length === 0) continue
-    let open = 0, isle = 0
+    let open = 0, isle = 0, wild = 0
     for (let p = 0; p < SAMPLES; p++) for (let q = 0; q < SAMPLES; q++) {
       const x = box.x0 + (p + 0.5) * CELL / SAMPLES, z = box.z0 + (q + 0.5) * CELL / SAMPLES
+      const isWild = wildAt(x, z) !== null
+      if (isWild) wild++
       if (nearIsles.some((ring) => isInRing(ring, x, z))) isle++
-      else if (nearGround.some((ring) => isInRing(ring, x, z))) open++
+      else if (isWild || nearGround.some((ring) => isInRing(ring, x, z))) open++
     }
-    if ((open + isle) / (SAMPLES * SAMPLES) >= (isle > 0 ? MOST_BARE_BY_ISLAND : MOST_BARE)) out.add(`${i},${j}`)
+    if ((open + isle) / (SAMPLES * SAMPLES) >= (isle > 0 ? MOST_BARE_BY_ISLAND : MOST_BARE) || wild / (SAMPLES * SAMPLES) >= MOST_WILD) out.add(`${i},${j}`)
   }
   return out
 }

@@ -1,14 +1,18 @@
 // 由事实子集算出一座城的线网包。上海的 shanghai-network.ts 带着上海的错字、小交路和通告，这里只留通用的，另外允许轨道画反。
 import { partialNoteOf, type CityCredit, type CityExtract, type CityNetwork, type CityPack } from '../src/line/city-pack.ts'
+import { splitStation } from '../src/line/metro-transfers.ts'
 import { cityProjection, packLine, unpackLine, type Pair } from '../src/line/shanghai-geo.ts'
 import { UNKNOWN_FIELDS, type Berth, type Finding, type MetroRoute, type Track } from '../src/line/shanghai-schema.ts'
 import { structureOf } from './shanghai-network.ts'
 import { straightNotes, unshapedSpans } from './city-straights.ts'
+import { CORNER_DEG, cornerNotes } from './city-corners.ts'
 import { chainWays } from './city-ways.ts'
 import { checkBeside, onewayNote, reversedMembers } from './city-reversed.ts'
 import { checkLoopEnd, type LoopRun } from './city-loop-end.ts'
 import { berthSource, createCitySwap, OSM_BERTHS, type CityBerths } from './city-berths.ts'
 import { ATTRIBUTION, decodeGeo, LICENSE, type SourceElement } from './shanghai-source.ts'
+
+export { splitStation }
 
 export interface CitySourceFile { schema: 'itrain.city-source/1'; name: 'metro'; attribution: string; license: string; snapshot: Omit<CityExtract, 'file' | 'relations' | 'joins'>; elements: SourceElement[] }
 export const cityUrl = (city: string, name: string): URL => {
@@ -18,7 +22,7 @@ export const cityUrl = (city: string, name: string): URL => {
 
 /** 小交路在首末站外还留多少轨道，够停下整列车再有余 */
 const TAIL_M = 200
-const LONG_SEGMENT_M = 1500, OUTLIER_TURN_DEG = 60
+const LONG_SEGMENT_M = 1500, OUTLIER_TURN_DEG = CORNER_DEG
 
 type MetroStation = CityNetwork['stations'][number]
 const round = (value: number, digits: number) => Number(value.toFixed(digits))
@@ -107,7 +111,7 @@ function sharedSpans(own: readonly Track[], others: ReadonlySet<number | undefin
 
 interface Chain { readonly tracks: number[]; readonly points: Pair[]; readonly along: number[]; readonly nodeAt: ReadonlyMap<number, number>; readonly flipped: number[] }
 
-export function buildCityNetwork({ elements: raw, snapshot }: CitySourceFile, { origin, version, extract: { credit, straights = [] }, corrections, lines: facts, lineOrder }: CityPack, moved: CityBerths | null = null): Omit<CityNetwork, 'hash'> {
+export function buildCityNetwork({ elements: raw, snapshot }: CitySourceFile, { origin, version, extract: { credit, straights = [] }, corrections, lines: facts, lineOrder, splits = [], renames = [] }: CityPack, moved: CityBerths | null = null): Omit<CityNetwork, 'hash'> {
   const elements = corrected(raw, corrections)
   const byId = new Map(elements.map((own) => [`${own.type}/${own.id}`, own])), find = (type: SourceElement['type'], id: number) => must(byId.get(`${type}/${id}`), `事实子集里没有 ${type}/${id}`)
   const { id: SOURCE, attribution, license, licenseUrl, dataUrl } = credit ?? OSM, { toLocal } = cityProjection(origin)
@@ -242,7 +246,7 @@ export function buildCityNetwork({ elements: raw, snapshot }: CitySourceFile, { 
     const nameAt = (i: number) => must(stations.get(must(stops.at(i), label).station), label).name, [first, last] = [nameAt(0), nameAt(-1)]
     if (!loop && (tags['from'] !== (first.local ?? first.zh) || tags['to'] !== (last.local ?? last.zh))) throw new Error(`${label} 的起讫标签与首末站不同`)
     const id = loop ? `${line}-${loop}` : `${line}-${slug(first.en)}-to-${slug(last.en)}`, segments = along.slice(1).map((m, i) => m - must(along[i], '')), longestM = Math.max(...segments), turn = sharpest(points), gaps = [...stops.slice(1).map(({ m }) => m), ...(loop ? [must(along.at(-1), label)] : [])].map((m, i) => m - must(stops[i], '').m)
-    if (turn > OUTLIER_TURN_DEG) throw new Error(`${label} 折角 ${turn.toFixed(0)}°，疑似画错`)
+    for (const note of cornerNotes(relation, label, turn, new Map([...nodeAt].map(([node, i]): [number, number] => [node, sharpest(points.slice(Math.max(0, i - 1), i + 2))])), snapshot.corners ?? [], facts[line]?.drawnAsOne !== undefined)) findings.push({ route: id, line, kind: 'coarse-corner', note })
     const named = stops.map(({ station, m }) => ({ name: must(stations.get(station), label).name.zh, m })), known = straightNotes(relation, label, along, named, straights), unshaped = unshapedSpans(relation, along, named, straights)
     if (longestM > LONG_SEGMENT_M) findings.push({ route: id, line, kind: 'long-segment', note: [`有 ${longestM.toFixed(1)} m 没有折点，${unshaped.length > 0 ? '按两点的连线画，真是直的还是地图没画，未知' : '按直线走'}`, ...known].join('。') })
     if (flipped.length > 0) findings.push({ route: id, line, kind: 'flipped-way', note: `轨道 ${flipped.join('、')} 画的方向和行车方向相反，已掉过头来用` })
@@ -334,7 +338,7 @@ export function buildCityNetwork({ elements: raw, snapshot }: CitySourceFile, { 
   for (const own of snapshot.stops ?? []) findings.push({ route: null, line: '', kind: own.kind === 'drop' ? 'dropped-stop' : 'added-stop', note: own.kind === 'drop' ? `停靠点 ${own.node} ${own.name} 在地图上，没有收。${own.note}` : `关系 ${own.relation} 补了 ${own.name}。${own.note}` })
   for (const own of snapshot.strays ?? []) findings.push({ route: null, line: '', kind: 'stray-stop', note: `轨道 ${own.way} 去掉了误连的停靠点 ${own.node} ${own.name}。${own.note}` })
   for (const { relations: [a, b], ways, note } of snapshot.swaps ?? []) findings.push({ route: null, line: '', kind: 'swapped-track', note: `关系 ${a} 和 ${b} 互换了轨道 ${ways.map((own) => own.map(([way]) => way).join('、')).join(' 和 ')}。${note}` })
-  for (const own of snapshot.trims ?? []) findings.push({ route: null, line: '', kind: 'trimmed-route', note: `关系 ${own.relation} ${'keep' in own ? `只收${own.keep.join('到')}` : `的轨道 ${own.way} 从折点 ${own.beyond} 往外剪掉 ${own.cutM} m`}。${own.note}` })
+  for (const own of snapshot.trims ?? []) findings.push({ route: null, line: '', kind: 'trimmed-route', note: `关系 ${own.relation} ${'keep' in own ? `只收${own.keep.join('到')}` : 'change' in own ? `在${own.change}截成 ${own.lines.join('、')} 两条，车是${own.vehicles.join('、')}` : 'loop' in own ? `在${own.loop}截掉一头的单向环，环上 ${own.stations.join('、')} 没收` : `的轨道 ${own.way} 从折点 ${own.beyond} 往外剪掉 ${own.cutM} m`}。${own.note}` })
   for (const { relation, of, note } of snapshot.mirrors ?? []) findings.push({ route: null, line: '', kind: 'mirrored-track', note: `关系 ${relation} 照 ${of} 反着走，两个方向画在同一条轨道上。${note}` })
   for (const own of snapshot.kinks ?? []) findings.push({ route: null, line: '', kind: 'kinked-point', note: `轨道 ${own.way} 的折点 ${own.node} 点歪了，画线时略过，这一段短 ${own.shorterM} m。${own.note}` })
   /** 只收了一段的线，地图上往没收的那头接着画的轨道剪掉，不当成能开的线。站外留的和小交路一样长 */
@@ -417,10 +421,18 @@ export function buildCityNetwork({ elements: raw, snapshot }: CitySourceFile, { 
     if (!given && (colours.size !== 1 || !colour)) throw new Error(`${id} 的颜色标签没有或不一致`)
     return { id, name: must(facts[id], `pack 里没有 ${id}`).name, mode: 'subway' as const, colour: given ? { ...given, value: must(given.value, `${id} 的颜色`) } : { value: must(colour, id), level: 'public' as const, source: SOURCE, note: '只用于在地图上区分线路' }, stations: [...new Set(routes.flatMap(({ stops }) => stops.map(({ station }) => station)).filter((station) => stations.get(station)?.line === id))], routes: (own.length > 0 ? own : routes.filter(({ stops }) => stops.some(({ station }) => stations.get(station)?.line === id))).map((route) => route.id) } // 只和别的线贯通、自己不单独开的线，写贯通的那两条
   })
+  for (const { name, from, en } of renames) {
+    const wrong = [...stations.values()].filter((own) => own.name.zh === name && own.name.en === from)
+    if (wrong.length === 0) throw new Error(`renames 写的 ${name} 现在不叫 ${from}，地图改过来了就撤掉这条`)
+    for (const own of wrong) stations.set(own.id, { ...own, name: { ...own.name, en } })
+  }
   /** 几条线共用的站。只按中文名归在一起，是不是同一座站由 city-pack 的核对去看 */
   const byName = new Map<string, MetroStation[]>()
   for (const station of stations.values()) byName.set(station.name.zh, [...byName.get(station.name.zh) ?? [], station])
-  const nameGroups = [...byName].filter(([, own]) => new Set(own.map(({ line }) => line)).size > 1).map(([name, own]) => {
+  // 同名却不通的，照登记的线拆成几座；只剩一条线的那座不成组
+  const places = [...byName].flatMap(([name, own]) => splitStation(name, own, splits.filter((item) => item.name === name)))
+  for (const { name } of splits) if (!byName.has(name)) throw new Error(`splits 写的 ${name} 不在线网里`)
+  const nameGroups = places.filter(([, own]) => new Set(own.map(({ line }) => line)).size > 1).map(([name, own]) => {
     const centres = own.map(({ id }): Pair => { const at = routes.flatMap((route) => { const own = stopAt.get(`${route.id} ${id}`); return own ? [own] : [] }); return [at.reduce((sum, [x]) => sum + x, 0) / at.length, at.reduce((sum, [, y]) => sum + y, 0) / at.length] })
     return { name, stations: own.map(({ id }) => id), spreadM: round(Math.max(...centres.flatMap((a) => centres.map((b) => distance(a, b)))), 1), near: true, level: 'inferred' as const, source: SOURCE, note: '几条线站名相同，按同一座换乘站处理' }
   })

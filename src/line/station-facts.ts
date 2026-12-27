@@ -1,5 +1,6 @@
 import type { DoorDoubt, DoorSide } from './metro-doors.ts'
 import type { ServiceId } from './metro-fleet.ts'
+import type { InterchangeRow, TransferDispute, TransferSource } from './metro-transfers.ts'
 import { STATION_FIELDS, type Name, type Provenance, type StationFact, type StationField, type StationPack } from './schema.ts'
 import { createShanghaiRoutes, type ShanghaiRoutes } from './shanghai-route.ts'
 import type { MetroNetwork, MetroRoute, Structure } from './shanghai-schema.ts'
@@ -49,9 +50,10 @@ export interface WrittenStation { readonly id: string; readonly name: Name | nul
 /** 开门侧和开法的查询。由调用方给，因为那两份资料没读到时整个脚本都装不上，只看三站的不该受连累 */
 export type DoorBook = Pick<typeof import('./metro-doors.ts'), 'doorOf' | 'doorSourceOf' | 'stationFormOf'> & Pick<typeof import('./metro-fleet.ts'), 'servicesOf'>
 
+export interface LinkedStations { readonly interchanges: readonly InterchangeRow[]; /** 几份资料说法不一的 */ readonly disputes?: readonly TransferDispute[]; sourceOf(key: string): TransferSource | null }
 export interface StationFactsOptions {
   /** 不给就只有写好的几站 */
-  readonly whole?: { readonly network: MetroNetwork; readonly doors: DoorBook } | null
+  readonly whole?: { readonly network: MetroNetwork; readonly doors: DoorBook; /** 站名不同的换乘，和它们的来源 */ readonly linked?: LinkedStations } | null
   /** 车站造型的依据，和这份依据的核对日期 */
   readonly styles?: { factOf(station: string): StyleFact | null; readonly checked: string } | null
   /** 前面的优先 */
@@ -105,7 +107,7 @@ export function mergeFacts(field: StationField, lists: readonly (readonly CardFa
 
 export function createStationFacts({ whole = null, styles = null, written }: StationFactsOptions): StationFacts {
   const books = written.map((list) => new Map(list.map((station) => [station.id, station] as const)))
-  const auto = whole && createAuto(whole.network, whole.doors, styles)
+  const auto = whole && createAuto(whole.network, whole.doors, styles, whole.linked)
   const writtenOf = (id: string): WrittenStation[] => books.flatMap((book) => book.get(id) ?? [])
   const has = (id: string): boolean => auto?.has(id) === true || writtenOf(id).some(({ name }) => name !== null)
   const nameOf = (id: string): Name => {
@@ -132,7 +134,7 @@ export function createStationFacts({ whole = null, styles = null, written }: Sta
 interface Auto { has(id: string): boolean; nameOf(id: string): Name | undefined; nameEnOf(id: string): CardFact; factsOf(id: string): CardFact[] }
 type Say = Pick<CardFact, 'value' | 'level'> & { readonly source: CardSource | null; readonly checked: string | null; readonly note?: string | null; readonly scope?: string | null }
 
-function createAuto(network: MetroNetwork, doors: DoorBook, styles: StationFactsOptions['styles']): Auto {
+function createAuto(network: MetroNetwork, doors: DoorBook, styles: StationFactsOptions['styles'], linked?: LinkedStations): Auto {
   const stations = new Map(network.stations.map((station) => [station.id, station])), routes = createShanghaiRoutes(network)
   const cite = (key: string): Pick<Say, 'source' | 'checked'> => {
     const own = network.sources[key]
@@ -143,10 +145,36 @@ function createAuto(network: MetroNetwork, doors: DoorBook, styles: StationFacts
   const stopping = (id: string): MetroRoute[] => network.routes.filter(({ stops }) => stops.some(({ station }) => station === id))
   const amended = (id: string) => network.amendments.find(({ kind, line, name }) => kind === 'stop-added' && line === stations.get(id)?.line && name.zh === stations.get(id)?.name.zh)
 
-  function transfers(id: string): CardFact {
+  const citeLink = (key: string, page?: string): Pick<Say, 'source' | 'checked'> => {
+    const cited = linked?.sourceOf(key)
+    return { source: cited ? { title: cited.title, publisher: cited.publisher, url: page ?? cited.url, caveat: cited.scope, published: null } : null, checked: cited?.accessed ?? null }
+  }
+
+  /** 同一座站，能不能不出站就换，几份资料说法不一：各占一条，不替人选 */
+  function disputed(id: string): CardFact[] {
+    return (linked?.disputes ?? []).filter(({ stations: group }) => group.includes(id)).flatMap(({ stations: group, claims }) => {
+      const others = [...new Set(group.flatMap((other) => stations.get(other)?.line ?? []))].filter((line) => line !== stations.get(id)?.line)
+      return claims.map(({ by, source, note }) => say('transfers', { scope: by, value: others, level: 'public', note, ...citeLink(source) }))
+    })
+  }
+  /** 站名不同、公开资料写明能换的。一条一条写，走法各不相同 */
+  function otherNames(id: string): CardFact[] {
+    return (linked?.interchanges ?? []).filter(({ stations: group }) => group.includes(id)).flatMap(({ stations: group, walk, spreadM, level, source, page, note }) => {
+      const here = stations.get(id), alike = network.nameGroups.find((own) => own.near && own.stations.includes(id))?.stations ?? [id], far = group.flatMap((other) => (alike.includes(other) ? [] : stations.get(other) ?? [])).filter(({ line }) => line !== here?.line)
+      if (far.length === 0) return []
+      const names = [...new Set(far.map(({ name }) => name.zh))], how = walk === 'inside' ? '站内能走通' : walk === 'outside' ? '要出站走过去' : '站内能不能走通未知'
+      return [say('transfers', { scope: `到${names.join('、')}`, value: [...new Set(far.map(({ line }) => line))], level, note: `${names.includes(here?.name.zh ?? '') ? '同名的另一座站' : '站名不同'}，相距约 ${Math.round(spreadM)} m，${how}。${note}`, ...citeLink(source, page) })]
+    })
+  }
+  /** 查到的会压过推定的，所以两种都有时，同名的那条也写明说的是哪几座站 */
+  function transfers(id: string): CardFact[] {
+    const others = [...disputed(id), ...otherNames(id)], alike = sameName(id)
+    return others.length === 0 ? [alike] : [...(isKnown(alike) ? [{ ...alike, scope: '同名站' }] : []), ...others]
+  }
+  function sameName(id: string): CardFact {
     const own = stations.get(id)?.line, near = network.nameGroups.find((group) => group.near && group.stations.includes(id))
     const others = [...new Set(near?.stations.flatMap((other) => { const line = stations.get(other)?.line; return line === undefined || line === own ? [] : [line] }))]
-    if (!near || others.length === 0) return unknownOf('transfers', '附近没有同名的别线车站；不同名的换乘没有资料')
+    if (!near || others.length === 0) return unknownOf('transfers', '附近没有同名的别线车站，也没有查到站名不同的换乘')
     return say('transfers', { value: others, level: 'inferred', ...cite(near.source), note: `同名且相距约 ${Math.round(near.spreadM)} m；站内能不能直接走通未知` })
   }
   return {
@@ -159,7 +187,7 @@ function createAuto(network: MetroNetwork, doors: DoorBook, styles: StationFacts
       const station = stations.get(id), own = stopping(id)
       if (!station) return []
       return [
-        say('lines', { value: [station.line], level: 'public', ...cite(amended(id)?.source ?? 'osm-metro') }), transfers(id),
+        say('lines', { value: [station.line], level: 'public', ...cite(amended(id)?.source ?? 'osm-metro') }), ...transfers(id),
         ...structuresOf(id, own, routes).map(({ structure, level, source, scope }) => structure === 'unknown' ? unknownOf('structure', '地图标签看不出来', scope) : say('structure', { value: structure, level, ...cite(source), scope, note: '按轨道的隧道、桥梁标签' })),
         ...doorFacts(id, own, stations, doors), platformFact(id), ...featureFacts(id, styles, doors),
       ]

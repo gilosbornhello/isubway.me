@@ -4,12 +4,16 @@ import { text } from '../ui/text.zh.ts'
 
 // 开不了车时的几页：正在读取、没读到、出错。都盖在空的 root 上，返回值用来关掉。
 
+/** 等了这么久就说网络慢 */
+const SLOW_MS = 8000
+
 export function showLoading(root: HTMLElement): () => void {
   const note = el('p', '', text.status.loading)
   note.setAttribute('role', 'status')
   const page = el('main', 'menu loading', note) // 不叫 start：那是首页，资料慢时会被当成退回了首页
   root.append(page)
-  return () => page.remove()
+  const slow = window.setTimeout(() => { note.textContent = text.status.slow }, SLOW_MS)
+  return () => { window.clearTimeout(slow); page.remove() }
 }
 
 /** url 是没读到的文件。页面上只写文件名，不写整条地址 */

@@ -44,7 +44,8 @@ export function indexAt(samples: readonly CurveSample[], m: number): number {
 /** 这个里程上的读数，车速在两点之间插值，限速和手柄取前一点的。没开到的地方为 null */
 export function readAt(samples: readonly CurveSample[], m: number): CurveSample | null {
   const index = indexAt(samples, m), after = samples[index], before = samples[index - 1]
-  if (!after) return null
+  // 存下的里程只到 0.1 米，停车点会比最后一格多出几厘米
+  if (!after) return before && m - before.m < 1 ? before : null
   if (!before) return after.m - m < 1 ? after : null
   const share = after.m > before.m ? (m - before.m) / (after.m - before.m) : 1, mix = (a: number, b: number): number => a + (b - a) * share
   return { m, speedKmh: mix(before.speedKmh, after.speedKmh), limitKmh: share === 1 ? after.limitKmh : before.limitKmh, handle: share === 1 ? after.handle : before.handle, atS: mix(before.atS, after.atS) }

@@ -19,6 +19,8 @@ export interface Track extends Provenance {
   layerTag: string | null
   /** 只走这段轨道的一部分：从第几个折点到第几个，倒着写就是逆着地图的方向走。整段的不写 */
   part?: [from: number, to: number]
+  /** 路堑：露天，但在街面以下，横路从上面过。只在地图这么写时才有 */
+  isCutting?: true
   points: number[]
 }
 

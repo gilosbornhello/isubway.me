@@ -11,7 +11,7 @@ import type { BerthNode, OvertureNote } from './city-berths-overture.ts'
 import { createBerths, OSM_BERTHS, type BerthContext, type BerthRecord } from './shanghai-berths.ts'
 
 export const BERTH_NAME = 'source/berths'
-export interface CityBerthRecord extends Omit<BerthRecord, 'relation' | 'only'> {
+export interface CityBerthRecord extends Omit<BerthRecord, 'relation' | 'only' | 'also'> {
   /** 哪条交路、哪个方向，写线网里的编号 */
   readonly route: string
   /** 停哪一股，照资料的说法写 */
@@ -20,6 +20,8 @@ export interface CityBerthRecord extends Omit<BerthRecord, 'relation' | 'only'> 
   readonly level: 'public' | 'inferred'
   /** 在这一股开哪侧门，要和 metro-doors.json 一样 */
   readonly side: 'left' | 'right' | 'both'
+  /** 同一段股道上接着还停哪几站，各开哪侧门。中间没有渡线、只能整段换的才写 */
+  readonly also?: readonly { readonly station: string; readonly side: 'left' | 'right' | 'both' }[]
 }
 export interface CityBerthFile { readonly schema: 'itrain.city-berths/1'; readonly note: string; readonly sources: CityNetwork['sources']; readonly records: readonly CityBerthRecord[]; /** 公开库没给编号的接点 */ readonly nodes?: readonly BerthNode[] }
 export interface BerthEvidence extends Omit<CitySourceFile, 'schema' | 'name'> { readonly schema: 'itrain.city-berth-tracks/1'; readonly name: 'berths'; readonly note: string; /** 提取包没收、从 Overture 补的几条 */ readonly overture?: OvertureNote }
@@ -58,14 +60,15 @@ export function createCitySwap({ file: { records }, evidence }: CityBerths, cont
   const seen = new Set<string>(), used = new Set<string>(), stationIds = new Map<string, string>()
   for (const { id } of records) { if (seen.has(id)) throw new Error(`换股道登记 ${id} 写重了`); seen.add(id) }
   // 关系编号外城用不上，小交路和全程是同一个；给一个用不到的数，按交路认
-  const routeOf = new Map(records.map(({ id, route }) => [id, route])), own = records.map((record): BerthRecord => ({ ...record, relation: 0 }))
+  const routeOf = new Map(records.map(({ id, route }) => [id, route])), own = records.map(({ also, ...record }): BerthRecord => ({ ...record, relation: 0, ...(also && { also: also.map(({ station }) => station) }) }))
+  const recordOf = (berth: string) => must(records.find(({ id, also = [] }) => id === berth || also.some((_, k) => `${id}-${k + 2}` === berth)), berth)
   const { apply, yard } = createBerths({ file: { records: own }, evidence }, context, ({ id }, route) => routeOf.get(id) === route.id)
   return {
     apply(route, originalOf) {
       const made = apply(route, originalOf)
       if (!made) return null
       checkTurns(made.path.tracks.flatMap((index, i) => unpackLine(must(context.tracks[index], route.id).points).slice(i === 0 ? 0 : 1)), route.id)
-      const berths = made.berths.map((berth): Berth => { used.add(berth.id); stationIds.set(context.nameOf(berth.station), berth.station); return { ...berth, level: must(records.find(({ id }) => id === berth.id), berth.id).level } })
+      const berths = made.berths.map((berth): Berth => { used.add(recordOf(berth.id).id); stationIds.set(context.nameOf(berth.station), berth.station); return { ...berth, level: recordOf(berth.id).level } })
       return { ...made.path, berths }
     },
     finish() { const left = records.find(({ id }) => !used.has(id)); if (left) throw new Error(`${left.id}：线网里没有交路 ${left.route}，或它不停${left.station}`) },
@@ -82,8 +85,8 @@ export { OSM_BERTHS }
 /** 登记的开门侧和 metro-doors.json 写的一样不一样。两份各写各的，车停中间、门却照边上那股开，就在这里拦下 */
 export function berthDoorProblems(city: string, doors: unknown, network: Pick<CityNetwork, 'stations'>): string[] {
   const file = readCityBerthFile(city), sideOf = readSides(doors), names = new Map(network.stations.map(({ id, name }) => [id, name.zh]))
-  return (file?.records ?? []).flatMap(({ id, route, station, side }) => {
+  return (file?.records ?? []).flatMap(({ id, route, station: first, side: own, also = [] }) => [{ station: first, side: own }, ...also].flatMap(({ station, side }) => {
     const line = [...names].find(([own, name]) => name === station && route.startsWith(`${own.split('/')[0] ?? ''}-`))?.[0], said = line === undefined ? null : sideOf(route, line)
     return said === side ? [] : [`换股道登记 ${id} 写开门侧 ${side}，metro-doors.json 是 ${said ?? '未知'}`]
-  })
+  }))
 }

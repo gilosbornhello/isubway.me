@@ -19,17 +19,17 @@ const FINE = [{ behindM: 8, aheadM: 46 }, { behindM: 10, aheadM: 50 }] as const,
 /** 四层支架，每层离轨面多高、管壁在那里多宽 */
 const RACKS = [1.35, 1.75, 2.15, 2.55] as const
 
-export interface TunnelPart { readonly part: Range; readonly lidM: number; readonly view: RailView | undefined; /** 疏散平台在哪一侧 */ readonly walkSide: -1 | 1; /** 管壁在这个高度离中线多远 */ wallAt(h: number): number }
+export interface TunnelPart { readonly part: Range; readonly lidM: number; readonly view: RailView | undefined; /** 疏散平台在哪一侧 */ readonly walkSide: -1 | 1; /** 只有一面墙的地方只画靠墙的一套：平台和水管，或者电缆。门都不画 */ readonly only?: 'walk' | 'cables'; /** 管壁在这个高度离中线多远 */ wallAt(h: number): number }
 
-export function drawTunnelFittings(pen: Pen, { frame }: ExteriorPath, { part, lidM, view, walkSide, wallAt }: TunnelPart): void {
+export function drawTunnelFittings(pen: Pen, { frame }: ExteriorPath, { part, lidM, view, walkSide, only, wallAt }: TunnelPart): void {
   const wide = banded(part, view, ...WIDE), fine = banded(part, view, ...FINE).near, put = (range: Range, stepM: number, outline: Shape, faces: Parameters<typeof lay>[4]['finishes']): void => lay(pen, frame, range, [], { outline, finishes: faces, stepM, tileM: 1 })
-  const across = (side: number, a: number, b: number): readonly [number, number] => (side > 0 ? [a, b] : [-b, -a]), { nearM, farM, topM, thickM } = WALKWAY
+  const across = (side: number, a: number, b: number): readonly [number, number] => (side > 0 ? [a, b] : [-b, -a]), { nearM, topM, thickM } = WALKWAY, farM = Math.max(WALKWAY.farM, wallAt(WALKWAY.topM)), hasWalk = only !== 'cables', hasCables = only !== 'walk'
   const spans = [...(wide.near ? [[wide.near, 6] as const] : []), ...wide.far.map((range) => [range, 12] as const)], cableSide = -walkSide
-  if (lidM > topM) for (const [range, stepM] of spans) {
+  if (hasWalk && lidM > topM) for (const [range, stepM] of spans) {
     const [l, r] = across(walkSide, nearM, farM), slab = rectangle(l, r, topM - thickM, topM)
     put(range, stepM, slab, [LOOK.walk, walkSide > 0 ? LOOK.walk : LOOK.edge, LOOK.under, walkSide > 0 ? LOOK.edge : LOOK.walk])
   }
-  if (fine && lidM > 2) {
+  if (hasWalk && fine && lidM > 2) {
     const x = walkSide * (wallAt(1.95) - 0.07)
     for (const m of ticks(fine, 2.4)) {
       if (m + 2.4 > fine.toM) continue
@@ -41,10 +41,10 @@ export function drawTunnelFittings(pen: Pen, { frame }: ExteriorPath, { part, li
   }
   // 消防水管：平台底下，红色
   const pipeX = walkSide * (wallAt(0.42) - 0.14)
-  if (wide.near) put(wide.near, 6, Array.from({ length: 5 }, (_, i) => { const a = Math.PI - i * 2 * Math.PI / 4; return [pipeX + 0.08 * Math.cos(a), 0.42 + 0.08 * Math.sin(a)] as const }), [LOOK.pipe])
+  if (hasWalk && wide.near) put(wide.near, 6, Array.from({ length: 5 }, (_, i) => { const a = Math.PI - i * 2 * Math.PI / 4; return [pipeX + 0.08 * Math.cos(a), 0.42 + 0.08 * Math.sin(a)] as const }), [LOOK.pipe])
 
   RACKS.forEach((h, row) => {
-    if (lidM < h + 0.2) return
+    if (!hasCables || lidM < h + 0.2) return
     const wall = wallAt(h), at = (from: number, to: number) => across(cableSide, wall - from, wall - to)
     for (const [range, stepM] of spans) for (const [from, to, tall, face] of row % 2 ? [[0.3, 0.05, 0.1, LOOK.cableB] as const] : [[0.32, 0.21, 0.075, LOOK.cable] as const, [0.17, 0.05, 0.09, LOOK.cable] as const]) {
       const [l, r] = at(from, to)
@@ -59,7 +59,7 @@ export function drawTunnelFittings(pen: Pen, { frame }: ExteriorPath, { part, li
       lay(pen, frame, { fromM: m, toM: m + 0.045 }, [], { stepM: 6, outline: [[r, h - 0.04], [l, h - 0.04]], finishes: [LOOK.rack] })
     }
   })
-  if (lidM < 3.2 || !wide.near) return
+  if (only || lidM < 3.2 || !wide.near) return
   for (const m of ticks(wide.near, PASSAGE_M)) if (m + 3 < wide.near.toM) {
     drawDoor(pen, frame, m, walkSide, wallAt(2), topM, LOOK.door)
     brick(pen, frame, { fromM: m + 0.7, toM: m + 1.1 }, across(walkSide, wallAt(3.1) - 0.12, wallAt(3.1)), [3.14, 3.3], LOOK.exit, false)

@@ -12,14 +12,15 @@ const { lines } = JSON.parse(readFileSync(new URL('../../data/shanghai/network.j
 
 test('等级是未知的线都有说明，别的线都没有；说的和画的是同一种', () => {
   const doubted = lines.filter(({ id }) => powerOf(id)?.level === 'unknown')
-  assert.ok(doubted.length > 0)
+  // 18 号线是最后一条未定的，有了二期建成后的报道就定了
+  assert.equal(doubted.length, 0)
   for (const { id } of lines) {
     const doubt = powerDoubt(id)
     assert.equal(doubt !== null, doubted.some((line) => line.id === id), id)
     assert.equal(powerNote(id) !== null, doubt !== null, id)
     if (doubt) assert.equal(doubt.drawn, supplyOf(id), id)
   }
-  assert.equal(powerNote('18'), '供电方式未知：两份环评说法不一，画面按架空接触网示意')
+  assert.equal(powerNote('18'), null)
 })
 
 test('话由并列的说法拼出来：换了次序、份数或来源，字跟着变', () => {

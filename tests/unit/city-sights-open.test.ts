@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { after, test } from 'node:test'
 import { BEIJING } from '../../src/line/cities/beijing.ts'
+import { MOSCOW } from '../../src/line/cities/moscow.ts'
+import { NEWYORK } from '../../src/line/cities/newyork.ts'
 import { TOKYO } from '../../src/line/cities/tokyo.ts'
 import { GUANGZHOU } from '../../src/line/cities/guangzhou.ts'
 import { SHENZHEN } from '../../src/line/cities/shenzhen.ts'
@@ -24,8 +26,10 @@ after(() => resetCity())
 const CITIES: readonly { readonly entry: CityEntry; readonly names: readonly string[]; readonly most: number }[] = [
   { entry: SHENZHEN, most: 30_000, names: ['平安金融中心', '京基100', '信兴广场（地王大厦）', '赛格广场', '中国华润大厦', '深圳湾体育中心', '深业上城', '星河双子塔', '市民中心', '深圳北站', '大运中心', '宝安机场 T3 航站楼', '深圳国际会展中心', '梧桐山电视塔'] },
   { entry: GUANGZHOU, most: 30_000, names: ['广州塔', '广州周大福金融中心', '广州国际金融中心', '中信广场', '珠江城大厦', '广州大剧院', '中山纪念堂', '石室圣心大教堂', '琶洲塔', '广交会展馆', '广州南站', '广东奥林匹克体育场', '亚运城综合体育馆', '广州圆大厦'] },
-  { entry: BEIJING, most: 30_000, names: ['中信大厦（中国尊）', '国贸三期', '中央广播电视总台光华路办公区', '国家体育场', '国家游泳中心', '国家大剧院', '中央广播电视塔', '北京奥林匹克塔', '北京南站', '天坛祈年殿', '望京SOHO', '首钢滑雪大跳台', '大兴机场航站楼', '首都机场 3 号航站楼'] },
+  { entry: BEIJING, most: 30_000, names: ['中信大厦（中国尊）', '国贸三期', '中央广播电视总台光华路办公区', '国家体育场', '国家游泳中心', '国家大剧院', '中央广播电视塔', '北京奥林匹克塔', '北京南站', '天坛祈年殿', '望京SOHO', '首钢滑雪大跳台', '大兴机场航站楼', '首都机场 3 号航站楼', '天安门城楼', '正阳门和箭楼', '午门', '太和门', '故宫三大殿', '故宫后三宫', '毛主席纪念堂', '神武门', '人民英雄纪念碑', '人民大会堂', '中国国家博物馆'] },
   { entry: TOKYO, most: 30_000, names: ['东京晴空塔', '东京塔', '东京巨蛋', '两国国技馆', '东京都厅舍', 'NTT 都科摩代代木大厦', '蚕茧大楼', '涩谷 SCRAMBLE SQUARE', '国立代代木竞技场第一体育馆', '麻布台之丘森 JP 塔', '东京站丸之内站房', '浅草寺五重塔和本堂', '葛西临海公园摩天轮', '船堀塔楼', '东京国际展示场会议楼', '东京门大桥'] },
+  { entry: NEWYORK, most: 30_000, names: ['世贸中心一号楼', '帝国大厦', '克莱斯勒大厦', '范德比尔特一号楼', '中央公园塔', '哈德逊城市广场 30 号', '列克星敦大道 601 号', '自由女神像', '法院广场一号', '布鲁克林塔', '威廉斯堡钟楼', '法拉盛棒球场', '布朗克斯棒球场', '大地球仪', '跳伞塔', '康尼岛木架过山车'] },
+  { entry: MOSCOW, most: 30_000, names: ['奥斯坦金诺电视塔', '联邦大厦', '欧科双塔', '水星城大厦', '双都塔', '演化大厦', '莫斯科大学主楼', '乌克兰饭店', '卢日尼基体育场', '救世主大教堂', '瓦西里升天教堂', '舒霍夫塔', '莫斯科的太阳摩天轮', '基辅站', '如画大桥', '克里米亚桥'] },
 ]
 /** 露天站台从轨道中线往外到这么远，站台面以上这么高，不许有东西 */
 const PLATFORM_M = 5.6, HEADROOM_M = 4, HALF_TRAIN_M = 95

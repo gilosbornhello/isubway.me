@@ -8,12 +8,13 @@ import { besideTracks } from '../../src/line/station-tracks.ts'
 import type { StreetStyle } from '../../src/line/street-style.ts'
 import { decodeTile, TILE_M } from '../../src/line/street-tiles-codec.ts'
 import type { StreetTile } from '../../src/line/street-tiles.ts'
-import { createTrackHeights, type TrackHeights } from '../../src/world/city-heights.ts'
+import { createTrackHeights, type Roof, type TrackHeights } from '../../src/world/city-heights.ts'
 import { sizeOf } from '../../src/world/city-streets.ts'
 import { dressCity } from '../../src/world/city-style.ts'
 import type { Flat, Point } from '../../src/world/city-geometry.ts'
 import { clearCrossings, clearWays as clearing, createTrackRoom, KEEP_M, keptClear as keeping, LEVEL_M, lowTracks, SPLIT_ID, WALK_M } from '../../src/world/street-clear.ts'
 import { createRuns, moversNear, settleRuns } from '../../src/world/street-flow.ts'
+import { gateQueues } from '../../src/world/street-gates.ts'
 import { entrancesOf, footprints, furnish } from '../../src/world/street-furnish.ts'
 import { lotsOf, sideParked } from '../../src/world/street-lots.ts'
 import { createNet, waysOfTiles, type Road, type Way } from '../../src/world/street-net.ts'
@@ -59,14 +60,14 @@ const toEdge = (p: Flat, a: Flat, b: Flat) => { const dx = b.x - a.x, dz = b.z -
 
 interface Found { readonly 路面: Set<string>; readonly 人: Set<string>; readonly 车: Set<string>; readonly 停车位: Set<string>; readonly 立着的: Set<string> }
 /** 照街道层的次序搭一遍，再拿轨道上的点去量。isOpen 关掉总关，用来看查不查得出 */
-function survey(rails: readonly (readonly Point[])[], tiles: readonly StreetTile[], all: readonly Post[], isOpen = false): Found {
+function survey(rails: readonly (readonly Point[])[], tiles: readonly StreetTile[], all: readonly Post[], isOpen = false, roofs: readonly Roof[] = [], gates_: readonly Roof[] = []): Found {
   const level = all.filter(({ y }) => Math.abs(y) <= LEVEL_M), spots = level.map((p) => ({ ...turned(p), label: p.label })), low = indexed(spots), lower = indexed(level.filter(({ y }) => y <= WALK_M).map((p) => ({ ...turned(p), label: p.label }))), whole = indexed(all.map((p) => ({ ...turned(p), label: p.label })))
-  const lines = rails.map((line) => line.map((p) => turned(p))), room = createTrackRoom(isOpen ? [] : lines), flipped = tiles.map(turnedTile), built = footprints(tiles), isBuilt = (p: Flat) => built(turned(p))
+  const lines = rails.map((line) => line.map((p) => turned(p))), room = createTrackRoom(isOpen ? [] : lines, roofs, gates_.map(({ a, b }) => ({ a: turned(a), b: turned(b) }))), flipped = tiles.map(turnedTile), built = footprints(tiles), isBuilt = (p: Flat) => built(turned(p))
   // 只留离轨道 60 米以内的路，结果和整城搭一样，快得多
   const isBy = (points: readonly Flat[]) => points.some((b, i) => { const a = points[i - 1] ?? b, n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 20) + 1; return Array.from({ length: n + 1 }, (_, k) => ({ x: a.x + (b.x - a.x) * k / n, z: a.z + (b.z - a.z) * k / n })).some((p) => whole.near(p.x, p.z).length > 0) })
   const raised = new Set(flipped.flatMap(({ roads }) => roads.filter(({ bridge, layer }) => bridge || layer > 0).map(({ id }) => id)))
   const { ways, fences } = clearWays(waysOfTiles(flipped, kindOf).filter(({ points }) => isBy(points)), room, isBuilt, raised), seen = flipped.flatMap(({ spots: own }) => own), { gates, aprons } = entrancesOf(seen, ways, () => true, () => false)
-  const isFree = (p: Flat, spareM: number) => !room.touches(p, spareM) && !isBuilt(p), lots = lotsOf(flipped, (p) => whole.near(p.x, p.z).length > 0, isFree, kindOf), rest = clearWays([...lots.ways, ...aprons], room)
+  const isFree = (p: Flat, spareM: number) => !room.touches(p, spareM) && !room.isGate?.(p) && !isBuilt(p), lots = lotsOf(flipped, (p) => whole.near(p.x, p.z).length > 0, isFree, kindOf), rest = clearWays([...lots.ways, ...aprons], room)
   const net = createNet([...ways, ...rest.ways], { signals: new Set(tiles.flatMap(({ junctions }) => junctions.filter(({ signals }) => signals).flatMap(({ id }) => [id, id + SPLIT_ID]))) })
   const found: Found = { 路面: new Set(), 人: new Set(), 车: new Set(), 停车位: new Set(), 立着的: new Set() }
   // 只走人的小路，高架矮一点也过得去
@@ -77,19 +78,19 @@ function survey(rails: readonly (readonly Point[])[], tiles: readonly StreetTile
       if (!a || !b || !c) continue
       for (let x = Math.floor((Math.min(a.x, b.x, c.x) - KEEP_M) / CELL); x <= Math.floor((Math.max(a.x, b.x, c.x) + KEEP_M) / CELL); x++) for (let z = Math.floor((Math.min(a.z, b.z, c.z) - KEEP_M) / CELL); z <= Math.floor((Math.max(a.z, b.z, c.z) + KEEP_M) / CELL); z++) for (const p of own.cells.get(`${x},${z}`) ?? []) {
         const side = (u: Flat, v: Flat) => (v.x - u.x) * (p.z - u.z) - (v.z - u.z) * (p.x - u.x), [s, t, u] = [side(a, b), side(b, c), side(c, a)], isIn = (s > 0 && t > 0 && u > 0) || (s < 0 && t < 0 && u < 0)
-        if (isIn || Math.min(toEdge(p, a, b), toEdge(p, b, c), toEdge(p, c, a)) < KEEP_M) found.路面.add(p.label)
+        if (isIn || Math.min(toEdge(p, a, b), toEdge(p, b, c), toEdge(p, c, a)) < KEEP_M) { if (!isUnder(turned(p), gates_, KEEP_M * 1.5, 18)) found.路面.add(p.label) }
       }
     }
   }
   const mark = (set: Set<string>, p: Flat, near = low) => { for (const own of near.near(p.x, p.z)) if (Math.hypot(own.x - p.x, own.z - p.z) < KEEP_M) set.add(own.label) }
-  const furniture = drain(furnish(net, [...seen.filter(({ kind }) => kind !== 'subwayEntrance'), ...gates], () => true)), runs = createRuns(net), footways = clearCrossings(footwaysOf(net, isBuilt), room), tide = { night: 0, busy: 1 }
+  const furniture = drain(furnish(net, [...seen.filter(({ kind }) => kind !== 'subwayEntrance'), ...gates], () => true)), runs = createRuns(net), queues = gateQueues(ways, room, (p) => !room.touches(p, 1) && !isBuilt(p)), footways = { ...clearCrossings(footwaysOf(net, isBuilt), room), waits: queues.people }, tide = { night: 0, busy: 1 }
   drain(settleRuns(runs))
   const stops = furniture.stops.filter((stop) => !room.touches(stop, 3)), centres = new Map(spots.map((p) => [`${Math.round(p.x / 300)},${Math.round(p.z / 300)}`, p]))
   for (const focus of centres.values()) for (const timeS of [40, 95]) {
     for (const body of peopleNear(footways, stops, focus, 230, timeS, tide)) mark(found.人, body, lower)
     for (const car of moversNear(runs, focus, 230, timeS, tide)) mark(found.车, car)
   }
-  const parked = [...lots.cars, ...sideParked(net.roads, isFree)]
+  const parked = [...lots.cars, ...queues.cars, ...sideParked(net.roads, isFree)]
   for (const car of parked) mark(found.停车位, car)
   for (const own of [...keptClear([...furniture.fixtures, ...parked], room, sizeOf, (p) => isFree(p, 0.3)), ...fences, ...rest.fences]) {
     const { tallM } = sizeOf(own), topM = own.y + tallM
@@ -97,17 +98,64 @@ function survey(rails: readonly (readonly Point[])[], tiles: readonly StreetTile
   }
   return found
 }
-function open(city: string): { readonly rails: Point[][]; readonly tiles: StreetTile[]; readonly all: Post[] } {
+function open(city: string): { readonly rails: Point[][]; readonly tiles: StreetTile[]; readonly all: Post[]; readonly roofs: readonly Roof[]; readonly gates: readonly Roof[]; readonly network: MetroNetwork } {
   dressCity(city === 'shanghai' ? null : json<StreetStyle>(`${city}/street-style.json`), SIDES[city] ?? 'right')
   const network = json<MetroNetwork>(`${city}/network.json`), heights = createTrackHeights(network, readRise(city)), all = posts(network, heights), wanted = new Set(all.flatMap(({ x, z }) => [-60, 60].flatMap((dx) => [-60, 60].map((dz) => `t${Math.floor((x + dx) / TILE_M)}_${Math.floor((z + dz) / TILE_M)}.bin`))))
   const tiles = readdirSync(new URL(`${city}/streets/tiles/`, DATA)).filter((name) => wanted.has(name)).map((name) => { const [i = 0, j = 0] = name.slice(1, -4).split('_').map(Number); return drain(decodeTile(inflateRawSync(readFileSync(new URL(`${city}/streets/tiles/${name}`, DATA))), i, j)) })
-  return { rails: lowTracks(network, heights), tiles, all }
+  return { rails: lowTracks(network, heights), tiles, all, roofs: heights.roofs, gates: heights.gateRoofs, network }
 }
 
 for (const city of ['shanghai', 'shenzhen', 'guangzhou', 'beijing', 'tokyo']) test(`${city}：全部交路每 5 米，轨道的地盘里没有路、人行道、人、车、停车位和立着的东西`, (t) => {
   const { rails, tiles, all } = open(city), found = survey(rails, tiles, all)
   t.diagnostic(`${all.length} 处，其中贴地 ${all.filter(({ y }) => Math.abs(y) <= LEVEL_M).length} 处，${tiles.length} 格街道`)
   assert.deepEqual(Object.fromEntries(Object.entries(found).map(([what, set]) => [what, [...set as Set<string>].slice(0, 12)])), { 路面: [], 人: [], 车: [], 停车位: [], 立着的: [] })
+})
+
+/** 平桥底下的一截，顺着轨道的弯量，两头各放宽 marginM */
+const isUnder = (p: Flat, roofs: readonly Roof[], marginM: number, sideM: number) => roofs.some((roof) => [...roof.via ?? [], roof.b].some((b, i) => { const a = i === 0 ? roof.a : roof.via?.[i - 1] ?? roof.a, dx = b.x - a.x, dz = b.z - a.z, longM = Math.hypot(dx, dz), alongM = ((p.x - a.x) * dx + (p.z - a.z) * dz) / longM; return alongM > -marginM && alongM < longM + marginM && Math.abs((p.x - a.x) * dz - (p.z - a.z) * dx) / longM < sideM }))
+test('纽约路堑上的平桥：每处横路都从桥上通过，有路就有桥；桥以外的路堑里没有路、人、车', (t) => {
+  const { rails, tiles, all, roofs, network } = open('newyork'), { cuts = [], lids = [] } = readRise('newyork') ?? {}
+  assert.equal(cuts.length, 159)
+  // 轨道段接头处取整会差两米。这七处轨道没低到能盖桥，路照旧断开：Sterling Place 两股各三处，Eastchester Road 一处
+  assert.deepEqual(cuts.filter(([track, m]) => !lids.some(([own, from, to]) => own === track && m > from - 3 && m < to + 3)).map((own) => own.join()), ['966,20', '966,27', '966,35', '2264,28', '2264,37', '2264,43', '2457,256'])
+  // 桥两边 KEEP_M 以内碰得到桥上的路，不算
+  const found = survey(rails, tiles, all.filter((p) => !isUnder(p, roofs, KEEP_M, 14)), false, roofs)
+  t.diagnostic(`${roofs.length} 截，${all.length} 处`)
+  assert.deepEqual(Object.fromEntries(Object.entries(found).map(([what, set]) => [what, [...set as Set<string>].slice(0, 12)])), { 路面: [], 人: [], 车: [], 停车位: [], 立着的: [] })
+  const raised = new Set(tiles.flatMap(({ roads }) => roads.filter(({ bridge, layer }) => bridge || layer > 0).map(({ id }) => id))), isBy = (p: Flat) => roofs.some(({ a }) => Math.hypot(a.x - p.x, a.z - p.z) < 700), before = waysOfTiles(tiles, kindOf).filter(({ points }) => points.some(isBy)), { ways } = clearWays(before, createTrackRoom(rails, roofs), footprints(tiles), raised)
+  const crosses = (list: readonly Way[], a: Flat, b: Flat) => list.filter(({ points }) => points.some((q, i) => { const p = points[i - 1], side = (u: Flat, v: Flat, w: Flat) => (v.x - u.x) * (w.z - u.z) - (v.z - u.z) * (w.x - u.x); return p !== undefined && side(a, b, p) > 0 !== side(a, b, q) > 0 && side(p, q, a) > 0 !== side(p, q, b) > 0 }))
+  const lost: string[] = [], shut: string[] = []
+  let streets = 0
+  for (const [i, { a, b }] of roofs.entries()) for (const way of crosses(before, a, b)) {
+    const kept = crosses(ways, a, b).filter(({ id }) => id % SPLIT_ID === way.id % SPLIT_ID), name = `${lids[i]?.join()} ${way.name ?? way.paint}`
+    if (way.paint === 'street') streets++
+    if (kept.length === 0) lost.push(name)
+    else if (way.paint === 'street' && !way.isShut && kept.some(({ isShut }) => isShut)) shut.push(name)
+  }
+  t.diagnostic(`车行路 ${streets} 条次，桥通但别处断开所以不放车的 ${shut.length} 条次：${shut.join('；')}`)
+  assert.ok(streets >= 30 && network.tracks.length > 0)
+  // 皇后区大桥的引道另一头撞上高架，照旧整座不画
+  assert.deepEqual(lost.filter((name) => !name.endsWith('Queensboro Bridge')), [])
+})
+
+test('北京西郊线的平交道口：路和小巷接通，道口边没有围挡；轨道的地盘里没有人、车、停车位和立着的东西', (t) => {
+  const { rails, tiles, all, gates } = open('beijing'), rows = readRise('beijing')?.gates ?? [], tram = all.filter((p) => gates.some(({ a }) => Math.hypot(a.x - p.x, a.z - p.z) < 400)), near = tiles.filter(({ box }) => tram.some(({ x, z }) => x > box[0] - 60 && x < box[2] + 60 && z > box[1] - 60 && z < box[3] + 60))
+  assert.equal(gates.length, 27)
+  // 路面只在道口铺过轨道；人、车和立着的东西在道口也不放宽
+  const found = survey(rails, near, tram, false, [], gates)
+  assert.deepEqual(Object.fromEntries(Object.entries(found).map(([what, set]) => [what, [...set as Set<string>].slice(0, 12)])), { 路面: [], 人: [], 车: [], 停车位: [], 立着的: [] })
+  const room = createTrackRoom(rails, [], gates), raised = new Set(near.flatMap(({ roads }) => roads.filter(({ bridge, layer }) => bridge || layer > 0).map(({ id }) => id))), before = waysOfTiles(near, kindOf), { ways, fences } = clearWays(before, room, footprints(near), raised)
+  const middles = gates.map(({ a, b }) => ({ x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 })), over = (list: readonly Way[], p: Flat) => list.filter(({ points }) => points.some((b, i) => toEdge(p, points[i - 1] ?? b, b) < 0.5))
+  for (const [i, p] of middles.entries()) {
+    const own = over(ways, p), name = rows[i]?.join()
+    assert.ok(over(before, p).length > 0 && own.length > 0, `${name} 路断了`)
+    assert.ok(own.every(({ isShut }) => isShut), `${name} 还放着车和人`)
+    assert.deepEqual(fences.filter((f) => Math.hypot(f.x - p.x, f.z - p.z) < 12 || (f.size?.[0] ?? 9) < 0.7 && Math.hypot(f.x - p.x, f.z - p.z) < 20), [], `${name} 边上有围挡`)
+  }
+  const { cars, people } = gateQueues(ways, room, (p) => !room.touches(p, 1))
+  t.diagnostic(`${gates.length} 处，等着的车 ${cars.length} 辆、人 ${people.length} 个`)
+  assert.ok(cars.length > 4 && people.length > 10)
+  for (const own of [...cars, ...people]) assert.ok(!room.isGate?.(own) && !room.touches(own), `等着的站进了轨道 ${own.x},${own.z}`)
 })
 
 test('关掉总关查得出来：北京四惠到四惠东，路面、人和车都在轨道里', () => {

@@ -280,7 +280,7 @@ export const roadPaint = (uniforms: CityUniforms, hole: Hole): ShaderMaterial =>
   varying vec4 vPlan; varying vec4 vLanes; varying vec4 vMore; varying vec2 vTone;
   void main() {
     vPlan = plan; vLanes = lanes; vMore = more; vTone = tone;
-    put(vec3(position.x, tone.y > 7.5 ? position.y : position.y * (1.0 - smoothstep(210.0, 320.0, distance(eyeAt.xz, position.xz))), position.z));
+    put(vec3(position.x, tone.y > 7.5 || position.y > 0.3 ? position.y : position.y * (1.0 - smoothstep(210.0, 320.0, distance(eyeAt.xz, position.xz))), position.z));
   }`, `
   varying vec4 vPlan; varying vec4 vLanes; varying vec4 vMore; varying vec2 vTone; uniform vec4 hole;
   ${GROUND}
@@ -288,7 +288,7 @@ export const roadPaint = (uniforms: CityUniforms, hole: Hole): ShaderMaterial =>
   ${SNOWED()}
   ${OPEN_COVER}
   void main() {
-    if (vTone.y > 7.5) openCover(); else openSlot();
+    if (vTone.y > 7.5 || vAt.y > 0.3) openCover(); else openSlot();
     float foot = footM(), kind = floor(vTone.y + 0.5), seed = vTone.x, kept = 0.0, alpha = 1.0, light = pools(vPlan, vMore.w); vec3 c;
     if (kind < 0.5) {
       float inM = abs(vPlan.x) - vPlan.w;

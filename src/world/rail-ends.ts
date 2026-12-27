@@ -16,12 +16,12 @@ const JOINED_M = 3
 const LEAST_M = 6
 const headingOf = (from: Flat, to: Flat): number => Math.atan2(to.x - from.x, from.z - to.z)
 
-export function railEnds(network: Pick<ShanghaiNetwork, 'routes' | 'tracks'>, heights: TrackHeights): RailEnd[] {
+export function railEnds(network: Pick<ShanghaiNetwork, 'routes' | 'tracks'> & { readonly hash?: string | undefined }, heights: TrackHeights): RailEnd[] {
   return network.routes.reduce<{ readonly lines: Set<string>; readonly ends: RailEnd[] }>(({ lines, ends }, { line }) => {
     if (lines.has(line)) return { lines, ends }
     lines.add(line)
     // 同一条线的几条交路合在一起看，共用的轨道只算一次
-    const own = bridgeRuns(levelled(openTracks({ routes: network.routes.filter((route) => route.line === line), tracks: network.tracks }, heights)))
+    const own = bridgeRuns(levelled(openTracks({ ...network, stationTracks: [], routes: network.routes.filter((route) => route.line === line) }, heights)))
     own.forEach((run, i) => {
       for (const [at, before] of [[run[0], run[1]], [run.at(-1), run.at(-2)]] as const) {
         if (!at || !before || at.y < LEAST_M) continue

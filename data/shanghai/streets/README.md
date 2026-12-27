@@ -10,7 +10,7 @@
 |---|---|---|
 | OpenStreetMap，Geofabrik 的上海、江苏提取包 | ODbL 1.0 | 除下面两行以外的全部 |
 | Qian Shi 等，*A First High-quality Vector Data of Buildings in East Asian Countries*，[doi:10.5281/zenodo.8174931](https://doi.org/10.5281/zenodo.8174931)，经 Overture Maps Foundation 取得 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 只补 OpenStreetMap 没画楼的地方的外框。改动：化简、去掉压着路、轨道和水面的，用途和高度是本项目推的 |
-| ESA WorldCover 2020，经 Overture Maps Foundation 取得。© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 只补没人画用地的地方的农田、树林和草地。改动：化简、去掉碎块，裸地、建成区和湿地不用 |
+| ESA WorldCover 2020，经 Overture Maps Foundation 取得。© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 只补没人画用地的地方的农田、树林、草地和湿地。改动：化简、去掉碎块，裸地和建成区不用 |
 
 后两份能放进 ODbL 成品：两家自己登记的都是 CC BY 4.0，Overture 也把含它们的图层整体按 ODbL 发布。署名写在 `index.json` 的 `attribution`，来源页也会列出。
 
@@ -33,6 +33,8 @@
 
 **大片空地**：离轨道 1400 m 以内的水面、公园、花园和广场也取，和水中的岛一起算作画全，不放示意楼；里面的楼不取，空着。大楼只要有一角在范围里就整栋收下。写在 `source.json` 的 `open`。
 
+**水边和荒地**：125 m 小格过半是水、湿地滩涂或树林的，离轨道 1400 m 以内都算画全，不放示意楼、店和车。照影像地表和地图上写明的湿地、滩涂、沙滩判断，办法在 `tools/street-wild.ts`。影像分类没有水面这一类，取了的范围里哪一类都没有的就当水。地图写明是住宅、工厂、商业和学校的地方，影像上的树林当作院子里的树荫，不算。裸地、灌木和城区分不清有没有楼，也不算。湿地单独一种，画成草滩和水洼；长树的湿地画成树林，光是泥滩的不画。剩下的在小格里不到一半。这些小格和大片公园、广场另记在 `index.json` 每行的第六项，从远处看也不放示意楼，不等街道读到那里。用 `tools/street-sketch.ts` 重查。
+
 ## 怎么重建
 
 ```sh
@@ -51,8 +53,11 @@ npm run data:check                          # 设了 OSM_CACHE 会另外重建�
 - **外框**：没写 `outlineLevel` 的是人画的；写 `inferred` 的是机器从影像上认的，边角不准。
 - **用地**：没写 `outlineLevel` 的是人画的；写 `inferred` 的是 2020 年的卫星影像分出来的，边界能差几十米，现在也可能已经盖了房子，一律叠在最下面。只补在原来不算有数据的小格附近，切成 250 m 见方。
 - **铁路用地**：`outlineReason` 写 `tracks` 的没人画，是由股道外扩的，见下面「国铁」。
-- **高度**：写了 `height` 的用它；只写层数的按每层 3.2 m 加 0.6 m；整栋没写、分段写了的取最高一段。这三种标 `public`。其余是推的，标 `inferred`。
-- **推高度的办法**：附近 400 m 同一用途、写了高度的楼有三栋以上，取中位数；不够就看这座城的片区规则，写在各城 `source.json` 的 `heights`，每条都有依据；还没有的用下表。片区规则按每层 3.2 m 加 0.6 m 算。然后按楼的窄边收一收：塔楼和办公楼不超过窄边的 5 倍，其他不超过 2.2 倍，最低 3.5 m；占地超过 6000 m² 又不是商场的，不超过 24 m。这座城的片区：内环一带的里弄按三层推，内环以外的小房子两层；依据在 `source.json` 的 `heights`。
+- **高度**：写了 `height` 的用它；只写层数的按每层 3.2 m 加 0.6 m；整栋没写、分段写了的取最高一段。这三种标 `public`。
+- **分段的楼**：地图把一栋楼分成裙房、塔楼几段、各写了高度的，照段画，不再把整块外框拉到最高那么高。段没画全的地方当裙房，高度推定，不超过 24 m，也不超过最高一段。悬空的连廊和雨棚、40 m² 以下的尖顶和机房不画；整栋写的高度比哪一段都高的，说明最高那段没画，不拆。开关是 `source.json` 的 `pieces`，办法在 `tools/street-pieces.ts`。
+- **单独查到高度的**：二十六栋大楼（多数是地图没写高度的，三栋是地图写了层数、但裙房和塔楼只有一个外框的），写在 `source.json` 的 `known`，每条有出处，几种说法不一样的并列写在 `note`。地图只有连裙房在内的一个外框时，塔楼占地是推的（`towerM2`），放在正中；塔楼位置查得到的放在那里（`isTowerAt`），外框标 `inferred`。只查到层数的，米数是换算的（`isReckoned`），标 `inferred`。高度查到了、位置或哪一栋对不上的没有填：新梅联合广场两座 180 m，宝安大厦 188 m，长宁来福士广场 125 m 和 99 m，新世界丽笙大酒店 200 m（另一处写 208 m），光启城 24 层，德诚大厦（18、20、26、30 层几种说法）。
+- **没写高度的**：是推的，标 `inferred`。
+- **推高度的办法**：附近 400 m 同一用途、写了高度的楼有三栋以上，取中位数；不够就看这座城的片区规则，写在各城 `source.json` 的 `heights`，每条都有依据；还没有的用下表。片区规则按每层 3.2 m 加 0.6 m 算。然后按楼的窄边收一收：塔楼和办公楼不超过窄边的 5 倍，其他不超过 2.2 倍，最低 3.5 m；占地超过 6000 m² 又不是商场的，不超过 24 m。这座城的片区：露天站和地下站旁边的十个小区照房源写的层数推（柳博小区、上缝小区、新闵小区、招商海德花园 6 层，佘山假日半岛、上院 11 层，丽都城假日景苑 12 层，米兰诺贵都 19 层，虹南大楼 20 层，逸流公寓 36 层）；内环一带的里弄按三层推，内环以外的小房子两层；依据在 `source.json` 的 `heights`。
 
 | 用途 | 层数 × 层高 m | 用途 | 层数 × 层高 m |
 |---|---|---|---|
@@ -102,3 +107,6 @@ npm run data:check                          # 设了 OSM_CACHE 会另外重建�
 - 少数路穿过楼：机场和虹桥枢纽的出发层高架、车库通道、过街楼。原始数据如此，没有改。
 - 两套外框的边角精度不同，挨在一起时可能差一两米。
 - 行道树、信号灯和过街在 OpenStreetMap 里标得很少，缺的不代表现场没有。
+**另外照圆心取的几处**：东方体育中心取 400 m，上海南站取 500 m，光明路、嘉定西、昌吉东路各取 600 m。这几处旁边原来立着 40 m 以上的示意楼。离这几处 300 m 以内不放示意楼，来源里没有楼就空着；没有楼不等于现场没有。写在 `source.json` 的 `around`。
+
+**旁边还有示意高楼的地标和车站**：全部 413 站 300 m 内都没有 40 m 以上的示意楼了。用 `tools/street-sketch.ts --around` 重查。

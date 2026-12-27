@@ -1,6 +1,7 @@
 import type { SpeedLimit } from '../core/metro-atc.ts'
 import config from '../../data/shanghai/metro-limits.json'
 import { isFormat, perCity } from './city-facts.ts'
+import { isFormer } from './former-rules.ts'
 import type { TripPlan } from './metro-drive.ts'
 
 // 全网分段限速：离线推好的，这里只取用和核对。推法见 tools/metro-limits.ts 和 data/shanghai/metro-limits.md。
@@ -9,8 +10,8 @@ import type { TripPlan } from './metro-drive.ts'
 export type LimitRow = readonly [toM: number, kmh: number, radiusM: number | null, source?: string]
 export interface PathLimits { readonly lengthM: number; readonly rows: readonly LimitRow[] }
 /** through 是大站车、直达车自己的中线，里程和限速都另算 */
-export interface RouteLimits extends PathLimits { readonly topKmh: number; readonly through?: PathLimits }
-export interface LimitSource { readonly title: string; readonly publisher: string; readonly url: string; readonly date: string; readonly accessed: string; readonly scope: string }
+export interface RouteLimits extends PathLimits { readonly topKmh: number; readonly through?: PathLimits; /** 套上公开限速以前的，只给那时的录像用 */ readonly former?: PathLimits }
+export interface LimitSource { readonly title: string; readonly publisher: string; readonly url: string; readonly date: string; readonly accessed: string; readonly scope: string; /** 不写就是公开一手 */ readonly level?: 'secondary'; /** 为什么慢。写了的，开进这一段时说一句 */ readonly why?: string }
 export interface LimitPack {
   readonly schema: 'itrain.shanghai-limits/1' | 'itrain.city-limits/1'; readonly version: string; readonly note: string
   readonly sources: Readonly<Record<string, LimitSource>>
@@ -41,7 +42,7 @@ export function applyCited(rows: readonly LimitRow[], cited: readonly CitedLimit
 export function limitProblems(pack: LimitPack, routes: readonly { readonly id: string; readonly lengthM: number; readonly topKmh: number; readonly throughM?: number }[]): string[] {
   const problems: string[] = []
   if (!isFormat(pack.schema, 'limits')) return ['格式不对']
-  for (const { id: route, lengthM: mainM, topKmh, throughM } of routes) for (const [id, lengthM, own] of [[route, mainM, pack.routes[route]], ...(throughM === undefined ? [] : [[`${route} 大站车`, throughM, pack.routes[route]?.through] as const])] as const) {
+  for (const { id: route, lengthM: mainM, topKmh, throughM } of routes) for (const [id, lengthM, own] of [[route, mainM, pack.routes[route]], ...(throughM === undefined ? [] : [[`${route} 大站车`, throughM, pack.routes[route]?.through] as const]), ...(pack.routes[route]?.former ? [[`${route} 以前`, mainM, pack.routes[route]?.former] as const] : [])] as const) {
     if (!own || own.rows.length === 0) { problems.push(`${id} 没有限速`); continue }
     if (pack.routes[route]?.topKmh !== topKmh) problems.push(`${id} 的车速上限和配车不同`)
     let fromM = 0
@@ -74,11 +75,17 @@ export function tripLimits(limits: RouteLimits, { stopsM, isThrough }: Pick<Trip
 export function limitsOf(route: string): RouteLimits {
   const own = limitPack().routes[route]
   if (!own) throw new Error(`${route} 没有限速`)
-  return own
+  return isFormer() && own.former ? { topKmh: own.topKmh, ...own.former } : own
 }
 /** 城市包里推定的上限用这个来源编号，不算公开 */
 export const INFERRED_CAP = 'inferred-cap'
 /** 地图轨道上写的上限用这个来源编号。地图是大家画的，也不算公开条目写明 */
 export const MAP_CAP = 'map-cap'
+/** 这一处的限速写着哪个公开来源的编号。没有就是推定 */
+function citedIdAt({ rows, lengthM }: RouteLimits, m: number): string | undefined {
+  const local = m - (m > lengthM ? Math.floor(m / lengthM) * lengthM : 0), source = rows.find(([toM]) => local < toM)?.[3]
+  return source === INFERRED_CAP || source === MAP_CAP ? undefined : source
+}
 /** 前方这一段的限速有没有公开资料。没有就是推定 */
-export const isCitedAt = ({ rows, lengthM }: RouteLimits, m: number): boolean => { const local = m - (m > lengthM ? Math.floor(m / lengthM) * lengthM : 0); const source = rows.find(([toM]) => local < toM)?.[3]; return source !== undefined && source !== INFERRED_CAP && source !== MAP_CAP }
+export const isCitedAt = (limits: RouteLimits, m: number): boolean => citedIdAt(limits, m) !== undefined
+export const limitSourceAt = (limits: RouteLimits, m: number): LimitSource | null => limitPack().sources[citedIdAt(limits, m) ?? ''] ?? null

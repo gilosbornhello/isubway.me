@@ -1,0 +1,450 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "en-1": {
+      "title": "Line 1 (Riyadh Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1319433988",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "1 号线：起讫、站序、里程、轨距。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-2": {
+      "title": "Line 2 (Riyadh Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1344118772",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "2 号线：起讫、站序、里程、轨距。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-3": {
+      "title": "Line 3 (Riyadh Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1331490616",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "3 号线：起讫、站序、里程、轨距。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-4": {
+      "title": "Line 4 (Riyadh Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1286675507",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "4 号线：起讫、站序、里程、轨距。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-5": {
+      "title": "Line 5 (Riyadh Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1334053573",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "5 号线：起讫、站序、里程、轨距。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-6": {
+      "title": "Line 6 (Riyadh Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1355375817",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "6 号线：起讫、站序、里程、轨距。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "l3-elev": {
+      "title": "Riyadh Metro Project Line 3: Elevated Stations",
+      "publisher": "VII Congreso ACHE（拉科鲁尼亚，2017），Structurae 收录摘要",
+      "url": "https://structurae.net/en/literature/conference-paper/riyadh-metro-project-line-3-elevated-stations",
+      "date": "2017",
+      "accessed": "2026-12-25",
+      "scope": "3 号线高架站的站台：八座侧式（3A1、3A2、3B1、3C2、3D2、3D3、3G1、3G2），一座中央站台（3D1）",
+      "licence": "只经搜索摘要读到，页面打不开；只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "r1": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-1",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "r1-sab-bank-to-ad-dar-al-baida",
+          "r1-ad-dar-al-baida-to-sab-bank"
+        ],
+        "stations": [
+          "r1/sab-bank",
+          "r1/dr-sulaiman-al-habib",
+          "r1/kafd",
+          "r1/al-murooj",
+          "r1/king-fahad-district",
+          "r1/king-fahad-district-2",
+          "r1/stc",
+          "r1/al-wurud-2",
+          "r1/al-urubah",
+          "r1/alinma-bank",
+          "r1/bank-albilad",
+          "r1/king-fahad-library",
+          "r1/ministry-of-interior",
+          "r1/al-murabba",
+          "r1/passport-department",
+          "r1/national-museum",
+          "r1/al-batha",
+          "r1/qasr-al-hokm",
+          "r1/al-owd",
+          "r1/skirinah",
+          "r1/manfouhah",
+          "r1/al-iman-hospital",
+          "r1/transportation-center",
+          "r1/al-aziziah",
+          "r1/ad-dar-al-baida"
+        ]
+      }
+    ],
+    "r2": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-2",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "r2-king-saud-university-to-king-fahad-stadium",
+          "r2-king-fahad-stadium-to-king-saud-university"
+        ],
+        "stations": [
+          "r2/king-saud-university",
+          "r2/king-salman-oasis",
+          "r2/kacst",
+          "r2/at-takhassussi",
+          "r2/stc",
+          "r2/al-wurud",
+          "r2/king-abdulaziz-road",
+          "r2/ministry-of-education",
+          "r2/an-nuzhah",
+          "r2/riyadh-exhibition-center",
+          "r2/khalid-bin-al-waleed-road",
+          "r2/al-hamra",
+          "r2/al-khaleej",
+          "r2/city-centre-ishbiliyah",
+          "r2/king-fahad-stadium"
+        ]
+      }
+    ],
+    "r3": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "l3-elev",
+        "note": "没有找到写明开哪侧的资料。2017 年的工程会议摘要写站号 3A1 是两侧站台，站号对站名照 3 号线条目，按地图上靠右行车推",
+        "also": [
+          {
+            "source": "en-3"
+          }
+        ],
+        "routes": [
+          "r3-jeddah-road-to-khashm-al-an",
+          "r3-khashm-al-an-to-jeddah-road"
+        ],
+        "stations": [
+          "r3/jeddah-road"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "l3-elev",
+        "note": "没有找到写明开哪侧的资料。2017 年的工程会议摘要写站号 3A2 是两侧站台，站号对站名照 3 号线条目，按地图上靠右行车推",
+        "also": [
+          {
+            "source": "en-3"
+          }
+        ],
+        "routes": [
+          "r3-jeddah-road-to-khashm-al-an",
+          "r3-khashm-al-an-to-jeddah-road"
+        ],
+        "stations": [
+          "r3/tuwaiq"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "l3-elev",
+        "note": "没有找到写明开哪侧的资料。2017 年的工程会议摘要写站号 3B1 是两侧站台，站号对站名照 3 号线条目，按地图上靠右行车推",
+        "also": [
+          {
+            "source": "en-3"
+          }
+        ],
+        "routes": [
+          "r3-jeddah-road-to-khashm-al-an",
+          "r3-khashm-al-an-to-jeddah-road"
+        ],
+        "stations": [
+          "r3/ad-douh"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-3",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "r3-jeddah-road-to-khashm-al-an",
+          "r3-khashm-al-an-to-jeddah-road"
+        ],
+        "stations": [
+          "r3/western-station",
+          "r3/courts-complex",
+          "r3/qasr-al-hokm",
+          "r3/al-hilla",
+          "r3/al-margab",
+          "r3/as-salhiyah",
+          "r3/first-industrial-city",
+          "r3/railway",
+          "r3/al-malaz",
+          "r3/harun-ar-rashid-road",
+          "r3/an-naseem",
+          "r3/hassan-bin-thabit-street",
+          "r3/khashm-al-an"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "l3-elev",
+        "note": "没有找到写明开哪侧的资料。2017 年的工程会议摘要写站号 3C2 是两侧站台，站号对站名照 3 号线条目，按地图上靠右行车推",
+        "also": [
+          {
+            "source": "en-3"
+          }
+        ],
+        "routes": [
+          "r3-jeddah-road-to-khashm-al-an",
+          "r3-khashm-al-an-to-jeddah-road"
+        ],
+        "stations": [
+          "r3/aishah-bint-abi-bakr-street"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "l3-elev",
+        "note": "没有找到写明开哪侧的资料。2017 年的工程会议摘要写站号 3D3 是两侧站台，站号对站名照 3 号线条目，按地图上靠右行车推",
+        "also": [
+          {
+            "source": "en-3"
+          }
+        ],
+        "routes": [
+          "r3-jeddah-road-to-khashm-al-an",
+          "r3-khashm-al-an-to-jeddah-road"
+        ],
+        "stations": [
+          "r3/dhahrat-al-badiah"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "l3-elev",
+        "note": "没有找到写明开哪侧的资料。2017 年的工程会议摘要写站号 3D1 是中央站台，站号对站名照 3 号线条目，按地图上靠右行车推",
+        "also": [
+          {
+            "source": "en-3"
+          }
+        ],
+        "routes": [
+          "r3-jeddah-road-to-khashm-al-an",
+          "r3-khashm-al-an-to-jeddah-road"
+        ],
+        "stations": [
+          "r3/sultanah"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "l3-elev",
+        "note": "没有找到写明开哪侧的资料。2017 年的工程会议摘要写站号 3D2 是两侧站台，站号对站名照 3 号线条目，按地图上靠右行车推",
+        "also": [
+          {
+            "source": "en-3"
+          }
+        ],
+        "routes": [
+          "r3-jeddah-road-to-khashm-al-an",
+          "r3-khashm-al-an-to-jeddah-road"
+        ],
+        "stations": [
+          "r3/al-jarradiyah"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "l3-elev",
+        "note": "没有找到写明开哪侧的资料。2017 年的工程会议摘要写站号 3G1 是两侧站台，站号对站名照 3 号线条目，按地图上靠右行车推",
+        "also": [
+          {
+            "source": "en-3"
+          }
+        ],
+        "routes": [
+          "r3-jeddah-road-to-khashm-al-an",
+          "r3-khashm-al-an-to-jeddah-road"
+        ],
+        "stations": [
+          "r3/jarir-district"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "l3-elev",
+        "note": "没有找到写明开哪侧的资料。2017 年的工程会议摘要写站号 3G2 是两侧站台，站号对站名照 3 号线条目，按地图上靠右行车推",
+        "also": [
+          {
+            "source": "en-3"
+          }
+        ],
+        "routes": [
+          "r3-jeddah-road-to-khashm-al-an",
+          "r3-khashm-al-an-to-jeddah-road"
+        ],
+        "stations": [
+          "r3/al-rajhi-grand-mosque"
+        ]
+      }
+    ],
+    "r4": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-4",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "r4-kafd-to-airport-t1-2",
+          "r4-airport-t1-2-to-kafd"
+        ],
+        "stations": [
+          "r4/kafd",
+          "r4/ar-rabi",
+          "r4/uthman-bin-affan-road",
+          "r4/sabic",
+          "r4/pnu-1",
+          "r4/pnu-2",
+          "r4/airport-t5",
+          "r4/airport-t3-4",
+          "r4/airport-t1-2"
+        ]
+      }
+    ],
+    "r5": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-5",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "r5-ministry-of-education-to-national-museum",
+          "r5-national-museum-to-ministry-of-education"
+        ],
+        "stations": [
+          "r5/ministry-of-education",
+          "r5/salahaddin",
+          "r5/as-sulimaniyah",
+          "r5/ad-dhabab",
+          "r5/abu-dhabi-square",
+          "r5/officers-club",
+          "r5/gosi",
+          "r5/al-wizarat",
+          "r5/ministry-of-defence",
+          "r5/mewa",
+          "r5/ministry-of-finance",
+          "r5/national-museum"
+        ]
+      }
+    ],
+    "r6": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "en-6",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "r6-kafd-to-an-naseem",
+          "r6-an-naseem-to-kafd"
+        ],
+        "stations": [
+          "r6/kafd",
+          "r6/ar-rabi",
+          "r6/uthman-bin-affan-road",
+          "r6/sabic",
+          "r6/granadia",
+          "r6/al-yarmuk",
+          "r6/al-hamra",
+          "r6/al-andalus",
+          "r6/khurais-road",
+          "r6/as-salam",
+          "r6/an-naseem"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

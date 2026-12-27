@@ -33,7 +33,9 @@ import { playTexts } from '../../tools/city-play.ts'
 const read = async (url: string): Promise<unknown> => JSON.parse(await readFile(new URL(url), 'utf8'))
 const fileOf = (name: keyof typeof NEWYORK.files): Promise<unknown> => read(NEWYORK.files[name] ?? assert.fail(name))
 resetCity()
-await openEntry(NEWYORK, read)
+// 地标另有 city-sights-open 用例查，这里照没有地标资料开
+const { 'city-sights': _sights, 'sight-shapes': _shapes, ...files } = NEWYORK.files
+await openEntry({ ...NEWYORK, files }, read)
 const network = await loadNetwork(read), routes = createShanghaiRoutes(network), LINES = network.lines.map(({ id }) => id)
 after(() => resetCity())
 
@@ -133,9 +135,9 @@ test('30 趟短程都开得完，停得准', () => {
   }
 })
 
-test('来源页写明查到哪一天、只做工作日白天、没有地标；MTA 和 OpenStreetMap 两家的署名都在，画面角上也有', async () => {
+test('来源页写明查到哪一天、只做工作日白天、地标只画了一部分；MTA 和 OpenStreetMap 两家的署名都在，画面角上也有', async () => {
   const { cutoff, attribution, more = [], sources } = await read(NEWYORK.sources) as SourceList
-  assert.match(cutoff ?? '', /资料截至 2026 年 12 月 25 日。只做工作日白天.*地标还没有资料，画面里没有画/)
+  assert.match(cutoff ?? '', /资料截至 2026 年 12 月 25 日。只做工作日白天.*地标只画了一部分，外形是示意/)
   assert.equal(attribution, 'MTA 开放数据，data.ny.gov')
   assert.deepEqual(more.map((own) => [own.attribution, own.license]), [['© OpenStreetMap contributors', 'ODbL 1.0']])
   const credit = dataCredit()

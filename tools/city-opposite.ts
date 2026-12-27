@@ -37,7 +37,7 @@ export function stretchesOf(cells: readonly Beside[], wanted: Beside): Stretch[]
 
 interface Way { readonly id: number; readonly tags: Readonly<Record<string, string>> }
 interface Network { readonly origin: { readonly lat: number; readonly lon: number; readonly metresPerDegree?: { readonly lat: number; readonly lon: number } }; readonly stations: readonly { readonly id: string; readonly name: { readonly zh: string } }[]; readonly routes: readonly { readonly id: string; readonly line: string; readonly opposite: string; readonly loop: string | null; readonly lengthM: number; readonly tracks: readonly number[]; readonly stops: readonly { readonly station: string; readonly m: number }[] }[]; readonly tracks: readonly { readonly way: number; readonly layerTag?: string | null; readonly points: readonly number[] }[] }
-const LEFT_HAND = new Set(['tokyo', 'singapore', 'bangkok', 'london', 'osaka', 'kualalumpur', 'hongkong'])
+const LEFT_HAND = new Set(['tokyo', 'singapore', 'bangkok', 'london', 'osaka', 'kualalumpur', 'hongkong', 'madrid', 'delhi'])
 
 interface Used { readonly way: number; readonly layer: string; readonly fromM: number; readonly toM: number; readonly gapM: number }
 /** 这条交路依次走哪几条地图轨道，各在哪一段里程，和上一条之间断开多少米 */

@@ -2,6 +2,7 @@ import data from '../../data/shanghai/city-sights.json'
 import shapes from '../../data/shanghai/sight-shapes.json'
 import { cityRaw, isShanghai } from '../line/city-facts.ts'
 import { pathPoints } from '../line/shanghai-city.ts'
+import { spanBridges } from '../line/span-bridges.ts'
 import { packLine } from '../line/shanghai-geo.ts'
 import type { Area } from '../line/shanghai-schema.ts'
 import type { Area as Surface, Flat, Rgb } from './city-geometry.ts'
@@ -20,7 +21,7 @@ export interface SightBridge {
   /** 每座塔的位置。写了的，桥面也由这里画：别的城的真街道只到轨道两边，大桥多半不在里面 */ readonly towersAt?: readonly (readonly number[])[]
 }
 export interface Hill { readonly id: string; readonly name: string; readonly osm: string; readonly at: readonly number[]; readonly topM: Fact; /** 比坡脚高多少。别的城山脚不在海平面，按这个画 */ readonly riseM?: number; readonly radiusM: Fact }
-export interface Lake { readonly id: string; readonly name: string; readonly osm: string; readonly at: readonly number[]; readonly outline: readonly number[]; readonly holes: readonly (readonly number[])[] }
+export interface Lake { readonly id: string; readonly name: string; readonly kind?: string; readonly osm: string; readonly at: readonly number[]; readonly outline: readonly number[]; readonly holes: readonly (readonly number[])[] }
 export interface UseArea { readonly use: string; readonly radiusM: number; readonly stations: readonly string[]; readonly level: string; readonly why: string }
 
 interface SightData {
@@ -78,25 +79,40 @@ export function sightPaving(color: Rgb): Surface[] {
     return [...(id === 'sheshan-basilica' || isBare ? [] : parts.map((part) => ({ outer: widened(part, yardM), color }))), ...plazas.map(({ outline, holes = [] }) => ({ outer: pathPoints([...outline]), holes: holes.map((hole) => pathPoints([...hole])), color }))]
   })
 }
+/** 没有写明台基、广场的地标，脚下往外放宽这么多的一圈。立在山上的不算 */
+export function sightFeet(moreM: number): Flat[][] {
+  return SIGHT_DATA.sights.flatMap(({ id, parts, plazas = [] }) => {
+    const { isBare, yardM } = sightShapes().sights[id] ?? {}
+    return isBare || yardM !== undefined || plazas.length > 0 ? [] : parts.filter(({ at }) => !SIGHT_DATA.hills.some((hill) => { const a = spotOf(at), b = spotOf(hill.at); return Math.hypot(a.x - b.x, a.z - b.z) < hill.radiusM.value })).map((part) => widened(part, moreM))
+  })
+}
 const cleared = ({ id, name, parts: [first] }: Sight): Area[] => { const clearM = sightShapes().sights[id]?.clearM; return clearM && first ? [area(name, circle(spotOf(first.at), clearM))] : [] }
+/** 过江大桥的塔、锚碇、石砌的引桥和山坡上那条路占的地方。isAll 连引桥跨横街的几截一起算，那里能走车，不能长树 */
+const spanGrounds = (isAll = false): Area[] => spanBridges().flatMap(({ name, at: [x, z], axisDeg, centreM, towers, shape, hill, gaps = [] }) => [...(isAll && shape?.walls ? gaps.map(([from, to]) => [from, to, 14] as const) : []), ...shape?.walls ?? [], ...towers?.at.map((s) => [s - 14, s + 14, 24] as const) ?? [], ...shape?.anchors ?? [], ...(hill ? [[hill.from, hill.to, hill.halfM] as const] : [])].map(([from, to, halfM]) => { const s = (from + to) / 2, c = Math.cos(radOf(axisDeg)), n = Math.sin(radOf(axisDeg)); return area(name, strip({ x: x + s * c - centreM * n, z: z + s * n + centreM * c }, axisDeg, to - from, halfM * 2)) }))
 /** 树和小件要让开的地方：地标脚下、它的石台和广场、山脚。真实街区的树也照这个让 */
 export function sightYards(): Area[] {
   return [
     ...sightPaving([0, 0, 0]).map(({ outer }) => area('铺地', packed(outer))),
     ...SIGHT_DATA.sights.flatMap((sight) => [...sight.parts.map(({ outline }) => area(sight.name, outline)), ...cleared(sight)]),
     ...SIGHT_DATA.hills.map(({ name, at, radiusM }) => area(name, circle(spotOf(at), radiusM.value))),
+    ...spanGrounds(true),
   ]
 }
+/** 登记过的湖、江和海湾 */
+export const lakeAreas = (): Area[] => SIGHT_DATA.lakes.map(({ name, outline, holes }): Area => ({ ...area(name, outline), holes: holes.map((hole) => [...hole]) }))
+/** 真实街区里不种树、不摆小件的地方。登记过的湖、江和海湾画在街区上面，街区的绿地有画过岸线的，树不能跟着种进水里 */
+export const treelessAreas = (): Area[] => [...sightYards(), ...lakeAreas()]
 /** 示意的楼、树和街道都要让开的地方：外框、山脚、湖、桥塔和赛道 */
 export function sightGrounds(): Area[] {
-  const { sights, hills, lakes, bridges, track } = SIGHT_DATA, course = pathPoints([...track.points])
+  const { sights, hills, bridges, track } = SIGHT_DATA, course = pathPoints([...track.points])
   return [
     ...sights.flatMap(({ name, parts }) => parts.map(({ outline }) => area(name, outline))),
     ...sights.flatMap(cleared),
     ...sights.flatMap(({ id, name, parts, plazas = [] }) => { const { yardM } = sightShapes().sights[id] ?? {}; return [...(yardM ? parts.map((part) => area(name, packed(widened(part, yardM)))) : []), ...plazas.map(({ outline }) => area(name, outline))] }),
     ...hills.map(({ name, at, radiusM }) => area(name, circle(spotOf(at), radiusM.value))),
-    ...lakes.map(({ name, outline }) => area(name, outline)),
+    ...lakeAreas(),
     ...bridges.flatMap(({ name, axisDeg, mainSpanM, ...own }) => (mainSpanM ? bridgeFeet({ axisDeg, mainSpanM, ...own }).map((foot) => area(name, strip(foot, axisDeg, 24, TOWER_PAD_M))) : [])),
+    ...spanGrounds(),
     // 赛道一圈连里面的草地都空着
     ...(course.length > 0 ? [area('赛道', packed([...course, ...course.slice(0, 1)]))] : []),
   ]
@@ -116,7 +132,16 @@ export function isUnderSpan({ x, z }: Flat): boolean {
   })
 }
 export const lakeSurfaces = (color: Rgb): Surface[] => SIGHT_DATA.lakes.map(({ outline, holes }) => ({ outer: pathPoints([...outline]), holes: holes.map((hole) => pathPoints([...hole])), color }))
+/** 远看时河岸隔这么远留一个点就够 */
+const SHORE_M = 60
+/** 每一片河面的岸线，头尾接上。海和湖不要：它们再远也有好多个像素宽 */
+export const riverShores = (): Flat[][] => SIGHT_DATA.lakes.filter(({ kind }) => kind === 'river').flatMap(({ outline }) => {
+  const line: Flat[] = []
+  for (const p of pathPoints([...outline])) { const last = line.at(-1); if (!last || Math.hypot(p.x - last.x, p.z - last.z) >= SHORE_M) line.push(p) }
+  const [first] = line
+  return first && line.length > 2 ? [[...line, first]] : []
+})
 /** 300 m 以上的新地标，周围也当作高楼区 */
 export const sightCores = (leastM: number): Flat[] => SIGHT_DATA.sights.flatMap(({ parts }) => parts.filter(({ topM }) => topM.value >= leastM).map(({ at }) => spotOf(at)))
 /** 离最近一座新画的大桥多远 */
-export const toBridgeM = ({ x, z }: Flat): number => Math.min(...SIGHT_DATA.bridges.filter(({ mainSpanM }) => mainSpanM).map(({ at }) => { const own = spotOf(at); return Math.hypot(own.x - x, own.z - z) }))
+export const toBridgeM = ({ x, z }: Flat): number => Math.min(...SIGHT_DATA.bridges.filter(({ mainSpanM }) => mainSpanM).map(({ at }) => { const own = spotOf(at); return Math.hypot(own.x - x, own.z - z) }), ...spanBridges().map(({ at: [u, w] }) => Math.hypot(u - x, w - z)))

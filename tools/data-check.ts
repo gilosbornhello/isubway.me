@@ -12,8 +12,10 @@ import { unpackResearch } from '../src/line/station-facts-load.ts'
 import { createStationFacts, writtenStations } from '../src/line/station-facts.ts'
 import { createStationStyles } from '../src/line/station-styles.ts'
 import { codeDrops } from '../src/line/validate.ts'
+import { splitGroups, transferProblems, type TransferFile } from '../src/line/metro-transfers.ts'
 import { checkCity, isCityPack } from './city-packs.ts'
 import { riseText } from './city-rise.ts'
+import { GAPS_URL, gapsOf, gapsText, measureGaps } from './gate-gaps.ts'
 import { formatResearch, packResearch, readResearch, researchStations, RESEARCH_FILE } from './station-research.ts'
 import { checkStreets } from './street-check.ts'
 import { citySourcesFile, formatSources, readCityPacks, readPacks, sourceCities, sourceListOf, SOURCES_FILE } from './station-sources.ts'
@@ -61,6 +63,10 @@ for (const city of readdirSync(new URL('../data/', import.meta.url))) {
   if (existsSync(config)) console.log(await checkStreets(fileURLToPath(config)))
 }
 for (const city of readdirSync(new URL('../data/', import.meta.url)).filter(isCityPack)) console.log(await checkCity(city))
+const shanghaiLinks = JSON.parse(readFileSync(new URL('../data/shanghai/metro-transfers.json', import.meta.url), 'utf8')) as TransferFile, shanghaiNetwork = JSON.parse(readFileSync(new URL('../data/shanghai/network.json', import.meta.url), 'utf8')) as ShanghaiNetwork
+const linkGaps = transferProblems(shanghaiLinks, splitGroups(shanghaiNetwork, shanghaiLinks.splits ?? []))
+if (linkGaps.length > 0) throw new Error(`上海的换乘不合格：\n${linkGaps.join('\n')}`)
+if (readFileSync(GAPS_URL, 'utf8') !== gapsText(gapsOf(measureGaps()))) throw new Error('shanghai/gate-gaps.json 与重算结果不同，请运行 node --import tsx tools/gate-gaps.ts')
 if (readFileSync(new URL('../data/shanghai/track-rise.json', import.meta.url), 'utf8') !== riseText('shanghai')) throw new Error('shanghai/track-rise.json 与重算结果不同，请运行 node --import tsx tools/city-rise.ts shanghai')
 console.log('数据包全部通过')
 

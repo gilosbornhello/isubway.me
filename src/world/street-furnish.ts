@@ -1,10 +1,11 @@
+import { spanBridges } from '../line/span-bridges.ts'
 import type { RealSpot, StreetTile } from '../line/street-tiles.ts'
 import { isStood } from './bridge-style.ts'
 import { chance } from './city-districts.ts'
 import { HERE, IS_LEFT } from './city-style.ts'
 import type { Flat } from './city-geometry.ts'
 import { pointOn } from './city-street-plan.ts'
-import type { DeckLine, Decks } from './street-deck.ts'
+import { isStreetDeck, type DeckLine, type Decks } from './street-deck.ts'
 import { VEHICLE_M, type VehicleKind } from './street-flow.ts'
 import type { FixtureKind } from './street-models.ts'
 import { isEntering, isLeaving, hashOf, isSketch, lampRow, milesOf, nearestOn, spotOn, walkPhases, type Net, type Node, type Road, type Way } from './street-net.ts'
@@ -96,10 +97,10 @@ export function* furnish(net: Net, spots: readonly RealSpot[], isKept: (road: Ro
 }
 // ---- 水面和地铁出入口 ----
 
-/** 资料里的水面。路从桥上过，桥上只留灯、护栏和信号，别的不摆 */
-export function createWater(tiles: readonly StreetTile[]): (at: Flat) => boolean {
+/** 街区里的水面，加上登记过的湖和江。路从桥上过，桥上只留灯、护栏和信号，别的不摆 */
+export function createWater(tiles: readonly StreetTile[], isInLake: (x: number, z: number) => boolean = () => false): (at: Flat) => boolean {
   const rings = tiles.flatMap(({ areas }) => areas).filter(({ kind }) => kind === 'water').map(({ ring }) => ({ ring, west: Math.min(...ring.map((p) => p.x)), east: Math.max(...ring.map((p) => p.x)), north: Math.min(...ring.map((p) => p.z)), south: Math.max(...ring.map((p) => p.z)) }))
-  return ({ x, z }) => rings.some(({ ring, west, east, north, south }) => {
+  return ({ x, z }) => isInLake(x, z) || rings.some(({ ring, west, east, north, south }) => {
     if (x < west || x > east || z < north || z > south) return false
     let isIn = false
     ring.forEach((a, i) => { const b = ring.at(i - 1) ?? a; if (a.z > z !== b.z > z && x < (b.x - a.x) * (z - a.z) / (b.z - a.z) + a.x) isIn = !isIn })
@@ -199,8 +200,10 @@ export function zebrasOf(node: Node): readonly Zebra[] {
 /** 声屏障、伸缩缝、灯、门架和分岔口的防撞桶。护栏本身在 street-deck.ts 的网格里 */
 export function* deckFixtures(decks: readonly DeckLine[], shapes: Decks, near: Flat, reachM: number): Generator<void, Fixture[]> {
   const out: Fixture[] = [], SPAN_M = 10
+  // 过江大桥上没有上海高架那种声屏障和门架；只有一条车道的灯会立到股道边
+  const isSpan = spanBridges().length > 0
   let seen = 0
-  for (const deck of decks) for (let m = SPAN_M / 2; m < deck.lengthM; m += SPAN_M) {
+  for (const deck of decks) if (!isStreetDeck(deck)) for (let m = SPAN_M / 2; m < deck.lengthM; m += SPAN_M) {
     if (seen++ % 24 === 23) yield
     const p = pointOn(deck, m)
     if (p.y < 1.4 || Math.hypot(p.x - near.x, p.z - near.z) > reachM) continue
@@ -209,15 +212,15 @@ export function* deckFixtures(decks: readonly DeckLine[], shapes: Decks, near: F
     const put = (kind: FixtureKind, offM: number, more: Partial<Fixture> = {}): void => { out.push({ kind, x: p.x - Math.sin(p.turnRad) * offM, z: p.z + Math.cos(p.turnRad) * offM, y: p.y, turnRad: p.turnRad, tone: 0.5, ...more }) }
     // 灯立在外侧，两幅之间的一侧留给中央隔离
     const lampSide = shape.wallR && shape.freeR >= shape.freeL ? 1 : shape.wallL ? -1 : shape.wallR ? 1 : 0
-    if (k % 4 === 1 && lampSide !== 0) put('deckLamp', lampSide * (halfM - 0.12), { turnRad: p.turnRad + (lampSide === 1 ? 0 : Math.PI) })
+    if (k % 4 === 1 && lampSide !== 0 && !(isSpan && lanes < 2)) put('deckLamp', lampSide * (halfM - 0.12), { turnRad: p.turnRad + (lampSide === 1 ? 0 : Math.PI) })
     for (const sign of [1, -1] as const) {
       const isWalled = sign === 1 ? shape.wallR && next.wallR : shape.wallL && next.wallL, isGore = sign === 1 ? shape.goreR : shape.goreL
-      if (isWalled && (sign === 1 ? shape.freeR : shape.freeL) > 12 && chance(deck.id, Math.floor(m / 240) * 2 + (sign === 1 ? 1 : 0), 261) < 0.4) put('soundWall', sign * (halfM - 0.12), { size: [SPAN_M - 0.12, 1, 1] })
+      if (!isSpan && isWalled && (sign === 1 ? shape.freeR : shape.freeL) > 12 && chance(deck.id, Math.floor(m / 240) * 2 + (sign === 1 ? 1 : 0), 261) < 0.4) put('soundWall', sign * (halfM - 0.12), { size: [SPAN_M - 0.12, 1, 1] })
       // 导流线走到头，两边护栏接上的地方
       if (isGore && !(sign === 1 ? next.goreR : next.goreL) || !isGore && (sign === 1 ? next.goreR : next.goreL) && (sign === 1 ? shape.wallR : shape.wallL)) put('crashDrum', sign * (halfM + 0.1))
     }
     if (k % 3 === 0) put('joint', (shape.left + shape.right) / 2, { y: p.y + 0.08, size: [1, 1, Math.max(0.5, shape.right - shape.left - 1)] })
-    if (lanes >= 2 && shape.wallL && shape.wallR && k % 70 === 33) put('gantry', 0, { size: [1, 1, halfM * 2 - 0.3], tone: chance(deck.id, k, 262) })
+    if (!isSpan && lanes >= 2 && shape.wallL && shape.wallR && k % 70 === 33) put('gantry', 0, { size: [1, 1, halfM * 2 - 0.3], tone: chance(deck.id, k, 262) })
   }
   return out
 }

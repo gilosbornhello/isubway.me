@@ -44,7 +44,7 @@ export const PLATFORM_ZOOM = 0.172
 /** 对不上当时的资料时为 null */
 export function openReplay({ page, record, tape, plan, rules, lengthM, sides, loop, nameOf, happenings, grip, whereAt, onView, onSeek, onClose }: ReplayDeskOptions): ReplayDesk | null {
   const { setup, points, stops } = record, limits = tripLimits(limitsOf(setup.route), plan, loop)
-  const film = filmTrip({ plan, rules, sides, tape, ...worldOf(happenings, grip), watch: happenings ?? createLimitWatch({ mode: setup.isUsual ? 'limits' : setup.mode, plan, limits, lengthM, rules }) })
+  const film = filmTrip({ plan, rules, sides, tape, ...worldOf(happenings, grip, setup), watch: happenings ?? createLimitWatch({ mode: setup.isUsual ? 'limits' : setup.mode, plan, limits, lengthM, rules }) })
   if (!film) return null
   let view: ReplayView = 'outside'
   const look = (next: ReplayView): void => { view = next; page.classList.toggle('is-on-platform', next === 'platform'); onView(next) }

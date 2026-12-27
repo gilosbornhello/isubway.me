@@ -18,7 +18,8 @@ import { railMapOf, readOverture, readRails, type GeoArea, type OverturePaths, t
 import type { HeightArea, KnownHeight } from './street-heights.ts'
 import { joinStrip } from './street-seam.ts'
 import { SUPPLEMENT_PICK, supplementOf, type OwnLines } from './street-supplement.ts'
-import { awayFrom, boxOf, centreOf, createGrid, isInRing, type Box, type Grid } from './street-shape.ts'
+import { seaOf } from './city-sights-sea.ts'
+import { awayFrom, boxOf, centreOf, createGrid, isInRing, type Box, type Grid, type Shape } from './street-shape.ts'
 
 /** 以米写的数换成步 */
 export const steps = (m: number): number => Math.round(m / STEP_M)
@@ -50,6 +51,10 @@ export interface CityConfig {
   open?: { readonly note: string; readonly reachM: number }
   /** 沿线一带以外还要照样取的几片，沿边各点写纬度、经度。basis 说为什么要 */
   more?: readonly { readonly name: string; readonly basis: string; /** 机器认的外框，小于这么大的不要：整片老城的小房太密，手机上画不动 */ readonly leastSeenM2?: number; readonly ring: readonly (readonly [lat: number, lon: number])[] }[]
+  /** 地标、车站周围照样取的一圈。地标离车站远，照沿线取就取不到，四周会立起示意的高楼 */
+  around?: { readonly basis: string; /** 离这几处这么近的地方一律不放示意楼：资料里没有楼就是没有，山林和湖边不能立起高楼 */ readonly clearM?: number; readonly places: readonly { readonly name: string; readonly at: readonly [lat: number, lon: number]; readonly reachM: number }[] }
+  /** 资料里塔楼和裙房各画一栋、裙房的外框又把塔楼包进去的：从裙房里切掉塔楼占的地方。塔楼有自己外形的地标才要写，不然两样叠着画 */
+  towers?: { readonly basis: string; readonly places: readonly { readonly name: string; readonly at: readonly [lat: number, lon: number] }[] }
   /** more 里挖掉的几片：不收楼，也不放示意楼，水面和绿地照画。车站周围照旧 */
   bare?: { readonly basis: string; readonly ring: readonly (readonly [lat: number, lon: number])[] }[]
   /** 这次没做、以后可以补的，写进 coverage.md */
@@ -60,6 +65,12 @@ export interface CityConfig {
   ownerNames?: Readonly<Partial<Record<RailOwner, string>>>
   /** 线网里没写地下还是地上的轨道，照地图认，结果写在 open-tracks.json。不写就当露天 */
   unknownTracks?: 'map'
+  /** 地图把楼分了裙房、塔楼几段的，照段画，见 street-pieces.ts。不写就整块拉到最高一段那么高 */
+  pieces?: { readonly note: string }
+  /** 放不下的城市：离露天轨道超过 keepM 的楼，外框改用 0.5 m 一格，见 street-coarse.ts；同样远的绿地、水面和广场，边线收到 1.2 m。不写就都是 0.25 m */
+  coarse?: { readonly note: string; readonly keepM: number }
+  /** 路堑边上的楼裁到离轨道中线多远。不写就和别处一样，是 RAIL_CLEAR_M。画面里不足 5 m 的整栋不画（building-yield.ts），收到 0.25 m 一格又会差一点，所以要比 5 m 多留些 */
+  cutClear?: { readonly note: string; readonly clearM: number }
   /** 地面和高架段、地下段两侧，车站周围，各取多远 */
   reachM: { open: number; underground: number; station: number; /** 地下站周围，不写就同 station */ undergroundStation?: number }
   extracts: Extract[]
@@ -68,6 +79,8 @@ export interface CityConfig {
   footprints: Footprints[]
   /** 卫星影像分出来的地表，只补没人画用地的地方 */
   landCover: Footprints[]
+  /** 市区里没有农田的城：影像分成农田的那几块其实是草地。写理由 */
+  noFarms?: { readonly note: string }
   /** 没有提取包和线网包的城市，几层都从 Overture 取。without：别处的轨道，不算这座城 */
   overture?: { origin: Geo; segment: Extract; base: Extract; mapped: Extract; without: GeoArea[]
     /** 头一次取的范围没包住的地方，同一版本另取的 */
@@ -84,9 +97,13 @@ export interface City {
   alignment: Alignment | null; /** 露天的股道和地图错开的各段 */ offRuns: readonly OffRun[]
   /** 地面和高架轨道的中线段 */
   openTracks: Grid<readonly [Step, Step]>
+  /** 其中走在路堑里的 */
+  cutTracks: Grid<readonly [Step, Step]>
   /** 站名和停车点。lineName 是给人看的线名 */
   stops: { name: string; line: string; lineName: string; at: Step; isOpen: boolean }[]
   reach: Reach
+  /** 要管的范围连边上一圈 */
+  wideBox: Box
   /** 大片空地取到这么远。没配 open 是 null */
   far: Reach | null
   /** 机器认的外框在这一点至少要多大才收。沿线一带没有另外的要求 */
@@ -99,6 +116,8 @@ export interface City {
   bare: readonly (readonly Step[])[]
   /** 补充外框，已筛到范围内 */
   footprints: { id: string; rings: Step[][] }[]
+  /** 地图上的海面，由海岸线拼出。没有海岸线的城是空的。全城图另有海面，这里只用来判断那里没有楼 */
+  sea: readonly Shape[]
   landCover: { id: string; kind: string; rings: Step[][] }[]
 }
 export interface Reach {
@@ -213,7 +232,7 @@ const toStep = ({ x, z }: { x: number; z: number }): Step => [steps(x), steps(z)
 const STOP_OPEN_M = 60
 function laidNetwork(network: ShanghaiNetwork, opened: OpenTracks | null): Laid {
   const laid = laidLines(network, opened), open = laid.filter(({ isOpen }) => isOpen).flatMap(({ points }) => points)
-  const routes = createShanghaiRoutes(network), names = new Map(network.stations.map(({ id, name }) => [id, name.zh])), lines = new Map(network.lines.map(({ id, name }) => [id, name.zh]))
+  const routes = createShanghaiRoutes({ ...network, hash: undefined }) /* 取多大一片照地图原线，名单才不变 */, names = new Map(network.stations.map(({ id, name }) => [id, name.zh])), lines = new Map(network.lines.map(({ id, name }) => [id, name.zh]))
   return {
     origin: network.origin, tracks: laid.map((own) => ({ ...own, isMain: true })),
     stops: network.routes.flatMap((info) => info.stops.map((stop) => {
@@ -228,16 +247,18 @@ const laidRails = ({ origin, tracks, stops }: RailMap): Laid => ({
 })
 
 const least = (list: readonly number[]) => list.reduce((a, b) => Math.min(a, b)), most = (list: readonly number[]) => list.reduce((a, b) => Math.max(a, b))
-function reachOf({ origin, tracks, stops }: Laid, { reachM, open, more = [], bare = [] }: CityConfig): Pick<City, 'reach' | 'far' | 'bare' | 'leastSeenM2' | 'isExtra'> {
+function reachOf({ origin, tracks, stops }: Laid, { reachM, open, around, more = [], bare = [] }: CityConfig): Pick<City, 'reach' | 'far' | 'bare' | 'leastSeenM2' | 'isExtra'> {
   const reaches: ReachPart[] = []
   for (const { points, isOpen, isMain } of tracks) {
     const path = points.map(toStep), reach = steps(isOpen ? reachM.open : reachM.underground)
     if (isMain && reach > 0) path.forEach((b, i) => { const a = path[i - 1]; if (a) reaches.push({ a, b, reach }) })
   }
   for (const { at, isOpen } of stops) reaches.push({ a: at, b: at, reach: steps(isOpen ? reachM.station : reachM.undergroundStation ?? reachM.station) })
+  const { toLocal } = cityProjection(origin)
+  for (const { at: [lat, lon], reachM: own } of around?.places ?? []) { const { x, y } = toLocal({ lat, lon }), at: Step = [steps(x), steps(-y)]; reaches.push({ a: at, b: at, reach: steps(own) }) }
   const corners = tracks.flatMap(({ points }) => points), xs = corners.map(({ x }) => x), zs = corners.map(({ z }) => z)
   const bounds: Box = { x0: steps(least(xs)), z0: steps(least(zs)), x1: steps(most(xs)), z1: steps(most(zs)) }
-  const { toLocal } = cityProjection(origin), ringsOf = (list: readonly { readonly ring: readonly (readonly [number, number])[] }[]) => list.map(({ ring }) => ring.map(([lat, lon]): Step => { const { x, y } = toLocal({ lat, lon }); return [steps(x), steps(-y)] })), rings = ringsOf(more), out = ringsOf(bare)
+  const ringsOf = (list: readonly { readonly ring: readonly (readonly [number, number])[] }[]) => list.map(({ ring }) => ring.map(([lat, lon]): Step => { const { x, y } = toLocal({ lat, lon }); return [steps(x), steps(-y)] })), rings = ringsOf(more), out = ringsOf(bare)
   const wide = open && tracks.flatMap(({ points }) => { const path = points.map(toStep); return path.flatMap((b, i): ReachPart[] => { const a = path[i - 1]; return a ? [{ a, b, reach: steps(open.reachM) }] : [] }) })
   const beside = createReach(reaches, grown(bounds, steps(1000)))
   // 有一角在沿线一带的，本来就收，不另加要求
@@ -267,15 +288,22 @@ export function readCity(configPath: string, cache: string, /** 普查时临时�
   const opened = network && extracted && config.unknownTracks === 'map' ? openTracksOf(network, extracted, (geo) => { const { x, y } = projection.toLocal(geo); return [x * 100, y * 100] }) : null
   const laid = network && opened ? laidNetwork(network, opened) : first, { tracks, stops } = laid
   const mapped = extracted ? railsOf(extracted, place) : rails || !seen ? [] : seen.pieces.map(({ points }) => points.map((geo) => { const { x, y } = projection.toLocal(geo); return { x, z: -y } })), alignment = rails ? null : alignmentOf(first.tracks.map(({ points }) => points), mapped)
-  const openTracks = createGrid<readonly [Step, Step]>(TRACK_CELL)
+  const openTracks = createGrid<readonly [Step, Step]>(TRACK_CELL), cutTracks = createGrid<readonly [Step, Step]>(TRACK_CELL)
+  for (const { points, isCutting } of network?.tracks ?? []) if (isCutting) pathPoints(points).map(toStep).forEach((b, i, all) => { const a = all[i - 1]; if (a) cutTracks.add([a, b], boxOf([a, b])) })
   for (const { points, isOpen } of tracks) if (isOpen) points.map(toStep).forEach((b, i, all) => { const a = all[i - 1]; if (a) openTracks.add([a, b], boxOf([a, b])) })
+  const wideBox = grown(boxOf(corners.map(toStep)), steps(config.open?.reachM ?? 0) + steps(500)), sea = extracted && config.open ? seaOf(extracted, place, wideBox) : []
   const { reach, far, bare, leastSeenM2, isExtra } = reachOf(laid, config), pack = extracted ? nearby(extracted, place, reach, far) : (paths ? readOverture(paths, (geos) => geos.length > 0 && reach.meets(boxOf(geos.map(place))), extra, false, far ? (geos, tags) => geos.length > 0 && isGround(tags) && far.meets(boxOf(geos.map(place))) : undefined) : null)
   if (!pack) throw new Error('没有原始包')
-  return { config, dir, network, opened, alignment, offRuns: offRuns(alignment ? tracks.filter(({ isOpen }) => isOpen).map(({ points }) => points) : [], mapped), rails, origin, pack, place, openTracks, stops, reach, far, bare, leastSeenM2, isExtra, widthOf: config.widths ? readWidths(checked(cache, config.widths), config.widths.streets, place) : null, footprints: readFootprints(config, cache, place, reach), landCover: readLandCover(config, cache, place) }
+  return { config, dir, network, opened, alignment, offRuns: offRuns(alignment ? tracks.filter(({ isOpen }) => isOpen).map(({ points }) => points) : [], mapped), rails, origin, pack, place, openTracks, cutTracks, stops, reach, far, bare, leastSeenM2, isExtra, widthOf: config.widths ? readWidths(checked(cache, config.widths), config.widths.streets, place) : null, footprints: readFootprints(config, cache, place, reach), sea, wideBox, landCover: readLandCover(config, cache, place) }
 }
 const grown = (box: Box, by: number): Box => ({ x0: box.x0 - by, z0: box.z0 - by, x1: box.x1 + by, z1: box.z1 + by })
 
 interface ReachPart { a: Step; b: Step; reach: number }
+/** 一块地方是不是挨着 around 里的哪一处，近到不许放示意楼 */
+export function besideSights({ config: { around }, place }: Pick<City, 'config' | 'place'>): (box: Box) => boolean {
+  const clear = steps(around?.clearM ?? 0), centres = clear > 0 ? (around?.places ?? []).map(({ at: [lat, lon] }) => place({ lat, lon })) : []
+  return ({ x0, z0, x1, z1 }) => centres.some(([x, z]) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(z0 - z, 0, z - z1)) <= clear)
+}
 /** 按 50 m 一格先算好。边界因此有几十米出入，对“取多远”没有影响 */
 function createReach(parts: readonly ReachPart[], { x0, z0, x1, z1 }: Box, rings: readonly (readonly Step[])[] = [], out: readonly (readonly Step[])[] = []): Reach {
   const wide = Math.ceil((x1 - x0) / REACH_CELL), deep = Math.ceil((z1 - z0) / REACH_CELL), cells = new Uint8Array(wide * deep)

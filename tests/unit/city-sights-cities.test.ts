@@ -14,9 +14,9 @@ import { decodeAll, readStreetFiles } from '../../tools/street-check.ts'
 import type { Step } from '../../tools/street-encode.ts'
 import { areaOf, boxOf, isInRing, isSimple, type Ring } from '../../tools/street-shape.ts'
 
-// 深圳、广州、北京、东京的地标、水面和山：每个数有来源或理由，位置互相不打架，和街道里的楼对得上号。还没进画面，由画地标的那条线来接。
+// 深圳、广州、北京、东京、纽约、莫斯科的地标、水面和山：每个数有来源或理由，位置互相不打架，和街道里的楼对得上号。还没进画面，由画地标的那条线来接。
 
-const DATA = join(import.meta.dirname, '../../data'), CITIES = ['shenzhen', 'guangzhou', 'beijing', 'tokyo'].filter((city) => existsSync(join(DATA, city, 'city-sights.json')))
+const DATA = join(import.meta.dirname, '../../data'), CITIES = ['shenzhen', 'guangzhou', 'beijing', 'tokyo', 'newyork', 'moscow'].filter((city) => existsSync(join(DATA, city, 'city-sights.json')))
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(join(DATA, ...path), 'utf8')) as T
 const ringOf = (flat: readonly number[]): Ring => unpackLine(flat).map(([x, y]): Step => [x / 100, -y / 100])
 const spotOf = ([x = 0, y = 0]: readonly number[]): Step => [x / 100, -y / 100]
@@ -98,8 +98,10 @@ for (const city of CITIES) {
     for (const { publisher, title, url, checked } of Object.values(sources)) assert.ok(publisher && title && /^https:\/\/[^/]+\/.+/.test(url) && /^\d{4}-\d\d-\d\d$/.test(checked), url)
   })
 
-  test(`${city}：12 到 20 处，编号不重复，三项外形都写了，压缩后不超过 40 KB`, () => {
-    assert.ok(sights.length >= 12 && sights.length <= 20)
+  // 北京多几处：补了故宫、天坛、天安门广场这一批
+  const most = city === 'beijing' ? 30 : 20
+  test(`${city}：12 到 ${most} 处，编号不重复，三项外形都写了，压缩后不超过 40 KB`, () => {
+    assert.ok(sights.length >= 12 && sights.length <= most)
     const ids = [...sights, ...bridges, ...hills, ...lakes].map(({ id }) => id)
     assert.equal(new Set(ids).size, ids.length)
     for (const id of ids) assert.match(id, /^[a-z0-9-]+$/)

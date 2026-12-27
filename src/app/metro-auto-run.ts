@@ -1,4 +1,4 @@
-import { AUTO_OFF, aimOf, autoAsk, stepAuto, switchOff, switchOn, type AutoAim, type AutoAsk, type AutoPlan, type AutoState } from '../core/metro-auto.ts'
+import { AUTO_OFF, aimOf, autoAsk, closeInS, stepAuto, switchOff, switchOn, type AutoAim, type AutoAsk, type AutoPlan, type AutoState } from '../core/metro-auto.ts'
 import type { MetroCommand, MetroSnapshot } from '../core/metro.ts'
 
 // 一趟车旁边坐着的自动司机：开着时替玩家出手柄、开关门，玩家一动手柄就让开。
@@ -22,6 +22,8 @@ export interface AutoPilot {
   readonly isOn: boolean
   /** 等玩家做什么 */
   ask(now: MetroSnapshot): AutoAsk | null
+  /** 停站还剩多少秒，见 metro-auto.ts */
+  closeInS(now: MetroSnapshot): number | null
   /** 屏幕上的目标速度和目标距离。手动开时也有 */
   aim(now: MetroSnapshot): AutoAim
   readonly isHeld: boolean
@@ -51,7 +53,8 @@ export function createAutoPilot(plan: AutoPlan): AutoPilot {
     get isOn() { return state.isOn },
     get isHeld() { return state.isHeld },
     ask: (now) => autoAsk(state, now, plan),
-    aim: (now) => aimOf(now, plan),
+    closeInS: (now) => (state.isOn ? closeInS(state, now, plan) : null),
+    aim: (now) => aimOf(now, plan, state.isOn),
     driven({ tick }) {
       const sumS = (isOn: boolean): number => turns.reduce((sum, own, i) => sum + (own.isOn === isOn ? (turns[i + 1]?.tick ?? tick) - own.tick : 0), 0) * STEP_S
       return { autoS: sumS(true), manualS: sumS(false) }
@@ -61,7 +64,9 @@ export function createAutoPilot(plan: AutoPlan): AutoPilot {
     step({ timeMs, command, wasHandle, now, drive }) {
       const due = queue.filter((item) => item.timeMs <= timeMs)
       queue = queue.filter((item) => item.timeMs > timeMs)
-      for (const { does } of due) if (does === 'toggle') state = state.isOn ? switchOff(state) : switchOn(state, now, command.handle)
+      // 等人对位时，按主键就是接手
+      const isAligning = autoAsk(state, now, plan) === 'align'
+      for (const { does } of due) if (does === 'toggle' || isAligning) state = state.isOn ? switchOff(state) : switchOn(state, now, command.handle)
       // 动了手柄或按了慢速对位，就是要自己开。紧急制动和开关门不算
       if (state.isOn && (command.handle !== wasHandle || command.creep)) state = switchOff(state)
       noteTurn(now.tick)

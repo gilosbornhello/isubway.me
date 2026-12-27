@@ -40,6 +40,8 @@ export interface Facts {
   readonly hills: readonly { readonly id: string; readonly name: string; readonly osm: string; readonly topM?: Fact }[]
   /** names：每一片海用里面的一个点认 */
   readonly sea?: { readonly names: readonly { readonly name: string; readonly lat: number; readonly lon: number }[]; readonly box: readonly [number, number, number, number]; readonly slimM: number; readonly islandM2: number
+    /** 提取包盖不到海边时，另取的海岸线，相对 OSM_CACHE */
+    readonly coast?: string
     /** 全城图边上的海：画到多远，偏多少、多小的岛不画。box 以内照旧画细 */
     readonly far?: { readonly box: readonly [number, number, number, number]; readonly slimM: number; readonly islandM2: number } }
   readonly waters: readonly { readonly id: string; readonly name: string; readonly kind: 'river' | 'reservoir' | 'lake'; readonly osm: string; readonly slimM?: number }[]

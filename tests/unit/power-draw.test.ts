@@ -90,8 +90,8 @@ test('19 条线、每个方向，地上地下都照资料画：线、弓、轨�
   assert.deepEqual([by('third-rail'), by('guide-rail'), by('catenary').length], [['16', '17'], ['pujiang'], 16])
 })
 
-test('18 号线说法不一，资料里仍是未知，画面沿用并列的第一条', () => {
-  assert.equal(powerOf('18')?.value, null)
+test('18 号线写接触网，画面也画接触网；没有的线不画', () => {
+  assert.equal(powerOf('18')?.value, 'catenary')
   assert.equal(supplyOf('18'), 'catenary')
   assert.equal(supplyOf('没有这条线'), null)
 })

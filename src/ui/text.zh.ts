@@ -1,10 +1,12 @@
-import { cityLines, cityLineWord, cityName, isShanghai, shortOf } from '../line/city-facts.ts'
+import { cityCount, cityLineWord, cityName, isShanghai, shortOf } from '../line/city-facts.ts'
 import type { AdviceCode, Medal, ScoreItem, SimOptions } from '../core/index.ts'
 import type { ReasonDetail } from '../core/score.ts'
 import type { Structure } from '../line/shanghai-schema.ts'
 
 // 界面上的全部中文。用普通短句，不夸大。
 
+/** 界面上写的线路高低。mouth：资料写地下，画面里头上还敞着 */
+export type ShownStructure = Structure | 'mouth' | 'exit'
 type Difficulty = SimOptions['difficulty']
 /** 与本机存储报告的问题同形 */
 export interface Problem { readonly area: 'settings' | 'runs' | 'best' | 'reports' | 'hints' | 'curves'; readonly reason: 'damaged' | 'full' | 'unavailable' }
@@ -91,7 +93,7 @@ function cabWith(keyOf: (action: DeskKey) => string | null) {
 }
 
 /** 上海有轻轨；北京连磁浮和有轨电车一起数 */
-const linesOf = (): string => `${cityLines()} 条${cityLineWord()}${isShanghai() ? '和轻轨' : ''}`
+const linesOf = (): string => `${cityCount(cityLineWord())}${isShanghai() ? '和轻轨' : ''}`
 
 export const text = {
   difficulty: {
@@ -134,13 +136,17 @@ export const text = {
   home: {
     get title() { return `${cityName()}轨道交通` },
     get lead() { return `${linesOf()}，坐进驾驶室自己开。` },
-    cities: { city: '城市 ', change: ' · 换城', label: (name: string) => `换城市，现在是${name}`, title: '选一座城', close: '关闭' }, cityMissing: '没有这座城市，先打开上海。',
+    cities: { city: '城市 ', change: ' · 换城', label: (name: string) => `换城市，现在是${name}`, stamped: (count: number, of: number) => ` ${count}/${of}`, stampedLabel: (count: number, of: number) => `，${of} 条线盖了 ${count} 个章`, title: '选一座城', close: '关闭', rule: '城名后面的数，是开满了几条线：一条线从头到尾每一段都开过，就算一条，手册里盖一个章。分几次开也行。' }, cityMissing: '没有这座城市，先打开上海。',
     rides: '选一条线，马上发车',
+    stamped: (count: number, of: number) => `右上角 ${count}/${of}：一条线每一段都开过才算一条，分几次开也行。`,
     hint: '每条线备了一小段，点一个就直接开。先指着看看从哪开到哪。',
     path: (stations: readonly string[]) => stations.join(' → '),
     km: (km: number) => `${km.toFixed(1)} km`,
-    toward: (station: string) => `到${/^[\w]/.test(station) ? ' ' : ''}${station}`,
+    toward: (station: string, minutes: number | null = null) => `到${/^[\w]/.test(station) ? ' ' : ''}${station}${minutes === null ? '' : ` ${minutes} 分`}`,
     rideLabel: (name: string, stations: readonly string[], title: string) => `${name}，${stations.join('到')}，${title}`,
+    /** 可选的一段，开得久 */
+    option: (line: string) => `${line} 过江段`,
+    minutes: (minutes: number) => `约 ${minutes} 分钟`,
     trial: '三站挑战 · 另有计分',
   },
   sources: {
@@ -218,6 +224,7 @@ export const text = {
     speed: (kmh: number) => `${kmh} km/h`,
     handle: (percent: string) => `手柄 ${percent}`,
     schematic: '沿途街景、埋深、桥墩、多数楼高和绿化为示意，地面是揭开给你看的。',
+    mouth: '顶上写“进洞口”“出洞口”的一截，资料写地下，画面里头上还敞着。洞口在哪里、有多深没有查到，是推定。',
     sources: '资料来源',
   },
 
@@ -230,7 +237,7 @@ export const text = {
     choose: '选线和站',
     /** 小屏上收起来的两块 */
     openLines: '选线', openMore: '更多',
-    get legend() { return isShanghai() ? '19 条线都能漫游，带黄点的有一段能自己开。虚线框的磁浮只看资料。' : `${cityLines()} 条线都能漫游。` },
+    get legend() { return isShanghai() ? '19 条线都能漫游，带黄点的有一段能自己开。虚线框的磁浮只看资料。' : `${cityCount()}都能漫游。` },
     separateLine: (name: string) => `${name}，单列，只看资料`,
     /** 全网图上的标注 */
     separateSpot: (name: string) => `${name} · 单列`,
@@ -266,16 +273,22 @@ export const text = {
     metres: (m: number) => `${m} m`,
     kilometres: (km: number) => `${km.toFixed(1)} km`,
     speed: (kmh: number) => `漫游车速 ${kmh} km/h`,
-    structure: { underground: '地下', elevated: '高架', surface: '地面', unknown: '高低不明' } satisfies Record<Structure, string>,
+    structure: { underground: '地下', elevated: '高架', surface: '地面', unknown: '高低不明', mouth: '进洞口', exit: '出洞口' } satisfies Record<ShownStructure, string>,
     transfer: '可换 ',
     transferTo: (name: string) => `换到${name}`,
+    /** 站名不同的换乘，把那边叫什么、要不要出站说清楚 */
+    transferVia: (name: string, station: string, isOutside: boolean) => `${name}（${isOutside ? '出站到' : ''}${station}）`,
     looks: { whole: '全网', area: '看街区', train: '回到车头', front: '车头前方' },
     alone: '只看这条线',
     train: '漫游列车',
     /** 三维画面里站台牌子上的字 */
     board: { toward: (station: string) => `往 ${station}`, loop: { inner: '内圈', outer: '外圈' }, last: '本方向终点', note: '示意站台', sideUnknown: '站台位置未知' },
     loading: (progress: number) => (progress > 0 ? `正在搭${cityName()} ${Math.round(progress * 100)}%` : '正在读全网资料'),
-    failed: '全网资料没有读到。',
+    fetching: (share: number) => (share >= 1 ? '下载好了，正在准备' : share > 0 ? `正在下载驾驶程序和城市资料 ${Math.floor(share * 100)}%` : '正在下载驾驶程序和城市资料'),
+    /** 等得久了、停住了。total 是一共约多少 KB，不知道是 0 */
+    slow: (share: number, total: number, isStuck: boolean) => `${isStuck ? '网络停住了，正在等它恢复' : '网络较慢，还在下载'} ${Math.floor(share * 100)}%${total > 0 ? `，约 ${Math.round(share * total)} / ${total} KB` : ''}`,
+    broken: '全网资料没有读到。网络断了，正在自动再试，也可以现在就再读一次。',
+    failed: '全网资料没有读到。试了几次都不行，请检查网络。下好的会留着，再读一次只补剩下的。',
     retry: '再读一次',
   },
 
@@ -307,6 +320,14 @@ export const text = {
       doubt: ({ papers, areAssessments, drawn }: { readonly papers: number; readonly areAssessments: boolean; readonly drawn: 'catenary' | 'third-rail' | 'guide-rail' }) => `供电方式未知：${['零', '一', '两', '三', '四', '五'][papers] ?? papers}份${areAssessments ? '环评' : '资料'}说法不一，画面按${{ catenary: '架空接触网', 'third-rail': '接触轨', 'guide-rail': '导向梁供电轨' }[drawn]}示意`,
       /** 画法里没有逐处资料的部分。导向轨没有这样的话 */
       parts: { catenary: { name: '接触网', says: '支柱间距和悬挂都是示意' }, 'third-rail': { name: '第三轨', says: '在哪一侧、在哪里断开都是示意' } },
+      /** 有供电轨，但不是走行轨旁边那一种 */
+      undrawn: { name: '供电轨', says: '在这条线上还没有画' },
+    },
+    /** 站台门，选线页上的一句 */
+    gates: {
+      name: '站台门', counts: { high: (n: number) => `${n} 站是高的`, half: (n: number) => `${n} 站是半高的`, none: (n: number) => `${n} 站没有装`, unknown: (n: number) => `${n} 站没有查到` },
+      basis: '公开，二手', drawn: '样子是示意，车停得够准才会开', absent: '还没有登记资料，没有画',
+      bare: '站台门：这一侧的门还没画', bareCount: (n: number) => `这一趟有 ${n} 站，这一侧的门还没画：站台在弯道上，照现在的样子摆会碰到车。这几站按没有站台门的规则开，哪几站见“开门依据”。`,
     },
     doors: {
       choose: '自己选开门侧', chooseNote: '左边按 Q，右边按 E。不选就一键开对',
@@ -363,7 +384,7 @@ export const text = {
     count: (done: number, all: number) => `第 ${done} / ${all} 站`,
     progress: '这一趟走了多少',
     /** 看得见街的地方写明街是示意 */
-    structure: { underground: '地下', elevated: '高架 · 沿途街景示意', surface: '地面 · 沿途街景示意', unknown: '高低不明' } satisfies Record<Structure, string>,
+    structure: { underground: '地下', elevated: '高架 · 沿途街景示意', surface: '地面 · 沿途街景示意', unknown: '高低不明', mouth: '进洞口', exit: '出洞口' } satisfies Record<ShownStructure, string>,
     speed: (kmh: number) => `${kmh} km/h`,
     handle: (percent: string) => `手柄 ${percent}`,
     keys: { openLeft: '开门', openRight: '开门', close: '关门', requestOverride: '辅助进站', creep: '慢速对位', releaseEmergency: '暂停', traction: '牵引', neutral: '惰行', brake: '制动', emergency: '紧急制动' },
@@ -380,6 +401,12 @@ export const text = {
       neutral: '先按 X 回零，再按住 W 起动。',
       boarding: (station: string, seconds: number) => `${station}到了，乘客上下车，还要 ${seconds} 秒。`,
       close: '按 R 关门。',
+      /** 按时刻表开，还没到点 */
+      wait: (seconds: number) => `上下客好了。还有 ${seconds} 秒发车，到时会提示关门。`,
+      early: (seconds: number) => `门关好了。还有 ${seconds} 秒发车，先等一等。`,
+      enough: '够快了。按 X 收回牵引，滑过去正好准点。',
+      slower: (kmh: number) => `早了一点。点几下 S，慢到 ${kmh} km/h 左右就准点。`,
+      pace: (kmh: number) => `开到 ${kmh} km/h 左右就准点。`,
       pushedOpen: '门没关好，车不会动。先按 X 回零，再按 R 关门。',
       opening: '正在开门。', closing: '正在关门，等「门关好」灯亮。',
       open: '停准了。按 Q 开门。',
@@ -390,6 +417,9 @@ export const text = {
       wrongSide: { left: '这边没有站台，门没开。站台在左边，按 Q 开左门。', right: '这边没有站台，门没开。站台在右边，按 E 开右门。', both: '两边都是站台，按 Q 或 E 都行。' },
       short: (m: number) => `离停车点还有 ${m.toFixed(1)} m。按住 F 慢速往前对位。`,
       over: (m: number) => `停过了 ${m.toFixed(1)} m。按住 F 慢慢退回来。`,
+      /** 车门能开，站台门对不上。按住 F 慢慢挪；不挪也能开关车门接着走 */
+      gateOff: (m: number) => `${m > 0 ? '离站台门还差' : '超过站台门'} ${Math.abs(m).toFixed(1)} m。按住 F 慢慢对准，再开门。`,
+      gateShut: '站台门没对准，没有打开，乘客上不来。按 R 关门就能开走。',
       creepNeutral: '先按 X 回零，再按住 F 对位。',
       creeping: '正在对位，到了会自己停。松开 F 也会停。',
       ready: '门关好了。按住 W 起动。',
@@ -533,6 +563,7 @@ export const text = {
   },
   status: {
     loading: '正在读取线路资料…',
+    slow: '正在读取线路资料…网络较慢，还在下载。',
     loadFailed: (file: string) => `没有读到 ${file}。`,
     retry: '重试',
     crashed: '出了点问题。',

@@ -25,6 +25,7 @@ export const TOKYO: CityEntry = {
     'metro-sound': new URL('../../../data/tokyo/metro-sound.json', import.meta.url).href,
     'metro-stations': new URL('../../../data/tokyo/metro-stations.json', import.meta.url).href,
     'metro-traffic': new URL('../../../data/tokyo/metro-traffic.json', import.meta.url).href,
+    'metro-transfers': new URL('../../../data/tokyo/metro-transfers.json', import.meta.url).href,
     'sight-shapes': new URL('../../../data/tokyo/sight-shapes.json', import.meta.url).href,
     'street-scenes': new URL('../../../data/tokyo/street-scenes.json', import.meta.url).href,
     'street-style': new URL('../../../data/tokyo/street-style.json', import.meta.url).href,

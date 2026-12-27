@@ -1,11 +1,11 @@
 // 一格街道的写法，和 src/line/street-tiles-codec.ts 的读法对应。坐标已经是全网的 0.25 m 整数。
 import { constants, deflateRawSync } from 'node:zlib'
-import { AREAS, CLASSES, END_NONE, END_POINT, END_TABLE, LAYER_ZERO, OWNERS, POWERS, RAIL_POINTS, ROLES, SPOTS, STEP_M, STEPS, TILE_FORMAT, TILE_FORMAT_RAIL, TURN_STEPS, USAGES, USES } from '../src/line/street-tiles-codec.ts'
+import { areaCode, CLASSES, COARSE, END_NONE, END_POINT, END_TABLE, LAYER_ZERO, OWNERS, POWERS, RAIL_POINTS, ROLES, SPOTS, STEP_M, STEPS, TILE_FORMAT, TILE_FORMAT_COARSE, TILE_FORMAT_COARSE_RAIL, TILE_FORMAT_RAIL, TURN_STEPS, USAGES, USES } from '../src/line/street-tiles-codec.ts'
 import type { AreaKind, BuildingUse, Level, RailPoint, RealTrack, RoadClass, SpotKind } from '../src/line/street-tiles.ts'
 
 /** 全网量化坐标：东、南，0.25 m 一步 */
 export type Step = readonly [x: number, z: number]
-export interface DraftBuilding { ring: Step[]; outlineLevel?: 'inferred' | undefined; heightM: number; heightLevel: Level; use: BuildingUse; useLevel: Level; name?: string | undefined }
+export interface DraftBuilding { ring: Step[]; /** 外框已经落在粗格子上，见 street-coarse.ts */ isCoarse?: true; /** 收粗以前的外框。归哪一格、排第几仍按它算 */ was?: Step[]; outlineLevel?: 'inferred' | undefined; heightM: number; heightLevel: Level; use: BuildingUse; useLevel: Level; name?: string | undefined }
 export interface DraftJunction { at: Step; signals: boolean; crossings: number }
 /** end：接到哪个路口、接在自己那一点上、断头 */
 export type DraftEnd = DraftJunction | 'point' | null
@@ -62,10 +62,24 @@ export function encodeTile({ i, j, buildings, roads, junctions, spots, areas, ra
   uint(names.length)
   for (const name of names) { const bytes = new TextEncoder().encode(name); uint(bytes.length); out.push(...bytes) }
 
-  uint(buildings.length)
-  for (const b of sorted(buildings, ({ ring }) => ring[0])) {
+  const hasCoarse = buildings.some(({ isCoarse }) => isCoarse)
+  const building = (b: DraftBuilding, ring: readonly Step[]): void => {
     uint(USES.indexOf(b.use) * 8 + (b.outlineLevel === 'inferred' ? 4 : 0) + (b.useLevel === 'public' ? 2 : 0) + (b.heightLevel === 'public' ? 1 : 0))
-    uint(Math.round(b.heightM / STEP_M)); named(b.name); path(b.ring, true)
+    uint(Math.round(b.heightM / STEP_M)); named(b.name); path(ring, true)
+  }
+  uint(buildings.length)
+  // 编号就是次序，楼的样子由编号定，所以粗细混着按原来的次序写：先写几栋细的，再写几栋粗的，轮着来。两种各接各的头一点
+  const inOrder = sorted(buildings, ({ ring, was }) => (was ?? ring)[0])
+  // STEPS 是双数，格子的西北角也落在粗格子上
+  let other: Step = [west / COARSE, north / COARSE]
+  for (let from = 0, isCoarse = false; from < inOrder.length; isCoarse = !isCoarse) {
+    let to = from
+    while (to < inOrder.length && (inOrder[to]?.isCoarse ?? false) === isCoarse) to++
+    if (hasCoarse) uint(to - from)
+    for (const b of inOrder.slice(from, to)) building(b, isCoarse ? b.ring.map(([toX, toZ]): Step => [toX / COARSE, toZ / COARSE]) : b.ring)
+    from = to
+    const own: Step = [x, z]
+    x = other[0]; z = other[1]; other = own
   }
   restart()
   const own = new Set(junctions), table = sorted([...new Set([...junctions, ...roads.flatMap(({ ends }) => ends.filter((end): end is DraftJunction => typeof end === 'object' && end !== null))])], ({ at }) => at)
@@ -89,7 +103,7 @@ export function encodeTile({ i, j, buildings, roads, junctions, spots, areas, ra
   restart()
   // 面有上下，保持给来的先后
   uint(areas.length)
-  for (const a of areas) { uint(AREAS.indexOf(a.kind) + (a.outlineLevel === 'inferred' ? AREAS.length : 0)); named(a.name); path(a.ring) }
+  for (const a of areas) { uint(areaCode(a.kind, a.outlineLevel === 'inferred')); named(a.name); path(a.ring) }
   if (rail) {
     restart()
     uint(rail.tracks.length)
@@ -106,6 +120,6 @@ export function encodeTile({ i, j, buildings, roads, junctions, spots, areas, ra
     for (const p of sorted(rail.platforms, ({ points }) => points[0])) { uint((p.isArea ? 1 : 0) + (p.layer + LAYER_ZERO) * 2); named(p.ref); path(p.points) }
   }
   const head: number[] = []
-  write(rail ? TILE_FORMAT_RAIL : TILE_FORMAT, head); write(out.length, head)
+  write(hasCoarse ? (rail ? TILE_FORMAT_COARSE_RAIL : TILE_FORMAT_COARSE) : rail ? TILE_FORMAT_RAIL : TILE_FORMAT, head); write(out.length, head)
   return deflateRawSync(Uint8Array.from(head.concat(out, places)), { level: 9, memLevel: 9, strategy: constants.Z_DEFAULT_STRATEGY })
 }

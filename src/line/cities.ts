@@ -5,7 +5,7 @@ export interface CityChoice {
   readonly name: string
   /** 选城时按它分组。组里照下面的次序 */
   readonly region: '中国' | '亚洲' | '欧洲' | '美洲'
-  /** 没开放的不出现，地址里写了也不认。和 data/<城市>/pack.json 的 status 一致 */
+  /** 没开放的不出现，地址里写了也不认。和 data/<城市>/pack.json 的 status 一致：open 开放，held 做完了先不开放，draft 没做完 */
   readonly isOpen: boolean
   /** 读齐这座城的资料。上海的本来就在，是 null */
   readonly open: (() => Promise<void>) | null
@@ -16,6 +16,7 @@ export const CITIES: readonly [CityChoice, ...CityChoice[]] = [
   { id: 'guangzhou', name: '广州', region: '中国', isOpen: true, open: async () => { await (await import('./cities/guangzhou.ts')).open() } },
   { id: 'beijing', name: '北京', region: '中国', isOpen: true, open: async () => { await (await import('./cities/beijing.ts')).open() } },
   { id: 'tokyo', name: '东京', region: '亚洲', isOpen: true, open: async () => { await (await import('./cities/tokyo.ts')).open() } },
+  { id: 'moscow', name: '莫斯科', region: '欧洲', isOpen: false, open: async () => { await (await import('./cities/moscow.ts')).open() } },
   { id: 'newyork', name: '纽约', region: '美洲', isOpen: true, open: async () => { await (await import('./cities/newyork.ts')).open() } },
 ]
 

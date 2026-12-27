@@ -1,0 +1,399 @@
+{
+ "schema": "itrain.city-rides/1",
+ "version": "0.2.0",
+ "note": "首页上每条线一趟的示范短程，和练习用的几条线。选哪一段、标题怎么写是本项目定的，不是运营交路，也不是官方推荐。站名、方向、停站和里程取自 network.json，sights 由用例从资料核对。",
+ "sources": {
+  "network": {
+   "title": "本项目线网包：站序、方向、轨道、分层、换线点",
+   "publisher": "isubway.me",
+   "url": "data/moscow/network.json",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "由地图数据改编，见 network.json 的来源",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors",
+   "level": "public",
+   "reuse": "open"
+  }
+ },
+ "drills": [
+  "1",
+  "4",
+  "5",
+  "12",
+  "mcc"
+ ],
+ "rides": [
+  {
+   "id": "1",
+   "name": "1 号线（索科利尼基线）",
+   "colour": "#1f8f7d",
+   "route": "1-bulvar-rokossovskogo-to-potapovo",
+   "from": "1/sportivnaya",
+   "to": "1/vorobyovy-gory",
+   "stations": [
+    "运动",
+    "麻雀山"
+   ],
+   "passes": [],
+   "km": 1.9,
+   "title": "钻出地面，停在高架上的麻雀山",
+   "sights": [
+    "climb"
+   ],
+   "source": "network",
+   "basis": "运动在地下，麻雀山在高架，中间出洞"
+  },
+  {
+   "id": "2",
+   "name": "2 号线（莫斯科河畔线）",
+   "colour": "#c4553b",
+   "route": "2-khovrino-to-alma-atinskaya",
+   "from": "2/teatralnaya",
+   "to": "2/novokuznetskaya",
+   "stations": [
+    "剧院",
+    "新库兹涅茨克"
+   ],
+   "passes": [],
+   "km": 1.9,
+   "title": "从市中心往南开一站",
+   "sights": [
+    "underground"
+   ],
+   "source": "network",
+   "basis": "这一段全在地下"
+  },
+  {
+   "id": "3",
+   "name": "3 号线（阿尔巴特-波克罗夫卡线）",
+   "colour": "#3c6fb4",
+   "route": "3-pyatnitskoye-shosse-to-shchyolkovskaya",
+   "from": "3/arbatskaya",
+   "to": "3/ploshchad-revolyutsii",
+   "stations": [
+    "阿尔巴特",
+    "革命广场"
+   ],
+   "passes": [],
+   "km": 1.1,
+   "title": "五节铰接车，从阿尔巴特开出",
+   "sights": [
+    "hub",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "代表列车 5 节，一节分两段；阿尔巴特能换好几条线"
+  },
+  {
+   "id": "4",
+   "name": "4 号线（菲利线）",
+   "colour": "#d08a1f",
+   "route": "4-kuntsevskaya-to-aleksandrovsky-sad",
+   "from": "4/kiyevskaya",
+   "to": "4/smolenskaya",
+   "stations": [
+    "基辅",
+    "斯摩棱斯克"
+   ],
+   "passes": [],
+   "km": 1.3,
+   "title": "钻出来开一小段高架，再钻回地下",
+   "sights": [
+    "hub"
+   ],
+   "source": "network",
+   "basis": "两头在地下，中间一小段是高架；基辅能换好几条线"
+  },
+  {
+   "id": "4a",
+   "name": "4А 线（菲利线支线）",
+   "colour": "#6fa8c9",
+   "route": "4a-aleksandrovsky-sad-to-moskva-city",
+   "from": "4a/delovoy-tsentr",
+   "to": "4a/moskva-city",
+   "stations": [
+    "商业中心",
+    "莫斯科城"
+   ],
+   "passes": [],
+   "km": 0.5,
+   "title": "开到支线的终点莫斯科城",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "莫斯科城是这个方向的终点"
+  },
+  {
+   "id": "5",
+   "name": "5 号线（环线）",
+   "colour": "#7a9a35",
+   "route": "5-outer",
+   "from": "5/park-kultury",
+   "to": "5/oktyabrskaya",
+   "stations": [
+    "文化公园",
+    "十月"
+   ],
+   "passes": [],
+   "km": 1.3,
+   "title": "在环线上开一站",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "这条交路从文化公园起，绕一圈"
+  },
+  {
+   "id": "6",
+   "name": "6 号线（卡卢加-里加线）",
+   "colour": "#9b4f86",
+   "route": "6-medvedkovo-to-novoyasenevskaya",
+   "from": "6/medvedkovo",
+   "to": "6/babushkinskaya",
+   "stations": [
+    "梅德韦德科沃",
+    "巴布什金"
+   ],
+   "passes": [],
+   "km": 2.1,
+   "title": "从北边的起点开出",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "梅德韦德科沃是起点"
+  },
+  {
+   "id": "7",
+   "name": "7 号线（塔甘卡-红普列斯尼亚线）",
+   "colour": "#2f7fa3",
+   "route": "7-planernaya-to-kotelniki",
+   "from": "7/planernaya",
+   "to": "7/skhodnenskaya",
+   "stations": [
+    "滑翔机",
+    "斯霍德尼亚"
+   ],
+   "passes": [],
+   "km": 1.2,
+   "title": "从起点滑翔机开出",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "滑翔机是起点"
+  },
+  {
+   "id": "8",
+   "name": "8 号线（加里宁线）",
+   "colour": "#a8433f",
+   "route": "8-tretyakovskaya-to-novokosino",
+   "from": "8/tretyakovskaya",
+   "to": "8/marksistskaya",
+   "stations": [
+    "特列季亚科夫",
+    "马克思主义者"
+   ],
+   "passes": [],
+   "km": 1.6,
+   "title": "从起点特列季亚科夫开出",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "特列季亚科夫是起点"
+  },
+  {
+   "id": "8a",
+   "name": "8А 线（松采沃线）",
+   "colour": "#c7a348",
+   "route": "8a-delovoy-tsentr-to-aeroport-vnukovo",
+   "from": "8a/pykhtino",
+   "to": "8a/aeroport-vnukovo",
+   "stations": [
+    "佩赫季诺",
+    "伏努科沃机场"
+   ],
+   "passes": [],
+   "km": 2.3,
+   "title": "开到机场底下的终点",
+   "sights": [
+    "terminus"
+   ],
+   "source": "network",
+   "basis": "伏努科沃机场是这个方向的终点，站在地下，路上有一段高架"
+  },
+  {
+   "id": "9",
+   "name": "9 号线（谢尔普霍夫-季米里亚泽夫线）",
+   "colour": "#5f62b8",
+   "route": "9-altufyevo-to-bulvar-dmitriya-donskogo",
+   "from": "9/annino",
+   "to": "9/bulvar-dmitriya-donskogo",
+   "stations": [
+    "安尼诺",
+    "德米特里·顿斯科伊林荫路"
+   ],
+   "passes": [],
+   "km": 2.1,
+   "title": "开到南边的终点",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "德米特里·顿斯科伊林荫路是这个方向的终点"
+  },
+  {
+   "id": "10",
+   "name": "10 号线（柳布林诺-德米特罗夫线）",
+   "colour": "#4f9a52",
+   "route": "10-fiztekh-to-zyablikovo",
+   "from": "10/shipilovskaya",
+   "to": "10/zyablikovo",
+   "stations": [
+    "希皮洛夫",
+    "贾布利科沃"
+   ],
+   "passes": [],
+   "km": 1,
+   "title": "开到终点贾布利科沃",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "贾布利科沃是这个方向的终点"
+  },
+  {
+   "id": "11",
+   "name": "11 号线（大环线）",
+   "colour": "#b8622a",
+   "route": "11-outer",
+   "from": "11/savyolovskaya",
+   "to": "11/petrovsky-park",
+   "stations": [
+    "萨维奥洛沃",
+    "彼得罗夫斯基公园"
+   ],
+   "passes": [],
+   "km": 2,
+   "title": "在大环线上开一站",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "这条交路从萨维奥洛沃起，绕一圈"
+  },
+  {
+   "id": "12",
+   "name": "12 号线（布托沃线）",
+   "colour": "#3a5f78",
+   "route": "12-bittsevsky-park-to-buninskaya-alleya",
+   "from": "12/ulitsa-starokachalovskaya",
+   "to": "12/ulitsa-skobelevskaya",
+   "stations": [
+    "旧卡恰洛沃街",
+    "斯科别列夫街"
+   ],
+   "passes": [],
+   "km": 2.8,
+   "title": "三节短车，从地下开上高架",
+   "sights": [
+    "climb"
+   ],
+   "source": "network",
+   "basis": "代表列车 3 节；旧卡恰洛沃街在地下，斯科别列夫街在高架，中间出洞"
+  },
+  {
+   "id": "15",
+   "name": "15 号线（涅克拉索夫卡线）",
+   "colour": "#7b55a8",
+   "route": "15-nizhegorodskaya-to-nekrasovka",
+   "from": "15/lukhmanovskaya",
+   "to": "15/nekrasovka",
+   "stations": [
+    "卢哈曼诺夫",
+    "涅克拉索夫卡"
+   ],
+   "passes": [],
+   "km": 1.9,
+   "title": "开到终点涅克拉索夫卡",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "涅克拉索夫卡是这个方向的终点"
+  },
+  {
+   "id": "16",
+   "name": "16 号线（特罗伊茨克线）",
+   "colour": "#2a9a9c",
+   "route": "16-zil-to-novomoskovskaya",
+   "from": "16/zil",
+   "to": "16/krymskaya",
+   "stations": [
+    "利哈乔夫工厂",
+    "克里米亚"
+   ],
+   "passes": [],
+   "km": 2.5,
+   "title": "从起点利哈乔夫工厂开出",
+   "sights": [
+    "origin",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "利哈乔夫工厂是起点"
+  },
+  {
+   "id": "17",
+   "name": "17 号线（鲁布廖沃-阿尔汉格尔斯科耶线）",
+   "colour": "#9a6b3f",
+   "route": "17-delovoy-tsentr-to-bulvar-generala-karbysheva",
+   "from": "17/narodnoye-opolcheniye",
+   "to": "17/bulvar-generala-karbysheva",
+   "stations": [
+    "民兵",
+    "卡尔贝舍夫将军林荫路"
+   ],
+   "passes": [],
+   "km": 1.4,
+   "title": "五站的短线，开到终点",
+   "sights": [
+    "terminus",
+    "underground"
+   ],
+   "source": "network",
+   "basis": "这条线现在 5 座站；卡尔贝舍夫将军林荫路是这个方向的终点"
+  },
+  {
+   "id": "mcc",
+   "name": "中央环线（MCC）",
+   "colour": "#b5533c",
+   "route": "mcc-inner",
+   "from": "mcc/nizhegorodskaya",
+   "to": "mcc/novokhokhlovskaya",
+   "stations": [
+    "下诺夫哥罗德",
+    "新霍赫罗夫卡"
+   ],
+   "passes": [],
+   "km": 1.1,
+   "title": "地面上的环线铁路，头顶有接触网",
+   "sights": [
+    "hub"
+   ],
+   "source": "network",
+   "basis": "下诺夫哥罗德能换 11、15 号线；中央环线用接触网供电"
+  }
+ ]
+}

@@ -1,3 +1,4 @@
+import { receiveTwice } from './again.ts'
 import { cityRaw, isFormat, isShanghai } from './city-facts.ts'
 import type { ReadJson } from './shanghai-load.ts'
 
@@ -79,9 +80,7 @@ export function createStationStyles(raw: unknown): StationStyles {
 // 地址要写成字面量，Vite 才会把它当独立文件输出
 const URL_OF_PACK = new URL('../../data/shanghai/metro-stations.json', import.meta.url).href
 async function readPack(url: string): Promise<unknown> {
-  const response = await fetch(url)
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
-  return response.json()
+  return (await receiveTwice(url)).json()
 }
 export async function loadStationStyles(read: ReadJson = readPack): Promise<StationStyles> {
   // 站号里没有城市，上海登记的造型不能用到别的城

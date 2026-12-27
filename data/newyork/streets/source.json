@@ -5,6 +5,14 @@
   "network": "../network.json",
   "names": "local",
   "unknownTracks": "map",
+  "coarse": {
+    "note": "推定。整座城放不下：离露天轨道 100 米以外的楼，外框收到 0.5 m 一格；近处的、和近处连成一片的仍是 0.25 m，免得近看墙角不齐、接缝露缝",
+    "keepM": 100
+  },
+  "cutClear": {
+    "note": "推定。路堑边上的连排房子裁到离轨道中线 6.5 m：画面里碰到挡墙的整栋不画，站台段的挡墙外沿离中线 6.1 m，裁到 4.5 m 的话整排都没了",
+    "clearM": 6.5
+  },
   "homes": {
     "note": "推定。纽约没有里弄，小楼当独栋；45 m² 以下当车库和棚子，和写明是车库的大小相符",
     "dense": "house",
@@ -63,6 +71,51 @@
     "underground": 0,
     "station": 300,
     "undergroundStation": 275
+  },
+  "around": {
+    "basis": "这几处照线路和车站的远近取不全，旁边会立起 40 m 以上的示意楼。用 tools/street-sketch.ts --around 查出来的；宽水道两处是海湾里的村子，沿线 300 米只收到一半",
+    "places": [
+      {
+        "name": "跳伞塔",
+        "at": [
+          40.57298,
+          -73.9844
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "法拉盛棒球场",
+        "at": [
+          40.75704,
+          -73.84578
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "康尼岛木架过山车",
+        "at": [
+          40.57449,
+          -73.97771
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "宽水道",
+        "at": [
+          40.60837,
+          -73.81713
+        ],
+        "reachM": 900
+      },
+      {
+        "name": "宽水道村北段",
+        "at": [
+          40.61963,
+          -73.82565
+        ],
+        "reachM": 500
+      }
+    ]
   },
   "open": {
     "note": "游戏在离目标 1400 m 以内读真实街道，再远的读不到。这么近的大片水面、公园、花园和广场都画，和水中的岛一起算作画全，不放示意楼",
@@ -251,7 +304,38 @@
     }
   },
   "footprints": [],
-  "landCover": [],
+  "noFarms": {
+    "note": "推定。影像把海湾边的草滩和球场分成了农田，沿线没有成片的农田"
+  },
+  "landCover": [
+    {
+      "title": "ESA WorldCover 2020 地表分类",
+      "publisher": "ESA WorldCover consortium；经 Overture Maps Foundation 2026-12-16.0 版取得",
+      "url": "https://esa-worldcover.org/",
+      "file": "overture-2026-12-16.0-newyork/land-cover.jsonl",
+      "date": "2020-12-31",
+      "accessed": "2026-12-25",
+      "dataUntil": "2020-12-31",
+      "scope": "只补没人画用地的地方的农田、树林、草地和湿地",
+      "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "licence": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
+      "level": "inferred",
+      "note": "卫星影像自动分类，10 m 分辨率，2020 年",
+      "reuse": "open",
+      "caveat": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林、草地和湿地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。另用来判断哪里是水、湿地和树林，那里不放示意楼。是 2020 年的样子",
+      "query": "python -I tools/street-overture.py 2026-12-16.0 -74.07 40.54 -73.73 40.93 land-cover.jsonl land_cover",
+      "bytes": 2459898,
+      "sha256": "ecbd7743da55d8807dfb1a6b3875c88ad25b12aeae6ed88d60f8001f8806a6fe",
+      "credit": {
+        "what": "部分农田、树林、草地和湿地",
+        "author": "© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
+        "via": "Overture Maps Foundation",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "只取没人画用地的地方，化简过，去掉了碎块"
+      }
+    }
+  ],
   "later": [
     "市政府公开的楼房外框和高度（NYC Open Data，数据集 5zhs-2jue）：地图里沿线的楼 98% 以上已经写了高度，用不着；它的页面没有写许可，要用得先问清楚"
   ]

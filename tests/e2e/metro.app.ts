@@ -61,11 +61,12 @@ async function setHandle(page: Page, from: number, percent: number): Promise<voi
 }
 
 /** 看读数开车：推、收、拉、对位、开关门，全用键盘。停在 done 成立或弹出对话框时 */
-export async function pilot(page: Page, done: (seen: MetroSeen) => boolean, { cruiseKmh = 76 } = {}): Promise<MetroSeen> {
-  let isBraking = false
+export async function pilot(page: Page, done: (seen: MetroSeen) => boolean, { cruiseKmh = 76, heeds = false }: { readonly cruiseKmh?: number; /** 照提示说的开到多快就收 */ readonly heeds?: boolean } = {}): Promise<MetroSeen> {
+  let isBraking = false, askedKmh = Infinity
   for (let i = 0; i < 9000; i++) {
     const seen = await look(page), { message, distanceM, kmh, handle, canClose } = seen
     if (seen.dialog !== null || done(seen)) return seen
+    if (heeds) askedKmh = Number(/[开慢]到 (\d+) km/.exec(message)?.[1] ?? (kmh === 0 ? Infinity : askedKmh))
     let stepMs = 100
     if (message.startsWith('停准了')) { isBraking = false; await setHandle(page, handle, 0); await page.keyboard.press('KeyQ') } else if (canClose) { await page.keyboard.press('KeyR') } else if (/开门|关门|上下车/.test(message)) stepMs = 240
     else if (/停车点还有|停过了/.test(message)) {
@@ -77,7 +78,7 @@ export async function pilot(page: Page, done: (seen: MetroSeen) => boolean, { cr
       const v = kmh / 3.6, needMs2 = v * v / 2 / Math.max(0.1, distanceM)
       if (kmh === 0 && distanceM > 60) isBraking = false
       isBraking ||= v > 0 && distanceM > 0 && needMs2 >= 0.6
-      await setHandle(page, handle, isBraking ? -Math.max(5, Math.min(100, needMs2 * 100)) : Math.max(0, Math.min(100, (cruiseKmh - kmh) * 10)))
+      await setHandle(page, handle, isBraking ? -Math.max(5, Math.min(100, needMs2 * 100)) : Math.max(0, Math.min(100, (Math.min(cruiseKmh, askedKmh) - kmh) * 10)))
       if (distanceM > 500) stepMs = 240
     }
     await page.clock.fastForward(stepMs)

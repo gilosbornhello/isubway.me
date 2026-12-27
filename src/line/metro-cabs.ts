@@ -1,7 +1,8 @@
 import config from '../../data/shanghai/metro-cabs.json'
 import type { AutoLevel } from '../core/metro-auto.ts'
-import { perCity } from './city-facts.ts'
-import { fleetOf, shapeOf, type Fleet, type TrainShape } from './metro-fleet.ts'
+import { cityHas, perCity } from './city-facts.ts'
+import { isFormer } from './former-rules.ts'
+import { fleetOf, shapeOf, type Fact, type Fleet, type TrainShape } from './metro-fleet.ts'
 
 // 各线平时怎么开、驾驶室和车头是哪一类、还能换哪列车。资料在 metro-cabs.json，核对在 metro-cabs-check.ts。
 
@@ -28,8 +29,13 @@ export interface LineCab {
   readonly way: CabFact<WayId>
   /** 正在试用或打算换的等级 */
   readonly later?: CabFact<string>
+  /** 平时系统开的线，查得到的，真线路上什么时候由人手动开 */
+  readonly byHand?: CabFact<string>
   readonly signal: CabFact<string>
-  readonly topKmh: CabFact<number>
+  /** 换信号以前的，只给那时的录像用 */
+  readonly formerSignal?: CabFact<string>
+  /** claims 是几份资料的不同说法，资料条里并列写出来 */
+  readonly topKmh: CabFact<number> & { readonly claims?: readonly number[] }
   readonly cab: CabFact<CabKind>
   readonly front: CabFact<FrontKind>
 }
@@ -39,6 +45,8 @@ interface RawConfig {
   readonly levels: Readonly<Record<CabLevel, string>>
   readonly sources: Readonly<Record<string, CabSource>>
   readonly ways: Readonly<Record<WayId, Way>>
+  /** 平时系统开的线换人开时说什么。没有写的城，照 ways 里的 */
+  readonly practice?: CabFact<string>
   readonly cabs: Readonly<Record<CabKind, Look>>
   readonly fronts: Readonly<Record<FrontKind, Look>>
   readonly lines: Readonly<Record<string, LineCab>>
@@ -52,14 +60,19 @@ const cabs = perCity('metro-cabs', config, (raw) => raw as RawConfig)
 export function lineCabOf(line: string): LineCab {
   const own = cabs().lines[line]
   if (!own) throw new Error(`${line} 没有驾驶方式`)
-  return own
+  return isFormer() && own.formerSignal ? { ...own, signal: own.formerSignal } : own
 }
+/** 这条交路的线换过信号没有。还没开放的城可能没有这份资料 */
+export const hasNewSignal = (route: string): boolean => cityHas('metro-cabs') && cabs().lines[route.split('-')[0] ?? '']?.formerSignal !== undefined
 /** 系统开车时照哪一档。司机自己开的线请系统代开时，和没有查到等级的线，都和有司机值守的一样按键 */
 export function autoLevelOf(line: string): AutoLevel {
   const { value } = lineCabOf(line).way
   return value === 'GoA1' || value === 'unknown' ? 'GoA2' : value
 }
-export const wayOf = (id: WayId): Way => cabs().ways[id]
+export function wayOf(id: WayId): Way {
+  const { ways, practice } = cabs(), way = ways[id]
+  return practice && (id === 'GoA3' || id === 'GoA4') ? { ...way, manual: practice } : way
+}
 /** 叫法后面跟等级。没有查到等级的，叫法里已经说明白了 */
 export const wayTitle = (id: WayId): string => (id === 'unknown' ? wayOf(id).name : `${wayOf(id).name} ${id}`)
 export const routeNoteOf = (route: string): CabFact<string> | undefined => cabs().routes?.[route]
@@ -84,13 +97,17 @@ export const AUTO_PLAY = {
 
 export interface Train { readonly fleet: Fleet; /** 几列连着开。连着开的中间还有两个车头 */ readonly units: number; /** 不是代表列车时，它自己的资料 */ readonly facts: Pick<RawTrain, 'model' | 'cars' | 'lengthM' | 'doorsPerCar'> | null }
 
+/** 列车资料只分公开和推定，公开的一手二手都算公开 */
+const fleetFact = <T>({ value, level, sources, note }: CabFact<T>): Fact<T> => ({ value, level: level === 'official' || level === 'secondary' ? 'public' : 'inferred', source: sources[0] ?? '', ...(note === undefined ? {} : { note }) })
 /** 这条交路能开的车，第一个是代表列车。多数线只有一种 */
 export function trainsOf(route: string): Train[] {
   const own = fleetOf(route)
   const others = Object.entries(cabs().trains).filter(([, { of }]) => of === own.id).map(([id, { name, units, model, cars, lengthM, doorsPerCar }]): Train => ({
     units, facts: { model, cars, ...(lengthM ? { lengthM } : {}), ...(doorsPerCar ? { doorsPerCar } : {}) },
     // 没有写的尺寸和动力照同一条线的代表列车
-    fleet: { ...own, id, name, cars: cars.value, lengthM: lengthM?.value ?? own.lengthM, doorsPerCar: doorsPerCar?.value ?? own.doorsPerCar, remark: model.note ?? null },
+    fleet: { ...own, id, name, cars: cars.value, lengthM: lengthM?.value ?? own.lengthM, doorsPerCar: doorsPerCar?.value ?? own.doorsPerCar, remark: model.note ?? null,
+      // 数字换了，等级和来源也要跟着换，不然公开的节数会照代表列车写成推定
+      facts: { ...own.facts, cars: fleetFact(cars), ...(lengthM ? { lengthM: fleetFact(lengthM) } : {}), ...(doorsPerCar ? { doorsPerCar: fleetFact(doorsPerCar) } : {}) } },
   }))
   return [{ fleet: own, units: 1, facts: null }, ...others]
 }

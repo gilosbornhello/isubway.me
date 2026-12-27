@@ -1,5 +1,5 @@
 import type { MetroAtcState } from '../core/metro-atc.ts'
-import { cityLines } from '../line/city-facts.ts'
+import { cityCount } from '../line/city-facts.ts'
 
 // 全网限速的文字，写法见 text.zh.ts。
 
@@ -15,12 +15,14 @@ export const limitText = {
     easy: { name: '轻松开', note: '只显示限速，超了也不管，不评分。' },
     limits: { name: '按限速开', note: '超速会自动制动，到终点有成绩。' },
   },
-  get source() { return `限速按弯道推定，不是各线真实限速。超速防护 ${cityLines()} 条线用同一套游戏规则，不代表各线真实的信号制式。` },
-  label: '限速', inferred: '推定', cited: '公开资料', unknown: '未知',
+  get source() { return `限速按弯道推定，不是各线真实限速。超速防护 ${cityCount()}用同一套游戏规则，不代表各线真实的信号制式。` },
+  label: '限速', inferred: '推定', cited: '公开资料', secondary: '二手资料', unknown: '未知',
   sign: (kmh: string, level: string) => `当前限速 ${kmh}，${level}`,
   drop: (m: number, kmh: number) => `前方 ${metres(m)} 降到 ${kmh}`,
   rise: (m: number, kmh: number) => `再走 ${metres(m)} 升到 ${kmh}`,
   steady: '前方 2 km 内不变', stopHere: '前面还不能走',
+  /** 开进一段比别处慢的路，说明为什么 */
+  why: (kmh: number, reason: string, isSecondary: boolean) => `这一段限速 ${kmh}：${reason}。${isSecondary ? '速度是二手资料，两头位置是推定。' : ''}`,
   say: {
     service: (kmh: number) => `超过 ${kmh} km/h，正在自动制动。按 X 回零。`,
     emergency: '速度没降下来，紧急制动，等车停稳。',
@@ -31,5 +33,5 @@ export const limitText = {
     near: (kmh: number) => `快到限速 ${kmh} 了。按 X 收回牵引。`,
   } satisfies Record<Exclude<MetroAtcState['intervention'], 'none'> | 'neutral' | 'brake' | 'ahead' | 'hold' | 'near', unknown>,
   /** 暂停页和到站页最下面那一行。轻松开仍说不计成绩 */
-  scoredNote: '「按限速开」有成绩，但不保存，也不动三站任务的记录。准点按理想驾驶推算的参考时分算，是推定，不是时刻表。',
+  scoredNote: '「按限速开」的成绩只留最好的一遍，和自己比用，不动三站任务的记录。准点按理想驾驶推算的参考时分算，是推定，不是时刻表。',
 } as const

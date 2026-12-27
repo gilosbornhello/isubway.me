@@ -1,3 +1,4 @@
+import { again, heardSoFar, hurry } from '../line/again.ts'
 import { routesFor } from '../line/joined-lines.ts'
 import type { VehicleData } from '../line/load.ts'
 import { trainOf } from '../line/metro-fleet.ts'
@@ -52,14 +53,16 @@ export interface AtlasOptions {
 
 export function openAtlasPage(root: HTMLElement, { vehicle, quality, onExit, onDrive, onMetro, onError, openSources }: AtlasOptions): () => void {
   let city: { readonly module: CityModule; readonly data: CityData } | null = null, scene: AtlasScene | null = null
-  let tour: { step(nowMs: number): void; close(): void } | null = null, isClosed = false, frameId = 0
-  const wait = openAtlasWait(root, { onExit, onRetry: () => { wait.say(0); load() } })
+  let tour: { step(nowMs: number): void; close(): void } | null = null, isClosed = false, isTrying = false, frameId = 0
+  const wait = openAtlasWait(root, { onExit, onRetry: () => { wait.say(0); if (isTrying) hurry(); else load() } })
 
   function load(): void {
-    import('./city-load.ts').then(async (module) => {
-      const data = await module.loadCityData()
+    isTrying = true
+    again(async () => {
+      if (isClosed) return
+      const module = await import('./city-load.ts'), data = await module.loadCityData()
       if (!isClosed) city = { module, data }
-    }).catch(() => { if (!isClosed) { wait.fail(); void offerUpdate() } })
+    }, heardSoFar, { onRest: () => { if (!isClosed) wait.break() } }).catch(() => { if (!isClosed) { wait.fail(); void offerUpdate() } }).finally(() => { isTrying = false })
   }
 
   function step(nowMs: number): void {
@@ -219,7 +222,7 @@ function openTour(root: HTMLElement, { module, data: { network }, scene, onExit,
     const { route, at, next, m } = ride, station = at?.station ?? next?.station
     const others = station ? roaming.transfersAt(routes, station).filter(({ line }) => line !== route.info.line) : []
     view.update({
-      route: route.info, at: at?.station ?? null, isSideKnown: !at || roamLooks(route.info).lookOf(at.station).side !== null, next, progress: ride.progress, speedKmh: ride.speedMs * 3.6, structure: route.poseAt(m).structure,
+      route: route.info, at: at?.station ?? null, isSideKnown: !at || roamLooks(route.info).lookOf(at.station).side !== null, next, progress: ride.progress, speedKmh: ride.speedMs * 3.6, structure: scene.shownAt(m),
       isPlaying: ride.isPlaying, rate: ride.rate, zoom: rig.value, isAlone, isFlat: rig.isFlat,
       transfers: others.filter(({ line }, i) => others.findIndex((other) => other.line === line) === i),
     })

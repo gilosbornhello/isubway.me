@@ -22,12 +22,12 @@ export function limitsIn(marks: readonly LimitMark[], { fromM, toM }: Range, lap
 }
 
 /** 朝来车的一块牌子。洞里挂在右边管壁上，露天立在右边；挨着右侧站台的不立，免得挡住人 */
-export function drawLimitSigns(pen: Pen, path: ExteriorPath, part: Range, { view, isSunk, lidM, side, isByPlatform }: { readonly view: RailView | undefined; readonly isSunk: boolean; readonly lidM: number; readonly side: -1 | 1; isByPlatform(m: number): boolean }): void {
+export function drawLimitSigns(pen: Pen, path: ExteriorPath, part: Range, { view, isSunk, lidM, side, wallM, isByPlatform }: { readonly view: RailView | undefined; readonly isSunk: boolean; readonly lidM: number; readonly side: -1 | 1; /** 挂在离中线这么远的直墙上。不给就照管壁 */ readonly wallM?: number; isByPlatform(m: number): boolean }): void {
   if (!path.limits || (isSunk && lidM < SIGN.tunnelLowM + SIGN.highM)) return
   const range = view ? { fromM: Math.max(part.fromM, view.atM - SEEN.behindM), toM: Math.min(part.toM, view.atM + SEEN.aheadM) } : part, { frame } = path
   for (const { m, kmh } of limitsIn(path.limits, range, path.lapM)) {
     if (m + 0.1 > part.toM || isByPlatform(m)) continue
-    const centre = side * (isSunk ? SIGN.tunnelOutM : SIGN.outM), lowM = isSunk ? SIGN.tunnelLowM : SIGN.lowM, { halfWideM: half, highM } = SIGN
+    const centre = side * (isSunk ? (wallM === undefined ? SIGN.tunnelOutM : wallM - SIGN.halfWideM) : SIGN.outM), lowM = isSunk ? SIGN.tunnelLowM : SIGN.lowM, { halfWideM: half, highM } = SIGN
     brick(pen, frame, { fromM: m, toM: m + 0.03 }, [centre - half, centre + half], [lowM, lowM + highM], EDGE, false)
     drawCap(pen, frame, m - 0.004, [[centre - half + 0.03, lowM + 0.03], [centre + half - 0.03, lowM + 0.03]], [[centre - half + 0.03, lowM + highM - 0.03], [centre + half - 0.03, lowM + highM - 0.03]], PLATE)
     drawDigits(pen, path, m - 0.01, String(kmh), centre, lowM + (highM - SIGN.digitM) / 2, SIGN.digitM * (kmh > 99 ? 0.8 : 1))

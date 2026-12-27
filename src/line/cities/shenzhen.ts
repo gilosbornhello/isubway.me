@@ -25,6 +25,7 @@ export const SHENZHEN: CityEntry = {
     'metro-sound': new URL('../../../data/shenzhen/metro-sound.json', import.meta.url).href,
     'metro-stations': new URL('../../../data/shenzhen/metro-stations.json', import.meta.url).href,
     'metro-traffic': new URL('../../../data/shenzhen/metro-traffic.json', import.meta.url).href,
+    'metro-transfers': new URL('../../../data/shenzhen/metro-transfers.json', import.meta.url).href,
     'sight-shapes': new URL('../../../data/shenzhen/sight-shapes.json', import.meta.url).href,
     'street-scenes': new URL('../../../data/shenzhen/street-scenes.json', import.meta.url).href,
     'street-style': new URL('../../../data/shenzhen/street-style.json', import.meta.url).href,

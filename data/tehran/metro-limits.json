@@ -1,0 +1,68 @@
+{
+  "schema": "itrain.city-limits/1",
+  "version": "0.1.0",
+  "note": "分段限速，由 tools/city-build.ts 从 network.json 的轨道走向按弯道半径推出，全部是推定，不是这条线的真实限速。算法和上海同一套，见 data/shanghai/metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，null 是没有弯道限制，取代表列车的车速上限。没有查到这条线的设计最小半径，所以没有兜底，地图折线粗的地方可能偏低。超高和系数借新加坡陆路交通管理局 2010 年的设计标准，取绝对上限。各线实际设了多少没有查到。",
+  "sources": {
+    "lta-cdc": {
+      "title": "Civil Design Criteria for Road and Rail Transit Systems E/GD/09/106/A1",
+      "publisher": "Land Transport Authority（新加坡）",
+      "url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/civil_standards/pdf/DC_EGD09106A1_Overall.pdf",
+      "date": "2010-02",
+      "accessed": "2026-12-25",
+      "scope": "新加坡的线路设计标准，借来推弯道",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public"
+    },
+    "network": {
+      "title": "本城线网包：轨道走向",
+      "publisher": "OpenStreetMap contributors, ODbL 1.0",
+      "url": "data/tehran/network.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "地图折线，半径只能估计",
+      "licence": "ODbL 1.0",
+      "level": "public"
+    },
+    "fleets": {
+      "title": "本城车辆配置：代表列车的车速上限",
+      "publisher": "isubway.me",
+      "url": "data/tehran/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "全线最高速度，不是区间限速",
+      "licence": "本项目整理的事实",
+      "level": "inferred"
+    }
+  },
+  "method": {
+    "stepM": 10,
+    "windowM": 120,
+    "cantMm": 150,
+    "cantDeficiencyMm": 110,
+    "cantFactor": 11.82,
+    "roundKmh": 5,
+    "minLowM": 200,
+    "minHighM": 300,
+    "level": "inferred",
+    "source": "lta-cdc"
+  },
+  "network": "e7c9ce066aefa0d5e12198443122b51061976fb34df1180fd009002d8f521963",
+  "routes": {
+  "l1-tajrish-to-kahrizak": {"topKmh":80,"lengthM":36437.4,"rows":[[4690,80,null],[4910,55,143],[10750,80,null],[10960,75,274],[14440,80,null],[14920,65,209],[15140,40,91],[36437.4,80,null]]},
+  "l1-kahrizak-to-tajrish": {"topKmh":80,"lengthM":36434.79,"rows":[[21240,80,null],[21460,40,91],[21770,75,267],[21970,65,208],[25480,80,null],[25680,75,281],[31490,80,null],[31710,55,144],[36434.79,80,null]]},
+  "l1p-shahed-bagher-shahr-to-shahr-e-parand": {"topKmh":120,"lengthM":49676.8,"rows":[[1880,120,null],[2550,60,180],[30780,120,null],[31030,105,529],[31230,100,455],[32450,120,null],[32820,100,495],[49676.8,120,null]]},
+  "l1p-shahr-e-parand-to-shahed-bagher-shahr": {"topKmh":120,"lengthM":49680.09,"rows":[[16780,120,null],[17160,105,505],[18420,120,null],[18830,95,426],[47090,120,null],[47410,70,244],[47800,60,179],[49680.09,120,null]]},
+  "l2-farhangsara-to-tehran-sadeghiyeh": {"topKmh":80,"lengthM":23544.92,"rows":[[340,80,null],[570,50,121],[950,80,null],[1150,60,190],[5510,80,null],[5710,70,231],[11000,80,null],[11650,60,170],[12880,80,null],[13250,45,98],[13670,65,194],[14040,80,null],[14240,70,247],[14940,80,null],[15330,60,185],[16680,80,null],[17000,50,137],[23544.92,80,null]]},
+  "l2-tehran-sadeghiyeh-to-farhangsara": {"topKmh":80,"lengthM":23505,"rows":[[6470,80,null],[6810,50,135],[9250,80,null],[9450,70,242],[9770,80,null],[10380,60,191],[10590,45,99],[11840,80,null],[12470,60,170],[17760,80,null],[17970,70,228],[22320,80,null],[22520,60,189],[22900,80,null],[23130,50,116],[23505,80,null]]},
+  "l3-ghaem-to-azadegan": {"topKmh":80,"lengthM":31635.68,"rows":[[340,80,null],[570,45,110],[3250,80,null],[3590,70,236],[4000,80,null],[4200,65,192],[4700,80,null],[4910,65,208],[6490,80,null],[6890,55,138],[11820,80,null],[12030,70,246],[12470,80,null],[12750,55,148],[24390,80,null],[24650,55,162],[25830,80,null],[26040,75,272],[31635.68,80,null]]},
+  "l3-azadegan-to-ghaem": {"topKmh":80,"lengthM":31635.68,"rows":[[5600,80,null],[5800,75,272],[6930,80,null],[7230,55,162],[18800,80,null],[19130,55,149],[19600,80,null],[19810,70,242],[24680,80,null],[25070,55,143],[26690,80,null],[26900,65,206],[27420,80,null],[27620,65,193],[27960,80,null],[28360,70,239],[31010,80,null],[31230,45,112],[31635.68,80,null]]},
+  "l4-shahid-kolahdooz-to-allameh-jafari": {"topKmh":80,"lengthM":21598.93,"rows":[[760,80,null],[960,75,264],[4830,80,null],[5030,45,107],[17800,80,null],[18010,75,258],[21598.93,80,null]]},
+  "l4-allameh-jafari-to-shahid-kolahdooz": {"topKmh":80,"lengthM":21598.93,"rows":[[3510,80,null],[3720,75,258],[16510,80,null],[16720,45,107],[20630,80,null],[20840,75,263],[21598.93,80,null]]},
+  "l4m-bimeh-to-mehrabad-airport-terminal-4-and-6": {"topKmh":80,"lengthM":1463.46,"rows":[[200,60,191],[510,80,null],[860,55,146],[1463.46,80,null]]},
+  "l4m-mehrabad-airport-terminal-4-and-6-to-bimeh": {"topKmh":80,"lengthM":1458.83,"rows":[[580,80,null],[880,55,147],[1260,80,null],[1458.83,65,192]]},
+  "l6-shohada-ye-dowlat-abad-to-shahid-arman-aliverdi-kouhsar": {"topKmh":80,"lengthM":31245.74,"rows":[[320,65,213],[9720,80,null],[9930,50,131],[10350,80,null],[10560,65,211],[11340,80,null],[11580,45,109],[13000,80,null],[13220,40,88],[13650,50,130],[16690,80,null],[16900,75,286],[17100,60,178],[18270,80,null],[18470,60,168],[20140,80,null],[20350,60,168],[20820,80,null],[21030,50,123],[24060,80,null],[24260,65,216],[26730,80,null],[26940,70,252],[27550,80,null],[28010,75,260],[28260,70,235],[31245.74,80,null]]},
+  "l6-shahid-arman-aliverdi-kouhsar-to-shohada-ye-dowlat-abad": {"topKmh":80,"lengthM":31245.74,"rows":[[2900,80,null],[3410,70,231],[3610,75,264],[4290,80,null],[4490,70,251],[6950,80,null],[7160,65,213],[10170,80,null],[10380,50,124],[10860,80,null],[11080,60,169],[12740,80,null],[12950,60,169],[14080,80,null],[14460,60,179],[17540,80,null],[17990,50,132],[18190,40,89],[19620,80,null],[19870,45,109],[20660,80,null],[20870,65,208],[21260,80,null],[21480,50,130],[30900,80,null],[31245.74,65,221]]},
+  "l7-varzeshgah-e-takhti-to-meydan-e-ketab": {"topKmh":80,"lengthM":25590.61,"rows":[[270,60,171],[480,50,126],[1850,80,null],[2050,75,286],[11800,80,null],[12010,55,138],[20920,80,null],[21120,65,200],[24840,80,null],[25080,40,88],[25590.61,80,null]]},
+  "l7-meydan-e-ketab-to-varzeshgah-e-takhti": {"topKmh":80,"lengthM":25590.61,"rows":[[460,80,null],[700,40,88],[4430,80,null],[4630,65,200],[13540,80,null],[13750,55,138],[23540,80,null],[23740,75,285],[25080,80,null],[25280,50,126],[25590.61,60,171]]}
+  }
+}

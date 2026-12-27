@@ -1,3 +1,4 @@
+import { groundProblems } from './ground-style-check.ts'
 import type { StreetStyle } from './street-style.ts'
 
 // 检查 street-style.json。只在测试和工具里用，不进网页。来源写没写全由 city-pack.ts 的 sourceGaps 查。
@@ -31,6 +32,10 @@ export function styleProblems(data: unknown, city: string, known: Known): string
     ground(type, type.id)
     for (const [key, [from, to]] of Object.entries(RANGES)) say(!isWithin(type[key as keyof typeof RANGES], from, to), `${type.id} 的 ${key} 不在 ${from} 至 ${to}`)
     say(!isWithin(type.planM2?.[0] ?? 0, 0, 1e5) || !(type.within ?? []).every(([x, z, reachM]) => Number.isFinite(x) && Number.isFinite(z) && isWithin(reachM, 50, 9000)), `${type.id} 的范围不对`)
+    say(!isWithin(type.deepM?.[0] ?? 0, 0, 100) || (type.deepM?.[1] ?? 1) <= (type.deepM?.[0] ?? 0), `${type.id} 的进深不对`)
+    say(!isWithin(type.pitchDeepM ?? 19, 10, 60), `${type.id} 的坡屋顶进深不对`)
+    say(!isWithin(type.farMostM ?? 9, 3, 60) || (type.farMostM !== undefined && type.alone !== true), `${type.id} 示意的楼高不对`)
+    say(type.alone === true && !type.within, `${type.id} 要独占一片，得写明是哪一片`)
     say(!isWhole && type.share > 1, `${type.id} 的 share 是几成，不能过 1`)
     say(type.sill + type.tall > 0.98, `${type.id} 的窗高过楼板`)
     say(!known.styles.includes(type.draw) || !type.uses.every((use) => known.uses.includes(use)) || !type.tops.every((top) => ['flat', 'gable', 'hip'].includes(top)) || type.tops.length === 0, `${type.id} 的画法、用途或屋顶不认识`)
@@ -49,6 +54,7 @@ export function styleProblems(data: unknown, city: string, known: Known): string
     for (const { parts, share, most, perM2 } of kit.pieces) say(!isWithin(share, 0, 1) || !isWithin(most, 1, 20) || perM2 <= 0 || parts.length === 0 || !parts.every((part) => known.kinds.includes(part.kind ?? 'plain') && isInk(part.color) && isWithin(part.seenM, 20, 1500)), `${name} 有一件不对`)
   }
   for (const place of buildings.places ?? []) { ground(place, '某处的附件'); say(!isWithin(place.reachM, 10, 400) || !place.kit.every((name) => Object.hasOwn(buildings.wallKits, name)), '某处的附件没登记') }
+  if (data.ground !== undefined) problems.push(...groundProblems(data.ground, sources))
   if (!isWhole) { say(Object.keys(data).some((key) => !['schema', 'city', 'status', 'base', 'note', 'sources', 'buildings', 'ground'].includes(key)), '只写几类楼的城，写了别的也不会画'); return problems }
   const { bridges } = data as unknown as StreetStyle
   if (bridges) {

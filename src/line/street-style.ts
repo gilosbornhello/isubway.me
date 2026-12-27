@@ -1,3 +1,4 @@
+import type { GroundStyle } from './ground-style.ts'
 import type { RoadClass } from './street-tiles.ts'
 
 // 一座城的楼、路、街具和招牌长什么样。数在 data/<城市>/street-style.json，画法在 src/world/，都是通用的，不给哪座城单写。
@@ -29,7 +30,7 @@ export interface RoofPiece {
 export interface BuildingType {
   readonly id: string
   /** 哪些用途、多高的楼可能是它，几样都合适时按 share 分 */ readonly uses: readonly string[]; readonly heightM: readonly [from: number, to: number]; readonly share: number
-  /** 只有这么大一块地的楼、只在这几处的楼。不写就是都算 */ readonly planM2?: readonly [from: number, to: number]; readonly within?: readonly (readonly [x: number, z: number, reachM: number])[]; /** 只给靠着开店的街的楼，如骑楼 */ readonly atStreet?: boolean
+  /** 只有这么大一块地的楼、只在这几处的楼。不写就是都算 */ readonly planM2?: readonly [from: number, to: number]; /** 只有这么深的：窄窄一长条的是墙，不是房子 */ readonly deepM?: readonly [from: number, to: number]; readonly within?: readonly (readonly [x: number, z: number, reachM: number])[]; /** 只给靠着开店的街的楼，如骑楼 */ readonly atStreet?: boolean; /** 在它的 within 里只有它，别的类和上海的样子都不掺进来，如宫殿 */ readonly alone?: boolean; /** 进深到多少米还做坡屋顶。不写就照常见的楼，19 m 以内 */ readonly pitchDeepM?: number; /** 这一片远处示意的楼最高画多少米 */ readonly farMostM?: number
   /** 借用哪一类的画法，见 building-styles.ts 的 STYLES：lane 带砖缝，house 是抹平的墙，tower 有竖线条，office 是玻璃幕墙 */ readonly draw: string
   readonly bayM: number; readonly storeyM: number; readonly groundM: number; readonly wide: number; readonly sill: number; readonly tall: number; readonly recessM: number; readonly lit: number; readonly parapetM: number; readonly wear: number
   readonly walls: readonly Hex[]; readonly trims: readonly Hex[]; readonly roofs: readonly Hex[]
@@ -45,6 +46,7 @@ export interface BridgeKind {
   /** 隔多远一排柱子。一排两根，离最外一股道的中线多远，顺着桥、横着桥各多宽，上面的横梁多高 */ readonly everyM: number; readonly legs: { readonly outM: number; readonly alongM: number; readonly acrossM: number; readonly beamM: number; /** 一排只有正中一根，横梁挑到两边 */ readonly isOne?: boolean }
   /** 桥边的栏杆：多高，是不是透空的；panel 是栏板外面嵌的色块 */ readonly edge: { readonly topM: number; readonly isOpen: boolean; readonly color: Hex; readonly panel?: Hex }
   readonly color: Hex; readonly pier: Hex
+  /** 只跨一孔的大梁：两头正好各立一排，中间没有；两边比桥面高出来的是梁，不是栏板 */ readonly isSingle?: boolean
   /** 列车从桁架中间穿过去的桥：轨面到上弦、下弦各多高，两片桁架离两股道正中多远，一格大约多长，一孔一孔各多长。写了它，柱子就立在各孔接头处，不看 everyM */
   readonly truss?: { readonly topM: number; readonly footM: number; readonly halfM: number; readonly panelM: number; readonly spansM: readonly number[] }
 }
@@ -60,7 +62,7 @@ export type FixtureRow =
 export interface FixtureMore { readonly face?: string; readonly front?: number; readonly back?: number; readonly side?: number; readonly seenM?: number }
 
 /** 大半和上海一样的城：只写不一样的几类楼，share 是合适的楼里有几成照它画，其余照上海 */
-export interface PartStyle { readonly schema: 'itrain.street-style/1'; readonly city: string; readonly status: 'ready'; readonly base: 'shanghai'; readonly buildings: Omit<StreetStyle['buildings'], 'panes'> }
+export interface PartStyle { readonly schema: 'itrain.street-style/1'; readonly city: string; readonly status: 'ready'; readonly base: 'shanghai'; readonly buildings: Omit<StreetStyle['buildings'], 'panes'>; readonly ground?: GroundStyle }
 export interface StreetStyle {
   readonly schema: 'itrain.street-style/1'; readonly city: string; readonly status: 'ready'
   readonly buildings: { readonly types: readonly BuildingType[]; readonly wallKits: Readonly<Record<string, { readonly pieces: readonly WallPiece[] }>>; readonly roofKits: Readonly<Record<string, { readonly pieces: readonly RoofPiece[] }>>; /** 某个地方的楼另外多挂的几样，如广告牌：离这条线多近的楼 */ readonly places?: readonly { readonly from: readonly [x: number, z: number]; readonly to: readonly [x: number, z: number]; readonly reachM: number; readonly kit: readonly string[] }[]; /** 一扇窗多宽分一格，横档在窗高的几成处 */ readonly panes: { readonly wideM: number; readonly cut: number } }
@@ -85,5 +87,6 @@ export interface StreetStyle {
   }
   /** 高架桥有哪几种，平常是哪一种，哪条线哪两站之间不一样。不写就照上海的箱梁 */
   readonly bridges?: { readonly usual: string; readonly streets?: ColumnStreets; readonly kinds: Readonly<Record<string, BridgeKind>>; readonly spans: readonly { readonly line: string; readonly from: string; readonly to: string; readonly kind: string; /** 两头各再往外多少米 */ readonly moreM?: readonly [from: number, to: number] }[] }
+  /** 空地上铺什么，不写就照上海 */ readonly ground?: GroundStyle
   readonly cars: { readonly paints: readonly Hex[]; readonly taxi: readonly Hex[] }
 }

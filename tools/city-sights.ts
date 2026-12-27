@@ -4,8 +4,11 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { cityProjection, packLine, unpackLine } from '../src/line/shanghai-geo.ts'
+import { createShanghaiRoutes } from '../src/line/shanghai-route.ts'
+import type { ShanghaiNetwork, Track } from '../src/line/shanghai-schema.ts'
 import { decodeAll, readStreetFiles } from './street-check.ts'
 import type { Step } from './street-encode.ts'
+import { OPEN_FILE, type OpenTracks } from './street-open.ts'
 import { readPbf, type OsmPack } from './street-pbf.ts'
 import { readOutlines } from './street-rings.ts'
 import { areaOf, boxOf, centreOf, hullOf, isInRing, tidyRing, type Ring, type Shape } from './street-shape.ts'
@@ -49,22 +52,44 @@ function shareOf(a: Ring, b: Ring): number {
 /** 街道资料带的轨道：data/<城市>/streets/rails.json */
 interface Piece { readonly structure: string; readonly points: readonly number[] }
 /** own 只在没有站场股道的城市有：线网收了哪些轨道，车站在地图上的原名对游戏里的中文名 */
-export interface RailPieces { readonly tracks: readonly Piece[]; readonly own?: { readonly ways: ReadonlySet<number>; readonly names: ReadonlyMap<string, string> } }
+export interface RailPieces { readonly tracks: readonly Piece[]; readonly own?: { readonly ways: ReadonlySet<number>; readonly names: ReadonlyMap<string, string> }; /** 资料里没写线路名怎么认的（线网不是照地图做的，或者有的线在地图上算铁路），线路和车站直接从线网取 */ readonly lines?: Lines }
 export function readRailPieces(dir: string): RailPieces {
   const file = join(dir, 'streets/rails.json')
   if (existsSync(file)) return JSON.parse(readFileSync(file, 'utf8')) as RailPieces // 由 street-build 写出，它自己有用例
-  const { tracks, stations } = JSON.parse(readFileSync(join(dir, 'network.json'), 'utf8')) as { tracks: (Piece & { way: number })[]; stations: { name: { zh: string; local: string | null } }[] } // 由 city-build 写出，它自己有用例
+  const network = JSON.parse(readFileSync(join(dir, 'network.json'), 'utf8')) as ShanghaiNetwork, { tracks, stations } = network // 由 city-build 写出，它自己有用例
+  if (readFacts(dir).lineNames.length === 0) return { tracks, lines: linesIn(network, dir) }
   return { tracks, own: { ways: new Set(tracks.map(({ way }) => way)), names: new Map(stations.map(({ name: { zh, local } }) => [local ?? zh, zh])) } }
 }
 
-export function buildSights(facts: Facts, pbf: OsmPack, streets: ReturnType<typeof readStreetFiles>, rails: RailPieces, feet: readonly HillFoot[]): Sights {
+/** 线网里的轨道和车站，写成和地图上读出来的一样 */
+function linesIn(network: ShanghaiNetwork, dir: string): Lines {
+  const file = join(dir, 'streets', OPEN_FILE), open = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as OpenTracks).tracks : {} // 由 street-build 写出
+  // 不知道在地上还是地下的，当看不见
+  const known = (own: Track['structure']): Lines['tracks'][number]['structure'] => (own === 'unknown' ? 'underground' : own)
+  const routes = createShanghaiRoutes(network), nameOf = new Map([...network.lines, ...network.stations].map(({ id, name }) => [id, name.zh])), tracks = new Map<string, Lines['tracks'][number]>(), stops = new Map<string, Lines['stops'][number]>()
+  for (const { id, line: own, tracks: list, stops: calls } of network.routes) {
+    const line = nameOf.get(own) ?? own
+    for (const i of list) {
+      const track = network.tracks[i]
+      if (track) tracks.set(`${line}/${i}`, { line, structure: known(track.structure), points: ringOf(track.points) })
+      // 线网里没写的，露天的几段照街道资料认
+      if (track?.structure === 'unknown') open[i]?.forEach((points, k) => tracks.set(`${line}/${i}/${k}`, { line, structure: 'surface', points: ringOf(points) }))
+    }
+    for (const { station, m } of calls) { const { x, z, structure } = routes.route(id).poseAt(m); if (!stops.has(`${own}/${station}`)) stops.set(`${own}/${station}`, { name: nameOf.get(station) ?? station, line, at: [x, z], structure: known(structure) }) }
+  }
+  return { tracks: [...tracks.values()], stops: [...stops.values()] }
+}
+
+/** coast 是提取包太小、另取的海岸线 */
+export type SightPack = OsmPack & { readonly coast?: Pick<OsmPack, 'ways' | 'at'> }
+export function buildSights(facts: Facts, pbf: SightPack, streets: ReturnType<typeof readStreetFiles>, rails: RailPieces, feet: readonly HillFoot[]): Sights {
   const projection = cityProjection(facts.origin), place = (geo: { lat: number; lon: number }): Step => { const { x, y } = projection.toLocal(geo); return [x, -y] }
   const wanted = new Set([...facts.sights.flatMap(({ parts, plazas = [] }) => [...parts.map(({ osm }) => osm), ...plazas]), ...facts.waters.map(({ osm }) => osm), ...facts.bridges.flatMap(({ towers }) => towers.flat())]), broken: string[] = []
   const outlines = new Map(readOutlines({ ...pbf, ways: pbf.ways.map((way) => (wanted.has(`way/${way.id}`) ? { ...way, tags: { ...way.tags, wanted: 'yes' } } : way)), relations: pbf.relations.map((own) => (wanted.has(`relation/${own.id}`) ? { ...own, tags: { ...own.tags, wanted: 'yes' } } : own)) }, place, (tags) => tags['wanted'] === 'yes', () => true, broken).map(({ osm, shapes }) => [osm, shapes]))
   const nodes = new Map(pbf.nodes.map((node) => [`node/${node.id}`, node]))
   const shapesOf = (osm: string): Shape[] => { const own = outlines.get(osm); if (!own) throw new Error(`提取包里没有 ${osm} 的外框`); return own }
   const spotOf = (osm: string): Step => { const node = nodes.get(osm); if (node) return place(node); return centreOf(largest(shapesOf(osm)).outer) }
-  const lines = readLines(pbf, place, ({ name = '' }) => lineName(facts, name), rails.own), openTracks = lines.tracks.filter(({ structure }) => structure !== 'underground')
+  const lines = rails.lines ?? readLines(pbf, place, ({ name = '' }) => lineName(facts, name), rails.own), openTracks = lines.tracks.filter(({ structure }) => structure !== 'underground')
   // 停车场和出入段线不在线路关系里，山脚也不能压着
   const allOpen = [...openTracks.map(({ points }) => points), ...rails.tracks.filter(({ structure }) => structure !== 'underground').map(({ points }) => ringOf(points))]
   const tiles = decodeAll(streets, []), buildings = tiles.flatMap((tile) => tile.buildings), blocks = blocksOf(buildings)
@@ -72,7 +97,7 @@ export function buildSights(facts: Facts, pbf: OsmPack, streets: ReturnType<type
   const boxAt = ([w, s, e, n]: readonly [number, number, number, number]) => { const [x0, z1] = place({ lat: s, lon: w }), [x1, z0] = place({ lat: n, lon: e }); return { x0, z0, x1, z1 } }
   const sea = facts.sea, fine = boxAt(sea?.box ?? [0, 0, 0, 0]), isFine = ([x, z]: Step) => x > fine.x0 && x < fine.x1 && z > fine.z0 && z < fine.z1
   const waters: OutWater[] = [
-    ...(sea ? seaOf(pbf, place, sea.far ? boxAt(sea.far.box) : fine).filter(({ outer }) => Math.abs(areaOf(outer)) > 2e5).map((shape, i): OutWater => {
+    ...(sea ? seaOf(pbf.coast ?? pbf, place, sea.far ? boxAt(sea.far.box) : fine).filter(({ outer }) => Math.abs(areaOf(outer)) > (isFine(centreOf(outer)) ? 2e5 : sea.far?.islandM2 ?? 2e5)).map((shape, i): OutWater => {
       const name = sea.names.find(({ lat, lon }) => isInRing(shape.outer, ...place({ lat, lon })))?.name
       if (!name) throw new Error(`第 ${i + 1} 片海没有起名，约 ${(Math.abs(areaOf(shape.outer)) / 1e6).toFixed(1)} km²，在 ${JSON.stringify(projection.toGeo({ x: centreOf(shape.outer)[0], y: -centreOf(shape.outer)[1] }))}`)
       return waterOf({ id: `sea-${i + 1}`, name, kind: 'sea', osm: 'natural=coastline' }, shape, (p) => (isFine(p) ? sea.slimM : sea.far?.slimM ?? sea.slimM), (p) => (isFine(p) ? sea.islandM2 : sea.far?.islandM2 ?? sea.islandM2))
@@ -148,14 +173,21 @@ function nearOf(rings: readonly Ring[], { tracks, stops }: Lines): OutSight['nea
 
 export const readFacts = (dir: string): Facts => JSON.parse(readFileSync(join(dir, 'source/sights.json'), 'utf8')) as Facts // 仓库里自己写的，字段由用例核对
 export const readFeet = (dir: string): HillFoot[] => JSON.parse(readFileSync(join(dir, 'source/hill-feet.json'), 'utf8')) as HillFoot[] // 由 city-sights-foot 写出，用例核对
-export function readSightPack(facts: Facts, cache: string): OsmPack {
+/** Overpass 的 JSON：只有折线和它们的点 */
+function readCoast(file: string): Pick<OsmPack, 'ways' | 'at'> {
+  type Element = { readonly type: 'way'; readonly id: number; readonly nodes: number[]; readonly tags: Record<string, string> } | { readonly type: 'node'; readonly id: number; readonly lat: number; readonly lon: number }
+  const { elements } = JSON.parse(readFileSync(file, 'utf8')) as { elements: Element[] }, nodes = new Map(elements.flatMap((own) => (own.type === 'node' ? [[own.id, own]] : []))) // 下载来的，只取用到的几样
+  return { ways: elements.flatMap((own) => (own.type === 'way' ? [{ id: own.id, refs: own.nodes, tags: own.tags }] : [])), at: (id) => nodes.get(id) ?? null }
+}
+export function readSightPack(facts: Facts, cache: string): SightPack {
   const isSquare = (tags: Readonly<Record<string, string>>) => tags['place'] === 'square' || tags['highway'] === 'pedestrian' || tags['highway'] === 'footway' && (tags['area'] === 'yes' || tags['type'] === 'multipolygon')
   const [w, s, e, n] = [facts.box, facts.sea?.far?.box ?? facts.box].reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]), isRail = (tags: Readonly<Record<string, string>>) => ['subway', 'light_rail', 'rail', 'monorail', 'tram'].includes(tags['railway'] ?? '')
-  return readPbf(join(cache, facts.extract), {
+  const pack = readPbf(join(cache, facts.extract), {
     node: (tags) => tags['natural'] === 'peak' || tags['railway'] !== undefined || tags['public_transport'] !== undefined || tags['attraction'] !== undefined || tags['tourism'] !== undefined || tags['man_made'] !== undefined || tags['bridge:support'] !== undefined,
     way: (tags) => isRail(tags) || ['building', 'building:part', 'leisure', 'natural', 'waterway', 'man_made', 'tourism', 'amenity', 'historic', 'aeroway', 'bridge:support', 'attraction'].some((key) => tags[key] !== undefined) || tags['bridge'] !== undefined && tags['highway'] !== undefined || isSquare(tags),
-    relation: (tags) => tags['type'] === 'route' && /subway|light_rail|monorail|tram/.test(tags['route'] ?? '') || ['building', 'leisure', 'natural', 'man_made', 'historic', 'aeroway', 'tourism'].some((key) => tags[key] !== undefined) || isSquare(tags),
+    relation: (tags) => tags['type'] === 'route' && /subway|light_rail|monorail|tram/.test(tags['route'] ?? '') || ['building', 'building:part', 'leisure', 'natural', 'man_made', 'historic', 'aeroway', 'tourism'].some((key) => tags[key] !== undefined) || isSquare(tags),
   }, { south: s, west: w, north: n, east: e })
+  return facts.sea?.coast ? { ...pack, coast: readCoast(join(cache, facts.sea.coast)) } : pack
 }
 
 function main(city: string): void {

@@ -1,4 +1,5 @@
 // 上海数据的唯一载入入口。三个包互不依赖，按需载入；全部在本站，不访问外部服务。
+import { receiveTwice } from './again.ts'
 import manifest from '../../data/shanghai/manifest.json'
 import { contentHash } from './hash.ts'
 import type { PackHead, ShanghaiCity, ShanghaiCorridor, ShanghaiNetwork } from './shanghai-schema.ts'
@@ -23,9 +24,7 @@ export const SHANGHAI_DATA = {
 }
 
 async function readJson(url: string): Promise<unknown> {
-  const response = await fetch(url)
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
-  return response.json()
+  return (await receiveTwice(url)).json()
 }
 
 async function load<T extends PackHead>(name: PackName, validate: (raw: unknown) => ShanghaiProblem[], read: ReadJson): Promise<T> {

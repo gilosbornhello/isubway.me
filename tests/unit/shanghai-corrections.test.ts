@@ -9,6 +9,7 @@ import type { AddStop, Corrections, NotServed } from '../../tools/shanghai-corre
 import { buildNetwork } from '../../tools/shanghai-network.ts'
 import { readCorrections } from '../../tools/shanghai-packs.ts'
 import { decodeGeo, type SourceFile } from '../../tools/shanghai-source.ts'
+import { plainShanghai } from '../helpers/plain-network.ts'
 import { MOVED, rawAt } from './shanghai-berths.shared.ts'
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), 'utf8'))
@@ -17,7 +18,7 @@ const metro: SourceFile = read('shanghai/source/metro.json')
 const { origin } = read('lines/cn-shanghai-1/alignment.seed.json')
 const HEAD = { version: 'test', attribution: 'x', license: 'x', licenseUrl: 'x', dataUrl: 'x' }
 const untouched = buildNetwork(metro, origin, HEAD)
-const routes = createShanghaiRoutes(net)
+const routes = createShanghaiRoutes({ ...net, hash: undefined }) // 核停靠位置和公开轨道对不对得上，拿地图上的原线比；圆顺后的线由 round-tracks.test.ts 核
 
 const CENTRE = 5308162425, CONSTRUCTION = 12140828498
 const LINE9 = [214629, 7451834], LINE14 = [10557250, 10557251]
@@ -118,6 +119,8 @@ test('14 号线：两个方向各 30 站，龙居路只作过站，不能停也�
 })
 
 test('纠错只动停靠：全部轨道、总长和其余线路与原图逐项相同', () => {
+  // 套结构资料之前的线网。套上以后一字不差，由 track-structures.test.ts 对全部线核对
+  const net = plainShanghai(read('shanghai/network.json'))
   // 换股道的轨道只接在后面，原来的一段不动
   assert.deepEqual(net.tracks.slice(0, untouched.tracks.length), untouched.tracks)
   assert.deepEqual([...new Set(net.berths?.map(({ route }) => route))].sort(), Object.keys(MOVED).sort())

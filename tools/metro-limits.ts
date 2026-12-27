@@ -27,7 +27,7 @@ export interface Drivable { readonly network: ShanghaiNetwork; readonly routes: 
 interface DrivablePath { readonly route: RouteGeometry; readonly topKmh: number; readonly floors: readonly FloorSpan[]; /** 大站车、直达车自己的中线 */ readonly through?: Pick<DrivablePath, 'route' | 'floors'> }
 /** 能开的全部交路，照线网包现有的清单，加了交路重跑就有。车速上限从车辆配置读 */
 export function readDrivable(): Drivable {
-  const network = JSON.parse(readFileSync(url('network.json'), 'utf8')) as ShanghaiNetwork, geometry = createShanghaiRoutes(network), own = new Set(network.lines.map(({ id }) => id)), orders = new Map<string, string[]>()
+  const network = JSON.parse(readFileSync(url('network.json'), 'utf8')) as ShanghaiNetwork, geometry = createShanghaiRoutes({ ...network, hash: undefined }) /* 限速照地图原线推，不看画面里圆顺后的弯 */, own = new Set(network.lines.map(({ id }) => id)), orders = new Map<string, string[]>()
   for (const { line, stops } of network.routes) if (stops.length > (orders.get(line)?.length ?? 0)) orders.set(line, stops.map(({ station }) => station))
   return { network, routes: network.routes.filter(({ line }) => own.has(line)).map(({ id, line, through }) => {
     const pathOf = (service?: string) => { const route = geometry.route(id, service); return { route, floors: floorsOn(route, orders.get(line) ?? []) } }
@@ -122,8 +122,8 @@ export function capRows(rows: readonly LimitRow[], caps: readonly CitedLimit[]):
 }
 
 const HEAD = {
-  schema: 'itrain.shanghai-limits/1' as const, version: '1.3.0',
-  note: '全网驾驶「按限速开」用的分段限速，由 tools/metro-limits-build.ts 从 network.json 的轨道走向推出，有公开设计最小半径的区段用它兜底，全部是推定，不是各线真实限速。做法和依据见 metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，从 0 开始首尾相接；null 是没有弯道限制，取代表列车的车速上限。有第四项的写来源编号：inferred-cap 是侧向过岔，推定；其余是公开资料。16 号线大站车、直达车另走一条中线，写在 through。',
+  schema: 'itrain.shanghai-limits/1' as const, version: '1.4.0',
+  note: '全网驾驶「按限速开」用的分段限速，由 tools/metro-limits-build.ts 从 network.json 的轨道走向推出，有公开设计最小半径的区段用它兜底。除第四项写明公开资料的几段，全部是推定，不是各线真实限速。做法和依据见 metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，从 0 开始首尾相接；null 是没有弯道限制，取代表列车的车速上限。有第四项的写来源编号：inferred-cap 是侧向过岔，推定；其余是公开资料。16 号线大站车、直达车另走一条中线，写在 through。former 是套上公开资料以前的，只给那时的录像用。',
   sources: {
     'bj-995': { title: '北京市地方标准 DB11/T 995-2025《城市轨道交通工程设计标准》第 4.3 节条文说明：曲线限速 V = ((h + h0)·R / 11.8)^½ = 3.9·R^½，h = 120 mm，h0 = 61 mm', publisher: '北京市规划和自然资源委员会', url: 'https://ghzrzyw.beijing.gov.cn/biaozhunguanli/bz/szjgdjt/202002/P020250807363674527804.pdf', date: '2025-06-25', accessed: '2026-12-24', scope: '北京的标准，写的是设计时怎样由半径算限速，不是上海任何一段的限速。车速超过 100 km/h 的线它允许超高 150 mm，这里没有采用' },
     'gb-50157': { title: 'GB 50157-2013《地铁设计规范》第 7.2.3 条：最大超高 120 mm，未被平衡超高不宜大于 61 mm', publisher: '条文转载页，非正式出版物', url: 'https://m.tpy119.com/30-0-1974-1.html', date: '网页未注明', accessed: '2026-12-24', scope: '全国通用的设计上限，只见转载，待核正式文本。实际每条弯道设了多少超高未知' },
@@ -140,15 +140,16 @@ export const turnoutSpans = (berths: readonly Berth[] | undefined, route: Pick<R
 
 export function buildLimits({ network, routes }: Drivable = readDrivable()): LimitPack {
   const cited = existsSync(CITED_URL) ? JSON.parse(readFileSync(CITED_URL, 'utf8')) as CitedFile : null
-  const pathOf = ({ route, floors }: Pick<DrivablePath, 'route' | 'floors'>, topKmh: number): PathLimits => {
-    const rows = applyCited(inferLimits(route, topKmh, floors), cited?.limits.filter((limit) => limit.route === route.id) ?? [], topKmh)
+  const citedOn = (id: string): readonly CitedLimit[] => cited?.limits.filter((limit) => limit.route === id) ?? []
+  const pathOf = ({ route, floors }: Pick<DrivablePath, 'route' | 'floors'>, topKmh: number, own = citedOn(route.id)): PathLimits => {
+    const rows = applyCited(inferLimits(route, topKmh, floors), own, topKmh)
     const turnouts = turnoutSpans(network.berths, route)
     // 从车头进站台到车尾出站台。站站停的车没有不停的站；停站的快车进出站本来就到不了这么快
     const { lengthM } = fleetOf(route.id), padM = Math.max(0, METHOD.minLowM - lengthM) / 2
     const passed = route.isThrough ? route.info.stops.slice(1, -1).map(({ m }): CitedLimit => ({ route: route.id, fromM: toCm(m - lengthM - padM), toM: toCm(m + padM), kmh: PASS_KMH, source: INFERRED_CAP })) : []
     return { lengthM: toCm(route.lengthM), rows: capRows(rows, [...(turnouts ?? []), ...passed]) }
   }
-  const built = Object.fromEntries(routes.map(({ topKmh, through, ...main }): [string, RouteLimits] => [main.route.id, { topKmh, ...pathOf(main, topKmh), ...(through && { through: pathOf(through, topKmh) }) }]))
+  const built = Object.fromEntries(routes.map(({ topKmh, through, ...main }): [string, RouteLimits] => [main.route.id, { topKmh, ...pathOf(main, topKmh), ...(through && { through: pathOf(through, topKmh) }), ...(citedOn(main.route.id).length > 0 && { former: pathOf(main, topKmh, []) }) }]))
   return { ...HEAD, sources: { ...HEAD.sources, ...FLOOR_SOURCES, ...cited?.sources }, network: network.hash, routes: built }
 }
 

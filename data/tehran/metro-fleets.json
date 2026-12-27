@@ -1,0 +1,704 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车。topKmh 是全线最高速度，不是任何一段的限速。车宽、车高、车门没有查到公开的数，推定。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "en-l1": {
+      "title": "Line 1 (Tehran Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388055738",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "1 号线：全长、轨距、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "fa-net": {
+      "title": "متروی تهران",
+      "publisher": "波斯文维基百科编者",
+      "url": "https://fa.wikipedia.org/w/index.php?oldid=45319509",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "供电、三种列车、站台多长、各次开通的日期。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "urbanrail": {
+      "title": "Tehran Metro",
+      "publisher": "UrbanRail.Net",
+      "url": "https://www.urbanrail.net/as/ir/tehr/tehran.htm",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "各段开通的公历日期，一列多长",
+      "licence": "个人网站，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "rg-cars": {
+      "title": "Changchun builds high-capacity cars to carry Tehran commuters",
+      "publisher": "Railway Gazette International",
+      "url": "https://www.railwaygazette.com/29385.article",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "头一批列车：设计速度、起动加速度、编组、驾驶室信号",
+      "licence": "新闻网页，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "rg-parand": {
+      "title": "Tehran metro extension opening",
+      "publisher": "Railway Gazette International",
+      "url": "https://www.railwaygazette.com/44992.article",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "机场支线按 120 km/h 设计",
+      "licence": "新闻网页，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "classes": {
+    "长客七节列车": {},
+    "四节短列车": {}
+  },
+  "fleets": {
+    "l1-": {
+      "line": "l1",
+      "type": {
+        "value": "长客七节列车",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写城区线共用三种列车，没有写哪条线是哪种"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写电动机 132、180 kW，钢轮钢轨，没有另写直线电机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "en-l1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 137,
+        "level": "inferred",
+        "source": "urbanrail",
+        "note": "按 2 号线七节 137 m 写"
+      },
+      "widthM": {
+        "value": 2.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按常见的 2.6 m 宽取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "每节每侧。没有查到，按同长的车取"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "en-l1",
+        "hand": "second",
+        "note": "主线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "public",
+        "source": "rg-cars",
+        "hand": "second",
+        "note": "头一批列车，全部是动车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l1p-": {
+      "line": "l1p",
+      "type": {
+        "value": "长客七节列车",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写城区线共用三种列车，没有写哪条线是哪种"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写电动机 132、180 kW，钢轮钢轨，没有另写直线电机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "没有逐线写，按 1、2、4 号线的七节写。支线用什么车没有查到"
+      },
+      "lengthM": {
+        "value": 137,
+        "level": "inferred",
+        "source": "urbanrail",
+        "note": "按 2 号线七节 137 m 写"
+      },
+      "widthM": {
+        "value": 2.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按常见的 2.6 m 宽取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "每节每侧。没有查到，按同长的车取"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "rg-parand",
+        "hand": "second",
+        "note": "按 120 km/h 设计。另有报道说要等专用列车到了才开得到，现在实际开多少没有查到"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "rg-cars",
+        "note": "按头一批列车写"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l2-": {
+      "line": "l2",
+      "type": {
+        "value": "长客七节列车",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写城区线共用三种列车，没有写哪条线是哪种"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写电动机 132、180 kW，钢轮钢轨，没有另写直线电机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "urbanrail",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 137,
+        "level": "public",
+        "source": "urbanrail",
+        "hand": "second",
+        "note": "七节"
+      },
+      "widthM": {
+        "value": 2.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按常见的 2.6 m 宽取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "每节每侧。没有查到，按同长的车取"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "rg-cars",
+        "note": "条目没有写这条线的数，按列车的设计最高速度写"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "public",
+        "source": "rg-cars",
+        "hand": "second",
+        "note": "头一批列车，全部是动车"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l3-": {
+      "line": "l3",
+      "type": {
+        "value": "长客七节列车",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写城区线共用三种列车，没有写哪条线是哪种"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写电动机 132、180 kW，钢轮钢轨，没有另写直线电机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "没有逐线写，按 1、2、4 号线的七节写。站台够长，能停八节"
+      },
+      "lengthM": {
+        "value": 137,
+        "level": "inferred",
+        "source": "urbanrail",
+        "note": "按 2 号线七节 137 m 写"
+      },
+      "widthM": {
+        "value": 2.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按常见的 2.6 m 宽取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "每节每侧。没有查到，按同长的车取"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "rg-cars",
+        "note": "条目没有写这条线的数，按列车的设计最高速度写"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "rg-cars",
+        "note": "按头一批列车写"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l4-": {
+      "line": "l4",
+      "type": {
+        "value": "长客七节列车",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写城区线共用三种列车，没有写哪条线是哪种"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写电动机 132、180 kW，钢轮钢轨，没有另写直线电机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "public",
+        "source": "fa-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 137,
+        "level": "inferred",
+        "source": "urbanrail",
+        "note": "按 2 号线七节 137 m 写"
+      },
+      "widthM": {
+        "value": 2.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按常见的 2.6 m 宽取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "每节每侧。没有查到，按同长的车取"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "rg-cars",
+        "note": "条目没有写这条线的数，按列车的设计最高速度写"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "rg-cars",
+        "note": "按头一批列车写"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l4m-": {
+      "line": "l4m",
+      "type": {
+        "value": "四节短列车",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写城区线共用三种列车，没有写哪条线是哪种"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写电动机 132、180 kW，钢轮钢轨，没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "fa-net",
+        "hand": "second",
+        "note": "另有资料写三节"
+      },
+      "lengthM": {
+        "value": 78,
+        "level": "inferred",
+        "source": "urbanrail",
+        "note": "七节 137 m，按四节折算；站台约 80 m"
+      },
+      "widthM": {
+        "value": 2.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按常见的 2.6 m 宽取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "每节每侧。没有查到，按同长的车取"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "rg-cars",
+        "note": "条目没有写这条线的数，按列车的设计最高速度写"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "rg-cars",
+        "note": "按头一批列车写"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l6-": {
+      "line": "l6",
+      "type": {
+        "value": "长客七节列车",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写城区线共用三种列车，没有写哪条线是哪种"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写电动机 132、180 kW，钢轮钢轨，没有另写直线电机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "没有逐线写，按 1、2、4 号线的七节写"
+      },
+      "lengthM": {
+        "value": 137,
+        "level": "inferred",
+        "source": "urbanrail",
+        "note": "按 2 号线七节 137 m 写"
+      },
+      "widthM": {
+        "value": 2.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按常见的 2.6 m 宽取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "每节每侧。没有查到，按同长的车取"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "rg-cars",
+        "note": "条目没有写这条线的数，按列车的设计最高速度写"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "rg-cars",
+        "note": "按头一批列车写"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l7-": {
+      "line": "l7",
+      "type": {
+        "value": "长客七节列车",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写城区线共用三种列车，没有写哪条线是哪种"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "条目写电动机 132、180 kW，钢轮钢轨，没有另写直线电机"
+      },
+      "cars": {
+        "value": 7,
+        "level": "inferred",
+        "source": "fa-net",
+        "note": "没有逐线写，按 1、2、4 号线的七节写"
+      },
+      "lengthM": {
+        "value": 137,
+        "level": "inferred",
+        "source": "urbanrail",
+        "note": "按 2 号线七节 137 m 写"
+      },
+      "widthM": {
+        "value": 2.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按常见的 2.6 m 宽取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "每节每侧。没有查到，按同长的车取"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "rg-cars",
+        "note": "条目没有写这条线的数，按列车的设计最高速度写"
+      },
+      "startAccelMs2": {
+        "value": 0.9,
+        "level": "inferred",
+        "source": "rg-cars",
+        "note": "按头一批列车写"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    }
+  },
+  "routes": {
+    "l1-tajrish-to-kahrizak": "l1-",
+    "l1-kahrizak-to-tajrish": "l1-",
+    "l1p-shahed-bagher-shahr-to-shahr-e-parand": "l1p-",
+    "l1p-shahr-e-parand-to-shahed-bagher-shahr": "l1p-",
+    "l2-farhangsara-to-tehran-sadeghiyeh": "l2-",
+    "l2-tehran-sadeghiyeh-to-farhangsara": "l2-",
+    "l3-ghaem-to-azadegan": "l3-",
+    "l3-azadegan-to-ghaem": "l3-",
+    "l4-shahid-kolahdooz-to-allameh-jafari": "l4-",
+    "l4-allameh-jafari-to-shahid-kolahdooz": "l4-",
+    "l4m-bimeh-to-mehrabad-airport-terminal-4-and-6": "l4m-",
+    "l4m-mehrabad-airport-terminal-4-and-6-to-bimeh": "l4m-",
+    "l6-shohada-ye-dowlat-abad-to-shahid-arman-aliverdi-kouhsar": "l6-",
+    "l6-shahid-arman-aliverdi-kouhsar-to-shohada-ye-dowlat-abad": "l6-",
+    "l7-varzeshgah-e-takhti-to-meydan-e-ketab": "l7-",
+    "l7-meydan-e-ketab-to-varzeshgah-e-takhti": "l7-"
+  },
+  "services": {}
+}

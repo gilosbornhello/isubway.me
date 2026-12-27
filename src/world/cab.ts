@@ -6,7 +6,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { createSpeedGauge, createTextQuads, dialMaxKmh, digitRow, GAUGE, GAUGE_COLORS, needleAngle, scaleOf, setDigits, setGlyph, type GaugeMaterials, type TextQuad } from './gauges.ts'
 import type { LampUniforms } from './lights.ts'
-import { createCabMaterials, DIGIT_LABELS, layoutLabels, type CabWindows, type GlowMark, type Glyph, type Glyphs, type KeyMaterial, type Label } from './materials.ts'
+import { createCabEnvironment, createCabMaterials, DIGIT_LABELS, layoutLabels, type CabWindows, type GlowMark, type Glyph, type Glyphs, type KeyMaterial, type Label } from './materials.ts'
 import type { CabCover, CoverMaterials } from './cab-cover.ts'
 import type { ScreenAim } from './cab-screen.ts'
 import { addDeskParts } from './cab-parts-desk.ts'
@@ -575,105 +575,128 @@ const DUST_MEAN = 0.31
 /** 驾驶室里的底光：固定的一片冷光、窗外是日光时、在洞里时。日光要压得过隧道灯扫过的那一下 */
 const PLAIN = { key: 1.7, fill: 1.15 } as const, DAY = { key: 3.6, fill: 2.6 } as const, DIM = { key: 0.4, fill: 0.8 } as const
 /** 给了 lamps 就由隧道和车站的灯照亮；不给时是固定的一片冷光，单独看台面用 */
-export function createCab(renderer: WebGLRenderer, words: CabWords, lamps?: LampUniforms, { room = ROOM_A, gauge, cover: createCover, hasFoldedSeat }: Omit<CabStyle, 'id'> = {}): Cab {
-  const glyphs = layoutLabels(cabLabels(words)), materials = createCabMaterials(renderer, glyphs, lamps && { lamps, windows: windowsOf(room) })
-  const scene = new Scene(), camera = new PerspectiveCamera(58, 1, 0.05, 10), panel = createConsole(materials, glyphs, gauge)
-  const skin = applySkin(materials.plastic)
-  scene.environment = materials.environment
-  scene.environmentIntensity = 0.85
-  // 有灯照进来时只留一点底光，看得清台面；没有时左前上方一片冷光，顶上一点漫射
-  const key = new DirectionalLight(0xe6f0ee, lamps ? DIM.key : PLAIN.key), fill = new HemisphereLight(0xa9bcc4, 0x23282b, lamps ? DIM.fill : PLAIN.fill)
-  key.position.set(-0.9, 1.5, 0.55)
-  scene.add(key, fill)
+export function createCab(...given: Parameters<typeof cabSteps>): Cab {
+  const work = cabSteps(...given)
+  for (;;) { const step = work.next(); if (step.done) return step.value }
+}
+/** 分几步搭，一帧做一步，正在画着的页面不会顿住。中途不要了就调 return，搭了一半的当场拆干净 */
+export function* cabSteps(renderer: WebGLRenderer, words: CabWords, lamps?: LampUniforms, { room = ROOM_A, gauge, cover: createCover, hasFoldedSeat }: Omit<CabStyle, 'id'> = {}): Generator<void, Cab> {
+  const environment = createCabEnvironment(renderer)
+  /** 到这一步为止搭好的东西怎么拆。搭完了归调用方，这里不再管 */
+  let drop = (): void => environment.dispose()
+  try {
+    const glyphs = layoutLabels(cabLabels(words))
+    yield
+    const materials = createCabMaterials(environment, glyphs, lamps && { lamps, windows: windowsOf(room) })
+    drop = () => materials.dispose()
+    yield
+    const scene = new Scene(), camera = new PerspectiveCamera(58, 1, 0.05, 10), panel = createConsole(materials, glyphs, gauge)
+    const skin = applySkin(materials.plastic)
+    scene.environment = materials.environment
+    scene.environmentIntensity = 0.85
+    // 有灯照进来时只留一点底光，看得清台面；没有时左前上方一片冷光，顶上一点漫射
+    const key = new DirectionalLight(0xe6f0ee, lamps ? DIM.key : PLAIN.key), fill = new HemisphereLight(0xa9bcc4, 0x23282b, lamps ? DIM.fill : PLAIN.fill)
+    key.position.set(-0.9, 1.5, 0.55)
+    scene.add(key, fill)
 
-  panel.object.position.set(0, PANEL.y, PANEL.z)
-  panel.object.rotation.x = -PANEL.tiltRad
-  const cover = createCover?.(panel.object, materials, glyphs)
-  /** 盖着的时候台面不能点，倒影里也没有它 */
-  let open = 1
-  scene.add(panel.object, ...solidsOfRoom(room, { hasFoldedSeat }).build(materials))
-  const dust = pane(materials.dust, room.windshield, room.frontM - 0.02)
-  const mirror = pane(materials.reflection, MIRROR, room.frontM - 0.015)
-  const grime = createGrime(room), glow = createCabGlow(room, BUTTONS.map((id) => ({ ...KEY_AREAS[id], widthM: CAP.widthM + 0.0106, heightM: CAP.heightM + 0.0106 })), { x: LEVER_X, y: HANDLE.y, widthM: 0.036, heightM: 0.185 })
-  panel.object.add(glow.desk)
-  scene.add(dust, mirror, grime.mesh, ...glow.room)
-  // 没给灯的时候是单独看台面，不算天黑
-  glow.set(lamps ? 1 : 0)
-  grime.light(lamps ? 0 : 1)
-  scene.traverse((item) => { if (item instanceof Mesh && (item as Mesh<BufferGeometry, Material>).material.transparent) item.layers.set(GLASS) })
-  for (const light of [key, fill]) light.layers.enable(GLASS)
-  let painted = ''
-  function draw(target: WebGLRenderer, layers: readonly number[]): void {
-    const { autoClear } = target
-    target.autoClear = false
-    camera.layers.disableAll()
-    for (const layer of layers) camera.layers.enable(layer)
-    target.render(scene, camera)
-    target.autoClear = autoClear
-  }
-
-  return {
-    scene, camera,
-    update(reading) {
-      panel.update(reading)
-      glow.desk.visible = !reading.cover
-      open = cover?.update(reading) ?? 1
-      const { lamps, limitKmh, next, ready, timeS, isSteady } = reading, speedKmh = Math.round(reading.speedKmh)
-      const isFlashing = lamps.emergency && (isSteady || isFlashOn(timeS)), seen = JSON.stringify([lamps, limitKmh, speedKmh, next !== null, ready, isFlashing, open === 1])
-      if (seen === painted) return
-      painted = seen
-      const marks = open === 1 ? mirrorMarks({ ...reading, speedKmh }, isFlashing) : []
-      materials.paintReflection(gauge ? marks.filter(isOffDial) : marks)
-    },
-    follow({ fov, aspect }, { yaw, pitch }) {
-      if (camera.fov !== fov || camera.aspect !== aspect) {
-        camera.fov = fov
-        camera.aspect = aspect
-        camera.updateProjectionMatrix()
-        panel.object.scale.setScalar(Math.min(1, aspect / FULL_ASPECT))
-      }
-      camera.rotation.set(pitch, -yaw, 0, 'YXZ')
-      if (lamps) materials.lightDust(dustLevel(lamps))
-      scene.updateMatrixWorld()
-      camera.updateMatrixWorld()
-    },
-    setDaylight(sky) {
-      key.intensity = mix(DIM.key, DAY.key, sky)
-      fill.intensity = mix(DIM.fill, DAY.fill, sky)
-      glow.set(1 - sky)
-      grime.light(sky)
-    },
-    render(target) {
-      target.clearDepth()
-      draw(target, [SOLID, GLASS])
-    },
-    renderSolid(target) { draw(target, [SOLID]) },
-    renderGlass(target) { draw(target, [GLASS]) },
-    controls() {
-      const boxes = new Map<CabKey, ScreenBox>()
-      if (open < 1) return boxes
-      for (const key of CAB_KEYS) {
-        const box = projectArea(KEY_AREAS[key], panel.object, camera)
-        if (box) boxes.set(key, box)
-      }
-      return boxes
-    },
-    dispose() {
+    panel.object.position.set(0, PANEL.y, PANEL.z)
+    panel.object.rotation.x = -PANEL.tiltRad
+    scene.add(panel.object)
+    const cover = createCover?.(panel.object, materials, glyphs)
+    const dropDesk = (): void => {
       cover?.dispose()
       panel.dispose()
-      grime.dispose()
       skin.dispose()
-      glow.dispose()
       scene.traverse((item) => { if (item instanceof Mesh) (item as Mesh<BufferGeometry>).geometry.dispose() })
       materials.dispose()
-    },
-  }
+    }
+    drop = dropDesk
+    yield
+    /** 盖着的时候台面不能点，倒影里也没有它 */
+    let open = 1
+    scene.add(...solidsOfRoom(room, { hasFoldedSeat }).build(materials))
+    const dust = pane(materials.dust, room.windshield, room.frontM - 0.02)
+    const mirror = pane(materials.reflection, MIRROR, room.frontM - 0.015)
+    const grime = createGrime(room), glow = createCabGlow(room, BUTTONS.map((id) => ({ ...KEY_AREAS[id], widthM: CAP.widthM + 0.0106, heightM: CAP.heightM + 0.0106 })), { x: LEVER_X, y: HANDLE.y, widthM: 0.036, heightM: 0.185 })
+    panel.object.add(glow.desk)
+    scene.add(dust, mirror, grime.mesh, ...glow.room)
+    // 没给灯的时候是单独看台面，不算天黑
+    glow.set(lamps ? 1 : 0)
+    grime.light(lamps ? 0 : 1)
+    scene.traverse((item) => { if (item instanceof Mesh && (item as Mesh<BufferGeometry, Material>).material.transparent) item.layers.set(GLASS) })
+    for (const light of [key, fill]) light.layers.enable(GLASS)
+    let painted = ''
+    function draw(target: WebGLRenderer, layers: readonly number[]): void {
+      const { autoClear } = target
+      target.autoClear = false
+      camera.layers.disableAll()
+      for (const layer of layers) camera.layers.enable(layer)
+      target.render(scene, camera)
+      target.autoClear = autoClear
+    }
+
+    drop = () => undefined
+    return {
+      scene, camera,
+      update(reading) {
+        panel.update(reading)
+        glow.desk.visible = !reading.cover
+        open = cover?.update(reading) ?? 1
+        const { lamps, limitKmh, next, ready, timeS, isSteady } = reading, speedKmh = Math.round(reading.speedKmh)
+        const isFlashing = lamps.emergency && (isSteady || isFlashOn(timeS)), seen = JSON.stringify([lamps, limitKmh, speedKmh, next !== null, ready, isFlashing, open === 1])
+        if (seen === painted) return
+        painted = seen
+        const marks = open === 1 ? mirrorMarks({ ...reading, speedKmh }, isFlashing) : []
+        materials.paintReflection(gauge ? marks.filter(isOffDial) : marks)
+      },
+      follow({ fov, aspect }, { yaw, pitch }) {
+        if (camera.fov !== fov || camera.aspect !== aspect) {
+          camera.fov = fov
+          camera.aspect = aspect
+          camera.updateProjectionMatrix()
+          panel.object.scale.setScalar(Math.min(1, aspect / FULL_ASPECT))
+        }
+        camera.rotation.set(pitch, -yaw, 0, 'YXZ')
+        if (lamps) materials.lightDust(dustLevel(lamps))
+        scene.updateMatrixWorld()
+        camera.updateMatrixWorld()
+      },
+      setDaylight(sky) {
+        key.intensity = mix(DIM.key, DAY.key, sky)
+        fill.intensity = mix(DIM.fill, DAY.fill, sky)
+        glow.set(1 - sky)
+        grime.light(sky)
+      },
+      render(target) {
+        target.clearDepth()
+        draw(target, [SOLID, GLASS])
+      },
+      renderSolid(target) { draw(target, [SOLID]) },
+      renderGlass(target) { draw(target, [GLASS]) },
+      controls() {
+        const boxes = new Map<CabKey, ScreenBox>()
+        if (open < 1) return boxes
+        for (const key of CAB_KEYS) {
+          const box = projectArea(KEY_AREAS[key], panel.object, camera)
+          if (box) boxes.set(key, box)
+        }
+        return boxes
+      },
+      dispose() {
+        grime.dispose()
+        glow.dispose()
+        dropDesk()
+      },
+    }
+  } finally { drop() }
 }
 
 /** 驾驶室从地板下到顶上，以眼睛为 0 */
 const CAB_SPAN = { bottomM: -1.7, topM: 1.5 } as const
 const DOWN = new Vector3(0, -1, 0)
 const CAB_LID = new Plane()
+/** 收着台面时画它用的剖面，着色器提前编时也要有 */
+export const CAB_PLANES: readonly Plane[] = [CAB_LID]
 const NO_PLANES: Plane[] = []
 /** shown 是还剩多少，1 完整。拉远时从顶上往下收，看得出是揭开，不是突然换了一幅 */
 export function renderCab(cab: Pick<Cab, 'render'>, renderer: WebGLRenderer, shown: number): void {

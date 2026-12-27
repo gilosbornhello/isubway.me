@@ -790,13 +790,23 @@ function litThroughWindows(material: MeshStandardMaterial, { lamps, windows: { f
         vec2 areaLit = areaLight(geometryPosition, geometryNormal);
         irradiance += areaTint * (areaLit.x * ${f(CAB_STATION.direct)} + areaLit.y * ${f(CAB_STATION.bounce)} * (0.7 + 0.3 * cabNormal.y));`)
   }
-  material.customProgramCacheKey = () => `cab-lit-${kind}`
+  // 窗洞的位置写死在上面，换一间驾驶室就是另一份
+  const holes = [front, side].flatMap((hole) => Object.values(hole)).join()
+  material.customProgramCacheKey = () => `cab-lit-${kind}-${holes}`
 }
 
 /** 有字的地方 alpha 减到不满 1，合成时就不抹它，字才不会糊。画面最后总是不透明的，这个数只当记号 */
 const CRISP = { blending: CustomBlending, blendSrc: SrcAlphaFactor, blendDst: OneMinusSrcAlphaFactor, blendSrcAlpha: ZeroFactor, blendDstAlpha: OneMinusSrcAlphaFactor } as const
 
-export function createCabMaterials(renderer: WebGLRenderer, glyphs: Glyphs, light?: CabLight): CabMaterials {
+/** 台面的几张图每次算出来都一样，换驾驶室时不再算 */
+let bakedCab: { readonly dust: HTMLCanvasElement; readonly skin: HTMLCanvasElement; readonly color: HTMLCanvasElement; readonly surface: HTMLCanvasElement; readonly normal: HTMLCanvasElement } | null = null
+function cabImages(): NonNullable<typeof bakedCab> {
+  if (bakedCab) return bakedCab
+  const { color, surface, normal } = bakeBrushed()
+  return bakedCab = { dust: toCanvas(bakeDust()), skin: toCanvas(bakePlastic()), color: toCanvas(color), surface: toCanvas(surface), normal: toCanvas(normal) }
+}
+/** environment 由 createCabEnvironment 先画好，之后归这里释放 */
+export function createCabMaterials(environment: ReturnType<typeof createCabEnvironment>, glyphs: Glyphs, light?: CabLight): CabMaterials {
   const owned: { dispose(): void }[] = []
   const own = <T extends { dispose(): void }>(item: T): T => {
     owned.push(item)
@@ -812,21 +822,22 @@ export function createCabMaterials(renderer: WebGLRenderer, glyphs: Glyphs, ligh
     }
     return texture
   }
-  const environment = own(createCabEnvironment(renderer)), atlas = upload(paintLabels(glyphs)), brushed = bakeBrushed()
+  own(environment)
+  const atlas = upload(paintLabels(glyphs)), images = cabImages()
   const lit = (material: MeshStandardMaterial, kind = 'solid'): MeshStandardMaterial => {
     if (light) litThroughWindows(material, light, kind)
     return material
   }
   const solid = (options: ConstructorParameters<typeof MeshStandardMaterial>[0]) => own(lit(new MeshStandardMaterial({ vertexColors: true, ...options })))
   const dustColor = new Color(0xa9b6ba)
-  const dust = own(new MeshBasicMaterial({ color: dustColor, alphaMap: upload(toCanvas(bakeDust())), transparent: true, opacity: 0.1, depthWrite: false, toneMapped: false }))
-  const skin = upload(toCanvas(bakePlastic()), PLASTIC_TILE_M)
+  const dust = own(new MeshBasicMaterial({ color: dustColor, alphaMap: upload(images.dust), transparent: true, opacity: 0.1, depthWrite: false, toneMapped: false }))
+  const skin = upload(images.skin, PLASTIC_TILE_M)
   const mirror = toCanvas(bakeGlow([], REFLECTION_PX.width, REFLECTION_PX.height)), mirrored = upload(mirror)
   mirrored.colorSpace = SRGBColorSpace
 
   return {
     plastic: solid({ roughness: 0.58, normalMap: skin, normalScale: new Vector2(0.55, 0.55) }),
-    metal: solid({ metalness: 0.72, map: upload(toCanvas(brushed.color), BRUSHED_TILE_M), roughnessMap: upload(toCanvas(brushed.surface), BRUSHED_TILE_M), normalMap: upload(toCanvas(brushed.normal), BRUSHED_TILE_M), normalScale: new Vector2(0.35, 0.35) }),
+    metal: solid({ metalness: 0.72, map: upload(images.color, BRUSHED_TILE_M), roughnessMap: upload(images.surface, BRUSHED_TILE_M), normalMap: upload(images.normal, BRUSHED_TILE_M), normalScale: new Vector2(0.35, 0.35) }),
     rubber: solid({ roughness: 0.88, normalMap: skin, normalScale: new Vector2(0.9, 0.9), envMapIntensity: 0.5 }),
     dark: solid({ vertexColors: false, color: 0x0b0e10, roughness: 0.93, envMapIntensity: 0.3 }),
     // 读数、指针和按钮照原色画，不经过色调映射：颜色有含义，反差也不能变
@@ -876,7 +887,7 @@ function createKeyMaterial(atlas: Texture, capHex: number, inkHex: number, lit: 
 }
 
 /** 从司机的位置往四周看：车里暗，前面是隧道的微光，左上方扫过一条灯。只画一次 */
-function createCabEnvironment(renderer: WebGLRenderer): { readonly texture: Texture; dispose(): void } {
+export function createCabEnvironment(renderer: WebGLRenderer): { readonly texture: Texture; dispose(): void } {
   const wall = new MeshBasicMaterial({ color: new Color(0.055, 0.062, 0.068), side: BackSide })
   const glow = new MeshBasicMaterial({ color: new Color(7, 7.2, 6.6) }), sky = new MeshBasicMaterial({ color: new Color(0.35, 0.4, 0.43) })
   const room = new BoxGeometry(3, 2.2, 3), strip = new BoxGeometry(0.22, 0.05, 1.5), window = new BoxGeometry(2.4, 0.9, 0.02)

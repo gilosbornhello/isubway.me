@@ -5,12 +5,12 @@ import { cityRow as row, testCityRows } from '../helpers/city-rows.ts'
 // 柏林。每条线一行；公共的几样在 helpers/city-rows.ts，下面只写这座城特别的事。
 const { files, network, pack, carOf } = testCityRows('berlin', { transfers: [25, 6], viewOnly: [], rows: [
   row('u1', "Warschauer Straße", "Uhlandstraße", 13, '8HK', 60, [0, 10, 3], 4, 1.5, 1.15),
-  row('u2', "Pankow", "Ruhleben", 29, '8IK', 70, [0, 23, 6], 4, 1.5, 1.15),
+  row('u2', "Pankow", "Ruhleben", 29, '8IK', 70, [0, 24, 5], 4, 1.5, 1.15),
   row('u3', "Warschauer Straße", "Krumme Lanke", 24, '8HK', 60, [0, 21, 3], 2, 1.5, 1.15),
-  row('u4', "Nollendorfplatz", "Innsbrucker Platz", 5, '2G', 60, [0, 3, 2], 2, 1.5, 1.15),
+  row('u4', "Nollendorfplatz", "Innsbrucker Platz", 5, '2G', 60, [0, 4, 1], 2, 1.5, 1.15),
   row('u5', "Hönow", "Hauptbahnhof", 26, '6H', 70, [0, 22, 4], 4, 1.5, 1.15),
   row('u6', "Kurt-Schumacher-Platz", "Alt-Mariendorf", 24, '6H', 70, [0, 22, 2], 2, 1.5, 1.15),
-  row('u7', "Rathaus Spandau", "Rudow", 40, '6H', 70, [0, 35, 5], 2, 1.5, 1.15),
+  row('u7', "Rathaus Spandau", "Rudow", 40, '6H', 70, [0, 36, 4], 2, 1.5, 1.15),
   row('u8', "Wittenau", "Hermannstraße", 24, '6H', 70, [0, 21, 3], 4, 1.5, 1.15),
   row('u9', "Osloer Straße", "Rathaus Steglitz", 18, '6F', 70, [1, 17, 0], 2, 1.5, 1.15)
 ] })

@@ -1,4 +1,5 @@
 import { cityRaw, isShanghai } from './city-facts.ts'
+import { disputesNow, interchangesNow, transferSourceOf } from './metro-transfers.ts'
 import type { StationPack } from './schema.ts'
 import { createStationFacts, writtenStations, type CardFact, type CardSource, type DoorBook, type StationFacts, type WrittenStation } from './station-facts.ts'
 import type { ReadJson } from './shanghai-load.ts'
@@ -45,5 +46,5 @@ export async function loadStationFacts(network: MetroNetwork | null, read: ReadJ
     network && hasOwn ? read(RESEARCH_URL).then((raw) => raw as ResearchPack).catch(() => null) : null, // 内容由 data:check 核对
   ])
   const drawn = styles === null ? null : { factOf: createStationStyles(styles).factOf, checked: (styles as { accessed?: string }).accessed ?? '' } // 格式由 createStationStyles 核对
-  return createStationFacts({ whole: network && doors && { network, doors }, styles: drawn, written: [...(pack === null ? [] : [writtenStations(pack as StationPack)]), ...(research ? [unpackResearch(research)] : [])] }) // 内容由 data:check 核对
+  return createStationFacts({ whole: network && doors && { network, doors, linked: { interchanges: interchangesNow(), disputes: disputesNow(), sourceOf: transferSourceOf } }, styles: drawn, written: [...(pack === null ? [] : [writtenStations(pack as StationPack)]), ...(research ? [unpackResearch(research)] : [])] }) // 内容由 data:check 核对
 }

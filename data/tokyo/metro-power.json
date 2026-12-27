@@ -145,6 +145,50 @@
       "licence": "CC BY-SA 4.0",
       "level": "public",
       "reuse": "open"
+    },
+    "ja-third-rail": {
+      "title": "第三軌条方式",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111509678",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本写日本的第三轨除信越本线旧线外都从上面接触。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-standard-gauge": {
+      "title": "標準軌",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=111006562",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本列出日本用 1435 mm 的线：新干线、京成、京急等。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ja-1372": {
+      "title": "4フィート6インチ軌間",
+      "publisher": "日文维基百科编者",
+      "url": "https://ja.wikipedia.org/w/index.php?oldid=109563054",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "该版本列出用 1372 mm 的线：京王电铁除井之头线外的全部。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-japan": {
+      "title": "JA:OpenRailwayMap/Tagging in Japan",
+      "publisher": "OpenStreetMap Wiki 编者",
+      "url": "https://wiki.openstreetmap.org/w/index.php?oldid=2971314",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "日本的既有线几乎都是 1067 mm，新干线和京急、京成是 1435 mm，京王除井之头线外是 1372 mm。二手资料",
+      "licence": "CC BY-SA 2.0",
+      "level": "public",
+      "reuse": "open"
     }
   },
   "lines": {
@@ -246,5 +290,92 @@
       "hand": "second",
       "note": "直流 1500 V。车是直线电机，但仍用受电弓从架空线取电"
     }
+  },
+  "rails": {
+    "mita": {
+      "gaugeMm": 1067
+    },
+    "ginza": {
+      "contact": {
+        "value": "top",
+        "level": "public",
+        "source": "ja-third-rail",
+        "hand": "second"
+      }
+    },
+    "marunouchi": {
+      "contact": {
+        "value": "top",
+        "level": "public",
+        "source": "ja-third-rail",
+        "hand": "second"
+      }
+    },
+    "marunouchi-branch": {
+      "contact": {
+        "value": "top",
+        "level": "public",
+        "source": "ja-third-rail",
+        "hand": "second"
+      }
+    },
+    "hibiya": {
+      "gaugeMm": 1067
+    },
+    "tozai": {
+      "gaugeMm": 1067
+    },
+    "chiyoda": {
+      "gaugeMm": 1067
+    },
+    "yurakucho": {
+      "gaugeMm": 1067
+    },
+    "hanzomon": {
+      "gaugeMm": 1067
+    },
+    "namboku": {
+      "gaugeMm": 1067
+    },
+    "fukutoshin": {
+      "gaugeMm": 1067
+    },
+    "shinjuku": {
+      "gaugeMm": 1372
+    }
+  },
+  "mainRail": {
+    "gaugeMm": 1067,
+    "level": "public",
+    "source": "osm-japan",
+    "hand": "second",
+    "note": "沿途 JR 和私铁。地图上没有写线名的股道也照 1067 mm 画，那一部分是推定",
+    "named": [
+      {
+        "match": "新幹線",
+        "gaugeMm": 1435,
+        "source": "ja-standard-gauge"
+      },
+      {
+        "match": "京成",
+        "gaugeMm": 1435,
+        "source": "ja-standard-gauge"
+      },
+      {
+        "match": "京浜急行",
+        "gaugeMm": 1435,
+        "source": "ja-standard-gauge"
+      },
+      {
+        "match": "井の頭",
+        "gaugeMm": 1067,
+        "source": "ja-1372"
+      },
+      {
+        "match": "京王",
+        "gaugeMm": 1372,
+        "source": "ja-1372"
+      }
+    ]
   }
 }

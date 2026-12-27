@@ -123,7 +123,8 @@ function smoothed(ways: readonly Way[]): number[] {
   return widest.map((_, i) => { const own = near(widest, i); return own.reduce((a, b) => a + b, 0) / own.length })
 }
 
-export function* createStreetPlan({ network, city, corridor }: StreetData): Generator<void, StreetPlan> {
+/** known 是同一份资料已经算好的街道，给了就不再铺一遍 */
+export function* createStreetPlan({ network, city, corridor }: StreetData, known: readonly Street[] | null = null): Generator<void, StreetPlan> {
   const routes = createShanghaiRoutes(network), scenes = createStreetScenes(network), mask = createCityMask(city, corridor, network), bare = { ...city, landmarks: [], expressways: [], parks: [] }
   const wet: CityMask = createCityMask(bare, { ...corridor, roads: [], parks: [] }, { tracks: [] })
   const streets: Street[] = [], done = new Set<string>(), ways = createBands(), paved = createBands(), rows = createBands()
@@ -163,7 +164,7 @@ export function* createStreetPlan({ network, city, corridor }: StreetData): Gene
     for (const street of streets.slice(first)) paved.add(street.points, WALK_M, street.id)
   }
 
-  for (const [i, info] of network.routes.entries()) {
+  for (const [i, info] of known ? [] : network.routes.entries()) {
     if (info.loop === 'outer' || !network.lines.some(({ id }) => id === info.line)) continue
     for (const run of waysOf(info, routes, scenes.between, done)) {
       const isNew = run.map((w) => !ways.some(w.x, w.z, SAME_WAY_M, (owner) => owner !== i)), half = smoothed(run)
@@ -176,7 +177,7 @@ export function* createStreetPlan({ network, city, corridor }: StreetData): Gene
     }
   }
   // 大桥和它的匝道占着的一段，街道收到匝道落地处；编号不变，别处的房子和车都不动
-  const bridge = riverBridgeOf(routes), byId = new Map<number, Street>(), bands = createBands()
+  const bridge = riverBridgeOf(routes), byId = new Map<number, Street>((known ?? []).map((street) => [street.id, street])), bands = createBands()
   for (const street of streets) for (const [k, own] of outside(street, bridge.takes).entries()) { const id = k === 0 ? street.id : streets.length + byId.size; byId.set(id, { ...own, id }) }
   const kept = [...byId.values()]
   for (const { points, id } of kept) bands.add(points, WALK_M, id)

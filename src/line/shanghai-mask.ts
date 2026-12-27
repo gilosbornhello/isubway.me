@@ -1,4 +1,5 @@
 // 地理遮罩：某一点是海、江、公园、道路、轨道、地标，还是可以放示意街区的空地。坐标与画面一致：x 东、z 南（m）。
+import { laidTracks, type Rails } from './round-tracks.ts'
 import { pathPoints } from './shanghai-city.ts'
 import type { Landmark, ShanghaiCity, ShanghaiCorridor, ShanghaiNetwork } from './shanghai-schema.ts'
 
@@ -15,7 +16,6 @@ export interface CityMask {
 }
 
 interface Point { readonly x: number; readonly z: number }
-type Lines = Pick<ShanghaiNetwork, 'tracks'>
 
 const CELL_M = 400
 /** 快照没有路宽。按双向八车道加两侧留白取整，推定 */
@@ -80,25 +80,50 @@ export function isInside({ points, west, east, north, south }: Ring, x: number, 
   return inside
 }
 
-const ROW_M = 100
-type Edge = readonly [ax: number, az: number, bx: number, bz: number, isClosing: boolean]
-const rowed = new WeakMap<Ring, ReadonlyMap<number, readonly Edge[]>>()
-/** 环的每条边按南北分行。末点连回首点的一条只用来判断里外 */
-function rowsOf(ring: Ring): ReadonlyMap<number, readonly Edge[]> {
-  const known = rowed.get(ring)
-  if (known) return known
-  const rows = new Map<number, Edge[]>()
+/** 点多的环把边按南北分成一条一条存。整片海湾、整座山有上万个点，每问一处都从头扫一遍，进一座城要多等十几秒 */
+interface RowedRing extends Ring { /** 每条边 a.x、a.z、b.x、b.z、是不是首尾之间补的一条 */ readonly rows: ReadonlyMap<number, readonly number[]> }
+const ROW_M = 50
+export function rowedRing(ring: Ring): RowedRing {
+  const rows = new Map<number, number[]>()
   ring.points.forEach((b, i, all) => {
-    const a = all[i - 1] ?? all.at(-1)
-    if (!a) return
+    const a = all[i - 1] ?? all.at(-1) ?? b
     for (let row = Math.floor(Math.min(a.z, b.z) / ROW_M); row <= Math.floor(Math.max(a.z, b.z) / ROW_M); row++) {
-      const list = rows.get(row), edge: Edge = [a.x, a.z, b.x, b.z, i === 0]
-      if (list) list.push(edge)
-      else rows.set(row, [edge])
+      const own = rows.get(row)
+      if (own) own.push(a.x, a.z, b.x, b.z, i === 0 ? 1 : 0)
+      else rows.set(row, [a.x, a.z, b.x, b.z, i === 0 ? 1 : 0])
     }
   })
-  rowed.set(ring, rows)
-  return rows
+  return { ...ring, rows }
+}
+/** 和 isInside 同一算法 */
+export function isInRows({ rows, west, east, north, south }: RowedRing, x: number, z: number): boolean {
+  if (x < west || x > east || z < north || z > south) return false
+  let inside = false
+  const own = rows.get(Math.floor(z / ROW_M)) ?? []
+  for (let i = 0; i < own.length; i += 5) {
+    const ax = own[i] ?? 0, az = own[i + 1] ?? 0, bx = own[i + 2] ?? 0, bz = own[i + 3] ?? 0
+    if (az > z !== bz > z && x < ax + ((z - az) / (bz - az)) * (bx - ax)) inside = !inside
+  }
+  return inside
+}
+/** 碰没碰到环的边，或就在环里面。首尾之间补的那条不算边 */
+export function isNearRing(ring: RowedRing, x: number, z: number, marginM: number): boolean {
+  if (x < ring.west - marginM || x > ring.east + marginM || z < ring.north - marginM || z > ring.south + marginM) return false
+  return isInRows(ring, x, z) || isByEdge(ring, x, z, marginM)
+}
+/** 离外圈的边不到 marginM，里外都算 */
+function isByEdge(ring: RowedRing, x: number, z: number, marginM: number): boolean {
+  if (!(marginM > 0)) return false
+  for (let row = Math.floor((z - marginM) / ROW_M); row <= Math.floor((z + marginM) / ROW_M); row++) {
+    const own = ring.rows.get(row) ?? []
+    for (let i = 0; i < own.length; i += 5) {
+      if (own[i + 4] === 1) continue
+      const ax = own[i] ?? 0, az = own[i + 1] ?? 0, dx = (own[i + 2] ?? 0) - ax, dz = (own[i + 3] ?? 0) - az, square = dx * dx + dz * dz
+      const t = square > 0 ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / square)) : 0
+      if (Math.hypot(x - ax - dx * t, z - az - dz * t) <= marginM) return true
+    }
+  }
+  return false
 }
 
 interface Bounds { readonly west: number; readonly east: number; readonly north: number; readonly south: number }
@@ -181,39 +206,23 @@ interface Disc extends Bounds { readonly x: number; readonly z: number; readonly
 const spotOf = (x: number, z: number, radiusM: number): Disc => ({ x, z, radiusM, west: x - radiusM, east: x + radiusM, north: z - radiusM, south: z + radiusM })
 const isBeside = (l: Disc, x: number, z: number, marginM: number): boolean => Math.hypot(x - l.x, z - l.z) <= l.radiusM + marginM
 
-export function createCityMask(city: ShanghaiCity, corridor: ShanghaiCorridor, network: Lines): CityMask {
+export function createCityMask(city: ShanghaiCity, corridor: ShanghaiCorridor, network: Rails): CityMask {
   const rivers = createSegmentIndex(), roads = createSegmentIndex(), tracks = createSegmentIndex(), sea = createSea(city)
   for (const { points, widthM } of city.rivers) rivers.add(pathPoints(points), (widthM.value ?? 0) / 2)
   // 地下道路上面可以有楼
   for (const { points, structure } of city.expressways) if (structure !== 'underground') roads.add(pathPoints(points), EXPRESSWAY_HALF_M)
   for (const { points, structure, roadClass } of corridor.roads) if (structure !== 'underground') roads.add(pathPoints(points), streetHalfM(roadClass))
-  for (const { points, structure } of network.tracks) if (structure !== 'underground') tracks.add(pathPoints(points), TRACK_HALF_M)
-  const parks = [...city.parks, ...corridor.parks].map(({ points, holes = [] }) => ({ ...ringOf(points), holes: holes.map(ringOf) }))
-  const water = corridor.water.map(({ points }) => ringOf(points))
+  const laid = laidTracks(network, 'far')
+  network.tracks.forEach(({ structure }, i) => { if (structure !== 'underground') tracks.add(laid(i).points, TRACK_HALF_M) })
+  const parks = [...city.parks, ...corridor.parks].map(({ points, holes = [] }) => ({ ...rowedRing(ringOf(points)), holes: holes.map((hole) => rowedRing(ringOf(hole))) }))
+  const water = corridor.water.map(({ points, holes = [] }) => ({ ...rowedRing(ringOf(points)), holes: holes.map((hole) => rowedRing(ringOf(hole))) }))
   const landmarks = city.landmarks.flatMap((l) => (l.at ? [spotOf(l.at[0] / 100, -l.at[1] / 100, landmarkRadiusM(l))] : []))
   const isAtLandmark = createBoundsIndex(landmarks), isAtWater = createBoundsIndex(water), isAtPark = createBoundsIndex(parks)
   const { westM, eastM, northM, southM } = corridor.buildingBounds
 
-  /** 碰没碰到环的边，或就在环里面。海岸线一圈上千个点，按南北分行存，只量这一行附近的边 */
-  const near = (ring: Ring, x: number, z: number, marginM: number): boolean => {
-    const { west, east, north, south } = ring
-    if (x < west - marginM || x > east + marginM || z < north - marginM || z > south + marginM) return false
-    const rows = rowsOf(ring)
-    let inside = false
-    for (const [ax, az, bx, bz] of rows.get(Math.floor(z / ROW_M)) ?? []) if (az > z !== bz > z && x < ax + ((z - az) / (bz - az)) * (bx - ax)) inside = !inside
-    if (inside) return true
-    if (marginM <= 0) return false
-    for (let row = Math.floor((z - marginM) / ROW_M); row <= Math.floor((z + marginM) / ROW_M); row++) {
-      for (const [ax, az, bx, bz, isClosing] of rows.get(row) ?? []) {
-        if (isClosing) continue
-        const dx = bx - ax, dz = bz - az, square = dx * dx + dz * dz, t = square > 0 ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / square)) : 0
-        if (Math.hypot(x - ax - dx * t, z - az - dz * t) <= marginM) return true
-      }
-    }
-    return false
-  }
-
-  const inPark = (park: (typeof parks)[number], x: number, z: number, marginM: number): boolean => near(park, x, z, marginM) && !park.holes.some((hole) => isInside(hole, x, z))
+  const inPark = (park: (typeof parks)[number], x: number, z: number, marginM: number): boolean => isNearRing(park, x, z, marginM) && !park.holes.some((hole) => isInRows(hole, x, z))
+  // 水里的岛不算水，岛边 marginM 以内还算。岛上的湖自己另有一圈
+  const inWater = (own: (typeof water)[number], x: number, z: number, marginM: number): boolean => isNearRing(own, x, z, marginM) && !own.holes.some((hole) => isInRows(hole, x, z) && !isByEdge(hole, x, z, marginM))
 
   return {
     ...sea,
@@ -222,7 +231,7 @@ export function createCityMask(city: ShanghaiCity, corridor: ShanghaiCorridor, n
       if (sea.isSea(x, z) || (marginM > 0 && (sea.isSea(x - marginM, z) || sea.isSea(x + marginM, z)))) return 'sea'
       if (isAtLandmark(x, z, marginM, isBeside)) return 'landmark'
       if (rivers.touches(x, z, marginM)) return 'river'
-      if (isAtWater(x, z, marginM, near)) return 'water'
+      if (isAtWater(x, z, marginM, inWater)) return 'water'
       if (tracks.touches(x, z, marginM)) return 'track'
       if (roads.touches(x, z, marginM)) return 'road'
       if (isAtPark(x, z, marginM, inPark)) return 'park'

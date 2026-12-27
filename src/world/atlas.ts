@@ -1,27 +1,29 @@
-import { Euler, Matrix4, PerspectiveCamera, WebGLRenderer } from 'three'
+import { Euler, Matrix4, PerspectiveCamera, Texture, WebGLRenderer, type BufferGeometry, type Mesh, type Scene, type ShaderMaterial } from 'three'
 import type { VehicleData } from '../line/load.ts'
 import type { DoorSide } from '../line/metro-doors.ts'
-import { limitPack } from '../line/metro-limits.ts'
+import { isFormer } from '../line/former-rules.ts'
+import { limitPack, limitsOf } from '../line/metro-limits.ts'
 import { nearIdOf } from '../line/pier-plan.ts'
 import type { RouteGeometry } from '../line/shanghai-route.ts'
-import type { MetroRoute } from '../line/shanghai-schema.ts'
+import type { MetroRoute, Structure } from '../line/shanghai-schema.ts'
 import { besideTracks } from '../line/station-tracks.ts'
 import type { StationLevel, StationStyle } from '../line/station-styles.ts'
-import { createCab, renderCab, ROOM_A, type CabStyle, type CabKey, type CabReading, type CabWords, type ScreenBox as CabBox } from './cab.ts'
+import { CAB_PLANES, cabSteps, IDLE_READING, renderCab, ROOM_A, type Cab, type CabStyle, type CabKey, type CabReading, type CabWords, type ScreenBox as CabBox } from './cab.ts'
 import { EYE_BEHIND_FRONT_M, eyeOf, type HeadAngles } from './camera.ts'
 import type { CityData } from './city.ts'
 import type { ScreenBox } from './city-frame.ts'
 import type { LabelSpot, PlacedLabel } from './city-labels.ts'
 import { createSpots, type SpotView } from './city-spots.ts'
-import { createOutdoors, slotOpenAt, zoomSceneOf, type Outdoors } from './city-view.ts'
+import { createOutdoors, slotOpenAt, zoomSceneOf, type Outdoors, type OutdoorShot } from './city-view.ts'
 import type { BoardText } from './exterior-boards.ts'
-import { berthOf, besideOf, createRoutePath, mateBreaks, withMate, type ExteriorPath, type StopLook } from './exterior-path.ts'
+import { berthOf, besideOf, createRoutePath, facingHalts, isRoofed, mateBreaks, mateHalts, mouthAt, strayStops, withMate, type ExteriorPath, type StopLook } from './exterior-path.ts'
 import type { OtherTrain, Passing } from './exterior-others.ts'
 import type { ExteriorShape } from './exterior-train.ts'
 import type { MetroVisit } from './metro-crowd.ts'
-import { supplyOf } from './power-supply.ts'
+import { trackLooksOf } from './power-supply.ts'
+import { createPace, createPost, gpuIdle, pixelRatioFor, tierOf, type QualityChoice } from './quality.ts'
+import { createShaderWarm } from './shader-warm.ts'
 import { createBesides } from './rail-beside.ts'
-import { createPace, createPost, pixelRatioFor, tierOf, type QualityChoice } from './quality.ts'
 import { designStops } from './station-hall.ts'
 import { createRain } from './weather-rain.ts'
 import { applySky, RAIN_SEEN_M, type SkyKind } from './weather-sky.ts'
@@ -34,7 +36,7 @@ export interface DriveShot { readonly doorProgress: number; readonly doorSide: D
 
 export interface RouteTrain { readonly id: string; readonly shape: ExteriorShape & { readonly isTyred: boolean } }
 /** 各站的样子。id 相同就当作没变：同一条交路开法不同，站台的侧也可能不同 */
-export interface RouteLooks { readonly id: string; lookOf(station: string): StopLook; /** 给了才有站厅、站棚和站楼 */ styleOf?(station: string, level: StationLevel): StationStyle; /** 从不开门，右侧活动车门就不单独画。漫游给 */ readonly isShut?: boolean; /** 和对向轨道共用的另一条线走哪条交路 */ readonly beside?: string }
+export interface RouteLooks { readonly id: string; lookOf(station: string): StopLook; /** 给了才有站厅、站棚和站楼 */ styleOf?(station: string, level: StationLevel): StationStyle; /** 从不开门，右侧活动车门就不单独画。漫游给 */ readonly isShut?: boolean; /** 各站的站台门都不画 */ readonly isGateless?: boolean; /** 和对向轨道共用的另一条线走哪条交路 */ readonly beside?: string }
 
 export interface AtlasScene {
   readonly canvas: HTMLCanvasElement
@@ -56,14 +58,25 @@ export interface AtlasScene {
   setRoute(id: string, train?: RouteTrain, looks?: RouteLooks): void
   /** 换一种驾驶室。不给就是宽车双针表的那一间。用到时才搭 */
   setCab(style?: CabStyle): void
+  /**
+   * 每帧画之前问一声：新的驾驶台一帧搭一步，着色器编好了就换上。返回 false 是这个视角要看到它、却还差几帧，先留着上一幅。
+   * 不问也行，render 时当场做完
+   */
+  isReady(m: number, value: number): boolean
+  /** 停在 m 处要画的东西先备好，一次做一步，全好了返回 true。第一幅画出来之前用 */
+  prepare(m: number, pose: CameraPose, value: number): boolean
   /** 对向轨道断开的几站，见 mateBreaks。trainM 是对向的车多长 */
   breaks(trainM: number): ReturnType<typeof mateBreaks>
+  /** 对向的车头在它自己各站停在哪，见 mateHalts */
+  halts(): readonly number[] | undefined
   /** 刚画的这一帧里正在和谁错车 */
   passing(): Passing | null
   /** 只看这条线，null 是全看 */
   highlight(line: string | null): void
   /** 给镜头用的：车在哪里、朝哪边。whole 是看全网时的取景 */
   whereAt(m: number, whole?: ZoomScene['whole'], gaze?: HeadAngles): ZoomScene
+  /** 界面上写的线路高低：资料写地下、头上却没有洞顶的一截，要进洞是 mouth，刚出来是 exit，见 mouthAt */
+  shownAt(m: number): Structure | 'mouth' | 'exit'
   /** timeS 是游戏时间，街上的车跟着它走，不动就停着。isStill：和上一次画的一样，只是隔一阵重画，「自动」不拿它来量快慢 */
   render(m: number, pose: CameraPose, value: number, drive?: DriveShot, timeS?: number, isStill?: boolean): void
   /** 最近一次画出来的驾驶台上，各个可点的地方在画面哪里。没画驾驶台时是空的 */
@@ -86,21 +99,44 @@ export interface AtlasSceneOptions {
   /** 默认中档 */
   readonly quality?: QualityChoice
 }
+type Doors = Pick<DriveShot, 'doorProgress' | 'doorSide' | 'visits' | 'others'>
+const PARKED: Doors = { doorProgress: 0, doorSide: null }
+/** 编好的着色器一帧最多取回多少毫秒 */
+const TAKE_MS = 6
+/** 着色器最多等这么久。再久就不等了，画的时候当场编 */
+const MOST_WAIT_MS = 1500
+/** 起点一带的真实街道最多等这么久。网慢没读到的，开出去以后照旧边读边换 */
+const MOST_SETTLE_MS = 2500
+/** 那时没人在看，摆街道、楼和草木每样一口气用这么多毫秒 */
+const SETTLE_MS = 24
+/** 换了线，近处的楼一帧最多备这么多毫秒 */
+const FORESEE_MS = 6
 /** 开车时原点隔这么远才挪一次，近景不必每帧重填 */
 const ORIGIN_EVERY_M = 200
 /** 每次变限速的地方。没有限速资料的交路不立牌子 */
-const limitMarksOf = (id: string, isThrough: boolean) => { const own = limitPack().routes[id]; return ((isThrough ? own?.through : own)?.rows ?? []).flatMap(([, kmh], i, all) => { const before = all[i - 1]; return before && before[1] !== kmh ? [{ m: before[0], kmh }] : [] }) }
+const limitMarksOf = (id: string, isThrough: boolean) => { const own = limitPack().routes[id] && limitsOf(id); return ((isThrough ? own?.through : own)?.rows ?? []).flatMap(([, kmh], i, all) => { const before = all[i - 1]; return before && before[1] !== kmh ? [{ m: before[0], kmh }] : [] }) }
+
+/** 场景里的材质用到的贴图，各一次 */
+function texturesOf(scene: Scene): Set<Texture> {
+  const found = new Set<Texture>()
+  scene.traverseVisible((item) => {
+    const { material } = item as Partial<Mesh<BufferGeometry, ShaderMaterial>>
+    for (const { value } of Object.values(material?.uniforms ?? {})) if (value instanceof Texture && !value.isRenderTargetTexture) found.add(value)
+  })
+  return found
+}
 
 export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle, quality: chosen = 'medium' }: AtlasSceneOptions): AtlasScene {
   const camera = new PerspectiveCamera(), outdoors = createOutdoors({ data, vehicle }), { light } = outdoors, cabFromWorld = new Matrix4(), turn = new Euler(0, 0, 0, 'YXZ')
   /** 跟着画布走的几样，换画布时一起重建。边缘的多重采样在后期那张离屏画面上做，画布自己不必再做 */
-  let style = cabStyle, isStale = false
-  const openCab = (own: WebGLRenderer) => words && createCab(own, words, light.cab, style)
+  let style = cabStyle, making: Generator<void, Cab | null> | null = null, ready: Cab | null = null, cab: Cab | undefined
   const openCanvas = () => {
-    const own = new WebGLRenderer()
-    return { renderer: own, pace: createPace(own.getContext()), post: createPost(own), cab: openCab(own) }
+    const own = new WebGLRenderer({ stencil: true }) // 常开的路堑靠模板缓冲挖洞，见 city-cut-paint.ts
+    return { renderer: own, pace: createPace(own.getContext()), post: createPost(own) }
   }
-  let { renderer, pace, post, cab } = openCanvas(), quality = chosen, dpr = 1, ratio = 1
+  /** 搭着的时候着色器就在后台编 */
+  let shaders = createShaderWarm()
+  let { renderer, pace, post } = openCanvas(), quality = chosen, dpr = 1, ratio = 1
   let rain: ReturnType<typeof createRain> | null = null, isRaining = false, isSteady = false
   let path: ExteriorPath | null = null, ways: { readonly route: RouteGeometry; readonly opposite: RouteGeometry } | null = null, shown = '', spots: ReturnType<typeof createSpots> | null = null, isDisposed = false, isCabShown = false
   let seen: { readonly m: number; readonly pose: CameraPose; readonly value: number } | null = null, size = { width: 1, height: 1 }, isResized = false
@@ -126,9 +162,78 @@ export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle,
     light.toCab(cabFromWorld.makeRotationFromEuler(turn.set(pitch, -yaw, -roll)).setPosition(x - origin.x, y - origin.y, z - origin.z).invert(), m - EYE_BEHIND_FRONT_M)
     own.setDaylight(light.eyeSky * (1 - 0.94 * outdoors.city.uniforms.night.value) * (1 - 0.3 * outdoors.city.uniforms.cloud.value))
   }
+  /** 搭好了又不要的几间。着色器还在后台编就删，浏览器会报错，等编好了再拆 */
+  const leaving: Cab[] = []
+  /** 着手另搭一间驾驶室。没搭完的那间就地丢掉 */
+  function startCab(): void {
+    dropCab()
+    making = words ? cabSteps(renderer, words, light.cab, style) : null
+  }
+  function dropCab(): void {
+    making?.return(null)
+    making = null
+    if (ready) leaving.push(ready)
+    ready = null
+  }
+  const sweepCabs = (): void => { for (const own of leaving.splice(0)) own.dispose() }
+  const finishCab = (): void => { while (making) stepCab() }
+  function stepCab(): void {
+    const step = making?.next()
+    if (!step?.done) return
+    making = null
+    ready = step.value
+    if (ready) for (const planes of [[], CAB_PLANES]) shaders.offer(renderer, ready.scene, ready.camera, planes)
+  }
+  function swapCab(): void {
+    if (!ready) return
+    cab?.dispose()
+    cab = ready
+    ready = null
+  }
+  const originAt = (m: number) => pathNow().frame.at(Math.round(m / ORIGIN_EVERY_M) * ORIGIN_EVERY_M)
+  /** 镜头摆到这里，说出这一幅要画什么 */
+  function aim(m: number, pose: CameraPose, value: number, drive: Doors | undefined, timeS: number, speedKmh: number) {
+    if (isResized) {
+      isResized = false
+      applySize()
+      camera.aspect = size.width / size.height
+    }
+    const { frame } = pathNow(), origin = drive ? originAt(m) : frame.at(m), cut = cutOf(value)
+    camera.position.set(pose.x - origin.x, pose.y - origin.y, pose.z - origin.z)
+    camera.rotation.set(pose.pitch, -pose.yaw, -pose.roll, 'YXZ')
+    camera.fov = pose.fovDeg
+    camera.near = pose.near
+    camera.far = pose.far
+    camera.updateProjectionMatrix()
+    camera.updateMatrixWorld()
+    const isCab = drive !== undefined && slotOpenAt(value) === 0 && value < 0.5
+    const shot: OutdoorShot = { pose, value, frontM: m, doorProgress: drive?.doorProgress ?? 0, doorSide: drive?.doorSide ?? null, trainShown: cut.train, hasTunnel: false, isCab, heightPx: size.height, timeS, visits: drive?.visits ?? [], speedMs: speedKmh / 3.6, others: drive?.others ?? [] }
+    return { origin, cut, isCab, shot }
+  }
+  /** 第一幅之前：先把着色器全交出去，在等它编的时候一样一样摆好 */
+  function* prepared(m: number, pose: CameraPose, value: number): Generator<void> {
+    const { origin, shot } = aim(m, pose, value, PARKED, 0, 0)
+    outdoors.foresee(m, origin)
+    yield
+    yield* outdoors.prepare(camera, origin, { ...shot, workMs: SETTLE_MS })
+    yield
+    // 坐在驾驶室里的，等真实街道都摆上再揭开，免得一块一块冒出来
+    if (cutOf(value).cab > 0) for (const settleMs = performance.now() + MOST_SETTLE_MS; !outdoors.city.isSettled && performance.now() < settleMs;) { yield* outdoors.prepare(camera, origin, { ...shot, workMs: SETTLE_MS }); yield }
+    shaders.offer(renderer, outdoors.scene, camera)
+    const untilMs = performance.now() + MOST_WAIT_MS
+    while (!shaders.take(renderer, TAKE_MS) && performance.now() < untilMs) yield
+    // 贴图一张一张交给显卡，再在等待页后面真画一遍。显卡忙着的时候画第一幅，要停下来等它，忙时能等一秒
+    for (const map of texturesOf(outdoors.scene)) { renderer.initTexture(map); yield }
+    yield* gpuIdle(renderer, MOST_WAIT_MS)
+    api.render(m, pose, value, cutOf(value).cab > 0 && cab ? { ...PARKED, gaze: { yaw: 0, pitch: 0 }, reading: IDLE_READING } : undefined, 0, true)
+    yield* gpuIdle(renderer, MOST_WAIT_MS)
+    pace.interrupt()
+  }
+  let work: Generator<void> | 'done' | null = null, isNewPath = false, isForeseeing = false, foreseenM = 0
+  startCab()
   applyTier()
 
-  return {
+  const api: AtlasScene = {
     get canvas() { return renderer.domElement },
     outdoors,
     renew() {
@@ -137,10 +242,16 @@ export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle,
       if (!old.getContext().isContextLost()) old.forceContextLoss() // 还回来的是空的，先交还，免得再去删早已没了的东西
       pace.dispose()
       post.dispose()
+      dropCab()
+      sweepCabs()
       cab?.dispose()
+      cab = undefined
       // 驾驶台的贴图、反射环境和后期的离屏画面跟着旧画布没了，照新的重做
-      ;({ renderer, pace, post, cab } = openCanvas())
-      isStale = false
+      ;({ renderer, pace, post } = openCanvas())
+      shaders = createShaderWarm()
+      startCab()
+      finishCab()
+      swapCab()
       old.domElement.replaceWith(renderer.domElement)
       old.dispose()
       applyTier()
@@ -159,74 +270,93 @@ export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle,
     },
     get progress() { return outdoors.progress },
     build(budgetMs) {
-      if (!outdoors.build(budgetMs)) return false
+      // 先搭驾驶台：它的着色器最费时，早点交出去编
+      if (making) { stepCab(); if (!making) post.warm(); return false }
+      const isBuilt = outdoors.build(budgetMs)
+      shaders.offer(renderer, outdoors.scene, camera)
+      swapCab()
+      if (!isBuilt) return false
       spots ??= createSpots({ stations: outdoors.lines?.spots ?? [], asides: outdoors.lines?.asides ?? [], places: outdoors.city.places })
       return true
     },
     resize(width, height, devicePixelRatio) {
       if (isDisposed || !(width > 0 && height > 0)) return
+      pace.interrupt()
+      if (width === size.width && height === size.height && devicePixelRatio === dpr) return // 重设一遍会清空画布，还要等显卡
       size = { width, height }
       dpr = devicePixelRatio
-      pace.interrupt()
       isResized = true
     },
     setRoute(id, train, looks) {
-      const key = `${id} ${train?.id ?? ''} ${looks?.id ?? ''}`
+      const key = `${id} ${train?.id ?? ''} ${looks?.id ?? ''} ${looks?.isGateless ? 'gateless' : ''}${isFormer() ? ' former' : ''}`
       if (isDisposed || key === shown) return
       shown = key
       pace.interrupt()
-      const route = outdoors.routes.route(id, looks?.id), opposite = outdoors.routes.route(route.info.opposite, looks?.id), along = outdoors.heights.along(id, looks?.id), { bridge } = outdoors.city, supply = supplyOf(route.info.line)
+      const route = outdoors.routes.route(id, looks?.id), opposite = outdoors.routes.route(route.info.opposite, looks?.id), along = outdoors.heights.along(id, looks?.id), { bridge } = outdoors.city
       ways = { route, opposite }
       const mated = withMate(createRoutePath(route, along, train && berthOf(train.shape), looks && designStops(route, opposite, along, looks)), route, opposite, outdoors.heights.along(opposite.id, looks?.id)), besides = createBesides(mated, besideTracks(data.network, id, looks?.id), (station) => route.stop(station).m, (x, z) => route.project(x, z).m), piers = data.piers?.near[nearIdOf(id, route.isThrough)]
-      path = { ...mated, ...(besides && { besides }), ...(piers && { piers }), carries: bridge.carries, trussPanelM: bridge.size.lengthM / bridge.size.panels, waters: outdoors.heights.waters(id, looks?.id), ...(supply && { supply }), ...(looks?.isShut && { isShut: true }), ...(looks?.beside && { beside: besideOf(outdoors.routes.route(looks.beside), outdoors.heights.along(looks.beside), opposite) }), limits: limitMarksOf(id, route.isThrough) }
-      outdoors.setPath(path, route.info.stops.map(({ station }) => boardOf(route.info, station, looks?.id)), train?.shape)
+      const halts = mateHalts(mated, route, opposite), strays = train && strayStops(mated, route, opposite, halts, train.shape.lengthM)
+      path = { ...mated, ...(strays && { strays, facing: facingHalts(route, opposite, halts, strays) }), ...(besides && { besides }), ...(piers && { piers }), carries: bridge.carries, trussPanelM: bridge.size.lengthM / bridge.size.panels, waters: outdoors.heights.waters(id, looks?.id), cuttings: outdoors.heights.cuttings(id, looks?.id), lids: outdoors.heights.lids(id, looks?.id), gates: outdoors.heights.gates(id, looks?.id), ...trackLooksOf(route.info.line), ...(looks?.isShut && { isShut: true }), ...(looks?.beside && { beside: besideOf(outdoors.routes.route(looks.beside), outdoors.heights.along(looks.beside), opposite) }), limits: limitMarksOf(id, route.isThrough) }
+      outdoors.setPath(path, route.info.stops.map(({ station }) => boardOf(route.info, station, looks?.id)), train?.shape, true)
+      shaders.offer(renderer, outdoors.scene, camera)
+      isNewPath = true
     },
     breaks(trainM) {
       const own = pathNow()
-      return ways ? mateBreaks(own, ways.route, ways.opposite, trainM) : new Map()
+      return ways ? mateBreaks(own, ways.route, ways.opposite, trainM, mateHalts(own, ways.route, ways.opposite)) : new Map()
     },
+    halts: () => (ways ? mateHalts(pathNow(), ways.route, ways.opposite) : undefined),
     passing: outdoors.passing,
     setCab(next) {
-      isStale ||= next?.id !== style?.id
+      if (next?.id === style?.id) return
       style = next
+      startCab()
+    },
+    isReady(m, value) {
+      if (making) stepCab()
+      else if (isNewPath) {
+        isNewPath = false
+        isForeseeing = true
+        foreseenM = m
+        outdoors.foresee(m, originAt(m))
+      } else if (!isForeseeing && Math.abs(m - foreseenM) > ORIGIN_EVERY_M) {
+        // 同一条线换了起点
+        isForeseeing = true
+        foreseenM = m
+      } else if (isForeseeing) isForeseeing = !outdoors.city.foresee(pathNow().frame.at(m), FORESEE_MS)
+      else if (shaders.take(renderer, TAKE_MS)) { sweepCabs(); swapCab() }
+      return (!making && !ready) || cutOf(value).cab === 0
+    },
+    prepare(m, pose, value) {
+      if (isDisposed || work === 'done') return true
+      work ??= prepared(m, pose, value)
+      if (!work.next().done) return false
+      work = 'done'
+      return true
     },
     highlight(line) { outdoors.lines?.highlight(line) },
+    shownAt(m) {
+      const laid = ways?.route.poseAt(m).structure ?? 'unknown'
+      return laid === 'underground' && !isRoofed(pathNow(), m) ? mouthAt(pathNow(), m) : laid
+    },
     whereAt(m, whole, gaze) {
       const now = pathNow()
       return zoomSceneOf(now, m, eyeOf(now.frame, m, gaze), whole)
     },
     render(m, pose, value, drive, timeS = 0, isStill = false) {
       if (isDisposed) return
-      if (isResized) {
-        isResized = false
-        applySize()
-        camera.aspect = size.width / size.height
-      }
-      const { frame } = pathNow(), origin = frame.at(drive ? Math.round(m / ORIGIN_EVERY_M) * ORIGIN_EVERY_M : m), cut = cutOf(value)
-      camera.position.set(pose.x - origin.x, pose.y - origin.y, pose.z - origin.z)
-      camera.rotation.set(pose.pitch, -pose.yaw, -pose.roll, 'YXZ')
-      camera.fov = pose.fovDeg
-      camera.near = pose.near
-      camera.far = pose.far
-      camera.updateProjectionMatrix()
-      camera.updateMatrixWorld()
-      const isCab = drive !== undefined && slotOpenAt(value) === 0 && value < 0.5
+      const { origin, cut, isCab, shot } = aim(m, pose, value, drive, timeS, drive?.reading.speedKmh ?? 0)
       const draw = (): void => {
         post.begin()
-        outdoors.render(renderer, camera, origin, { pose, value, frontM: m, doorProgress: drive?.doorProgress ?? 0, doorSide: drive?.doorSide ?? null, trainShown: cut.train, hasTunnel: false, isCab, heightPx: size.height, timeS, visits: drive?.visits ?? [], speedMs: (drive?.reading.speedKmh ?? 0) / 3.6, others: drive?.others ?? [] })
+        outdoors.render(renderer, camera, origin, shot)
         // 雨在街上面、驾驶台下面。洞里没有雨，玻璃上的水刮干就不再画
         if (rain && isRaining) rain.render(renderer, camera, {
           night: outdoors.city.uniforms.night.value, amount: isCab ? light.eyeSky : 1 - smooth(RAIN_SEEN_M.full, RAIN_SEEN_M.none, distanceAt(value)), timeS, speedMs: (drive?.reading.speedKmh ?? 0) / 3.6,
           glass: isCab && drive ? { hole: (style?.room ?? ROOM_A).windshield, frontM: (style?.room ?? ROOM_A).frontM, yaw: drive.gaze.yaw, pitch: drive.gaze.pitch } : null,
         })
+        if (drive && cut.cab > 0) { finishCab(); swapCab() }
         isCabShown = cab !== undefined && drive !== undefined && cut.cab > 0
         if (cab && drive && isCabShown) {
-          if (isStale) {
-            isStale = false
-            // 先拆后搭：窗洞的位置写在着色器里，旧的不放掉，新的会错拿旧的来用
-            cab.dispose()
-            cab = openCab(renderer) ?? cab
-          }
           cab.update(drive.reading)
           lightCab(cab, m, origin)
           cab.follow(camera, drive.gaze)
@@ -258,6 +388,8 @@ export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle,
       isDisposed = true
       outdoors.dispose()
       rain?.dispose()
+      dropCab()
+      sweepCabs()
       cab?.dispose()
       post.dispose()
       pace.dispose()
@@ -267,4 +399,5 @@ export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle,
       renderer.domElement.remove()
     },
   }
+  return api
 }

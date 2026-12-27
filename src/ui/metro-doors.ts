@@ -1,3 +1,4 @@
+import { isBare } from '../line/gate-gaps.ts'
 import { callsOf, doorOf, doorSourceOf, platformOf, type DoorFact, type DoorSide } from '../line/metro-doors.ts'
 import type { ServiceId } from '../line/metro-fleet.ts'
 import { button, el, openDialog } from './start.ts'
@@ -12,11 +13,12 @@ export interface DoorTrip { readonly route: string; readonly stations: readonly 
 /** 个人网站的站名留在来源页，这里写不下也没人认得 */
 const publisherOf = (id: string): string => { const { publisher, scope } = doorSourceOf(id); return words.cited((publisher.split('，')[0] ?? publisher).replace(/^个人网站（.*）$/, '个人网站'), scope.includes('二手')) }
 
-/** 行程条上：开哪边、按哪个键、凭什么，推定的写明。不知道就说为什么不知道 */
-export function doorLine({ side, why, level, source, single }: DoorFact, chooses: boolean): string {
-  if (side === null) return `${words.unknown(words.doubts[why ?? 'absent'])} · ${words.eitherKey} · ${words.bothDrawn}`
+/** 行程条上：开哪边、按哪个键、凭什么，推定的写明。不知道就说为什么不知道。hasBareGate 是这一侧的站台门先没有画 */
+export function doorLine({ side, why, level, source, single }: DoorFact, chooses: boolean, hasBareGate = false): string {
+  const bare = hasBareGate ? [text.metro.gates.bare] : []
+  if (side === null) return [words.unknown(words.doubts[why ?? 'absent']), words.eitherKey, words.bothDrawn, ...bare].join(' · ')
   const key = side === 'both' || !chooses ? words.eitherKey : words.key[side]
-  return [words.opens[side], key, ...(source ? [publisherOf(source)] : []), ...(single ? [words.single] : []), ...(level === 'inferred' ? [words.levels.inferred] : [])].join(' · ')
+  return [words.opens[side], key, ...(source ? [publisherOf(source)] : []), ...(single ? [words.single] : []), ...(level === 'inferred' ? [words.levels.inferred] : []), ...bare].join(' · ')
 }
 
 /** 站名后面的小标记。它在站名按钮外面，不进按钮的名字 */
@@ -50,7 +52,7 @@ export function openDoorBasis(root: HTMLElement, title: string, { route, station
   const numberOf = (source: string): number => { if (!cited.includes(source)) cited.push(source); return cited.indexOf(source) + 1 }
   const calls = callsOf(stations), rows = stations.map((station, i) => {
     const { side, why, level, source, note, single, also = [] } = doorOf(route, station, service, calls[i]), platform = platformOf(route, station)
-    const says = [note ?? (side ? '' : words.doubts[why ?? 'absent']), source ? words.source([source, ...also].map(numberOf).join('、')) : '', single ? words.single : '', platform ? words.platform(platform.value, numberOf(platform.source)) : ''].filter(Boolean)
+    const says = [note ?? (side ? '' : words.doubts[why ?? 'absent']), source ? words.source([source, ...also].map(numberOf).join('、')) : '', single ? words.single : '', isBare(route, station, side) ? text.metro.gates.bare : '', platform ? words.platform(platform.value, numberOf(platform.source)) : ''].filter(Boolean)
     return el('li', '', el('strong', '', nameOf(station)), el('span', 'metro-fact', side ? words.opens[side] : words.unknownShort), el('span', `metro-level is-${level}`, words.levels[level]), el('span', 'metro-fact-note', says.join('；')))
   })
   const sources = cited.map((id) => {

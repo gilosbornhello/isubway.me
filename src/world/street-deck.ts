@@ -2,8 +2,8 @@ import { BufferAttribute, BufferGeometry, type ShaderMaterial } from 'three'
 import type { RoadDeckPoint } from '../line/road-decks.ts'
 import type { Block } from './city-blocks.ts'
 import { chance } from './city-districts.ts'
-import type { Flat, Point } from './city-geometry.ts'
-import { CUT_FACE, make, OPEN_COVER, PALETTE, rgb, type CityUniforms } from './city-material.ts'
+import { cellKey, type Flat, type Point } from './city-geometry.ts'
+import { CUT_FACE, make, OPEN_COVER, OVER_HOLE, PALETTE, rgb, type CityUniforms } from './city-material.ts'
 import { pointOn, type Street, type StreetPoint } from './city-street-plan.ts'
 import { snowOn } from './snow.ts'
 import { DECK_PAINT, LAYOUT } from './street-paint.ts'
@@ -16,7 +16,9 @@ export interface DeckLine extends Street { readonly points: readonly RoadDeckPoi
 const STEP_M = 10
 /** 护栏里侧到最近的车道至少留这么多 */
 const SHOULDER_M = 0.65, WALL_M = 0.42, WALL_HIGH_M = 0.92
-const depthOf = (halfM: number): number => 1.15 + halfM * 0.1
+/** 街道抬起来的桥，梁薄一点，下面才过得了车；路面由街道那一层画，见 street-over.ts */
+export const isStreetDeck = ({ points }: Pick<DeckLine, 'points'>): boolean => points[0]?.lanes === 0
+const depthOf = (halfM: number, isStreet: boolean): number => (isStreet ? 0.95 : 1.15 + halfM * 0.1)
 
 // ---- 找旁边的线 ----
 
@@ -170,7 +172,7 @@ export function deckBodies(decks: readonly Pick<DeckLine, 'points' | 'at'>[]): B
   for (const { points, at } of decks) {
     let last: number[] | null = null
     points.forEach((p, i) => {
-      const [sx, sz] = acrossAt(points, i), m = at[i] ?? 0, isLow = p.y < GROUNDED_M, low = isLow ? -0.3 : p.y - depthOf(p.halfM), footM = isLow ? p.halfM : p.halfM * 0.56, long = Math.hypot(sx, sz) || 1
+      const [sx, sz] = acrossAt(points, i), m = at[i] ?? 0, isLow = p.y < GROUNDED_M, low = isLow ? -0.3 : p.y - depthOf(p.halfM, p.lanes === 0), footM = isLow ? p.halfM : p.halfM * 0.56, long = Math.hypot(sx, sz) || 1
       const put = (offM: number, y: number, normal: readonly [number, number, number], kind: number) => body.add(p.x + sx * offM, y, p.z + sz * offM, normal, p.y, offM, m, p.halfM, kind), out = (sign: number): readonly [number, number, number] => (isLow ? [sx / long * sign, 0, sz / long * sign] : [sx / long * sign * 0.45, -0.89, sz / long * sign * 0.45])
       const row = [
         put(-p.halfM, p.y, [0, 1, 0], SKIN.top), put(p.halfM, p.y, [0, 1, 0], SKIN.top), put(p.halfM, p.y, out(1), SKIN.slab), put(footM, low, out(1), SKIN.slab),
@@ -216,7 +218,7 @@ export function* deckDetail(lines: readonly DeckLine[], decks: Decks, at: Flat, 
     if (sinceLast++ % 12 === 11) yield
     if (!own) continue
     const { fromM, toM, a, b } = own, spots = ([[fromM, a], [toM, b]] as const).map(([m, shape]) => { const p = pointOn(deck, m), before = pointOn(deck, Math.max(0, m - 1)).turnRad, turn = Math.atan2(Math.sin(before) + Math.sin(p.turnRad), Math.cos(before) + Math.cos(p.turnRad)); return { m, p, shape, sx: -Math.sin(turn), sz: Math.cos(turn) } })
-    if (a.right - a.left > 0.1 || b.right - b.left > 0.1) {
+    if (!isStreetDeck(deck) && (a.right - a.left > 0.1 || b.right - b.left > 0.1)) {
       for (const { m, p, shape, sx, sz } of spots) for (const off of [shape.left, shape.right]) {
         ;[[p.x + sx * off, p.y + PAINT_UP_M, p.z + sz * off], [off, m, a.lanes * a.laneM / 2, 0], [a.lanes, a.goreR || b.goreR ? 1 : 0, a.laneM, a.goreL || b.goreL ? 1 : 0], [0, 0, 0, 40], [chance(deck.id, 1, 280), DECK_PAINT]].forEach((values, i) => { lists[i]?.push(...values) })
       }
@@ -254,8 +256,8 @@ export const deckMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uni
     float foot = max(length(dFdx(vAt)), length(dFdy(vAt))), kind = floor(vSkin.w + 0.5), fine = 1.0 - smoothstep(0.1, 0.4, foot), edgeM = 99.0;
     if (coverM.y > 0.0 && vDeckY > coverM.x) edgeM = min(awayFrom(cover[0], cover[1]), awayFrom(cover[1], cover[2])) - coverM.y;
     vec3 n = normalize(vNormal), own = vec3(0.0), c;
-    if (!gl_FrontFacing) {
-      // 断面：桥面板和护栏的切口
+    if (!gl_FrontFacing && coverM.y > 0.0) {
+      // 断面：桥面板和护栏的切口。没切开的时候看得见背面，是在桥底下抬头看护栏垂下来的一截
       gl_FragColor = vec4(haze(cutFace(9.0)), 1.0);
       return;
     }
@@ -276,7 +278,7 @@ export const deckMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uni
     c = mix(cutFace(edgeM), c, smoothstep(0.55, 0.62 + foot, edgeM)); // 切口上沿：一道深边，里面露出板厚
     float fade = 1.0 - smoothstep(hazeM.x, hazeM.y, length(vSeen));
     gl_FragColor = vec4(haze(c) + own * fade, 1.0);
-  }`, { side: 2 })
+  }`, { side: 2, ...OVER_HOLE })
 
 // ---- 桥墩 ----
 
@@ -285,15 +287,19 @@ const PIER = { everyM: 30, thickM: 1.7, railM: 4.3, platformM: 10.5, mostM: 17, 
 const SLACK_M = 0.01
 /** 一幅一排墩。正下方有轨道的，改成门式：两根柱子立在轨道桥两边，上面一根横梁。样子是推定 */
 export function* deckPiers(decks: readonly DeckLine[], rails: readonly (readonly Point[])[], stops: readonly Flat[]): Generator<void, Block[]> {
-  const out: Block[] = [], tracks = createLineMap(rails), beside = createLineMap(decks.map(({ points }) => points)), taken = new Map<string, Flat[]>(), cell = (v: number) => Math.floor(v / 20)
-  const isTaken = (p: Flat, apartM: number): boolean => [-1, 0, 1].some((a) => [-1, 0, 1].some((b) => (taken.get(`${cell(p.x) + a},${cell(p.z) + b}`) ?? []).some((q) => Math.hypot(p.x - q.x, p.z - q.z) < apartM)))
+  const out: Block[] = [], tracks = createLineMap(rails), beside = createLineMap(decks.map(({ points }) => points)), taken = new Map<number, Flat[]>(), cell = (v: number) => Math.floor(v / 20)
+  const isTaken = (p: Flat, apartM: number): boolean => {
+    const i = cell(p.x), j = cell(p.z)
+    for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) if (taken.get(cellKey(a, b))?.some((q) => Math.hypot(p.x - q.x, p.z - q.z) < apartM)) return true
+    return false
+  }
   // 车站按格子记，每根墩子只问旁边九格
   const nearStops = new Map<string, Flat[]>(), stopCell = (v: number) => Math.floor(v / PIER.stationM)
   for (const stop of stops) for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) { const key = `${stopCell(stop.x) + a},${stopCell(stop.z) + b}`, own = nearStops.get(key); if (own) own.push(stop); else nearStops.set(key, [stop]) }
   const isAtStation = (p: Flat): boolean => (nearStops.get(`${stopCell(p.x)},${stopCell(p.z)}`) ?? []).some((stop) => Math.hypot(stop.x - p.x, stop.z - p.z) < PIER.stationM)
   for (const [k, deck] of decks.entries()) for (let m = Math.min(PIER.everyM / 2, deck.lengthM / 2); m < deck.lengthM; m += PIER.everyM) {
     if (k % 24 === 23) yield
-    const p = pointOn(deck, m), { halfM } = sizeAt(deck, m), topM = p.y - depthOf(halfM) + 0.1
+    const p = pointOn(deck, m), { halfM } = sizeAt(deck, m), topM = p.y - depthOf(halfM, isStreetDeck(deck)) + 0.1
     if (topM < 1.4 || beside.beside(p, 6, k).some((other) => other.line < k && Math.abs(other.y - p.y) < 1.8)) continue
     const at = (offM: number): Flat => ({ x: p.x - Math.sin(p.turnRad) * offM, z: p.z + Math.cos(p.turnRad) * offM }), clearM = isAtStation(p) ? PIER.platformM : PIER.railM
     // 不能落柱的地方：轨道桥、站台，和从底下穿过去的别的桥面
@@ -302,7 +308,7 @@ export function* deckPiers(decks: readonly DeckLine[], rails: readonly (readonly
       const rails = tracks.around(p, clearM + reachM + SLACK_M, -0.6, p.y), under = beside.around(p, PIER.deckM + reachM + SLACK_M, 1, p.y - 3, k)
       return (offM: number, halfWideM: number): boolean => passes(rails, at(offM), clearM + halfWideM, -0.6, p.y) || passes(under, at(offM), PIER.deckM + halfWideM, 1, p.y - 3)
     }
-    const wideM = Math.max(1.5, Math.min(3.2, halfM * 0.48)), post = (offM: number, widthM: number, highM: number): void => { const own = at(offM); if (isTaken(own, 2.4)) return; const key = `${cell(own.x)},${cell(own.z)}`; taken.set(key, [...(taken.get(key) ?? []), own]); out.push({ ...own, eastWestM: PIER.thickM, northSouthM: widthM, heightM: highM, baseM: 0, deckM: p.y + PAINT_UP_M, turnRad: p.turnRad, kind: 'mapped', tone: 0 }) }
+    const wideM = Math.max(1.5, Math.min(3.2, halfM * 0.48)), post = (offM: number, widthM: number, highM: number): void => { const own = at(offM); if (isTaken(own, 2.4)) return; const key = cellKey(cell(own.x), cell(own.z)); taken.set(key, [...(taken.get(key) ?? []), own]); out.push({ ...own, eastWestM: PIER.thickM, northSouthM: widthM, heightM: highM, baseM: 0, deckM: p.y + PAINT_UP_M, turnRad: p.turnRad, kind: 'mapped', tone: 0 }) }
     if (!gather(wideM / 2)(0, wideM / 2)) { if (!isTaken(at(0), PIER.apartM)) post(0, wideM, topM); continue }
     const isBarred = gather(PIER.mostM + 0.85)
     const free = (sign: 1 | -1): number => { for (let offM = 1.5; offM <= PIER.mostM; offM += 0.5) if (!isBarred(sign * offM, 0.85)) return sign * offM; return sign * 99 }

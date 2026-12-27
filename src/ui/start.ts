@@ -1,8 +1,8 @@
 import type { Medal, SimOptions } from '../core/index.ts'
 import type { CityChoice } from '../line/cities.ts'
-import { rides, type Ride } from '../line/metro-rides.ts'
+import { optionalRides, rides, type Ride } from '../line/metro-rides.ts'
 import type { Line } from '../line/schema.ts'
-import { cityButton } from './city-pick.ts'
+import { cityButton, type Shown } from './city-pick.ts'
 import { installHint } from './full-screen.ts'
 import { handbookText } from './text.handbook-entry.zh.ts'
 import { practiceEntry } from './text.practice-entry.zh.ts'
@@ -20,7 +20,7 @@ export interface StartData {
   readonly lastRun: { readonly difficulty: Difficulty; readonly card: { readonly total: number; readonly medal: Medal | null } } | null
   readonly problems: readonly Problem[]
   /** 可以换的城市。只有一座时不给 */
-  readonly cities?: { readonly now: string; readonly all: readonly Pick<CityChoice, 'id' | 'name' | 'region'>[] }
+  readonly cities?: { readonly now: string; readonly all: readonly Shown[] }
   /** 地址里写了一座没有的城 */
   readonly isCityMissing?: boolean
   /** 这座城没有三站挑战：不放那一块。credit 是页脚里地图的署名 */
@@ -78,7 +78,7 @@ export function openStart(root: HTMLElement, data: StartData, actions: StartActi
   const page = el('main', `menu start${isHome ? ' is-home' : ''}${bare ? ' is-plain' : ''}`,
     ...(isHome ? [
       drawHero(data, actions), ...installHint(),
-      ...(actions.onRide ? [chooseRide(actions.onRide)] : []),
+      ...(actions.onRide ? [chooseRide(actions.onRide, data.cities?.all.find(({ id }) => id === data.cities?.now)?.stamped ?? null)] : []),
       bare ? notice : el('section', 'start-trial', notice, el('div', 'trial-body',
         el('div', 'trial-name', el('p', 'trial-kind', text.home.trial), title, lineName, grade),
         drawRoute(line, SMALL_MAP), difficulties, el('div', 'trial-go', last, begin))),
@@ -121,23 +121,25 @@ function drawHero({ cities, isCityMissing }: StartData, { onMetro, onPractice, o
 }
 
 /** 每条线一处看全。指着或走到哪条，上面一行就说它从哪开到哪；键上也写着终点，手指点之前看得到 */
-function chooseRide(onRide: (ride: Ride) => void): HTMLElement {
-  const { home } = text, preview = el('p', 'home-preview', home.hint)
-  const keys = rides().map((ride) => {
-    const { id, name, colour, stations, title, km } = ride
+function chooseRide(onRide: (ride: Ride) => void, stamped: Shown['stamped']): HTMLElement {
+  const { home } = text, preview = el('p', 'home-preview', home.hint, ...(stamped && stamped.count < stamped.of ? [el('span', '', home.stamped(stamped.count, stamped.of))] : []))
+  const keyOf = (ride: Ride): HTMLElement => {
+    const { line, name, colour, stations, title, km, minutes } = ride
     const show = (): void => {
       preview.style.setProperty('--line', colour)
-      preview.replaceChildren(el('b', '', name), el('strong', '', home.path(stations)), el('span', '', title), el('span', '', home.km(km)))
+      preview.replaceChildren(el('b', '', name), el('strong', '', home.path(stations)), el('span', '', title), el('span', '', home.km(km)), ...(minutes === null ? [] : [el('span', '', home.minutes(minutes))]))
     }
     const key = button('', 'home-key', () => onRide(ride))
-    key.append(el('strong', '', text.atlas.short(id, name)), el('span', '', home.toward(stations.at(-1) ?? '')))
+    const short = text.atlas.short(line, name), to = stations.at(-1) ?? '', isOption = ride.id !== line
+    key.append(el('strong', '', isOption ? home.option(short) : short), el('span', '', isOption && minutes !== null ? home.minutes(minutes) : home.toward(to, minutes)))
     key.style.setProperty('--line', colour)
-    key.setAttribute('aria-label', home.rideLabel(name, stations, title))
+    key.setAttribute('aria-label', home.rideLabel(name, stations, title) + (minutes === null ? '' : `，${home.minutes(minutes)}`))
     key.addEventListener('pointerenter', show)
     key.addEventListener('focus', show)
     return key
-  })
-  return el('section', 'home-rides', el('div', 'home-rides-head', el('h2', '', home.rides), preview), el('div', 'home-keys', ...keys))
+  }
+  // 可选段接在后面的空格里，但不算进每条线一趟的那一组
+  return el('section', 'home-rides', el('div', 'home-rides-head', el('h2', '', home.rides), preview), el('div', 'home-grid', el('div', 'home-keys', ...rides().map(keyOf)), ...optionalRides().map(keyOf)))
 }
 
 function chooseDifficulty(selected: Difficulty, onChange: (difficulty: Difficulty) => void): HTMLElement {
@@ -325,7 +327,8 @@ export function openDialog(root: HTMLElement, className: string, title: string, 
   root.append(dialog)
   dialog.showModal()
   // 「车站介绍」排在最前面，但一打开回车和手柄 A 该按到的是主按钮
-  if (document.activeElement?.classList.contains('card-link')) dialog.querySelector<HTMLElement>('.menu-primary:not(:disabled)')?.focus({ preventScroll: true })
+  if (document.activeElement?.classList.contains('card-link')) (dialog.querySelector<HTMLElement>('.menu-primary:not(:disabled)') ?? dialog.querySelector<HTMLElement>('.pause-actions button'))?.focus({ preventScroll: true })
+  dialog.scrollTop = 0
   return () => {
     dialog.close()
     dialog.remove()

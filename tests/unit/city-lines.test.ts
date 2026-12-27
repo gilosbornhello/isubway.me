@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { PerspectiveCamera, Vector3 } from 'three'
+import { Mesh, PerspectiveCamera, Vector3 } from 'three'
 import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { createTrackHeights } from '../../src/world/city-heights.ts'
 import { chooseLabels, type LabelSpot } from '../../src/world/city-labels.ts'
-import { createNetworkLines, LINE_COLOURS, stationSpots } from '../../src/world/city-lines.ts'
+import { createNetworkLines, LINE_COLOURS, LINE_LEVELS_M, stationSpots } from '../../src/world/city-lines.ts'
 import { createCityUniforms } from '../../src/world/city-material.ts'
 import { createSpots } from '../../src/world/city-spots.ts'
 import { WHOLE } from '../../src/world/city-view.ts'
@@ -98,4 +98,35 @@ test('标签：不出画面、不在背后、互不相压，要紧的先占位',
   assert.ok(ids.includes('major') && ids.includes('aside') && !ids.includes('minor') && !ids.includes('behind'), ids.join())
   assert.ok(shown.length <= 24)
   for (const a of shown) for (const b of shown) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= (a.widthPx + b.widthPx) / 2 || Math.abs(a.y - b.y) >= (a.heightPx + b.heightPx) / 2, `${a.id} 压住 ${b.id}`)
+})
+
+test('镜头越高线画得越简，偏差不到三分之一个像素；降下来换回原样', () => {
+  const lines = createNetworkLines({ network, routes, heights, uniforms: createCityUniforms() }), drawn = () => lines.group.children.slice(0, 2).map((child) => (child instanceof Mesh ? child.geometry : assert.fail('不是网格')))
+  const sizes = () => drawn().reduce((sum, { index }) => sum + index.count / 3, 0), at = (geometry: Mesh['geometry']) => { const own = geometry.getAttribute('position'); return Array.from({ length: own.count / 2 }, (_, i) => ({ x: own.getX(i * 2), y: own.getY(i * 2), z: own.getZ(i * 2) })) }
+  lines.setPresence(1, 0)
+  const near = drawn(), full = near.map(at), counts = [sizes()]
+  for (const eyeM of LINE_LEVELS_M) {
+    lines.setPresence(1, eyeM)
+    counts.push(sizes())
+    drawn().forEach((geometry, part) => {
+      // 留下的点都是原来的点，次序不变；去掉的每一点离留下的那一段都很近
+      const kept = at(geometry), all = full[part] ?? []
+      let next = 0
+      const spots = kept.map((p) => { while (next < all.length && (all[next]?.x !== p.x || all[next]?.y !== p.y || all[next]?.z !== p.z)) next++; assert.ok(next < all.length); return next++ })
+      spots.forEach((to, i) => {
+        const from = spots[i - 1] ?? to, a = all[from], b = all[to]
+        for (let k = from + 1; k < to; k++) {
+          const p = all[k]
+          if (!a || !b || !p) return assert.fail()
+          const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy + (p.z - a.z) * dz) / (dx * dx + dy * dy + dz * dz || 1)))
+          assert.ok(Math.hypot(p.x - a.x - dx * t, p.y - a.y - dy * t, p.z - a.z - dz * t) <= eyeM / 4000 + 0.02, `${eyeM} 米高`) // 顶点存成单精度，几十公里外差到厘米
+        }
+      })
+    })
+  }
+  counts.forEach((count, i) => { if (i > 0) assert.ok(count < (counts[i - 1] ?? 0), counts.join(' ')) })
+  assert.ok((counts.at(-1) ?? Infinity) < 20_000, counts.join(' '))
+  lines.setPresence(1, 0)
+  assert.deepEqual(drawn(), near)
+  lines.dispose()
 })

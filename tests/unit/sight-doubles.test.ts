@@ -61,7 +61,7 @@ function doublesOf(city: string): { name: string; hidden: number; most: number }
   })
 }
 
-for (const [city, famous] of Object.entries({ shanghai: '上海中心大厦', shenzhen: '平安金融中心', guangzhou: '广州塔', beijing: '国家大剧院', tokyo: '东京晴空塔' })) test(`${city}：地标有自己的外形，真楼的外框不再画一遍`, () => {
+for (const [city, famous] of Object.entries({ shanghai: '上海中心大厦', shenzhen: '平安金融中心', guangzhou: '广州塔', beijing: '国家大剧院', tokyo: '东京晴空塔', newyork: '法院广场一号', moscow: '联邦大厦' })) test(`${city}：地标有自己的外形，真楼的外框不再画一遍`, () => {
   const all = doublesOf(city)
   for (const { name, most } of all) assert.ok(most <= MOST_SHARE, `${name} 压着一栋还在画的真楼，伸进来 ${(most * 100).toFixed(0)}%`)
   // 街道资料里确实有这一栋，是让开了才没画，不是本来就没有

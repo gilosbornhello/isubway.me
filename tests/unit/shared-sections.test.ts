@@ -57,3 +57,10 @@ test('旧记录没写线路：只开过其中一条线就归它，两条都开�
   const more = addArrival(settleShared(old(['8']), shared), { ...ARRIVAL, sections: [litKey(shared, '8', KEY)] })
   assert.equal(more.lit[`8:${KEY}`], 4)
 })
+
+test('纽约 4、5 号线同一股轨道：开 4 号线只亮 4 号线的段，5 号线照旧是暗的', () => {
+  const { routes, shared, sections } = cityOf('newyork'), route = routes.find(({ line }) => line === '4') ?? assert.fail('4 号线')
+  const from = route.stops[0]?.station ?? '', to = route.stops.at(-1)?.station ?? '', { lit } = addArrival(EMPTY_JOURNAL, { ...ARRIVAL, line: '4', sections: sectionsBetween(route, from, to).map((key) => litKey(shared, '4', key)) })
+  const linesLit = new Set(sections.filter(({ id }) => lit[id]).map(({ line }) => line))
+  assert.deepEqual([[...linesLit], Object.keys(lit).length], [['4'], route.stops.length - 1])
+})

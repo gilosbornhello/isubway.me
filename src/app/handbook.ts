@@ -7,15 +7,17 @@ import { rides } from '../line/metro-rides.ts'
 import { createShanghaiRoutes } from '../line/shanghai-route.ts'
 import { dataCredit, loadNetwork } from '../line/city-network-load.ts'
 import type { MetroNetwork, MetroRoute } from '../line/shanghai-schema.ts'
-import { openHandbook, type BookLine, type BookTrain, type BookTrip, type HandbookData } from '../ui/handbook.ts'
+import { openHandbook, type BookLine, type BookTrain, type BookTrip, type HandbookData, type Passport } from '../ui/handbook.ts'
 import { handbookText as words } from '../ui/text.handbook.zh.ts'
 import { roamingOf } from './atlas-lines.ts'
+import { cityId, cityName, partialOf } from '../line/city-facts.ts'
 import { EMPTY_BEST, settleShared, sharedSections, type Journal, type TripRecord } from './journal.ts'
 import type { JournalStore } from './journal-store.ts'
 import type { MetroOpening } from './metro-entry.ts'
-import { sectionsIn, wayThrough, type Section } from './handbook-sections.ts'
+import { placesIn, sectionsIn, wayThrough, type Section } from './handbook-sections.ts'
 import { createPadMenu } from './pad-menu.ts'
-import { tapeKeyOf } from './tape-key.ts'
+import { cityBooks, progressOf, stampNow } from './passport.ts'
+import { ageOf } from './tape-key.ts'
 
 // 司机手册：把本机记的数和线网对起来，交给 ui/handbook.ts 画。点开才载入。
 
@@ -34,12 +36,12 @@ export function openHandbookPage(root: HTMLElement, { journal, tab, onDrive, onR
     onSection(line, from, to) { const way = net && wayThrough(net.routes, from, to, line); if (way) onDrive(way) },
     onReplay,
     onAgain(id) { const trip = journal.load().recent.find((own) => own.id === id); if (trip) { const { route, service, from, to } = trip.setup; onDrive({ kind: 'trip', route, service, from, to }) } },
-    onExport: () => download('itrain-handbook.json', JSON.stringify({ schema: 'itrain.handbook/1', ...journal.load() }, null, 1)),
+    onExport: () => download('itrain-handbook.json', JSON.stringify({ schema: 'itrain.handbook/1', ...journal.load(), stamps: Object.fromEntries(cityBooks(journal).flatMap(({ id, stamps }) => (stamps ? [[id, stamps]] : []))) }, null, 1)),
     onDrop() { const isGone = journal.clear(); if (isGone) redraw(); return isGone },
     onExit,
   })
   const nameOf = (id: string): string => net?.network.stations.find((station) => station.id === id)?.name.zh ?? id
-  const redraw = (): void => { if (net) page.show(describe(journal, net.network, net.routes, net.sections, nameOf), nameOf) }
+  const redraw = (): void => { if (net) stampNow(journal, net.network); if (net) page.show(describe(journal, net.network, net.routes, net.sections, nameOf), nameOf) }
   function load(): void {
     loadNetwork().then((network) => {
       if (isClosed) return
@@ -58,8 +60,22 @@ export function openHandbookPage(root: HTMLElement, { journal, tab, onDrive, onR
 function describe(store: JournalStore, network: MetroNetwork, routes: readonly MetroRoute[], sections: readonly Section[], nameOf: (id: string) => string): HandbookData {
   const own = settleShared(store.load(), sharedSections(routes)), { km, autoKm, trips, stations, recent } = own, lines = network.lines.map((line) => describeLine(line, own, sections, nameOf))
   return {
-    sum: words.sum(km, Object.keys(stations).length, new Set(sections.flatMap(({ a, b }) => [a, b])).size, trips), auto: autoKm > 0 ? words.auto(autoKm) : null,
+    passport: describePassport(store, network, lines),
+    sum: words.sum(km, placesIn(network, Object.keys(stations)), placesIn(network, sections.flatMap(({ a, b }) => [a, b])), trips), auto: autoKm > 0 ? words.auto(autoKm) : null,
     lines, trips: [...recent].reverse().map((trip) => describeTrip(trip, store, network, lines, nameOf)), trains: describeTrains(own, routes, network), credit: dataCredit().attribution,
+  }
+}
+function describePassport(store: JournalStore, network: MetroNetwork, lines: readonly BookLine[]): Passport {
+  const books = cityBooks(store), { stamps: own } = words, here = store.loadStamps(cityId())
+  const pages = progressOf(store.load(), network).flatMap(({ line: id, left, stations }) => {
+    const line = lines.find((one) => one.id === id), stamp = here?.lines[id]
+    if (!line) return []
+    return [{ line, kind: stamp?.kind ?? null, notes: [...(stamp ? [own.on(stamp.on, stamp.stations)] : [own.left(left)]), ...(stamp && stamp.stations !== stations ? [own.grown(stations)] : []), ...(partialOf([id]) ? [partialOf([id]) ?? ''] : [])] }]
+  })
+  return {
+    city: cityName(), pages,
+    others: books.filter(({ id }) => id !== cityId()).map(({ name, stamps }) => ({ name, of: stamps?.of ?? null, stamps: Object.entries(stamps?.lines ?? {}).map(([id, stamp]) => ({ id, ...stamp })) })),
+    total: books.reduce((sum, { stamps }) => sum + Object.keys(stamps?.lines ?? {}).length, 0),
   }
 }
 function describeLine({ id, name, colour }: MetroNetwork['lines'][number], { lit, watched, lines }: Journal, sections: readonly Section[], nameOf: (id: string) => string): BookLine {
@@ -75,7 +91,7 @@ function describeLine({ id, name, colour }: MetroNetwork['lines'][number], { lit
 }
 function describeTrip({ id, at, line, setup, km, seconds, autoS, isTimed, stops, points }: TripRecord, store: JournalStore, { hash }: MetroNetwork, lines: readonly BookLine[], nameOf: (id: string) => string): BookTrip {
   const gaps = stops.slice(1).flatMap(({ plan, fact }) => (plan?.arriveS != null && fact.arriveS !== null ? [fact.arriveS - plan.arriveS] : [])), tape = store.loadTape(id)
-  const isFresh = tape !== null && tape.key === tapeKeyOf(hash, setup, rulesOf(trainOf(setup.route, setup.train).fleet))
+  const isFresh = tape !== null && ageOf(tape.key, hash, setup, rulesOf(trainOf(setup.route, setup.train).fleet)) !== null
   return {
     id, when: new Date(at).toLocaleString('zh-CN', { dateStyle: 'short', timeStyle: 'short' }), line: lines.find((own) => own.id === line), from: nameOf(setup.from), to: nameOf(setup.to),
     facts: words.trips.facts(km, seconds, stops.slice(1).filter(({ fact }) => fact.arriveS !== null).length), timed: isTimed ? words.trips.timed(gaps.filter(isOnTime).length, stops.length - 1) : null, isAuto: autoS > 0,

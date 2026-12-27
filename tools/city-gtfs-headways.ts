@@ -16,6 +16,8 @@ const CITIES: Readonly<Record<string, { readonly hours: Hours; readonly feed: Re
   santiago: { hours: [7, 9, 18, 20], feed: {} },
   sfbay: { hours: [6, 9, 16, 19], feed: {} },
   paris: { hours: [7, 10, 16, 20], feed: { l7i: 'L7', l13c: 'L13' } },
+  busan: { hours: [7, 9, 18, 20], feed: {} },
+  seoul: { hours: [7, 9, 18, 20], feed: {} },
 }
 /** 晚间算到几点 */
 const NIGHT_TO = 24

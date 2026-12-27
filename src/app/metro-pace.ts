@@ -1,0 +1,57 @@
+import type { SpeedLimit } from '../core/metro-atc.ts'
+import { closeAtTicks, dutyNow, plannedElapsedS, type DutyLog, type DutyPlan } from '../core/metro-duty.ts'
+import type { MetroRules, MetroSnapshot } from '../core/metro.ts'
+import type { Pace } from '../ui/metro-guide.ts'
+
+// 按时刻表自己开：什么时候该关门、发车，开到多快正好准点。只算，不画。
+
+const TICKS_PER_S = 50
+/** 照限速开也要晚这么多秒，就不说开多快；不催 */
+const LATE_S = 5
+/** 估提速、进站各要多久用的平常力度，m/s²，和比限速低多少，m/s。游戏约定 */
+const PUSH_MS2 = 0.7
+const STOP_MS2 = 0.65
+const UNDER_MS = 3 / 3.6
+/** 照提早这么多秒进站来说：有人最后几十米拉得轻，会多用几秒；准点前后各让 5 秒。游戏约定 */
+const EARLY_S = 2.2
+const TRIES = 12
+/** 有的线有很长一段限速 20 km/h，准点的速度比那还低 */
+const LEAST_MS = 3
+const NEAR_MS2 = 0.35
+/** 限速按车头车尾都出了那一段算 */
+export interface PacePlan { readonly rules: MetroRules; readonly limits: readonly SpeedLimit[]; readonly lengthM: number }
+
+/** 从现在起一直开 ms 这么快，限速低的地方照限速，到站停稳要多少秒 */
+function tookS({ v, x, stop }: MetroSnapshot, { rules, limits, lengthM }: PacePlan, ms: number): number {
+  const endM = x + stop.distanceM, edges = [...new Set([x, endM, ...limits.flatMap(({ fromM, toM }) => [fromM, toM + lengthM]).filter((m) => m > x && m < endM)])].sort((a, b) => a - b)
+  const mostAt = (m: number): number => limits.reduce((least, { fromM, toM, kmh }) => (fromM <= m && toM + lengthM > m ? Math.min(least, kmh / 3.6) : least), rules.topSpeedMs) - UNDER_MS
+  let seconds = 0, at = v
+  // 换一个速度，比一下子就变过去多用的时间
+  const change = (to: number): void => { seconds += (to - at) ** 2 / 2 / (to > at ? PUSH_MS2 * to : STOP_MS2 * Math.max(1, at)); at = to }
+  edges.forEach((fromM, i) => {
+    const toM = edges[i + 1]
+    if (toM === undefined) return
+    // 限速放开的一截太短就提不上去，离站太近也提不得
+    change(Math.max(1, Math.min(ms, mostAt((fromM + toM) / 2), Math.sqrt(at * at + 2 * PUSH_MS2 * (toM - fromM)), Math.sqrt(2 * STOP_MS2 * (endM - fromM)))))
+    seconds += (toM - fromM) / at
+  })
+  change(0)
+  return seconds
+}
+/** 门开着时算到该关门，关好了算到发车；走着时说开到多快正好准点，早了晚了都照剩下的时间重算 */
+export function paceAt(duty: DutyPlan, facts: DutyLog['facts'], now: MetroSnapshot, pacing: PacePlan): Pace {
+  const { at, index, planS, clockS } = dutyNow(duty, facts, now)
+  if (planS === null || at === 'end') return { closeS: 0, departS: 0, kmh: null }
+  if (at === 'stop') return { closeS: ((closeAtTicks(duty, 'GoA2')[index] ?? 0) - now.tick) / TICKS_PER_S, departS: planS - clockS, kmh: null }
+  const leftS = planS - EARLY_S - clockS
+  let slow = LEAST_MS, fast = pacing.rules.topSpeedMs
+  // 快进站了只看刹车；怎么开都晚了就照限速开
+  if (now.needMs2 > NEAR_MS2 || tookS(now, pacing, fast) > leftS + LATE_S) return { closeS: 0, departS: 0, kmh: null }
+  for (let n = 0; n < TRIES; n++) { const middle = (slow + fast) / 2; if (tookS(now, pacing, middle) > leftS) slow = middle; else fast = middle }
+  return { closeS: 0, departS: 0, kmh: fast * 3.6 }
+}
+/** 走在路上时比计划晚多少秒，早了是负的 */
+export const lateAt = (duty: DutyPlan) => ({ tick, x, stop }: MetroSnapshot): number => {
+  const leg = stop.index - 1, departS = duty.stops[leg]?.departS
+  return departS == null ? 0 : duty.startS + tick / TICKS_PER_S - departS - plannedElapsedS(duty, leg, x)
+}

@@ -1,6 +1,7 @@
 // 地面上哪里能立高架的柱子：不挡车走的线，不压停着的车、斑马线、路口中间和国铁。路网和画面用的是同一套算法。
 import type { StreetTile } from '../src/line/street-tiles.ts'
-import type { Flat } from '../src/world/city-geometry.ts'
+import type { Flat, Point } from '../src/world/city-geometry.ts'
+import { METRO_HALF_M, metroRoom } from '../src/world/main-rail-metro.ts'
 import { createRuns } from '../src/world/street-flow.ts'
 import { footprints } from '../src/world/street-furnish.ts'
 import { createNet, laneOffM, lanesOf, nearestOn, spotOn, waysOfTiles, ZEBRA_M, type Road, type Way } from '../src/world/street-net.ts'
@@ -11,9 +12,10 @@ import { turned, turnedTile } from '../src/world/street-side.ts'
 export const BUS_M = 1.3, KERB_M = 0.26, PARKED_M = 2.1, RAIL_M = 2.44, MIDDLE_M = 9
 const CELL_M = 40, REACH_M = 160
 type Seg = { readonly a: Flat; readonly b: Flat; readonly halfM: number }
-export type Harm = 'lane' | 'parked' | 'zebra' | 'cross' | 'rail' | 'kerb' | 'alley'
+export type Harm = 'lane' | 'parked' | 'zebra' | 'cross' | 'rail' | 'metro' | 'kerb' | 'alley'
 export interface Floor {
-  /** 半宽 halfM 的柱子立在这里碍着什么，null 是都不碍 */ harmAt(at: Flat, halfM: number): Harm | null
+  /** 半宽 halfM 的柱子立在这里碍着什么，null 是都不碍。topM 是柱顶高，给了就连从桥底下过的地铁也算 */ harmAt(at: Flat, halfM: number, topM?: number): Harm | null
+  /** lowM 到 highM 之间有一道横梁经过这里，碰不碰底下那条地铁的车 */ isTracked(at: Flat, lowM: number, highM: number): boolean
   isBuilt(at: Flat): boolean
   /** 在大路口的边角上：离中心 MIDDLE_M 以外，没有车经过 */ isCorner(at: Flat, halfM: number): boolean
   /** 顺着 turnRad、从桥中线底下过的那条街 */ streetAt(at: Flat, turnRad: number): Road | null
@@ -34,7 +36,7 @@ function grid<T>() {
 }
 
 /** 停着的一辆占多大一块：离路缘 0.1 米到 PARKED_M。每格都算停满 */
-export function createFloor(tiles: readonly StreetTile[], bents: readonly Flat[], kind: Way['kind']): Floor {
+export function createFloor(tiles: readonly StreetTile[], bents: readonly Flat[], kind: Way['kind'], metro: readonly (readonly Point[])[] = []): Floor {
   // 全城的路太多，只接桥底下和附近的
   const close = new Set(bents.flatMap(({ x, z }) => [-1, 0, 1].flatMap((i) => [-1, 0, 1].map((j) => `${Math.floor(x / REACH_M) + i},${Math.floor(z / REACH_M) + j}`))))
   const isClose = ({ points }: { readonly points: readonly Flat[] }): boolean => points.some((b, i) => { const a = points[i - 1] ?? b, n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / REACH_M) || 1; return Array.from({ length: n + 1 }, (_, k) => close.has(`${Math.floor((a.x + (b.x - a.x) * k / n) / REACH_M)},${Math.floor((a.z + (b.z - a.z) * k / n) / REACH_M)}`)).includes(true) })
@@ -48,12 +50,14 @@ export function createFloor(tiles: readonly StreetTile[], bents: readonly Flat[]
   for (const { points, road } of createRuns(net)) if (!lifted.has(road.id)) points.forEach((b, i) => { const a = points[i - 1]; if (a) paths.put([a, b], 4, { a, b, halfM: 0 }) })
   for (const { at, legs, kind: how } of net.nodes.values()) if (how !== 'mid' && legs.length > 2 && !legs.some(({ road }) => lifted.has(road.id))) { const ring = cornersOf(legs).flatMap(({ inner }) => inner); if (ring.length > 2) boxes.put(ring, 2, { ring, at }) }
   for (const { points, bridge, tunnel } of tiles.flatMap(({ rail }) => rail?.tracks ?? [])) if (!bridge && !tunnel) points.forEach((b, i) => { const a = points[i - 1]; if (a) rails.put([a, b], 4, { a, b, halfM: RAIL_M }) })
+  const below = metroRoom(metro)
   const built = footprints(tiles)
   /** 压着路口的，离路口中心多远 */
   const boxOf = (at: Flat, halfM: number): number | null => { let best: number | null = null; for (const { ring, at: c } of boxes.near(at)) if (isIn(ring, at) || ring.some((b, i) => away(at, { a: ring.at(i - 1) ?? b, b, halfM: 0 }) < halfM)) best = Math.min(best ?? Infinity, Math.hypot(at.x - c.x, at.z - c.z)); return best }
   return {
-    roads, isBuilt: built, isCorner: (real, halfM) => boxOf(turned(real), halfM) !== null,
-    harmAt(real, halfM) {
+    roads, isTracked: (at, lowM, highM) => below.hits(at, METRO_HALF_M, lowM, highM), isBuilt: built, isCorner: (real, halfM) => boxOf(turned(real), halfM) !== null,
+    harmAt(real, halfM, topM = 0) {
+      if (topM > 0 && below.hits(real, RAIL_M + halfM, 0, topM)) return 'metro'
       if (rails.near(real).some((seg) => away(real, seg) < seg.halfM + halfM)) return 'rail'
       const at = turned(real)
       if (paths.near(at).some((seg) => away(at, seg) < BUS_M + halfM)) return 'lane'

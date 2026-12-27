@@ -1,4 +1,5 @@
 import type { Range, Section, TrackFrame } from './frame.ts'
+import { createBores, type Bore } from './rail-bore.ts'
 
 // 对向轨道：反方向交路自己的中线，换到本线的里程上来。
 // 左右、远近都由两条中线量出来，不写死哪一边。中线来自公开地图；轨面标高本来就是示意，两股道共一座桥时跟本线取平。
@@ -8,6 +9,8 @@ export const SHARED_M = 9.5
 /** 岛式站两股道最多张开多远，桥面还连着；引道和洞里两股道最多离多远还算一对 */
 export const ISLAND_M = 19.5
 const SUNK_M = 14
+/** 引道和它前面贴着地的一小段：走向差不多的两股道同在一个坑里，中间也铺满道砟。各开各的口，对向那股会从铺面底下穿过去 */
+const LOW = { upM: 1, deepM: 5.2, wideM: 30, alongCos: 0.95 } as const
 /** 一段里两个方向的中线最近不到这么多，整段就是同一股道：终点站折返停的那一股，或上下叠着的 */
 const SAME_M = 0.5
 /** 认出是同一股的那一段里，离得不到这么多的地方不画第二股，免得两股钢轨互相压着；再往外是道岔拉开的部分，照画 */
@@ -25,6 +28,8 @@ const FIND_M = 6
  * 每一头用两个 easeCells 格（72 m）慢慢过渡。本线不动。同一股的不让，见 oneAt。示意
  */
 const ROOMY = { leastM: 3.4, deepM: 5, easeCells: 6, slackM: 0.03 } as const
+/** 让开时朝向最多偏多少弧度 */
+const MOST_TURN = 0.12
 /** 上下客这一侧的站台不窄于这么多 */
 const LEAST_PLATFORM_M = 3
 
@@ -61,6 +66,8 @@ export interface Mate {
   thereOf(m: number): number | null
   /** 地图上画得太近，对向轨道在这里往外让了多少米。平时是 0 */
   easedAt(m: number): number
+  /** 洞里这一格怎么走：同在一个方箱，还是各走各的圆洞，见 rail-bore.ts */
+  boreAt(m: number): Bore
   /** 这里两股道是同一股或上下叠着：连着的一整段，到重新拉开为止。对向车不能进来 */
   oneAt(m: number): Range | null
   /** 对向的车压在哪里：中线上的点，朝着它自己开的方向，标高和画出来的对向轨道一样 */
@@ -183,11 +190,22 @@ export function createMate(path: MateSource, opposite: TrackFrame, setting: Mate
     return sum / total
   })
   const easedAt = (m: number): number => { const at = m / MATE_CELL_M, cell = Math.floor(at), t = at - cell; return easedOf(cell) * (1 - t) + easedOf(cell + 1) * t }
-  /** 把资料里的一点往外让，朝向跟着偏一点，不折 */
+  const middleOf = (cell: number) => (cell + 0.5) * MATE_CELL_M, cellOf = (m: number) => Math.floor(m / MATE_CELL_M)
+  const bores = createBores({
+    isCut: (cell) => groundY - frame.at(middleOf(cell)).y >= STACKED.deepM,
+    isRoom: (cell) => stopsM.some((own) => { const by = middleOf(cell) - own, m = lapM === undefined ? by : by - Math.round(by / lapM) * lapM; return m > -reach.behindM - MATE_CELL_M / 2 && m < reach.aheadM + MATE_CELL_M / 2 }),
+    offOf(cell) {
+      const m = middleOf(cell), offM = rawAt(m)?.offM
+      return offM === undefined || oneOf(cell) || oneOf(cell + 1) ? null : offM + (offM < 0 ? -1 : 1) * easedAt(m)
+    },
+  })
+  /** 露天让开的，加上洞口方箱里拉开的 */
+  const movedAt = (m: number): number => easedAt(m) + bores.spreadAt(m)
+  /** 把资料里的一点往外让，朝向跟着偏一点，不折。进站前没收完的一下子收回去，那里看不见，朝向不跟着跳 */
   const easedFrom = (m: number, at: Section, side: number): Section => {
-    const byM = easedAt(m)
+    const byM = movedAt(m)
     if (byM === 0) return at
-    const { heading } = frame.at(m), turn = Math.atan((easedAt(m + MATE_CELL_M) - easedAt(m - MATE_CELL_M)) / (2 * MATE_CELL_M))
+    const { heading } = frame.at(m), turn = Math.max(-MOST_TURN, Math.min(MOST_TURN, Math.atan((movedAt(m + MATE_CELL_M) - movedAt(m - MATE_CELL_M)) / (2 * MATE_CELL_M))))
     return { ...at, x: at.x + Math.cos(heading) * side * byM, z: at.z + Math.sin(heading) * side * byM, heading: at.heading + side * turn }
   }
   /** 画出来的对向中线：资料加上让开的 */
@@ -196,7 +214,7 @@ export function createMate(path: MateSource, opposite: TrackFrame, setting: Mate
     // 资料那一层照旧给出位置，好知道对向车在哪里收住
     if (!raw || (Math.abs(raw.offM) < ONCE_M && oneAt(m))) return null
     const side = raw.offM < 0 ? -1 : 1
-    return { offM: raw.offM + side * easedAt(m), at: easedFrom(m, raw.at, side), there: raw.there }
+    return { offM: raw.offM + side * movedAt(m), at: easedFrom(m, raw.at, side), there: raw.there }
   })
 
   const stopAt = (() => {
@@ -206,7 +224,9 @@ export function createMate(path: MateSource, opposite: TrackFrame, setting: Mate
       if (own !== undefined) return own
       const fromM = stopM - reach.behindM, toM = stopM + reach.aheadM, offs: number[] = []
       for (let m = fromM; m <= toM; m += 6) { const foot = footAt(m); if (foot) offs.push(foot.offM) }
-      const made = offs.length === 0 ? null : mateStopOf(offs, setting.platformsOf(index), nearM, { fromM, toM })
+      const stop = offs.length === 0 ? null : mateStopOf(offs, setting.platformsOf(index), nearM, { fromM, toM })
+      // 洞里两股近得两列车会叠在一起，站台在哪一侧都不画对向。4 号线南浦大桥就是上下两层，地图只有平面
+      const made = stop && stop.leastM < ROOMY.leastM - ROOMY.slackM && groundY - frame.at(stopM).y >= STACKED.deepM ? { ...stop, kind: 'blocked' as const } : stop
       known.set(key, made)
       return made
     }
@@ -216,9 +236,9 @@ export function createMate(path: MateSource, opposite: TrackFrame, setting: Mate
     const stopM = lapM === undefined ? own : own + Math.round((m - own) / lapM) * lapM
     return m > stopM - reach.behindM - marginM && m < stopM + reach.aheadM + marginM ? stopAt(index, stopM) ?? [] : []
   })
-  const isBlocked = (m: number) => stopsNear(m, 0).some(({ kind, fromM, toM }) => kind === 'blocked' && m > fromM && m < toM)
+  /** 洞里站厅按格算，两头各多盖到一格，对向也得多收一格，不然那几米里两股和两列车叠在一起 */
+  const isBlocked = (m: number): boolean => { const moreM = groundY - frame.at(m).y >= STACKED.deepM ? MATE_CELL_M : 0; return stopsNear(m, moreM).some(({ kind, fromM, toM }) => kind === 'blocked' && m > fromM - moreM && m < toM + moreM) }
 
-  const middleOf = (cell: number) => (cell + 0.5) * MATE_CELL_M, cellOf = (m: number) => Math.floor(m / MATE_CELL_M)
   /** 按格判断，画到哪里收住不会一段一段地闪 */
   const isStacked = memo(6000, (cell: number): boolean => { const m = middleOf(cell), foot = footAt(m); return foot !== null && Math.abs(foot.offM) < STACKED.nearM && groundY - frame.at(m).y > STACKED.deepM })
   /** 车站和它两头越分越开的一段，桥面一直连着，到两股道重新挨近为止 */
@@ -235,7 +255,8 @@ export function createMate(path: MateSource, opposite: TrackFrame, setting: Mate
     const m = middleOf(cell), foot = footAt(m)
     if (!foot) return false
     const awayM = Math.abs(foot.offM)
-    return awayM <= SHARED_M || (awayM <= SUNK_M && groundY - frame.at(m).y > 0) || (awayM <= ISLAND_M && isFlared(m))
+    const depthM = groundY - frame.at(m).y
+    return awayM <= SHARED_M || (awayM <= SUNK_M && depthM > 0) || (awayM <= LOW.wideM && Math.cos(foot.at.heading - frame.at(m).heading) < -LOW.alongCos && depthM > -LOW.upM && depthM < LOW.deepM) || (awayM <= ISLAND_M && isFlared(m))
   })
   /** 0 是跟本线取平，1 是照对向自己的标高 */
   const looseAt = (m: number): number => {
@@ -249,7 +270,8 @@ export function createMate(path: MateSource, opposite: TrackFrame, setting: Mate
     return t * t * (3 - 2 * t)
   }
   const sections = memo(6000, (m: number): Section => {
-    const own = frame.at(m), foot = footAt(m)
+    // 同一股刚岔开的那一格，起头照资料的位置，不拿本线顶替，不然一格里折出一两米
+    const own = frame.at(m), foot = footAt(m) ?? rawAt(m)
     if (!foot) return own
     const { at } = foot, heading = at.heading + Math.PI, y = own.y + (at.y - own.y) * looseAt(m), east = Math.cos(heading), south = Math.sin(heading), place = (lateral: number, height: number) => [at.x + east * lateral, y + height, at.z + south * lateral] as const
     return { x: at.x, y, z: at.z, heading, cant: 0, slope: own.slope, place, placeOnTrack: place }
@@ -277,7 +299,7 @@ export function createMate(path: MateSource, opposite: TrackFrame, setting: Mate
   }
   return {
     ownOf, easedAt,
-    oneAt,
+    oneAt, boreAt: (m) => bores.boreOf(cellOf(m)),
     thereOf: (m) => footAt(m)?.there ?? null,
     trainAt(there, nearM) {
       const m = ownOf(there, nearM)

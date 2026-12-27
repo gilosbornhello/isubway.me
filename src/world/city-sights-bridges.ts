@@ -1,3 +1,4 @@
+import { spanBridges } from '../line/span-bridges.ts'
 import type { Rgb } from './city-geometry.ts'
 import type { LandmarkPlace } from './city-landmarks.ts'
 import { steps, type Pen } from './city-landmarks-pen.ts'
@@ -100,11 +101,13 @@ function hangOpen(pen: Pen, bridge: SightBridge): void {
   }
 }
 
+/** 过江大桥另有一份资料的，这里只留名字 */
+const isSpan = ({ id }: SightBridge): boolean => spanBridges().some((own) => own.id === id)
 /** 塔、拱和外白渡桥，并进地标 */
 export function drawBridges(pen: Pen): LandmarkPlace[] {
   return SIGHT_DATA.bridges.map((bridge): LandmarkPlace => {
     const { id, name, kind, topM: { value: topM, level }, mainSpanM, tower = 'H', lengthM, wideM } = bridge, halfM = (mainSpanM?.value ?? 0) / 2
-    on(pen, bridge, () => {
+    if (!isSpan(bridge)) on(pen, bridge, () => {
       if (bridge.towersAt) drawOpen(pen, bridge)
       else if (kind === 'truss') drawTruss(pen, topM, lengthM?.value ?? 0, wideM?.value ?? 0)
       else if (kind === 'arch') drawArch(pen, topM, halfM)
@@ -118,6 +121,7 @@ export function drawBridges(pen: Pen): LandmarkPlace[] {
 export function drawCables(pen: Pen): void {
   for (const bridge of SIGHT_DATA.bridges) {
     const { kind, topM: { value: topM }, mainSpanM, cablesPerSide, tower = 'H' } = bridge
+    if (isSpan(bridge)) continue
     if (bridge.towersAt) { on(pen, bridge, () => { hangOpen(pen, bridge) }); continue }
     if (!mainSpanM || !cablesPerSide) continue
     const halfM = mainSpanM.value / 2, count = cablesPerSide.value

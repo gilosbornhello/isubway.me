@@ -59,6 +59,8 @@ export interface MetroWorld {
   readonly grip?: Grip
   /** 第几站上下客多花几步 */
   extraBoardTicks?(stop: number): number
+  /** 第几站的站台门，停偏多少米以内才开。没有站台门的是 null */
+  gateM?(stop: number): number | null
 }
 
 export type MetroDoor = 'closed' | 'opening' | 'open' | 'closing'
@@ -150,6 +152,9 @@ export function createMetroSim(stopsM: readonly number[], rules: MetroRules, fro
   const distanceOf = ({ x, stop }: MetroState): number => targetM(stop) - x
   const needOf = ({ v }: MetroState, distanceM: number): number => (v > 0 && distanceM > 0 ? v * v / (2 * distanceM) : 0)
 
+  /** 站台门对不上就没有人上下，门开好了随时能关。最后一站照旧等，到时间就算开完 */
+  const isShutOut = (now: MetroState): boolean => now.stop !== lastStop && Math.abs(distanceOf(now)) > (world.gateM?.(now.stop) ?? Infinity)
+
   function doorStep(now: MetroState, { door: request, blocked = false }: MetroCommand, events: MetroEvent[]): MetroState {
     const { tick, stop, door, doorTicks } = now
     const refuse = (reason: DoorRefusal): MetroState => { events.push({ type: 'doorRefused', tick, stop, reason }); return now }
@@ -172,7 +177,7 @@ export function createMetroSim(stopsM: readonly number[], rules: MetroRules, fro
       return { ...now, door: 'closed', doorTicks: 0, opened: null, stop: stop + 1 }
     }
     if (door === 'open') {
-      const boarded = now.boardTicks >= boardFor(stop), next = boarded ? now : { ...now, boardTicks: now.boardTicks + 1 }
+      const boarded = now.boardTicks >= boardFor(stop) || isShutOut(now), next = boarded ? now : { ...now, boardTicks: now.boardTicks + 1 }
       if (stop === lastStop && boarded) {
         events.push({ type: 'finished', tick, stop })
         return { ...next, finished: true }
@@ -274,7 +279,7 @@ export function createMetroSim(stopsM: readonly number[], rules: MetroRules, fro
       const progress = { closed: 0, opening: doorTicks / openTicks, open: 1, closing: 1 - doorTicks / closeTicks }[door]
       return {
         tick, timeS: tick * STEP_S, x, v, needMs2, emergency, creeping, assisting, needNeutral, finished,
-        door: { state: door, progress, locked: door === 'closed', side: state.opened, boarded: door === 'open' ? Math.min(1, state.boardTicks / boardFor(stop)) : 0 },
+        door: { state: door, progress, locked: door === 'closed', side: state.opened, boarded: door !== 'open' ? 0 : isShutOut(state) ? 1 : Math.min(1, state.boardTicks / boardFor(stop)) },
         stop: { index: stop, isLast: stop === lastStop, distanceM, alignment: awayM <= rules.alignM ? 'ok' : awayM > rules.recoverM ? 'away' : distanceM > 0 ? 'short' : 'over' },
         shouldBrake: !creeping && needMs2 >= rules.adviseMs2, isBraking: v !== 0 && drive < 0,
         progress: clamp((x - firstM) / (lastM - firstM), 0, 1),

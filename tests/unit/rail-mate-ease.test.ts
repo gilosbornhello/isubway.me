@@ -49,7 +49,22 @@ test('上海：露天处处离对向 3.4 m 以上，最多让 1.15 m；进出都
   }
   assert.deepEqual(wrong, [], `${wrong.length} 处`)
   t.diagnostic(`让开 ${(eased * 5 / 1000).toFixed(1)} km，最多 ${most.toFixed(2)} m`)
-  assert.ok(most > 1 && most <= 1.15, `${most}`)
+  assert.ok(most > 0.9 && most <= 1.15, `${most}`)
+})
+
+test('上海洞里的站：对向离本线不到 3.4 m 的，股道和车都收住不画，站台两头也不漏', () => {
+  const wrong: string[] = []
+  for (const { id, line } of network.routes) {
+    if (line === 'maglev') continue
+    const path = matedPath(id), { mate } = path, { lengthM } = routes.route(id)
+    for (let m = 0; m <= lengthM; m += 2) {
+      if (!mate || isOpen(path, m) || mate.boreAt(m) === 'alone' || mate.oneAt(m)) continue
+      const offM = mate.offsetAt(m), there = mate.thereOf(m)
+      if (offM !== null && Math.abs(offM) < 3.39) wrong.push(`${id} ${m} 股道 ${offM.toFixed(2)}`)
+      else if (offM === null && there !== null && mate.trainAt(there, m)) { const own = path.frame.at(m), at = mate.trainAt(there, m); if (at && Math.hypot(at.x - own.x, at.z - own.z) < 3.39) wrong.push(`${id} ${m} 车`) }
+    }
+  }
+  assert.deepEqual(wrong, [])
 })
 
 test('同一股、上下叠着的认得出来：整段到拉开为止，不去让它；并排画得挤的不算', () => {

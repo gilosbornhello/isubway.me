@@ -19,7 +19,7 @@ console.log('重建逐字节一致，结构校验通过')
 if (process.argv.includes('--report')) report(packs)
 
 function report({ network, city, corridor }: Packs): void {
-  const routes = createShanghaiRoutes(network), nameOf = new Map(network.stations.map((s) => [s.id, s.name.zh]))
+  const routes = createShanghaiRoutes({ ...network, hash: undefined }), nameOf = new Map(network.stations.map((s) => [s.id, s.name.zh]))
   for (const line of [...network.lines, ...network.separateLines]) {
     console.log(`\n## ${line.name.zh}（${line.stations.length} 站）`)
     for (const id of line.routes) {

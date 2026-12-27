@@ -1,8 +1,8 @@
 import type { Busy } from '../core/metro-events.ts'
-import { DRILLS, type DrillId, type DrillResult, type TryResult } from '../core/metro-drill.ts'
+import { DRILLS, isAligning, type DrillId, type DrillResult, type TryResult } from '../core/metro-drill.ts'
 import type { MeterReading } from '../core/metro-meter.ts'
 import { meanCloseS, type DutyScore, type DutyState } from '../core/metro-watch.ts'
-import type { DutyLine } from '../line/metro-practice.ts'
+import type { DrillLeg, DutyLine } from '../line/metro-practice.ts'
 import type { Sky } from '../line/metro-weather.ts'
 import { createCycle } from './metro-events.ts'
 import { button, el, openDialog } from './start.ts'
@@ -15,22 +15,25 @@ import { practiceText as words } from './text.practice.zh.ts'
 export interface PracticeChoice extends Sky { readonly busy: Busy; readonly line: string }
 export interface PracticeData {
   readonly choice: PracticeChoice
-  readonly lines: Readonly<Record<string, string>>
+  readonly lines: readonly { readonly line: string; readonly name: string; readonly leg: DrillLeg | null }[]
   readonly duty: readonly DutyLine[]
   bestDrill(id: DrillId, choice: PracticeChoice): number | null
   bestDuty(line: string, choice: PracticeChoice): number | null
 }
-export interface PracticeActions { readonly onDrill: (id: DrillId, choice: PracticeChoice) => void; readonly onDuty: (line: string, choice: PracticeChoice) => void; readonly onExit: (choice: PracticeChoice) => void }
+export interface PracticeActions { readonly onDrill: (id: DrillId, choice: PracticeChoice) => void; readonly onDuty: (line: string, choice: PracticeChoice) => void; readonly onShift: () => void; readonly onExit: (choice: PracticeChoice) => void }
 
-export function openPractice(root: HTMLElement, { choice: first, lines, duty, bestDrill, bestDuty }: PracticeData, { onDrill, onDuty, onExit }: PracticeActions): () => void {
+export function openPractice(root: HTMLElement, { choice: first, lines, duty, bestDrill, bestDuty }: PracticeData, { onDrill, onDuty, onShift, onExit }: PracticeActions): () => void {
   let choice = first
   const change = (next: Partial<PracticeChoice>): void => { choice = { ...choice, ...next }; show() }
   // 练习和值守各放一份天气和时段，选的是同一个
-  const createSky = () => createCycle(weatherText.label, weatherText.names, (next) => change({ weather: next })), skies = [createSky(), createSky()] as const, createHour = () => createCycle(weatherText.hour, weatherText.hours, (next) => change({ hour: next })), hours = [createHour(), createHour()] as const, where = createCycle(words.where, lines, (line) => change({ line })), busy = createCycle(eventText.busy.label, eventText.busy.names, (next) => change({ busy: next }))
+  const createSky = () => createCycle(weatherText.label, weatherText.names, (next) => change({ weather: next })), skies = [createSky(), createSky()] as const, createHour = () => createCycle(weatherText.hour, weatherText.hours, (next) => change({ hour: next })), hours = [createHour(), createHour()] as const, busy = createCycle(eventText.busy.label, eventText.busy.names, (next) => change({ busy: next }))
+  const where = el('select', '', ...lines.map(({ line, name, leg }) => { const option = el('option', '', leg ? words.leg(name, leg.from, leg.to, leg.km) : name); option.value = line; return option }))
+  where.setAttribute('aria-label', words.where)
+  where.addEventListener('change', () => change({ line: where.value }))
   const cards = DRILLS.map((id) => {
-    const best = el('strong', 'practice-best'), [from, to] = words.time[id], go = button('', 'practice-card', () => onDrill(id, choice))
-    go.append(el('span', 'practice-name', words.names[id]), el('span', 'practice-about', words.about[id]), el('span', 'practice-time', words.minutes(from, to)), best)
-    return { id, best, go }
+    const best = el('strong', 'practice-best'), time = el('span', 'practice-time'), go = button('', 'practice-card', () => onDrill(id, choice))
+    go.append(el('span', 'practice-name', words.names[id]), el('span', 'practice-about', words.about[id]), time, best)
+    return { id, best, time, go }
   })
   const posts = duty.map(({ ride, way, level }) => {
     const best = el('strong', 'practice-best'), go = button('', 'practice-card practice-post', () => onDuty(ride.line, choice))
@@ -39,8 +42,8 @@ export function openPractice(root: HTMLElement, { choice: first, lines, duty, be
     return { line: ride.line, best, go }
   })
   const page = el('main', 'menu practice',
-    el('header', 'practice-head', el('h1', '', words.title), el('p', '', words.note), button(words.exit, 'menu-secondary practice-exit', () => onExit(choice))),
-    el('section', 'practice-part', el('div', 'practice-row', el('h2', '', words.drills), where.node, skies[0].node, hours[0].node), el('div', 'practice-cards', ...cards.map(({ go }) => go))),
+    el('header', 'practice-head', el('h1', '', words.title), el('p', '', words.note), button(words.shift, 'menu-secondary practice-shift', onShift), button(words.exit, 'menu-secondary practice-exit', () => onExit(choice))),
+    el('section', 'practice-part', el('div', 'practice-row', el('h2', '', words.drills), where, skies[0].node, hours[0].node), el('div', 'practice-cards', ...cards.map(({ go }) => go))),
     posts.length === 0 ? el('section', 'practice-part', el('h2', '', words.duty), el('p', 'practice-note', words.watch.none)) : el('section', 'practice-part', el('div', 'practice-row', el('h2', '', words.duty), busy.node, skies[1].node, hours[1].node), el('p', 'practice-note', words.watch.about), el('div', 'practice-cards', ...posts.map(({ go }) => go)), el('p', 'practice-basis', words.watch.basis)),
   )
   page.setAttribute('aria-label', words.title)
@@ -48,9 +51,11 @@ export function openPractice(root: HTMLElement, { choice: first, lines, duty, be
   function show(): void {
     for (const sky of skies) sky.show(choice.weather)
     for (const hour of hours) hour.show(choice.hour)
-    where.show(choice.line)
+    where.value = choice.line
     busy.show(choice.busy)
-    for (const { id, best } of cards) { const score = bestDrill(id, choice); best.textContent = score === null ? words.noBest : words.best(words.score[id](score)) }
+    // 站距长的，一段就要好几分钟
+    const runS = lines.find(({ line }) => line === choice.line)?.leg?.runS ?? 0, long = runS > 180 ? Math.ceil(runS / 60) : 0
+    for (const { id, best, time } of cards) { const score = bestDrill(id, choice); best.textContent = score === null ? words.noBest : words.best(words.score[id](score)); const [from, to] = words.time[id], isLeg = long > 0 && !isAligning(id); time.textContent = words.minutes(isLeg ? long : from, isLeg ? long + 1 : to) }
     for (const { line, best } of posts) { const total = bestDuty(line, choice); best.textContent = total === null ? '' : words.watch.best(total) }
   }
   show()

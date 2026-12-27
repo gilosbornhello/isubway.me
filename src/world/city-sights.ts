@@ -207,7 +207,7 @@ export function hillHeightM(hill: Hill, awayM: number): number {
 }
 /** 山沟最多比山脊低几成。沟的位置没有资料，是推定，只为不像一个光滑的馒头 */
 const GULLY_SHARE = 0.42
-const WOODS: readonly Rgb[] = [[0.31, 0.39, 0.26], [0.32, 0.4, 0.265], [0.3, 0.38, 0.255]]
+export const WOODS: readonly Rgb[] = [[0.31, 0.39, 0.26], [0.32, 0.4, 0.265], [0.3, 0.38, 0.255]]
 /** 别的城的山高得多、又贴着线路，光滑的圆丘看着假：加山脊和山沟，树色深浅不一 */
 function drawWoodedHill(pen: Pen, hill: Hill): void {
   const { x, z } = spotOf(hill.at), count = 36, radiusM = hill.radiusM.value, seed = seedOf(hill.id) * 40

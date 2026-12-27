@@ -12,7 +12,8 @@ import { readCity } from './city-packs.ts'
 
 type Json = Readonly<Record<string, unknown>>
 interface Pick { readonly route: string; /** 起讫写中文站名 */ readonly from: string; readonly to: string; readonly title: string; readonly sights: readonly RideSight[]; readonly basis: string }
-interface PlayChoice { /** 每条线一趟，次序不用管 */ readonly rides: Readonly<Record<string, Pick>>; /** 练习用哪几条线 */ readonly drills: readonly string[] }
+interface PlayChoice { /** 每条线一趟，次序不用管 */ readonly rides: Readonly<Record<string, Pick>>; /** 练习用哪几条线 */ readonly drills: readonly string[]; /** 资料里写明、还没有做到的打算 */ readonly later?: Readonly<Record<string, Later>> }
+interface Later { readonly value: string; readonly level: 'official' | 'secondary'; readonly sources: readonly string[]; readonly note: string }
 
 const PLAY: Readonly<Record<string, PlayChoice>> = {
   shenzhen: {
@@ -117,12 +118,38 @@ const PLAY: Readonly<Record<string, PlayChoice>> = {
       'oedo': { route: 'oedo-tochomae-to-hikarigaoka', from: '青山一丁目', to: '国立竞技场', title: '直线电机小车，从三线换乘的站开出', sights: ['hub', 'underground'], basis: '代表列车用直线电机；青山一丁目能换银座线和半藏门线' },
     },
   },
+  moscow: {
+    drills: ['1', '4', '5', '12', 'mcc'],
+    later: {
+      '11': { value: '2026 年 1 月起试一列无人驾驶的车，不载客。打算 2027 年开始试着载客，2030 年全线改成无人驾驶。', level: 'secondary', sources: ['comnews-bkl', 'profile-bkl'], note: '驾驶室里现在有司机。平时载客的车照旧由司机开' },
+    },
+    rides: {
+      '1': { route: '1-bulvar-rokossovskogo-to-potapovo', from: '运动', to: '麻雀山', title: '钻出地面，停在高架上的麻雀山', sights: ['climb'], basis: '运动在地下，麻雀山在高架，中间出洞' },
+      '2': { route: '2-khovrino-to-alma-atinskaya', from: '剧院', to: '新库兹涅茨克', title: '从市中心往南开一站', sights: ['underground'], basis: '这一段全在地下' },
+      '3': { route: '3-pyatnitskoye-shosse-to-shchyolkovskaya', from: '阿尔巴特', to: '革命广场', title: '五节铰接车，从阿尔巴特开出', sights: ['hub', 'underground'], basis: '代表列车 5 节，一节分两段；阿尔巴特能换好几条线' },
+      '4': { route: '4-kuntsevskaya-to-aleksandrovsky-sad', from: '基辅', to: '斯摩棱斯克', title: '钻出来开一小段高架，再钻回地下', sights: ['hub'], basis: '两头在地下，中间一小段是高架；基辅能换好几条线' },
+      '4a': { route: '4a-aleksandrovsky-sad-to-moskva-city', from: '商业中心', to: '莫斯科城', title: '开到支线的终点莫斯科城', sights: ['terminus', 'underground'], basis: '莫斯科城是这个方向的终点' },
+      '5': { route: '5-outer', from: '文化公园', to: '十月', title: '在环线上开一站', sights: ['origin', 'underground'], basis: '这条交路从文化公园起，绕一圈' },
+      '6': { route: '6-medvedkovo-to-novoyasenevskaya', from: '梅德韦德科沃', to: '巴布什金', title: '从北边的起点开出', sights: ['origin', 'underground'], basis: '梅德韦德科沃是起点' },
+      '7': { route: '7-planernaya-to-kotelniki', from: '滑翔机', to: '斯霍德尼亚', title: '从起点滑翔机开出', sights: ['origin', 'underground'], basis: '滑翔机是起点' },
+      '8': { route: '8-tretyakovskaya-to-novokosino', from: '特列季亚科夫', to: '马克思主义者', title: '从起点特列季亚科夫开出', sights: ['origin', 'underground'], basis: '特列季亚科夫是起点' },
+      '8a': { route: '8a-delovoy-tsentr-to-aeroport-vnukovo', from: '佩赫季诺', to: '伏努科沃机场', title: '开到机场底下的终点', sights: ['terminus'], basis: '伏努科沃机场是这个方向的终点，站在地下，路上有一段高架' },
+      '9': { route: '9-altufyevo-to-bulvar-dmitriya-donskogo', from: '安尼诺', to: '德米特里·顿斯科伊林荫路', title: '开到南边的终点', sights: ['terminus', 'underground'], basis: '德米特里·顿斯科伊林荫路是这个方向的终点' },
+      '10': { route: '10-fiztekh-to-zyablikovo', from: '希皮洛夫', to: '贾布利科沃', title: '开到终点贾布利科沃', sights: ['terminus', 'underground'], basis: '贾布利科沃是这个方向的终点' },
+      '11': { route: '11-outer', from: '萨维奥洛沃', to: '彼得罗夫斯基公园', title: '在大环线上开一站', sights: ['origin', 'underground'], basis: '这条交路从萨维奥洛沃起，绕一圈' },
+      '12': { route: '12-bittsevsky-park-to-buninskaya-alleya', from: '旧卡恰洛沃街', to: '斯科别列夫街', title: '三节短车，从地下开上高架', sights: ['climb'], basis: '代表列车 3 节；旧卡恰洛沃街在地下，斯科别列夫街在高架，中间出洞' },
+      '15': { route: '15-nizhegorodskaya-to-nekrasovka', from: '卢哈曼诺夫', to: '涅克拉索夫卡', title: '开到终点涅克拉索夫卡', sights: ['terminus', 'underground'], basis: '涅克拉索夫卡是这个方向的终点' },
+      '16': { route: '16-zil-to-novomoskovskaya', from: '利哈乔夫工厂', to: '克里米亚', title: '从起点利哈乔夫工厂开出', sights: ['origin', 'underground'], basis: '利哈乔夫工厂是起点' },
+      '17': { route: '17-delovoy-tsentr-to-bulvar-generala-karbysheva', from: '民兵', to: '卡尔贝舍夫将军林荫路', title: '五站的短线，开到终点', sights: ['terminus', 'underground'], basis: '这条线现在 5 座站；卡尔贝舍夫将军林荫路是这个方向的终点' },
+      'mcc': { route: 'mcc-inner', from: '下诺夫哥罗德', to: '新霍赫罗夫卡', title: '地面上的环线铁路，头顶有接触网', sights: ['hub'], basis: '下诺夫哥罗德能换 11、15 号线；中央环线用接触网供电' },
+    },
+  },
   newyork: {
     drills: ['1', '7', 'a', 'l', 'q'],
     rides: {
       '1': { route: '1-van-cortlandt-park-242-st-to-south-ferry', from: '范科特兰公园-242 街', to: '238 街', title: '从起点在高架上开出', sights: ['origin', 'elevated'], basis: '范科特兰公园-242 街是起点，这一段全是高架' },
       '2': { route: '2-wakefield-241-st-to-flatbush-av-brooklyn-college', from: '华尔街（克拉克街）', to: '克拉克街', title: '从曼哈顿过东河，开到布鲁克林', sights: ['underground'], basis: '华尔街在曼哈顿，克拉克街在布鲁克林，这一段全在地下' },
-      '3': { route: '3-harlem-148-st-to-new-lots-av-new-lots', from: '哈莱姆-148 街', to: '145 街（莱诺克斯大道）', title: '从哈莱姆的起点开出', sights: ['origin', 'underground'], basis: '哈莱姆-148 街是起点' },
+      '3': { route: '3-harlem-148-st-to-new-lots-av-new-lots', from: '哈莱姆-148 街', to: '145 街（莱诺克斯大道）', title: '从哈莱姆的起点开出', sights: ['origin'], basis: '哈莱姆-148 街是起点' },
       '4': { route: '4-woodlawn-to-crown-hts-utica-av', from: '伍德罗恩', to: '莫肖卢公园道', title: '在布朗克斯的高架上开出', sights: ['origin', 'elevated'], basis: '伍德罗恩是起点，这一段全是高架' },
       '5': { route: '5-eastchester-dyre-av-to-flatbush-av-brooklyn-college', from: '伊斯彻斯特-代里大道', to: '贝彻斯特大道', title: '从起点在地面上开出', sights: ['origin'], basis: '伊斯彻斯特-代里大道是起点，这一段在地面' },
       '6': { route: '6-pelham-bay-park-to-brooklyn-bridge-city-hall', from: '佩勒姆湾公园', to: '布雷尔大道', title: '从高架上的起点开出', sights: ['origin', 'elevated'], basis: '佩勒姆湾公园是起点，这一段全是高架' },
@@ -133,7 +160,7 @@ const PLAY: Readonly<Record<string, PlayChoice>> = {
       'af': { route: 'af-inwood-207-st-to-far-rockaway-mott-av', from: '海滩 25 街', to: '远洛克威-莫特大道', title: '开到洛克威的终点', sights: ['elevated', 'terminus'], basis: '远洛克威-莫特大道是这个方向的终点，这一段全是高架' },
       'b': { route: 'b-bedford-park-blvd-to-brighton-beach', from: '贝德福德公园林荫路', to: '王桥路（大广场）', title: '从布朗克斯的起点开出', sights: ['origin', 'underground'], basis: '贝德福德公园林荫路是起点' },
       'c': { route: 'c-168-st-to-euclid-av', from: '81 街-自然历史博物馆', to: '72 街（第八大道）', title: '沿着中央公园西边往南开', sights: ['underground'], basis: '两站都在中央公园西边的路底下，这一段全在地下' },
-      'd': { route: 'd-norwood-205-st-to-coney-island-stillwell-av', from: '海湾 50 街', to: '康尼岛-斯提威尔大道', title: '开到海边的终点康尼岛', sights: ['elevated', 'terminus'], basis: '康尼岛-斯提威尔大道是这个方向的终点，这一段全是高架' },
+      'd': { route: 'd-norwood-205-st-to-coney-island-stillwell-av', from: '海湾 50 街', to: '康尼岛-斯提威尔大道', title: '开到海边的终点康尼岛', sights: ['terminus'], basis: '康尼岛-斯提威尔大道是这个方向的终点。这一段多半是高架，快到终点前有约 500 米在地面' },
       'e': { route: 'e-jamaica-center-york-college-to-world-trade-center', from: '坚尼街（第八大道）', to: '世界贸易中心', title: '开到终点世界贸易中心', sights: ['terminus', 'underground'], basis: '世界贸易中心是这个方向的终点' },
       'f': { route: 'f-jamaica-179-st-to-coney-island-stillwell-av', from: '史密斯-第九街', to: '第四大道-第九街', title: '在布鲁克林的高架上开一站', sights: ['elevated'], basis: '这一段全是高架' },
       'fx': { route: 'fx-jamaica-179-st-to-coney-island-stillwell-av', from: '牙买加-179 街', to: '169 街', title: '从皇后区的起点开出', sights: ['origin', 'underground'], basis: '牙买加-179 街是起点；快车在这一段也是每站都停' },
@@ -179,11 +206,19 @@ const NOT_FOUND = '自动化等级没有查到，先按有司机开'
 const DATED = /^\d{4} 年(?: \d{1,2} 月)?(?:的资料|运营公告)/
 /** 只为认得出快慢，不照任何真车 */
 const frontOf = (topKmh: number): keyof typeof FRONT_NAMES => (topKmh >= 120 ? 'fast' : topKmh >= 100 ? 'slant' : 'upright')
+/** 看过车型条目的照片、和按车速猜的不是一类的线。照片只看，没有入库，所以仍是推定 */
+const FRONTS_SEEN: Readonly<Record<string, Readonly<Record<string, keyof typeof FRONT_NAMES>>>> = {
+  shenzhen: { '12': 'slant' },
+  guangzhou: { '10': 'slant', '11': 'slant', '12e': 'slant', '12w': 'slant', gf: 'slant' },
+  tokyo: { hibiya: 'slant', chiyoda: 'slant', yurakucho: 'slant', fukutoshin: 'slant', hanzomon: 'slant', oedo: 'slant' },
+  beijing: { xijiao: 'fast' },
+}
 
-/** 几份资料说的最高速度不同，先照低的开，写成推定 */
-function topOf(line: string, own: CityFact<number>): CityFact<number> {
+/** 几份资料说的最高速度不同：代表列车已经定了照哪个说法开的照它，不然先照低的开。都写成推定 */
+function topOf(line: string, own: CityFact<number>, trainKmh?: number): CityFact<number> {
   if (own.value !== null) return own
-  const said = (own.claims ?? []).flatMap(({ value, source }) => (typeof value === 'number' ? [{ value, source }] : [])).sort((a, b) => a.value - b.value), [least] = said
+  const said = (own.claims ?? []).flatMap(({ value, source }) => (typeof value === 'number' ? [{ value, source }] : [])).sort((a, b) => a.value - b.value), [least] = said, driven = said.find(({ value }) => value === trainKmh)
+  if (driven && driven !== least) return { value: driven.value, level: 'inferred', source: driven.source, claims: said, note: own.note ?? fail(`${line} 没有写为什么照 ${driven.value} 开`) }
   return least ? { value: least.value, level: 'inferred', source: least.source, note: `${own.note ?? '说法不同'}：${said.map(({ value }) => value).join(' 和 ')} km/h。先照低的开` } : fail(`${line} 没有最高速度`)
 }
 
@@ -198,17 +233,21 @@ function routeNotes({ lines }: CityPack, network: CityNetwork): [string, CityFac
   }))
 }
 
-function cabsText(city: string, pack: CityPack, network: CityNetwork): string {
-  const { version, sources, lines } = pack
+function cabsText(city: string, pack: CityPack, network: CityNetwork, later: Readonly<Record<string, Later>> = {}): string {
+  const { id: cityId, version, sources, lines } = pack
   const base = shanghai('metro-cabs') as { readonly ways: Readonly<Record<string, Json>>; readonly play: Json; readonly levels: Json }, used = new Set(['design'])
   const cite = (id: string): string => { used.add(id); return id }
   /** 公开的分一手、二手；推定的都是本项目定的，另有依据也一起列出 */
   const factOf = <T>({ value, level, source, hand, note }: CityFact<T>, as: unknown = value) => ({
     value: as, level: level === 'public' ? (hand === 'first' ? 'official' : 'secondary') : level, sources: level === 'inferred' && source !== 'design' ? ['design', cite(source)] : [cite(source)], ...(note !== undefined && { note }),
   })
+  const trains = Object.values((readCity(cityId, 'metro-fleets') as { readonly fleets: Readonly<Record<string, { readonly line?: string; readonly topKmh: { readonly value: number } }>> }).fleets)
   const own = Object.fromEntries(Object.entries(lines).map(([id, line]) => {
-    const { automation, signalSystem, maxSpeedKmh } = line, topKmh = topOf(id, maxSpeedKmh), top = topKmh.value ?? 0
-    const way = automation.value === null
+    const { automation, signalSystem, maxSpeedKmh, cabSignal } = line, topKmh = topOf(id, maxSpeedKmh, trains.find((own) => own.line === id)?.topKmh.value), top = topKmh.value ?? 0
+    // 没有车内信号，系统不可能替司机开
+    const way = automation.value === null && cabSignal.value === false
+      ? { value: 'GoA1', level: 'inferred', sources: ['design', cite(automation.source)], note: `${automation.note ?? '没有查到按几级运行'}。按 GoA1 推` }
+      : automation.value === null
       ? { value: 'unknown', level: 'unknown', sources: [cite(automation.source)], note: `${automation.note ?? '没有查到按几级运行'}。先按有司机开` }
       : factOf(automation, `GoA${automation.value}`)
     // 几份资料说法不同的，并列写出来，不替人选
@@ -216,7 +255,8 @@ function cabsText(city: string, pack: CityPack, network: CityNetwork): string {
       ? { value: (signalSystem.claims ?? []).map(({ value }) => String(value)).join('，或 ') || '未知', level: signalSystem.claims?.length ? 'secondary' : 'unknown', sources: (signalSystem.claims ?? [signalSystem]).map(({ source }) => cite(source)), ...(signalSystem.note !== undefined && { note: signalSystem.note }) }
       : factOf(signalSystem)
     const cab = way.value === 'GoA4' ? 'lid' : 'screen'
-    return [id, { way, signal, topKmh: factOf(topKmh), cab: { value: cab, ...DESIGN, note: CAB_NOTE }, front: { value: frontOf(top), ...DESIGN } }]
+    const plan = later[id]
+    return [id, { way, ...(plan && { later: { ...plan, sources: plan.sources.map(cite) } }), signal, topKmh: { ...factOf(topKmh), ...(topKmh.claims && { claims: [...new Set(topKmh.claims.map(({ value }) => value))] }) }, cab: { value: cab, ...DESIGN, note: CAB_NOTE }, front: { value: FRONTS_SEEN[cityId]?.[id] ?? frontOf(top), ...DESIGN } }]
   }))
   const has = (id: string) => Object.values(own).some(({ way }) => way.value === id)
   const ways = { ...(has('GoA1') && { GoA1: BY_HAND }), ...base.ways, ...(has('unknown') && { unknown: { ...base.ways.GoA2, name: NOT_FOUND } }) }
@@ -288,7 +328,7 @@ function fail(message: string): never { throw new Error(message) }
 export type PlayFile = 'metro-cabs' | 'metro-rides' | 'metro-sound' | 'metro-stations'
 export function playTexts(city: string): Record<PlayFile, string> {
   const pack = readCity(city, 'pack') as CityPack, choice = PLAY[city] ?? fail(`${city} 还没有选段`)
-  return { 'metro-cabs': cabsText(pack.name.zh, pack, readCity(city, 'network') as CityNetwork), 'metro-rides': ridesText(pack, readCity(city, 'network') as CityNetwork, choice), 'metro-sound': soundText(pack, typesOf(city)), 'metro-stations': stationsText(pack) }
+  return { 'metro-cabs': cabsText(pack.name.zh, pack, readCity(city, 'network') as CityNetwork, choice.later), 'metro-rides': ridesText(pack, readCity(city, 'network') as CityNetwork, choice), 'metro-sound': soundText(pack, typesOf(city)), 'metro-stations': stationsText(pack) }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) for (const city of process.argv.slice(2)) for (const [name, own] of Object.entries(playTexts(city))) {

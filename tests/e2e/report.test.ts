@@ -80,7 +80,7 @@ describe('挑错和到站页', { concurrency: 2 }, () => {
     assert.equal((await pilot(page, () => false)).dialog, '港城路到了')
     await page.locator('.journey .chart').waitFor()
     const first = await page.locator('.journey').innerText()
-    assert.match(first, /停了 1 \/ 1 站/)
+    assert.match(first, /停了 2 \/ 2 站/)
     assert.match(first, /允许速度（推定）/)
     assert.match(await page.locator('path.chart-limit').getAttribute('d') ?? '', /^M/)
     assert.match(first, /还没有上一趟的曲线/)

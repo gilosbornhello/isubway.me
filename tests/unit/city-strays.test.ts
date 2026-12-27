@@ -50,7 +50,7 @@ test('strays 缺编号、站台、来源或说明的不收', () => {
 /** 地图登记的更正不许越积越多：能开的线，一座城超过 6 处，多半是地图那一带质量不行。只能看的线另计，不超过 15 处。同一处两个方向各写一条的只算一处 */
 test('各种登记加起来，能开的线每座城不超过 6 处，只能看的线不超过 15 处，和 docs/07 的表一样', () => {
   const doc = readFileSync(new URL('../../docs/07-城市包格式.md', import.meta.url), 'utf8')
-  for (const city of ['shenzhen', 'guangzhou', 'beijing', 'tokyo', 'moscow', 'newyork', 'hangzhou', 'suzhou', 'ningbo', 'wuxi', 'hefei', 'nanjing', 'xian', 'wuhan', 'chengdu', 'shenyang', 'nanchang', 'guiyang', 'changsha', 'jinan', 'kunming', 'fuzhou', 'zhengzhou', 'qingdao', 'changchun', 'dalian', 'tianjin', 'chongqing', 'bangkok', 'singapore', 'london', 'hongkong', 'osaka', 'kualalumpur', 'mexicocity', 'sfbay', 'paris', 'washington', 'chicago']) {
+  for (const city of ['shenzhen', 'guangzhou', 'beijing', 'tokyo', 'moscow', 'newyork', 'hangzhou', 'suzhou', 'ningbo', 'wuxi', 'hefei', 'nanjing', 'xian', 'wuhan', 'chengdu', 'shenyang', 'nanchang', 'guiyang', 'changsha', 'jinan', 'kunming', 'fuzhou', 'zhengzhou', 'qingdao', 'changchun', 'dalian', 'tianjin', 'chongqing', 'bangkok', 'singapore', 'london', 'hongkong', 'osaka', 'kualalumpur', 'mexicocity', 'sfbay', 'paris', 'washington', 'chicago', 'busan', 'riyadh', 'istanbul', 'madrid', 'tehran', 'delhi', 'seoul']) {
     const read = <T>(file: string) => JSON.parse(readFileSync(cityUrl(city, file), 'utf8')) as T // 格式由 data:check 核对
     const pack = read<CityPack>('pack.json'), network = read<CityNetwork>('network.json'), edits = editsOf(pack, network), { open, viewOnly } = editCounts(pack, network)
     assert.ok(open <= OPEN_MOST, `${city} 能开的线有 ${open} 处`)

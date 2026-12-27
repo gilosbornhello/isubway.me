@@ -1,14 +1,18 @@
+import { hillAt } from '../line/span-bridges.ts'
 import { DataTexture, DataUtils, DynamicDrawUsage, HalfFloatType, InstancedBufferAttribute, InstancedBufferGeometry, BufferAttribute, LinearFilter, LinearMipmapLinearFilter, Mesh, NearestFilter, RepeatWrapping, RGBAFormat, RGFormat, UnsignedByteType, type BufferGeometry, type Material, type PixelFormat, type Texture } from 'three'
 import type { Block } from './city-blocks.ts'
 import { chance } from './city-districts.ts'
 import type { Flat, Point } from './city-geometry.ts'
 import type { CityUniforms } from './city-material.ts'
 import { createHerd, type Lot, type Shrunk, type Sight } from './city-sight.ts'
-import { impostorPixels, SHEET } from './green-impostor.ts'
-import { ATLAS_PX, GRAIN_PX, grainPixels, leafPixels } from './green-leaves.ts'
+import { startGreenBake, type Pause } from './green-bake.ts'
+import { SHEET } from './green-impostor.ts'
+import { ATLAS_PX, GRAIN_PX } from './green-leaves.ts'
 import { boxCode, cardGreen, createGreenUniforms, LOD, SHADE_M, SPARE_M, SPARE_TURN, shadeGreen, solidGreen, type GreenUniforms } from './green-material.ts'
-import { buildPieces, MID_PIECES, NEAR_PIECES, PIECE_QUADS, PIECE_VERTICES, TABLE_WIDTH, THINGS, type Pieces, type ThingKind } from './green-shapes.ts'
+import { MID_PIECES, NEAR_PIECES, PIECE_QUADS, PIECE_VERTICES, TABLE_WIDTH, THINGS, type Pieces, type ThingKind } from './green-shapes.ts'
 import { formOf, kindOf, SEASON, SHAPES, speciesAt, tintsOf } from './green-species.ts'
+import { cityRaw } from '../line/city-facts.ts'
+import type { CityTrees } from '../line/city-trees.ts'
 
 // 树、灌木和小件的绘制：近处的一次画完，远处的小图一次，地上的影子一次。
 
@@ -22,7 +26,7 @@ export interface Green {
   /** 地面也用它的细纹理 */
   readonly uniforms: GreenUniforms
   /** 画贴图、排数表，一步一步来 */
-  build(): Generator<void>
+  build(): Generator<Pause | void>
   /** isReal 是按真实地块种的，不必再让。isSpare 是密林里多出来的，只画到两百多米 */
   plant(trees: readonly Tree[], isReal?: boolean, isSpare?: boolean): Lot
   /** 从此示意的树让开 isTaken 的地方；中心附近已经种下的也收掉 */
@@ -61,6 +65,7 @@ function smooth(own: DataTexture): DataTexture {
 
 export function createGreen(uniforms: CityUniforms, sun: Point, quad: BufferGeometry): Green {
   const own = createGreenUniforms(tintsOf(SEASON)), textures: Texture[] = [], stands: Stand[] = []
+  const oven = startGreenBake({ sunRad: Math.asin(sun.y), trees: cityRaw('city-trees') as CityTrees | undefined ?? null, season: SEASON }) // 格式由 city-trees.test.ts 查
   const materials = { card: cardGreen(uniforms, own), shade: shadeGreen(uniforms, own), solid: solidGreen(uniforms, own) }
   const cards = createHerd([{ base: quad, material: materials.card, order: 0 }], sun), shades = createHerd([{ base: quad, material: materials.shade, order: SHADE_ORDER }], sun), solid = createSolid(materials.solid)
   let taken: (x: number, z: number) => boolean = () => false, pieces: Pieces | null = null, things: readonly Placement[] = [], thingLot: Lot | null = null, close: Close[] = [], cells: Map<string, Flat[]> | null = null, closeAt: Flat | null = null, isStale = true, pieceCount = 0
@@ -84,7 +89,7 @@ export function createGreen(uniforms: CityUniforms, sun: Point, quad: BufferGeom
   return {
     meshes: [...cards.meshes, ...shades.meshes, solid.mesh], uniforms: own,
     *build() {
-      const leaves = yield* leafPixels(), made = yield* buildPieces(), sheet = yield* impostorPixels(made.trees, leaves, Math.asin(sun.y)), grain = yield* grainPixels()
+      const { pieces: made, leaves, sheet, grain } = yield* oven.take()
       const half = new Uint16Array(made.data.length)
       for (let i = 0; i < half.length; i++) half[i] = DataUtils.toHalfFloat(made.data[i] ?? 0)
       const forms = texture(half, TABLE_WIDTH, made.rows, RGBAFormat, HalfFloatType), stones = smooth(texture(grain, GRAIN_PX, GRAIN_PX, RGBAFormat, UnsignedByteType))
@@ -104,7 +109,7 @@ export function createGreen(uniforms: CityUniforms, sun: Point, quad: BufferGeom
       const at = new Float32Array(trees.length * 4), size = new Float32Array(trees.length * 4)
       trees.forEach(({ x, z, eastWestM, baseM, tone, species = speciesAt(x, z) }, i) => {
         const pick = chance(Math.floor(x * 8), Math.floor(z * 8), 74), form = formOf(species, pick), { crownM, heightM } = kindOf(form), scale = Math.max(SCALE.least, Math.min(SCALE.most, eastWestM * SCALE.wider / crownM))
-        at.set([x, z, baseM, pick * 40 + (isSpare ? SPARE_TURN : 0)], i * 4)
+        at.set([x, z, baseM + hillAt({ x, z }), pick * 40 + (isSpare ? SPARE_TURN : 0)], i * 4)
         size.set(!isReal && taken(x, z) ? NONE : [crownM * scale, heightM * scale, crownM * scale, form + Math.min(0.97, tone * 0.97)], i * 4)
       })
       const beyondM = isSpare ? SPARE_M : undefined, lot = cards.add(at, size, beyondM)
@@ -171,6 +176,7 @@ export function createGreen(uniforms: CityUniforms, sun: Point, quad: BufferGeom
     },
     count: () => ({ trees: stands.reduce((sum, { at }) => sum + at.length / 4, 0), things: things.length, pieces: pieceCount }),
     dispose() {
+      oven.stop()
       for (const mesh of [...cards.meshes, ...shades.meshes, solid.mesh]) mesh.geometry.dispose()
       for (const material of Object.values(materials)) material.dispose()
       for (const own2 of textures) own2.dispose()

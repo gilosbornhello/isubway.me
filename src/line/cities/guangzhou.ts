@@ -25,6 +25,7 @@ export const GUANGZHOU: CityEntry = {
     'metro-sound': new URL('../../../data/guangzhou/metro-sound.json', import.meta.url).href,
     'metro-stations': new URL('../../../data/guangzhou/metro-stations.json', import.meta.url).href,
     'metro-traffic': new URL('../../../data/guangzhou/metro-traffic.json', import.meta.url).href,
+    'metro-transfers': new URL('../../../data/guangzhou/metro-transfers.json', import.meta.url).href,
     'sight-shapes': new URL('../../../data/guangzhou/sight-shapes.json', import.meta.url).href,
     'street-scenes': new URL('../../../data/guangzhou/street-scenes.json', import.meta.url).href,
     'street-style': new URL('../../../data/guangzhou/street-style.json', import.meta.url).href,

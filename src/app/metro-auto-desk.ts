@@ -1,5 +1,6 @@
 import '../styles/metro-auto.css'
 import { aimOf, type AutoAim, type AutoAsk, type AutoLimit, type AutoPlan } from '../core/metro-auto.ts'
+import { cruiseShares, LEAST_CRUISE, LEAST_TIMED_CRUISE } from '../core/metro-score.ts'
 import type { MetroRules, MetroSnapshot } from '../core/metro.ts'
 import { AUTO_PLAY, autoLevelOf, lineCabOf, shapeOfTrain, trainOf, trainsOf, wayOf, type Train } from '../line/metro-cabs.ts'
 import type { TripPlan } from '../line/metro-drive.ts'
@@ -54,6 +55,14 @@ export interface AutoHow {
   readonly isDuty?: boolean
   /** 按时刻表开时几步关门，见 AutoPlan */
   readonly closeAtTick?: readonly number[]
+  /** 按时刻表开时晚了多少秒，见 AutoPlan */
+  readonly lateS?: (now: MetroSnapshot) => number
+  /** 每站停多久，秒。按时刻表开时由 closeAtTick 管 */
+  readonly dwellS?: readonly number[]
+  /** 自动停车在哪几站短一点，见 AutoPlan */
+  readonly misses?: readonly number[] | undefined
+  /** 每站的站台门，见 TripSetup */
+  readonly gatesM?: readonly (number | null)[]
 }
 export interface AutoDesk {
   trainOf(route: string): Train
@@ -130,12 +139,13 @@ export function createAutoDesk({ root, page, window: view, nameOf, lineNameOf, o
   function redraw(): void { if (shown) card.show(shown.info.line, trainsOf(shown.id), chosen(shown.id).fleet.id, isUsual) }
 
   /** 没有要玩家做的，就说列车自己在做什么 */
-  function doing(pilot: AutoPilot, { v, door, stop, emergency, shouldBrake, isBraking, creeping }: MetroSnapshot): string {
+  function doing(pilot: AutoPilot, now: MetroSnapshot, asks: AutoAsk | null): string {
+    const { v, door, stop, emergency, shouldBrake, isBraking, creeping } = now, restS = Math.ceil(pilot.closeInS(now) ?? 0)
     const station = nameOf(trip?.plan.stations[stop.index] ?? '')
     if (emergency) return autoText.stopping
     if (door.state === 'opening') return autoText.opening
     if (door.state === 'closing') return autoText.closing
-    if (door.state === 'open') return autoText.boarding
+    if (door.state === 'open') return restS === 0 ? autoText.boarding : asks === 'close' ? autoText.canClose(restS) : autoText.closesIn(restS)
     if (creeping) return autoText.aligning
     if (v === 0) return pilot.isHeld ? autoText.recovering : stop.alignment === 'ok' ? autoText.opening : autoText.leaving
     return (shouldBrake || isBraking) && stop.distanceM < 600 ? autoText.braking(station) : autoText.going(station)
@@ -152,10 +162,11 @@ export function createAutoDesk({ root, page, window: view, nameOf, lineNameOf, o
     },
     get isUsual() { return isUsual },
     restore(next, id) { isUsual = next; train = id; onUsual(next); redraw() },
-    begin(route, plan, { live, isDuty = false, closeAtTick } = {}) {
+    begin(route, plan, { live, isDuty = false, closeAtTick, lateS, dwellS, misses, gatesM } = {}) {
       closeCard()
       const { fleet } = chosen(route.id), rules: MetroRules = rulesOf(fleet), level = isDuty ? 'GoA3' : autoLevelOf(route.info.line)
-      const fixed = tripLimits(limitsOf(route.id), plan, route.loop), auto: AutoPlan = { level, rules, play: AUTO_PLAY, stops: plan.stations.length, lengthM: fleet.lengthM, get limits() { return live ? live() : fixed }, ...(closeAtTick && { closeAtTick }) }
+      const fixed = tripLimits(limitsOf(route.id), plan, route.loop), auto: AutoPlan = { level, rules, play: AUTO_PLAY, stops: plan.stations.length, ...(gatesM && { gatesM }), lengthM: fleet.lengthM, get limits() { return live ? live() : fixed }, 
+        ...(closeAtTick ? { closeAtTick } : dwellS && { dwellS: dwellS.map((own, i) => (i === 0 ? 0 : own)) }), ...(lateS && { lateS }), ...(misses && level === 'GoA2' && { misses }), cruise: cruiseShares({ stopsM: plan.stopsM, limits: fixed, lengthM: fleet.lengthM }, rules, closeAtTick ? LEAST_TIMED_CRUISE : LEAST_CRUISE) }
       const pilot = isUsual || isDuty ? createAutoPilot(auto) : null
       trip = { pilot, auto, plan, route, wasOn: pilot !== null }
       line.textContent = wayLine(route.info.line, fleet)
@@ -166,8 +177,10 @@ export function createAutoDesk({ root, page, window: view, nameOf, lineNameOf, o
       const { pilot, auto, route } = trip, isAuto = pilot?.isOn ?? false, asks = pilot?.ask(now) ?? null
       if (pilot && isAuto !== trip.wasOn) say(isAuto ? autoText.handedBack : autoText.tookOver)
       trip.wasOn = isAuto
+      // 还没停够时间也可以关门，只是不催
+      const isEarly = asks === 'close' && (pilot?.closeInS(now) ?? 0) > 0, isAsking = asks !== null && !isEarly
       desk.update(pilot && !now.finished ? { isOn: isAuto, ask: asks, kmh: Math.round(Math.abs(now.v) * 3.6), manualNote: wayOf(lineCabOf(route.info.line).way.value).manual?.value ?? null } : null)
-      return { isAuto, aim: aimOf(now, auto), guide: pilot && isAuto ? { line: asks ? autoText.ask[asks] : doing(pilot, now), isAsking: asks !== null, asks } : null }
+      return { isAuto, aim: aimOf(now, auto, isAuto), guide: pilot && isAuto ? { line: asks && isAsking ? autoText.ask[asks] : doing(pilot, now, asks), isAsking, asks } : null }
     },
     driven(now) {
       if (!trip?.pilot) return null

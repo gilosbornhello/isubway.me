@@ -189,7 +189,7 @@ function describeEmergencies({ line, events }: ResultData, nameOf: (station: num
 
 /** 评分由限速规则那条线给，形状与三站的成绩单相同。没有就不列分数 */
 export type JourneyCard = Pick<ScoreCard, 'items' | 'total' | 'medal' | 'reasons' | 'advice'>
-export interface JourneyData extends Pick<ChartData, 'samples' | 'stops' | 'isLimitInferred'> {
+export interface JourneyData extends Pick<ChartData, 'samples' | 'stops' | 'isLimitInferred' | 'previousName'> {
   readonly previous: PastCurve | null
   readonly card: JourneyCard | null
 }
@@ -197,7 +197,7 @@ export interface JourneyData extends Pick<ChartData, 'samples' | 'stops' | 'isLi
 const ALIGNED_M = 0.25
 
 /** 停站表和曲线，放进到站页里。有成绩单时，前面加上总分和五项 */
-export function describeJourney({ samples, stops, previous, card, isLimitInferred = false }: JourneyData): HTMLElement {
+export function describeJourney({ samples, stops, previous, previousName, card, isLimitInferred = false }: JourneyData): HTMLElement {
   const { stops: words } = resultText, called = stops.slice(1), stopped = called.flatMap(({ errorM }) => errorM ?? []), nameOf = (station: number): string => stops[station]?.name ?? ''
   const list = el('ol', 'journey-stops', ...stops.map(({ name, errorM }, i) => {
     const row = el('li', '', el('span', '', name), el('strong', '', errorM === null ? (i === 0 ? words.start : words.missed) : words.error(errorM)))
@@ -207,7 +207,7 @@ export function describeJourney({ samples, stops, previous, card, isLimitInferre
   list.setAttribute('aria-label', words.title)
   const node = el('div', 'journey',
     ...(card ? [describeCard(card, nameOf), el('p', 'result-advice', adviceOf(card, nameOf, samples, stops))] : []),
-    createChart({ samples, stops, previous: previous?.samples ?? null, isPreviousStale: previous?.isStale ?? false, isLimitInferred }),
+    createChart({ samples, stops, previous: previous?.samples ?? null, isPreviousStale: previous?.isStale ?? false, previousName, isLimitInferred }),
     el('p', 'journey-summary', words.summary(stopped.length, called.length, stopped.filter((errorM) => Math.abs(errorM) <= ALIGNED_M).length), el('span', '', words.legend)),
     list, ...(card ? [] : [el('p', 'chart-remark', words.unscored)]))
   return node

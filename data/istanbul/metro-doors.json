@@ -1,0 +1,1106 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "stations": {
+      "title": "İstanbul Metrosu 各站条目（逐站）",
+      "publisher": "土耳其文维基百科编者",
+      "url": "https://tr.wikipedia.org/wiki/İstanbul_Metrosu",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "每座站的开通日、几座岛式几座侧式站台、站台示意图、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "m1a": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "m1a-yenikapi-to-ataturk-airport"
+        ],
+        "stations": [
+          "m1a/yenikapi",
+          "m1a/bakirkoy-incirli",
+          "m1a/atakoy-sirinevler"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "m1a-yenikapi-to-ataturk-airport",
+          "m1a-ataturk-airport-to-yenikapi"
+        ],
+        "stations": [
+          "m1a/emniyet-fatih",
+          "m1a/davutpasa-ytu",
+          "m1a/merter",
+          "m1a/bahcelievler"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "m1a-ataturk-airport-to-yenikapi"
+        ],
+        "stations": [
+          "m1a/topkapi-ulubatli"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写侧式站台，靠右行车应开右，地图量出来站台在左边，没有定论",
+        "routes": [
+          "m1a-ataturk-airport-to-yenikapi"
+        ],
+        "stations": [
+          "m1a/yenikapi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m1a-yenikapi-to-ataturk-airport",
+          "m1a-ataturk-airport-to-yenikapi"
+        ],
+        "stations": [
+          "m1a/aksaray",
+          "m1a/bayrampasa-maltepe",
+          "m1a/sagmalcilar",
+          "m1a/kocatepe",
+          "m1a/yenibosna",
+          "m1a/ataturk-airport"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m1a-yenikapi-to-ataturk-airport"
+        ],
+        "stations": [
+          "m1a/dtm-istanbul-fuar-merkezi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "m1a-yenikapi-to-ataturk-airport"
+        ],
+        "stations": [
+          "m1a/topkapi-ulubatli"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "m1a-yenikapi-to-ataturk-airport",
+          "m1a-ataturk-airport-to-yenikapi"
+        ],
+        "stations": [
+          "m1a/terazidere",
+          "m1a/zeytinburnu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "m1a-ataturk-airport-to-yenikapi"
+        ],
+        "stations": [
+          "m1a/bakirkoy-incirli",
+          "m1a/atakoy-sirinevler"
+        ]
+      },
+      {
+        "side": "both",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。条目的示意图：两座岛、三股道，往机场走中间一股，2、3 号站台都给它上下车。按图推",
+        "single": true,
+        "routes": [
+          "m1a-yenikapi-to-ataturk-airport"
+        ],
+        "stations": [
+          "m1a/otogar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "m1a-ataturk-airport-to-yenikapi"
+        ],
+        "stations": [
+          "m1a/otogar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "m1a-ataturk-airport-to-yenikapi"
+        ],
+        "stations": [
+          "m1a/dtm-istanbul-fuar-merkezi"
+        ]
+      }
+    ],
+    "m1b": [
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写侧式站台，靠右行车应开右，地图量出来站台在左边，没有定论",
+        "routes": [
+          "m1b-yenikapi-to-kirazli"
+        ],
+        "stations": [
+          "m1b/yenikapi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "m1b-kirazli-to-yenikapi"
+        ],
+        "stations": [
+          "m1b/yenikapi",
+          "m1b/topkapi-ulubatli"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "m1b-yenikapi-to-kirazli",
+          "m1b-kirazli-to-yenikapi"
+        ],
+        "stations": [
+          "m1b/emniyet-fatih"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m1b-yenikapi-to-kirazli",
+          "m1b-kirazli-to-yenikapi"
+        ],
+        "stations": [
+          "m1b/aksaray",
+          "m1b/bayrampasa-maltepe",
+          "m1b/sagmalcilar",
+          "m1b/kocatepe",
+          "m1b/menderes",
+          "m1b/ucyuzlu",
+          "m1b/bagcilar-meydan",
+          "m1b/kirazli"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "m1b-yenikapi-to-kirazli"
+        ],
+        "stations": [
+          "m1b/topkapi-ulubatli"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "m1b-yenikapi-to-kirazli",
+          "m1b-kirazli-to-yenikapi"
+        ],
+        "stations": [
+          "m1b/otogar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。条目的示意图：往基拉兹勒停 2 号，站台在行车方向右边。两座站台有一座夹在两股道中间，所以地图上两股隔 11 到 15 米。按图推",
+        "single": true,
+        "routes": [
+          "m1b-yenikapi-to-kirazli"
+        ],
+        "stations": [
+          "m1b/esenler"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。条目的示意图：往耶尼卡帕停 1 号，夹在两股道中间，在行车方向左边。所以地图上两股隔 11 到 15 米。按图推",
+        "single": true,
+        "routes": [
+          "m1b-kirazli-to-yenikapi"
+        ],
+        "stations": [
+          "m1b/esenler"
+        ]
+      }
+    ],
+    "m2": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "m2-yenikapi-to-haciosman"
+        ],
+        "stations": [
+          "m2/yenikapi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "m2-haciosman-to-yenikapi"
+        ],
+        "stations": [
+          "m2/sanayi-mahallesi"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "m2-haciosman-to-yenikapi"
+        ],
+        "stations": [
+          "m2/yenikapi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m2-yenikapi-to-haciosman",
+          "m2-haciosman-to-yenikapi"
+        ],
+        "stations": [
+          "m2/vezneciler-istanbul-universitesi",
+          "m2/sishane",
+          "m2/taksim",
+          "m2/osmanbey",
+          "m2/sisli-mecidiyekoy",
+          "m2/gayrettepe",
+          "m2/levent",
+          "m2/4-levent",
+          "m2/itu-ayazaga",
+          "m2/ataturk-oto-sanayi",
+          "m2/darussafaka",
+          "m2/haciosman"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "m2-yenikapi-to-haciosman",
+          "m2-haciosman-to-yenikapi"
+        ],
+        "stations": [
+          "m2/halic"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。条目的示意图：往哈吉奥斯曼停 1 号，在两股正线中间，行车方向左边；支线另用 3 号。按图推",
+        "single": true,
+        "routes": [
+          "m2-yenikapi-to-haciosman"
+        ],
+        "stations": [
+          "m2/sanayi-mahallesi"
+        ]
+      }
+    ],
+    "m2s": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "m2s-sanayi-mahallesi-to-seyrantepe"
+        ],
+        "stations": [
+          "m2s/sanayi-mahallesi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "m2s-seyrantepe-to-sanayi-mahallesi"
+        ],
+        "stations": [
+          "m2s/sanayi-mahallesi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "m2s-sanayi-mahallesi-to-seyrantepe",
+          "m2s-seyrantepe-to-sanayi-mahallesi"
+        ],
+        "stations": [
+          "m2s/seyrantepe"
+        ]
+      }
+    ],
+    "m3": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "m3-bakirkoy-sahil-to-kayasehir-merkez",
+          "m3-kayasehir-merkez-to-bakirkoy-sahil"
+        ],
+        "stations": [
+          "m3/bakirkoy-sahil"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "m3-kayasehir-merkez-to-bakirkoy-sahil"
+        ],
+        "stations": [
+          "m3/onurkent"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m3-bakirkoy-sahil-to-kayasehir-merkez",
+          "m3-kayasehir-merkez-to-bakirkoy-sahil"
+        ],
+        "stations": [
+          "m3/ozgurluk-meydani",
+          "m3/incirli",
+          "m3/haznedar",
+          "m3/ilkyuva",
+          "m3/yildiztepe",
+          "m3/molla-gurani",
+          "m3/kirazli",
+          "m3/yenimahalle-m3",
+          "m3/istoc",
+          "m3/ikitelli-sanayi",
+          "m3/turgut-ozal",
+          "m3/siteler",
+          "m3/basak-konutlari",
+          "m3/basaksehir-metrokent",
+          "m3/toplu-konutlar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m3-bakirkoy-sahil-to-kayasehir-merkez"
+        ],
+        "stations": [
+          "m3/onurkent"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。条目写两座侧式，示意图中间还有一股道，所以两股正线隔得远。按靠右行车推",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "m3-bakirkoy-sahil-to-kayasehir-merkez",
+          "m3-kayasehir-merkez-to-bakirkoy-sahil"
+        ],
+        "stations": [
+          "m3/mahmutbey"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "m3-bakirkoy-sahil-to-kayasehir-merkez",
+          "m3-kayasehir-merkez-to-bakirkoy-sahil"
+        ],
+        "stations": [
+          "m3/sehir-hastanesi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "m3-bakirkoy-sahil-to-kayasehir-merkez",
+          "m3-kayasehir-merkez-to-bakirkoy-sahil"
+        ],
+        "stations": [
+          "m3/kayasehir-merkez"
+        ]
+      }
+    ],
+    "m4": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m4-kadikoy-to-sabiha-gokcen-airport",
+          "m4-sabiha-gokcen-airport-to-kadikoy"
+        ],
+        "stations": [
+          "m4/kadikoy",
+          "m4/ayrilik-cesmesi",
+          "m4/acibadem",
+          "m4/unalan",
+          "m4/goztepe",
+          "m4/yenisahra",
+          "m4/kozyatagi",
+          "m4/bostanci-m4",
+          "m4/kucukyali",
+          "m4/maltepe",
+          "m4/huzurevi",
+          "m4/gulsuyu",
+          "m4/esenkent",
+          "m4/hastane-adliye",
+          "m4/soganlik",
+          "m4/kartal",
+          "m4/yakacik-adnan-kahveci",
+          "m4/pendik",
+          "m4/tavsantepe",
+          "m4/fevzi-cakmak-hastane",
+          "m4/yayalar-seyhli",
+          "m4/kurtkoy"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "m4-kadikoy-to-sabiha-gokcen-airport",
+          "m4-sabiha-gokcen-airport-to-kadikoy"
+        ],
+        "stations": [
+          "m4/sabiha-gokcen-airport"
+        ]
+      }
+    ],
+    "m5": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "m5-uskudar-to-sultanbeyli",
+          "m5-sultanbeyli-to-uskudar"
+        ],
+        "stations": [
+          "m5/uskudar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "m5-sultanbeyli-to-uskudar"
+        ],
+        "stations": [
+          "m5/necip-fazil"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m5-uskudar-to-sultanbeyli",
+          "m5-sultanbeyli-to-uskudar"
+        ],
+        "stations": [
+          "m5/fistikagaci",
+          "m5/baglarbasi",
+          "m5/altunizade",
+          "m5/kisikli",
+          "m5/bulgurlu",
+          "m5/umraniye",
+          "m5/carsi",
+          "m5/yamanevler",
+          "m5/cakmak",
+          "m5/ihlamurkuyu",
+          "m5/altinsehir",
+          "m5/imam-hatip-lisesi",
+          "m5/dudullu",
+          "m5/cekmekoy",
+          "m5/meclis",
+          "m5/sarigazi",
+          "m5/sancaktepe-sehir-hastanesi",
+          "m5/sancaktepe",
+          "m5/samandira-merkez",
+          "m5/veysel-karani",
+          "m5/hasanpasa",
+          "m5/sultanbeyli"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m5-uskudar-to-sultanbeyli"
+        ],
+        "stations": [
+          "m5/necip-fazil"
+        ]
+      }
+    ],
+    "m6": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m6-levent-to-bogazici-universitesi-hisarustu",
+          "m6-bogazici-universitesi-hisarustu-to-levent"
+        ],
+        "stations": [
+          "m6/levent",
+          "m6/nispetiye",
+          "m6/etiler"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "m6-levent-to-bogazici-universitesi-hisarustu",
+          "m6-bogazici-universitesi-hisarustu-to-levent"
+        ],
+        "stations": [
+          "m6/bogazici-universitesi-hisarustu"
+        ]
+      }
+    ],
+    "m7": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m7-mecidiyekoy-to-mahmutbey",
+          "m7-mahmutbey-to-mecidiyekoy"
+        ],
+        "stations": [
+          "m7/mecidiyekoy",
+          "m7/caglayan",
+          "m7/nurtepe",
+          "m7/circir",
+          "m7/veysel-karani-aksemsettin",
+          "m7/yesilpinar",
+          "m7/yenimahalle-m7",
+          "m7/karadeniz-mahallesi",
+          "m7/giyimkent-tekstilkent",
+          "m7/oruc-reis",
+          "m7/goztepe-mahallesi",
+          "m7/mahmutbey"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "m7-mecidiyekoy-to-mahmutbey"
+        ],
+        "stations": [
+          "m7/kagithane"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "m7-mahmutbey-to-mecidiyekoy"
+        ],
+        "stations": [
+          "m7/alibeykoy"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "m7-mahmutbey-to-mecidiyekoy"
+        ],
+        "stations": [
+          "m7/kagithane"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "m7-mecidiyekoy-to-mahmutbey"
+        ],
+        "stations": [
+          "m7/alibeykoy"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "m7-mecidiyekoy-to-mahmutbey",
+          "m7-mahmutbey-to-mecidiyekoy"
+        ],
+        "stations": [
+          "m7/kazim-karabekir-m7"
+        ]
+      }
+    ],
+    "m7y": [
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "stations",
+        "note": "两份说法对不上：条目写只用 1 号站台那一股来回开，照示意图往梅吉迪耶柯伊开右、往耶尔德兹开左；地图给两个方向各画一股，往梅吉迪耶柯伊那一股的站台在左边。没有定论",
+        "routes": [
+          "m7y-yildiz-to-mecidiyekoy",
+          "m7y-mecidiyekoy-to-yildiz"
+        ],
+        "stations": [
+          "m7y/yildiz",
+          "m7y/fulya"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "stations",
+        "note": "条目写这一段只用 1 号站台那一股来回开，地图却给两个方向各画一股，1 号站台在哪一股没有写，开哪侧没有定论",
+        "routes": [
+          "m7y-yildiz-to-mecidiyekoy",
+          "m7y-mecidiyekoy-to-yildiz"
+        ],
+        "stations": [
+          "m7y/mecidiyekoy"
+        ]
+      }
+    ],
+    "m8": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "m8-bostanci-m8-to-parseller",
+          "m8-parseller-to-bostanci-m8"
+        ],
+        "stations": [
+          "m8/bostanci-m8"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m8-bostanci-m8-to-parseller",
+          "m8-parseller-to-bostanci-m8"
+        ],
+        "stations": [
+          "m8/emin-ali-pasa",
+          "m8/aysekadin",
+          "m8/kozyatagi",
+          "m8/kucukbakkalkoy",
+          "m8/icerenkoy",
+          "m8/mevlana",
+          "m8/imes",
+          "m8/modoko-keyap",
+          "m8/dudullu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。条目写两座侧式，示意图中间还有一股道，所以两股正线隔得远。按靠右行车推",
+        "also": [
+          {
+            "source": "osm-platforms"
+          }
+        ],
+        "routes": [
+          "m8-bostanci-m8-to-parseller",
+          "m8-parseller-to-bostanci-m8"
+        ],
+        "stations": [
+          "m8/kayisdagi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "m8-bostanci-m8-to-parseller",
+          "m8-parseller-to-bostanci-m8"
+        ],
+        "stations": [
+          "m8/huzur"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "m8-bostanci-m8-to-parseller",
+          "m8-parseller-to-bostanci-m8"
+        ],
+        "stations": [
+          "m8/parseller"
+        ]
+      }
+    ],
+    "m9": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "m9-atakoy-to-olimpiyat",
+          "m9-olimpiyat-to-atakoy"
+        ],
+        "stations": [
+          "m9/atakoy"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m9-atakoy-to-olimpiyat",
+          "m9-olimpiyat-to-atakoy"
+        ],
+        "stations": [
+          "m9/yenibosna",
+          "m9/cobancesme",
+          "m9/29-ekim-cumhuriyet",
+          "m9/dogu-sanayi",
+          "m9/mimar-sinan",
+          "m9/15-temmuz",
+          "m9/halkali-caddesi",
+          "m9/ataturk-mahallesi",
+          "m9/bahariye",
+          "m9/masko",
+          "m9/ikitelli-sanayi",
+          "m9/ziya-gokalp-mahallesi"
+        ]
+      },
+      {
+        "side": "both",
+        "level": "inferred",
+        "source": "stations",
+        "note": "平时只用中间一股道，两边各有一座站台，条目的示意图两边都画了上下车。按这个推两侧都开",
+        "routes": [
+          "m9-atakoy-to-olimpiyat",
+          "m9-olimpiyat-to-atakoy"
+        ],
+        "stations": [
+          "m9/olimpiyat"
+        ]
+      }
+    ],
+    "m11": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m11-gayrettepe-to-halkali",
+          "m11-halkali-to-gayrettepe"
+        ],
+        "stations": [
+          "m11/gayrettepe",
+          "m11/kagithane",
+          "m11/hasdal",
+          "m11/kemerburgaz",
+          "m11/ihsaniye",
+          "m11/istanbul-airport",
+          "m11/kargo-terminali",
+          "m11/tasoluk",
+          "m11/arnavutkoy-hastane",
+          "m11/kayasehir",
+          "m11/olimpiyatkoy",
+          "m11/halkali-stadi",
+          "m11/halkali"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m11-gayrettepe-to-halkali"
+        ],
+        "stations": [
+          "m11/gokturk",
+          "m11/ibn-haldun-universitesi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "m11-halkali-to-gayrettepe"
+        ],
+        "stations": [
+          "m11/gokturk",
+          "m11/ibn-haldun-universitesi"
+        ]
+      }
+    ],
+    "m12": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "m12-60-yil-parki-to-kazim-karabekir-m12",
+          "m12-kazim-karabekir-m12-to-60-yil-parki"
+        ],
+        "stations": [
+          "m12/60-yil-parki"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "m12-60-yil-parki-to-kazim-karabekir-m12",
+          "m12-kazim-karabekir-m12-to-60-yil-parki"
+        ],
+        "stations": [
+          "m12/tutuncu-mehmet-efendi",
+          "m12/sahrayicedit",
+          "m12/yenisahra",
+          "m12/atasehir",
+          "m12/finans-merkezi",
+          "m12/site",
+          "m12/carsi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "m12-60-yil-parki-to-kazim-karabekir-m12",
+          "m12-kazim-karabekir-m12-to-60-yil-parki"
+        ],
+        "stations": [
+          "m12/kazim-karabekir-m12"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

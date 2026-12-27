@@ -5,11 +5,13 @@ import { soundOf, STEEL_TRAIN, type SoundTargets, type TrainSound } from '../../
 import { createGame } from '../../src/app/game.ts'
 import { createMetroRun, METRO_BINDINGS } from '../../src/app/metro-run.ts'
 import { createRideSound } from '../../src/app/metro-sound.ts'
+import { clockOf, watchTraffic, type TrafficWatch } from '../../src/app/metro-traffic-run.ts'
 import { createStore } from '../../src/app/store.ts'
 import { actionFor, DEFAULT_BINDINGS, type Action, type Bindings } from '../../src/input/actions.ts'
 import { sidesOf } from '../../src/line/metro-doors.ts'
 import { planTrip } from '../../src/line/metro-drive.ts'
 import { fleetOf, rulesOf } from '../../src/line/metro-fleet.ts'
+import { besideRoute } from '../../src/line/metro-traffic.ts'
 import type { Ride } from '../../src/line/metro-rides.ts'
 import { trainSoundOf } from '../../src/line/metro-sound.ts'
 import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
@@ -77,11 +79,23 @@ export const probe = (canvas: string, patches: readonly Patch[], lateFrames = 0)
   for (const type of ['keydown', 'keyup']) window.addEventListener(type, ({ code, repeat, timeStamp }) => { if (!repeat) log.push({ key: type.slice(3), code, timeMs: timeStamp }) }, { capture: true })
 })()`
 
+/**
+ * 每一趟别的车怎么排，由一颗随机种子定。赶在页面脚本之前换成指定的一颗，同一处、同一刻来的车就总一样。
+ * 车还是那些车，画面和时刻都照正式的算，没有关掉任何东西
+ */
+export const plantSeed = (seed: number): string => `(() => {
+  const real = crypto.getRandomValues.bind(crypto)
+  crypto.getRandomValues = (into) => { if (into instanceof Uint32Array && into.length === 1) { into[0] = ${seed}; return into } return real(into) }
+})()`
+
 // ---- 重放 ----
 
 export interface Moment {
   readonly tick: number; readonly x: number; readonly v: number
   readonly tractionRatio: number; readonly brakeRatio: number
+  readonly isLocked: boolean
+  /** 最近一趟别的车离自己多远。三站任务没有别的车 */
+  readonly otherM: number
   readonly targets: SoundTargets
 }
 export interface Mirror { press(action: Action, code: string, timeMs: number): void; release(action: Action, code: string, timeMs: number): void; frame(nowMs: number): Moment; readonly bindings: Bindings }
@@ -95,13 +109,40 @@ export function mirrorTrip(): Mirror {
     frame(nowMs) {
       game.frame(nowMs)
       const { current } = game.view.frame, { train } = current
-      return { tick: current.tick, x: train.x, v: train.v, tractionRatio: train.tractionRatio, brakeRatio: train.brakeRatio, targets: soundOf(momentOf(current, line), STEEL_TRAIN) }
+      return { tick: current.tick, x: train.x, v: train.v, tractionRatio: train.tractionRatio, brakeRatio: train.brakeRatio, isLocked: current.doors.locked, otherM: Infinity, targets: soundOf(momentOf(current, line), STEEL_TRAIN) }
     },
   }
 }
 
 const network = raw as unknown as ShanghaiNetwork, routes = createShanghaiRoutes(network) // 内容由 shanghai-network.test.ts 核对
-export function mirrorRide({ route: id, from, to }: Ride): Mirror & { readonly run: ReturnType<typeof createMetroRun> } {
+function trafficFor({ route: id, from, to }: Ride, seed: number): { readonly startM: number; nearestM(timeS: number, frontM: number, leaves: Parameters<TrafficWatch['at']>[2]): number } {
+  const route = routes.route(id), ways = { ahead: route, opposite: routes.route(route.info.opposite), beside: besideRoute(routes, route) ?? route }, plan = planTrip(route, from, to), watch = watchTraffic({ routes, route, stations: plan.stations, clock: clockOf('day', null), seed })
+  const inside = (m: number, lengthM: number): number => Math.max(0, Math.min(lengthM, m))
+  return {
+    startM: plan.stopsM[0] ?? 0,
+    nearestM(timeS, frontM, leaves) {
+      const here = route.poseAt(inside(frontM, route.lengthM))
+      return Math.min(Infinity, ...watch.at(timeS, frontM, leaves).map((other) => { const own = ways[other.way], at = own.poseAt(inside(other.frontM, own.lengthM)); return Math.hypot(at.x - here.x, at.z - here.z) }))
+    },
+  }
+}
+/** 1200 m 以外的车不画，见 src/world/exterior-others.ts；多留 50 m */
+export const CLEAR_M = 1250
+/** 从上车起，附近最久没有别的车的那颗种子。找不到够久的就报错，不拿将就的来量 */
+export function quietSeed(ride: Ride, leastS: number): number {
+  let best = { seed: 0, quietS: 0 }
+  for (let seed = 1; seed <= 1000; seed++) {
+    const { startM, nearestM } = trafficFor(ride, seed)
+    let quietS = 0
+    while (quietS < 90 && nearestM(quietS, startM, []) > CLEAR_M) quietS++
+    if (quietS > best.quietS) best = { seed, quietS }
+  }
+  assert.ok(best.quietS >= leastS, `最久只有 ${best.quietS} 秒附近没有别的车`)
+  return best.seed
+}
+
+export function mirrorRide(own: Ride, seed?: number): Mirror & { readonly run: ReturnType<typeof createMetroRun> } {
+  const { route: id, from, to } = own, traffic = seed === undefined ? null : trafficFor(own, seed)
   const route = routes.route(id), plan = planTrip(route, from, to), fleet = fleetOf(id), rules = rulesOf(fleet), sound = createRideSound({ route, fleet, rules }), train: TrainSound = trainSoundOf(fleet), nothing = (): void => undefined
   const run = createMetroRun({ plan, rules, sides: sidesOf(id, plan.stations), assist: true, onEvent: nothing, onPause: nothing, onView: nothing, onAssist: nothing })
   return {
@@ -109,8 +150,8 @@ export function mirrorRide({ route: id, from, to }: Ride): Mirror & { readonly r
     press(action, code, timeMs) { run.press(action, code, timeMs) }, release: run.release,
     frame(nowMs) {
       run.frame(nowMs)
-      const { now } = run, heard = sound.momentOf(now, run.save().drive, 0)
-      return { tick: now.tick, x: now.x, v: now.v, tractionRatio: heard.tractionRatio, brakeRatio: heard.brakeRatio, targets: soundOf(heard, train) }
+      const { now } = run, heard = sound.momentOf(now, run.save().drive, 0), { x, timeS } = run.motion()
+      return { tick: now.tick, x: now.x, v: now.v, tractionRatio: heard.tractionRatio, brakeRatio: heard.brakeRatio, isLocked: now.door.locked, otherM: traffic?.nearestM(timeS, x, run.leaves) ?? Infinity, targets: soundOf(heard, train) }
     },
   }
 }

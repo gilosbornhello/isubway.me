@@ -5,9 +5,10 @@ import { pathPoints } from '../../src/line/shanghai-city.ts'
 import { createCityMask } from '../../src/line/shanghai-mask.ts'
 import type { ShanghaiCity, ShanghaiCorridor, ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { mappedBlocks } from '../../src/world/city-blocks.ts'
+import { deckGeometry } from '../../src/world/city-geometry.ts'
 import { createTrackHeights } from '../../src/world/city-heights.ts'
 import { plantTrees } from '../../src/world/city-trees.ts'
-import { bridgeRuns, bridgeShades, metroDecks, openTracks, piersAlong, thinned } from '../../src/world/city-viaducts.ts'
+import { bridgeRuns, bridgeShades, coarse, HIGH_DECKS, metroDecks, openTracks, piersAlong, simplified, thinned } from '../../src/world/city-viaducts.ts'
 import { readRise } from '../../tools/city-rise.ts'
 
 // 高架的桥面、桥墩、影子，和固定种下的树。
@@ -49,6 +50,35 @@ test('抽稀：直线只留必要的点，转弯和变坡一点不少', () => {
   assert.ok(thin.length <= 4 && thin[0]?.x === 0 && thin.at(-1)?.x === 500)
   const bent = [...straight.slice(0, 5), { x: 120, y: 9, z: 30 }, { x: 120, y: 5, z: 90 }]
   for (const p of bent.slice(4)) assert.ok(thinned(bent).includes(p))
+})
+
+test('从高处看的桥面：去掉的每一点离留下的线都不超过说好的误差，段数少下来；桥底那一面不要', () => {
+  const decks = metroDecks(bridges.map((line) => thinned(line)), [1, 1, 1]), count = (list: readonly { readonly points: readonly unknown[] }[]) => list.reduce((sum, { points }) => sum + points.length - 1, 0)
+  let last = count(decks)
+  for (const level of HIGH_DECKS) {
+    const made = coarse(decks, level)
+    made.forEach(({ points }, k) => {
+      const whole = decks[k]?.points ?? []
+      assert.ok(points[0] === whole[0] && points.at(-1) === whole.at(-1), '两头变了')
+      let i = 0
+      for (const p of whole) {
+        while (i + 2 < points.length && whole.indexOf(points[i + 1] ?? p) < whole.indexOf(p)) i++
+        const a = points[i] ?? p, b = points[i + 1] ?? a, d = { x: b.x - a.x, y: b.y - a.y, z: b.z - a.z }, square = d.x ** 2 + d.y ** 2 + d.z ** 2 || 1, t = Math.max(0, Math.min(1, ((p.x - a.x) * d.x + (p.y - a.y) * d.y + (p.z - a.z) * d.z) / square))
+        assert.ok(Math.hypot(a.x + d.x * t - p.x, a.y + d.y * t - p.y, a.z + d.z * t - p.z) <= level.offM + 1e-6)
+      }
+    })
+    assert.ok(count(made) < last * 0.85, `${last} 段只收到 ${count(made)} 段`)
+    last = count(made)
+  }
+  const [one] = decks
+  assert.ok(one)
+  assert.equal((deckGeometry([one], true).index?.count ?? 0) * 4, (deckGeometry([one]).index?.count ?? 0) * 3)
+})
+
+test('收点：半径 300 米的弯道只收到误差以内，不会越收越歪', () => {
+  const bend = Array.from({ length: 95 }, (_, i) => ({ x: 300 * Math.cos(i / 30), y: 8, z: 300 * Math.sin(i / 30) })), kept = simplified(bend, 2.5)
+  // 误差 2.5 米时一折最多跨约 77 米
+  assert.ok(kept.length >= 12 && kept.length <= 20, `${kept.length} 点`)
 })
 
 test('树不种在真实的楼、路和水里', () => {

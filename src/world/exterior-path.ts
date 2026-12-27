@@ -1,5 +1,7 @@
 import type { Cut } from '../core/metro-traffic.ts'
 import type { DoorSide } from '../line/metro-doors.ts'
+import type { GateRowId } from '../line/gate-gaps.ts'
+import type { PlatformGate } from '../line/metro-gates.ts'
 import type { LimitMark } from './rail-signs.ts'
 import type { PowerKind } from '../line/metro-power.ts'
 import type { PierMoves } from '../line/pier-plan.ts'
@@ -7,7 +9,8 @@ import { createSampleLink } from '../line/shanghai-sample.ts'
 import type { RouteGeometry, ShanghaiRoutes } from '../line/shanghai-route.ts'
 import type { ShanghaiNetwork } from '../line/shanghai-schema.ts'
 import type { Line } from '../line/schema.ts'
-import { HEIGHT_M } from './city-heights.ts'
+import { HEIGHT_M, type Gate } from './city-heights.ts'
+import { hillAt } from '../line/span-bridges.ts'
 import { createTrackFrame, type Range, type Section, type TrackFrame, type Vec3 } from './frame.ts'
 import type { Besides } from './rail-beside.ts'
 import { createMate, type Mate } from './rail-mate.ts'
@@ -34,6 +37,12 @@ export interface ExteriorPath {
   readonly piers?: PierMoves
   /** 轨道跨过水面的几段。贴着地的画成小桥，不给就照路基铺过去 */
   readonly waters?: readonly Range[]
+  /** 走在路堑里的几段：两边是挡土墙，不是进洞的引道 */
+  readonly cuttings?: readonly Range[]
+  /** 路堑上面有平桥的几段：街道从上面过，路面不让开 */
+  readonly lids?: readonly Range[]
+  /** 有轨电车和路平交的地方：路面抬到和轨面平 */
+  readonly gates?: readonly Gate[]
   /** 环线一圈多长 */
   readonly lapM?: number
   /** 站台、走行面跟着哪列车。不给就是原来那列 8 节示意车 */
@@ -42,12 +51,20 @@ export interface ExteriorPath {
   readonly looks?: readonly StopLook[]
   /** 怎么供电。不给就不画接触网、第三轨，车上也没有受电弓、集电靴 */
   readonly supply?: PowerKind
+  /** 第三轨从上面取电：靴子压在轨顶，防护板架在上方。不给就是从下面 */
+  readonly isTopContact?: boolean
+  /** 两根钢轨内侧面之间，米。不给就是 1.435 */
+  readonly gaugeM?: number
   /** 对向轨道。不给就只画自己这一股 */
   readonly mate?: Mate
   /** 站里没有车走的其余几股。没有这样的站就不给 */
   readonly besides?: Besides
   /** 共用对向轨道的另一条线：它自己的中线，和换到反方向交路上的里程。3、4 号线才有 */
   readonly beside?: { readonly frame: TrackFrame; thereOf(m: number): number }
+  /** 对向的车停不进站台的几站，给本线的停车点。见 strayStops */
+  readonly strays?: readonly number[]
+  /** 对向的车在各站停在它自己交路的哪里，按本线的停车点查。停不进站台的站没有。只给站台门用 */
+  readonly facing?: ReadonlyMap<number, number>
   /** 露天支柱立在这条中线的哪一侧、哪里立不下。不给就立在右边，站台边不立 */
   readonly masts?: { sideAt(m: number): -1 | 1; isFree?(m: number): boolean }
   /** 限速从哪里变成多少，立限速牌用。不给就不立 */
@@ -67,6 +84,10 @@ export interface StopLook {
   readonly berth?: 'island' | 'side'
   /** 对面那条线的颜色 */
   readonly mateColour?: number
+  /** 站台门。没有装、没有查到就不给 */
+  readonly gate?: PlatformGate
+  /** 会伸进车体、先不画的几排站台门 */
+  readonly bareGates?: readonly GateRowId[]
   /** 这座站的造型。给了就由 exterior-halls.ts 画站厅、站棚和站楼 */
   readonly design?: StopDesign
 }
@@ -86,13 +107,15 @@ export interface Berth {
   readonly nearM: number
   /** 胶轮车：两条混凝土带加中间的导向梁，没有钢轨 */
   readonly isGuideway: boolean
+  /** 有轨电车：地面段是敞开的，两边不立围栏 */
+  readonly isTram: boolean
 }
 /** 车身到站台边的空，与原来的示意站台相同 */
 const PLATFORM_GAP_M = 0.15
 /** 前面至少留这么长。站牌立在站台前头，车再短也不能贴到眼前，不然字出了车窗，或被左边的窗柱挡住 */
 const LEAST_AHEAD_M = 10
-export const berthOf = ({ lengthM, widthM, isTyred }: { readonly lengthM: number; readonly widthM: number; readonly isTyred: boolean }): Berth =>
-  ({ lengthM, behindM: Math.ceil(lengthM) + 4, aheadM: Math.max(LEAST_AHEAD_M, Math.min(18, Math.round(lengthM / 10))), nearM: widthM / 2 + PLATFORM_GAP_M, isGuideway: isTyred })
+export const berthOf = ({ lengthM, widthM, isTyred, formation = [] }: { readonly lengthM: number; readonly widthM: number; readonly isTyred: boolean; readonly formation?: readonly string[] }): Berth =>
+  ({ lengthM, behindM: Math.ceil(lengthM) + 4, aheadM: Math.max(LEAST_AHEAD_M, Math.min(18, Math.round(lengthM / 10))), nearM: widthM / 2 + PLATFORM_GAP_M, isGuideway: isTyred, isTram: formation.includes('LRV') })
 
 const SLOPE_REACH_M = 10
 const wrap = (rad: number) => rad - 2 * Math.PI * Math.round(rad / (2 * Math.PI))
@@ -146,8 +169,8 @@ export function besideOf(route: RouteGeometry, heightAt: (m: number) => number, 
  * 对向的车走不过去的几段：站台上没有画轨道的，和两股道是同一股的（单线终点、上下叠着的）。车在断口前收住，过了断口再接着开。
  * 键是反方向交路的第几站。洞里看不到对向的车，不用管。trainM 是对向的车多长
  */
-export function mateBreaks({ mate, stopsM, frame, groundY, lapM }: ExteriorPath, route: RouteGeometry, opposite: RouteGeometry, trainM: number): ReadonlyMap<number, Cut> {
-  const out = new Map<number, Cut>(), stops = opposite.info.stops, holes: Range[] = []
+export function mateBreaks({ mate, stopsM, frame, groundY, lapM }: ExteriorPath, route: RouteGeometry, opposite: RouteGeometry, trainM: number, haltsM: readonly number[] = opposite.info.stops.map(({ m }) => m)): ReadonlyMap<number, Cut> {
+  const out = new Map<number, Cut>(), stops = haltsM.map((m) => ({ m })), holes: Range[] = []
   if (!mate) return out
   const depthAt = (m: number): number => groundY - frame.at(m).y
   stopsM.forEach((stopM, index) => { const stop = mate.stopAt(index, stopM); if (stop?.kind === 'blocked' && depthAt(stopM) <= TROUGH.deepM) holes.push(stop) })
@@ -162,8 +185,10 @@ export function mateBreaks({ mate, stopsM, frame, groundY, lapM }: ExteriorPath,
   }
   // 由远到近，正是对向开过来的次序。挨得太近、站不下一列车的并成一段
   const wide = holes.sort((a, b) => b.toM - a.toM).reduce<Range[]>((all, hole) => { const last = all.at(-1); return last && last.fromM - hole.toM < trainM + 2 * BREAK_ROOM_M ? [...all.slice(0, -1), { fromM: Math.min(last.fromM, hole.fromM), toM: last.toM }] : [...all, hole] }, [])
+  /** 断口外面第一处有对向轨道的地方。断口常接着洞里的一截同一股，那里量不出里程；不能因此当成断到了线路尽头 */
+  const firstOf = (fromM: number, stepM: number): number | null => { for (let m = fromM; m >= 0 && m <= route.lengthM; m += stepM) { const there = mate.thereOf(m); if (there !== null) return there } return null }
   for (const { fromM, toM } of wide) {
-    const inM = mate.thereOf(toM + BREAK_ROOM_M) ?? 0, outM = (mate.thereOf(fromM - BREAK_ROOM_M) ?? opposite.lengthM) + trainM, inside = stops.flatMap(({ m }, i) => (m > inM && m < outM ? [i] : []))
+    const inM = firstOf(toM + BREAK_ROOM_M, ONE_STEP_M) ?? 0, outM = (firstOf(fromM - BREAK_ROOM_M, -ONE_STEP_M) ?? opposite.lengthM) + trainM, inside = stops.flatMap(({ m }, i) => (m > inM && m < outM ? [i] : []))
     // 一座站都不在里面，就借旁边最近的一站停着等
     const awayM = (m: number) => (m <= inM ? inM - m : m - outM), nearest = stops.reduce((best, { m }, i) => (awayM(m) < awayM(stops[best]?.m ?? Infinity) ? i : best), 0)
     const own = { first: inside[0] ?? nearest, last: inside.at(-1) ?? nearest }
@@ -179,6 +204,58 @@ export function mateBreaks({ mate, stopsM, frame, groundY, lapM }: ExteriorPath,
     out.set(own.first, own.last > own.first ? { ...cut, toStop: own.last } : cut)
   }
   return out
+}
+/** 对向的车最多挪多远。有轨电车短，两倍车长不够：北京西郊线国家植物园两个方向的停车点错开 100 m，画出来的站台却面对面 */
+const MOST_SHIFT_M = 150
+/**
+ * 反方向交路的各站，对向的车头该停在它自己的哪一处。两个方向的停车点在地图上常是同一个点，画面却把它当作本线车头停的地方，
+ * 站台从那里往后铺；对向的车照自己那个点停，就整列停到站台外面去了。这里换成画出来的站台上，前后和本线的车对称。
+ * 对向轨道不在旁边、和本线是同一股的站照旧。只给画面用，不进仿真。
+ */
+export function mateHalts(path: ExteriorPath, route: RouteGeometry, opposite: RouteGeometry): readonly number[] {
+  const { behindM, aheadM } = reachOf(path), own = new Map(route.info.stops.map(({ station, m }) => [nameOf(station), m])), { lengthM: lapM } = opposite
+  return opposite.info.stops.map(({ station, m }) => {
+    const here = own.get(nameOf(station)), there = here === undefined ? null : path.mate?.thereOf(here - behindM + aheadM) ?? null
+    if (here === undefined || there === null) return m
+    const near = opposite.loop ? there + Math.round((m - there) / lapM) * lapM : there
+    // 终点站前面两股并成一股的，挪过去就画不出来了，也照旧
+    return Math.abs(near - m) <= Math.max(MOST_SHIFT_M, 2 * behindM) && path.mate?.ownOf(near, here) != null ? near : m
+  })
+}
+/** 停着的车至少这么多在站台里才算停进去了 */
+export const LEAST_IN = 0.9
+/** 车头停在 frontM、长 trainM 的对向列车，有几分在停车点是 stopM 的那座站台里 */
+export function shareInside(path: ExteriorPath, stopM: number, frontM: number, trainM: number): number {
+  const { behindM, aheadM } = reachOf(path)
+  return Math.max(0, Math.min(frontM + trainM, stopM + aheadM) - Math.max(frontM, stopM - behindM)) / trainM
+}
+/** 对向的车停不进站台的几站，给出本线的停车点。haltsM 是对向的车头在它自己各站停在哪 */
+export function strayStops(path: ExteriorPath, route: RouteGeometry, opposite: RouteGeometry, haltsM: readonly number[], trainM: number): number[] {
+  const own = new Map(route.info.stops.map(({ station, m }) => [nameOf(station), m]))
+  return opposite.info.stops.flatMap(({ station }, i) => {
+    const here = own.get(nameOf(station)), front = here === undefined ? null : path.mate?.ownOf(haltsM[i] ?? 0, here) ?? null
+    return here !== undefined && (front === null || shareInside(path, here, front, trainM) < LEAST_IN) ? [here] : []
+  })
+}
+/** 停得进站台的各站，对向的车头停在哪里。strays 是 strayStops 给出的几站 */
+export function facingHalts(route: RouteGeometry, opposite: RouteGeometry, haltsM: readonly number[], strays: readonly number[]): ReadonlyMap<number, number> {
+  const there = new Map(opposite.info.stops.map(({ station, m }, i) => [nameOf(station), haltsM[i] ?? m]))
+  return new Map(route.info.stops.flatMap(({ station, m }) => { const own = there.get(nameOf(station)); return own === undefined || strays.includes(m) ? [] : [[m, own] as const] }))
+}
+/**
+ * 从 fromM 到 toM，对向的车能不能一路都好好地画着。露天而没有画对向轨道、两股并成一股、停不进站台的地方都不行：
+ * 车到了那里只能凭空不见，或者停在站台外面。洞里看不到对向的车，不用管
+ */
+export function isMateClear({ mate, frame, groundY, lapM, stopsM, strays = [] }: ExteriorPath, fromM: number, toM: number): boolean {
+  if (!mate) return false
+  const [firstM = 0] = stopsM, lastM = stopsM.at(-1) ?? 0, low = lapM ? fromM : Math.max(fromM, firstM), high = lapM ? toM : Math.min(toM, lastM), isSeen = (m: number): boolean => groundY - frame.at(m).y <= SIGHT_M
+  if (strays.some((own) => { const m = lapM ? own + Math.ceil((low - own) / lapM) * lapM : own; return m >= low && m <= high && isSeen(m) })) return false
+  for (let m = low; m <= high; m += ONE_STEP_M) {
+    if (!isSeen(m)) continue
+    const there = mate.thereOf(m)
+    if (there === null || !mate.trainAt(there, m)) return false
+  }
+  return true
 }
 /** 同一股的一段最短也有几十米，隔这么远看一眼不会漏 */
 const ONE_STEP_M = 24
@@ -233,6 +310,22 @@ export function boardMarksOf(path: ExteriorPath): number[] {
 }
 /** 进洞以后，坡口用这么深的一段从引道宽度张开 */
 const SPREAD_M = 2.5
+/** 头上画着洞顶、平桥或山坡：和画面同一处分界。资料写地下、头上却敞着的一截，界面不能照写“地下” */
+export function isRoofed(path: ExteriorPath, m: number): boolean {
+  const { x, y, z } = path.frame.at(m)
+  return (!isTrough(path, m) && path.groundY - y > TROUGH.deepM / 2) || (path.lids?.some((lid) => m > lid.fromM && m < lid.toM) ?? false) || hillAt({ x, z }) > y - path.groundY + TROUGH.deepM
+}
+/** 找洞口往前、往后最远看多远、隔几米看一眼 */
+const MOUTH = { reachM: 1500, stepM: 6 } as const
+/** 资料写地下、头上敞着的一截，车是正要进洞还是刚出来：洞在前面近还是在后面近。平桥不是洞。两头都没有洞的看坡，往下是进 */
+export function mouthAt(path: ExteriorPath, m: number): 'mouth' | 'exit' {
+  const bare: ExteriorPath = { ...path, lids: [] }
+  for (let by = 0; by <= MOUTH.reachM; by += MOUTH.stepM) {
+    if (isRoofed(bare, m + by)) return 'mouth'
+    if (isRoofed(bare, m - by)) return 'exit'
+  }
+  return path.frame.at(m + MOUTH.stepM).y > path.frame.at(m - MOUTH.stepM).y ? 'exit' : 'mouth'
+}
 /** 按 6 m 一格判断，画线路和揭路面用的是同一处分界 */
 export function isTrough({ frame, groundY, drawn }: ExteriorPath, m: number): boolean {
   if (drawn) return false
@@ -258,8 +351,9 @@ export function pastBesides({ besides }: ExteriorPath, m: number, [leftM, rightM
   return [past(leftM, -1), past(rightM, 1)]
 }
 /** 左右两面挡墙内侧各离本线中线多远。两股道一起进洞时，对向那一侧让到它的外面 */
-export function troughSidesM(path: ExteriorPath, m: number): readonly [leftM: number, rightM: number] {
-  const wallM = troughWallM(path, m), offM = path.mate?.isShared(m) ? path.mate.offsetAt(m) ?? 0 : 0
+export const troughSidesM = (path: ExteriorPath, m: number): readonly [leftM: number, rightM: number] => sidesFrom(path, m, troughWallM(path, m))
+function sidesFrom(path: ExteriorPath, m: number, wallM: number): readonly [leftM: number, rightM: number] {
+  const offM = path.mate?.isShared(m) ? path.mate.offsetAt(m) ?? 0 : 0
   return pastBesides(path, m, [offM < 0 ? Math.max(wallM, TROUGH.wallM - offM) : wallM, offM > 0 ? Math.max(wallM, TROUGH.wallM + offM) : wallM])
 }
 /** 洞里并排的那根管子让剖口往它那边多开多少。站厅的外墙照原来的位置，离站台近了就收回来 */
@@ -274,6 +368,8 @@ const awayFromStopsM = ({ stopsM, lapM }: ExteriorPath, { behindM, aheadM }: Pic
 /** 道床底比轨面低，轨面离路面还剩这么高时路面就得让开，不然草地从道砟里冒出来 */
 const OPEN_ABOVE_M = 0.75
 const smooth = (from: number, to: number, value: number) => { const t = Math.max(0, Math.min(1, (value - from) / (to - from))); return t * t * (3 - 2 * t) }
+/** 引道前面那一小段路基只让出道砟的宽度，挨着站台也一样：两边没有挡墙，多让开就看穿了 */
+const slotWallM = (path: ExteriorPath, m: number): number => (path.drawn || isTrough(path, m) || path.groundY - path.frame.at(m).y > TROUGH.deepM / 2 ? troughWallM(path, m) : TROUGH.wallM)
 export interface Slot {
   /** 路面上剖口的左右边，相对轨道中线 */
   readonly leftM: number; readonly rightM: number
@@ -287,12 +383,12 @@ export function slotOf(path: ExteriorPath, m: number): Slot {
   const { frame, groundY, halls } = path, depthM = groundY - frame.at(m).y, awayM = Math.min(Infinity, ...halls.map(({ fromM, toM }) => Math.max(fromM - m, m - toM, 0)))
   const hall = 1 - smooth(0, HALL.blendM, awayM - 1), mix = (tunnel: number, station: number) => tunnel + (station - tunnel) * hall
   // 挡墙厚度的一半压在路面底下，不留缝
-  const wide = smooth(TROUGH.deepM, TROUGH.deepM + SPREAD_M, depthM), wallM = wide < 1 ? troughWallM(path, m) : 0, narrowM = wallM + TROUGH.thickM / 2, outerM = wallM + TROUGH.thickM
+  const wide = smooth(TROUGH.deepM, TROUGH.deepM + SPREAD_M, depthM), wallM = wide < 1 ? slotWallM(path, m) : 0, narrowM = wallM + TROUGH.thickM / 2, outerM = wallM + TROUGH.thickM
   const topM = narrowM + (SLOT.topM - narrowM) * wide, footM = outerM + (SLOT.footM - outerM) * wide
   // 对向那一侧多开出去的：引道里照挡墙，洞里照旁边那根管子
-  const isOpen = depthM > (path.mate ? -OPEN_ABOVE_M : 0), pairM = path.mate && isOpen ? pairOffsetM(path, m) : null, apart = Math.abs(pairM ?? 0), sides = wide < 1 ? troughSidesM(path, m) : null
+  const isOpen = depthM > (path.drawn ? 0 : -OPEN_ABOVE_M), pairM = path.mate && isOpen ? pairOffsetM(path, m) : null, apart = Math.abs(pairM ?? 0), sides = wide < 1 ? sidesFrom(path, m, wallM) : null
   const tubeM = pairM === null ? 0 : Math.max(0, apart + PAIR.outerM - SLOT.footM) * wide * smooth(0, PAIR.blendM, awayFromStopsM(path, reachOf(path), m)), isLeft = (pairM ?? -1) < 0
-  const wallsM = sides && isOpen && (pairM !== null || path.besides) ? sides.map((own) => (own - wallM) * (1 - wide)) : [0, 0], moreLeftM = (wallsM[0] ?? 0) + (isLeft ? tubeM : 0), moreRightM = (wallsM[1] ?? 0) + (isLeft ? 0 : tubeM)
+  const wallsM = sides && isOpen && !path.drawn ? sides.map((own) => (own - wallM) * (1 - wide)) : [0, 0], moreLeftM = (wallsM[0] ?? 0) + (isLeft ? tubeM : 0), moreRightM = (wallsM[1] ?? 0) + (isLeft ? 0 : tubeM)
   return {
     leftM: mix(-topM - moreLeftM, HALL.leftM - HALL.batterM), rightM: mix(topM + moreRightM, HALL.rightM + HALL.batterM),
     footLeftM: mix(-footM - moreLeftM, HALL.leftM), footRightM: mix(footM + moreRightM, HALL.rightM), open: isOpen ? 1 : 0,
@@ -327,38 +423,83 @@ export function slotFrameOf(path: ExteriorPath): TrackFrame {
   return made
 }
 
-/** 剖口的一道横线：中点、半宽、朝向。相邻两道围成一块。tracks 是旁边几股离本线多远，最多三股，没有的是 0 */
-export interface SlotSpot { readonly x: number; readonly z: number; readonly halfM: number; readonly heading: number; readonly tracks: readonly number[] }
-/** 引道两头各取紧挨着的两点，洞口处路面齐着端墙合上 */
-function troughEdges(path: ExteriorPath, fromM: number, toM: number): number[] {
-  const { cellM } = TROUGH, out: number[] = []
-  if (path.drawn) return out
-  /** 引道前面一小段路基，路面也让开了 */
-  const isEased = (m: number) => { const upM = path.frame.at(m).y - path.groundY; return path.mate !== undefined && upM >= 0 && upM < OPEN_ABOVE_M }
-  const widthAt = (m: number) => (isTrough(path, m) || isEased(m) ? troughWallM(path, m) : 0)
-  let last = widthAt(fromM)
-  for (let m = Math.ceil(fromM / cellM) * cellM; m < toM; m += cellM) {
-    const now = widthAt(m)
-    if (now !== last) out.push(...(now > last ? [m - 0.4, m] : [m - 0.01, m + 0.4]))
-    last = now
-  }
-  return out
+/** 剖口的一道横线：中点、半宽、朝向。相邻两道围成一块。tracks 是旁边几股离本线多远，最多三股，没有的是 0。isCut 是资料里写明的路堑，本来就敞着 */
+export interface SlotSpot { readonly x: number; readonly z: number; readonly halfM: number; /** 轨面比地面高多少 */ readonly railM?: number; readonly heading: number; readonly tracks: readonly number[]; readonly isCut: boolean; /** 不管盖没盖住，槽有多宽的一半。盖着的地方全城那一份照它让开 */ readonly wideM: number }
+/** 剖口在这一处开多宽。引道和它前面那一小段路基本来就敞着，不受 opened 管 */
+function openAt(path: ExteriorPath, m: number, opened: number): { readonly middleM: number; readonly halfM: number; readonly wideM: number } {
+  const { leftM, rightM, open } = slotOf(path, m), isLidded = path.lids?.some((lid) => m > lid.fromM && m < lid.toM) ?? false, isBare = isTrough(path, m) || path.groundY - path.frame.at(m).y < (path.drawn ? 0 : TROUGH.deepM / 2)
+  return { middleM: (leftM + rightM) / 2, wideM: (rightM - leftM) / 2, halfM: (rightM - leftM) / 2 * open * (isLidded ? 0 : isBare ? 1 : opened) }
 }
+/** 宽度突然变的地方，两边各取紧挨着的一点。只取一边的话，那一点会和十几米外的下一点连成斜角，把钢轨盖住 */
+function slotEdges(path: ExteriorPath, fromM: number, toM: number, opened: number): { readonly must: readonly number[]; /** 土壁格子的两头，拐得多的在前 */ readonly soil: readonly number[] } {
+  const { cellM } = TROUGH, out: number[] = [], leaps: { readonly m: number; readonly byM: number }[] = []
+  if (path.drawn) return { must: out, soil: out }
+  const depthAt = (m: number) => path.groundY - path.frame.at(m).y
+  const steps = [...Array.from({ length: Math.ceil((toM - fromM) / cellM) + 1 }, (_, i) => (Math.floor(fromM / cellM) + i) * cellM), ...[...path.besides?.list ?? [], ...path.lids ?? []].flatMap((own) => [own.fromM, own.toM])]
+  // 开始让开的那一点、对向轨道画到头的那一点都不在格子边上，对半找出来
+  const isUp = (m: number) => path.frame.at(m).y - path.groundY > OPEN_ABOVE_M, isAlone = (m: number) => (path.mate?.offsetAt(m) ?? null) === null
+  for (const is of [isUp, isAlone]) for (let m = Math.floor(fromM / cellM) * cellM; m < toM; m += cellM) if (is(m) !== is(m + cellM)) {
+    let low = m, high = m + cellM
+    const before = is(low)
+    while (high - low > EDGE_M / 4) { const middle = (low + high) / 2; if (is(middle) === before) low = middle; else high = middle }
+    steps.push((low + high) / 2)
+  }
+  // 画土壁的格子：土壁从格子这头斜到那头，路面也只在两头取点。在当中开宽了，土壁外面就多出一块，露出天色
+  const cellOf = (m: number) => Math.floor(m / cellM) * cellM, isSoil = (m: number): boolean => { const middleM = cellOf(m) + cellM / 2; return !isTrough(path, middleM) && depthAt(middleM) > TROUGH.deepM / 2 }
+  const leapOf = (a: ReturnType<typeof openAt>, b: ReturnType<typeof openAt>) => (a.halfM + b.halfM > 0 ? Math.abs(a.halfM - b.halfM) + Math.abs(a.middleM - b.middleM) : 0)
+  for (const m of steps) {
+    if (m < fromM || m > toM || leapOf(openAt(path, m - EDGE_M, opened), openAt(path, m + EDGE_M, opened)) <= 0.05) continue
+    if (!isSoil(m - EDGE_M)) out.push(m - EDGE_M)
+    if (!isSoil(m + EDGE_M)) out.push(m + EDGE_M)
+  }
+  // 匀着变宽的一段，两头有点就够；只有边线忽然拐一下的格子才要占点
+  const sidesAt = (m: number) => { const { middleM, halfM } = openAt(path, m, opened); return [middleM - halfM, middleM + halfM] as const }
+  const first = cellOf(fromM), sides = Array.from({ length: Math.ceil((toM - first) / cellM) + 3 }, (_, i) => sidesAt(first + (i - 1) * cellM))
+  const bendOf = (i: number) => { const a = sides[i - 1], b = sides[i], c = sides[i + 1]; return a && b && c ? Math.max(Math.abs(a[0] - 2 * b[0] + c[0]), Math.abs(a[1] - 2 * b[1] + c[1])) : 0 }
+  for (let i = 1; i < sides.length - 1; i++) {
+    const m = first + i * cellM, byM = Math.max(bendOf(i), bendOf(i + 1)), a = sides[i], b = sides[i + 1]
+    if (a && b && byM > BEND_M && Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) > BEND_M && isSoil(m - cellM / 2)) leaps.push({ m, byM })
+  }
+  return { must: out, soil: leaps.sort((a, b) => b.byM - a.byM).flatMap(({ m }) => [m - cellM, m]) }
+}
+const EDGE_M = 0.01
+/** 相邻两格的边线拐这么多，就算忽然变宽变窄。土壁上沿压进路面底下 0.6 m，比这小的盖得住 */
+const BEND_M = 0.5
 /** 站厅两头宽度变得快，这一截按土壁的 6 m 一格取点，不然两边的折线对不上 */
-function slotMarks(path: ExteriorPath, fromM: number, toM: number, count: number): number[] {
+function slotMarks(path: ExteriorPath, fromM: number, toM: number, count: number, opened: number): number[] {
   const blends = path.halls.flatMap((hall) => [hall.fromM - 1 - HALL.blendM, hall.toM + 1]).flatMap((m) => Array.from({ length: HALL.blendM / 6 + 2 }, (_, i) => (Math.floor(m / 6) + i) * 6))
-  const marks = [fromM, ...[...blends, ...troughEdges(path, fromM, toM)].filter((m) => m > fromM && m < toM).sort((a, b) => a - b).slice(0, count - 2), toM]
+  const isIn = (m: number) => m > fromM && m < toM, { must, soil } = slotEdges(path, fromM, toM, opened), first = [...blends, ...must].filter(isIn).sort((a, b) => a - b).slice(0, count - 2)
+  // 洞口必须有的点先占，剩下的才给土壁
+  const marks = [fromM, ...[...new Set([...first, ...soil.filter(isIn)])].slice(0, Math.max(first.length, count - 2)).sort((a, b) => a - b), toM]
+  // 剩下的点补在离得最偏的地方：弯道、两股道忽然分开的一截。合着的一截不必再分
+  const edgeAt = (m: number) => { const { middleM, halfM } = openAt(path, m, opened), own = slotFrameOf(path).at(m); return { halfM, ends: [own.place(middleM - halfM, 0), own.place(middleM + halfM, 0)] as const } }
+  const gapOf = (fromM: number, toM: number, a: ReturnType<typeof edgeAt>, b: ReturnType<typeof edgeAt>) => {
+    // 画土壁的地方只在格子边上补点：对向轨道会在一格当中冒一下，土壁不理它，路面也不能照它开宽
+    const middleM = (fromM + toM) / 2, isSoil = !isTrough(path, middleM) && path.groundY - path.frame.at(middleM).y > TROUGH.deepM, snapM = Math.round(middleM / TROUGH.cellM) * TROUGH.cellM
+    const isFree = !isSoil || (snapM > fromM + EDGE_M && snapM < toM - EDGE_M), m = isSoil && isFree ? snapM : middleM, at = edgeAt(m), t = (m - fromM) / (toM - fromM)
+    if (!isFree || toM - fromM < 3 || a.halfM + b.halfM + at.halfM <= 0) return { m, at, awayM: (toM - fromM) * 1e-6 }
+    const awayM = Math.max(...[0, 1].map((i) => { const p = a.ends[i] ?? [0, 0, 0], q = b.ends[i] ?? p, own = at.ends[i] ?? p; return Math.hypot(p[0] + (q[0] - p[0]) * t - own[0], p[2] + (q[2] - p[2]) * t - own[2]) }))
+    // 直的地方仍照长短均分
+    return { m, at, awayM: (Math.max(awayM - 0.05, 0) + (toM - fromM) * 0.004) * (path.groundY - path.frame.at(m).y > TROUGH.deepM + 1 ? 0.2 : 1) }
+  }
+  const edges = marks.map(edgeAt), gaps = marks.slice(1).flatMap((m, i) => { const fromM = marks[i], a = edges[i], b = edges[i + 1]; return fromM !== undefined && a && b ? [gapOf(fromM, m, a, b)] : [] })
   while (marks.length < count) {
-    let widest = 1
-    for (let i = 2; i < marks.length; i++) if ((marks[i] ?? 0) - (marks[i - 1] ?? 0) > (marks[widest] ?? 0) - (marks[widest - 1] ?? 0)) widest = i
-    marks.splice(widest, 0, ((marks[widest - 1] ?? fromM) + (marks[widest] ?? toM)) / 2)
+    const widest = gaps.reduce((best, own, i) => (own.awayM > (gaps[best]?.awayM ?? -1) ? i : best), 0), own = gaps[widest], fromM = marks[widest], toM = marks[widest + 1], a = edges[widest], b = edges[widest + 1]
+    if (!own || fromM === undefined || toM === undefined || !a || !b) break
+    marks.splice(widest + 1, 0, own.m)
+    edges.splice(widest + 1, 0, own.at)
+    gaps.splice(widest, 1, gapOf(fromM, own.m, a, own.at), gapOf(own.m, toM, own.at, b))
   }
   return marks
 }
+/** 窗口 30 m 才挪一次，每一帧都问同一段，取点的位置记着 */
+const slotKept = new WeakMap<ExteriorPath, { readonly key: string; readonly marks: readonly number[] }>()
 /** 给地面着色器用的一串横线，盖住 fromM 至 toM。opened 是剖面揭开多少；引道本来就敞着，不受它管 */
 export function slotAlong(path: ExteriorPath, fromM: number, toM: number, opened = 1, count = 32): SlotSpot[] {
-  return slotMarks(path, fromM, toM, count).map((m) => {
-    const { leftM, rightM, open } = slotOf(path, m), at = slotFrameOf(path).at(m), [x, , z] = at.place((leftM + rightM) / 2, 0)
-    return { x, z, halfM: (rightM - leftM) / 2 * open * (isTrough(path, m) || at.y >= path.groundY ? 1 : opened), heading: at.heading, tracks: [path.mate?.offsetAt(m) ?? 0, ...(path.besides?.list ?? []).flatMap((own) => own.offsetAt(m) ?? [])] }
+  const key = `${fromM} ${toM} ${opened > 0} ${count}`, last = slotKept.get(path), marks = last?.key === key ? last.marks : slotMarks(path, fromM, toM, count, opened > 0 ? 1 : 0)
+  if (last?.key !== key) slotKept.set(path, { key, marks })
+  return marks.map((m) => {
+    const { middleM, halfM, wideM } = openAt(path, m, opened), at = slotFrameOf(path).at(m), [x, , z] = at.place(middleM, 0)
+    return { x, z, halfM, wideM, railM: at.y - path.groundY, heading: at.heading, isCut: path.cuttings?.some((own) => m >= own.fromM && m <= own.toM) ?? false, tracks: [path.mate?.offsetAt(m) ?? 0, ...(path.besides?.list ?? []).flatMap((own) => own.offsetAt(m) ?? [])] }
   })
 }

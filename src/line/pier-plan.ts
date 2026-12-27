@@ -16,22 +16,22 @@ export const pierKey = (index: number, lane: number): number => index * LANES + 
 /** 大站车、直达车在几座站走的股道不同，里程也不同，桥墩另算一份 */
 export const nearIdOf = (route: string, isThrough: boolean): string => (isThrough ? `${route}|through` : route)
 
-/** 一根接一根：和上一根的键差多少，柱子几根（3 是正中一根细的，-1 是不画），挪多少，再是每根柱子的位置（分米） */
-const SLIM = 3, GONE = -1
+/** 一根接一根：和上一根的键差多少，柱子几根（3 是正中一根细的，4 是偏一点的一根细的，-1 是不画），挪多少，再是每根柱子的位置（分米） */
+const SLIM = 3, SLIM_ASIDE = 4, GONE = -1
 export function packMoves(moves: PierMoves): number[] {
   let last = 0
   return [...moves].flatMap(([key, spot]) => {
     const gap = key - last
     last = key
-    return spot ? [gap, spot.isSlim ? SLIM : spot.legs.length, spot.alongM, ...spot.legs.map((m) => Math.round(m * 10))] : [gap, GONE]
+    return spot ? [gap, spot.isSlim ? (spot.legs.length ? SLIM_ASIDE : SLIM) : spot.legs.length, spot.alongM, ...spot.legs.map((m) => Math.round(m * 10))] : [gap, GONE]
   })
 }
 export function unpackMoves(row: readonly number[]): PierMoves {
   const out = new Map<number, PierSpot | null>()
   for (let i = 0, key = 0; i < row.length;) {
-    const [gap = 0, kind = GONE, alongM = 0] = row.slice(i, i + 3), count = kind === SLIM ? 0 : kind
+    const [gap = 0, kind = GONE, alongM = 0] = row.slice(i, i + 3), count = kind === SLIM ? 0 : kind === SLIM_ASIDE ? 1 : kind
     key += gap
-    out.set(key, kind === GONE ? null : { alongM, isSlim: kind === SLIM, legs: row.slice(i + 3, i + 3 + count).map((m) => m / 10) })
+    out.set(key, kind === GONE ? null : { alongM, isSlim: kind === SLIM || kind === SLIM_ASIDE, legs: row.slice(i + 3, i + 3 + count).map((m) => m / 10) })
     i += 3 + count // 不画的只有两格，count 正好是 -1
   }
   return out

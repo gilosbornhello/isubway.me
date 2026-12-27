@@ -32,7 +32,7 @@ describe('全网驾驶的声音', { concurrency: 3 }, () => {
     const mute = dialog(page).getByRole('checkbox', { name: '静音' })
     await mute.check()
     await click(page, '继续')
-    assert.ok((await settle(page)).levelDb < SILENT_DB, '静音还有声音')
+    assert.ok((await settle(page)).nowDb < SILENT_DB, '静音还有声音')
     await page.keyboard.press('Escape')
     await mute.uncheck()
     await dialog(page).getByRole('slider', { name: '总音量' }).fill('30')
@@ -47,7 +47,7 @@ describe('全网驾驶的声音', { concurrency: 3 }, () => {
   })
 
   test('语音要自己打开，只用本机的声音；关掉就不再说', async () => {
-    const { page, end } = await visit('?ride=1', { prepare: listen() })
+    const { page, end } = await visit('?ride=2', { prepare: listen() })
     await arriveInCab(page)
     await page.keyboard.press('Escape')
     const speech = dialog(page).getByRole('checkbox', { name: '合成语音报站' })
@@ -65,7 +65,7 @@ describe('全网驾驶的声音', { concurrency: 3 }, () => {
     assert.match((await heard(page)).caption, /从.+往/, '字幕还在')
     await end()
 
-    const other = await visit('?ride=1', { prepare: listen(['remote']) })
+    const other = await visit('?ride=2', { prepare: listen(['remote']) })
     await arriveInCab(other.page)
     await other.page.keyboard.press('Escape')
     assert.equal(await dialog(other.page).getByRole('checkbox', { name: '合成语音报站' }).isDisabled(), true, '不能退到联网的声音')

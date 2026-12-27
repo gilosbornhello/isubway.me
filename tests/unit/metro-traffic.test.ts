@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { planDuty } from '../../src/core/metro-duty.ts'
 import { aheadAt, flowAt, lapOf, picks, placeAt, reachOf, shareSlots, yardAt, type Flowing } from '../../src/core/metro-traffic.ts'
+import { dwellsOf } from '../../src/line/metro-dwell.ts'
 import { fleetOf, rulesOf } from '../../src/line/metro-fleet.ts'
 import { limitsOf, tripLimits } from '../../src/line/metro-limits.ts'
 import { planTrip } from '../../src/line/metro-drive.ts'
@@ -43,7 +44,7 @@ test('排匀：每 1.5 趟、2 趟、3 趟里挑一趟，负号也一样；外�
 
 test('时分和自己的时刻表相同：站间时分、停站都一样', () => {
   const id = '1-xinzhuang-to-fujin-road', route = routes.route(id), plan = planTrip(route), fleet = fleetOf(id), rules = rulesOf(fleet)
-  const own = planDuty({ stopsM: plan.stopsM, limits: tripLimits(limitsOf(id), plan, false), lengthM: fleet.lengthM }, rules, 0, 0), { run } = trafficOf(id, 36000).ahead
+  const own = planDuty({ stopsM: plan.stopsM, limits: tripLimits(limitsOf(id), plan, false), lengthM: fleet.lengthM }, rules, 0, 0, dwellsOf(routes, plan.stations)), { run } = trafficOf(id, 36000).ahead
   assert.deepEqual(run.arriveS.slice(1), own.stops.slice(1).map(({ arriveS }) => arriveS))
   assert.deepEqual(run.departS.slice(0, -1), own.stops.slice(0, -1).map(({ departS }) => departS))
 })
@@ -83,12 +84,20 @@ for (const [i, clockS] of CLOCKS.entries()) test(`${clockS / 3600} 点，每条�
   }
 })
 
+/**
+ * 凑整圈只许往每站摊这几秒：平均停站和这条线自己的停站表比。
+ * 早高峰 3、4 号线 20 分钟穿插一遍，一圈只能凑成 60 分钟，每站要比表里少停约 7 秒；往上凑是 80 分钟，每站多停近 40 秒，更不像。
+ */
+const isSpread = (meanS: number, table: readonly number[]): boolean => { const extraS = meanS - table.reduce((sum, own) => sum + own, 0) / table.length; return extraS >= -8 && extraS <= 5 }
+test('凑整圈摊进 10 秒，或每站少停 10 秒，都不算接得上', () => assert.deepEqual([45, 40, 50, 30].map((meanS) => isSpread(meanS, [30, 40, 50])), [true, true, false, false]))
+
 test('环线一圈接得上：钟走过一圈，车还在原处，圈上的车数不变', () => {
   for (const id of ['4-inner', '4-outer']) for (const clockS of CLOCKS) {
     const flow = trafficOf(id, clockS).flows[0], lapS = lapOf(flow?.options.run ?? assert.fail()), xs = (list: Flowing[]) => list.map(({ x }) => x.toFixed(3))
     assert.deepEqual(xs(at(flow, clockS + 1234)), xs(at(flow, clockS + 1234 + lapS)))
-    const { dwellS } = flow?.options.run ?? assert.fail()
-    assert.ok(dwellS >= 11.5 && dwellS < 45, `${id} ${dwellS}`)
+    const { dwellS, arriveS, departS } = flow?.options.run ?? assert.fail(), table = dwellsOf(routes, flow?.route.info.stops.map(({ station }) => station) ?? [])
+    assert.ok(isSpread(dwellS, table), `${id} ${dwellS}`)
+    assert.ok(departS.slice(1).every((s, i) => s - (arriveS[i + 1] ?? 0) >= 11.5), `${id} 有一站停得太短`)
   }
 })
 

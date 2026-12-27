@@ -6,7 +6,7 @@ import type { CurveSample, CurveStop } from './curve.ts'
 import { handbookText as words } from './text.handbook.zh.ts'
 import { text } from './text.zh.ts'
 
-// 司机手册的四页：点亮全网、各线成绩、最近十趟、开过的车。只画给进来的数，不碰存储和线网。
+// 司机手册的五页：点亮全网、城市护照、各线成绩、最近十趟、开过的车。只画给进来的数，不碰存储和线网。
 
 export type HandbookTab = keyof typeof words.tabs
 export interface BookLine { readonly id: string; readonly name: string; readonly colour: string; readonly sections: readonly BookSection[]; readonly stop: string | null; readonly gap: string | null; readonly trip: string | null }
@@ -18,7 +18,14 @@ export interface BookTrip {
   readonly samples: readonly CurveSample[]; readonly stops: readonly CurveStop[]; readonly duty: readonly EndStop[] | null
 }
 export interface BookTrain { readonly name: string; readonly lines: readonly string[]; readonly cars: number; readonly way: string; readonly times: number }
-export interface HandbookData { readonly sum: string; readonly auto: string | null; readonly lines: readonly BookLine[]; readonly trips: readonly BookTrip[]; readonly trains: readonly BookTrain[]; readonly credit: string }
+export interface StampChip { readonly id: string; readonly name: string; readonly colour: string }
+export interface Passport {
+  readonly city: string; readonly total: number
+  readonly pages: readonly { readonly line: BookLine; readonly kind: 'own' | 'watch' | null; readonly notes: readonly string[] }[]
+  /** of 是 null 的没去过 */
+  readonly others: readonly { readonly name: string; readonly of: number | null; readonly stamps: readonly StampChip[] }[]
+}
+export interface HandbookData { readonly passport: Passport; readonly sum: string; readonly auto: string | null; readonly lines: readonly BookLine[]; readonly trips: readonly BookTrip[]; readonly trains: readonly BookTrain[]; readonly credit: string }
 export interface HandbookActions {
   /** 从 from 开往 to，两站相邻 */
   readonly onSection: (line: string, from: string, to: string) => void
@@ -32,7 +39,7 @@ export interface HandbookActions {
 export interface Handbook { show(data: HandbookData, nameOf: (station: string) => string): void; problem(onRetry: () => void): void; close(): void }
 
 export function openHandbook(root: HTMLElement, start: HandbookTab, actions: HandbookActions): Handbook {
-  let tab = start, data: HandbookData | null = null, nameOf = (id: string): string => id, map: ReturnType<typeof createMap> | null = null
+  let tab = start, data: HandbookData | null = null, nameOf = (id: string): string => id, map: ReturnType<typeof createMap> | null = null, openLine: ((line: BookLine) => void) | null = null
   const body = el('div', 'book-body', status(words.loading)), sum = el('p', 'book-sum'), keys = (Object.keys(words.tabs) as HandbookTab[]).map((id) => ({ id, key: button(words.tabs[id], 'book-tab', () => { tab = id; draw(); key(id)?.focus() }) }))
   const key = (id: HandbookTab): HTMLElement | undefined => keys.find((own) => own.id === id)?.key
   const tabs = el('div', 'book-tabs', ...keys.map((own) => own.key))
@@ -61,7 +68,7 @@ export function openHandbook(root: HTMLElement, start: HandbookTab, actions: Han
     map = null
     body.dataset.tab = tab
     if (tab === 'map') drawMap(data)
-    else body.replaceChildren(tab === 'lines' ? bestTable(data.lines) : tab === 'trips' ? tripList(data.trips, actions) : trainList(data.trains))
+    else body.replaceChildren(tab === 'stamps' ? passportPage(data.passport, (line) => { tab = 'map'; draw(); openLine?.(line) }) : tab === 'lines' ? bestTable(data.lines) : tab === 'trips' ? tripList(data.trips, actions) : trainList(data.trains))
   }
 
   function drawMap({ lines, credit }: HandbookData): void {
@@ -102,6 +109,7 @@ export function openHandbook(root: HTMLElement, start: HandbookTab, actions: Han
     }
     rest()
     listLines()
+    openLine = listSections
     body.replaceChildren(own.node, side)
     own.fit()
   }
@@ -119,6 +127,16 @@ function chip({ id, name, colour }: Pick<BookLine, 'id' | 'name' | 'colour'>): H
   const node = el('span', 'book-chip', text.atlas.short(id, name))
   node.style.setProperty('--line', colour)
   return node
+}
+
+function passportPage({ city, total, pages, others }: Passport, onLine: (line: BookLine) => void): HTMLElement {
+  const of = words.stamps, done = pages.filter(({ kind }) => kind !== null).length
+  return el('div', '', el('p', 'book-count', el('strong', '', of.sum(city, done, pages.length)), el('span', '', done === pages.length ? of.whole(city) : of.total(total))), el('ul', 'book-trains book-stamps', ...pages.map(({ line, kind, notes }) => {
+    const row = el('li', '', el('strong', '', chip(line), kind === null ? of.none : of.kind[kind]), ...notes.map((note) => el('span', '', note)))
+    if (kind !== null) row.classList.add('is-driven')
+    else { const go = button(of.see, 'menu-link', () => onLine(line)); go.setAttribute('aria-label', of.seeLine(line.name)); row.append(go) }
+    return row
+  })), el('h2', 'book-others', of.others), el('ul', 'book-trips', ...others.map(({ name, of: all, stamps }) => el('li', '', el('strong', '', all === null ? of.never(name) : of.sum(name, stamps.length, all)), ' ', ...stamps.map(chip)))), el('p', 'book-rule', of.rule))
 }
 
 function bestTable(lines: readonly BookLine[]): HTMLElement {

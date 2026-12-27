@@ -40,6 +40,10 @@ export const TWIN_M = 7.5
 /** 正中那根柱子的半宽。moreM 是桥面每侧比单股桥宽多少，宽的柱子略粗 */
 export const pierHalfM = (moreM: number): number => 1.05 + Math.min(0.4, moreM * 0.2)
 
+/** 一段栏板。noses 说哪一头正对着并过来的桥面：那里的栏板从桥面上慢慢长起来，不是一堵墙突然立着 */
+export interface Wall extends Range { readonly noses?: readonly [from: boolean, to: boolean] }
+/** 两座桥分开以后，中间的栏板用这么长一段长到全高。推定 */
+const NOSE_M = 12
 /** 同一座桥上的对向轨道。path 是它自己的线，里程和朝向跟本线一样 */
 export interface BridgeMate { readonly path: ExteriorPath; offsetAt(m: number): number }
 export interface BridgePart {
@@ -55,7 +59,7 @@ export interface BridgePart {
   /** 桥面离地多高 */
   footAt(m: number): number
   /** 哪一段的哪一侧立栏板 */
-  wallsOf(side: -1 | 1): readonly Range[]
+  wallsOf(side: -1 | 1): readonly Wall[]
   /** 这一处挨着站台没有 */
   isByPlatform(m: number): boolean
 }
@@ -90,8 +94,14 @@ export function drawViaduct(pen: Pen, path: ExteriorPath, own: BridgePart): void
   }
 }
 
-function drawParapet(pen: Pen, path: ExteriorPath, wall: Range, side: -1 | 1, own: BridgePart): void {
-  const { frame } = path, { innerM: a, outerM: b, topM } = WALL, turned = (points: readonly (readonly [number, number, number])[]): Shape => (side > 0 ? points.map(([x, h, across]) => [x, h, across] as const) : points.map(([x, h, across]) => [-x, h, across] as const).reverse())
+function drawParapet(pen: Pen, path: ExteriorPath, whole: Wall, side: -1 | 1, own: BridgePart): void {
+  const { frame } = path, { innerM: a, outerM: b, topM } = WALL, [isFrom, isTo] = whole.noses ?? [false, false], rampM = Math.min(NOSE_M, (whole.toM - whole.fromM) / (isFrom && isTo ? 2 : 1)), wall = { fromM: whole.fromM + (isFrom ? rampM : 0), toM: whole.toM - (isTo ? rampM : 0) }, turned = (points: readonly (readonly [number, number, number])[]): Shape => (side > 0 ? points.map(([x, h, across]) => [x, h, across] as const) : points.map(([x, h, across]) => [-x, h, across] as const).reverse())
+  for (const [isNose, tipM, fullM] of [[isFrom, whole.fromM, wall.fromM], [isTo, whole.toM, wall.toM]] as const) {
+    if (isNose) lay(pen, frame, { fromM: Math.min(tipM, fullM), toM: Math.max(tipM, fullM) }, [], { stepM: 3, tileM: 1, outline: (m) => { const high = DECK_M + (topM - DECK_M) * Math.abs(m - tipM) / rampM; return turned([[a, DECK_M, 0], [a, high, 1.1], [b, high, 1.4], [b, -0.66, 2.9]]) }, finishes: [LOOK.parapet, LOOK.coping, LOOK.parapet] })
+    // 别的头上封口，从断面看进去不是空的
+    else drawCap(pen, frame, tipM, [[Math.min(side * a, side * b), DECK_M], [Math.max(side * a, side * b), DECK_M]], [[Math.min(side * a, side * b), topM], [Math.max(side * a, side * b), topM]], LOOK.parapet, { isAway: tipM === whole.toM })
+  }
+  if (wall.toM - wall.fromM < 0.5) return
   const { near, far } = banded(wall, own.view, ...WIDE)
   if (near) {
     const faces = [LOOK.parapet, LOOK.coping, LOOK.coping, LOOK.coping, LOOK.coping, LOOK.coping, LOOK.parapet]
@@ -102,6 +112,11 @@ function drawParapet(pen: Pen, path: ExteriorPath, wall: Range, side: -1 | 1, ow
   if (!fine) return
   // 栏板脚下：电缆槽（盖板一块块的）兼检修步道
   lay(pen, frame, fine, [], { stepM: 6, tileM: 1, outline: turned([[a - 0.72, -0.42, -0.24], [a - 0.72, -0.16, 0], [a, -0.16, 0.72]]), finishes: [LOOK.lid] })
+  // 盖板和步道板在栏板起头的地方也封上口
+  for (const [isNose, m] of [[isFrom, wall.fromM], [isTo, wall.toM]] as const) if (isNose && (m === fine.fromM || m === fine.toM)) for (const [from, to, high] of [[a - 0.72, a, -0.16], ...(side < 0 ? [[WALK.fromM, WALK.toM, WALK.topM] as const] : [])] as const) {
+    const l = Math.min(side * from, side * to), r = Math.max(side * from, side * to)
+    drawCap(pen, frame, m, [[l, DECK_M], [r, DECK_M]], [[l, high], [r, high]], LOOK.side, { isAway: m === fine.toM })
+  }
   drawTrackside(pen, path, fine, side, own)
   drawDeckFittings(pen, path, fine, side, own)
   if (side < 0) drawBarrier(pen, path, wall, own)

@@ -11,7 +11,7 @@
 | 楼、路、用地、水面、街具，JR 和私铁的股道、道岔、站台 | OpenStreetMap，Geofabrik 关东提取包 kanto-261224，内容截至 2026-12-24，2026-12-25 取得 | ODbL 1.0 | © OpenStreetMap contributors |
 | 部分楼房外框，先补 | [Qian Shi 等](https://doi.org/10.5281/zenodo.8174931)，经 Overture 2026-12-16.0 版 | CC BY 4.0 | Qian Shi 等，经 Overture Maps Foundation |
 | 部分楼房外框，前两家都没有的地方再补 | [Microsoft](https://github.com/microsoft/GlobalMLBuildingFootprints)，经 Overture 2026-12-16.0 版 | ODbL 1.0 | Microsoft，经 Overture Maps Foundation |
-| 部分农田、树林、草地 | [ESA WorldCover 2020](https://esa-worldcover.org/)，经 Overture 2026-12-16.0 版 | CC BY 4.0 | © ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium |
+| 部分农田、树林、草地、湿地 | [ESA WorldCover 2020](https://esa-worldcover.org/)，经 Overture 2026-12-16.0 版 | CC BY 4.0 | © ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium |
 
 提取包和 `data/tokyo/network.json` 用的是同一个文件，没有为街道再下载。没有从 Overture 取道路和楼，因为它不带股道的经营者和道岔，分不出 JR 和私铁。
 
@@ -20,6 +20,8 @@
 地面和高架段两侧 400 m，地上站周围 500 m，地下站周围 300 m。地下区间不取，所以各站之间是断开的。范围照 `network.json` 算，原点和一度多少米也用它写的。
 
 构建时会拿提取包里的轨道去比线网的中线，对不上就停；差多少写在 `coverage.md`。
+
+**另外照圆心取的几处**：浅草寺五重塔和本堂、麻布台之丘森 JP 塔、东京晴空塔、两国国技馆、东京塔、国立代代木竞技场第一体育馆。浅草寺取 700 m，其余 400 m。这几处照线路和车站的远近取不全，旁边原来立着 40 m 以上的示意楼。写在 `source.json` 的 `around`。
 
 ## 和上海不一样的地方
 
@@ -36,16 +38,19 @@
 
 ## 楼高
 
-211561 栋里，51389 栋（24%）写明了高度或层数，标 `public`。其余 76% 是推的，标 `inferred`：附近 400 m 同一用途、写了高度的楼有三栋以上，取中位数；不够就按用途取固定的层数乘层高；再按楼的窄边收一收。层数和层高的表在上海那份说明里，没有为东京另改。
+218376 栋里，52269 栋（24%）写明了高度或层数，标 `public`。其余 76% 是推的，标 `inferred`：附近 400 m 同一用途、写了高度的楼有三栋以上，取中位数；不够就按用途取固定的层数乘层高；再按楼的窄边收一收。层数和层高的表在上海那份说明里，没有为东京另改。
 
 国土交通省的 PLATEAU 三维城市模型有逐栋的高度，许可也允许，这次没有用，理由和以后怎么用写在 `coverage.md`。
 
 **大片空地**：离轨道 1400 m 以内的水面、公园、花园和广场也取，和水中的岛一起算作画全，不放示意楼；里面的楼不取，空着。剧院、会堂一类大楼，只要有一角在范围里就整栋收下。写在 `source.json` 的 `open`。
 
+**水边和荒地**：125 m 小格过半是水、湿地滩涂或树林的，离轨道 1400 m 以内都算画全，不放示意楼、店和车。照影像地表、地图上的海岸线和地图上写明的湿地、滩涂、沙滩判断，办法在 `tools/street-wild.ts`。影像分类没有水面这一类，取了的范围里哪一类都没有的就当水。地图写明是住宅、工厂、商业和学校的地方，影像上的树林当作院子里的树荫，不算。裸地、灌木和城区分不清有没有楼，也不算。湿地单独一种，画成草滩和水洼；长树的湿地画成树林，光是泥滩的不画。剩下的在小格里不到一半。这些小格和大片公园、广场另记在 `index.json` 每行的第六项，从远处看也不放示意楼，不等街道读到那里。用 `tools/street-sketch.ts` 重查。
+
 ## 缺什么
 
-- **车道数**：车行路里有 821 km 是写明的，2099 km 是推的。
+- **车道数**：车行路里有 846 km 是写明的，2148 km 是推的。
 - **楼的用途**：多数只写了“是楼”，用途靠推。
 - **海面**：河和运河都有。地图上海只画了一条岸线，没有画成面，所以范围里碰到海的地方没有水面，只有新木场旁边一小段。
 - **信号灯、过街、行道树、公交站**标得不全，缺的不代表现场没有。
 - 覆盖率和空白见 `coverage.md`。
+- **旁边还有示意高楼的地标和地下站**：300 m 内还有 40 m 以上的示意楼，站名后面是栋数，同名的取多的一处。还没有补取的：浅草桥 1。用 `tools/street-sketch.ts --around` 重查。

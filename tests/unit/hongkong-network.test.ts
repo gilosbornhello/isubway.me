@@ -6,7 +6,7 @@ import { cityRow as row, testCityRows } from '../helpers/city-rows.ts'
 // 香港。每条线一行；公共的几样在 helpers/city-rows.ts，下面只写这座城特别的事。
 const { files, network, city, pack } = testCityRows('hongkong', { transfers: [31, 0], viewOnly: [], rows: [
   row('twl', "荃灣", "中環", 16, '8Q-Train', 80, [14, 1, 1], 2, 1.4, 0.9),
-  row('ktl', "黃埔", "調景嶺", 17, '8Q-Train', 80, [14, 2, 1], 4, 1.4, 0.9),
+  row('ktl', "黃埔", "調景嶺", 17, '8Q-Train', 80, [14, 3, 0], 4, 1.4, 0.9),
   row('isl', "堅尼地城", "柴灣", 17, '8Q-Train', 80, [12, 5, 0], 2, 1.4, 0.9),
   row('tkl', "北角", "寶琳", 7, '8K-Stock', 80, [6, 1, 0], 2, 1.4, 1),
   row('tkb', "北角", "康城", 6, '8K-Stock', 80, [5, 1, 0], 4, 1.4, 1),
@@ -14,8 +14,8 @@ const { files, network, city, pack } = testCityRows('hongkong', { transfers: [31
   row('ael', "香港", "博覽館", 5, '8Adtranz-CAF', 135, [3, 1, 1], 2, 1.35, 1.1),
   row('drl', "欣澳", "迪士尼", 2, '4M-Train', 80, [0, 1, 1], 2, 1.4, 1),
   row('sil', "金鐘", "海怡半島", 5, '3S-Train', 80, [3, 1, 1], 2, 1.4, 1),
-  row('eal', "金鐘", "羅湖", 14, '9R-Train', 120, [7, 5, 2], 4, 1.35, 1),
-  row('elm', "金鐘", "落馬洲", 14, '9R-Train', 120, [7, 6, 1], 2, 1.35, 1),
+  row('eal', "金鐘", "羅湖", 14, '9R-Train', 120, [7, 6, 1], 4, 1.35, 1),
+  row('elm', "金鐘", "落馬洲", 14, '9R-Train', 120, [7, 7, 0], 2, 1.35, 1),
   row('tml', "烏溪沙", "屯門", 27, '8TML-C', 130, [22, 5, 0], 2, 1.35, 1)
 ] })
 

@@ -1,0 +1,1320 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车。topKmh 是全线最高速度，不是任何一段的限速。运营方公开的车辆尺寸很少，长、宽、加减速度多数是推定。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "tr-m1": {
+      "title": "M1 (İstanbul Metrosu)",
+      "publisher": "土耳其文维基百科编者",
+      "url": "https://tr.wikipedia.org/w/index.php?oldid=38843376",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "M1：站序、站间里程、车、最高速度、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-m1": {
+      "title": "M1 (Istanbul Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392092546",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "M1：里程、轨距、供电。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "tr-m2": {
+      "title": "M2 (İstanbul Metrosu)",
+      "publisher": "土耳其文维基百科编者",
+      "url": "https://tr.wikipedia.org/w/index.php?oldid=38709634",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "M2：站序、站间里程、车、最高速度、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "tr-m3": {
+      "title": "M3 (İstanbul Metrosu)",
+      "publisher": "土耳其文维基百科编者",
+      "url": "https://tr.wikipedia.org/w/index.php?oldid=38743016",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "M3：站序、站间里程、车、最高速度、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "tr-m4": {
+      "title": "M4 (İstanbul Metrosu)",
+      "publisher": "土耳其文维基百科编者",
+      "url": "https://tr.wikipedia.org/w/index.php?oldid=38861033",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "M4：站序、站间里程、车、最高速度、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "tr-m5": {
+      "title": "M5 (İstanbul Metrosu)",
+      "publisher": "土耳其文维基百科编者",
+      "url": "https://tr.wikipedia.org/w/index.php?oldid=38861034",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "M5：站序、站间里程、车、最高速度、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "tr-m6": {
+      "title": "M6 (İstanbul Metrosu)",
+      "publisher": "土耳其文维基百科编者",
+      "url": "https://tr.wikipedia.org/w/index.php?oldid=38709706",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "M6：站序、站间里程、车、最高速度、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "tr-m7": {
+      "title": "M7 (İstanbul Metrosu)",
+      "publisher": "土耳其文维基百科编者",
+      "url": "https://tr.wikipedia.org/w/index.php?oldid=38843674",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "M7：站序、站间里程、车、最高速度、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "tr-m8": {
+      "title": "M8 (İstanbul Metrosu)",
+      "publisher": "土耳其文维基百科编者",
+      "url": "https://tr.wikipedia.org/w/index.php?oldid=38709711",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "M8：站序、站间里程、车、最高速度、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "tr-m9": {
+      "title": "M9 (İstanbul Metrosu)",
+      "publisher": "土耳其文维基百科编者",
+      "url": "https://tr.wikipedia.org/w/index.php?oldid=38709712",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "M9：站序、站间里程、车、最高速度、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "tr-m11": {
+      "title": "M11 (İstanbul Metrosu)",
+      "publisher": "土耳其文维基百科编者",
+      "url": "https://tr.wikipedia.org/w/index.php?oldid=38853223",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "M11：站序、站间里程、车、最高速度、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "tr-m12": {
+      "title": "M12 (İstanbul Metrosu)",
+      "publisher": "土耳其文维基百科编者",
+      "url": "https://tr.wikipedia.org/w/index.php?oldid=38874127",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "M12：站序、站间里程、车、最高速度、班次。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "wiki": {
+      "title": "Istanbul Metro",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392983527",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "各线供电、编组、站台长度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "rg8": {
+      "title": "Automated Line M8 inaugurated in Istanbul",
+      "publisher": "Railway Gazette International",
+      "url": "https://www.railwaygazette.com/63286.article",
+      "date": "2023-01-09",
+      "accessed": "2026-12-25",
+      "scope": "M8 列车的长、宽、最高速度",
+      "licence": "新闻网页，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "classes": {
+    "ABB 轻轨车": {},
+    "Hyundai Rotem（M2 型）": {},
+    "Alstom Metropolis": {},
+    "CAF（M4 型）": {},
+    "CAF 无人驾驶列车": {},
+    "Hyundai Rotem 无人驾驶列车": {},
+    "中车株洲 120 km/h 列车": {}
+  },
+  "fleets": {
+    "m1a-abb": {
+      "line": "m1a",
+      "type": {
+        "value": "ABB 轻轨车",
+        "level": "public",
+        "source": "tr-m1",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m1",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "tr-m1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 92,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按编组和站台长度推"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类车取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "tr-m1",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.7,
+        "level": "public",
+        "source": "en-m1",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "m1b-abb": {
+      "line": "m1b",
+      "type": {
+        "value": "ABB 轻轨车",
+        "level": "public",
+        "source": "tr-m1",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m1",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "tr-m1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 92,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按编组和站台长度推"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类车取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "tr-m1",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.7,
+        "level": "public",
+        "source": "en-m1",
+        "hand": "second"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "m2-hyundai-rotem-m2": {
+      "line": "m2",
+      "type": {
+        "value": "Hyundai Rotem（M2 型）",
+        "level": "public",
+        "source": "tr-m2",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m2",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "高峰八节，平时四节"
+      },
+      "lengthM": {
+        "value": 180,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按编组和站台长度推"
+      },
+      "widthM": {
+        "value": 3.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类车取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "tr-m2",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "m2s-hyundai-rotem-m2": {
+      "line": "m2s",
+      "type": {
+        "value": "Hyundai Rotem（M2 型）",
+        "level": "public",
+        "source": "tr-m2",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m2",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "支线四节"
+      },
+      "lengthM": {
+        "value": 90,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按编组和站台长度推"
+      },
+      "widthM": {
+        "value": 3.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类车取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "tr-m2",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "m3-alstom-metropolis": {
+      "line": "m3",
+      "type": {
+        "value": "Alstom Metropolis",
+        "level": "public",
+        "source": "tr-m3",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m3",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "tr-m3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 90,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按编组和站台长度推"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类车取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "tr-m3",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "m4-caf-m4": {
+      "line": "m4",
+      "type": {
+        "value": "CAF（M4 型）",
+        "level": "public",
+        "source": "tr-m4",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m4",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "四节车两组连挂，平时四节"
+      },
+      "lengthM": {
+        "value": 180,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "四节一组长 90 m，两组连挂"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类车取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "tr-m4",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "m5-caf": {
+      "line": "m5",
+      "type": {
+        "value": "CAF 无人驾驶列车",
+        "level": "public",
+        "source": "tr-m5",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m5",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "tr-m5",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 128.88,
+        "level": "public",
+        "source": "tr-m5",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类车取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "tr-m5",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "tr-m5",
+        "hand": "second",
+        "note": "条目直接写 GOA 4"
+      }
+    },
+    "m6-alstom-metropolis": {
+      "line": "m6",
+      "type": {
+        "value": "Alstom Metropolis",
+        "level": "public",
+        "source": "tr-m6",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m6",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "tr-m6",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 90,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按编组和站台长度推"
+      },
+      "widthM": {
+        "value": 3.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类车取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "tr-m6",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "m7-hyundai-rotem": {
+      "line": "m7",
+      "type": {
+        "value": "Hyundai Rotem 无人驾驶列车",
+        "level": "public",
+        "source": "tr-m7",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m7",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "tr-m7",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 86.3,
+        "level": "inferred",
+        "source": "rg8",
+        "note": "M7、M8 是同一份合同的车，按 M8 的写"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "inferred",
+        "source": "rg8",
+        "note": "和 M8 同一份合同，按 M8 的写"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "tr-m7",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "tr-m7",
+        "note": "条目写全自动、无人驾驶，按 GoA4 写"
+      }
+    },
+    "m7y-hyundai-rotem": {
+      "line": "m7y",
+      "type": {
+        "value": "Hyundai Rotem 无人驾驶列车",
+        "level": "public",
+        "source": "tr-m7",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m7",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "tr-m7",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 86.3,
+        "level": "inferred",
+        "source": "rg8",
+        "note": "M7、M8 是同一份合同的车，按 M8 的写"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "inferred",
+        "source": "rg8",
+        "note": "和 M8 同一份合同，按 M8 的写"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "tr-m7",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "tr-m7",
+        "note": "条目写全自动、无人驾驶，按 GoA4 写"
+      }
+    },
+    "m8-hyundai-rotem": {
+      "line": "m8",
+      "type": {
+        "value": "Hyundai Rotem 无人驾驶列车",
+        "level": "public",
+        "source": "tr-m8",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m8",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "tr-m8",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 86.3,
+        "level": "public",
+        "source": "rg8",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "public",
+        "source": "rg8",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "rg8",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "tr-m8",
+        "hand": "second",
+        "note": "条目直接写 GOA 4"
+      }
+    },
+    "m9-alstom-metropolis": {
+      "line": "m9",
+      "type": {
+        "value": "Alstom Metropolis",
+        "level": "public",
+        "source": "tr-m9",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m9",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "tr-m9",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 90,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按编组和站台长度推"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类车取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "tr-m9",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "m11-120-km-h": {
+      "line": "m11",
+      "type": {
+        "value": "中车株洲 120 km/h 列车",
+        "level": "public",
+        "source": "tr-m11",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m11",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "tr-m11",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 88,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按编组和站台长度推"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类车取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "tr-m11",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "tr-m11",
+        "note": "条目写无人驾驶，按 GoA4 写。同一条目的资料框写 GoA2 和 GoA4，正文写头 10 列车有司机，后来的 15 列无人驾驶"
+      }
+    },
+    "m12-hyundai-rotem": {
+      "line": "m12",
+      "type": {
+        "value": "Hyundai Rotem 无人驾驶列车",
+        "level": "public",
+        "source": "tr-m12",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "tr-m12",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "tr-m12",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 86.3,
+        "level": "inferred",
+        "source": "rg8",
+        "note": "和 M8 同一家的四节车，按 M8 的写"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "inferred",
+        "source": "rg8",
+        "note": "按 M8 的写"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second",
+        "note": "每节每侧。条目写所有车型都是每侧四扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "tr-m12",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "tr-m12",
+        "note": "条目写全自动、无人驾驶，按 GoA4 写"
+      }
+    }
+  },
+  "routes": {
+    "m1a-yenikapi-to-ataturk-airport": "m1a-abb",
+    "m1a-ataturk-airport-to-yenikapi": "m1a-abb",
+    "m1b-yenikapi-to-kirazli": "m1b-abb",
+    "m1b-kirazli-to-yenikapi": "m1b-abb",
+    "m2-yenikapi-to-haciosman": "m2-hyundai-rotem-m2",
+    "m2-haciosman-to-yenikapi": "m2-hyundai-rotem-m2",
+    "m2s-sanayi-mahallesi-to-seyrantepe": "m2s-hyundai-rotem-m2",
+    "m2s-seyrantepe-to-sanayi-mahallesi": "m2s-hyundai-rotem-m2",
+    "m3-bakirkoy-sahil-to-kayasehir-merkez": "m3-alstom-metropolis",
+    "m3-kayasehir-merkez-to-bakirkoy-sahil": "m3-alstom-metropolis",
+    "m4-kadikoy-to-sabiha-gokcen-airport": "m4-caf-m4",
+    "m4-sabiha-gokcen-airport-to-kadikoy": "m4-caf-m4",
+    "m5-uskudar-to-sultanbeyli": "m5-caf",
+    "m5-sultanbeyli-to-uskudar": "m5-caf",
+    "m6-levent-to-bogazici-universitesi-hisarustu": "m6-alstom-metropolis",
+    "m6-bogazici-universitesi-hisarustu-to-levent": "m6-alstom-metropolis",
+    "m7-mecidiyekoy-to-mahmutbey": "m7-hyundai-rotem",
+    "m7-mahmutbey-to-mecidiyekoy": "m7-hyundai-rotem",
+    "m7y-yildiz-to-mecidiyekoy": "m7y-hyundai-rotem",
+    "m7y-mecidiyekoy-to-yildiz": "m7y-hyundai-rotem",
+    "m8-bostanci-m8-to-parseller": "m8-hyundai-rotem",
+    "m8-parseller-to-bostanci-m8": "m8-hyundai-rotem",
+    "m9-atakoy-to-olimpiyat": "m9-alstom-metropolis",
+    "m9-olimpiyat-to-atakoy": "m9-alstom-metropolis",
+    "m11-gayrettepe-to-halkali": "m11-120-km-h",
+    "m11-halkali-to-gayrettepe": "m11-120-km-h",
+    "m12-60-yil-parki-to-kazim-karabekir-m12": "m12-hyundai-rotem",
+    "m12-kazim-karabekir-m12-to-60-yil-parki": "m12-hyundai-rotem"
+  },
+  "services": {}
+}

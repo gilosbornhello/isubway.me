@@ -1,9 +1,15 @@
 // 一座城从提取包到文件的全过程，不写盘。构建和校验共用。
 import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import type { RoadClass } from '../src/line/street-tiles.ts'
+import type { StreetStyle } from '../src/line/street-style.ts'
+import { RANK } from '../src/world/street-net.ts'
 import { COVER_M, pointId, STEP_M, STEPS, TILE_M, tileKey } from '../src/line/street-tiles-codec.ts'
-import type { StreetCredit, StreetIndex, TileRow } from '../src/line/street-tiles-load.ts'
+import { SAME, type StreetCredit, type StreetIndex, type TileRow } from '../src/line/street-tiles-load.ts'
 import { buildSpots, crossingNodes, cutAreas, GROUND, readAirfields, readIslands, readAreas, readSeenAreas, signalNodes } from './street-areas.ts'
 import { buildBuildings, fitWidths, type Fix, type SeenCount } from './street-buildings.ts'
+import { coarsen } from './street-coarse.ts'
 import { coverageOf, type Coverage } from './street-coverage.ts'
 import { encodeTile, type DraftTile, type Step } from './street-encode.ts'
 import { clearRail, readRail, readStrips, type NationalRail, type RailFix, type Strip } from './street-rail.ts'
@@ -11,7 +17,8 @@ import { alignmentText, isAligned } from './street-align.ts'
 import { OPEN_FILE } from './street-open.ts'
 import { buildRoads, lengthOf } from './street-roads.ts'
 import { boxOf, centreOf, isInRing } from './street-shape.ts'
-import { metres, readCity, steps, type City, type CityConfig } from './street-source.ts'
+import { MOST_WILD, wildIn, wildShare, type WildAt } from './street-wild.ts'
+import { besideSights, metres, readCity, steps, type City, type CityConfig } from './street-source.ts'
 
 const ATTRIBUTION = '© OpenStreetMap contributors', LICENSE = 'Open Data Commons Open Database License (ODbL 1.0)'
 const LICENSE_URL = 'https://opendatacommons.org/licenses/odbl/1-0/', COPYRIGHT_URL = 'https://www.openstreetmap.org/copyright', OSM = 'OpenStreetMap'
@@ -41,6 +48,8 @@ export async function buildFrom(city: City): Promise<Built> {
   const crossingSteps = [...crossings].flatMap((id): Step[] => { const geo = pack.at(id); return geo ? [city.place(geo)] : [] }).filter(([x, z]) => reach.has(x, z))
   const net = buildRoads(city, crossingSteps, signalNodes(city)), built = buildBuildings(city, lands, net.roads), rail = config.overture ? null : readRail(city), railFixes = rail ? clearRail(rail.tracks, built) : [], narrowed = fitWidths(net.roads, built.buildings), spots = buildSpots(city, net.roads, built.buildings, crossings, net.headingAt)
 
+  const coarse = config.coarse ? coarsen(built.buildings, city.openTracks, steps(config.coarse.keepM), net.roads, walkWidths(dir)) : 0
+
   /** 一格里取了的地方有一成以上，并且这片水盖到了取了的地方 */
   const isWet = (ring: readonly Step[], i: number, j: number): boolean => {
     const spots = Array.from({ length: 400 }, (_, k): Step => [Math.round((i + (k % 20 + 0.5) / 20) * STEPS), Math.round((j + (Math.floor(k / 20) + 0.5) / 20) * STEPS)]).filter(([x, z]) => reach.has(x, z))
@@ -53,7 +62,7 @@ export async function buildFrom(city: City): Promise<Built> {
     if (!own) tiles.set(key, own = { i, j, buildings: [], roads: [], junctions: [], spots: [], areas: [] })
     return own
   }
-  for (const own of built.buildings) tileAt(centreOf(own.ring)).buildings.push(own)
+  for (const own of built.buildings) tileAt(centreOf(own.was ?? own.ring)).buildings.push(own)
   for (const own of net.roads) tileAt(middleOf(own.points)).roads.push(own)
   const ids = new Set<number>()
   for (const own of net.junctions) {
@@ -68,6 +77,12 @@ export async function buildFrom(city: City): Promise<Built> {
     const { x0, z0, x1, z1 } = boxOf(ring)
     for (let i = Math.floor(x0 / STEPS); i <= Math.floor(x1 / STEPS); i++) for (let j = Math.floor(z0 / STEPS); j <= Math.floor(z1 / STEPS); j++) if (!tiles.has(tileKey(i, j)) && isWet(ring, i, j)) tileAt([i * STEPS, j * STEPS])
   }
+  // 地标旁边什么都没有也要出格子，不然游戏当没有数据，照放示意楼
+  const isBeside = besideSights(city), beside = (config.around?.places ?? []).map(({ at: [lat, lon] }) => city.place({ lat, lon }))
+  for (const [x, z] of beside) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+    const i = Math.floor(x / STEPS) + a, j = Math.floor(z / STEPS) + b
+    if (isBeside({ x0: i * STEPS, z0: j * STEPS, x1: (i + 1) * STEPS, z1: (j + 1) * STEPS })) tileAt([i * STEPS, j * STEPS])
+  }
   // 沿线一带以外的大片空地也出格子：至少有一个小格的中心在里面，并且在要管的范围内
   const { far } = city, cell = steps(COVER_M)
   if (far) for (const { kind, shape: { outer, holes } } of areas) if (GROUND.has(kind)) {
@@ -77,7 +92,14 @@ export async function buildFrom(city: City): Promise<Built> {
       if (!tiles.has(tileKey(Math.floor(x / STEPS), Math.floor(z / STEPS))) && far.has(x + cell / 2, z + cell / 2) && isIn(x + cell / 2, z + cell / 2)) tileAt([x, z])
     }
   }
-  for (const [key, own] of cutAreas(areas, (i, j) => tiles.has(tileKey(i, j)), droppedAreas)) {
+  // 沿线一带以外的水、湿地滩涂和树林也出格子，里面多半是空的，只带“这里画全了”的标记
+  const wildAt: WildAt = far ? wildIn(city) : () => null
+  if (far) for (let i = Math.floor(city.wideBox.x0 / cell); i * cell < city.wideBox.x1; i++) for (let j = Math.floor(city.wideBox.z0 / cell); j * cell < city.wideBox.z1; j++) {
+    const x = i * cell, z = j * cell
+    if (far.has(x + cell / 2, z + cell / 2) && !tiles.has(tileKey(Math.floor(x / STEPS), Math.floor(z / STEPS))) && wildShare(wildAt, x, z) >= MOST_WILD) tileAt([x, z])
+  }
+  const { coarse: thrift } = config, isAway = (ring: readonly Step[]): boolean => thrift !== undefined && city.openTracks.near(boxOf(ring), steps(thrift.keepM)).length === 0
+  for (const [key, own] of cutAreas(areas, (i, j) => tiles.has(tileKey(i, j)), droppedAreas, undefined, isAway)) {
     const [i = 0, j = 0] = key.split(',').map(Number), tile = tiles.get(tileKey(i, j))
     if (tile) tile.areas = own
   }
@@ -96,17 +118,19 @@ export async function buildFrom(city: City): Promise<Built> {
   }
 
   const list = [...tiles.values()].sort((a, b) => a.i - b.i || a.j - b.j), airfields = readAirfields(city), islands = readIslands(city, areas), before = coverageOf(city, list, airfields, islands)
+  // 补地表时先不管哪里是水和树林，不然该补的树林反而不补了
   // 有人画过、已经算有数据的地方不用影像分的地表，省体积，也免得和人画的打架
   let seenAreas = 0
   for (const [key, own] of cutAreas(readSeenAreas(city), (i, j) => tiles.has(tileKey(i, j)), [], before.isBlank)) {
     const [i = 0, j = 0] = key.split(',').map(Number), tile = tiles.get(tileKey(i, j))
     if (tile) { tile.areas = [...own, ...tile.areas]; seenAreas += own.length }
   }
-  const coverage = seenAreas > 0 ? coverageOf(city, list, airfields, islands) : before, files = new Map<string, string | Uint8Array>()
+  const coverage = coverageOf(city, list, airfields, islands, wildAt), files = new Map<string, string | Uint8Array>()
   const rows = list.map((tile): TileRow => {
     const data = encodeTile(tile), key = tileKey(tile.i, tile.j)
     files.set(`tiles/${key}.bin`, data)
-    return [tile.i, tile.j, data.length, createHash('sha256').update(data).digest('hex').slice(0, 16), coverage.coverOf(tile.i, tile.j)]
+    const cover = coverage.coverOf(tile.i, tile.j), bare = coverage.bareOf(tile.i, tile.j), row = [tile.i, tile.j, data.length, createHash('sha256').update(data).digest('hex').slice(0, 16), cover] as const
+    return /^0*$/.test(bare) ? row : [...row, bare === cover ? SAME : bare]
   })
   const credits = creditsOf(config)
   const index: StreetIndex = {
@@ -125,6 +149,7 @@ export async function buildFrom(city: City): Promise<Built> {
   const report = [
     `${config.name}：${list.length} 格，合计 ${(bytes.reduce((sum, own) => sum + own, 0) / 1000).toFixed(0)} KB，最大一格 ${(Math.max(...bytes) / 1000).toFixed(1)} KB`,
     `楼 ${built.buildings.length}（高度公开 ${built.buildings.filter((b) => b.heightLevel === 'public').length}），路 ${net.roads.length} 段 ${(net.roads.reduce((sum, r) => sum + lengthOf(r.points), 0) / 1000).toFixed(0)} km，路口 ${net.junctions.length}（合并 ${net.notes.clusters}，有信号灯 ${net.junctions.filter((j) => j.signals).length}），为让开楼收窄 ${narrowed} 段，点 ${spots.length}，面 ${list.reduce((sum, t) => sum + t.areas.length, 0)}（影像分的 ${seenAreas}）`,
+    ...(config.coarse ? [`外框改用 0.5 m 一格的楼 ${coarse}，离露天轨道 ${config.coarse.keepM} m 以内和连着的 ${built.buildings.length - coarse} 栋照旧`] : []),
     `清理：站房留 ${kinds('station')}，裁开 ${kinds('cut')}，压轨去掉 ${kinds('rail-dropped')}，自交修好 ${kinds('crossed-fixed')}、去掉 ${kinds('crossed-dropped')}，重复 ${kinds('duplicate')}；面丢掉的小块 ${droppedAreas.length}，拼不起来的轮廓 ${broken.length + built.broken.length}`,
     ...(rail && strips ? [`国铁：${railLine(rail)}；由股道外扩的用地 ${strips.strips.length} 处，压着股道去掉的外框 ${railFixes.filter(({ what }) => what === 'national-rail-dropped').length} 个，抬高的雨棚 ${railFixes.filter(({ what }) => what === 'canopy-raised').length} 个`] : []),
     ...(rails ? [] : [city.alignment ? alignmentText(city.alignment) : '']),
@@ -133,6 +158,12 @@ export async function buildFrom(city: City): Promise<Built> {
     coverage.summary,
   ].join('\n')
   return { dir, files, report, city, tiles: list, coverage }
+}
+
+/** 这座城街道样子里各级路的人行道多宽，和 src/world/street-net.ts 画的一致。没有这份资料的当没有人行道 */
+function walkWidths(dir: string): (road: { readonly class: RoadClass }) => number {
+  const file = join(dir, '../street-style.json'), style = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) as Partial<StreetStyle> : null // 格式由 street-style.test.ts 查
+  return ({ class: kind }) => style?.roads?.sides[RANK[kind]]?.walkM ?? 0
 }
 
 const kmOf = (list: NationalRail['tracks']): string => (list.reduce((sum, { points }) => sum + lengthOf(points), 0) / 1000).toFixed(1)

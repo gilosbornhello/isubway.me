@@ -55,3 +55,16 @@ test('可换的车：只有 8 号线和 16 号线能换，第一个总是原来�
   assert.deepEqual([short.fleet.cars, short.fleet.lengthM, short.units], [6, 116.74, 1])
   assert.deepEqual([pair.fleet.cars, pair.fleet.doorsPerCar, pair.units, pair.fleet.topKmh], [6, 3, 2, 120])
 })
+
+test('平时系统开的线，写明这一趟是练习；真线路上什么时候手动开，只写查到的三条', () => {
+  for (const id of ['GoA3', 'GoA4'] as const) assert.match(wayOf(id).manual?.value ?? '', /平时这条线由系统开，这一趟是练习，换你手动开/)
+  assert.equal(wayOf('GoA2').manual, undefined)
+  const told = lineIds.filter((line) => lineCabOf(line).byHand)
+  assert.deepEqual(told.sort(), ['10', '15', '18'])
+  for (const line of told) {
+    const own = lineCabOf(line).byHand
+    assert.equal(own?.level, 'secondary')
+    assert.match(own?.note ?? '', /20(19|21) 年.*没有查到/)
+    for (const id of own?.sources ?? []) assert.match(cabSourceOf(id).url, /^https:/)
+  }
+})

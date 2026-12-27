@@ -57,26 +57,41 @@ function runsOf(total: number, boxOf: (i: number, out: Box) => void, spanM: numb
   }
 }
 
+/** 一弧度多少像素、镜头在哪里：算得出一段里最大的一份在画面上有几个像素 */
+export interface Scale { readonly eye: Point; readonly pxPerRad: number }
+/** 只画看得出细处的，还是只画小得只剩一种颜色的 */
+type Part = 'clear' | 'tiny'
+/** 刚好小下去的先不拿走，免得一直重抄。多画一遍也看不出：颜色几乎一样，影子几乎是零 */
+const TINY_SPARE = 0.93
 /** 着色器里按离目标多远缩成零的，不必交出去：比 beyondM 远，或比 withinM 近 */
 export interface Shrunk { readonly focus: Flat; readonly beyondM?: number; readonly withinM?: number }
 /** 这一批自己缩没得更早 */
 const sooner = (shrunk: Shrunk | null, beyondM: number | undefined): Shrunk | null => (shrunk && beyondM !== undefined ? { ...shrunk, beyondM: Math.min(shrunk.beyondM ?? Infinity, beyondM) } : shrunk)
 const isShrunkAway = (b: Float64Array, i: number, { focus, beyondM, withinM }: Shrunk, spareM: number): boolean =>
   (beyondM !== undefined && nearestM(b, i, focus) - spareM > beyondM) || (withinM !== undefined && farthestM(b, i, focus) + spareM < withinM)
+/** 离镜头多远的平方。每帧要问几千段，不开方 */
+function awaySquared(b: Float64Array, i: number, { x, y, z }: Point): number {
+  const dx = Math.max((b[i] ?? 0) - x, x - (b[i + 1] ?? 0), 0), dy = Math.max((b[i + 2] ?? 0) - y, y - (b[i + 3] ?? 0), 0), dz = Math.max((b[i + 4] ?? 0) - z, z - (b[i + 5] ?? 0), 0)
+  return dx * dx + dy * dy + dz * dz
+}
 /** 看得见的少到上次的这么多，就重抄一遍，免得一直带着多余的 */
 const SHRUNK_TO = 0.6
 
 /** 记着抄进去的是哪些段；不够用了才重抄 */
-function createPicker<T extends { readonly runs: Runs; readonly isShown: boolean; readonly beyondM?: number | undefined }>(copy: (own: T, from: number, count: number, to: number) => void, done: (count: number) => void) {
+function createPicker<T extends { readonly runs: Runs; readonly isShown: boolean; readonly beyondM?: number | undefined }>(copy: (own: T, from: number, count: number, to: number) => void, done: (count: number) => void, isBarred: (own: T, i: number, isSpare: boolean) => boolean = () => false) {
   let neededThen = 0, isStale = true
   return {
     spoil(): void { isStale = true },
     pick(all: readonly T[], sight: Sight | null, shrunk: Shrunk | null): void {
       let needed = 0, isShort = isStale
-      for (const { isShown, beyondM, runs: { length, boxes, count, held } } of all) if (isShown) {
-        const own = sooner(shrunk, beyondM)
+      for (const one of all) if (one.isShown) {
+        const { beyondM, runs: { length, boxes, count, held } } = one, own = sooner(shrunk, beyondM)
         for (let i = 0; i < length; i++) {
           if (sight && (!isInSight(boxes, i * 6, sight.exact) || (own && isShrunkAway(boxes, i * 6, own, 0)))) continue
+          if (isBarred(one, i, false)) { // 归另一份画了。连宽限也过了还抄着的，得拿走
+            if (held[i] === 1 && isBarred(one, i, true)) isShort = true
+            continue
+          }
           needed += count[i] ?? 0
           if (held[i] === 0) isShort = true
         }
@@ -85,11 +100,19 @@ function createPicker<T extends { readonly runs: Runs; readonly isShown: boolean
       let total = 0
       for (const own of all) {
         const { isShown, runs: { length, boxes, from, count, held } } = own, away = sooner(shrunk, own.beyondM)
+        // 挨着的几段一次抄完
+        let start = 0, waiting = 0
         for (let i = 0; i < length; i++) {
-          held[i] = isShown && !(sight && (!isInSight(boxes, i * 6, sight.ample) || (away && isShrunkAway(boxes, i * 6, away, AMPLE.spareM)))) ? 1 : 0
-          if (held[i] === 0) continue
-          copy(own, from[i] ?? 0, count[i] ?? 0, total)
-          total += count[i] ?? 0
+          held[i] = isShown && !(sight && (!isInSight(boxes, i * 6, sight.ample) || (away && isShrunkAway(boxes, i * 6, away, AMPLE.spareM)))) && !isBarred(own, i, true) ? 1 : 0
+          if (held[i] === 1) {
+            if (waiting === 0) start = from[i] ?? 0
+            waiting += count[i] ?? 0
+          }
+          if (waiting > 0 && (held[i] === 0 || i === length - 1)) {
+            copy(own, start, waiting, total)
+            total += waiting
+            waiting = 0
+          }
         }
       }
       neededThen = needed
@@ -143,17 +166,23 @@ export interface Herd {
   /** at、size 每份四个数：x、z、底高、转角；东西、高、南北、种类。beyondM：着色器在这么远以外把这一批缩没 */
   add(at: Float32Array, size: Float32Array, beyondM?: number): Lot
   drop(lot: Lot): void
-  crop(sight: Sight | null, shrunk?: Shrunk | null): void
+  /** scale 给了，小得只剩一种颜色的才改用 tiny 那几层 */
+  crop(sight: Sight | null, shrunk?: Shrunk | null, scale?: Scale | null): void
 }
 export interface Look { readonly base: BufferGeometry; readonly material: Material; readonly order: number }
 const HERD_RUN = { spanM: 420, most: 64 } as const
+/** 楼宽不到 fadePx 个像素，着色器就把它化成一种颜色，影子是零（city-building.ts 的 FAR_SEEN）。到 mostPx 时才显出不到 0.5 %，乘上颜色的差不到 1/255 的一半，仍当一种颜色画 */
+export const TINY = { fadePx: 2, mostPx: 3.1 } as const
+/** 分清楚和小的两份画时，段要切得细：一段里有一座大的，整段都得当清楚的 */
+const FINE_RUN = 6
 /** 墙脚暗部、坡顶比楼本身多出来的 */
 const AROUND_M = 8
 
-/** 同一类的楼不管分几批加进来，都并成一次画。sun 指向太阳，影子朝反方向压到地上 */
-export function createHerd(looks: readonly Look[], sun: Point): Herd {
-  const shared = new Map<BufferGeometry, InstancedBufferGeometry>(), lots: (Lot & { readonly at: Float32Array; readonly size: Float32Array; readonly runs: Runs; readonly beyondM: number | undefined; wasShown: boolean })[] = []
-  let room = 0, at = new InstancedBufferAttribute(new Float32Array(0), 4), size = at
+type Placed = Lot & { readonly at: Float32Array; readonly size: Float32Array; readonly runs: Runs; readonly beyondM: number | undefined; /** 每段里最宽的一份多宽 */ readonly widestM: Float32Array }
+/** 几层一起画的一份缓冲。part 是只管哪些，null 全管 */
+function createDraw(looks: readonly Look[], part: Part | null) {
+  const shared = new Map<BufferGeometry, InstancedBufferGeometry>(), lots: { readonly lot: Placed; readonly runs: Runs; readonly beyondM: number | undefined; readonly isShown: boolean; wasShown: boolean }[] = []
+  let room = 0, at = new InstancedBufferAttribute(new Float32Array(0), 4), size = at, scale: Scale | null = null
   const meshes = looks.map(({ base, material, order }) => {
     const geometry = shared.get(base) ?? new InstancedBufferGeometry()
     if (!shared.has(base)) {
@@ -170,15 +199,23 @@ export function createHerd(looks: readonly Look[], sun: Point): Herd {
   /** 显卡里的缓冲不能变长，不够时换一份大的 */
   function makeRoom(): void {
     let most = 0
-    for (const own of lots) most += own.at.length / 4
+    for (const { lot } of lots) most += lot.at.length / 4
     if (most <= room) return
     room = Math.ceil(most * (room > 0 ? 1.4 : 1))
     at = new InstancedBufferAttribute(new Float32Array(room * 4), 4).setUsage(DynamicDrawUsage)
     size = new InstancedBufferAttribute(new Float32Array(room * 4), 4).setUsage(DynamicDrawUsage)
     for (const geometry of shared.values()) { geometry.dispose(); geometry.setAttribute('at', at).setAttribute('size', size) }
   }
+  /** 照这一段离镜头最近的地方算，所以只会把小的当成清楚的，不会反过来 */
+  function isBarred({ lot, runs }: (typeof lots)[number], i: number, isSpare: boolean): boolean {
+    if (part === null) return false
+    if (scale === null) return part === 'tiny'
+    // 一座楼多少像素 = pxPerRad × 宽 ÷ 距离，两边平方了比
+    const wide = scale.pxPerRad * (lot.widestM[i] ?? 0), mostPx = part === 'tiny' || !isSpare ? TINY.mostPx : TINY.mostPx * TINY_SPARE, isTiny = wide * wide <= mostPx * mostPx * awaySquared(runs.boxes, i * 6, scale.eye)
+    return part === 'tiny' ? !isTiny : isTiny
+  }
   const picker = createPicker<(typeof lots)[number]>(
-    (lot, from, count, to) => {
+    ({ lot }, from, count, to) => {
       at.array.set(lot.at.subarray(from * 4, (from + count) * 4), to * 4)
       size.array.set(lot.size.subarray(from * 4, (from + count) * 4), to * 4)
     },
@@ -187,10 +224,34 @@ export function createHerd(looks: readonly Look[], sun: Point): Herd {
       for (const mesh of meshes) mesh.visible = count > 0
       if (count > 0) for (const attribute of [at, size]) uploadFirst(attribute, count * 4)
     },
+    isBarred,
   )
-
   return {
     meshes,
+    add(lot: Placed): void {
+      lots.push({ lot, runs: { ...lot.runs, held: new Uint8Array(lot.runs.length) }, beyondM: lot.beyondM, get isShown() { return lot.isShown }, wasShown: true })
+      picker.spoil()
+    },
+    drop(lot: Lot): void {
+      const index = lots.findIndex((own) => own.lot === lot)
+      if (index < 0) return
+      lots.splice(index, 1)
+      picker.spoil()
+    },
+    crop(sight: Sight | null, shrunk: Shrunk | null, next: Scale | null): void {
+      scale = next
+      makeRoom()
+      for (const own of lots) if (own.wasShown !== own.isShown) { own.wasShown = own.isShown; picker.spoil() }
+      picker.pick(lots, sight, shrunk)
+    },
+  }
+}
+
+/** 同一类的楼不管分几批加进来，都并成一次画。sun 指向太阳，影子朝反方向压到地上。tiny 是小得只剩一种颜色以后改用的几层 */
+export function createHerd(looks: readonly Look[], sun: Point, tiny: readonly Look[] = []): Herd {
+  const draws = tiny.length > 0 ? [createDraw(looks, 'clear'), createDraw(tiny, 'tiny')] : [createDraw(looks, null)]
+  return {
+    meshes: draws.flatMap(({ meshes }) => meshes),
     add(at, size, beyondM) {
       const leanX = -sun.x / sun.y, leanZ = -sun.z / sun.y
       let west = Infinity, east = -Infinity, north = Infinity, south = -Infinity
@@ -200,22 +261,13 @@ export function createHerd(looks: readonly Look[], sun: Point): Herd {
         out.west = x - half + Math.min(0, leanX * high); out.east = x + half + Math.max(0, leanX * high)
         out.north = z - half + Math.min(0, leanZ * high); out.south = z + half + Math.max(0, leanZ * high)
         out.low = -1; out.high = high + AROUND_M
-      }, HERD_RUN.spanM, HERD_RUN.most)
-      const lot = { at, size, runs, beyondM, wasShown: true, isShown: true, awayM: ({ x, z }: Flat) => Math.hypot(Math.max(west - x, x - east, 0), Math.max(north - z, z - south, 0)) }
-      lots.push(lot)
-      picker.spoil()
+      }, HERD_RUN.spanM, tiny.length > 0 ? FINE_RUN : HERD_RUN.most)
+      const widestM = Float32Array.from(runs.from, (from, run) => { let most = 0; for (let i = from; i < from + (runs.count[run] ?? 0); i++) most = Math.max(most, size[i * 4] ?? 0, size[i * 4 + 2] ?? 0); return most })
+      const lot: Placed = { at, size, runs, beyondM, widestM, isShown: true, awayM: ({ x, z }: Flat) => Math.hypot(Math.max(west - x, x - east, 0), Math.max(north - z, z - south, 0)) }
+      for (const draw of draws) draw.add(lot)
       return lot
     },
-    drop(lot) {
-      const index = lots.findIndex((own) => own === lot)
-      if (index < 0) return
-      lots.splice(index, 1)
-      picker.spoil()
-    },
-    crop(sight, shrunk = null) {
-      makeRoom()
-      for (const lot of lots) if (lot.wasShown !== lot.isShown) { lot.wasShown = lot.isShown; picker.spoil() }
-      picker.pick(lots, sight, shrunk)
-    },
+    drop(lot) { for (const draw of draws) draw.drop(lot) },
+    crop(sight, shrunk = null, scale = null) { for (const draw of draws) draw.crop(sight, shrunk, scale) },
   }
 }

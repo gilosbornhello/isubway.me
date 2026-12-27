@@ -5,7 +5,9 @@ import type { EventState } from '../core/metro-events.ts'
 import type { MetroCommand, MetroEvent, MetroRules, MetroSnapshot } from '../core/metro.ts'
 import type { ScoreCard } from '../core/score.ts'
 import type { TripPlan } from '../line/metro-drive.ts'
+import { limitSourceAt, type LimitSource, type RouteLimits } from '../line/metro-limits.ts'
 import type { Evidence } from '../ui/report.ts'
+import { limitText } from '../ui/text.metro-limits.zh.ts'
 
 // 一趟车旁边看着限速的人：按限速开时在指令送进仿真之前把关，两种开法都记曲线和停站。
 // 不碰页面。metro-run.ts 每一步前后各叫它一次，仿真本身不知道有它。
@@ -33,6 +35,22 @@ export interface LimitWatch {
 }
 /** 挑错时附上的限速。没有资料就只写未知，不带数值 */
 export const limitEvidence = (kmh: number | null, isCited: boolean): Evidence => (kmh === null ? { field: 'speedLimit', level: 'unknown' } : { field: 'speedLimit', level: isCited ? 'public' : 'inferred', value: `${kmh} km/h` })
+
+/** 为什么慢那一句留这么久 */
+const WHY_TICKS = 750
+/** 车头开过去这么远才算开进：停站压过停车点一点不算 */
+const IN_M = 10
+/** 开进一段资料写了原因的慢路，说一句为什么慢。半路上从中间站开出也说；一段里只说一遍 */
+export function createWhy(limits: RouteLimits): (now: Pick<MetroSnapshot, 'tick' | 'x' | 'v'>) => string | null {
+  let told: { readonly source: LimitSource; readonly fromTick: number } | null = null
+  return ({ tick, x, v }) => {
+    const m = x - IN_M, source = limitSourceAt(limits, m)
+    if (!source?.why) told = null
+    else if (v > 0 && (told?.source !== source || tick < told.fromTick)) told = { source, fromTick: tick }
+    if (!told?.source.why || tick - told.fromTick >= WHY_TICKS) return null
+    return limitText.why(limits.rows.find(([toM]) => m < toM)?.[1] ?? 0, told.source.why, told.source.level === 'secondary')
+  }
+}
 
 /** 开始为进站刹车之前，得先为哪一处降速减速。先说最近的，和限速牌同一处；最近的不用减才说更远的。没有为 null */
 export function dropFirst({ v, stop }: MetroSnapshot, { next, drop }: Pick<LimitSight, 'next' | 'drop'>, { assistMs2 }: Pick<MetroRules, 'assistMs2'>): LimitSight['drop'] {

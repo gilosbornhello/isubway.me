@@ -1,0 +1,436 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "stations": {
+      "title": "도시철도역 문서 모음",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/wiki/분류:부산_도시철도역",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里写的启用日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "btc-arch": {
+      "title": "부산교통공사_부산도시철도 역사 건축현황",
+      "publisher": "부산교통공사",
+      "url": "https://www.data.go.kr/data/15043687/fileData.do",
+      "date": "2021-03-05",
+      "accessed": "2026-12-25",
+      "scope": "官方：1 到 4 号线每座站的站台形式（岛式、侧式）、层数、深度",
+      "licence": "이용허락범위 제한 없음（公共数据门户：使用范围不限）",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "b1": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "btc-arch",
+        "note": "没有找到写明开哪侧的资料。官方表写两座侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "b1-dadaepo-beach-to-nopo",
+          "b1-nopo-to-dadaepo-beach"
+        ],
+        "stations": [
+          "b1/dadaepo-beach",
+          "b1/dadaepo-harbor",
+          "b1/natgae",
+          "b1/sinjangnim",
+          "b1/jangnim",
+          "b1/dongmae",
+          "b1/sinpyeong",
+          "b1/hadan",
+          "b1/dangni",
+          "b1/saha",
+          "b1/goejeong",
+          "b1/dongdaesin",
+          "b1/toseong",
+          "b1/jagalchi",
+          "b1/nampo",
+          "b1/busan-station",
+          "b1/choryang",
+          "b1/jwacheon",
+          "b1/beomil",
+          "b1/seomyeon",
+          "b1/bujeon",
+          "b1/yangjeong",
+          "b1/city-hall",
+          "b1/yeonsan",
+          "b1/busan-natl-univ-of-edu",
+          "b1/dongnae",
+          "b1/myeongnyun",
+          "b1/oncheonjang",
+          "b1/pusan-natl-univ",
+          "b1/jangjeon",
+          "b1/guseo",
+          "b1/dusil",
+          "b1/namsan",
+          "b1/beomeosa",
+          "b1/nopo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "btc-arch",
+        "note": "没有找到写明开哪侧的资料。官方表写岛式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "b1-dadaepo-beach-to-nopo",
+          "b1-nopo-to-dadaepo-beach"
+        ],
+        "stations": [
+          "b1/daeti",
+          "b1/seodaesin",
+          "b1/jungang",
+          "b1/beomnaegol"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。条目写三股道，官方表写两座侧式，并不矛盾：往老圃站台外侧那一股已封住，不载客；剩下两股在两座站台中间，1 号线靠右行车，所以开右。推定",
+        "also": [
+          {
+            "source": "btc-arch"
+          }
+        ],
+        "routes": [
+          "b1-dadaepo-beach-to-nopo",
+          "b1-nopo-to-dadaepo-beach"
+        ],
+        "stations": [
+          "b1/busanjin"
+        ]
+      }
+    ],
+    "b2": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "btc-arch",
+        "note": "没有找到写明开哪侧的资料。官方表写岛式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "b2-jangsan-to-yangsan",
+          "b2-jangsan-to-hopo",
+          "b2-yangsan-to-jangsan",
+          "b2-hopo-to-jangsan"
+        ],
+        "stations": [
+          "b2/jangsan",
+          "b2/suyeong",
+          "b2/seomyeon",
+          "b2/hopo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "btc-arch",
+        "note": "没有找到写明开哪侧的资料。官方表写两座侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "b2-jangsan-to-yangsan",
+          "b2-jangsan-to-hopo",
+          "b2-yangsan-to-jangsan",
+          "b2-hopo-to-jangsan"
+        ],
+        "stations": [
+          "b2/jung-dong",
+          "b2/haeundae",
+          "b2/dongbaek",
+          "b2/centum-city",
+          "b2/millak",
+          "b2/gwangan",
+          "b2/geumnyeonsan",
+          "b2/namcheon",
+          "b2/daeyeon",
+          "b2/motgol",
+          "b2/jigegol",
+          "b2/munhyeon",
+          "b2/buam",
+          "b2/gaya",
+          "b2/dong-eui-univ",
+          "b2/gaegeum",
+          "b2/naengjeong",
+          "b2/jurye",
+          "b2/gamjeon",
+          "b2/sasang",
+          "b2/deokpo",
+          "b2/modeok",
+          "b2/mora",
+          "b2/gunam",
+          "b2/gumyeong",
+          "b2/deokcheon",
+          "b2/sujeong",
+          "b2/hwamyeong",
+          "b2/yulli",
+          "b2/dongwon",
+          "b2/geumgok"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "btc-arch",
+        "note": "没有找到写明开哪侧的资料。官方表写两座侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "b2-jangsan-to-yangsan",
+          "b2-yangsan-to-jangsan"
+        ],
+        "stations": [
+          "b2/jeungsan",
+          "b2/pusan-natl-univ-yangsan-campus",
+          "b2/namyangsan",
+          "b2/yangsan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "b2-jangsan-to-yangsan",
+          "b2-jangsan-to-hopo",
+          "b2-yangsan-to-jangsan",
+          "b2-hopo-to-jangsan"
+        ],
+        "stations": [
+          "b2/bexco",
+          "b2/kyungsung-univ-pukyong-natl-univ"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "b2-jangsan-to-yangsan",
+          "b2-jangsan-to-hopo",
+          "b2-yangsan-to-jangsan",
+          "b2-hopo-to-jangsan"
+        ],
+        "stations": [
+          "b2/busan-intl-finance-center-busan-bank"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "btc-arch",
+        "note": "条目写两座站台、四股道，平时只用外面两股，按侧式用；官方表也写侧式。按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "b2-jangsan-to-yangsan",
+          "b2-jangsan-to-hopo",
+          "b2-yangsan-to-jangsan",
+          "b2-hopo-to-jangsan"
+        ],
+        "stations": [
+          "b2/jeonpo"
+        ]
+      }
+    ],
+    "b3": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "btc-arch",
+        "note": "没有找到写明开哪侧的资料。官方表写岛式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "b3-suyeong-to-daejeo",
+          "b3-daejeo-to-suyeong"
+        ],
+        "stations": [
+          "b3/suyeong",
+          "b3/minam",
+          "b3/mandeok",
+          "b3/deokcheon",
+          "b3/daejeo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "btc-arch",
+        "note": "没有找到写明开哪侧的资料。官方表写两座侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "b3-suyeong-to-daejeo",
+          "b3-daejeo-to-suyeong"
+        ],
+        "stations": [
+          "b3/mangmi",
+          "b3/baesan",
+          "b3/mulmangol",
+          "b3/yeonsan",
+          "b3/geoje",
+          "b3/sports-complex",
+          "b3/sajik",
+          "b3/namsanjeong",
+          "b3/sukdeung",
+          "b3/gupo",
+          "b3/gangseo-gu-office",
+          "b3/sports-park"
+        ]
+      }
+    ],
+    "b4": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "btc-arch",
+        "note": "没有找到写明开哪侧的资料。官方表写岛式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "b4-minam-to-anpyeong",
+          "b4-anpyeong-to-minam"
+        ],
+        "stations": [
+          "b4/minam",
+          "b4/nangmin",
+          "b4/geumsa",
+          "b4/seokdae",
+          "b4/youngsan-univ",
+          "b4/witbansong",
+          "b4/gochon",
+          "b4/anpyeong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "btc-arch",
+        "note": "没有找到写明开哪侧的资料。官方表写两座侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "b4-minam-to-anpyeong",
+          "b4-anpyeong-to-minam"
+        ],
+        "stations": [
+          "b4/dongnae",
+          "b4/suan",
+          "b4/chungnyeolsa",
+          "b4/myeongjang",
+          "b4/seo-dong",
+          "b4/banyeo-agricultural-market"
+        ]
+      }
+    ],
+    "bgl": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "bgl-sasang-to-kaya-univ",
+          "bgl-kaya-univ-to-sasang"
+        ],
+        "stations": [
+          "bgl/sasang",
+          "bgl/gwaebeop-renecite",
+          "bgl/seobusan-yutongjigu",
+          "bgl/gimhae-intl-airport",
+          "bgl/deokdu",
+          "bgl/deunggu",
+          "bgl/daejeo",
+          "bgl/pyeonggang",
+          "bgl/daesa",
+          "bgl/buram",
+          "bgl/jinae",
+          "bgl/gimhae-college",
+          "bgl/inje-univ",
+          "bgl/gimhae-city-hall",
+          "bgl/buwon",
+          "bgl/bonghwang",
+          "bgl/royal-tomb-of-king-suro",
+          "bgl/gimhae-national-museum",
+          "bgl/yeonji-park",
+          "bgl/presbyterian-univ",
+          "bgl/kaya-univ"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

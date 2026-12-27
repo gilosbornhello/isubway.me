@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { after, before, test } from 'node:test'
 import { chromium, type Browser, type Page } from 'playwright'
 import { createServer, type ViteDevServer } from 'vite'
-import type { Region, Usage } from './visual-cab.page.ts'
+import type { abandoned, Region, Usage } from './visual-cab.page.ts'
 
 // T11 驾驶台单独一遍：在本机 Chrome 里真画，量指针、字、开口、玻璃和用量。
 
@@ -161,6 +161,14 @@ test('用量：贴图不超过 1024；绘制次数、三角形、显存在预算
   assert.ok(used.largestTexturePx <= 1024 && used.textureMB < 16, JSON.stringify(used))
   assert.ok(used.calls <= 42 && used.triangles < 60_000, JSON.stringify(used))
   assert.deepEqual(await call('leftover', 5), { textures: 0, buffers: 0, framebuffers: 0 })
+})
+
+test('分步搭到一半就不要了：每一步都当场拆干净，显存里不留东西', async (t) => {
+  await call('open', 960, 494)
+  const steps = await call<ReturnType<typeof abandoned>>('abandoned', 5)
+  t.diagnostic(steps.map(({ kept }) => kept).join(' '))
+  assert.ok(steps.length >= 4 && steps.slice(1).every(({ kept }) => kept > 0), '丢之前本来就没东西，量不出漏没漏')
+  steps.forEach(({ left }, i) => assert.deepEqual(left, { textures: 0, buffers: 0, framebuffers: 0 }, `搭了 ${i} 步`))
 })
 
 test('同样的读数画出来逐像素相同；全程没有错误和警告', async () => {

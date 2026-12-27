@@ -1,0 +1,509 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "stations": {
+      "title": "متروی تهران 各站条目（逐站）",
+      "publisher": "波斯文维基百科编者",
+      "url": "https://fa.wikipedia.org/wiki/فهرست_ایستگاه‌های_متروی_تهران",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "每座站的开通日。原文是伊朗历，本项目换成公历。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "photos": {
+      "title": "Tehran Metro 各站照片",
+      "publisher": "维基共享资源的拍摄者",
+      "url": "https://commons.wikimedia.org/wiki/Category:Tehran_Metro",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "几座站的站台照片，只看站台在哪一边，图片没有收进来",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "l1": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l1-tajrish-to-kahrizak",
+          "l1-kahrizak-to-tajrish"
+        ],
+        "stations": [
+          "l1/tajrish",
+          "l1/gheytariyeh",
+          "l1/shahid-beheshti",
+          "l1/darvazeh-dowlat",
+          "l1/saadi",
+          "l1/imam-khomeini",
+          "l1/javanmard-e-ghassab",
+          "l1/shahr-e-rey",
+          "l1/palayeshgah",
+          "l1/shahed-bagher-shahr",
+          "l1/haram-e-motahhar-e-emam-khomeini"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "photos",
+        "note": "没有找到写明开哪侧的资料。公开照片上站台在两边，照靠右行车开右门。推定",
+        "routes": [
+          "l1-tajrish-to-kahrizak",
+          "l1-kahrizak-to-tajrish"
+        ],
+        "stations": [
+          "l1/shahid-sadr",
+          "l1/shahid-hemmat",
+          "l1/shahid-mofatteh",
+          "l1/taleghani"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l1-tajrish-to-kahrizak",
+          "l1-kahrizak-to-tajrish"
+        ],
+        "stations": [
+          "l1/gholhak",
+          "l1/shariati",
+          "l1/mirdamad",
+          "l1/shahid-haghani",
+          "l1/mosalla-imam-khomeini",
+          "l1/shohada-ye-haftom-e-tir",
+          "l1/panzdah-e-khordad",
+          "l1/khayam",
+          "l1/meydan-e-mohammadiyeh",
+          "l1/shush",
+          "l1/payane-jonoob",
+          "l1/shahid-bokharaei",
+          "l1/ali-abad"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "osm-platforms",
+        "note": "资料写侧式站台，靠右行车应开右，地图量出来站台在左边，没有定论",
+        "routes": [
+          "l1-tajrish-to-kahrizak",
+          "l1-kahrizak-to-tajrish"
+        ],
+        "stations": [
+          "l1/kahrizak"
+        ]
+      }
+    ],
+    "l1p": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l1p-shahed-bagher-shahr-to-shahr-e-parand",
+          "l1p-shahr-e-parand-to-shahed-bagher-shahr"
+        ],
+        "stations": [
+          "l1p/shahed-bagher-shahr",
+          "l1p/shahr-e-aftab",
+          "l1p/imam-khomeini-international-airport"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l1p-shahed-bagher-shahr-to-shahr-e-parand",
+          "l1p-shahr-e-parand-to-shahed-bagher-shahr"
+        ],
+        "stations": [
+          "l1p/shahr-e-parand"
+        ]
+      }
+    ],
+    "l2": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l2-farhangsara-to-tehran-sadeghiyeh",
+          "l2-tehran-sadeghiyeh-to-farhangsara"
+        ],
+        "stations": [
+          "l2/farhangsara",
+          "l2/tehranpars",
+          "l2/shahidan-bagheri",
+          "l2/elm-o-sanat-university",
+          "l2/sarsabz",
+          "l2/janbazan",
+          "l2/sabalan",
+          "l2/imam-hossein",
+          "l2/daneshgah-e-sharif",
+          "l2/tarasht",
+          "l2/tehran-sadeghiyeh"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "photos",
+        "note": "没有找到写明开哪侧的资料。公开照片上站台在两边，照靠右行车开右门。推定",
+        "routes": [
+          "l2-farhangsara-to-tehran-sadeghiyeh",
+          "l2-tehran-sadeghiyeh-to-farhangsara"
+        ],
+        "stations": [
+          "l2/fadak",
+          "l2/shahid-madani",
+          "l2/baharestan",
+          "l2/mellat",
+          "l2/hasan-abad"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l2-farhangsara-to-tehran-sadeghiyeh",
+          "l2-tehran-sadeghiyeh-to-farhangsara"
+        ],
+        "stations": [
+          "l2/darvazeh-shemiran",
+          "l2/imam-khomeini",
+          "l2/daneshgah-e-emam-ali",
+          "l2/meydan-e-horr",
+          "l2/shahid-navvab-e-safavi",
+          "l2/shademan"
+        ]
+      }
+    ],
+    "l3": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l3-ghaem-to-azadegan",
+          "l3-azadegan-to-ghaem"
+        ],
+        "stations": [
+          "l3/ghaem",
+          "l3/hossein-abad",
+          "l3/heravi",
+          "l3/sohrevardi",
+          "l3/mirzaye-shirazi",
+          "l3/meydan-e-jahad",
+          "l3/meydan-e-vali-asr",
+          "l3/moniriyeh",
+          "l3/rahahan",
+          "l3/javadiyeh",
+          "l3/zam-zam",
+          "l3/shahrak-e-shariati",
+          "l3/abdol-abad",
+          "l3/azadegan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l3-ghaem-to-azadegan",
+          "l3-azadegan-to-ghaem"
+        ],
+        "stations": [
+          "l3/shahid-mahallati",
+          "l3/aghdasiyeh",
+          "l3/nobonyad",
+          "l3/shahid-zeyn-o-ddin",
+          "l3/khajeh-abdollah-e-ansari",
+          "l3/shahid-sayyad-e-shirazi",
+          "l3/shahid-ghoddoosi",
+          "l3/shahid-beheshti",
+          "l3/teatr-e-shahr",
+          "l3/mahdiyeh",
+          "l3/nemat-abad"
+        ]
+      }
+    ],
+    "l4": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l4-shahid-kolahdooz-to-allameh-jafari",
+          "l4-allameh-jafari-to-shahid-kolahdooz"
+        ],
+        "stations": [
+          "l4/shahid-kolahdooz",
+          "l4/nabard",
+          "l4/piroozi",
+          "l4/ebn-e-sina",
+          "l4/meydan-e-shohada",
+          "l4/ferdowsi",
+          "l4/allameh-jafari"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l4-shahid-kolahdooz-to-allameh-jafari",
+          "l4-allameh-jafari-to-shahid-kolahdooz"
+        ],
+        "stations": [
+          "l4/nirooye-havaei",
+          "l4/darvazeh-shemiran",
+          "l4/darvazeh-dowlat",
+          "l4/teatr-e-shahr",
+          "l4/meydan-e-enghelab-e-eslami",
+          "l4/towhid",
+          "l4/shademan",
+          "l4/doctor-habib-o-llah",
+          "l4/ostad-moein",
+          "l4/meydan-e-azadi",
+          "l4/bimeh",
+          "l4/shahrak-e-ekbatan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l4-shahid-kolahdooz-to-allameh-jafari",
+          "l4-allameh-jafari-to-shahid-kolahdooz"
+        ],
+        "stations": [
+          "l4/eram-e-sabz"
+        ]
+      }
+    ],
+    "l4m": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l4m-bimeh-to-mehrabad-airport-terminal-4-and-6",
+          "l4m-mehrabad-airport-terminal-4-and-6-to-bimeh"
+        ],
+        "stations": [
+          "l4m/bimeh"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l4m-bimeh-to-mehrabad-airport-terminal-4-and-6",
+          "l4m-mehrabad-airport-terminal-4-and-6-to-bimeh"
+        ],
+        "stations": [
+          "l4m/mehrabad-airport-terminal-1-and-2",
+          "l4m/mehrabad-airport-terminal-4-and-6"
+        ]
+      }
+    ],
+    "l6": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l6-shohada-ye-dowlat-abad-to-shahid-arman-aliverdi-kouhsar",
+          "l6-shahid-arman-aliverdi-kouhsar-to-shohada-ye-dowlat-abad"
+        ],
+        "stations": [
+          "l6/shohada-ye-dowlat-abad",
+          "l6/shahid-arman-aliverdi-kouhsar"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l6-shohada-ye-dowlat-abad-to-shahid-arman-aliverdi-kouhsar",
+          "l6-shahid-arman-aliverdi-kouhsar-to-shohada-ye-dowlat-abad"
+        ],
+        "stations": [
+          "l6/kiyan-shahr",
+          "l6/shahid-rezaei",
+          "l6/meydan-e-shohada",
+          "l6/imam-hossein",
+          "l6/shohada-ye-haftom-e-tir",
+          "l6/meydan-e-vali-asr"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l6-shohada-ye-dowlat-abad-to-shahid-arman-aliverdi-kouhsar",
+          "l6-shahid-arman-aliverdi-kouhsar-to-shohada-ye-dowlat-abad"
+        ],
+        "stations": [
+          "l6/besat",
+          "l6/meydan-e-khorasan",
+          "l6/amir-kabir",
+          "l6/sarbaz-vatan",
+          "l6/bahar-shiraz",
+          "l6/maryam-e-moghaddas",
+          "l6/boostan-e-laleh",
+          "l6/karegar",
+          "l6/daneshgah-e-tarbiat-modares",
+          "l6/shahrak-e-azmayesh",
+          "l6/marzdaran",
+          "l6/yadegar-e-emam",
+          "l6/shahid-ashrafi-esfahani",
+          "l6/shahid-sattari",
+          "l6/ayatollah-kashani",
+          "l6/shahr-e-ziba",
+          "l6/shahran",
+          "l6/shohada-ye-kan"
+        ]
+      }
+    ],
+    "l7": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "l7-varzeshgah-e-takhti-to-meydan-e-ketab",
+          "l7-meydan-e-ketab-to-varzeshgah-e-takhti"
+        ],
+        "stations": [
+          "l7/varzeshgah-e-takhti"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "l7-varzeshgah-e-takhti-to-meydan-e-ketab",
+          "l7-meydan-e-ketab-to-varzeshgah-e-takhti"
+        ],
+        "stations": [
+          "l7/basij",
+          "l7/ahang",
+          "l7/chehel-tan-e-doolab",
+          "l7/shohada-ye-hefdah-e-shahrivar",
+          "l7/meydan-e-ghiam",
+          "l7/molavi",
+          "l7/mahdiyeh",
+          "l7/helal-e-ahmar",
+          "l7/beryanak",
+          "l7/komeyl",
+          "l7/roudaki",
+          "l7/towhid",
+          "l7/modafean-salamat",
+          "l7/daneshgah-e-tarbiat-modares",
+          "l7/meydan-e-sanat",
+          "l7/shahid-dadman",
+          "l7/meydan-e-ketab"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l7-varzeshgah-e-takhti-to-meydan-e-ketab",
+          "l7-meydan-e-ketab-to-varzeshgah-e-takhti"
+        ],
+        "stations": [
+          "l7/meydan-e-mohammadiyeh",
+          "l7/shahid-navvab-e-safavi",
+          "l7/boostan-e-goftegou",
+          "l7/borj-e-milad-e-tehran"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

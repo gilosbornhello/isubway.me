@@ -1,0 +1,6836 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠左行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "en-red": {
+      "title": "Red Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1368957245",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-yellow": {
+      "title": "Yellow Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386754397",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-blue": {
+      "title": "Blue Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389190490",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-green": {
+      "title": "Green Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390234627",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-violet": {
+      "title": "Violet Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1387768274",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-pink": {
+      "title": "Pink Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390071946",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-magenta": {
+      "title": "Magenta Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389194709",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-grey": {
+      "title": "Grey Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388890127",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-airport": {
+      "title": "Airport Express Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390241107",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "stations": {
+      "title": "Delhi Metro 各站条目（逐站）",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/wiki/List_of_Delhi_Metro_stations",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "各站台开往哪里、开哪一侧的门、站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "l1": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往安贝德卡尔医院的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/rithala"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往安贝德卡尔医院的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/rohini"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-red",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/rithala",
+          "l1/dr-baba-saheb-ambedkar-hospital"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-red",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda"
+        ],
+        "stations": [
+          "l1/hindon-river",
+          "l1/shaheed-sthal-new-bus-adda"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往罗希尼的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/dr-baba-saheb-ambedkar-hospital"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往罗希尼的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/madhuban-chowk"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马杜班环岛的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/rohini"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马杜班环岛的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/kohat-enclave"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往科哈特住宅区的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/madhuban-chowk"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往科哈特住宅区的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/netaji-subhash-place"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往内塔吉·苏巴斯广场的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/kohat-enclave"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往内塔吉·苏巴斯广场的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/keshav-puram"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往凯沙夫普拉姆的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/netaji-subhash-place"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往凯沙夫普拉姆的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/kanhaiya-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往坎海亚讷格尔的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/keshav-puram"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往坎海亚讷格尔的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/inderlok"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往因德洛克的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/kanhaiya-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往因德洛克的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/shastri-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往夏斯特里讷格尔的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/inderlok"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往夏斯特里讷格尔的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/pratap-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往普拉塔普讷格尔的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/shastri-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往普拉塔普讷格尔的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/pulbangash"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往普尔班加什的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/pratap-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往普尔班加什的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/tis-hazari"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往蒂斯哈扎里的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/pulbangash"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往蒂斯哈扎里的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/kashmere-gate"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往克什米尔门的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/tis-hazari"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往克什米尔门的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/shastri-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往夏斯特里公园的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/kashmere-gate"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往锡兰普尔的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/shastri-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往韦尔科姆的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/seelampur"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往夏斯特里公园的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/seelampur"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往沙达拉的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/welcome"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往锡兰普尔的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/welcome"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往曼萨罗瓦尔公园的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/shahdara"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往曼萨罗瓦尔公园的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/jhilmil"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往韦尔科姆的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/shahdara"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往吉尔米尔的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/mansarovar-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往吉尔米尔的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/dilshad-garden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往沙达拉的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala",
+          "l1-dilshad-garden-to-rithala"
+        ],
+        "stations": [
+          "l1/mansarovar-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往迪尔沙德花园的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/jhilmil"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往迪尔沙德花园的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala"
+        ],
+        "stations": [
+          "l1/shaheed-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往沙希德讷格尔的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda",
+          "l1-rithala-to-dilshad-garden"
+        ],
+        "stations": [
+          "l1/dilshad-garden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往沙希德讷格尔的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala"
+        ],
+        "stations": [
+          "l1/raj-bagh"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉吉花园的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda"
+        ],
+        "stations": [
+          "l1/shaheed-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉吉花园的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala"
+        ],
+        "stations": [
+          "l1/major-mohit-sharma-rajendra-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往莫希特·夏尔马少校拉金德拉讷格尔的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda"
+        ],
+        "stations": [
+          "l1/raj-bagh"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往莫希特·夏尔马少校拉金德拉讷格尔的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala"
+        ],
+        "stations": [
+          "l1/shyam-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往夏姆公园的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda"
+        ],
+        "stations": [
+          "l1/major-mohit-sharma-rajendra-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往夏姆公园的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala"
+        ],
+        "stations": [
+          "l1/mohan-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往莫汉讷格尔的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda"
+        ],
+        "stations": [
+          "l1/shyam-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往莫汉讷格尔的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala"
+        ],
+        "stations": [
+          "l1/arthala"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿尔塔拉的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda"
+        ],
+        "stations": [
+          "l1/mohan-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿尔塔拉的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala"
+        ],
+        "stations": [
+          "l1/hindon-river"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往欣登河的站台开这一侧",
+        "routes": [
+          "l1-rithala-to-shaheed-sthal-new-bus-adda"
+        ],
+        "stations": [
+          "l1/arthala"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往欣登河的站台开这一侧",
+        "routes": [
+          "l1-shaheed-sthal-new-bus-adda-to-rithala"
+        ],
+        "stations": [
+          "l1/shaheed-sthal-new-bus-adda"
+        ]
+      }
+    ],
+    "l2": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往罗希尼 18、19 区的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/samaypur-badli"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-yellow",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli"
+        ],
+        "stations": [
+          "l2/samaypur-badli",
+          "l2/rohini-sector-18-19"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-yellow",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram",
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/vishwavidyalaya",
+          "l2/civil-lines",
+          "l2/central-secretariat",
+          "l2/sikanderpur",
+          "l2/mg-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-yellow",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/iffco-chowk",
+          "l2/millennium-city-centre-gurugram"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往海德尔普尔巴德利路口的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/rohini-sector-18-19"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往海德尔普尔巴德利路口的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli"
+        ],
+        "stations": [
+          "l2/jahangirpuri"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾汉吉尔普里的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/haiderpur-badli-mor"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往罗希尼 18、19 区的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli"
+        ],
+        "stations": [
+          "l2/haiderpur-badli-mor"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿达什讷格尔的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/jahangirpuri"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿达什讷格尔的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli"
+        ],
+        "stations": [
+          "l2/azadpur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿扎德普尔的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/adarsh-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿扎德普尔的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli"
+        ],
+        "stations": [
+          "l2/model-town"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾汉吉尔普里的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli"
+        ],
+        "stations": [
+          "l2/adarsh-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往模范镇的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/azadpur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往模范镇的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli"
+        ],
+        "stations": [
+          "l2/guru-tegh-bahadur-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往古鲁德格巴哈杜尔讷格尔的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/model-town"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德里大学的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/guru-tegh-bahadur-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德里大学的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/vidhan-sabha"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往西维尔莱恩斯的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/vidhan-sabha"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往月光集市的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/kashmere-gate"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往月光集市的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/chawri-bazar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往西维尔莱恩斯的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/kashmere-gate"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-yellow",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram",
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/chandni-chowk"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往新德里的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/chawri-bazar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往新德里的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/rajiv-chowk"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉吉夫广场的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/new-delhi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉吉夫广场的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/patel-chowk"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往乔里市场的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/new-delhi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往帕特尔广场的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/rajiv-chowk"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往中央秘书处的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/patel-chowk"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往中央秘书处的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/seva-teerth"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往民福路的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/seva-teerth"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往民福路的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/jor-bagh"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往乔尔花园的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/lok-kalyan-marg"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往乔尔花园的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/dilli-haat-ina"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往塞瓦蒂尔特的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/lok-kalyan-marg"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德里集市—INA的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/jor-bagh"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德里集市—INA的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/aiims"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往全印医学科学院的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/dilli-haat-ina"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往全印医学科学院的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/green-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往绿园的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/aiims"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往绿园的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/hauz-khas"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往豪兹哈斯的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/green-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往豪兹哈斯的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/malviya-nagar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马尔维亚讷格尔的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/hauz-khas"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马尔维亚讷格尔的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/saket"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往萨凯特的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/malviya-nagar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往顾特卜塔的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/saket"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往查塔尔普尔的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/qutab-minar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往查塔尔普尔的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/sultanpur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往萨凯特的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/qutab-minar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往苏丹普尔的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/chhatarpur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往苏丹普尔的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/ghitorni"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往顾特卜塔的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/chhatarpur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往吉托尔尼的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/sultanpur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往吉托尔尼的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/arjan-garh"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿尔詹加尔的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/ghitorni"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿尔詹加尔的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/guru-dronacharya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往古鲁德罗纳查里亚的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/arjan-garh"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往西坎德尔普尔的站台开这一侧",
+        "routes": [
+          "l2-samaypur-badli-to-millennium-city-centre-gurugram",
+          "l2-vishwavidyalaya-to-millennium-city-centre-gurugram"
+        ],
+        "stations": [
+          "l2/guru-dronacharya"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往圣雄甘地路的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/iffco-chowk"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往IFFCO 环岛的站台开这一侧",
+        "routes": [
+          "l2-millennium-city-centre-gurugram-to-samaypur-badli",
+          "l2-millennium-city-centre-gurugram-to-vishwavidyalaya"
+        ],
+        "stations": [
+          "l2/millennium-city-centre-gurugram"
+        ]
+      }
+    ],
+    "l3": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 62 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/noida-electronic-city"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 62 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/noida-sector-59"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-blue",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/noida-electronic-city",
+          "l3/noida-sector-62"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-blue",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola",
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/mandi-house",
+          "l3/subhash-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-blue",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21"
+        ],
+        "stations": [
+          "l3/dwarka-sector-8",
+          "l3/dwarka-sector-21"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 59 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/noida-sector-62"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 59 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/noida-sector-61"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 61 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/noida-sector-59"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 61 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/noida-sector-52"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 52 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/noida-sector-61"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 52 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/noida-sector-34"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 34 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/noida-sector-52"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 34 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/noida-city-centre"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达市中心的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/noida-sector-34"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达市中心的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/golf-course"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往高尔夫球场的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/noida-city-centre"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往高尔夫球场的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/botanical-garden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往植物园的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/golf-course"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往植物园的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/noida-sector-18"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 18 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/botanical-garden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 18 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/noida-sector-16"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 16 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/noida-sector-18"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 16 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/noida-sector-15"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 15 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/noida-sector-16"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往诺伊达 15 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/new-ashok-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往新阿育王讷格尔的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/noida-sector-15"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马尤尔维哈尔延伸区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/new-ashok-nagar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马尤尔维哈尔一期的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/mayur-vihar-extension"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往新阿育王讷格尔的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/mayur-vihar-extension"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿克萨达姆神庙的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/mayur-vihar-i"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马尤尔维哈尔延伸区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/mayur-vihar-i"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往亚穆纳河岸的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/akshardham"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往亚穆纳河岸的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/indraprastha"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马尤尔维哈尔一期的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/akshardham"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目按站台逐个写：1 号站台往诺伊达开右门，3 号往瓦伊沙利开左门，2 号诺伊达来的开左门，4 号瓦伊沙利来的开右门",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/yamuna-bank"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目按站台逐个写：1 号站台往诺伊达开右门，3 号往瓦伊沙利开左门，2 号诺伊达来的开左门，4 号瓦伊沙利来的开右门",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/yamuna-bank"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往最高法院的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/indraprastha"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往曼迪宫的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/supreme-court"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往曼迪宫的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/barakhamba-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往因陀罗补罗湿多的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/supreme-court"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉吉夫广场的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/barakhamba-road"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉吉夫广场的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/ramakrishna-ashram-marg"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往罗摩克里希纳道院路的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/rajiv-chowk"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往罗摩克里希纳道院路的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/jhandewalan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往巴拉坎巴路的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/rajiv-chowk"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往詹德瓦兰的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/ramakrishna-ashram-marg"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往詹德瓦兰的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/karol-bagh"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡罗尔花园的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/jhandewalan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡罗尔花园的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/rajendra-place"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉金德拉广场的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/karol-bagh"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉金德拉广场的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/patel-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往帕特尔讷格尔的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/rajendra-place"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往帕特尔讷格尔的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/shadipur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往沙迪普尔的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/patel-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往沙迪普尔的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/kirti-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往基尔蒂讷格尔的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/shadipur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往基尔蒂讷格尔的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/moti-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往莫蒂讷格尔的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/kirti-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往莫蒂讷格尔的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/ramesh-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉梅什讷格尔的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/moti-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉梅什讷格尔的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/rajouri-garden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉焦里花园的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/ramesh-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉焦里花园的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/tagore-garden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往泰戈尔花园的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/rajouri-garden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往苏巴斯讷格尔的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/tagore-garden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往苏巴斯讷格尔的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/tilak-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾纳克普里东的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/tilak-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾纳克普里东的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/janakpuri-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾纳克普里西的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/janakpuri-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾纳克普里西的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/uttam-nagar-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往提拉克讷格尔的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/janakpuri-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往乌塔姆讷格尔东的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/janakpuri-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往乌塔姆讷格尔东的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/uttam-nagar-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往乌塔姆讷格尔西的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/uttam-nagar-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往乌塔姆讷格尔西的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/nawada"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往纳瓦达的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/uttam-nagar-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往纳瓦达的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/dwarka-mor"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡路口的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/nawada"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡路口的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city",
+          "l3-dwarka-kakrola-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/dwarka-kakrola"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡—卡克罗拉的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/dwarka-mor"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡—卡克罗拉的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/dwarka-sector-14"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 14 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21",
+          "l3-noida-electronic-city-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l3/dwarka-kakrola"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 14 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/dwarka-sector-13"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 13 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21"
+        ],
+        "stations": [
+          "l3/dwarka-sector-14"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 13 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/dwarka-sector-12"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 12 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21"
+        ],
+        "stations": [
+          "l3/dwarka-sector-13"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 12 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/dwarka-sector-11"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 11 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21"
+        ],
+        "stations": [
+          "l3/dwarka-sector-12"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 11 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/dwarka-sector-10"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 10 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21"
+        ],
+        "stations": [
+          "l3/dwarka-sector-11"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 10 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/dwarka-sector-9"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 9 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21"
+        ],
+        "stations": [
+          "l3/dwarka-sector-10"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 9 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/dwarka-sector-8"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 8 区的站台开这一侧",
+        "routes": [
+          "l3-noida-electronic-city-to-dwarka-sector-21"
+        ],
+        "stations": [
+          "l3/dwarka-sector-9"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德瓦尔卡 8 区的站台开这一侧",
+        "routes": [
+          "l3-dwarka-sector-21-to-noida-electronic-city"
+        ],
+        "stations": [
+          "l3/dwarka-sector-21"
+        ]
+      }
+    ],
+    "l3b": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目按站台逐个写：1 号站台往诺伊达开右门，3 号往瓦伊沙利开左门，2 号诺伊达来的开左门，4 号瓦伊沙利来的开右门",
+        "routes": [
+          "l3b-yamuna-bank-to-vaishali"
+        ],
+        "stations": [
+          "l3b/yamuna-bank"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目按站台逐个写：1 号站台往诺伊达开右门，3 号往瓦伊沙利开左门，2 号诺伊达来的开左门，4 号瓦伊沙利来的开右门。支线列车接着开往德瓦尔卡",
+        "routes": [
+          "l3b-vaishali-to-yamuna-bank"
+        ],
+        "stations": [
+          "l3b/yamuna-bank"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往尼尔曼维哈尔的站台开这一侧",
+        "routes": [
+          "l3b-yamuna-bank-to-vaishali"
+        ],
+        "stations": [
+          "l3b/laxmi-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往尼尔曼维哈尔的站台开这一侧",
+        "routes": [
+          "l3b-vaishali-to-yamuna-bank"
+        ],
+        "stations": [
+          "l3b/preet-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往亚穆纳河岸的站台开这一侧",
+        "routes": [
+          "l3b-vaishali-to-yamuna-bank"
+        ],
+        "stations": [
+          "l3b/laxmi-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往普里特维哈尔的站台开这一侧",
+        "routes": [
+          "l3b-yamuna-bank-to-vaishali"
+        ],
+        "stations": [
+          "l3b/nirman-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往普里特维哈尔的站台开这一侧",
+        "routes": [
+          "l3b-vaishali-to-yamuna-bank"
+        ],
+        "stations": [
+          "l3b/karkarduma"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉克希米讷格尔的站台开这一侧",
+        "routes": [
+          "l3b-vaishali-to-yamuna-bank"
+        ],
+        "stations": [
+          "l3b/nirman-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡尔卡杜马的站台开这一侧",
+        "routes": [
+          "l3b-yamuna-bank-to-vaishali"
+        ],
+        "stations": [
+          "l3b/preet-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡尔卡杜马的站台开这一侧",
+        "routes": [
+          "l3b-vaishali-to-yamuna-bank"
+        ],
+        "stations": [
+          "l3b/anand-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿南德维哈尔的站台开这一侧",
+        "routes": [
+          "l3b-yamuna-bank-to-vaishali"
+        ],
+        "stations": [
+          "l3b/karkarduma"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿南德维哈尔的站台开这一侧",
+        "routes": [
+          "l3b-vaishali-to-yamuna-bank"
+        ],
+        "stations": [
+          "l3b/kaushambi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往考尚比的站台开这一侧",
+        "routes": [
+          "l3b-yamuna-bank-to-vaishali"
+        ],
+        "stations": [
+          "l3b/anand-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往考尚比的站台开这一侧",
+        "routes": [
+          "l3b-vaishali-to-yamuna-bank"
+        ],
+        "stations": [
+          "l3b/vaishali"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-blue",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l3b-yamuna-bank-to-vaishali"
+        ],
+        "stations": [
+          "l3b/kaushambi",
+          "l3b/vaishali"
+        ]
+      }
+    ],
+    "l5": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿育王公园主站的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/inderlok"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-green",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/inderlok"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往旁遮普花园东的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/ashok-park-main"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往旁遮普花园东的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/punjabi-bagh-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-green",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/ashok-park-main"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-green",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park"
+        ],
+        "stations": [
+          "l5/bahadurgarh-city-bus-stand",
+          "l5/brigadier-hoshiyar-singh-bahadurgarh-city-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往旁遮普花园西的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/punjabi-bagh-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往旁遮普花园西的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/shivaji-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿育王公园主站的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/punjabi-bagh-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往希瓦吉公园的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/punjabi-bagh-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往希瓦吉公园的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/madipur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马迪普尔的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/shivaji-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马迪普尔的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/paschim-vihar-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往帕希姆维哈尔东的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/madipur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往帕希姆维哈尔东的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/paschim-vihar-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往帕希姆维哈尔西的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/paschim-vihar-east"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往帕希姆维哈尔西的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/peeragarhi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往皮拉加里的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/paschim-vihar-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往皮拉加里的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/udyog-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往工业讷格尔的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/peeragarhi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往工业讷格尔的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/maharaja-surajmal-stadium"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往苏拉杰马尔大君体育场的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/udyog-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往苏拉杰马尔大君体育场的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/nangloi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往南格洛伊的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/maharaja-surajmal-stadium"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往南格洛伊的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/nangloi-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往南格洛伊火车站的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/nangloi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往南格洛伊火车站的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/rajdhani-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往首都公园的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/nangloi-railway-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往首都公园的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok",
+          "l5-mundka-to-inderlok"
+        ],
+        "stations": [
+          "l5/mundka"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往蒙德卡的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/rajdhani-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往蒙德卡的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok"
+        ],
+        "stations": [
+          "l5/mundka-industrial-area"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往蒙德卡工业区的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park",
+          "l5-inderlok-to-mundka"
+        ],
+        "stations": [
+          "l5/mundka"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往蒙德卡工业区的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok"
+        ],
+        "stations": [
+          "l5/ghevra"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往盖夫拉的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park"
+        ],
+        "stations": [
+          "l5/mundka-industrial-area"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往盖夫拉的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok"
+        ],
+        "stations": [
+          "l5/tikri-kalan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往提克里卡兰的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park"
+        ],
+        "stations": [
+          "l5/ghevra"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往提克里卡兰的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok"
+        ],
+        "stations": [
+          "l5/tikri-border"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往提克里边界的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park"
+        ],
+        "stations": [
+          "l5/tikri-kalan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往提克里边界的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok"
+        ],
+        "stations": [
+          "l5/pandit-shree-ram-sharma-modern-industrial-estate"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往潘迪特·斯里·拉姆·夏尔马（现代工业园）的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park"
+        ],
+        "stations": [
+          "l5/tikri-border"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往潘迪特·斯里·拉姆·夏尔马（现代工业园）的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok"
+        ],
+        "stations": [
+          "l5/bahadurgarh-city-bus-stand"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往巴哈杜尔加尔城（汽车站）的站台开这一侧",
+        "routes": [
+          "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park"
+        ],
+        "stations": [
+          "l5/pandit-shree-ram-sharma-modern-industrial-estate"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往巴哈杜尔加尔城（汽车站）的站台开这一侧",
+        "routes": [
+          "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok"
+        ],
+        "stations": [
+          "l5/brigadier-hoshiyar-singh-bahadurgarh-city-park"
+        ]
+      }
+    ],
+    "l5b": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉姆·辛格祖师路的站台开这一侧",
+        "routes": [
+          "l5b-kirti-nagar-to-ashok-park-main"
+        ],
+        "stations": [
+          "l5b/kirti-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉姆·辛格祖师路的站台开这一侧",
+        "routes": [
+          "l5b-ashok-park-main-to-kirti-nagar"
+        ],
+        "stations": [
+          "l5b/ashok-park-main"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-green",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l5b-ashok-park-main-to-kirti-nagar"
+        ],
+        "stations": [
+          "l5b/kirti-nagar",
+          "l5b/satguru-ram-singh-marg"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-green",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l5b-kirti-nagar-to-ashok-park-main"
+        ],
+        "stations": [
+          "l5b/ashok-park-main"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿育王公园主站的站台开这一侧",
+        "routes": [
+          "l5b-kirti-nagar-to-ashok-park-main"
+        ],
+        "stations": [
+          "l5b/satguru-ram-singh-marg"
+        ]
+      }
+    ],
+    "l6": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往红堡的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/kashmere-gate"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-violet",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/kashmere-gate",
+          "l6/lal-qila"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-violet",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border",
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/jama-masjid",
+          "l6/mandi-house"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾玛清真寺的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/lal-qila"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾玛清真寺的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/delhi-gate"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往ITO的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/delhi-gate"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往曼迪宫的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/ito"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往曼迪宫的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/janpath"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德里门的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/ito"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往中央秘书处的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/janpath"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往中央秘书处的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/khan-market"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-violet",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border",
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/central-secretariat"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-violet",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh"
+        ],
+        "stations": [
+          "l6/sant-surdas-sihi",
+          "l6/raja-nahar-singh"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾瓦哈拉尔·尼赫鲁体育场的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/khan-market"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾瓦哈拉尔·尼赫鲁体育场的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/jangpura"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往章普拉的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/jawaharlal-nehru-stadium"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往可汗市场的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/jawaharlal-nehru-stadium"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉杰帕特讷格尔的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/jangpura"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往穆尔昌德的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/lajpat-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往穆尔昌德的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/kailash-colony"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往章普拉的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/lajpat-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往凯拉什区的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/moolchand"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往凯拉什区的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/nehru-place"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉杰帕特讷格尔的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/moolchand"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往尼赫鲁广场的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/kailash-colony"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往尼赫鲁广场的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/kalkaji-mandir"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡尔卡吉神庙的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/nehru-place"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡尔卡吉神庙的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/govindpuri"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往戈文德普里的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/kalkaji-mandir"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往戈文德普里的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/harkesh-nagar-okhla"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往哈凯什讷格尔奥克拉的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/govindpuri"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往哈凯什讷格尔奥克拉的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/jasola-apollo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾索拉阿波罗的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/harkesh-nagar-okhla"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾索拉阿波罗的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/sarita-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往萨丽塔维哈尔的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/jasola-apollo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往萨丽塔维哈尔的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/mohan-estate"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往莫汉工业园的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/sarita-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往莫汉工业园的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/tughlakabad-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往图格拉卡巴德火车站的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/mohan-estate"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往图格拉卡巴德火车站的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate",
+          "l6-badarpur-border-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/badarpur-border"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往巴达尔普尔边界的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/tughlakabad-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往巴达尔普尔边界的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/sarai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往萨拉伊的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh",
+          "l6-kashmere-gate-to-badarpur-border"
+        ],
+        "stations": [
+          "l6/badarpur-border"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往萨拉伊的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/nhpc-chowk"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往NHPC 环岛的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh"
+        ],
+        "stations": [
+          "l6/sarai"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往NHPC 环岛的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/mewla-maharajpur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往梅夫拉马哈拉杰普尔的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh"
+        ],
+        "stations": [
+          "l6/nhpc-chowk"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往梅夫拉马哈拉杰普尔的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/sector-28"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往28 区的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh"
+        ],
+        "stations": [
+          "l6/mewla-maharajpur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往28 区的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/badkhal-mor"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往巴德卡尔路口的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh"
+        ],
+        "stations": [
+          "l6/sector-28"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往巴德卡尔路口的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/old-faridabad"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往老法里达巴德的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh"
+        ],
+        "stations": [
+          "l6/badkhal-mor"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往老法里达巴德的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/neelam-chowk-ajronda"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往尼拉姆环岛阿杰隆达的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh"
+        ],
+        "stations": [
+          "l6/old-faridabad"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往尼拉姆环岛阿杰隆达的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/bata-chowk"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往巴塔环岛的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh"
+        ],
+        "stations": [
+          "l6/neelam-chowk-ajronda"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往巴塔环岛的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/escorts-mujesar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往埃斯科茨穆杰萨尔的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh"
+        ],
+        "stations": [
+          "l6/bata-chowk"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往埃斯科茨穆杰萨尔的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/sant-surdas-sihi"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往圣苏尔达斯（锡希）的站台开这一侧",
+        "routes": [
+          "l6-kashmere-gate-to-raja-nahar-singh"
+        ],
+        "stations": [
+          "l6/escorts-mujesar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往圣苏尔达斯（锡希）的站台开这一侧",
+        "routes": [
+          "l6-raja-nahar-singh-to-kashmere-gate"
+        ],
+        "stations": [
+          "l6/raja-nahar-singh"
+        ]
+      }
+    ],
+    "l7": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写 1 号站台是顺时针的外环，2 号是逆时针的内环，3 号开往希夫维哈尔，4 号是支线终点，都开左门",
+        "routes": [
+          "l7-outer",
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/maujpur-babarpur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往韦尔科姆的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/jaffrabad"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往韦尔科姆的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/east-azad-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往茂杰普尔—巴巴尔普尔的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/jaffrabad"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往东阿扎德讷格尔的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/welcome"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾弗拉巴德的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/welcome"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往克里希纳讷格尔的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/east-azad-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往克里希纳讷格尔的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/karkarduma-court"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pink",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l7-outer",
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/krishna-nagar",
+          "l7/shree-ram-mandir-mayur-vihar",
+          "l7/sir-vishweshwaraiah-moti-bagh",
+          "l7/yamuna-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡尔卡杜马的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/karkarduma-court"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡尔卡杜马的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/anand-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿南德维哈尔的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/karkarduma"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿南德维哈尔的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/ip-extension"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡尔卡杜马法院的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/karkarduma"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往IP 延伸区的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/anand-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往IP 延伸区的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/mandawali-west-vinod-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往曼达瓦利—西维诺德讷格尔的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/ip-extension"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往曼达瓦利—西维诺德讷格尔的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/east-vinod-nagar-mayur-vihar-ii"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往东维诺德讷格尔—马尤尔维哈尔二期的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/mandawali-west-vinod-nagar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往东维诺德讷格尔—马尤尔维哈尔二期的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/trilokpuri-sanjay-lake"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往特里洛克普里—桑贾伊湖的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/east-vinod-nagar-mayur-vihar-ii"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往罗摩神庙马尤尔维哈尔的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/trilokpuri-sanjay-lake"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往罗摩神庙马尤尔维哈尔的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/mayur-vihar-i"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往萨拉伊卡莱汗—尼扎穆丁的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/mayur-vihar-i"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "线路条目的车站表、车站条目的资料框和站层图都写岛式站台，按靠左行车推开右门。车站条目另写开左门，和岛式对不上，像是抄错",
+        "also": [
+          {
+            "source": "en-pink"
+          }
+        ],
+        "routes": [
+          "l7-outer",
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/sarai-kale-khan-nizamuddin",
+          "l7/ashram",
+          "l7/vinobapuri"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "线路条目的车站表、车站条目的资料框和站层图都写岛式站台，按靠左行车推开右门。车站条目另写开左门，和岛式对不上，像是抄错。地图上两股道隔 19 米，中间放得下站台",
+        "also": [
+          {
+            "source": "en-pink"
+          }
+        ],
+        "routes": [
+          "l7-outer",
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/lajpat-nagar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德里集市—INA的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/south-extension"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德里集市—INA的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/sarojini-nagar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉杰帕特讷格尔的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/south-extension"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往萨罗吉尼讷格尔的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/dilli-haat-ina"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往萨罗吉尼讷格尔的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/bhikaji-cama-place"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往南延伸区的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/dilli-haat-ina"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往比卡吉·卡玛广场的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/sarojini-nagar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往维斯维斯瓦拉亚爵士莫蒂花园的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/bhikaji-cama-place"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德里兵站的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/durgabai-deshmukh-south-campus"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往维斯维斯瓦拉亚爵士莫蒂花园的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/durgabai-deshmukh-south-campus"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往纳赖纳维哈尔的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/delhi-cantonment"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往纳赖纳维哈尔的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/mayapuri"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往杜尔加拜·德什穆克南校区的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/delhi-cantonment"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马亚普里的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/naraina-vihar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德里兵站的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/naraina-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉焦里花园的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/mayapuri"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往拉焦里花园的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/esi-basaidarapur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往ESI—巴赛达拉普尔的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/rajouri-garden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往ESI—巴赛达拉普尔的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/punjabi-bagh-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马亚普里的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/rajouri-garden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往旁遮普花园西的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/esi-basaidarapur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往沙库尔普尔的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/punjabi-bagh-west"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往沙库尔普尔的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/netaji-subhash-place"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往内塔吉·苏巴斯广场的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/shakurpur"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往内塔吉·苏巴斯广场的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/shalimar-bagh"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往旁遮普花园西的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/shakurpur"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往夏利玛花园的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/netaji-subhash-place"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往阿扎德普尔的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/shalimar-bagh"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马吉利斯公园的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/azadpur"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往夏利玛花园的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/azadpur"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写两个方向共用岛式站台，开右门",
+        "routes": [
+          "l7-outer",
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/majlis-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾罗达马杰拉的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/burari"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾罗达马杰拉的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/jagatpur-wazirabad"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马吉利斯公园的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/burari"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾加特普尔—瓦济拉巴德的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/jharoda-majra"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往布拉里的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/jharoda-majra"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往纳纳克萨尔—索尼娅维哈尔的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/jagatpur-wazirabad"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡朱里卡斯的站台开这一侧。地图上两股道隔 10 到 15 米，像中间有岛；条目写侧式站台，只有这一份",
+        "single": true,
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/nanaksar-sonia-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾加特普尔—瓦济拉巴德的站台开这一侧。地图上两股道隔 10 到 15 米，像中间有岛；条目写侧式站台，只有这一份",
+        "single": true,
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/nanaksar-sonia-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往巴詹普拉的站台开这一侧。地图上两股道隔 10 到 15 米，像中间有岛；条目写侧式站台，只有这一份",
+        "single": true,
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/khajuri-khas"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往纳纳克萨尔—索尼娅维哈尔的站台开这一侧。地图上两股道隔 10 到 15 米，像中间有岛；条目写侧式站台，只有这一份",
+        "single": true,
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/khajuri-khas"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往亚穆纳维哈尔的站台开这一侧",
+        "routes": [
+          "l7-outer"
+        ],
+        "stations": [
+          "l7/bhajanpura"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡朱里卡斯的站台开这一侧",
+        "routes": [
+          "l7-inner"
+        ],
+        "stations": [
+          "l7/bhajanpura"
+        ]
+      }
+    ],
+    "l8": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往奥克拉鸟类保护区的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/botanical-garden"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往奥克拉鸟类保护区的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/kalindi-kunj"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-magenta",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/botanical-garden",
+          "l8/okhla-bird-sanctuary"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡林迪昆杰的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/okhla-bird-sanctuary"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡林迪昆杰的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/jasola-vihar-shaheen-bagh"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾索拉维哈尔沙欣花园的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/kalindi-kunj"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾索拉维哈尔沙欣花园的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/okhla-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往奥克拉维哈尔的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/jasola-vihar-shaheen-bagh"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往奥克拉维哈尔的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/jamia-millia-islamia"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往国立伊斯兰大学的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/okhla-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往国立伊斯兰大学的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/sukhdev-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往苏克德夫维哈尔的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/jamia-millia-islamia"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往苏克德夫维哈尔的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/okhla-nsic"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往奥克拉 NSIC的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/sukhdev-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往奥克拉 NSIC的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/kalkaji-mandir"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡尔卡吉神庙的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/okhla-nsic"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往尼赫鲁住宅区的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/kalkaji-mandir"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往大凯拉什的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/nehru-enclave"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往大凯拉什的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/chirag-delhi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往卡尔卡吉神庙的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/nehru-enclave"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往奇拉格德里的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/greater-kailash"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往奇拉格德里的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/panchsheel-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往尼赫鲁住宅区的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/greater-kailash"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往五法公园的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/chirag-delhi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往五法公园的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/hauz-khas"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往豪兹哈斯的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/panchsheel-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往豪兹哈斯的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/iit"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往印度理工学院的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/hauz-khas"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往印度理工学院的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/r-k-puram"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往R. K. 普拉姆的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/iit"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往R. K. 普拉姆的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/munirka"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往穆尼尔卡的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/r-k-puram"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往穆尼尔卡的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/vasant-vihar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往瓦桑特维哈尔的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/munirka"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往尚卡尔维哈尔的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/vasant-vihar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往尚卡尔维哈尔的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/terminal-1-igi-airport"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往英迪拉·甘地机场 1 号航站楼的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/shankar-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往英迪拉·甘地机场 1 号航站楼的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/sadar-bazar-cantonment"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往瓦桑特维哈尔的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/shankar-vihar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往萨达尔市场兵站的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/terminal-1-igi-airport"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往萨达尔市场兵站的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/palam"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往帕拉姆的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/sadar-bazar-cantonment"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往达什拉特普里的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/palam"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往达什拉特普里的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/dabri-mor-janakpuri-south"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往达布里路口—贾纳克普里南的站台开这一侧",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/dashrathpuri"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往达布里路口—贾纳克普里南的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/janakpuri-west"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往帕拉姆的站台开这一侧",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden",
+          "l8-janakpuri-west-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/dashrathpuri"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-magenta",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension",
+          "l8-botanical-garden-to-janakpuri-west"
+        ],
+        "stations": [
+          "l8/dabri-mor-janakpuri-south",
+          "l8/janakpuri-west"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。按岛式站台和靠左行车推。线路条目写贾纳克普里西到这里没有渡线，按单线来回开；照那样到站、发车是同一股，开门应当相反，用哪一股没有写",
+        "also": [
+          {
+            "source": "en-magenta"
+          }
+        ],
+        "routes": [
+          "l8-botanical-garden-to-krishna-park-extension"
+        ],
+        "stations": [
+          "l8/krishna-park-extension"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往贾纳克普里西的站台开这一侧。线路条目写贾纳克普里西到这里没有渡线，按单线来回开；照那样到站、发车是同一股，开门应当相反，用哪一股没有写",
+        "routes": [
+          "l8-krishna-park-extension-to-botanical-garden"
+        ],
+        "stations": [
+          "l8/krishna-park-extension"
+        ]
+      }
+    ],
+    "l8n": [
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往巴拉斯瓦的站台开这一侧",
+        "routes": [
+          "l8n-majlis-park-to-deepali-chowk"
+        ],
+        "stations": [
+          "l8n/majlis-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往巴拉斯瓦的站台开这一侧",
+        "routes": [
+          "l8n-deepali-chowk-to-majlis-park"
+        ],
+        "stations": [
+          "l8n/haiderpur-badli-mor"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-magenta",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "l8n-deepali-chowk-to-majlis-park"
+        ],
+        "stations": [
+          "l8n/majlis-park"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-magenta",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l8n-majlis-park-to-deepali-chowk",
+          "l8n-deepali-chowk-to-majlis-park"
+        ],
+        "stations": [
+          "l8n/bhalaswa",
+          "l8n/haiderpur-village",
+          "l8n/uttari-pitampura-prashant-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-magenta",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l8n-majlis-park-to-deepali-chowk"
+        ],
+        "stations": [
+          "l8n/madhuban-chowk",
+          "l8n/deepali-chowk"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往海德尔普尔村的站台开这一侧",
+        "routes": [
+          "l8n-majlis-park-to-deepali-chowk"
+        ],
+        "stations": [
+          "l8n/haiderpur-badli-mor"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往北皮坦普拉—普拉尚特维哈尔的站台开这一侧",
+        "routes": [
+          "l8n-deepali-chowk-to-majlis-park"
+        ],
+        "stations": [
+          "l8n/madhuban-chowk"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往马杜班环岛的站台开这一侧",
+        "routes": [
+          "l8n-deepali-chowk-to-majlis-park"
+        ],
+        "stations": [
+          "l8n/deepali-chowk"
+        ]
+      }
+    ],
+    "l9": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往南格利的站台开这一侧",
+        "routes": [
+          "l9-dwarka-kakrola-to-dhansa-bus-stand"
+        ],
+        "stations": [
+          "l9/dwarka-kakrola"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往南格利的站台开这一侧",
+        "routes": [
+          "l9-dhansa-bus-stand-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l9/najafgarh"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-grey",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l9-dhansa-bus-stand-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l9/dwarka-kakrola"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-grey",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l9-dwarka-kakrola-to-dhansa-bus-stand",
+          "l9-dhansa-bus-stand-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l9/nangli"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-grey",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l9-dwarka-kakrola-to-dhansa-bus-stand"
+        ],
+        "stations": [
+          "l9/najafgarh",
+          "l9/dhansa-bus-stand"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往纳贾夫加尔的站台开这一侧",
+        "routes": [
+          "l9-dhansa-bus-stand-to-dwarka-kakrola"
+        ],
+        "stations": [
+          "l9/dhansa-bus-stand"
+        ]
+      }
+    ],
+    "lax": [
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "stations",
+        "note": "两份条目对不上：车站条目画两座侧式站台、写开左门；线路条目的车站表写岛式站台。没有定论",
+        "routes": [
+          "lax-yashobhoomi-dwarka-sector-25-to-new-delhi",
+          "lax-new-delhi-to-yashobhoomi-dwarka-sector-25"
+        ],
+        "stations": [
+          "lax/yashobhoomi-dwarka-sector-25"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往英迪拉·甘地机场的站台开这一侧",
+        "routes": [
+          "lax-yashobhoomi-dwarka-sector-25-to-new-delhi"
+        ],
+        "stations": [
+          "lax/dwarka-sector-21"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-airport",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "lax-new-delhi-to-yashobhoomi-dwarka-sector-25"
+        ],
+        "stations": [
+          "lax/dwarka-sector-21"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-airport",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "lax-yashobhoomi-dwarka-sector-25-to-new-delhi",
+          "lax-new-delhi-to-yashobhoomi-dwarka-sector-25"
+        ],
+        "stations": [
+          "lax/igi-airport"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-airport",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "lax-yashobhoomi-dwarka-sector-25-to-new-delhi"
+        ],
+        "stations": [
+          "lax/shivaji-stadium",
+          "lax/new-delhi"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往道拉宽的站台开这一侧",
+        "routes": [
+          "lax-yashobhoomi-dwarka-sector-25-to-new-delhi"
+        ],
+        "stations": [
+          "lax/delhi-aerocity"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往道拉宽的站台开这一侧",
+        "routes": [
+          "lax-new-delhi-to-yashobhoomi-dwarka-sector-25"
+        ],
+        "stations": [
+          "lax/shivaji-stadium"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往英迪拉·甘地机场的站台开这一侧",
+        "routes": [
+          "lax-new-delhi-to-yashobhoomi-dwarka-sector-25"
+        ],
+        "stations": [
+          "lax/delhi-aerocity"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往希瓦吉体育场的站台开这一侧",
+        "routes": [
+          "lax-yashobhoomi-dwarka-sector-25-to-new-delhi"
+        ],
+        "stations": [
+          "lax/dhaula-kuan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往德里航空城的站台开这一侧",
+        "routes": [
+          "lax-new-delhi-to-yashobhoomi-dwarka-sector-25"
+        ],
+        "stations": [
+          "lax/dhaula-kuan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往希瓦吉体育场的站台开这一侧",
+        "routes": [
+          "lax-new-delhi-to-yashobhoomi-dwarka-sector-25"
+        ],
+        "stations": [
+          "lax/new-delhi"
+        ]
+      }
+    ],
+    "l7b": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往乔里住宅区的站台开这一侧",
+        "routes": [
+          "l7b-shiv-vihar-to-maujpur-babarpur"
+        ],
+        "stations": [
+          "l7b/shiv-vihar"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往乔里住宅区的站台开这一侧",
+        "routes": [
+          "l7b-maujpur-babarpur-to-shiv-vihar"
+        ],
+        "stations": [
+          "l7b/gokulpuri"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pink",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l7b-maujpur-babarpur-to-shiv-vihar"
+        ],
+        "stations": [
+          "l7b/shiv-vihar",
+          "l7b/johri-enclave"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-pink",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "l7b-shiv-vihar-to-maujpur-babarpur"
+        ],
+        "stations": [
+          "l7b/gokulpuri"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写开往戈库尔普里的站台开这一侧",
+        "routes": [
+          "l7b-shiv-vihar-to-maujpur-babarpur"
+        ],
+        "stations": [
+          "l7b/johri-enclave"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "条目写 1 号站台是顺时针的外环，2 号是逆时针的内环，3 号开往希夫维哈尔，4 号是支线终点，都开左门",
+        "routes": [
+          "l7b-shiv-vihar-to-maujpur-babarpur",
+          "l7b-maujpur-babarpur-to-shiv-vihar"
+        ],
+        "stations": [
+          "l7b/maujpur-babarpur"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

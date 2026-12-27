@@ -46,7 +46,8 @@ function lazyScripts(manifest: Readonly<Record<string, Chunk>>): Set<string> {
     if (chunk) chunk.imports?.forEach(visit)
     else problems.push(`构建清单缺少 ${key}`)
   }
-  const entries = Object.keys(manifest).filter((key) => manifest[key]?.isEntry)
+  // 后台线程的脚本也是入口，但要等全网驾驶开起来才有
+  const entries = Object.keys(manifest).filter((key) => manifest[key]?.isEntry && !key.endsWith('-worker.ts'))
   if (entries.length === 0) problems.push('构建清单里没有入口')
   entries.forEach(visit)
   const firstFiles = new Set([...first].map((key) => manifest[key]?.file))

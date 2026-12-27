@@ -1,0 +1,2507 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠右行车推（1 号线、4 号线立岩以南、新盆唐线靠左，照靠左推）；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "stations": {
+      "title": "도시철도역 문서 모음",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/wiki/분류:서울_지하철역",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目里写的启用日期和站台形式。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "sm-form": {
+      "title": "서울교통공사_역사심도정보",
+      "publisher": "서울교통공사",
+      "url": "https://www.data.go.kr/data/15071319/fileData.do",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "官方：1 到 8 号线每座站的站台形式（岛式、侧式）、层数、深度",
+      "licence": "이용허락범위 제한 없음（公共数据门户：使用范围不限）",
+      "level": "public",
+      "reuse": "open"
+    },
+    "sm-form9": {
+      "title": "서울교통공사_9호선 2,3단계 역사심도정보",
+      "publisher": "서울교통공사",
+      "url": "https://www.data.go.kr/data/15100170/fileData.do",
+      "date": "2026-01-31",
+      "accessed": "2026-12-25",
+      "scope": "官方：9 号线彦州到中央报勋医院的站台形式",
+      "licence": "이용허락범위 제한 없음（公共数据门户：使用范围不限）",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "s1": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "s1-cheongnyangni-to-guro-station"
+        ],
+        "stations": [
+          "s1/cheongnyangni"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。车站条目和官方表都写岛式，按靠左行车推",
+        "also": [
+          {
+            "source": "sm-form"
+          }
+        ],
+        "routes": [
+          "s1-guro-station-to-cheongnyangni"
+        ],
+        "stations": [
+          "s1/cheongnyangni"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s1-cheongnyangni-to-guro-station",
+          "s1-guro-station-to-cheongnyangni"
+        ],
+        "stations": [
+          "s1/jegidong",
+          "s1/dongmyo",
+          "s1/jonggak"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s1-guro-station-to-cheongnyangni"
+        ],
+        "stations": [
+          "s1/sinseoldong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s1-cheongnyangni-to-guro-station"
+        ],
+        "stations": [
+          "s1/jongno-3"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "s1-cheongnyangni-to-guro-station"
+        ],
+        "stations": [
+          "s1/sinseoldong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "s1-cheongnyangni-to-guro-station",
+          "s1-guro-station-to-cheongnyangni"
+        ],
+        "stations": [
+          "s1/dongdaemun",
+          "s1/jongno-5",
+          "s1/city-hall"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "s1-guro-station-to-cheongnyangni"
+        ],
+        "stations": [
+          "s1/jongno-3"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "s1-cheongnyangni-to-guro-station",
+          "s1-guro-station-to-cheongnyangni"
+        ],
+        "stations": [
+          "s1/seoul-station",
+          "s1/namyeong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "s1-cheongnyangni-to-guro-station",
+          "s1-guro-station-to-cheongnyangni"
+        ],
+        "stations": [
+          "s1/yongsan",
+          "s1/noryangjin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "s1-guro-station-to-cheongnyangni"
+        ],
+        "stations": [
+          "s1/yeongdeungpo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：站站停的车停 3、4 号，靠左行车，站台都在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s1-cheongnyangni-to-guro-station",
+          "s1-guro-station-to-cheongnyangni"
+        ],
+        "stations": [
+          "s1/daebang",
+          "s1/singil"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：往九老停 2 号，靠左行车，站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s1-cheongnyangni-to-guro-station"
+        ],
+        "stations": [
+          "s1/yeongdeungpo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：往九老停 2 号，站台夹在两股道中间，在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s1-cheongnyangni-to-guro-station"
+        ],
+        "stations": [
+          "s1/sindorim"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：往清凉里停 1 号，靠左行车，站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s1-guro-station-to-cheongnyangni"
+        ],
+        "stations": [
+          "s1/sindorim"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "s1-cheongnyangni-to-guro-station",
+          "s1-guro-station-to-cheongnyangni"
+        ],
+        "stations": [
+          "s1/guro-station"
+        ]
+      }
+    ],
+    "s2": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写岛式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s2-inner",
+          "s2-outer"
+        ],
+        "stations": [
+          "s2/city-hall",
+          "s2/samseong",
+          "s2/seoul-natl-univ",
+          "s2/bongcheon",
+          "s2/sillim",
+          "s2/hongik-univ",
+          "s2/ewha-womans-univ",
+          "s2/chungjeongno"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s2-inner",
+          "s2-outer"
+        ],
+        "stations": [
+          "s2/euljiro-1",
+          "s2/euljiro-3",
+          "s2/euljiro-4",
+          "s2/dongdaemun-history-and-culture-park",
+          "s2/sindang",
+          "s2/sangwangsimni",
+          "s2/wangsimni",
+          "s2/hanyang-univ",
+          "s2/ttukseom",
+          "s2/konkuk-univ",
+          "s2/guui",
+          "s2/gangbyeon",
+          "s2/jamsillaru",
+          "s2/jamsil",
+          "s2/seolleung",
+          "s2/yeoksam",
+          "s2/gangnam",
+          "s2/seoul-natl-univ-of-education",
+          "s2/seocho",
+          "s2/bangbae",
+          "s2/sadang",
+          "s2/nakseongdae",
+          "s2/guro-digital-complex",
+          "s2/daerim",
+          "s2/mullae",
+          "s2/yeongdeungpo-gu-office",
+          "s2/hapjeong",
+          "s2/sinchon",
+          "s2/ahyeon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s2-inner"
+        ],
+        "stations": [
+          "s2/dangsan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、四股道，环线停中间两股，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s2-inner",
+          "s2-outer"
+        ],
+        "stations": [
+          "s2/seongsu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s2-inner",
+          "s2-outer"
+        ],
+        "stations": [
+          "s2/jamsilsaenae",
+          "s2/sports-complex",
+          "s2/sindaebang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s2-outer"
+        ],
+        "stations": [
+          "s2/dangsan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "s2-inner",
+          "s2-outer"
+        ],
+        "stations": [
+          "s2/sindorim"
+        ]
+      }
+    ],
+    "s2s": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：支线到、发都在 4 号站台，发车时站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s2s-seongsu-to-sinseoldong"
+        ],
+        "stations": [
+          "s2s/seongsu"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "stations",
+        "note": "两份说法相反：地图上量得站台在行车方向左边；车站条目写支线到、发都在 4 号站台，照那样在右边。没有定论",
+        "routes": [
+          "s2s-sinseoldong-to-seongsu"
+        ],
+        "stations": [
+          "s2s/seongsu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s2s-seongsu-to-sinseoldong",
+          "s2s-sinseoldong-to-seongsu"
+        ],
+        "stations": [
+          "s2s/yongdap"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s2s-sinseoldong-to-seongsu"
+        ],
+        "stations": [
+          "s2s/sindap"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s2s-seongsu-to-sinseoldong"
+        ],
+        "stations": [
+          "s2s/sinseoldong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s2s-seongsu-to-sinseoldong"
+        ],
+        "stations": [
+          "s2s/sindap"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s2s-seongsu-to-sinseoldong",
+          "s2s-sinseoldong-to-seongsu"
+        ],
+        "stations": [
+          "s2s/yongdu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s2s-sinseoldong-to-seongsu"
+        ],
+        "stations": [
+          "s2s/sinseoldong"
+        ]
+      }
+    ],
+    "s2k": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：支线到、发都在 3 号站台，同一股道原路开回，发车时站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s2k-sindorim-to-kkachisan"
+        ],
+        "stations": [
+          "s2k/sindorim"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：支线到、发都在 3 号站台，到站时站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s2k-kkachisan-to-sindorim"
+        ],
+        "stations": [
+          "s2k/sindorim"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s2k-sindorim-to-kkachisan",
+          "s2k-kkachisan-to-sindorim"
+        ],
+        "stations": [
+          "s2k/dorimcheon",
+          "s2k/sinjeongnegeori"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s2k-sindorim-to-kkachisan"
+        ],
+        "stations": [
+          "s2k/yangcheon-gu-office"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s2k-kkachisan-to-sindorim"
+        ],
+        "stations": [
+          "s2k/yangcheon-gu-office"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：支线单独一股道，到站时站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s2k-sindorim-to-kkachisan"
+        ],
+        "stations": [
+          "s2k/kkachisan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：支线单独一股道，原路开回，发车时站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s2k-kkachisan-to-sindorim"
+        ],
+        "stations": [
+          "s2k/kkachisan"
+        ]
+      }
+    ],
+    "s3": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s3-ogeum-to-daehwa",
+          "s3-ogeum-to-gupabal",
+          "s3-daehwa-to-ogeum",
+          "s3-gupabal-to-ogeum"
+        ],
+        "stations": [
+          "s3/ogeum",
+          "s3/national-police-hospital",
+          "s3/garak-market"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s3-ogeum-to-daehwa",
+          "s3-ogeum-to-gupabal",
+          "s3-suseo-to-gupabal",
+          "s3-daehwa-to-ogeum",
+          "s3-gupabal-to-ogeum",
+          "s3-gupabal-to-suseo"
+        ],
+        "stations": [
+          "s3/irwon",
+          "s3/daecheong",
+          "s3/hangnyeoul",
+          "s3/dogok",
+          "s3/maebong",
+          "s3/yangjae",
+          "s3/nambu-bus-terminal",
+          "s3/express-bus-terminal",
+          "s3/jamwon",
+          "s3/sinsa",
+          "s3/apgujeong",
+          "s3/oksu",
+          "s3/muakjae",
+          "s3/bulgwang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：往梧琴停侧式那座，从梧琴来的停岛的里侧，都在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s3-ogeum-to-daehwa",
+          "s3-ogeum-to-gupabal",
+          "s3-daehwa-to-ogeum",
+          "s3-gupabal-to-ogeum"
+        ],
+        "stations": [
+          "s3/suseo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：从这里发车的停 3 号，在岛的外侧，站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s3-suseo-to-gupabal"
+        ],
+        "stations": [
+          "s3/suseo"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：到这里为止的停侧式那座，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s3-gupabal-to-suseo"
+        ],
+        "stations": [
+          "s3/suseo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写岛式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s3-ogeum-to-daehwa",
+          "s3-ogeum-to-gupabal",
+          "s3-suseo-to-gupabal",
+          "s3-daehwa-to-ogeum",
+          "s3-gupabal-to-ogeum",
+          "s3-gupabal-to-suseo"
+        ],
+        "stations": [
+          "s3/daechi",
+          "s3/seoul-natl-univ-of-education",
+          "s3/geumho",
+          "s3/yaksu",
+          "s3/dongguk-univ",
+          "s3/chungmuro",
+          "s3/euljiro-3",
+          "s3/jongno-3",
+          "s3/anguk",
+          "s3/gyeongbokgung",
+          "s3/dongnimmun",
+          "s3/hongje",
+          "s3/nokbeon",
+          "s3/yeonsinnae",
+          "s3/gupabal"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "s3-ogeum-to-daehwa",
+          "s3-daehwa-to-ogeum"
+        ],
+        "stations": [
+          "s3/jichuk"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "s3-ogeum-to-daehwa",
+          "s3-daehwa-to-ogeum"
+        ],
+        "stations": [
+          "s3k/samsong",
+          "s3k/wonheung",
+          "s3k/hwajeong",
+          "s3k/daegok",
+          "s3k/madu",
+          "s3k/jeongbalsan",
+          "s3k/juyeop"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s3-ogeum-to-daehwa",
+          "s3-daehwa-to-ogeum"
+        ],
+        "stations": [
+          "s3k/wondang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "s3-ogeum-to-daehwa",
+          "s3-daehwa-to-ogeum"
+        ],
+        "stations": [
+          "s3k/baekseok",
+          "s3k/daehwa"
+        ]
+      }
+    ],
+    "s3k": [],
+    "s4": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。地图上两股道隔 10 到 15 米，像中间有岛；车站条目写两座侧式站台，按条目推，只有这一份",
+        "single": true,
+        "routes": [
+          "s4-jinjeop-to-oido",
+          "s4-jinjeop-to-sadang"
+        ],
+        "stations": [
+          "s4/jinjeop"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "s4-oido-to-jinjeop",
+          "s4-sadang-to-jinjeop"
+        ],
+        "stations": [
+          "s4/jinjeop"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "s4-jinjeop-to-oido",
+          "s4-jinjeop-to-sadang",
+          "s4-oido-to-jinjeop",
+          "s4-sadang-to-jinjeop"
+        ],
+        "stations": [
+          "s4/onam",
+          "s4/byeollae-byeolgaram"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "s4-oido-to-jinjeop",
+          "s4-sadang-to-jinjeop",
+          "s4-sadang-to-buramsan"
+        ],
+        "stations": [
+          "s4/changdong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s4-jinjeop-to-oido",
+          "s4-jinjeop-to-sadang",
+          "s4-buramsan-to-sadang",
+          "s4-oido-to-jinjeop",
+          "s4-sadang-to-jinjeop",
+          "s4-sadang-to-buramsan"
+        ],
+        "stations": [
+          "s4/buramsan",
+          "s4/sanggye",
+          "s4/nowon",
+          "s4/ssangmun",
+          "s4/suyu",
+          "s4/mia",
+          "s4/miasageori",
+          "s4/sungshin-womens-univ",
+          "s4/hyehwa",
+          "s4/chungmuro",
+          "s4/sookmyung-womens-univ",
+          "s4/samgakji",
+          "s4/sinyongsan",
+          "s4/ichon",
+          "s4/dongjak",
+          "s4/chongshin-univ"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s4-jinjeop-to-oido",
+          "s4-jinjeop-to-sadang",
+          "s4-buramsan-to-sadang"
+        ],
+        "stations": [
+          "s4/changdong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写岛式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s4-jinjeop-to-oido",
+          "s4-jinjeop-to-sadang",
+          "s4-buramsan-to-sadang",
+          "s4-oido-to-jinjeop",
+          "s4-sadang-to-jinjeop",
+          "s4-sadang-to-buramsan"
+        ],
+        "stations": [
+          "s4/gireum",
+          "s4/hansung-univ",
+          "s4/dongdaemun",
+          "s4/dongdaemun-history-and-culture-park",
+          "s4/myeongdong",
+          "s4/hoehyeon",
+          "s4/sadang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写岛式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s4-jinjeop-to-oido"
+        ],
+        "stations": [
+          "s4/namtaeryeong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "s4-jinjeop-to-oido",
+          "s4-jinjeop-to-sadang",
+          "s4-buramsan-to-sadang",
+          "s4-oido-to-jinjeop",
+          "s4-sadang-to-jinjeop",
+          "s4-sadang-to-buramsan"
+        ],
+        "stations": [
+          "s4/seoul-station"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "s4-oido-to-jinjeop"
+        ],
+        "stations": [
+          "s4/namtaeryeong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "s4-jinjeop-to-oido",
+          "s4-oido-to-jinjeop"
+        ],
+        "stations": [
+          "s4k/seonbawi",
+          "s4k/seoul-racecourse-park",
+          "s4k/seoul-grand-park-station",
+          "s4k/gwacheon",
+          "s4k/government-complex-gwacheon",
+          "s4k/indeogwon",
+          "s4k/pyeongchon",
+          "s4k/beomgye",
+          "s4k/surisan",
+          "s4k/gojan",
+          "s4k/choji"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "s4-oido-to-jinjeop"
+        ],
+        "stations": [
+          "s4k/jungang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "s4-jinjeop-to-oido",
+          "s4-oido-to-jinjeop"
+        ],
+        "stations": [
+          "s4k/geumjeong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "s4-jinjeop-to-oido"
+        ],
+        "stations": [
+          "s4k/oido"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "s4-jinjeop-to-oido",
+          "s4-oido-to-jinjeop"
+        ],
+        "stations": [
+          "s4k/sanbon",
+          "s4k/sangnoksu",
+          "s4k/hanyang-univ-at-ansan",
+          "s4k/singiloncheon"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s4-jinjeop-to-oido",
+          "s4-oido-to-jinjeop"
+        ],
+        "stations": [
+          "s4k/daeyami",
+          "s4k/banwol",
+          "s4k/jeongwang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s4-jinjeop-to-oido"
+        ],
+        "stations": [
+          "s4k/jungang"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "s4-jinjeop-to-oido",
+          "s4-oido-to-jinjeop"
+        ],
+        "stations": [
+          "s4k/ansan"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "stations",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "s4-oido-to-jinjeop"
+        ],
+        "stations": [
+          "s4k/oido"
+        ]
+      }
+    ],
+    "s4k": [],
+    "s5": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、三股道，3 号终到、2 号发车，都在中间那股，站台在行车方向右边。进出车辆段的少数车停外侧，开左。按图推",
+        "single": true,
+        "routes": [
+          "s5-banghwa-to-hanam-geomdansan",
+          "s5-banghwa-to-sangil-dong",
+          "s5-hanam-geomdansan-to-banghwa",
+          "s5-sangil-dong-to-banghwa"
+        ],
+        "stations": [
+          "s5/banghwa"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s5-banghwa-to-hanam-geomdansan",
+          "s5-banghwa-to-sangil-dong",
+          "s5-hanam-geomdansan-to-banghwa",
+          "s5-sangil-dong-to-banghwa"
+        ],
+        "stations": [
+          "s5/gaehwasan",
+          "s5/gimpo-intl-airport",
+          "s5/songjeong",
+          "s5/magok",
+          "s5/balsan",
+          "s5/ujangsan",
+          "s5/kkachisan",
+          "s5/sinjeong",
+          "s5/mok-dong",
+          "s5/omokgyo",
+          "s5/yangpyeong",
+          "s5/yeongdeungpo-gu-office",
+          "s5/yeongdeungpo-market",
+          "s5/yeouido",
+          "s5/aeogae",
+          "s5/haengdang",
+          "s5/wangsimni",
+          "s5/majang",
+          "s5/dapsimni",
+          "s5/achasan",
+          "s5/gwangnaru",
+          "s5/cheonho",
+          "s5/gil-dong",
+          "s5/gubeundari",
+          "s5/myeongil",
+          "s5/godeok"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s5-banghwa-to-hanam-geomdansan",
+          "s5-hanam-geomdansan-to-banghwa"
+        ],
+        "stations": [
+          "s5/gangil",
+          "s5/misa",
+          "s5/hanam-pungsan",
+          "s5/hanam-city-hall",
+          "s5/hanam-geomdansan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写岛式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s5-banghwa-to-hanam-geomdansan",
+          "s5-banghwa-to-sangil-dong",
+          "s5-hanam-geomdansan-to-banghwa",
+          "s5-sangil-dong-to-banghwa"
+        ],
+        "stations": [
+          "s5/hwagok",
+          "s5/yeouinaru",
+          "s5/mapo",
+          "s5/gongdeok",
+          "s5/chungjeongno",
+          "s5/seodaemun",
+          "s5/gwanghwamun",
+          "s5/euljiro-4",
+          "s5/dongdaemun-history-and-culture-park",
+          "s5/cheonggu",
+          "s5/singeumho",
+          "s5/janghanpyeong",
+          "s5/gunja"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "s5-banghwa-to-hanam-geomdansan",
+          "s5-banghwa-to-sangil-dong",
+          "s5-hanam-geomdansan-to-banghwa",
+          "s5-sangil-dong-to-banghwa"
+        ],
+        "stations": [
+          "s5/singil"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "s5-banghwa-to-hanam-geomdansan",
+          "s5-banghwa-to-sangil-dong",
+          "s5-hanam-geomdansan-to-banghwa",
+          "s5-sangil-dong-to-banghwa"
+        ],
+        "stations": [
+          "s5/jongno-3"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：往河南、马川的车停侧式那座，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s5-banghwa-to-hanam-geomdansan",
+          "s5-banghwa-to-sangil-dong"
+        ],
+        "stations": [
+          "s5/gangdong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：从河南来的车停岛的里侧，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s5-hanam-geomdansan-to-banghwa",
+          "s5-sangil-dong-to-banghwa"
+        ],
+        "stations": [
+          "s5/gangdong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、三股道，全程车停 1、4 号，外侧两股，站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s5-banghwa-to-hanam-geomdansan",
+          "s5-hanam-geomdansan-to-banghwa"
+        ],
+        "stations": [
+          "s5/sangil-dong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、三股道，在这里折返的车到站停 3 号，中间那股，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s5-banghwa-to-sangil-dong"
+        ],
+        "stations": [
+          "s5/sangil-dong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、三股道，在这里折返的车从 2 号发车，中间那股，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s5-sangil-dong-to-banghwa"
+        ],
+        "stations": [
+          "s5/sangil-dong"
+        ]
+      }
+    ],
+    "s5m": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、三股道，3 号终到、2 号发车，都在中间那股，站台在行车方向右边。进出车辆段的少数车停外侧，开左。按图推",
+        "single": true,
+        "routes": [
+          "s5m-banghwa-to-macheon",
+          "s5m-macheon-to-banghwa"
+        ],
+        "stations": [
+          "s5m/banghwa"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s5m-banghwa-to-macheon",
+          "s5m-macheon-to-banghwa"
+        ],
+        "stations": [
+          "s5m/gaehwasan",
+          "s5m/gimpo-intl-airport",
+          "s5m/songjeong",
+          "s5m/magok",
+          "s5m/balsan",
+          "s5m/ujangsan",
+          "s5m/kkachisan",
+          "s5m/sinjeong",
+          "s5m/mok-dong",
+          "s5m/omokgyo",
+          "s5m/yangpyeong",
+          "s5m/yeongdeungpo-gu-office",
+          "s5m/yeongdeungpo-market",
+          "s5m/yeouido",
+          "s5m/aeogae",
+          "s5m/haengdang",
+          "s5m/wangsimni",
+          "s5m/majang",
+          "s5m/dapsimni",
+          "s5m/achasan",
+          "s5m/gwangnaru",
+          "s5m/cheonho",
+          "s5m/dunchon-dong",
+          "s5m/olympic-park",
+          "s5m/bangi",
+          "s5m/ogeum",
+          "s5m/gaerong",
+          "s5m/geoyeo",
+          "s5m/macheon"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写岛式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s5m-banghwa-to-macheon",
+          "s5m-macheon-to-banghwa"
+        ],
+        "stations": [
+          "s5m/hwagok",
+          "s5m/yeouinaru",
+          "s5m/mapo",
+          "s5m/gongdeok",
+          "s5m/chungjeongno",
+          "s5m/seodaemun",
+          "s5m/gwanghwamun",
+          "s5m/euljiro-4",
+          "s5m/dongdaemun-history-and-culture-park",
+          "s5m/cheonggu",
+          "s5m/singeumho",
+          "s5m/janghanpyeong",
+          "s5m/gunja"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "s5m-banghwa-to-macheon",
+          "s5m-macheon-to-banghwa"
+        ],
+        "stations": [
+          "s5m/singil"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "s5m-banghwa-to-macheon",
+          "s5m-macheon-to-banghwa"
+        ],
+        "stations": [
+          "s5m/jongno-3"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：往河南、马川的车停侧式那座，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s5m-banghwa-to-macheon"
+        ],
+        "stations": [
+          "s5m/gangdong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：从马川来的车停岛的外侧，站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s5m-macheon-to-banghwa"
+        ],
+        "stations": [
+          "s5m/gangdong"
+        ]
+      }
+    ],
+    "s6": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写岛式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s6-eungam-to-sinnae",
+          "s6-eungam-to-bonghwasan",
+          "s6-sinnae-to-eungam",
+          "s6-bonghwasan-to-eungam"
+        ],
+        "stations": [
+          "s6/eungam",
+          "s6/sangsu",
+          "s6/gwangheungchang",
+          "s6/daeheung",
+          "s6/hyochang-park",
+          "s6/samgakji",
+          "s6/noksapyeong",
+          "s6/itaewon",
+          "s6/sindang",
+          "s6/dongmyo",
+          "s6/changsin",
+          "s6/bomun"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "车站条目写明开门位置：往鹰岩开右，往新内和到这里为止的开左。只有这一份",
+        "single": true,
+        "routes": [
+          "s6-eungam-to-sinnae",
+          "s6-eungam-to-bonghwasan"
+        ],
+        "stations": [
+          "s6/saejeol"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "车站条目写明开门位置：往鹰岩开右，往新内和到这里为止的开左。只有这一份",
+        "single": true,
+        "routes": [
+          "s6-sinnae-to-eungam",
+          "s6-bonghwasan-to-eungam"
+        ],
+        "stations": [
+          "s6/saejeol"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s6-eungam-to-sinnae",
+          "s6-eungam-to-bonghwasan",
+          "s6-sinnae-to-eungam",
+          "s6-bonghwasan-to-eungam"
+        ],
+        "stations": [
+          "s6/jeungsan",
+          "s6/digital-media-city",
+          "s6/world-cup-stadium",
+          "s6/mapo-gu-office",
+          "s6/mangwon",
+          "s6/hapjeong",
+          "s6/gongdeok",
+          "s6/hangangjin",
+          "s6/beotigogae",
+          "s6/yaksu",
+          "s6/cheonggu",
+          "s6/anam",
+          "s6/korea-univ",
+          "s6/wolgok",
+          "s6/dolgoji",
+          "s6/taereung",
+          "s6/hwarangdae"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "s6-eungam-to-sinnae",
+          "s6-eungam-to-bonghwasan",
+          "s6-sinnae-to-eungam",
+          "s6-bonghwasan-to-eungam"
+        ],
+        "stations": [
+          "s6/sangwolgok"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "s6-eungam-to-sinnae",
+          "s6-eungam-to-bonghwasan",
+          "s6-sinnae-to-eungam",
+          "s6-bonghwasan-to-eungam"
+        ],
+        "stations": [
+          "s6/seokgye"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、三股道，全程车停外侧两股，站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s6-eungam-to-sinnae",
+          "s6-sinnae-to-eungam"
+        ],
+        "stations": [
+          "s6/bonghwasan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、三股道，在这里折返的车到站停 3 号，中间那股，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s6-eungam-to-bonghwasan"
+        ],
+        "stations": [
+          "s6/bonghwasan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、三股道，在这里折返的车从 2 号发车，中间那股，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s6-bonghwasan-to-eungam"
+        ],
+        "stations": [
+          "s6/bonghwasan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "s6-eungam-to-sinnae"
+        ],
+        "stations": [
+          "s6/sinnae"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "s6-sinnae-to-eungam"
+        ],
+        "stations": [
+          "s6/sinnae"
+        ]
+      }
+    ],
+    "s7": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。现在只用一股道，到站开右，原路开回就在左边。按图推",
+        "single": true,
+        "routes": [
+          "s7-jangam-to-seongnam",
+          "s7-jangam-to-onsu"
+        ],
+        "stations": [
+          "s7/jangam"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧",
+        "routes": [
+          "s7-seongnam-to-jangam",
+          "s7-onsu-to-jangam"
+        ],
+        "stations": [
+          "s7/jangam"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "s7-jangam-to-seongnam",
+          "s7-jangam-to-onsu",
+          "s7-dobongsan-to-seongnam",
+          "s7-dobongsan-to-onsu",
+          "s7-seongnam-to-jangam",
+          "s7-onsu-to-jangam",
+          "s7-seongnam-to-dobongsan",
+          "s7-onsu-to-dobongsan"
+        ],
+        "stations": [
+          "s7/dobongsan",
+          "s7/gasan-digital-complex"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "s7-jangam-to-seongnam",
+          "s7-dobongsan-to-seongnam",
+          "s7-seongnam-to-jangam",
+          "s7-seongnam-to-dobongsan"
+        ],
+        "stations": [
+          "s7/sang-dong",
+          "s7/samsan-gymnasium",
+          "s7/gulpocheon",
+          "s7/bupyeong-gu-office",
+          "s7/sangok",
+          "s7/seongnam"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "车站条目写明开门位置：往长岩、道峰山开右，往温水、石南开左。只有这一份",
+        "single": true,
+        "routes": [
+          "s7-jangam-to-seongnam",
+          "s7-jangam-to-onsu",
+          "s7-dobongsan-to-seongnam",
+          "s7-dobongsan-to-onsu"
+        ],
+        "stations": [
+          "s7/suraksan"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "stations",
+        "note": "车站条目写明开门位置：往长岩、道峰山开右，往温水、石南开左。只有这一份",
+        "single": true,
+        "routes": [
+          "s7-seongnam-to-jangam",
+          "s7-onsu-to-jangam",
+          "s7-seongnam-to-dobongsan",
+          "s7-onsu-to-dobongsan"
+        ],
+        "stations": [
+          "s7/suraksan"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写岛式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s7-jangam-to-seongnam",
+          "s7-jangam-to-onsu",
+          "s7-dobongsan-to-seongnam",
+          "s7-dobongsan-to-onsu",
+          "s7-seongnam-to-jangam",
+          "s7-onsu-to-jangam",
+          "s7-seongnam-to-dobongsan",
+          "s7-onsu-to-dobongsan"
+        ],
+        "stations": [
+          "s7/madeul",
+          "s7/nowon",
+          "s7/junggye",
+          "s7/hagye",
+          "s7/boramae"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s7-jangam-to-seongnam",
+          "s7-jangam-to-onsu",
+          "s7-dobongsan-to-seongnam",
+          "s7-dobongsan-to-onsu",
+          "s7-seongnam-to-jangam",
+          "s7-onsu-to-jangam",
+          "s7-seongnam-to-dobongsan",
+          "s7-onsu-to-dobongsan"
+        ],
+        "stations": [
+          "s7/gongneung",
+          "s7/meokgol",
+          "s7/junghwa",
+          "s7/sangbong",
+          "s7/myeonmok",
+          "s7/sagajeong",
+          "s7/yongmasan",
+          "s7/junggok",
+          "s7/gunja",
+          "s7/childrens-grand-park",
+          "s7/konkuk-univ",
+          "s7/jayang",
+          "s7/gangnam-gu-office",
+          "s7/hak-dong",
+          "s7/nonhyeon",
+          "s7/banpo",
+          "s7/express-bus-terminal",
+          "s7/isu",
+          "s7/namseong",
+          "s7/soongsil-univ",
+          "s7/sangdo",
+          "s7/jangseungbaegi",
+          "s7/sindaebangsamgeori",
+          "s7/sinpung",
+          "s7/daerim",
+          "s7/namguro",
+          "s7/cheolsan",
+          "s7/cheonwang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s7-jangam-to-seongnam",
+          "s7-jangam-to-onsu",
+          "s7-dobongsan-to-seongnam",
+          "s7-dobongsan-to-onsu",
+          "s7-seongnam-to-jangam",
+          "s7-onsu-to-jangam",
+          "s7-seongnam-to-dobongsan",
+          "s7-onsu-to-dobongsan"
+        ],
+        "stations": [
+          "s7/taereung",
+          "s7/naebang"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "s7-jangam-to-seongnam",
+          "s7-jangam-to-onsu",
+          "s7-dobongsan-to-seongnam",
+          "s7-dobongsan-to-onsu",
+          "s7-seongnam-to-jangam",
+          "s7-onsu-to-jangam",
+          "s7-seongnam-to-dobongsan",
+          "s7-onsu-to-dobongsan"
+        ],
+        "stations": [
+          "s7/cheongdam"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：平时用的两股夹在两座站台中间，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s7-jangam-to-seongnam",
+          "s7-jangam-to-onsu",
+          "s7-dobongsan-to-seongnam",
+          "s7-dobongsan-to-onsu",
+          "s7-seongnam-to-jangam",
+          "s7-onsu-to-jangam",
+          "s7-seongnam-to-dobongsan",
+          "s7-onsu-to-dobongsan"
+        ],
+        "stations": [
+          "s7/gwangmyeongsageori"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、三股道，全程车停 1、4 号，外侧两股，站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s7-jangam-to-seongnam",
+          "s7-dobongsan-to-seongnam",
+          "s7-seongnam-to-jangam",
+          "s7-seongnam-to-dobongsan"
+        ],
+        "stations": [
+          "s7/onsu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、三股道，在这里折返的车到站停 3 号，中间那股，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s7-jangam-to-onsu",
+          "s7-dobongsan-to-onsu"
+        ],
+        "stations": [
+          "s7/onsu"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、三股道，在这里折返的车从 2 号发车，中间那股，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s7-onsu-to-jangam",
+          "s7-onsu-to-dobongsan"
+        ],
+        "stations": [
+          "s7/onsu"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "s7-jangam-to-seongnam",
+          "s7-dobongsan-to-seongnam",
+          "s7-seongnam-to-jangam",
+          "s7-seongnam-to-dobongsan"
+        ],
+        "stations": [
+          "s7/kkachiul",
+          "s7/bucheon-stadium",
+          "s7/chunui",
+          "s7/sinjung-dong",
+          "s7/bucheon-city-hall"
+        ]
+      }
+    ],
+    "s8": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "s8-byeollae-to-moran",
+          "s8-moran-to-byeollae"
+        ],
+        "stations": [
+          "s8/byeollae",
+          "s8/dasan",
+          "s8/guri"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。地图上两股道隔 10 到 15 米，像中间有岛；车站条目写两座侧式站台，按条目推，只有这一份",
+        "single": true,
+        "routes": [
+          "s8-byeollae-to-moran",
+          "s8-moran-to-byeollae"
+        ],
+        "stations": [
+          "s8/donggureung",
+          "s8/jangja-lake-park"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s8-byeollae-to-moran",
+          "s8-moran-to-byeollae"
+        ],
+        "stations": [
+          "s8/amsa-history-park",
+          "s8/amsa",
+          "s8/cheonho",
+          "s8/gangdong-gu-office",
+          "s8/mongchontoseong",
+          "s8/jamsil",
+          "s8/seokchon",
+          "s8/songpa",
+          "s8/garak-market",
+          "s8/munjeong",
+          "s8/jangji",
+          "s8/sanseong",
+          "s8/namhansanseong",
+          "s8/dandaeogeori",
+          "s8/sinheung",
+          "s8/sujin",
+          "s8/moran"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写侧式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s8-byeollae-to-moran"
+        ],
+        "stations": [
+          "s8/namwirye"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "sm-form",
+        "note": "没有找到写明开哪侧的资料。官方表写岛式站台，车站条目写的一样，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s8-byeollae-to-moran"
+        ],
+        "stations": [
+          "s8/bokjeong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和岛式站台相符",
+        "routes": [
+          "s8-moran-to-byeollae"
+        ],
+        "stations": [
+          "s8/bokjeong"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "how": "map",
+        "source": "osm-platforms",
+        "note": "没有找到写明开哪侧的资料。公开地图上量得站台在这一侧，和侧式站台相符",
+        "routes": [
+          "s8-moran-to-byeollae"
+        ],
+        "stations": [
+          "s8/namwirye"
+        ]
+      }
+    ],
+    "s9": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。一座岛、两股道，按靠右行车推。条目写没有指定到发站台，也可能走另一股，那样开右",
+        "single": true,
+        "routes": [
+          "s9-gaehwa-to-vhs-medical-center",
+          "s9-vhs-medical-center-to-gaehwa"
+        ],
+        "stations": [
+          "s9/gaehwa"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "上下两层，和机场铁路共用站台。条目的站台图：地下三层往中央报勋医院，站台在 9 号线的行车方向右边。按图推，只有这一份",
+        "single": true,
+        "routes": [
+          "s9-gaehwa-to-vhs-medical-center"
+        ],
+        "stations": [
+          "s9/gimpo-intl-airport"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "上下两层，和机场铁路共用站台。条目的站台图：地下四层往开花，站台在 9 号线的行车方向左边。按图推，只有这一份",
+        "single": true,
+        "routes": [
+          "s9-vhs-medical-center-to-gaehwa"
+        ],
+        "stations": [
+          "s9/gimpo-intl-airport"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。地图上两股道隔 10 到 15 米，像中间有岛；车站条目写两座侧式站台，按条目推，只有这一份",
+        "single": true,
+        "routes": [
+          "s9-gaehwa-to-vhs-medical-center",
+          "s9-vhs-medical-center-to-gaehwa"
+        ],
+        "stations": [
+          "s9/airport-market"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。地图上两股道隔 10 到 15 米，像中间有岛；车站条目写两座侧式站台，按条目推，只有这一份",
+        "single": true,
+        "routes": [
+          "s9-gaehwa-to-vhs-medical-center"
+        ],
+        "stations": [
+          "s9/deungchon",
+          "s9/yeouido"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "s9-gaehwa-to-vhs-medical-center",
+          "s9-vhs-medical-center-to-gaehwa"
+        ],
+        "stations": [
+          "s9/sinbanghwa-station",
+          "s9/yangcheon-hyanggyo",
+          "s9/jeungmi",
+          "s9/yeomchang",
+          "s9/sinmokdong",
+          "s9/noryangjin",
+          "s9/nodeul",
+          "s9/heukseok",
+          "s9/gubanpo",
+          "s9/sinbanpo",
+          "s9/express-bus-terminal",
+          "s9/eonju",
+          "s9/seonjeongneung",
+          "s9/bongeunsa",
+          "s9/sports-complex"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠右行车推",
+        "routes": [
+          "s9-vhs-medical-center-to-gaehwa"
+        ],
+        "stations": [
+          "s9/deungchon",
+          "s9/yeouido",
+          "s9/samseongjungang",
+          "s9/samjeon"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、四股道，里面两股标给急行，站站停的车停外侧，站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s9-gaehwa-to-vhs-medical-center",
+          "s9-vhs-medical-center-to-gaehwa"
+        ],
+        "stations": [
+          "s9/magongnaru",
+          "s9/dongjak"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。条目写站站停的车停外侧、急行停内侧，站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s9-gaehwa-to-vhs-medical-center",
+          "s9-vhs-medical-center-to-gaehwa"
+        ],
+        "stations": [
+          "s9/gayang"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。条目写两座侧式站台，中间两股给急行通过，站台在行车方向右边。按条目推",
+        "single": true,
+        "routes": [
+          "s9-gaehwa-to-vhs-medical-center",
+          "s9-vhs-medical-center-to-gaehwa"
+        ],
+        "stations": [
+          "s9/seonyudo",
+          "s9/saetgang",
+          "s9/sapyeong"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠右行车推",
+        "routes": [
+          "s9-gaehwa-to-vhs-medical-center",
+          "s9-vhs-medical-center-to-gaehwa"
+        ],
+        "stations": [
+          "s9/dangsan",
+          "s9/national-assembly",
+          "s9/seokchon-gobun",
+          "s9/seokchon",
+          "s9/songpanaru",
+          "s9/hanseong-baekje",
+          "s9/olympic-park",
+          "s9/dunchon-oryun"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：往中央报勋医院停侧式那座，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s9-gaehwa-to-vhs-medical-center"
+        ],
+        "stations": [
+          "s9/sinnonhyeon"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：往开花停岛式那座，里侧标给急行，站站停的车停外侧，站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s9-vhs-medical-center-to-gaehwa"
+        ],
+        "stations": [
+          "s9/sinnonhyeon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "sm-form9",
+        "note": "没有找到写明开哪侧的资料。地图上两股道隔 13 到 15 米；官方表和车站条目都写侧式，按靠右行车推",
+        "also": [
+          {
+            "source": "stations"
+          }
+        ],
+        "routes": [
+          "s9-gaehwa-to-vhs-medical-center"
+        ],
+        "stations": [
+          "s9/samseongjungang",
+          "s9/samjeon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：到站停侧式那座，站台在行车方向右边。按图推",
+        "single": true,
+        "routes": [
+          "s9-gaehwa-to-vhs-medical-center"
+        ],
+        "stations": [
+          "s9/vhs-medical-center"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图：发车停岛式那座，里侧标给急行，站站停的车停外侧，站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "s9-vhs-medical-center-to-gaehwa"
+        ],
+        "stations": [
+          "s9/vhs-medical-center"
+        ]
+      }
+    ],
+    "sdx": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "sdx-sinsa-to-gwanggyo",
+          "sdx-gwanggyo-to-sinsa"
+        ],
+        "stations": [
+          "sdx/sinsa",
+          "sdx/sinnonhyeon",
+          "sdx/gangnam",
+          "sdx/yangjae",
+          "sdx/yangjae-citizens-forest",
+          "sdx/cheonggyesan",
+          "sdx/pangyo",
+          "sdx/jeongja",
+          "sdx/migeum-station",
+          "sdx/dong-cheon-station",
+          "sdx/suji-gu-offic-station",
+          "sdx/seongbok",
+          "sdx/gwanggyo"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按侧式站台和靠左行车推",
+        "routes": [
+          "sdx-gwanggyo-to-sinsa"
+        ],
+        "stations": [
+          "sdx/sanghyeon"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料，地图上也量不到。按岛式站台和靠左行车推",
+        "routes": [
+          "sdx-sinsa-to-gwanggyo",
+          "sdx-gwanggyo-to-sinsa"
+        ],
+        "stations": [
+          "sdx/nonhyeon"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。地图上两股道隔 10 到 15 米，像中间有岛；车站条目写两座侧式站台，按条目推，只有这一份",
+        "single": true,
+        "routes": [
+          "sdx-sinsa-to-gwanggyo"
+        ],
+        "stations": [
+          "sdx/sanghyeon"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。站台图是两座岛、四股道，用里面两股，靠左行车，站台在行车方向左边。按图推",
+        "single": true,
+        "routes": [
+          "sdx-sinsa-to-gwanggyo",
+          "sdx-gwanggyo-to-sinsa"
+        ],
+        "stations": [
+          "sdx/gwanggyojungang"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

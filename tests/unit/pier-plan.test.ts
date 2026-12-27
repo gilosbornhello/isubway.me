@@ -13,7 +13,7 @@ import { readRise } from '../../tools/city-rise.ts'
 const at = (city: string, path: string): URL => new URL(`../../data/${city}/${path}`, import.meta.url)
 const packOf = (city: string) => JSON.parse(readFileSync(at(city, 'piers.json'), 'utf8')) as PierPack, networkOf = (city: string) => JSON.parse(readFileSync(at(city, 'network.json'), 'utf8')) as ShanghaiNetwork
 /** 三维里能开的城，和至少有多少根原来压着车道 */
-const CITIES = [['上海', 'shanghai', 1000], ['深圳', 'shenzhen', 200], ['广州', 'guangzhou', 200]] as const
+const CITIES = [['上海', 'shanghai', 1000], ['深圳', 'shenzhen', 200], ['广州', 'guangzhou', 200], ['北京', 'beijing', 200]] as const
 
 test('桥墩存取：挪的、改细的、一边一根、两边各一根、不画的，来回一样', () => {
   const moves = new Map<number, PierSpot | null>([

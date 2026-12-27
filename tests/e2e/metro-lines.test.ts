@@ -130,19 +130,19 @@ describe('全网驾驶：各种线路', { concurrency: 3 }, () => {
     await end()
   })
 
-  test('6 号线：站台正好在坡道上，挡墙让到站台外面', async () => {
-    const id = '6-gangcheng-road-to-oriental-sports-center', route = routes.route(id), path = createRoutePath(route, heights.along(id)), { stops } = route.info
+  test('8 号线芦恒路：坡道伸到站台边上，挡墙让到站台外面', async () => {
+    const id = '8-shendu-highway-to-shiguang-road', route = routes.route(id), path = createRoutePath(route, heights.along(id)), { stops } = route.info
     const at = stops.findIndex(({ m }) => [-150, -90, -30, 0].some((by) => isTrough(path, m + by))), { page, end } = await open()
-    await pick(page, { line: '6 号线', route: '港城路 → 东方体育中心', from: nameOf(stops[at - 1]?.station) })
+    await pick(page, { line: '8 号线', route: '沈杜公路 → 市光路', from: nameOf(stops[at - 1]?.station) })
     await begin(page)
     await driveTo(page, 230)
-    await shoot(page, '6号线-1进站')
+    await shoot(page, '8号线-1进站')
     const next = await pilot(page, ({ canClose, station }) => canClose && station === nameOf(stops[at]?.station))
     assert.equal(next.kmh, 0)
-    await shoot(page, '6号线-2停站')
+    await shoot(page, '8号线-2停站')
     await click(page, '看车外')
     await frames(page, 12)
-    await shoot(page, '6号线-3跟车')
+    await shoot(page, '8号线-3跟车')
     await end()
   })
 

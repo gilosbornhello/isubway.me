@@ -4,7 +4,7 @@ import type { Page } from 'playwright'
 import { CITIES, openCities } from '../../src/line/cities.ts'
 import { COUNTERS, used } from './city.app.ts'
 import { look, pilot } from './metro.app.ts'
-import { arriveInCab, click, useSite } from './metro-rides.app.ts'
+import { arriveInCab, click, openMoscow, useSite } from './metro-rides.app.ts'
 
 // 几座城：首页怎么选、怎么来回、从链接直接进、写错城市；深圳的界面只说深圳的话，只读深圳的资料。生产构建、真 Chrome。
 
@@ -21,7 +21,7 @@ const titled = (page: Page, name: string) => page.getByRole('heading', { name: `
 const faultsOf = (page: Page) => page.locator('.start').evaluate((root) => {
   const out = root.scrollWidth > root.clientWidth ? ['横滚'] : [], [row, title] = ['.home-city', '.home-hero h1'].map((name) => { const node = root.querySelector(name), range = document.createRange(); if (!node) return undefined; range.selectNodeContents(node); return range.getBoundingClientRect() }) // 标题占满一行，只量字
   if (row && title && row.left < title.left + title.width && title.left < row.right && row.top < title.bottom && title.top < row.bottom) out.push('城市压住标题')
-  for (const key of root.querySelectorAll('.is-plain .home-key')) if (key.scrollWidth > key.clientWidth) out.push(`字出框：${key.textContent}`)
+  for (const key of root.querySelectorAll('.home-key')) if (key.scrollWidth > key.clientWidth) out.push(`字出框：${key.textContent}`)
   for (const node of root.querySelectorAll('button, p, h1, h2, span, strong')) {
     const { width, height } = node.getBoundingClientRect(), words = node.textContent?.trim()
     if (!words || width === 0) continue
@@ -33,9 +33,9 @@ const faultsOf = (page: Page) => page.locator('.start').evaluate((root) => {
 })
 
 describe('换城', { concurrency: 2 }, () => {
-  for (const [name, query] of [['上海', ''], ['深圳', '?city=shenzhen'], ['广州', '?city=guangzhou'], ['北京', '?city=beijing'], ['东京', '?city=tokyo'], ['纽约', '?city=newyork']] as const) test(`${name}首页：两种尺寸、大字号，主按钮都在第一屏，换城键不压标题`, async () => {
+  for (const [name, query] of [['上海', ''], ['深圳', '?city=shenzhen'], ['广州', '?city=guangzhou'], ['北京', '?city=beijing'], ['东京', '?city=tokyo'], ['纽约', '?city=newyork'], ['莫斯科', '?city=moscow']] as const) test(`${name}首页：两种尺寸、大字号，主按钮都在第一屏，换城键不压标题`, async () => {
     for (const isLarge of [false, true]) {
-      const { page, end } = await visit(query, isLarge ? { prepare: largeText } : {})
+      const { page, end } = await visit(query, { prepare: async (own) => { if (name === '莫斯科') await openMoscow(own); if (isLarge) await largeText(own) } })
       await titled(page, name)
       assert.equal(await page.getByRole('button', { name: `换城市，现在是${name}` }).innerText(), `城市 ${name} · 换城`)
       for (const size of SIZES) {
@@ -222,7 +222,7 @@ describe('换城', { concurrency: 2 }, () => {
     assert.doesNotMatch((await page.locator('.start').innerText()).replace(/^\s*(上海|深圳|广州|北京)\s*$/gm, ''), /上海|深圳|广州|北京/)
     await click(page, '资料来源')
     await page.locator('.source-list').getByText('直通的车没有做').waitFor()
-    await page.locator('.source-list').getByText('地标还没有资料').waitFor()
+    await page.locator('.source-list').getByText('地标只画了一部分').waitFor()
     assert.equal(await page.getByText('tochomae').count(), 0, '来源页看不出两个编号')
     await click(page, '关闭')
     await page.getByRole('button', { name: /^练习和值守/ }).click()
@@ -253,7 +253,7 @@ describe('换城', { concurrency: 2 }, () => {
     const { page, asked, end } = await visit('?city=newyork')
     await titled(page, '纽约')
     assert.equal(await page.locator('.home-keys button').count(), 30)
-    assert.match(await page.locator('.start').innerText(), /30 条地铁[^]*MTA 开放数据[^]*OpenStreetMap contributors/)
+    assert.match(await page.locator('.start').innerText(), /30 个车次[^]*MTA 开放数据[^]*OpenStreetMap contributors/)
     assert.doesNotMatch(await page.locator('.start').innerText(), /上海|深圳|广州|北京|东京/)
     await click(page, '资料来源')
     const list = page.locator('.source-list')
@@ -276,6 +276,50 @@ describe('换城', { concurrency: 2 }, () => {
     assert.doesNotMatch(await drive.page.locator('.metro-panel').innerText(), /上海|深圳|广州|北京|东京/)
     assert.deepEqual([...asked, ...drive.asked].filter((url) => /\/city\/(shanghai|shenzhen|guangzhou|beijing|tokyo)\//.test(url) && !SAME.test(url)), [])
     await drive.end()
+  })
+
+  test('莫斯科首页和选线页：18 条线都能开，支线带俄文字母；资料条列出中央环线的几种最高速度；不出现别的城', { timeout: 60_000 }, async () => {
+    const { page, asked, end } = await visit('?city=moscow', { prepare: openMoscow })
+    await titled(page, '莫斯科')
+    assert.equal(await page.locator('.home-keys button').count(), 18)
+    assert.match(await page.locator('.start').innerText(), /OpenStreetMap contributors/)
+    assert.doesNotMatch(await page.locator('.start').innerText(), /上海|深圳|广州|北京|东京|纽约/)
+    await click(page, '资料来源')
+    await page.locator('.source-list').getByText('中央直径线是市郊铁路，没有收').waitFor()
+    await shoot(page, '莫斯科-来源')
+    await click(page, '关闭')
+    await end()
+    const drive = await visit('?city=moscow&ride=network', { prepare: openMoscow, size: { width: 1280, height: 720 } })
+    await arriveInCab(drive.page)
+    const lines = drive.page.locator('.metro-pick .atlas-lines button'), begin = drive.page.getByRole('button', { name: '开这趟车' })
+    assert.equal(await lines.count(), 18)
+    for (let i = 0; i < 18; i++) {
+      await lines.nth(i).click()
+      assert.ok(await begin.isEnabled())
+    }
+    assert.deepEqual((await lines.allInnerTexts()).filter((own) => !/^\d+$/.test(own)), ['4А', '8А', '环铁'])
+    await shoot(drive.page, '莫斯科-选线')
+    assert.doesNotMatch(await drive.page.locator('.metro-panel').innerText(), /上海|深圳|广州|北京|东京|纽约/)
+    assert.deepEqual([...asked, ...drive.asked].filter((url) => /\/city\/(shanghai|shenzhen|guangzhou|beijing|tokyo|newyork)\//.test(url) && !SAME.test(url)), [])
+    await drive.end()
+    const ring = await visit('?city=moscow&ride=mcc', { prepare: openMoscow, size: { width: 1280, height: 720 } })
+    await arriveInCab(ring.page)
+    await ring.page.keyboard.down('Tab')
+    await ring.page.clock.fastForward(100)
+    assert.match(await ring.page.locator('.strip-list').innerText(), /最高速度[^]*80、110、120 km\/h，这里按 110 开[^]*推定/)
+    await shoot(ring.page, '莫斯科-中央环线资料')
+    await ring.end()
+  })
+
+  test('莫斯科先不开放：地址里写了也是上海，说一次；选城里没有它，不读它的资料', async () => {
+    const { page, asked, end } = await visit('?city=moscow')
+    await titled(page, '上海')
+    await page.getByText('没有这座城市，先打开上海。').waitFor()
+    await openPick(page)
+    assert.equal(await cityKey(page, '上海').count(), 1)
+    assert.equal(await cityKey(page, '莫斯科').count(), 0)
+    assert.deepEqual(asked.filter((url) => /\/city\/moscow\//.test(url) && !SAME.test(url)), [])
+    await end()
   })
 
   test('选城：按地区分组只列能开的城，三十座在 667 和 740 宽也不用滚；点一下就换', async () => {

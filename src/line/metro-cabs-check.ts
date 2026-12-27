@@ -34,6 +34,7 @@ export function cabProblems(data: unknown, { lines }: Pick<ShanghaiNetwork, 'lin
     check(`${id} 的步骤`, way.steps, (value) => Array.isArray(value) && value.length > 0 && value.every(isText))
     if (id === 'GoA4' || way.manual !== undefined) check(`${id} 的手动说明`, way.manual, isText)
   }
+  if (data.practice !== undefined) check('换人开的说明', data.practice, isText)
   for (const [id, item] of [...Object.entries(cabs), ...Object.entries(fronts)]) check(`${id} 的样子`, isRecord(item) ? item.look : null, isText)
   if (Object.keys(play).join() !== PLAY.join()) problems.push('自动运行的参数不全')
   for (const [name, item] of Object.entries(play)) {
@@ -49,9 +50,11 @@ export function cabProblems(data: unknown, { lines }: Pick<ShanghaiNetwork, 'lin
     check(`${id} 的驾驶方式`, line.way, oneOf(WAY_IDS))
     if (isRecord(line.way) && (line.way.value === 'unknown') !== (line.way.level === 'unknown')) problems.push(`${id} 没有查到等级，值和等级要都写未知`)
     check(`${id} 的信号`, line.signal, isText)
+    if (line.formerSignal !== undefined) check(`${id} 以前的信号`, line.formerSignal, isText)
     check(`${id} 的最高速度`, line.topKmh, isPositive)
     check(`${id} 的驾驶室`, line.cab, oneOf(CABS))
     check(`${id} 的车头`, line.front, oneOf(FRONTS))
+    if (line.byHand !== undefined) check(`${id} 的手动情形`, line.byHand, isText)
     if (line.later !== undefined) check(`${id} 的打算`, line.later, isText)
   }
   if (data.routes !== undefined && !isRecord(data.routes)) problems.push('交路说明的格式不对')

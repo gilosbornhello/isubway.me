@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:net'
 import { after, before, describe, test } from 'node:test'
 import type { Page } from 'playwright'
+import { addStamps } from '../../src/app/passport.ts'
 import { enterAtlas } from './city.app.ts'
 import { untilCab } from './loop.pilot.ts'
 import { begin, enterMetro, frames, look, pilot } from './metro.app.ts'
@@ -26,6 +27,35 @@ const NO_WEBGL = `{
 
 /** 不管应用自己做了什么，只要有违反策略的就记下 */
 const WATCH_POLICY = `window.refused = []; document.addEventListener('securitypolicyviolation', (event) => { window.refused.push(event.effectiveDirective + ' ' + event.blockedURI) })`
+
+/** 存下来的只许长这样：字段一个不多、一个不少，字只能是站名、线路、时刻这几种写法。认不出的都报出来 */
+type Shape = RegExp | 'number' | 'number?' | readonly [Shape] | { readonly [name: string]: Shape } | { readonly each: Shape; readonly name: RegExp }
+const isEach = (shape: Shape): shape is { readonly each: Shape; readonly name: RegExp } => typeof shape === 'object' && 'each' in shape
+function oddOf(value: unknown, shape: Shape, where: string): string[] {
+  if (shape instanceof RegExp) return typeof value === 'string' && shape.test(value) ? [] : [`${where} ${JSON.stringify(value)}`]
+  if (shape === 'number' || shape === 'number?') return Number.isFinite(value) || (shape === 'number?' && value === null) ? [] : [`${where} ${JSON.stringify(value)}`]
+  if (Array.isArray(shape)) return Array.isArray(value) ? value.flatMap((own, i) => oddOf(own, (shape as readonly [Shape])[0], `${where}[${i}]`)) : [`${where} 不是一列`]
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return [`${where} 不是一组`]
+  const own = Object.entries(value)
+  if (isEach(shape)) return own.flatMap(([name, one]) => (shape.name.test(name) ? oddOf(one, shape.each, `${where}.${name}`) : [`${where} 多了 ${name}`]))
+  const known = shape as { readonly [name: string]: Shape }
+  return [...Object.keys(known).filter((name) => !(name in value)).map((name) => `${where} 少了 ${name}`), ...own.flatMap(([name, one]) => { const next = known[name]; return next ? oddOf(one, next, `${where}.${name}`) : [`${where} 多了 ${name}`] })]
+}
+const TRIP = '3-shanghai-south-railway-station-to-north-jiangyang-road|all|3/hongkou-football-stadium|3/dabaishu|3-6a|easy|clear|free', MATE_KEY = `itrain:v1:mate:${TRIP}`
+const STATION = /^(虹口足球场|赤峰路|大柏树)$/, STATION_ID = /^3\/(hongkou-football-stadium|chifeng-road|dabaishu)$/
+/** 跟自己比的那一遍：哪一趟、当时的线网和车（一串校验数和车的参数）、什么时刻、起讫站名、得分、各站到得早晚和停得准不准、一条速度曲线 */
+const MATE: Shape = { trip: new RegExp(`^${TRIP.replaceAll('|', '\\|')}$`), hash: /^[0-9a-f]{16}\+3-6a\+\d+\+[\d.,]+$/, at: /^\d{4}-\d\d-\d\dT\d\d:\d\dZ?$/, from: STATION, to: STATION, score: 'number?', stops: [{ station: STATION_ID, atS: 'number?', errorM: 'number?' }], points: [['number']] }
+/** 护照：能开的线有几条，盖了章的线是哪条、什么颜色、几站、哪天 */
+const STAMPS: Shape = { of: 'number', lines: { name: /^[0-9A-Za-z-]{1,20}$/, each: { kind: /^(own|watch)$/, name: /^(\d{1,2} 号线|浦江线)$/, colour: /^#[0-9a-f]{6}$/i, stations: 'number', on: /^\d{4}-\d\d-\d\d$/ } } }
+
+test('存储内容的形状：盖了章的护照认得出，多一个字段、混进别的字都不放过', () => {
+  const lines = [{ id: '3', name: { zh: '3 号线' }, colour: { value: '#f9d616' } }] as unknown as Parameters<typeof addStamps>[2]
+  const { stamps } = addStamps(null, [{ line: '3', sections: 28, left: 0, stations: 29, kind: 'own' }], lines, '2026-12-25'), own = stamps.lines['3']
+  assert.deepEqual(oddOf(JSON.parse(JSON.stringify(stamps)), STAMPS, '护照'), [])
+  assert.equal(oddOf({ ...stamps, who: '某人' }, STAMPS, '护照').length, 1)
+  assert.equal(oddOf({ ...stamps, lines: { 3: { ...own, name: '某人' } } }, STAMPS, '护照').length, 1)
+  assert.equal(oddOf({ ...stamps, lines: { 3: { ...own, at: [31.2, 121.5] } } }, STAMPS, '护照').length, 1)
+})
 
 describe('X10：不支持 WebGL 2', { concurrency: 3 }, () => {
   const ENTRIES: Readonly<Record<string, (page: Page) => Promise<unknown>>> = {
@@ -146,8 +176,12 @@ describe('X09：本机存储，全网和漫游', { concurrency: 3 }, () => {
     await click(page, '继续')
     assert.match((await pilot(page, () => false)).dialog ?? '', /到了$/)
     await page.locator('.journey').first().waitFor()
-    // 正好四个键，多一个都不行。最后一个是这一趟的录带，编号由时刻来，写不死
-    assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).sort().map((key) => key.replace(/^(itrain:v1:tape:)[0-9a-z]{4,12}$/, '$1<编号>'))), ['itrain:v1:curves', 'itrain:v1:journal', 'itrain:v1:settings', 'itrain:v1:tape:<编号>'])
+    // 正好这几个键，多一个都不行。录带的编号由时刻来，写不死
+    const kept = await page.evaluate(() => Object.keys(localStorage).sort().map((key) => [key.replace(/^(itrain:v1:tape:)[0-9a-z]{4,12}$/, '$1<编号>'), localStorage.getItem(key) ?? ''] as const))
+    assert.deepEqual(kept.map(([key]) => key), ['itrain:v1:curves', 'itrain:v1:journal', MATE_KEY, 'itrain:v1:settings', 'itrain:v1:stamps', 'itrain:v1:tape:<编号>'])
+    const read = (name: string): unknown => JSON.parse(kept.find(([key]) => key === name)?.[1] ?? assert.fail(name))
+    assert.deepEqual(oddOf(read(MATE_KEY), MATE, '自己最好那遍'), [])
+    assert.deepEqual(oddOf(read('itrain:v1:stamps'), STAMPS, '护照'), [])
     await end()
   })
 })

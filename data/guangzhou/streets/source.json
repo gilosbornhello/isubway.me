@@ -9,6 +9,83 @@
     "station": 500,
     "undergroundStation": 300
   },
+  "around": {
+    "basis": "这几处照线路和车站的远近取不全，旁边会立起 40 m 以上的示意楼。用 tools/street-sketch.ts --around 查出来的",
+    "places": [
+      {
+        "name": "广东奥林匹克体育场",
+        "at": [
+          23.13813,
+          113.40337
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "黄村",
+        "at": [
+          23.13448,
+          113.40149
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "琶洲塔",
+        "at": [
+          23.10175,
+          113.37028
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "亚运城综合体育馆",
+        "at": [
+          22.9444,
+          113.47631
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "黄村",
+        "at": [
+          23.1362,
+          113.40109
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "广州圆大厦",
+        "at": [
+          23.05286,
+          113.25395
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "大学城南",
+        "at": [
+          23.04629,
+          113.39406
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "大学城南",
+        "at": [
+          23.04619,
+          113.39496
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "萧岗",
+        "at": [
+          23.20142,
+          113.2753
+        ],
+        "reachM": 400
+      }
+    ]
+  },
   "open": {
     "note": "游戏在离目标 1400 m 以内读真实街道，再远的读不到。这么近的大片水面、公园、花园和广场都画，和水中的岛一起算作画全，不放示意楼",
     "reachM": 1400
@@ -223,7 +300,7 @@
   "extracts": [],
   "overture": {
     "origin": {
-      "lat": 23.0,
+      "lat": 23,
       "lon": 113.45
     },
     "segment": {
@@ -443,18 +520,18 @@
       "date": "2020-12-31",
       "accessed": "2026-12-25",
       "dataUntil": "2020-12-31",
-      "scope": "只补没人画用地的地方的农田、树林和草地",
+      "scope": "只补没人画用地的地方的农田、树林、草地和湿地",
       "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
       "licence": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
       "level": "inferred",
       "note": "卫星影像自动分类，10 m 分辨率，2020 年",
       "reuse": "open",
-      "caveat": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林和草地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。是 2020 年的样子",
+      "caveat": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林、草地和湿地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。另用来判断哪里是水、湿地和树林，那里不放示意楼。是 2020 年的样子",
       "query": "python -I tools/street-overture.py 2026-12-16.0 113.07 22.62 113.84 23.61 land-cover.jsonl land_cover",
       "bytes": 29036198,
       "sha256": "14eba679a84eb75f128a56db25bad8ecd997f2dffeafd0a7e00ab21a2c304713",
       "credit": {
-        "what": "部分农田、树林和草地",
+        "what": "部分农田、树林、草地和湿地",
         "author": "© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
         "via": "Overture Maps Foundation",
         "license": "CC BY 4.0",
@@ -470,18 +547,18 @@
       "date": "2020-12-31",
       "accessed": "2026-12-25",
       "dataUntil": "2020-12-31",
-      "scope": "只补没人画用地的地方的农田、树林和草地",
+      "scope": "只补没人画用地的地方的农田、树林、草地和湿地",
       "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
       "licence": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
       "level": "inferred",
       "note": "卫星影像自动分类，10 m 分辨率，2020 年",
       "reuse": "open",
-      "caveat": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林和草地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。是 2020 年的样子",
+      "caveat": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林、草地和湿地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。另用来判断哪里是水、湿地和树林，那里不放示意楼。是 2020 年的样子",
       "query": "python -I tools/street-overture.py 2026-12-16.0 112.985 22.96 113.07 23.17 land-cover.jsonl land_cover",
       "bytes": 1246259,
       "sha256": "b466339a541c9d2ad9a11e4411295d6b21497abb14fd7e003b7db1910d01f54b",
       "credit": {
-        "what": "部分农田、树林和草地",
+        "what": "部分农田、树林、草地和湿地",
         "author": "© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
         "via": "Overture Maps Foundation",
         "license": "CC BY 4.0",

@@ -11,6 +11,8 @@ export interface Room {
   isInWater(x: number, z: number): boolean
   /** 1：楼、路、国铁和广场；-1：田、树林、草地和水；0：没有地块，或是说明不了城乡的地块 */
   townAt(x: number, z: number): number
+  /** 登记过的湖、江和海湾里：水面盖在街区上面，那里什么也不摆 */
+  isInLake(x: number, z: number): boolean
   /** 离水边多少米；地面上的高速路从路边算起，另加 GRASSY.roadM。GRASSY.mostM 以外都算 GRASSY.mostM */
   grassyM(x: number, z: number): number
   isOnRoad(x: number, z: number, marginM: number): boolean
@@ -18,6 +20,8 @@ export interface Room {
   isOnLane(x: number, z: number, marginM: number): boolean
   /** 离轨道、高架路、地标和海都有 reachM 以上 */
   isClear(x: number, z: number, reachM: number): boolean
+  /** 离贴地的轨道中线不到 KEEP_M + marginM。高架底下和有顶盖的不算 */
+  isOnRail(x: number, z: number, marginM: number): boolean
   /** 和 isFree 一样，只是不躲地标那一圈：站前空地本来就在车站跟前 */
   isFreeAtStation(x: number, z: number, reachM: number): boolean
 }
@@ -63,10 +67,12 @@ const TRACK_HALF_M = 2.6
 /** 水边和高速路外侧留着草地：小于 leastM2 的水池不算。都是推定 */
 const GRASSY = { mostM: 100, roadM: 10, leastM2: 600 } as const
 const awayFrom = (x: number, z: number, a: Flat, b: Flat): number => { const dx = b.x - a.x, dz = b.z - a.z, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(a.x + dx * t - x, a.z + dz * t - z) }
-const TOWN: Readonly<Partial<Record<AreaKind, number>>> = { railway: 1, plaza: 1, parking: 1, farmland: -1, wood: -1, grass: -1, water: -1 }
+const TOWN: Readonly<Partial<Record<AreaKind, number>>> = { railway: 1, plaza: 1, parking: 1, farmland: -1, wood: -1, grass: -1, water: -1, wetland: -1 }
 
+/** isInLake：登记过的湖、江和海湾，画在街区上面。isOnRail：贴地的轨道，见 Room */
+export type RoomMask = Pick<CityMask, 'coverAt' | 'isOnLine'> & { isInLake?(x: number, z: number): boolean; isOnRail?(x: number, z: number, marginM: number): boolean }
 /** mask 只管海、地标、轨道和高架快速路。地标的铺地和山脚在里面记作水面 */
-export function* createRoom(tiles: readonly StreetTile[], mask: Pick<CityMask, 'coverAt' | 'isOnLine'>): Generator<void, Room> {
+export function* createRoom(tiles: readonly StreetTile[], mask: RoomMask): Generator<void, Room> {
   const houses = createIndex<Shape>(), water = createIndex<Shape>(), lands = createIndex<{ readonly own: Shape; readonly town: number }>(), roads = createIndex<readonly [ax: number, az: number, bx: number, bz: number, halfM: number, laneM: number]>()
   const grassy = createIndex<readonly [a: Flat, b: Flat, lessM: number]>(), addGrassy = (points: readonly Flat[], lessM: number) => points.forEach((b, i) => { const a = points[i - 1]; if (a) grassy.add([a, b, lessM], Math.min(a.x, b.x), Math.max(a.x, b.x), Math.min(a.z, b.z), Math.max(a.z, b.z)) })
   const addLine = (points: readonly Flat[], halfM: number, laneM: number) => points.forEach((b, i) => { const a = points[i - 1]; if (a) roads.add([a.x, a.z, b.x, b.z, halfM, laneM], Math.min(a.x, b.x) - halfM, Math.max(a.x, b.x) + halfM, Math.min(a.z, b.z) - halfM, Math.max(a.z, b.z) + halfM) })
@@ -92,7 +98,8 @@ export function* createRoom(tiles: readonly StreetTile[], mask: Pick<CityMask, '
   const isVacant = (x: number, z: number, reachM: number): boolean => !room.isOnRoad(x, z, reachM) && !room.isInHouse(x, z, reachM) && !water.some(x, z, Math.min(REACH_M, reachM), (own) => touches(own, x, z, reachM))
   const room: Room = {
     isInHouse: (x, z, marginM) => houses.some(x, z, marginM, (own) => touches(own, x, z, marginM)),
-    isInWater: (x, z) => water.some(x, z, 0, (own) => touches(own, x, z, 0)),
+    isInLake: (x, z) => mask.isInLake?.(x, z) ?? false,
+    isInWater: (x, z) => room.isInLake(x, z) || water.some(x, z, 0, (own) => touches(own, x, z, 0)),
     townAt(x, z) {
       if (room.isInHouse(x, z, 0) || room.isOnRoad(x, z, 0)) return 1
       let town = 0
@@ -109,6 +116,7 @@ export function* createRoom(tiles: readonly StreetTile[], mask: Pick<CityMask, '
     isOnLane: (x, z, marginM) => roads.some(x, z, marginM, ([ax, az, bx, bz, , laneM]) => isNearSegment(x, z, ax, az, bx, bz, laneM + marginM)),
     isFree: (x, z, reachM) => isVacant(x, z, reachM) && room.isClear(x, z, reachM),
     isFreeAtStation: (x, z, reachM) => isVacant(x, z, reachM) && !mask.isOnLine(x, z, reachM) && mask.coverAt(x, z, reachM) !== 'sea',
+    isOnRail: (x, z, marginM) => mask.isOnRail?.(x, z, marginM) ?? false,
     isClear: (x, z, reachM) => !['sea', 'landmark', 'water', 'track', 'road'].includes(mask.coverAt(x, z, reachM)),
   }
   return room

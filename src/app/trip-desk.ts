@@ -1,5 +1,5 @@
 import '../styles/duty.css'
-import { createDutyLog, dutyNow, planDuty, type DutyLog, type DutyPlan } from '../core/metro-duty.ts'
+import { closeAtTicks, createDutyLog, dutyNow, DWELL_S, planDuty, type DutyLog, type DutyPlan } from '../core/metro-duty.ts'
 import { createMetroTape, readTape, type MetroTape } from '../core/metro-tape.ts'
 import type { MetroEvent, MetroRules, MetroSnapshot } from '../core/metro.ts'
 import type { TripPlan } from '../line/metro-drive.ts'
@@ -8,12 +8,16 @@ import type { RouteGeometry } from '../line/shanghai-route.ts'
 import { type CurveSample, type CurveStop, thin } from '../ui/curve.ts'
 import type { DutyEndData } from '../ui/duty-end.ts'
 import { createDutyStrip } from '../ui/duty.ts'
+import type { Pace } from '../ui/metro-guide.ts'
+import { autoLevelOf } from '../line/metro-cabs.ts'
 import { createPart } from '../ui/part.ts'
 import { button, el } from '../ui/start.ts'
 import { dutyText } from '../ui/text.duty.zh.ts'
-import { addArrival, addTrip, litKey, sectionsBetween, settleShared, type DutySave, type LegRecord, type Shared, type StopRecord, type Tape, type TripRecord, type TripSetup } from './journal.ts'
+import { shiftText } from '../ui/text.shift.zh.ts'
+import { addArrival, addTrip, litKey, sectionsBetween, settleShared, type DutySave, type LegRecord, type Shared, type ShiftMark, type StopRecord, type Tape, type TripRecord, type TripSetup } from './journal.ts'
 import type { JournalStore } from './journal-store.ts'
 import type { AutoPilot } from './metro-auto-run.ts'
+import { lateAt, paceAt, type PacePlan } from './metro-pace.ts'
 import type { MetroRun } from './metro-run.ts'
 import { minuteNow } from './reporter.ts'
 import { tapeKeyOf } from './tape-key.ts'
@@ -21,25 +25,24 @@ import { tapeKeyOf } from './tape-key.ts'
 // 这一趟旁边记事的人：时刻表、录带、点亮区间、中途存下。metro.ts 只接线。
 
 export const dutyEndPart = createPart('时刻表和运行图', () => import('../ui/duty-end.ts'))
-/** 系统关好门到车动，还要这么久，提前这些关门才正点走 */
-const CLOSE_AHEAD_S = 5
-const TICKS_PER_S = 50
 /** 一趟交路最多带着前面几程，再多运行图也看不清 */
 const MAX_LEGS = 6
 
 /** 第 0 步是几点、第一站计划几点开，和这趟交路前面开完的几程 */
-export interface Timing { readonly startS: number; readonly departS?: number; readonly legs: readonly LegRecord[] }
+export interface Timing { readonly startS: number; readonly departS?: number; readonly legs: readonly LegRecord[]; /** 接着开改停站秒数以前存下的一程：照原来每站 25 秒的时刻表 */ readonly isOldDwell?: boolean }
 export interface TripStart {
   readonly setup: TripSetup; /** 练习和值守不进手册，也不留录带 */ readonly isKept: boolean; readonly route: RouteGeometry; readonly plan: TripPlan; readonly rules: MetroRules; readonly lengthM: number
+  /** 每站停多久，秒，见 metro-dwell.ts */
+  readonly dwellS: readonly number[]
   /** null 是不按时刻表 */
   readonly timing: Timing | null
   /** 接着开上次没开完的 */
   readonly tape?: string
 }
-export interface TripDeskOptions { readonly window: HTMLElement; readonly store: JournalStore | null; readonly networkHash: string; /** 几条线共用的区间 */ readonly shared: Shared; readonly nameOf: (station: string) => string; readonly lineNameOf: (line: string) => string; readonly say: (words: string) => void }
+export interface TripDeskOptions { readonly window: HTMLElement; readonly store: JournalStore | null; readonly networkHash: string; /** 几条线共用的区间 */ readonly shared: Shared; readonly nameOf: (station: string) => string; readonly lineNameOf: (line: string) => string; readonly say: (words: string) => void; /** 在班上时，存档带着这个班 */ readonly shiftOf?: () => ShiftMark | null }
 export interface TripDesk {
   readonly isTimed: boolean
-  begin(start: TripStart): { readonly tape: MetroTape; /** 见 AutoPlan */ readonly closeAtTick?: readonly number[] }
+  begin(start: TripStart): { readonly tape: MetroTape; /** 见 AutoPlan */ readonly closeAtTick?: readonly number[]; readonly lateS?: (now: MetroSnapshot) => number }
   /** 照存档走回原处。对不上返回 false，这一趟就停在半路，要重新开 */
   catchUp(run: MetroRun, saved: Tape): boolean
   readonly isCatchingUp: boolean
@@ -47,12 +50,14 @@ export interface TripDesk {
   onEvent(event: MetroEvent, now: MetroSnapshot): void
   /** 每画一次叫一次 */
   update(now: MetroSnapshot): void
+  /** 自己开时照时刻表该等多久、开多快。不按时刻表为 null */
+  pace(now: MetroSnapshot): Pace | null
   /** 重开之后 */
   rewound(now: MetroSnapshot): void
   /** 下一程：从到站算起过了 elapsedS，照计划该停 restS。不按时刻表为 null */
   nextTiming(elapsedS: number, restS: number): Timing | null
-  /** 换端还没做完就先存下一程，走开了也能从那里接 */
-  saveNext(setup: TripSetup, line: string, rules: MetroRules, timing: Timing | null): void
+  /** 换端还没做完就先存下一程，走开了也能从那里接。返回存没存下 */
+  saveNext(setup: TripSetup, line: string, rules: MetroRules, timing: Timing | null): boolean
   /** 按时刻表开的才存。返回存没存下，不用存为 null */
   save(run: MetroRun, pilot: AutoPilot | undefined): boolean | null
   /** 开完了：记进手册、留录带、清掉存档。返回到站页上那一块 */
@@ -62,8 +67,8 @@ export interface TripDesk {
 
 const round = (value: number, per: number): number => Math.round(value * per) / per
 
-export function createTripDesk({ window: view, store: journalStore, networkHash, shared, nameOf, lineNameOf, say }: TripDeskOptions): TripDesk {
-  let trip: (TripStart & { readonly recorder: MetroTape; readonly duty: DutyPlan | null; readonly log: DutyLog; record: TripRecord | null; endS: number }) | null = null
+export function createTripDesk({ window: view, store: journalStore, networkHash, shared, nameOf, lineNameOf, say, shiftOf = () => null }: TripDeskOptions): TripDesk {
+  let trip: (TripStart & { readonly recorder: MetroTape; readonly duty: DutyPlan | null; readonly log: DutyLog; readonly pacing: PacePlan | null; record: TripRecord | null; endS: number }) | null = null
   let isCatchingUp = false
   /** 上次开门以后走的路，自己开的和系统开的 */
   let manualM = 0, autoM = 0, lastX = 0, wasAuto = false, fromStop = 0
@@ -71,6 +76,8 @@ export function createTripDesk({ window: view, store: journalStore, networkHash,
   const strip = createDutyStrip()
   view.append(strip.node)
 
+  /** 存档里带上这个班，首页那行字也写开到第几趟 */
+  const onShift = (save: DutySave): DutySave => { const shift = shiftOf(); return shift ? { ...save, shift, where: { ...save.where, line: shiftText.line(save.where.line, shift.legs.length + 1, shift.of) } } : save }
   const own = (): NonNullable<typeof trip> => { if (!trip) throw new Error('还没有发车'); return trip }
   const reset = (x: number, stop: number): void => { manualM = autoM = 0; lastX = x; fromStop = stop }
   function stopRecords(errors: (stop: number) => number | null): StopRecord[] {
@@ -100,12 +107,12 @@ export function createTripDesk({ window: view, store: journalStore, networkHash,
     get isCatchingUp() { return isCatchingUp },
     begin(start) {
       store = start.isKept ? journalStore : null
-      const { route, plan, rules, lengthM, timing, tape } = start, spans = tripLimits(limitsOf(route.id), plan, route.loop)
-      const duty = timing && planDuty({ stopsM: plan.stopsM, limits: spans, lengthM }, rules, timing.startS, timing.departS), recorder = tapeFrom(tape)
-      trip = { ...start, recorder, duty, log: createDutyLog(plan.stations.length, timing?.startS ?? 0), record: null, endS: 0 }
+      const { route, plan, rules, lengthM, timing, tape, dwellS } = start, spans = tripLimits(limitsOf(route.id), plan, route.loop)
+      const duty = timing && planDuty({ stopsM: plan.stopsM, limits: spans, lengthM }, rules, timing.startS, timing.departS, timing.isOldDwell ? dwellS.map(() => DWELL_S) : dwellS), recorder = tapeFrom(tape)
+      trip = { ...start, recorder, duty, log: createDutyLog(plan.stations.length, timing?.startS ?? 0), pacing: duty && { rules, limits: spans, lengthM }, record: null, endS: 0 }
       reset(plan.stopsM[0] ?? 0, 0)
       if (timing) dutyEndPart.prefetch()
-      return { tape: recorder, ...(duty && { closeAtTick: duty.stops.map(({ departS }) => (departS === null ? 0 : Math.round((departS - duty.startS - CLOSE_AHEAD_S) * TICKS_PER_S))) }) }
+      return { tape: recorder, ...(duty && { lateS: lateAt(duty), closeAtTick: closeAtTicks(duty, autoLevelOf(route.info.line)) }) }
     },
     catchUp(run, saved) {
       const { setup, rules } = own()
@@ -144,6 +151,7 @@ export function createTripDesk({ window: view, store: journalStore, networkHash,
       const { duty, log, plan } = own(), at = duty && !now.finished ? dutyNow(duty, log.facts, now) : null
       strip.update(at, at ? nameOf(plan.stations[at.index] ?? '') : '')
     },
+    pace(now) { const { duty, log, pacing } = own(); return duty && pacing && !now.finished ? paceAt(duty, log.facts, now, pacing) : null },
     rewound(now) {
       own().log.cut(now.tick)
       own().record = null
@@ -154,10 +162,10 @@ export function createTripDesk({ window: view, store: journalStore, networkHash,
       const { timing, setup, route, plan: { stations }, duty, log } = trip, at = dutyNow(duty, log.facts, run.now)
       if (!timing) return null
       const duty0: DutySave = {
-        setup, startS: duty.startS, departS: duty.stops[0]?.departS ?? duty.startS, legs: timing.legs, tape: tapeOf(run), pilot: pilot?.save() ?? null,
+        setup, startS: duty.startS, departS: duty.stops[0]?.departS ?? duty.startS, legs: timing.legs, ...(!timing.isOldDwell && { dwell: 'station' as const }), tape: tapeOf(run), pilot: pilot?.save() ?? null,
         where: { line: lineNameOf(route.info.line), from: nameOf(setup.from), to: nameOf(setup.to), station: nameOf(stations[at.index] ?? setup.to), isAt: at.at === 'stop', lateS: round(at.lateS, 1) },
       }
-      return store.saveDuty(duty0)
+      return store.saveDuty(onShift(duty0))
     },
     finish(run, { samples, stops }, autoS) {
       const now = own(), { route, setup, duty, timing, plan } = now, { x, timeS } = run.now
@@ -182,9 +190,9 @@ export function createTripDesk({ window: view, store: journalStore, networkHash,
       return { startS: clockS + elapsedS, departS: endS + restS, legs: [...timing.legs, { route: route.id, stops: record.stops }].slice(-MAX_LEGS) }
     },
     saveNext(setup, line, rules, timing) {
-      if (!timing) return
+      if (!timing) return true
       const { startS, departS = startS, legs } = timing
-      store?.saveDuty({ setup, startS, departS, legs, tape: { key: tapeKeyOf(networkHash, setup, rules), text: '', hash: 'start' }, pilot: null, where: { line: lineNameOf(line), from: nameOf(setup.from), to: nameOf(setup.to), station: nameOf(setup.from), isAt: true, lateS: 0 } })
+      return !store || store.saveDuty(onShift({ setup, startS, departS, legs, dwell: 'station', tape: { key: tapeKeyOf(networkHash, setup, rules), text: '', hash: 'start' }, pilot: null, where: { line: lineNameOf(line), from: nameOf(setup.from), to: nameOf(setup.to), station: nameOf(setup.from), isAt: true, lateS: 0 } }))
     },
     leave() { trip = null; strip.update(null, '') },
   }

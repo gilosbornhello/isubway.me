@@ -28,14 +28,16 @@ export interface StationPart {
   readonly farM: number
   /** 站台面 */
   readonly topM: number
-  /** 站棚盖哪一段。地下没有站棚 */
-  readonly roof: Range | null
+  /** 站棚盖哪几段，平桥底下的断开。地下没有站棚 */
+  readonly roofs: readonly Range[]
   /** 地下时站厅墙在哪里、多高；顶揭开时画到哪里 */
   readonly room: { readonly wallM: number; readonly topM: number; readonly bandM: Range; readonly lidM: number } | null
   /** 站牌立在这些里程，柱子要让开 */
   readonly boardsM: readonly number[]
   /** 长椅另有人画时不画 */
   readonly hasBenches?: boolean
+  /** 钢轨中心离轨道中线多远 */
+  readonly railAtM: number
   /** 桥面离地多高，只有高架有 */
   readonly bridge: { readonly everyM: number; footAt(m: number): number } | null
   /** 着色器认的种类：露天是平常的面，地下是站厅里的物件 */
@@ -65,7 +67,7 @@ const looksOf = (kind: number) => ({
 })
 
 export function drawStation(pen: Pen, own: StationPart): void {
-  const { frame, part, side, look, farM, topM, roof, room, boardsM, kind } = own, faces = looksOf(kind), ink = finish(look.colour, 0.6, kind), mate = look.mateColour === undefined ? null : finish(look.mateColour, 0.6, kind)
+  const { frame, part, side, look, farM, topM, roofs, room, boardsM, kind } = own, faces = looksOf(kind), ink = finish(look.colour, 0.6, kind), mate = look.mateColour === undefined ? null : finish(look.mateColour, 0.6, kind)
   const isWide = look.form === 'same-level' && farM === WIDE.farM, lines = (from: number, to: number, heightM: number, face: Finish, range = part) => {
     const a = side * from, b = side * to
     lay(pen, frame, range, [], { outline: [[Math.min(a, b), heightM], [Math.max(a, b), heightM]], finishes: [face], stepM: STEP_M })
@@ -79,8 +81,8 @@ export function drawStation(pen: Pen, own: StationPart): void {
   } else lines(farM - 0.6, farM - 0.25, topM + 0.012, ink)
 
   const isFree = (m: number, lengthM: number) => boardsM.every((at) => at < m - 0.8 || at > m + lengthM + 0.8), columnTopM = room ? room.topM : ROOF.underM
-  const posts = roof ?? (room && room.lidM >= room.topM ? part : null), middleM = isWide ? (own.nearM + farM) / 2 : COLUMN.lateral
-  if (posts) for (const m of ticks(posts, EVERY.columnM)) {
+  const covered = room ? (room.lidM >= room.topM ? [part] : []) : roofs, middleM = isWide ? (own.nearM + farM) / 2 : COLUMN.lateral
+  for (const posts of covered) for (const m of ticks(posts, EVERY.columnM)) {
     if (m + COLUMN.lengthM > posts.toM || !isFree(m, COLUMN.lengthM)) continue
     const at = side * middleM, { halfM, lengthM } = COLUMN
     box(pen, frame, { fromM: m, toM: m + lengthM }, [at - halfM, at + halfM], [topM, columnTopM], faces.column)
@@ -96,8 +98,7 @@ export function drawStation(pen: Pen, own: StationPart): void {
     const at = side * (room.wallM - 0.02)
     lay(pen, frame, part, [], { outline: [[at, room.bandM.fromM], [at, room.bandM.toM]], finishes: [ink], stepM: STEP_M })
   }
-  if (!roof) return
-  if (look.form === 'fan-roof') drawFanRoof(pen, own, roof, faces, ink)
+  for (const roof of roofs) if (look.form === 'fan-roof') drawFanRoof(pen, own, roof, faces, ink)
   else drawCanopy(pen, own, roof, isWide ? WIDE.farM - (3.6 - own.nearM) : farM - 0.2, faces, ink, isWide && mate ? mate : ink)
 }
 
@@ -125,12 +126,12 @@ function drawFanRoof(pen: Pen, { frame, side }: StationPart, roof: Range, faces:
 }
 
 /** 同层换乘的另一条轨道：桥面、道床、两根轨、外侧栏板。只画站台这一段 */
-function drawMateTrack(pen: Pen, { frame, part, side, bridge }: StationPart, faces: ReturnType<typeof looksOf>): void {
+function drawMateTrack(pen: Pen, { frame, part, side, bridge, railAtM }: StationPart, faces: ReturnType<typeof looksOf>): void {
   const { farM, trackM, deckM } = WIDE, at = side * trackM
   box(pen, frame, part, [side * 4.6, side * deckM], [-0.95, -0.42], faces.deck)
   box(pen, frame, part, [side * (deckM - 0.26), side * deckM], [-0.42, 0.75], faces.deck)
   box(pen, frame, part, [side * (farM - 0.3), side * farM], [-0.42, 0.56], faces.deck)
   lay(pen, frame, part, [], { outline: [[at - 1.3, -0.18], [at + 1.3, -0.18]], finishes: [faces.bed], stepM: STEP_M })
-  for (const rail of [-0.7525, 0.7525]) lay(pen, frame, part, [], { outline: rectangle(at + rail - 0.035, at + rail + 0.035, -0.17, 0).slice(0, 4), finishes: [faces.rail], stepM: STEP_M })
+  for (const rail of [-railAtM, railAtM]) lay(pen, frame, part, [], { outline: rectangle(at + rail - 0.035, at + rail + 0.035, -0.17, 0).slice(0, 4), finishes: [faces.rail], stepM: STEP_M })
   if (bridge) for (const m of ticks(part, bridge.everyM)) if (m - 0.9 > part.fromM && m + 0.9 < part.toM) box(pen, frame, { fromM: m - 0.9, toM: m + 0.9 }, [at - 1.1, at + 1.1], [bridge.footAt(m), -0.95], faces.pier)
 }

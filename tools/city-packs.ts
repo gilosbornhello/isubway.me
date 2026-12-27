@@ -3,21 +3,26 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { cityFleetOf, cityProblems, partialNoteOf, placesOf, sideCounts, sourceGaps, topKmhOf, viewReasonsOf, type CityCurve, type CityFiles, type CityNetwork, type CityPack } from '../src/line/city-pack.ts'
 import { contentHash } from '../src/line/hash.ts'
 import { INFERRED_CAP, MAP_CAP, type LimitPack, type LimitRow } from '../src/line/metro-limits.ts'
+import { alikeOf, spreadOf, transferProblems, type InterchangeRow, type TransferFile } from '../src/line/metro-transfers.ts'
 import { createShanghaiRoutes, type RouteGeometry } from '../src/line/shanghai-route.ts'
 import { capRows, capSpans, wayRanges } from './city-caps.ts'
 import { buildCityNetwork, cityUrl, type CitySourceFile } from './city-network.ts'
+import { repeatProblems } from './city-ways.ts'
 import { berthDoorProblems, readCityBerths } from './city-berths.ts'
 import { readYard, withYard } from './city-yard.ts'
+import { readStructures, withStructures } from './track-structures.ts'
 import { trafficProblems, type TrafficFile } from './city-traffic.ts'
 import { hasRise, riseText } from './city-rise.ts'
 import { limitsText, mergeCells, METHOD, radiiOf, turnoutSpans } from './metro-limits.ts'
 
 export const HAND_WRITTEN = ['pack', 'metro-doors', 'metro-forms', 'metro-fleets', 'metro-power'] as const
 /** 开放给玩家以后才有的几份：驾驶室、短程、声音、车站造型、街景、树种。有哪份就登记哪份 */
-export const PLAY = ['metro-cabs', 'metro-drive', 'metro-rides', 'metro-sound', 'metro-stations', 'street-scenes', 'city-trees', 'city-sights', 'sight-shapes', 'street-style', 'track-rise'] as const
+export const PLAY = ['metro-cabs', 'metro-drive', 'metro-rides', 'metro-sound', 'metro-stations', 'street-scenes', 'city-trees', 'city-sights', 'sight-shapes', 'street-style', 'track-rise', 'span-bridges'] as const
 /** 有就登记，没有不报错。没开放的城也登记 */
 const OPTIONAL = ['metro-traffic'] as const
 export const BUILT = ['network', 'metro-limits', 'manifest'] as const
+/** 有站名不同的换乘才由工具写 */
+export const TRANSFERS = 'metro-transfers'
 export const readCity = (city: string, name: string): unknown => JSON.parse(readFileSync(cityUrl(city, `${name}.json`), 'utf8'))
 
 const hasFile = (city: string, name: string): boolean => existsSync(cityUrl(city, `${name}.json`))
@@ -25,7 +30,7 @@ const hasFile = (city: string, name: string): boolean => existsSync(cityUrl(city
 /** 开放了的城，把先只能看的线和原因写进清单，选线页照着说 */
 function viewOnlyOf(pack: CityPack, network: CityNetwork): { readonly viewOnly?: Readonly<Record<string, string>> } {
   const rows = Object.keys(pack.lines).flatMap((id) => { const notes = viewReasonsOf(pack, network, id).map(({ note }) => note); return notes.length > 0 ? [[id, notes.join('；')] as const] : [] })
-  return pack.status === 'open' && rows.length > 0 ? { viewOnly: Object.fromEntries(rows) } : {}
+  return pack.status !== 'draft' && rows.length > 0 ? { viewOnly: Object.fromEntries(rows) } : {}
 }
 
 /** 只收了一段的线，把给玩家看的那句话写进清单。没开放的城也写，开城时不会漏 */
@@ -40,12 +45,28 @@ function toText(pack: object): string {
   return `{\n${fields.join(',\n')}\n}\n`
 }
 
-export async function buildCity(city: string): Promise<Record<(typeof BUILT)[number], string>> {
-  const pack = readCity(city, 'pack') as CityPack, fleets = readCity(city, 'metro-fleets'), draft = withYard(buildCityNetwork(readCity(city, 'source/metro') as CitySourceFile, pack, readCityBerths(city)), readYard(city), pack)
-  const network: CityNetwork = { ...draft, hash: await contentHash(draft) }, limits = limitsOfCity(city, network, fleets, pack)
-  const texts = { network: toText(network), 'metro-limits': limits }
-  const textOf = (name: string) => (name === 'network' || name === 'metro-limits' ? texts[name] : readFileSync(cityUrl(city, `${name}.json`), 'utf8'))
-  const files = await Promise.all([...HAND_WRITTEN, 'network', 'metro-limits', ...OPTIONAL.filter((name) => hasFile(city, name)), ...PLAY.filter((name) => pack.status === 'open' && hasFile(city, name))].map(async (name) => { const text = textOf(name); return { name, bytes: Buffer.byteLength(text), hash: await contentHash(JSON.parse(text) as object) } }))
+/** 站名不同的换乘：把同名连通的线带上，量出相距多远。没有登记的城不生成 */
+function transfersText({ interchanges = [], sources: known }: CityPack, network: CityNetwork): string | null {
+  if (interchanges.length === 0) return null
+  const measure = spreadOf(network), used = [...new Set(interchanges.map(({ source }) => source))].sort()
+  const sources = Object.fromEntries(used.map((id) => { const { reuse: _reuse, ...source } = known[id] ?? fail(`换乘没有来源 ${id}`); return [id, source] }))
+  const rows = interchanges.map(({ stations, walk, source, page, note }): InterchangeRow => {
+    const lost = stations.filter((id) => !network.stations.some((own) => own.id === id))
+    if (lost.length > 0) fail(`interchanges 写的 ${lost.join('、')} 不在线网里`)
+    const all = [...new Set(stations.flatMap((id) => alikeOf(network, id)))]
+    return { stations: all, walk, spreadM: measure(all), level: known[source]?.level ?? 'inferred', source, ...(page !== undefined && { page }), note }
+  })
+  const file: TransferFile = { schema: 'itrain.city-transfers/1', note: '站名不同、公开资料写明能换的站，由 tools/city-build.ts 照 pack.json 的 interchanges 生成。同名的在 network.json 的 nameGroups 里。', sources, interchanges: rows }
+  return toText(file)
+}
+
+export async function buildCity(city: string): Promise<Record<(typeof BUILT)[number], string> & { readonly [TRANSFERS]?: string }> {
+  const pack = readCity(city, 'pack') as CityPack, fleets = readCity(city, 'metro-fleets'), source = readCity(city, 'source/metro') as CitySourceFile, plain = withYard(buildCityNetwork(source, pack, readCityBerths(city)), readYard(city), pack), draft = withStructures(plain, readStructures(city)), repeats = repeatProblems(source.elements, pack, plain)
+  if (repeats.length > 0) fail(repeats.join('\n'))
+  const network: CityNetwork = { ...draft, hash: await contentHash(draft) }, limits = limitsOfCity(city, network, fleets, pack), transfers = transfersText(pack, network)
+  const texts = { network: toText(network), 'metro-limits': limits, ...(transfers !== null && { [TRANSFERS]: transfers }) }, made: Readonly<Record<string, string>> = texts
+  const textOf = (name: string) => made[name] ?? readFileSync(cityUrl(city, `${name}.json`), 'utf8')
+  const files = await Promise.all([...HAND_WRITTEN, 'network', 'metro-limits', ...OPTIONAL.filter((name) => hasFile(city, name)), ...(transfers === null ? [] : [TRANSFERS]), ...PLAY.filter((name) => pack.status !== 'draft' && hasFile(city, name))].map(async (name) => { const text = textOf(name); return { name, bytes: Buffer.byteLength(text), hash: await contentHash(JSON.parse(text) as object) } }))
   const { version, attribution, license, licenseUrl, dataUrl } = network, { title, url, sha256, dataUntil, accessed, licence, level } = pack.extract
   return { ...texts, manifest: toText({ schema: 'itrain.city-manifest/1', id: pack.id, status: pack.status, version, attribution, license, licenseUrl, dataUrl, ...(pack.credits ? { credits: pack.credits } : {}), extract: { title, url, sha256, dataUntil, accessed, licence, level }, counts: { lines: network.lines.length, routes: network.routes.length, stations: network.lines.reduce((sum, { id }) => sum + placesOf(network, id).length, 0) }, ...(pack.roadSide.value === 'left' && { roadSide: 'left' }), ...viewOnlyOf(pack, network), ...partialsOf(pack), files }) }
 }
@@ -115,8 +136,10 @@ export async function checkCity(city: string): Promise<string> {
   if (gaps.length > 0) throw new Error(`${city} 的来源没写全：\n${gaps.join('\n')}`)
   const texts = await buildCity(city)
   for (const name of BUILT) if (readFileSync(cityUrl(city, `${name}.json`), 'utf8') !== texts[name]) throw new Error(`${city}/${name}.json 与重建结果不同，请运行 node --import tsx tools/city-build.ts ${city}`)
+  const linked = texts[TRANSFERS]
+  if (linked === undefined ? hasFile(city, TRANSFERS) : !hasFile(city, TRANSFERS) || readFileSync(cityUrl(city, `${TRANSFERS}.json`), 'utf8') !== linked) throw new Error(`${city}/${TRANSFERS}.json ${linked === undefined ? '没有登记换乘却还在，请删掉' : `与重建结果不同，请运行 node --import tsx tools/city-build.ts ${city}`}`)
   if (hasRise(city) && readFileSync(cityUrl(city, 'track-rise.json'), 'utf8') !== riseText(city)) throw new Error(`${city}/track-rise.json 与重算结果不同，请运行 node --import tsx tools/city-rise.ts ${city}`)
-  const files = readFiles(city), problems = [...cityProblems(files), ...berthDoorProblems(city, files.doors, files.network as CityNetwork), ...(hasFile(city, 'metro-traffic') ? trafficProblems(readCity(city, 'metro-traffic') as TrafficFile, files.network as CityNetwork) : [])]
+  const files = readFiles(city), problems = [...cityProblems(files), ...berthDoorProblems(city, files.doors, files.network as CityNetwork), ...(hasFile(city, 'metro-traffic') ? trafficProblems(readCity(city, 'metro-traffic') as TrafficFile, files.network as CityNetwork) : []), ...(linked === undefined ? [] : transferProblems(readCity(city, TRANSFERS) as TransferFile, files.network as CityNetwork))]
   if (problems.length > 0) throw new Error(`${city} 不合格：\n${problems.join('\n')}`)
   const { name, status, lines } = files.pack as CityPack, { lines: own, routes, findings } = files.network as CityNetwork, limits = files.limits as LimitPack
   return [

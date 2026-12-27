@@ -47,6 +47,16 @@ export interface AutoPlan {
   readonly lengthM?: number
   /** 按时刻表开：每一站到第几步才许系统自己关门。不给就上下客完了就关 */
   readonly closeAtTick?: readonly number[]
+  /** 每一站从停稳到起步停多久，秒。0 和没给一样，上下客完了就关 */
+  readonly dwellS?: readonly number[]
+  /** 开往第几站的那一段，巡航是限速的几成。不给就贴着上限开 */
+  readonly cruise?: readonly number[]
+  /** 比时刻表晚了多少秒。晚了就不按 cruise 慢慢开 */
+  readonly lateS?: (now: MetroSnapshot) => number
+  /** 每一站自动停车短几米，停下以后等人对位。只有「一个班」给，见 metro-shift.ts */
+  readonly misses?: readonly number[]
+  /** 每一站的站台门，停偏多少米以内才开。null 和没给都是没有站台门 */
+  readonly gatesM?: readonly (number | null)[]
 }
 export interface AutoState {
   readonly isOn: boolean
@@ -64,7 +74,7 @@ export interface AutoState {
   readonly waitTicks: number
 }
 /** 要玩家做的事，一次只有一件 */
-export type AutoAsk = 'open' | 'close' | 'confirm' | 'depart' | 'check' | 'resume'
+export type AutoAsk = 'align' | 'open' | 'close' | 'confirm' | 'depart' | 'check' | 'resume'
 
 export const AUTO_OFF: AutoState = { isOn: false, handle: 0, isBraking: false, isConfirmed: false, isGoing: false, isHeld: false, isChecked: false, waitTicks: 0 }
 
@@ -78,16 +88,32 @@ const isLate = ({ waitTicks }: AutoState, seconds: number): boolean => waitTicks
 /** 有人值守的线，中间那一站关好门后有一次提示 */
 const checkStop = ({ stops }: AutoPlan): number => Math.ceil(stops / 2)
 
+/** 停到这么近就开门，再远先慢慢挪 */
+const nearM = ({ gatesM }: AutoPlan, stop: number): number => Math.min(CREEP_FROM_M, gatesM?.[stop] ?? CREEP_FROM_M)
+
 /** 现在等玩家做什么。系统自己会做的不算，没有就是 null */
 export function autoAsk(state: AutoState, { v, door, stop, emergency, finished, creeping }: MetroSnapshot, plan: AutoPlan): AutoAsk | null {
   if (!state.isOn || finished || plan.level === 'GoA4' || v !== 0 || emergency || creeping) return null
   if (state.isHeld) return 'resume'
   if (door.state === 'open') return door.boarded === 1 && !stop.isLast ? 'close' : null
   if (door.state !== 'closed') return null
-  if (stop.alignment === 'ok') return 'open'
+  if (stop.alignment === 'ok' && (!plan.gatesM?.[stop.index] || Math.abs(stop.distanceM) <= nearM(plan, stop.index))) return 'open'
+  if (stop.alignment === 'short' && missOf(plan, stop.index) > 0) return 'align'
   if (stop.alignment !== 'away' || state.isGoing) return null
   if (plan.level === 'GoA2') return state.isConfirmed ? 'depart' : 'confirm'
   return stop.index === checkStop(plan) && !state.isChecked && isLate(state, plan.play.departS) ? 'check' : null
+}
+
+const missOf = ({ misses }: AutoPlan, stop: number): number => misses?.[stop] ?? 0
+/** 给了这一站停多久的，从开门数起，上下客的时候也数着 */
+const countsAll = ({ dwellS }: AutoPlan, stop: number): boolean => (dwellS?.[stop] ?? 0) > 0
+/** 站停够了还要多少秒才关门，0 是可以关了。门没有开好、终点站没有这回事，是 null */
+export function closeInS(state: AutoState, { door, stop, tick }: MetroSnapshot, { play, rules, dwellS, closeAtTick }: AutoPlan): number | null {
+  if (door.state !== 'open' || stop.isLast) return null
+  const since = state.waitTicks * STEP_S, own = dwellS?.[stop.index] ?? 0
+  // 给了停站秒数就从开门数起，留出关门和起步；没给就从上下客完数起
+  const restS = own > 0 ? own - rules.doorCloseS - play.departS - since : door.boarded === 1 ? play.dwellS - since : play.dwellS
+  return Math.max(0, restS, ((closeAtTick?.[stop.index] ?? 0) - tick) * STEP_S)
 }
 
 export interface AutoStep { readonly state: AutoState; readonly command: MetroCommand }
@@ -101,14 +127,14 @@ export function stepAuto(state: AutoState, now: MetroSnapshot, drive: number, is
   if (now.emergency) return wait({ ...fresh, isHeld: true, isGoing: false, isBraking: false, handle: Math.min(0, state.handle) })
   if (state.isHeld && isStill) return isDone === 'resume' || (level === 'GoA4' && isLate(state, play.recoverS)) ? wait({ ...fresh, isHeld: false, isGoing: door.state === 'closed' }) : wait({})
   if (door.state === 'open') {
-    const closes = isDone === 'close' || (level === 'GoA4' && door.boarded === 1 && !stop.isLast && isLate(state, play.dwellS) && now.tick >= (plan.closeAtTick?.[stop.index] ?? 0))
-    const isWaiting = door.boarded === 1 && !closes
+    const closes = isDone === 'close' || (level === 'GoA4' && door.boarded === 1 && !stop.isLast && (closeInS(state, now, plan) ?? 0) < STEP_S / 2)
+    const isWaiting = !closes && (countsAll(plan, stop.index) || door.boarded === 1)
     return wait({ isGoing: false, isConfirmed: false, isBraking: false, ...(isWaiting ? {} : fresh) }, closes ? { door: 'close' } : {})
   }
-  if (door.state !== 'closed') return wait({ ...fresh, isGoing: false, isConfirmed: false })
-  if (isStill && stop.alignment === 'ok' && Math.abs(stop.distanceM) <= CREEP_FROM_M) return wait({ isGoing: false, isBraking: false }, isDone === 'open' || level === 'GoA4' ? { door: 'open' } : {})
+  if (door.state !== 'closed') return wait({ ...(door.state === 'opening' && countsAll(plan, stop.index) ? {} : fresh), isGoing: false, isConfirmed: false })
+  if (isStill && stop.alignment === 'ok' && Math.abs(stop.distanceM) <= nearM(plan, stop.index)) return wait({ isGoing: false, isBraking: false }, isDone === 'open' || level === 'GoA4' ? { door: 'open' } : {})
   // 停短或停过了一点，自己挪到位。手柄先回零才挪得动
-  if (now.creeping || (isStill && stop.alignment !== 'away')) return isDone === 'open' ? wait({}, { door: 'open' }) : wait(fresh, { creep: state.handle <= 0 })
+  if (now.creeping || (isStill && stop.alignment !== 'away')) return isDone === 'open' ? wait({}, { door: 'open' }) : wait(fresh, { creep: state.handle <= 0 && ask !== 'align' })
   if (isStill && !state.isGoing) {
     if (isDone === 'confirm') return wait({ isConfirmed: true })
     const isChecked = state.isChecked || isDone === 'check'
@@ -130,20 +156,32 @@ function rest(state: AutoState, next: Partial<AutoState>, command: Partial<Metro
 
 /** 前面要降到的车速 */
 interface Drop { readonly aheadM: number; readonly toMs: number }
-function dropsOf({ x, stop }: MetroSnapshot, { limits = [], play }: AutoPlan): Drop[] {
+function dropsOf(now: MetroSnapshot, plan: AutoPlan): Drop[] {
+  const { x, stop } = now, { limits = [] } = plan, share = shareOf(now, plan)
   // 滑过停车点一点，这一站仍算没停：刹停，再慢慢对准。真过了站，仿真会换成下一站
-  const drops: Drop[] = [{ aheadM: Math.max(0, stop.distanceM), toMs: 0 }]
-  for (const { fromM, kmh } of limits) if (fromM > x && fromM - x <= LOOK_AHEAD_M) drops.push({ aheadM: fromM - x, toMs: kmh === 0 ? 0 : Math.max(1, kmh / 3.6 - play.underMs) })
+  const drops: Drop[] = [{ aheadM: Math.max(0, stop.distanceM - missOf(plan, stop.index)), toMs: 0 }]
+  for (const { fromM, kmh } of limits) if (fromM > x && fromM - x <= LOOK_AHEAD_M) drops.push({ aheadM: fromM - x, toMs: cruiseMs(kmh / 3.6, share, plan) })
   return drops
 }
 const brakeOf = ({ rules, play }: AutoPlan): number => Math.min(play.brakeMs2, rules.serviceBrakeMs2 * 0.8)
 const curveMs = ({ aheadM, toMs }: Drop, brakeMs2: number): number => Math.sqrt(toMs * toMs + 2 * brakeMs2 * Math.max(0, aheadM))
 
+/** 晚这么多秒以内不赶；再晚这么多，就开到上限 */
+const LATE_FROM_S = 2
+const LATE_SPAN_S = 8
+/** 这一段巡航开到限速的几成。晚点越多越接近上限，一点点变，不会一快一慢 */
+function shareOf(now: MetroSnapshot, { cruise, lateS }: AutoPlan): number {
+  const share = cruise?.[now.stop.index] ?? 1
+  return lateS && share < 1 ? share + (1 - share) * clamp((lateS(now) - LATE_FROM_S) / LATE_SPAN_S, 0, 1) : share
+}
+/** 限速下实际开多快：至少留出余量 */
+const cruiseMs = (limitMs: number, share: number, { play }: AutoPlan): number => (limitMs === 0 ? 0 : Math.max(1, Math.min(limitMs - play.underMs, limitMs * share)))
 /** 整列车压着的最低限速和车速上限，取低的，再留出余量 */
-function ceilingMs({ x }: MetroSnapshot, { rules, play, limits = [], lengthM = 0 }: AutoPlan): number {
+function ceilingMs(now: MetroSnapshot, plan: AutoPlan): number {
+  const { x } = now, { rules, limits = [], lengthM = 0 } = plan
   let least = rules.topSpeedMs
   for (const { fromM, toM, kmh } of limits) if (fromM <= x && toM > x - lengthM) least = Math.min(least, kmh / 3.6)
-  return least === 0 ? 0 : Math.max(1, least - play.underMs)
+  return cruiseMs(least, shareOf(now, plan), plan)
 }
 
 export interface AutoAim {
@@ -152,8 +190,9 @@ export interface AutoAim {
   /** 前面最近要降到的车速，和它离多远 */
   readonly target: { readonly kmh: number; readonly aheadM: number } | null
 }
-/** 给屏幕看的目标速度和目标距离。手动开时同样有 */
-export function aimOf(now: MetroSnapshot, plan: AutoPlan): AutoAim {
+/** 给屏幕看的目标速度和目标距离。手动开时同样有，那时不按系统的慢巡航 */
+export function aimOf(now: MetroSnapshot, given: AutoPlan, isAuto = true): AutoAim {
+  const plan = isAuto || !given.cruise ? given : { ...given, cruise: [] }
   // 已经在停车点上了就没有目标，屏幕不写 0
   const drops = dropsOf(now, plan).filter(({ aheadM }) => aheadM > 0), brakeMs2 = brakeOf(plan), ceiling = ceilingMs(now, plan)
   const first = drops.filter(({ toMs }) => toMs < ceiling).sort((a, b) => curveMs(a, brakeMs2) - curveMs(b, brakeMs2))[0]

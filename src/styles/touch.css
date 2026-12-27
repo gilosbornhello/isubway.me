@@ -86,7 +86,8 @@
   & > :is(.touch-left, .touch-right) > * { pointer-events: auto; }
 
   /* ---- 看车外：没有台面，中间下方空着，放看法和署名 ---- */
-  & .zoom-tools { left: calc(var(--l) + 240px); right: calc(var(--in-r) + var(--red-size) + 10px); top: auto; bottom: calc(var(--b) + 26px); flex-wrap: wrap; justify-content: center; gap: 4px; }
+  /* 署名夹在左右按键中间，平板上会折成两行，高 40：按键至少让开这么多。底下没有横条的平板 --b 很小，不能只靠它 */
+  & .zoom-tools { left: calc(var(--l) + 240px); right: calc(var(--in-r) + var(--red-size) + 10px); top: auto; bottom: max(var(--b) + 26px, 48px); flex-wrap: wrap; justify-content: center; gap: 4px; }
   &:has(.touch-openRight:not([hidden])) .zoom-tools { left: calc(var(--l) + 326px); }
   & .zoom-tool { padding: 0 11px; }
   & .tool-key { display: none; }
@@ -132,12 +133,15 @@
 /* 按键说明是给键盘的，触屏上的按钮自己写着字 */
 .is-touch .metro-keys { display: none; }
 .is-touch.metro-stage .key-releaseEmergency { display: none; }
-.touch-turn h1::before { content: '⟳ '; color: var(--teal); }
+.touch-turn h1 { padding: 10px 14px; border-radius: 4px; background: var(--warm); color: var(--ink); }
+.touch-turn h1::before { content: '⟳ '; }
 
 /* 最窄的手机：站名和站距要写全，省掉两个标签 */
 @media (max-width: 780px) { #app .hud.is-touch .hud-top :is(div:first-child, .hud-time) dt { display: none; } }
 @media (max-width: 700px) { #app .hud.is-touch .metro-toward { display: none; } }
 @media (max-width: 1100px) { #app .hud.is-touch .metro-after { display: none; } }
+/* 再窄会折到三行：和手机一样只留署名和入口，那句说明在「资料来源」里也有 */
+@media (max-width: 960px) { #app .hud.is-touch .zoom-lead { display: none; } }
 
 /* 手机横屏 */
 @media (max-height: 500px) {

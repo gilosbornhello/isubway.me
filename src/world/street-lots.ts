@@ -11,6 +11,11 @@ import { isInside, milesOf, nearestOn, spotOn, type Road, type Way } from './str
 const STALL = { wideM: 2.5, deepM: 5.2, aisleM: 6, inM: 1.2 } as const
 /** 编号和道路、出入口的铺装错开 */
 const LOT_ID = 7e14
+/** 车辆段、国铁站场：最上面一块地是铁路用地的地方，不停汽车。自己标了停车场的除外 */
+export function yardsOf(tiles: readonly StreetTile[]): (at: Flat) => boolean {
+  const own = tiles.filter(({ areas }) => areas.some(({ kind }) => kind === 'railway'))
+  return (at) => own.some(({ areas }) => areas.filter(({ ring }) => isInside(ring, at)).at(-1)?.kind === 'railway')
+}
 const carAt = (at: Flat, turnRad: number, seed: number, i: number): Fixture => { const pick = chance(seed, i, 300), kind: VehicleKind = pick < 0.56 ? 'sedan' : pick < 0.88 ? 'suv' : 'van'; return { kind, x: at.x, y: 0.01, z: at.z, turnRad, tone: chance(seed, i, 301) } }
 
 export interface Lots { /** 一排排车位的地面 */ readonly ways: readonly Way[]; readonly cars: readonly Fixture[] }

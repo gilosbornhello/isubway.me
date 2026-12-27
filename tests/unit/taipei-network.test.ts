@@ -38,3 +38,12 @@ test('北投的门：往淡水靠左行车，开左门；去新北投停 4 号�
   const out = at('rx', 'rx-beitou-to-xinbeitou')
   assert.deepEqual([out?.side, out?.claims?.map(({ side }) => side)], ['right', ['right', 'left']])
 })
+
+test('永安市场上下两层：往回龙、芦洲在上层开右门，往南势角在下层开左门', () => {
+  const { lines } = files.doors as { lines: Record<string, { side: string | null; routes?: string[]; stations: string[] }[]> } // cityProblems 已核对
+  for (const [line, far] of [['o', 'huilong'], ['ol', 'luzhou']] as const) {
+    const sides = (lines[line] ?? []).filter(({ stations }) => stations.includes(`${line}/yongan-market`))
+    const side = (route: string) => sides.find(({ routes }) => routes?.includes(route))?.side
+    assert.deepEqual([side(`${line}-nanshijiao-to-${far}`), side(`${line}-${far}-to-nanshijiao`)], ['right', 'left'])
+  }
+})

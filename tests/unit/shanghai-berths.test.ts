@@ -17,12 +17,13 @@ import { buildNetwork } from '../../tools/shanghai-network.ts'
 import { decodeGeo } from '../../tools/shanghai-source.ts'
 import { readCitySources, readCorrections } from '../../tools/shanghai-packs.ts'
 import { drivable, driveTrip, tripFrom } from './metro-limits.shared.ts'
+import { plainShanghai } from '../helpers/plain-network.ts'
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), 'utf8'))
 const net = read('shanghai/network.json') as ShanghaiNetwork, { origin } = read('lines/cn-shanghai-1/alignment.seed.json')
 const HEAD = { version: 'test', attribution: 'x', license: 'x', licenseUrl: 'x', dataUrl: 'x' }
 const metro = readCitySources().metro, build = (berths?: Berths) => buildNetwork(metro, origin, HEAD, readCorrections(), berths)
-const before = build(), old = createShanghaiRoutes(before), routes = createShanghaiRoutes(net)
+const plain = plainShanghai(net), before = build(), old = createShanghaiRoutes(before), routes = createShanghaiRoutes({ ...net, hash: undefined }) // 核停在哪一股，拿地图上的原线比；圆顺以后还在同一股上由 round-tracks.test.ts 核
 const JIANGYANG = '3-shanghai-south-railway-station-to-north-jiangyang-road', MEILAN = '7-huamu-road-to-meilan-lake', LAKE = '16-longyang-road-to-dishui-lake', CITY = '16-dishui-lake-to-longyang-road'
 const BYPASSED = ['16/east-hangtou', '16/wild-animal-park', '16/east-huinan'], FAST = ['express', 'direct'] as const
 
@@ -68,10 +69,10 @@ test('大站车、直达车从龙阳路 2 号站台那一股发车，过渡线�
 })
 
 test('没登记的交路一项不变；轨道只在后面加；中线处处连通', () => {
-  assert.deepEqual(net.tracks.slice(0, before.tracks.length), before.tracks)
+  assert.deepEqual(plain.tracks.slice(0, before.tracks.length), before.tracks)
   const moved = new Set(net.berths?.map(({ route }) => route))
   assert.deepEqual([...moved].sort(), [CITY, LAKE, JIANGYANG, MEILAN].sort())
-  for (const [i, route] of net.routes.entries()) {
+  for (const [i, route] of plain.routes.entries()) {
     if (moved.has(route.id)) continue
     const { checks: { oppositeStopMaxM, ...checks }, ...rest } = route, { checks: { oppositeStopMaxM: was, ...wasChecks }, ...wasRest } = before.routes[i] ?? assert.fail()
     assert.deepEqual([rest, checks], [wasRest, wasChecks], route.id)
@@ -163,8 +164,8 @@ test('换过股道以后，以前的录带对不上：钥匙跟着线网走，�
 })
 
 test('换上去的轨道逐点取自公开轨道，误差不超过 1 cm；结构有标签的照标签，没有的标推定', () => {
-  const { toLocal } = createProjection(net.origin), ways = new Map([...metro.elements, ...readBerths().evidence.elements].filter(({ type }) => type === 'way').map((way) => [way.id, way])), added = net.tracks.filter(({ part }) => part)
-  assert.equal(added.length, net.tracks.length - before.tracks.length)
+  const { toLocal } = createProjection(net.origin), ways = new Map([...metro.elements, ...readBerths().evidence.elements].filter(({ type }) => type === 'way').map((way) => [way.id, way])), added = plain.tracks.filter(({ part }) => part)
+  assert.equal(added.length, plain.tracks.length - before.tracks.length)
   for (const { way, part, points, structure, level, note } of added) {
     const [from, to] = part ?? assert.fail(), own = ways.get(way) ?? assert.fail(String(way)), raw = unpackLine(own.line ?? []).map((p) => toLocal(decodeGeo(p))), line = unpackLine(points)
     assert.equal(line.length, Math.abs(to - from) + 1)

@@ -7,21 +7,24 @@ import { readQuiet } from './street-areas.ts'
 import { publicNameOf } from './street-names.ts'
 import type { Tags } from './street-pbf.ts'
 import { readOutlines } from './street-rings.ts'
+import { piecesOf, type Part } from './street-pieces.ts'
 import { areaOf, awayFrom, boxOf, centreOf, clip, createGrid, gapOf, hullOf, isInRing, isSimple, sidesOf, split, tidyRing, withoutHoles, type Box, type Cut, type Ring } from './street-shape.ts'
 import { isWalk } from './street-roads.ts'
 import { metres, numberOf, steps, type City } from './street-source.ts'
 
 const TOLERANCE = steps(0.35), LEAST_M2 = 12, LEAST_PIECE_M2 = 25
-/** 轨道中线到楼的最小距离：双线高架的桥面每侧约 4.5 m，推定 */
+/** 轨道中线到楼的最小距离：双线高架的桥面每侧约 4.5 m，推定。路堑段可以在 source.json 的 cutClear 里另写 */
 export const RAIL_CLEAR_M = 4.5
 /** 补充外框：小于这么大的多半是车棚、集装箱；车行路中线在里面超过这么长就不用 */
 const LEAST_SEEN_M2 = 25, ROAD_INSIDE_M = 3, SEEN_TOLERANCE = steps(0.6)
 /** 车行道边到墙至少留这么多 */
 const WALL_GAP_M = 0.5
 const SAMPLES = 6
+/** 裙房离塔楼留一条缝，墙不贴在一起闪；零头让切线不会正好穿过顶点 */
+const TOWER_GAP = steps(0.3) + 0.237
 
 export interface Fix { osm: string; what: 'station' | 'cut' | 'rail-dropped' | 'crossed-fixed' | 'crossed-dropped' | 'duplicate' | 'national-rail-dropped' | 'canopy-raised'; note?: string }
-interface Work { osm: string; tags: Tags; ring: Ring; m2: number; box: Box; use: BuildingUse; useLevel: Level; heightM: number | null; isStation: boolean; isSeen?: boolean }
+interface Work { osm: string; tags: Tags; ring: Ring; m2: number; box: Box; use: BuildingUse; useLevel: Level; heightM: number | null; isStation: boolean; isSeen?: boolean; /** 分段画的，用途跟整栋走 */ whole?: Work; /** 裙房没写高度，最多推到这么高 */ mostM?: number; /** 塔楼的外框是推的 */ isGuessed?: boolean; /** 高度是由层数换算的 */ isReckoned?: boolean }
 export interface LandUse { kind: AreaKind; ring: Ring; m2: number }
 
 const m2Of = (ring: readonly Step[]): number => metres(metres(Math.abs(areaOf(ring))))
@@ -33,7 +36,7 @@ const SKIP = new Set(['no', 'construction', 'ruins', 'collapsed', 'demolished', 
 /** 机器认出来的外框，各因为什么没用 */
 export interface SeenCount { given: number; used: number; overlapsMapped: number; onRoad: number; onRail: number; onWater: number; tooSmall: number }
 export function buildBuildings(city: City, lands: readonly LandUse[], roads: readonly DraftRoad[]): { buildings: (DraftBuilding & { osm: string })[]; fixes: Fix[]; broken: string[]; seen: SeenCount } {
-  const { pack, place, reach, openTracks, stops } = city, denseHome: BuildingUse = city.config.homes?.dense ?? 'lane', shedM2 = city.config.homes?.leastM2 ?? 45, fixes: Fix[] = [], broken: string[] = []
+  const { pack, place, reach, openTracks, cutTracks, stops } = city, denseHome: BuildingUse = city.config.homes?.dense ?? 'lane', shedM2 = city.config.homes?.leastM2 ?? 45, fixes: Fix[] = [], broken: string[] = []
   /** 剧院、会堂一类两三百米宽的，中心常在取数范围外。只看中心就整栋丢掉，原地会立起示意楼 */
   const isLarge = (points: readonly Step[]) => { const { x0, z0, x1, z1 } = boxOf(points); return metres(x1 - x0) * metres(z1 - z0) >= LARGE_M2 }
   const near = (points: readonly Step[]) => { const c = centreOf(points); return reach.has(c[0], c[1]) || city.config.open !== undefined && isLarge(points) && reach.touches([...points, ...points.slice(0, 1)]) }
@@ -58,39 +61,71 @@ export function buildBuildings(city: City, lands: readonly LandUse[], roads: rea
   }
 
   // 整栋没写高度、分段写了的，用分段里最高的
-  const parts = createGrid<{ at: Step; heightM: number }>(steps(200))
+  const parts = createGrid<Part & { at: Step }>(steps(200))
   for (const { tags, shapes } of readOutlines(pack, place, (own) => own['building:part'] !== undefined && own['building:part'] !== 'no' && heightTag(own) !== null, near, [])) {
     const ring = shapes[0]?.outer, heightM = heightTag(tags)
-    if (ring && heightM) { const at = centreOf(ring); parts.add({ at, heightM }, boxOf([at])) }
+    if (ring && heightM) { const at = centreOf(ring); parts.add({ at, heightM, tags, ring }, boxOf([at])) }
   }
-  for (const own of works) if (own.heightM === null) for (const part of parts.near(own.box)) if (isInRing(own.ring, part.at[0], part.at[1])) own.heightM = Math.max(own.heightM ?? 0, part.heightM)
+  if (city.config.pieces) works = works.flatMap(byPieces)
+  for (const own of works) if (own.heightM === null && own.mostM === undefined) for (const part of parts.near(own.box)) if (isInRing(own.ring, part.at[0], part.at[1])) own.heightM = Math.max(own.heightM ?? 0, part.heightM)
 
-  const known = new Set<string>()
-  for (const { name, at: [lat, lon], heightM } of city.config.known ?? []) {
+  const known = new Map<string, BuildingUse | undefined>()
+  for (const { name, at: [lat, lon], heightM, use, towerM2, isTowerAt, isReckoned } of city.config.known ?? []) {
     const [x, z] = place({ lat, lon }), own = works.filter(({ ring }) => isInRing(ring, x, z)).sort((a, b) => b.m2 - a.m2)[0]
     if (!own) throw new Error(`${name}：写了公开高度，那里却没有楼`)
-    for (const part of works) if (part.osm === own.osm) part.heightM = heightM
-    known.add(own.osm)
+    known.set(own.osm, use)
+    if (towerM2 === undefined) { for (const part of works) if (part.osm === own.osm) { part.heightM = heightM; if (isReckoned) part.isReckoned = true }; continue }
+    const ring = towerIn(own.ring, towerM2, isTowerAt ? [x, z] : undefined), osm = `${own.osm}#1`
+    known.set(osm, use)
+    works.push({ ...own, osm, ring, m2: m2Of(ring), box: boxOf(ring), heightM, whole: own, isGuessed: true, ...(isReckoned && { isReckoned }) })
+    own.mostM = 24
   }
   works = withoutDoubles(works)
   works = works.flatMap(offRails)
+  for (const { name, at: [lat, lon] } of city.config.towers?.places ?? []) works = offTower(works, name, place({ lat, lon }))
   const seen: SeenCount = { given: city.footprints.length, used: 0, overlapsMapped: 0, onRoad: 0, onRail: 0, onWater: 0, tooSmall: 0 }
   works = works.concat(readSeen())
   const landGrid = createGrid<LandUse>(steps(500))
   for (const land of lands) if (LANDS.has(land.kind)) landGrid.add(land, boxOf(land.ring))
   const grid = createGrid<Work>(steps(200))
   for (const own of works) grid.add(own, own.box)
-  for (const own of works) judge(own)
+  for (const own of works) {
+    if (!own.whole) { judge(own); continue }
+    judge(own.whole)
+    const { use, useLevel } = own.whole, isTall = (own.heightM ?? 0) > 40
+    // 商场上面的塔楼是写字楼或酒店，画商场的墙就没有窗了；住宅底下的裙房是店面
+    if (isTall && ['mall', 'shop', 'works', 'other', 'slab', 'house', 'lane', 'shed'].includes(use)) { own.use = use === 'slab' || use === 'house' || use === 'lane' ? 'tower' : 'office'; own.useLevel = 'inferred' } else if (!isTall && use === 'tower') { own.use = own.heightM !== null && own.heightM > 15 ? 'slab' : 'shop'; own.useLevel = 'inferred' } else { own.use = use; own.useLevel = useLevel }
+  }
   // 单独查了高度的都是对外开放的大建筑，画成公共建筑，不写名字
-  for (const own of works) if (known.has(own.osm)) { own.use = 'public'; own.useLevel = 'inferred' }
-  const heights = createHeights(works, city.config.heights ?? [], place)
+  for (const own of works) if (known.has(own.osm)) { own.use = known.get(own.osm) ?? 'public'; own.useLevel = 'inferred' }
+  // 旁边的楼照写明了的推，一栋算一栋：分段的按整栋最高处算，裙房不另算，不然别的楼跟着变。单独查来的写字楼都特别高，不拿来推别的
+  const heights = createHeights([...new Set(works.filter(({ osm }) => known.get(osm) === undefined).map((own) => own.whole ?? own))], city.config.heights ?? [], place)
   return {
     fixes, broken, seen,
     buildings: works.flatMap(inPieces).map((own) => {
       const { osm, ring, use, useLevel, tags } = own, name = ['station', 'school', 'hospital', 'public'].includes(use) && !known.has(osm) ? publicNameOf(tags) : undefined
-      const guess = own.heightM === null ? heights(own) : null, heightM = own.heightM ?? guess?.heightM ?? 0
-      return { osm, ring, use: guess?.use ?? use, useLevel: guess && guess.use !== use ? 'inferred' : useLevel, outlineLevel: own.isSeen ? 'inferred' : undefined, heightM: Math.max(2.5, Math.round(heightM * 4) / 4), heightLevel: own.heightM === null ? 'inferred' : 'public', name }
+      const guess = own.heightM === null ? heights(own) : null, heightM = own.heightM ?? Math.min(guess?.heightM ?? 0, own.mostM ?? Infinity)
+      return { osm, ring, use: guess?.use ?? use, useLevel: guess && guess.use !== use ? 'inferred' : useLevel, outlineLevel: own.isSeen || own.isGuessed ? 'inferred' : undefined, heightM: Math.max(2.5, Math.round(heightM * 4) / 4), heightLevel: own.heightM === null || own.isReckoned ? 'inferred' : 'public', name }
     }),
+  }
+
+  /** 外框的凸包缩到这么大，放在正中，或者挪到 at */
+  function towerIn(ring: Ring, m2: number, at?: Step): Ring {
+    const hull = hullOf(ring), [x, z] = centreOf(hull), [toX, toZ] = at ?? [x, z], by = Math.min(0.95, Math.sqrt(m2 / m2Of(hull)))
+    return tidyRing(hull.map(([px, pz]): Step => [Math.round(toX + (px - x) * by), Math.round(toZ + (pz - z) * by)]), TOLERANCE)
+  }
+
+  /** 分了段的照段画。车站和压着轨道的另有办法，不拆 */
+  function byPieces(own: Work): Work[] {
+    const inside = parts.near(own.box).filter(({ at }) => isInRing(own.ring, at[0], at[1]))
+    if (inside.length === 0 || openTracks.near(own.box, steps(RAIL_CLEAR_M)).some(([a, b]) => gapTo(own.ring, a, b) < steps(RAIL_CLEAR_M)) || ['train_station', 'station', 'transportation'].includes(own.tags['building'] ?? '')) return [own]
+    const pieces = piecesOf(own.ring, inside, own.heightM)?.flatMap(({ ring: raw, heightM, mostM }, i): Work[] => {
+      const ring = tidyRing(raw, TOLERANCE)
+      return ring.length >= 3 && isSimple(ring) ? [{ ...own, osm: `${own.osm}#${i + 1}`, ring, m2: m2Of(ring), box: boxOf(ring), heightM, whole: own, ...(mostM !== undefined && { mostM }) }] : []
+    }) ?? []
+    if (pieces.length < 2) return [own]
+    own.heightM ??= Math.max(...inside.map(({ heightM }) => heightM))
+    return pieces
   }
 
   /** 补充外框只填空：和画好的楼碰上就不用，压着路和轨道的也不用 */
@@ -127,15 +162,28 @@ export function buildBuildings(city: City, lands: readonly LandUse[], roads: rea
       if (other === own || gone.has(other) || other.m2 < own.m2 || other.osm === own.osm) continue
       if ((own.heightM ?? 0) > (other.heightM ?? 0) + 3 || shareInside(own, other) < 0.5) continue
       gone.add(own)
-      fixes.push({ osm: own.osm, what: 'duplicate', note: `与 ${other.osm} 重叠` })
+      if (!own.whole) fixes.push({ osm: own.osm, what: 'duplicate', note: `与 ${other.osm} 重叠` })
       break
     }
     return list.filter((own) => !gone.has(own))
   }
 
+  /** 矮的那栋把塔楼包进去了，切掉塔楼占的一块 */
+  function offTower(list: readonly Work[], name: string, [x, z]: Step): Work[] {
+    const tower = list.filter(({ ring }) => isInRing(ring, x, z)).sort((a, b) => (b.heightM ?? 0) - (a.heightM ?? 0))[0]
+    if (!tower) throw new Error(`${name}：写了要从裙房里切掉，那里却没有楼`)
+    return list.flatMap((own) => {
+      if (own === tower || (own.heightM ?? 0) >= (tower.heightM ?? 0) || shareInside(tower, own) < 0.5) return [own]
+      const pieces = cutOut(own.ring, tower.ring).filter((ring) => m2Of(ring) >= LEAST_PIECE_M2 && isSimple(ring))
+      fixes.push({ osm: own.osm, what: 'cut', note: `让开${name}，剩 ${Math.round(pieces.reduce((sum, ring) => sum + m2Of(ring), 0) / own.m2 * 100)}%` })
+      return pieces.map((ring) => ({ ...own, ring, m2: m2Of(ring), box: boxOf(ring) }))
+    })
+  }
+
   function offRails(own: Work): Work[] {
     const clear = steps(RAIL_CLEAR_M), tracks = openTracks.near(own.box, clear).filter(([a, b]) => gapTo(own.ring, a, b) < clear)
-    if (tracks.length === 0) return [own]
+    const cutClear = steps(city.config.cutClear?.clearM ?? 0), cuts = cutTracks.near(own.box, cutClear).filter(([a, b]) => gapTo(own.ring, a, b) < cutClear)
+    if (tracks.length + cuts.length === 0) return [own]
     const centre = centreOf(own.ring), stop = stops.find(({ at, isOpen }) => isOpen && Math.hypot(at[0] - centre[0], at[1] - centre[1]) < steps(160))
     const isTagged = ['train_station', 'station', 'transportation'].includes(own.tags['building'] ?? '') || own.tags['railway'] === 'station' || own.tags['public_transport'] === 'station' || /(站|駅|Station)$/.test(own.tags['name'] ?? '')
     // 没写是车站的，要停车点就在里面才认
@@ -144,7 +192,7 @@ export function buildBuildings(city: City, lands: readonly LandUse[], roads: rea
       return [{ ...own, isStation: true }]
     }
     if (isTagged) { fixes.push({ osm: own.osm, what: 'station', note: '国铁或其他站房' }); return [{ ...own, isStation: true }] }
-    const pieces = cutAway(own.ring, tracks, clear).filter((ring) => m2Of(ring) >= LEAST_PIECE_M2 && isSimple(ring) && !openTracks.near(boxOf(ring), clear).some(([a, b]) => gapTo(ring, a, b) < clear - 3))
+    const pieces = ([[tracks, clear], [cuts, cutClear]] as const).reduce<Ring[]>((rings, [near, far]) => (near.length > 0 ? rings.flatMap((ring) => cutAway(ring, near, far)) : rings), [own.ring]).filter((ring) => m2Of(ring) >= LEAST_PIECE_M2 && isSimple(ring) && !openTracks.near(boxOf(ring), clear).some(([a, b]) => gapTo(ring, a, b) < clear - 3))
     fixes.push({ osm: own.osm, what: pieces.length > 0 ? 'cut' : 'rail-dropped', ...(pieces.length > 0 ? { note: `剩 ${Math.round(pieces.reduce((sum, ring) => sum + m2Of(ring), 0) / own.m2 * 100)}%` } : {}) })
     return pieces.map((ring) => ({ ...own, ring, m2: m2Of(ring), box: boxOf(ring) }))
   }
@@ -246,6 +294,21 @@ function shareInside(own: Work, other: Work): number {
     if (isInRing(other.ring, x, z)) inside++
   }
   return all === 0 ? 0 : inside / all
+}
+/** 沿塔楼的每条边切一刀：边外的留下，边里的接着切，最后剩的就是塔楼占的 */
+function cutOut(ring: Ring, tower: Ring): Ring[] {
+  const hull = hullOf(tower), [cx, cz] = centreOf(hull), out: Ring[] = []
+  let rest: Ring[] = [ring]
+  hull.forEach((a, i) => {
+    const b = hull[(i + 1) % hull.length] ?? a, long = Math.hypot(b[0] - a[0], b[1] - a[1])
+    if (long === 0) return
+    const ux = (b[0] - a[0]) / long, uz = (b[1] - a[1]) / long, turn = Math.sign((cz - a[1]) * ux - (cx - a[0]) * uz) || 1
+    const outside = (p: Step) => -turn * ((p[1] - a[1]) * ux - (p[0] - a[0]) * uz) - TOWER_GAP, t = (x: number, z: number) => x * ux + z * uz
+    const cut = (own: Cut) => rest.flatMap((outer) => clip({ outer, holes: [] }, own)).map(({ outer }) => outer)
+    out.push(...cut({ d: outside, t }))
+    rest = cut({ d: (p) => -outside(p), t })
+  })
+  return out.map((own) => tidyRing(own, 0))
 }
 /** 顺着穿过楼的那段轨道切一条带子，留两边 */
 function cutAway(ring: Ring, tracks: readonly (readonly [Step, Step])[], clear: number): Ring[] {

@@ -2,7 +2,7 @@ import { fullKeys } from './full-screen.ts'
 import { linesFor } from '../line/joined-lines.ts'
 import type { MetroLine, MetroRoute, ShanghaiNetwork, Structure } from '../line/shanghai-schema.ts'
 import { button, el, openDialog } from './start.ts'
-import { text } from './text.zh.ts'
+import { text, type ShownStructure } from './text.zh.ts'
 import { sightNamesButton } from './sight-names.ts'
 import { createCredit, createLabelLayer, createZoomSlider, keepToItself, type Credit, type ScreenLabel, type ZoomActions } from './zoom.ts'
 
@@ -55,14 +55,14 @@ export interface AtlasMoment {
   readonly next: { readonly station: string; readonly distanceM: number } | null
   readonly progress: number
   readonly speedKmh: number
-  readonly structure: Structure
+  readonly structure: ShownStructure
   readonly isPlaying: boolean
   readonly rate: number
   readonly zoom: number
   readonly isAlone: boolean
   readonly isFlat: boolean
   /** 能在这里换到的别的线 */
-  readonly transfers: readonly { readonly line: string; readonly station: string }[]
+  readonly transfers: readonly { readonly line: string; readonly station: string; readonly walk?: 'inside' | 'outside' | null }[]
 }
 export interface AtlasView {
   /** 三维画面放这里 */
@@ -195,10 +195,10 @@ export function openAtlas(root: HTMLElement, { network, separate, colourOf, rate
     const key = list.map(({ station }) => station).join()
     if (key === shownTransfers) return
     shownTransfers = key
-    transfers.replaceChildren(...(list.length ? [words.transfer, ...list.map(({ line, station }) => {
-      const name = lines.find(({ id }) => id === line)?.name.zh ?? line, node = button(words.short(line, name), 'atlas-chip is-small', () => { actions.onLine(line); actions.onStation(station) })
+    transfers.replaceChildren(...(list.length ? [words.transfer, ...list.map(({ line, station, walk }) => {
+      const name = lines.find(({ id }) => id === line)?.name.zh ?? line, from = nameOf(shownAt), to = nameOf(station), via = (own: string): string => (walk !== 'outside' && to === from ? own : words.transferVia(own, to, walk === 'outside')), node = button(via(words.short(line, name)), 'atlas-chip is-small', () => { actions.onLine(line); actions.onStation(station) })
       node.style.setProperty('--line', colourOf(line))
-      node.setAttribute('aria-label', words.transferTo(name))
+      node.setAttribute('aria-label', words.transferTo(via(name)))
       return node
     })] : []))
   }

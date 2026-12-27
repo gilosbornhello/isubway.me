@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { afterEach, test } from 'node:test'
-import { flowAt, type Flowing } from '../../src/core/metro-traffic.ts'
+import { evenAt, flowAt, reachOf, type Flowing } from '../../src/core/metro-traffic.ts'
 import { resetCity, type CityFile } from '../../src/line/city-facts.ts'
 import { doorOf } from '../../src/line/metro-doors.ts'
 import { fleetOf, shapeOf } from '../../src/line/metro-fleet.ts'
@@ -181,6 +181,33 @@ test('共轨的车一不一样照画出来的算：型号名不同、尺寸车�
   assert.deepEqual([drawnWith('type', 'R142'), drawnWith('widthM', 2.68), drawnWith('doorsPerCar', 4), drawnWith('cars', 8), drawnWith('front', 'slant')], [true, false, false, false, false])
 })
 
+test('合在一起排的车各写各的线号：只写它走过的每一段都有的线，几条线的车都看得到，同一趟不变', () => {
+  const met = new Map<string, Set<string>>()
+  for (const city of ['shenzhen', 'newyork', 'tokyo', 'beijing', 'guangzhou', 'moscow']) {
+    const { network, routes, plan } = visit(city, readTraffic(city))
+    for (const { id, line } of network.routes) for (const clockS of [AM, FLAT]) {
+      const { flows: [flow], joined } = plan(id, clockS)
+      if (!flow) continue
+      const seenLines = met.get(`${city} ${line}`) ?? new Set<string>()
+      for (let n = 0; n < 60; n++) {
+        const own = flow.lineOf(n), { from, to } = reachOf(flow.options.zones, n)
+        assert.equal(flow.lineOf(n), own)
+        seenLines.add(own)
+        if (own === line) continue
+        // 别的线的车，走过的每一段中点上都要有它的轨道
+        const theirs = network.routes.filter((other) => other.line === own).map((other) => routes.route(other.id)), { stops } = flow.route.info
+        for (let at = from; at < to; at++) {
+          const { x, z } = flow.route.poseAt(((stops[at]?.m ?? 0) * 0.6 + (stops[at + 1]?.m ?? 0) * 0.4))
+          assert.ok(theirs.some((other) => other.project(x, z).offsetM < 0.5), `${city} ${id} 第 ${n} 趟写着 ${own}，第 ${at} 段上没有它`)
+        }
+      }
+      if (joined.length === 0 && flow.options.zones.length === 1) assert.ok(seenLines.has(line))
+      met.set(`${city} ${line}`, seenLines)
+    }
+  }
+  assert.deepEqual([[...met.get('newyork 4') ?? []].sort(), [...met.get('newyork 5') ?? []].sort()], [['4', '5'], ['4', '5']])
+})
+
 test('十二座城的班次文件都读得进来：早高峰每条交路的对向车不重叠，数都算得出', () => {
   for (const city of ['bangkok', 'beijing', 'guangzhou', 'hongkong', 'kualalumpur', 'london', 'moscow', 'newyork', 'osaka', 'shenzhen', 'singapore', 'tokyo']) {
     const { network, plan } = visit(city, JSON.parse(readFileSync(new URL(`../../data/${city}/metro-traffic.json`, import.meta.url), 'utf8')))
@@ -221,4 +248,45 @@ test('同一股的一段对向车不进去：单线终点、叠着的半路、�
     const { shown, cut } = watchOne(city, id)
     assert.ok(cut.size > 0 && shown > 50, `${city} ${id}：${cut.size} 处，看见 ${shown} 次`)
   }
+})
+
+test('本线独走的一段最疏时，外面共轨的一段照样有别的线的车：5 号线和 2 号线共轨处两种号都看得到，次数照各自的间隔，也不撞上', () => {
+  const { plan } = visit('newyork', readTraffic('newyork')), out = '5-flatbush-av-brooklyn-college-to-eastchester-dyre-av', { flows } = plan('5-eastchester-dyre-av-to-flatbush-av-brooklyn-college', AM), [main] = flows
+  assert.ok(main && main.route.id === out)
+  const { stops } = main.route.info, at = stops.findIndex(({ station }) => bare(station) === 'prospect-av-white-plains-rd'), m = ((stops[at]?.m ?? 0) + (stops[at + 1]?.m ?? 0)) / 2, trains = new Map<string, Set<string>>()
+  assert.ok(at > 0)
+  for (let s = 0; s < 14400; s += 5) {
+    const near = flows.flatMap(({ options, lineOf }, i) => flowAt(options, AM + s).flatMap(({ x, id }) => (Math.abs(x - m) < 150 ? [{ x, line: lineOf(id), key: `${i} ${id}` }] : [])))
+    assert.ok(near.length < 2, '一个区间里不会两趟叠着')
+    for (const { line, key } of near) trains.set(line, (trains.get(line) ?? new Set()).add(key))
+  }
+  const [two = 0, five = 0] = ['2', '5'].map((line) => trains.get(line)?.size ?? 0)
+  assert.ok(two > 0 && five > 0, `四小时里 2 号线 ${two} 趟，5 号线 ${five} 趟`)
+  // 几小时里只有二三十趟，零头太大；次数对不对要看很多格
+  const guest = flows.find(({ options: { fill, zones: [zone] } }) => fill && zone && at >= zone.from && at < zone.to) ?? assert.fail('没有补'), [zone] = guest.options.zones, { fill } = guest.options, cells = 40_000
+  assert.ok(zone && fill)
+  const least = Math.min(...fill.zones.map(({ headwayS }) => headwayS))
+  let mine = 0, theirs = 0
+  for (let n = 0; n < cells; n++) { const { from, to } = reachOf(fill.zones, n), u = evenAt(n); if (from < zone.to && to > zone.from) mine++; else if (u >= fill.low && u < fill.high) theirs++ }
+  assert.deepEqual([guest.lineOf(0), Math.abs(least * cells / theirs / 520 - 1) < 0.01, Math.abs(least * cells / mine / 380 - 1) < 0.01], ['2', true, true], `2 号线 ${least * cells / theirs} 秒，5 号线 ${least * cells / mine} 秒`)
+})
+
+test('补进空格子里的车和原来的合起来看：纽约每条交路都不重叠，只写真在那一段上的线', () => {
+  const { network, routes, plan } = visit('newyork', readTraffic('newyork'))
+  let filled = 0
+  for (const { id } of network.routes) {
+    const { flows } = plan(id, AM), own = flows.filter(({ route }) => route === flows[0]?.route), route = own[0]?.route
+    if (!route) continue
+    const longM = fleetOf(route.id).lengthM, { stops } = route.info
+    for (const { options: { fill, zones: [zone] }, lineOf } of own) if (fill && zone) {
+      filled++
+      const theirs = network.routes.filter(({ line }) => line === lineOf(0)).map((other) => routes.route(other.id))
+      for (let at = zone.from; at < zone.to; at++) { const { x, z } = route.poseAt((stops[at]?.m ?? 0) * 0.6 + (stops[at + 1]?.m ?? 0) * 0.4); assert.ok(theirs.some((other) => other.project(x, z).offsetM < 0.5), `${id} 第 ${at} 段没有 ${lineOf(0)}`) }
+    }
+    for (let s = 0; s < 2400; s += 10) own.flatMap(({ options }) => flowAt(options, AM + s)).sort((a, b) => a.x - b.x).forEach(({ x, shown = 1 }, i, all) => {
+      const before = all[i - 1]
+      if (before && shown === 1 && (before.shown ?? 1) === 1) assert.ok(x - before.x > longM, `${id} ${s} 秒：${Math.round(before.x)} 和 ${Math.round(x)}`)
+    })
+  }
+  assert.ok(filled > 0)
 })

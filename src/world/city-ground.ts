@@ -1,12 +1,13 @@
 import { AddEquation, CustomBlending, DoubleSide, DstAlphaFactor, MinEquation, OneFactor, OneMinusDstAlphaFactor, SrcColorFactor, ZeroFactor, type ShaderMaterial } from 'three'
+import { cityCentre } from '../line/city-facts.ts'
 import type { ParcelUse } from './city-layouts.ts'
-import { FLAT, make, OPEN_COVER, type CityUniforms } from './city-material.ts'
+import { FLAT, make, NOT_IN_HOLE, OPEN_COVER, type CityUniforms } from './city-material.ts'
 
 // 地面各层共用的花纹算法、路面和压暗。地面、地块、江河的样子在 green-ground.ts。
 // 每种花纹小到分不清时，都化成它的平均色，远看不闪。
 
 /** 噪声、平均色和「一个花纹还看不看得清」 */
-export const GROUND = `
+const shared = (): string => `
   float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float noise(vec2 p) {
     vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -16,22 +17,19 @@ export const GROUND = `
   float footM() { return max(length(dFdx(vAt.xz)), length(dFdy(vAt.xz))); }
   float clear(float sizeM, float foot) { return 1.0 - smoothstep(0.16, 0.5, foot / sizeM); }
   vec3 lawn(vec2 at, float foot) { return mix(vec3(0.55, 0.64, 0.45), vec3(0.65, 0.71, 0.51), mix(0.5, noise(at / 17.0) * 0.65 + noise(at / 3.1) * 0.35, clear(9.0, foot))); }
-  // 大片的底色：城里是偏暖的铺装，往外变成一块块田
+  // 大片的底色：城里是偏暖的铺装，往外偏绿。田块在 green-ground.ts，只画在资料里真有田的地方
   vec3 land(vec2 at, float foot) {
     float broad = noise(at / 1700.0) * 0.6 + mix(0.5, noise(at / 420.0), clear(160.0, foot)) * 0.4;
-    float urban = 1.0 - smoothstep(6500.0, 21000.0, distance(at, vec2(2500.0, -2900.0)) + (noise(at / 3100.0) - 0.5) * 9000.0);
+    float urban = 1.0 - smoothstep(6500.0, 21000.0, distance(at, vec2(${cityCentre().x.toFixed(1)}, ${cityCentre().z.toFixed(1)})) + (noise(at / 3100.0) - 0.5) * 9000.0);
     vec3 town = mix(vec3(0.735, 0.715, 0.665), vec3(0.69, 0.69, 0.625), broad);
-    float turn = floor(hash(floor(at / 2300.0)) * 4.0) * 0.4 - 0.5;
-    vec2 f = vec2(at.x * cos(turn) + at.y * sin(turn), at.y * cos(turn) - at.x * sin(turn)) / vec2(230.0, 105.0);
-    float plot = mix(0.5, hash(floor(f)), clear(150.0, foot)), hedge = max(smoothstep(0.46, 0.49, abs(fract(f.x) - 0.5)), smoothstep(0.44, 0.48, abs(fract(f.y) - 0.5)));
-    vec3 field = mix(vec3(0.735, 0.755, 0.675), vec3(0.8, 0.79, 0.725), plot) * mix(0.98, 1.02, broad);
-    field = mix(field, vec3(0.57, 0.63, 0.49), hedge * 0.5 * clear(18.0, foot));
-    return mix(field, town, urban);
+    return mix(vec3(0.7675, 0.7725, 0.7) * mix(0.98, 1.02, broad), town, urban);
   }`
+/** 市中心各城不同，做材质的时候才写进去 */
+export const GROUND = { toString: shared }
 
 /** 只写深度的地面，在所有贴地的层之后画：挡住地下的东西。
  * 地面整张只有两个几百公里的三角形，深度误差比贴地各层让出的还大；先写深度的话，路和影子会一片片不见 */
-export const groundDepthMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uniforms, 'void main() { put(position); }', 'void main() { openSlot(); gl_FragColor = vec4(1.0); }', { colorWrite: false })
+export const groundDepthMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uniforms, 'void main() { put(position); }', 'void main() { openSlot(); gl_FragColor = vec4(1.0); }', { ...NOT_IN_HOLE, colorWrite: false })
 const USES: readonly ParcelUse[] = ['lane', 'slab', 'tower', 'office', 'shed', 'green', 'village']
 /** 放进 size.w：整数是用途，小数是色调 */
 export const parcelCode = (use: ParcelUse, tone: number): number => USES.indexOf(use) + tone * 0.98
@@ -66,7 +64,7 @@ export const roadMaterial = (uniforms: CityUniforms, { leastPx, isRaised = false
     near = mix(near, vec3(0.86, 0.75, 0.5), centre * step(5.5, vHalfM) * 0.8 * clear(0.7, foot));
     float isNear = smoothstep(5.0, 22.0, vWidePx);
     gl_FragColor = vec4(haze(mix(vColor, near, isNear)), smoothstep(0.3, 1.2, vWidePx + ${leastPx >= 1 ? '1.0' : '0.0'}));
-  }`, { ...FLAT, ...(isRaised ? { polygonOffsetFactor: -2, polygonOffsetUnits: -8 } : {}) })
+  }`, { ...FLAT, ...(isRaised ? { polygonOffsetFactor: -2, polygonOffsetUnits: -8, stencilWrite: false } : {}) })
 
 /** 压暗用的混合：底下的颜色乘上这里给的数，地面的花纹还看得见 */
 export const DARKEN = { ...FLAT, blending: CustomBlending, blendSrc: ZeroFactor, blendDst: SrcColorFactor } as const

@@ -2,7 +2,7 @@
   "schema": "itrain.city-pack/1",
   "id": "moscow",
   "version": "0.2.0",
-  "status": "draft",
+  "status": "held",
   "name": {
     "zh": "莫斯科",
     "en": "Moscow",
@@ -306,7 +306,7 @@
       "url": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
       "date": "2026-12-25 访问",
       "accessed": "2026-12-25",
-      "scope": "逐站的站台形式和开通日期。二手资料，不是运营方确认",
+      "scope": "逐站的站台形式、开通日期和换乘。换乘栏列的是整个枢纽，其中亚历山大公园和博罗维茨基、猎人商行和革命广场两对，脚注写明没有直接的通道，没有登记。二手资料，不是运营方确认",
       "licence": "CC BY-SA 4.0",
       "level": "public",
       "reuse": "open"
@@ -317,7 +317,7 @@
       "url": "https://ru.wikipedia.org/w/index.php?oldid=156174091",
       "date": "2026-11-12",
       "accessed": "2026-12-25",
-      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+      "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门；和地铁换乘都要过闸机。二手资料，不是运营方确认",
       "licence": "CC BY-SA 4.0",
       "level": "public",
       "reuse": "open"
@@ -339,10 +339,32 @@
       "url": "https://ru.wikipedia.org/wiki/Категория:Станции_Московского_метрополитена",
       "date": "每条的 page 里有修订号",
       "accessed": "2026-12-25",
-      "scope": "车站条目信息框里的开通日期。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
+      "scope": "车站条目信息框里的开通日期，和换乘怎么走。出自哪一页写在每条的 page 里。二手资料，不是运营方确认",
       "licence": "CC BY-SA 4.0",
       "level": "public",
       "reuse": "open"
+    },
+    "comnews-bkl": {
+      "title": "Беспилотный поезд метро Москвы проехал 10 тыс. км без пассажиров",
+      "publisher": "ComNews",
+      "url": "https://www.comnews.ru/content/248248/2026-11-05/2026-w45/1011/bespilotnyy-poezd-metro-moskvy-proekhal-10-tys-km-bez-passazhirov",
+      "date": "2026-11-05",
+      "accessed": "2026-12-25",
+      "scope": "11 号线无人驾驶列车的试验和打算。新闻，二手资料",
+      "licence": "未声明，只引用事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "profile-bkl": {
+      "title": "Все поезда на БКЛ метро Москвы будут полностью беспилотными к 2030 году",
+      "publisher": "Профиль",
+      "url": "https://profile.ru/news/society/vse-poezda-na-bkl-metro-moskvy-budut-polnostju-bespilotnymi-k-2030-godu-a999-1883878/",
+      "date": "2026-07-23",
+      "accessed": "2026-12-25",
+      "scope": "11 号线无人驾驶试验从哪个月开始、什么时候载客。新闻，二手资料",
+      "licence": "未声明，只引用事实",
+      "level": "public",
+      "reuse": "facts"
     }
   },
   "extract": {
@@ -603,23 +625,21 @@
       "name": "斯摩棱斯克",
       "opened": {
         "4": "1935-05-15",
-        "3": "1953-04-05",
         "4a": "1935-05-15"
       },
       "source": "ru-stations",
       "page": "https://ru.wikipedia.org/w/index.php?oldid=156809142",
-      "note": "3 号线和 4 号线的这两座站只是同名，不能在站内换乘。各线的站各有一页，另几页的修订号：156548349"
+      "note": "4 号线和 4А 线同一座站。3 号线的同名站是另一座，见 splits"
     },
     {
       "name": "阿尔巴特",
       "opened": {
         "4": "1935-05-15",
-        "3": "1953-04-05",
         "4a": "1935-05-15"
       },
       "source": "ru-stations",
       "page": "https://ru.wikipedia.org/w/index.php?oldid=156804690",
-      "note": "3 号线和 4 号线的这两座站只是同名，不能在站内换乘。各线的站各有一页，另几页的修订号：156820148"
+      "note": "4 号线和 4А 线同一座站。3 号线的同名站是另一座，见 splits"
     },
     {
       "name": "亚历山大公园",
@@ -1016,6 +1036,433 @@
       "source": "ru-stations",
       "page": "https://ru.wikipedia.org/w/index.php?oldid=156361931",
       "note": "各线的站各有一页，另几页的修订号：155310498"
+    }
+  ],
+  "splits": [
+    {
+      "name": "斯摩棱斯克",
+      "groups": [
+        [
+          "3"
+        ],
+        [
+          "4",
+          "4a"
+        ]
+      ],
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156548349",
+      "note": "条目写明两座同名的站没有通道相连，全网车站列表的换乘栏也没有写"
+    },
+    {
+      "name": "阿尔巴特",
+      "groups": [
+        [
+          "3"
+        ],
+        [
+          "4",
+          "4a"
+        ]
+      ],
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156820148",
+      "note": "条目写明两座同名的站没有通道相连，全网车站列表的换乘栏也没有写"
+    }
+  ],
+  "interchanges": [
+    {
+      "stations": [
+        "3/arbatskaya",
+        "1/biblioteka-imeni-lenina",
+        "4/aleksandrovsky-sad"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156819544",
+      "note": "三座站在地下有通道相连"
+    },
+    {
+      "stations": [
+        "3/arbatskaya",
+        "9/borovitskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156820148",
+      "note": "从 3 号线站厅中间走通道。9 号线到 4 号线没有直接的通道，要从 3 号线或 1 号线的站穿过去"
+    },
+    {
+      "stations": [
+        "1/biblioteka-imeni-lenina",
+        "9/borovitskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156102484",
+      "note": "两座站在地下有通道相连"
+    },
+    {
+      "stations": [
+        "7/barrikadnaya",
+        "5/krasnopresnenskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=149708174",
+      "note": "两座站在地下有通道相连"
+    },
+    {
+      "stations": [
+        "12/bittsevsky-park",
+        "6/novoyasenevskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156035408",
+      "note": "从 12 号线站台北头，走 6 号线南站厅改成的换乘厅"
+    },
+    {
+      "stations": [
+        "9/bulvar-dmitriya-donskogo",
+        "12/ulitsa-starokachalovskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=148424254",
+      "note": "从 9 号线站台南头走通道"
+    },
+    {
+      "stations": [
+        "11/vorontsovskaya",
+        "6/kaluzhskaya"
+      ],
+      "walk": null,
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156372654",
+      "note": "条目写明能换，没写要不要出站"
+    },
+    {
+      "stations": [
+        "2/dinamo",
+        "11/petrovsky-park"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=155604365",
+      "note": "从 2 号线站厅中间走地下通道，2020 年 12 月开通"
+    },
+    {
+      "stations": [
+        "5/dobryninskaya",
+        "9/serpukhovskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=150524380",
+      "note": "从 9 号线站厅北头乘自动扶梯"
+    },
+    {
+      "stations": [
+        "10/zyablikovo",
+        "2/krasnogvardeyskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156749466",
+      "note": "两座站的站厅有通道相连"
+    },
+    {
+      "stations": [
+        "11/kakhovskaya",
+        "9/sevastopolskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=148151155",
+      "note": "从站厅中间走楼梯，北头还有一条通道"
+    },
+    {
+      "stations": [
+        "15/kosino",
+        "7/lermontovsky-prospekt"
+      ],
+      "walk": null,
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=152630534",
+      "note": "条目写明能换，没写要不要出站"
+    },
+    {
+      "stations": [
+        "10/krestyanskaya-zastava",
+        "7/proletarskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=149484294",
+      "note": "两座站共用一个地下站厅，从那里换"
+    },
+    {
+      "stations": [
+        "7/kuznetsky-most",
+        "1/lubyanka"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=151851148",
+      "note": "从 7 号线站台东南头乘自动扶梯"
+    },
+    {
+      "stations": [
+        "10/chkalovskaya",
+        "3/kurskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=154774316",
+      "note": "到 3 号线走站厅北头，到 5 号线走南头共用的站厅"
+    },
+    {
+      "stations": [
+        "8/marksistskaya",
+        "7/taganskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=154773715",
+      "note": "到 7 号线走站台中间的天桥，到 5 号线走站厅西头"
+    },
+    {
+      "stations": [
+        "9/mendeleyevskaya",
+        "5/novoslobodskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=155400538",
+      "note": "从 9 号线站厅中间走楼梯"
+    },
+    {
+      "stations": [
+        "2/novokuznetskaya",
+        "6/tretyakovskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=155284384",
+      "note": "两座站在地下有通道相连"
+    },
+    {
+      "stations": [
+        "1/okhotny-ryad",
+        "2/teatralnaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156812373",
+      "note": "两条通道，来去各走一条"
+    },
+    {
+      "stations": [
+        "3/ploshchad-revolyutsii",
+        "2/teatralnaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156841046",
+      "note": "两座站在地下有通道相连。3 号线到 1 号线没有直接的通道，要从 2 号线的站穿过去"
+    },
+    {
+      "stations": [
+        "8/ploshchad-ilyicha",
+        "10/rimskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=155310569",
+      "note": "从 10 号线站厅北头乘自动扶梯"
+    },
+    {
+      "stations": [
+        "7/polezhayevskaya",
+        "11/khoroshyovskaya"
+      ],
+      "walk": null,
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156568296",
+      "note": "条目写明能换，没写要不要出站"
+    },
+    {
+      "stations": [
+        "7/pushkinskaya",
+        "2/tverskaya",
+        "9/chekhovskaya"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=154149838",
+      "note": "三座站在地下有通道相连"
+    },
+    {
+      "stations": [
+        "10/sretensky-bulvar",
+        "6/turgenevskaya",
+        "1/chistye-prudy"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=153319856",
+      "note": "三座站在地下有通道相连"
+    },
+    {
+      "stations": [
+        "10/trubnaya",
+        "9/tsvetnoy-bulvar"
+      ],
+      "walk": "inside",
+      "source": "ru-stations",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=153665033",
+      "note": "从 10 号线站厅北头走通道"
+    },
+    {
+      "stations": [
+        "mcc/verkhniye-kotly",
+        "9/nagatinskaya"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机"
+    },
+    {
+      "stations": [
+        "mcc/ugreshskaya",
+        "7/volgogradsky-prospekt"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机"
+    },
+    {
+      "stations": [
+        "mcc/izmaylovo",
+        "3/partizanskaya"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机"
+    },
+    {
+      "stations": [
+        "mcc/zorge",
+        "7/oktyabrskoye-pole"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机"
+    },
+    {
+      "stations": [
+        "mcc/panfilovskaya",
+        "7/oktyabrskoye-pole"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机"
+    },
+    {
+      "stations": [
+        "mcc/lokomotiv",
+        "1/cherkizovskaya"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机。有天桥，不用走到街上"
+    },
+    {
+      "stations": [
+        "mcc/ploshchad-gagarina",
+        "6/leninsky-prospekt"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机。有地下通道，不用走到街上"
+    },
+    {
+      "stations": [
+        "mcc/luzhniki",
+        "1/sportivnaya"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机"
+    },
+    {
+      "stations": [
+        "mcc/dubrovka-mcc",
+        "10/dubrovka"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机"
+    },
+    {
+      "stations": [
+        "mcc/dubrovka-mcc",
+        "10/kozhukhovskaya"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机"
+    },
+    {
+      "stations": [
+        "mcc/baltiyskaya",
+        "2/voykovskaya"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机"
+    },
+    {
+      "stations": [
+        "mcc/streshnevo",
+        "2/voykovskaya"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机"
+    },
+    {
+      "stations": [
+        "mcc/khoroshyovo",
+        "7/polezhayevskaya"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机"
+    },
+    {
+      "stations": [
+        "mcc/khoroshyovo",
+        "11/khoroshyovskaya"
+      ],
+      "walk": "outside",
+      "source": "ru-list",
+      "page": "https://ru.wikipedia.org/w/index.php?oldid=156700564",
+      "note": "中央环线和地铁之间都要过闸机"
     }
   ],
   "lines": {
@@ -8142,10 +8589,10 @@
         "note": "4 号线的条目写全网只有菲利线还是两人驾驶，别的线按一人推"
       },
       "automation": {
-        "value": null,
-        "level": "unknown",
+        "value": 1,
+        "level": "inferred",
         "source": "ru-line-16",
-        "note": "没有查到等级，也没有查到用什么信号"
+        "note": "没有查到等级，也没有查到用什么信号。别的地铁线都由司机自己开，这条也按 GoA1 推"
       },
       "gradient": {
         "value": null,
@@ -8308,10 +8755,10 @@
         "note": "4 号线的条目写全网只有菲利线还是两人驾驶，别的线按一人推"
       },
       "automation": {
-        "value": null,
-        "level": "unknown",
+        "value": 1,
+        "level": "inferred",
         "source": "ru-line-17",
-        "note": "没有查到等级，也没有查到用什么信号"
+        "note": "没有查到等级，也没有查到用什么信号。别的地铁线都由司机自己开，这条也按 GoA1 推"
       },
       "gradient": {
         "value": null,
@@ -8833,10 +9280,10 @@
         "note": "没有查到平时驾驶室里几个人"
       },
       "automation": {
-        "value": null,
-        "level": "unknown",
+        "value": 1,
+        "level": "inferred",
         "source": "ru-mcc",
-        "note": "没有查到等级。车上有司机，条目说可以改成无人驾驶，还没有改"
+        "note": "没有查到等级。车上有司机，条目说可以改成无人驾驶，还没有改，按 GoA1 推"
       },
       "gradient": {
         "value": null,
@@ -9238,5 +9685,26 @@
         }
       ]
     }
-  }
+  },
+  "lineOrder": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "4a",
+    "5",
+    "6",
+    "7",
+    "8",
+    "8a",
+    "9",
+    "10",
+    "11",
+    "12",
+    "15",
+    "16",
+    "17",
+    "mcc"
+  ],
+  "cutoff": "资料截至 2026 年 12 月 25 日。收了地铁 17 条线和中央环线；中央直径线是市郊铁路，没有收，单轨也没有收。中途折返的短交路，资料写明的才收。10 号线 2027 年 1 月 2 日到 18 日有一段停运，这里照常开。中文站名没有找到官方文字表，都是译名。莫斯科的地标只画了一部分，外形是示意"
 }

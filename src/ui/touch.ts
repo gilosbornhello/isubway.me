@@ -104,6 +104,6 @@ export function createTouchDeck({ names, whenReady, onPress, onRelease }: TouchD
 export function openRotate(root: HTMLElement, isDriving: boolean, onSettings: () => void, exit: { readonly label: string; readonly onExit: () => void }): () => void {
   return openDialog(root, 'pause touch-turn', words.rotate.title, [
     el('p', '', isDriving ? words.rotate.body : words.rotate.choosing),
-    el('div', 'pause-actions', button(settingsText.open, 'menu-primary', onSettings), button(exit.label, 'menu-secondary', exit.onExit)),
+    el('div', 'pause-actions', button(settingsText.open, 'menu-secondary', onSettings), button(exit.label, 'menu-secondary', exit.onExit)),
   ], () => undefined)
 }

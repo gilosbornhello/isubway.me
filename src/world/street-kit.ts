@@ -1,5 +1,5 @@
 import { AddEquation, CustomBlending, DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, BufferAttribute, Mesh, OneFactor, OneMinusSrcAlphaFactor, ZeroFactor, type Material, type ShaderMaterial } from 'three'
-import { FLAT, make, OPEN_COVER, type CityUniforms } from './city-material.ts'
+import { FLAT, make, type CityUniforms } from './city-material.ts'
 import { GROUND } from './city-ground.ts'
 import { snowOn } from './snow.ts'
 import { IS_LEFT } from './city-style.ts'
@@ -41,6 +41,18 @@ export const wheel = (x: number, z: number, radiusM: number, wideM: number, ink:
 export const half = (wideM: number) => [-wideM / 2, wideM / 2] as const
 
 export interface Pose { readonly x: number; readonly y: number; readonly z: number; readonly turnRad: number; readonly scale?: number; /** 这一份的几种颜色 */ readonly dyes?: readonly number[]; /** 轮子转了多少 */ readonly spinRad?: number; /** 左右对调着摆，见 city-streets.ts 的 turned */ readonly isTurned?: boolean }
+
+/** 一件东西连零件一共多高、前后左右各伸出多少 */
+export const spanOf = (parts: readonly Part[]): readonly [highM: number, longM: number, wideM: number] => parts.reduce<readonly [number, number, number]>(([high, long, wide], p) => [Math.max(high, p.y + p.high), Math.max(long, Math.abs(p.x) + p.long / 2), Math.max(wide, Math.abs(p.z) + p.wide / 2)], [0, 0, 0])
+/** 列车上方剖开的范围碰不碰得到这一件：高过剖切面，又有一角或腰上一点在里面。碰到的整件不画，不切成半件。范围和 city-material.ts 的 openCover 同一种算法 */
+export function isCutThrough({ cover: { value: line }, coverM: { value: open } }: Pick<CityUniforms, 'cover' | 'coverM'>, { x, y, z, turnRad }: Pose, [highM, longM, wideM]: readonly [number, number, number], spareM = 0): boolean {
+  if (open.y <= 0 || y + highM <= open.x) return false
+  const c = Math.cos(turnRad), s = Math.sin(turnRad)
+  return [longM, 0, -longM].some((a) => [wideM, -wideM].some((b) => line.some((q, i) => {
+    const p = line[i - 1] ?? q, dx = q.x - p.x, dz = q.y - p.y, ax = x + a * c - b * s - p.x, az = z + a * s + b * c - p.y, t = Math.max(0, Math.min(1, (ax * dx + az * dz) / Math.max(1e-4, dx * dx + dz * dz)))
+    return Math.hypot(ax - dx * t, az - dz * t) < open.y + spareM
+  })))
+}
 
 /** 各零件的可见距离统一打的折，街道层的三角形超了就动它 */
 const SPARE = 0.92
@@ -123,10 +135,8 @@ export const kitMaterial = (uniforms: CityUniforms, isDrum: boolean): ShaderMate
   }`, `
   varying vec3 vNormal; varying vec3 vLocal; varying vec3 vSize; varying vec3 vDye; varying float vFace; varying float vSpin;
   ${GROUND}
-  ${OPEN_COVER}
   bool is(float kind) { return abs(vFace - kind) < 0.25; }
   void main() {
-    openCover();
     vec3 n = normalize(vNormal), c = vDye, own = vec3(0.0); float foot = max(length(dFdx(vLocal)), length(dFdy(vLocal))), u = vSize.x > vSize.z ? vLocal.x : vLocal.z;
     bool isTop = n.y > 0.75;
     if (is(${FACE.glass}.0) || is(${FACE.windows}.0)) {

@@ -5,6 +5,7 @@ import { clockOf, watchTraffic } from '../../src/app/metro-traffic-run.ts'
 import { shapeOfTrain, trainOf } from '../../src/line/metro-cabs.ts'
 import type { ServiceId } from '../../src/line/metro-fleet.ts'
 import { fleetOf, shapeOf } from '../../src/line/metro-fleet.ts'
+import { laidBeside } from '../../src/line/round-tracks.ts'
 import { besideTracks } from '../../src/line/station-tracks.ts'
 import { createCityUniforms } from '../../src/world/city-material.ts'
 import { openTracks } from '../../src/world/city-viaducts.ts'
@@ -97,11 +98,11 @@ test('越行站的站台收在自己的股道和正线中间，不再另画示�
 })
 
 test('全城那一份：大站车走的正线、没有车走的两股都有桥面或路基', () => {
-  const lines = openTracks(network, heights), before = openTracks({ routes: network.routes.map(({ through: _, ...own }) => own), tracks: network.tracks }, heights)
+  const lines = openTracks(network, heights), before = openTracks({ routes: network.routes.map(({ through: _, ...own }) => own), tracks: network.tracks, hash: network.hash }, heights)
   assert.deepEqual(lines.slice(0, before.length), before)
   for (const { station, way, points, structure } of network.stationTracks ?? []) {
     if (structure === 'underground') continue
-    const [x = 0, y = 0] = points, near = lines.some((line) => line.some((p) => Math.hypot(p.x - x / 100, p.z + y / 100) < 0.05))
+    const [first] = laidBeside(network, points), near = first && lines.some((line) => line.some((p) => Math.hypot(p.x - first.x, p.z - first.z) < 0.05))
     assert.ok(near, `${station} ${way}`)
   }
 })

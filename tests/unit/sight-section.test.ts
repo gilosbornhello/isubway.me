@@ -5,6 +5,8 @@ import { after, test } from 'node:test'
 import { BufferGeometry, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3, type Vector2 } from 'three'
 import { BEIJING } from '../../src/line/cities/beijing.ts'
 import { TOKYO } from '../../src/line/cities/tokyo.ts'
+import { MOSCOW } from '../../src/line/cities/moscow.ts'
+import { NEWYORK } from '../../src/line/cities/newyork.ts'
 import { GUANGZHOU } from '../../src/line/cities/guangzhou.ts'
 import { SHENZHEN } from '../../src/line/cities/shenzhen.ts'
 import { openEntry, type CityEntry } from '../../src/line/city-entry.ts'
@@ -94,7 +96,7 @@ function look(city: string, places: ShanghaiCity['landmarks']): Found[] {
 }
 
 const MUST: Readonly<Record<string, readonly string[]>> = { shanghai: ['虹桥火车站', '虹桥2号航站楼', '浦东1号2号航站楼', '上海南站', '上海火车站'], shenzhen: ['深圳北站', '机场'], guangzhou: ['广州南站'], beijing: ['北京南站', '大兴机场'] }
-for (const [city, entry] of [['shanghai', null], ['shenzhen', SHENZHEN], ['guangzhou', GUANGZHOU], ['beijing', BEIJING], ['tokyo', TOKYO]] as readonly (readonly [string, CityEntry | null])[]) test(`${city}：停在地标里的站，车外镜头看得见车`, async (t) => {
+for (const [city, entry] of [['shanghai', null], ['shenzhen', SHENZHEN], ['guangzhou', GUANGZHOU], ['beijing', BEIJING], ['tokyo', TOKYO], ['newyork', NEWYORK], ['moscow', MOSCOW]] as readonly (readonly [string, CityEntry | null])[]) test(`${city}：停在地标里的站，车外镜头看得见车`, async (t) => {
   let places: ShanghaiCity['landmarks'] = []
   resetCity()
   if (entry) await openEntry(entry, async (url) => JSON.parse(await readFile(new URL(url), 'utf8')) as unknown)

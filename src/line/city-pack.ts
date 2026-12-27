@@ -7,6 +7,7 @@ import { undrawnGuideway, type GuidewayKind } from './guideway.ts'
 import { calledOrders, oneWayLineProblems, type CityLoopEnd, type CityOneWayStops } from './loop-end.ts'
 import { powerProblems } from './metro-power.ts'
 import { LEVELS, type Name, type Provenance, type Sources } from './schema.ts'
+import type { Walk } from './shanghai-route.ts'
 import type { MetroNetwork, MetroRoute } from './shanghai-schema.ts'
 import { validateNetwork } from './shanghai-validate.ts'
 
@@ -45,8 +46,14 @@ export interface CityCurve { readonly cantMm: CityFact<number>; readonly deficie
 export interface CityService extends CityFact<readonly string[]> { readonly kind: 'through' | 'short'; /** 贯通时依次经过的线，头一条是本线 */ readonly lines?: readonly string[]; /** 贯通时地图上写的线号，如 2;8 */ readonly ref?: string }
 /** 地图上的标签写错或漏写的，逐条登记依据。from 是地图现在的写法，没有写是 null；地图改过来了就会报错，提醒撤掉 */
 export interface CityCorrection extends Omit<CityClaim<string>, 'raw'> { readonly element: string; readonly tag: string; readonly from: string | null }
+/** 英文站名写错、编号已经照错的定了的，只改名字，编号不动，旧存档才对得上。name 是中文站名，from 是现在的写法，对不上就报错 */
+export interface CityRename { readonly name: string; readonly from: string; readonly en: string; readonly source: string; readonly page?: string; readonly note: string }
 /** 几条线共用的站，另找一份资料写各线哪天开始停，和各线自己的站表对。查不到的写 null */
 export interface CityTransfer { readonly name: string; readonly opened: Readonly<Record<string, string | null>>; readonly source: string; readonly page?: string; readonly note?: string }
+/** 站名不同、公开资料写明能换的几座站，彼此都能换。每座站写一个编号，同名连通的线由工具带上；一座站可以写在几条里。walk：inside 是站内连通，outside 是要出站，null 是资料没有写。工具由它生成 metro-transfers.json */
+export interface CityInterchange { readonly stations: readonly string[]; readonly walk: Walk; readonly source: string; readonly page?: string; readonly note: string }
+/** 站名相同、其实不通的站。groups 是哪几条线算一座站，合起来正好是停这个站名的全部线，一条线自成一座也要写。拆开后每座多线的站在 transfers 里各写一条 */
+export interface CitySplit { readonly name: string; readonly groups: readonly (readonly string[])[]; readonly source: string; readonly page?: string; readonly note: string }
 /** 公开写明的限速，和弯道推定里低的那个算数。section 是整段都按它开；curve 说的是两站之间的弯，只套在最急的弯上；approach 是每站进站时；track 是地图轨道上写的，只套在写了编号的那几段。section 加 atM 是地图上写的、编号又对不上线网，按位置套上的几段。其余的位置从线网推，不是公开的 */
 export interface CityCap extends CityFact<number> { readonly kind: 'section' | 'curve' | 'approach' | 'track'; /** 从哪站到哪站，照站表的写法 */ readonly between: readonly [string, string]; /** section 才能写：只管其中的地下段 */ readonly only?: 'underground'; /** track 才写：地图轨道编号，都要在这条线的交路里 */ readonly ways?: readonly number[]; /** track 才写：地图分方向写的，只管从 between 前一站往后一站开的车 */ readonly oneWay?: true; /** 只管开往这一头的车，是 between 里的一个。不写就是两个方向都管 */ readonly toward?: string; /** section 才能写：按位置套上的几段，里程从这趟车的轨道起点数。同一条线两个方向各写各的，要一起写 toward */ readonly atM?: readonly (readonly [number, number])[] }
 /** 实体的干线。车次是车怎么走，干线是股道和车站在哪里，一条干线上常有几个车次。value 是分部：A 是窄车，B 是宽车，两种车不混跑；SIR 是不和地铁相连的斯塔滕岛铁路 */
@@ -119,8 +126,12 @@ export interface CitySwap { readonly relations: readonly [number, number]; reado
 export type CitySwapWays = readonly (readonly [way: number, direction: CityDirection])[]
 /** 地图把 relation 这个方向画断了，照完整的对向 of 反着走。两个方向就画在同一条轨道上，那条线要写 drawnAsOne */
 export interface CityMirror { readonly relation: number; readonly of: number; /** 自己的停靠点离照走的轨道太远，改用对向同一站停靠点的 */ readonly stopsFrom?: readonly string[]; readonly source: string; /** 断在哪里、断多长 */ readonly note: string }
-/** 地图把不载客的一截轨道写进了关系，两种写法：截到尽头站的写 keep，剪掉头尾一截的写 beyond */
-export type CityTrim = CityTrimKeep | CityTrimBeyond
+/** 地图一条关系里写了不该一趟车开完的轨道，写法有：截到尽头站的写 keep，剪掉头尾一截的写 beyond，中途必须换车、截成两条线的写 change；一头的单向环先不收的写 loop，是第四种 */
+export type CityTrim = CityTrimKeep | CityTrimBeyond | CityTrimChange | CityTrimLoop
+/** 一头是单向环，车到 loop 这一站后接着绕一圈、再停一次才开回去，环先不收。arrive 是头一次停的停靠点（往环开的到这里为止），depart 是绕完停的（回程从这里开始），stations 是环上各站，照行车次序 */
+export interface CityTrimLoop { readonly relation: number; readonly loop: string; readonly arrive: number; readonly depart: number; readonly stations: readonly string[]; /** 公开资料写明绕圈走法的原话 */ readonly quote: string; readonly source: string; readonly note: string }
+/** 公开资料写明乘客必须在 change 这一站换车。在这一站的站台截成两条线，lines 和 vehicles 照这条关系的行车方向写。两头的车一样的，要写 quote；一头是绕回本站的圈，这一站停两次的，要写 at 和 ring */
+export interface CityTrimChange { readonly relation: number; readonly change: string; /** 换车以前、以后各是哪条线 */ readonly lines: readonly [before: string, after: string]; /** 两头各用什么车，写到几节 */ readonly vehicles: readonly [before: string, after: string]; /** 两头的车一样时，公开资料写明要换车或换站台的原话 */ readonly quote?: string; /** 停两次时，在哪一个停靠点截 */ readonly at?: number; /** 圈的首末都停在哪一个停靠点，圈叫什么（写明内环还是外环） */ readonly ring?: { readonly stop: number; readonly name: string }; readonly source: string; readonly note: string }
 /** 首站之前或末站之后的轨道折了回来，车开不过去。从 beyond 这个折点往外剪掉，cutM 是剪掉多少米 */
 export interface CityTrimBeyond { readonly relation: number; readonly way: number; readonly beyond: number; readonly cutM: number; readonly source: string; readonly note: string }
 /** 车进了尽头站换头再开到别处，地图写成一条关系。截到尽头站为止，keep 是留下的头末两站，照这条关系的行车方向写 */
@@ -131,9 +142,11 @@ export interface CityStraight { /** 哪个方向的关系 */ readonly relation: 
 export interface CityBlankStraight { readonly relation: number; readonly from: string; readonly to: string; /** 多长没有折点 */ readonly longM: number; /** 这两站的公开站距，没有查到写 null */ readonly publicM: number | null; readonly viewOnly: true; readonly source: string; readonly note: string }
 /** 地图把一个不是停靠点的折点点歪了，画线时略过它 */
 export interface CityKink { readonly relation: number; readonly way: number; readonly node: number; /** 略过以后，这一段短多少米 */ readonly shorterM: number; /** 单股变双股的地方错开多少米。只有画成一股、只能看的线才许写，写了放宽到 6 米；fixme 是地图在这个点上的原话 */ readonly splitM?: number; readonly fixme?: string; readonly source: string; readonly note: string }
-export interface CityExtract { readonly trims?: readonly CityTrim[]; readonly mirrors?: readonly CityMirror[]; readonly swaps?: readonly CitySwap[]; readonly kinks?: readonly CityKink[]; readonly straights?: readonly (CityStraight | CityBlankStraight)[]; readonly strays?: readonly CityStray[]; readonly stops?: readonly CityStopEdit[]; readonly joins?: readonly CityJoin[]; readonly credit?: CityCredit; /** 还要用到的别的原包，如车站表 */ readonly also?: readonly { readonly title: string; readonly url: string; readonly file: string; readonly bytes: number; readonly sha256: string; readonly accessed: string; readonly licence: string; readonly level: 'public' | 'inferred' }[]; readonly title: string; readonly url: string; readonly file: string; readonly bytes: number; readonly sha256: string; readonly dataUntil: string; readonly accessed: string; readonly licence: string; readonly level: 'public' | 'inferred'; readonly relations: readonly number[] }
+/** 地图线形太粗，一个折点折超过 60 度。只许用在写了 drawnAsOne、只能看的线上，最多 65 度，照地图原样画。两个方向各登一条 */
+export interface CityCorner { readonly relation: number; readonly node: number; /** 折多少度，记到 0.1 */ readonly turnDeg: number; readonly source: string; readonly note: string }
+export interface CityExtract { readonly corners?: readonly CityCorner[]; readonly trims?: readonly CityTrim[]; readonly mirrors?: readonly CityMirror[]; readonly swaps?: readonly CitySwap[]; readonly kinks?: readonly CityKink[]; readonly straights?: readonly (CityStraight | CityBlankStraight)[]; readonly strays?: readonly CityStray[]; readonly stops?: readonly CityStopEdit[]; readonly joins?: readonly CityJoin[]; readonly credit?: CityCredit; /** 还要用到的别的原包，如车站表 */ readonly also?: readonly { readonly title: string; readonly url: string; readonly file: string; readonly bytes: number; readonly sha256: string; readonly accessed: string; readonly licence: string; readonly level: 'public' | 'inferred' }[]; readonly title: string; readonly url: string; readonly file: string; readonly bytes: number; readonly sha256: string; readonly dataUntil: string; readonly accessed: string; readonly licence: string; readonly level: 'public' | 'inferred'; readonly relations: readonly number[] }
 export interface CityPack {
-  readonly schema: 'itrain.city-pack/1'; readonly id: string; readonly version: string; readonly status: 'draft' | 'open'
+  readonly schema: 'itrain.city-pack/1'; readonly id: string; readonly version: string; readonly status: 'draft' | 'held' | 'open'
   readonly name: Name & { readonly local?: string; readonly lang?: string }
   readonly timeZone: string; readonly origin: { readonly lat: number; readonly lon: number; /** 原点处一度多少米。不写就用上海那套换算，离赤道越远差得越多 */ readonly metresPerDegree?: { readonly lat: number; readonly lon: number } }
   readonly roadSide: CityFact<Side>
@@ -143,6 +156,9 @@ export interface CityPack {
   readonly curve: CityCurve
   readonly corrections?: readonly CityCorrection[]
   readonly transfers?: readonly CityTransfer[]
+  readonly renames?: readonly CityRename[]
+  readonly interchanges?: readonly CityInterchange[]
+  readonly splits?: readonly CitySplit[]
   /** 界面上线路按这个次序排，每条线都要写到。不写就照车站登记的先后 */
   readonly lineOrder?: readonly string[]
   /** 资料查到哪一天、有哪几段那时还没有开，写成一两句话，来源页照着显示 */
@@ -281,7 +297,14 @@ function isSwap(item: unknown, isPublic: (id: unknown) => boolean, relations: re
   return pair.length === 2 && pair[0] !== pair[1] && pair.every((id) => relations.includes(id)) && groups.length === 2 && groups.every(isGroup) && from.length > 0 && from.every(isPublic)
 }
 const isMirror = (item: unknown, sources: Fields, relations: readonly unknown[]): boolean => isRecord(item) && item.relation !== item.of && [item.relation, item.of].every((id) => relations.includes(id)) && (item.stopsFrom === undefined || (listOf(item.stopsFrom).length > 0 && listOf(item.stopsFrom).every(isText))) && isPublicSource(sources, item.source) && ['推定', '断'].every((word) => String(item.note).includes(word))
-const isTrim = (item: unknown, sources: Fields, relations: readonly unknown[]): boolean => isRecord(item) && (item.beyond === undefined ? isKeepTrim(item, sources, relations) : isBeyondTrim(item, sources, relations))
+const isTrim = (item: unknown, sources: Fields, relations: readonly unknown[], lines: Fields): boolean => isRecord(item) && (item.loop !== undefined ? isLoopTrim(item, sources, relations) : item.change !== undefined ? isChangeTrim(item, sources, relations, lines) : item.beyond === undefined ? isKeepTrim(item, sources, relations) : isBeyondTrim(item, sources, relations))
+/** 原话短到这样，看不出写了要换车 */
+const QUOTE_LEAST = 10
+const isChangeTrim = (item: Fields, sources: Fields, relations: readonly unknown[], lines: Fields): boolean => {
+  const [own, cars] = [listOf(item.lines), listOf(item.vehicles)]
+  return relations.includes(item.relation) && item.keep === undefined && item.beyond === undefined && isText(item.change) && own.length === 2 && own[0] !== own[1] && own.every((line) => Object.hasOwn(lines, String(line))) && cars.length === 2 && (cars[0] === cars[1] ? typeof item.quote === 'string' && item.quote.trim().length >= QUOTE_LEAST : item.quote === undefined) && (item.at === undefined ? item.ring === undefined : isPositive(item.at) && isRecord(item.ring) && isPositive(item.ring.stop) && isText(item.ring.name)) && cars.every((car) => /\S \d+ 节/.test(String(car))) && isPublicSource(sources, item.source) && String(item.note).includes('必须') && String(item.note).includes('换车')
+}
+const isLoopTrim = (item: Fields, sources: Fields, relations: readonly unknown[]): boolean => relations.includes(item.relation) && [item.keep, item.beyond, item.change].every((other) => other === undefined) && isText(item.loop) && isPositive(item.arrive) && isPositive(item.depart) && listOf(item.stations).length > 1 && new Set(listOf(item.stations)).size === listOf(item.stations).length && listOf(item.stations).every((name) => isText(name) && name !== item.loop) && typeof item.quote === 'string' && item.quote.trim().length >= QUOTE_LEAST && isPublicSource(sources, item.source) && ['单向', '绕'].every((word) => String(item.note).includes(word))
 const isBeyondTrim = (item: Fields, sources: Fields, relations: readonly unknown[]): boolean => relations.includes(item.relation) && item.keep === undefined && [item.way, item.beyond, item.cutM].every(isPositive) && isPublicSource(sources, item.source) && ['推定', '折'].every((word) => String(item.note).includes(word))
 const isKeepTrim = (item: Fields, sources: Fields, relations: readonly unknown[]): boolean => relations.includes(item.relation) && Array.isArray(item.keep) && item.keep.length === 2 && item.keep.every(isText) && item.keep[0] !== item.keep[1] && isPublicSource(sources, item.source) && /\d{4}-\d{2}-\d{2}/.test(String(item.note)) && ['换头', '时段'].every((word) => String(item.note).includes(word))
 const isStray = (item: unknown, sources: Fields, relations: readonly unknown[]): boolean => isRecord(item) && relations.includes(item.relation) && [item.way, item.node, item.platform].every(isPositive) && isText(item.name) && isText(item.note) && Object.hasOwn(sources, String(item.source))
@@ -292,6 +315,7 @@ const isBlankStraight = (item: Fields, sources: Fields, relations: readonly unkn
 const isKnownStraight = (item: Fields, sources: Fields, relations: readonly unknown[]): boolean => relations.includes(item.relation) && isText(item.from) && isText(item.to) && isPositive(item.publicM) && isRecord(sources[String(item.source)]) && (sources[String(item.source)] as Fields).level === 'public' && typeof item.note === 'string' && ['线形是推定', '没有查到平面图和曲线半径', '限速', ...(item.tunnel === undefined ? [] : ['在隧道里', '未知'])].every((words) => String(item.note).includes(words)) && (item.tunnel === undefined || (isRecord(item.tunnel) && isText(item.tunnel.name) && isPositive(item.tunnel.lengthM) && isPublicSource(sources, item.tunnel.source)))
 const isPublicSource = (sources: Fields, id: unknown): boolean => { const own = Object.hasOwn(sources, String(id)) ? sources[String(id)] : null; return isRecord(own) && own.level === 'public' }
 const isKink = (item: unknown, sources: Fields, relations: readonly unknown[]): boolean => isRecord(item) && relations.includes(item.relation) && isPositive(item.way) && isPositive(item.node) && typeof item.shorterM === 'number' && Number.isFinite(item.shorterM) && item.shorterM >= 0 && (item.splitM === undefined ? item.fixme === undefined : isPositive(item.splitM) && isText(item.fixme)) && isText(item.note) && Object.hasOwn(sources, String(item.source))
+const isCorner = (item: unknown, sources: Fields, relations: readonly unknown[]): boolean => isRecord(item) && relations.includes(item.relation) && isPositive(item.node) && typeof item.turnDeg === 'number' && item.turnDeg > 60 && item.turnDeg <= 65 && typeof item.note === 'string' && item.note.includes('地图线形很粗，弯道不是真实样子') && Object.hasOwn(sources, String(item.source))
 const isMissing = (item: unknown, sources: Fields): boolean => isRecord(item) && oneOf('through', 'express', 'short', 'branch', 'station', 'one-way')(item.kind) && isText(item.what) && Object.hasOwn(sources, String(item.source)) && (item.say === undefined || isText(item.say))
 /** 只有一个方向停的：往哪头、哪几站都要写，站不能又在站序里，那一头要是首站或末站 */
 function oneWayProblems(line: string, missing: unknown, order: readonly unknown[], names: unknown): string[] {
@@ -352,7 +376,7 @@ export function packProblems(raw: unknown): string[] {
   if (!isRecord(raw) || raw.schema !== 'itrain.city-pack/1') return ['pack 格式不对']
   const { id, version, status, name, timeZone, origin, roadSide, sources, extract, lines } = raw, problems: string[] = []
   if (!isRecord(sources) || !isRecord(lines) || !isRecord(extract) || !isRecord(name) || !isRecord(origin)) return ['pack 缺少 name、origin、sources、extract 或 lines']
-  if (!/^[a-z]+$/.test(String(id)) || !/^\d+\.\d+\.\d+$/.test(String(version)) || (status !== 'draft' && status !== 'open')) problems.push('编号、版本或状态不对')
+  if (!/^[a-z]+$/.test(String(id)) || !/^\d+\.\d+\.\d+$/.test(String(version)) || !['draft', 'held', 'open'].includes(String(status))) problems.push('编号、版本或状态不对')
   if (!isText(name.zh) || !isText(name.en) || !isText(timeZone)) problems.push('城市名或时区没有写')
   problems.push(...placeProblems(origin), ...curveProblems(raw.curve))
   if (extract.credit !== undefined && !(isRecord(extract.credit) && ['id', 'attribution', 'license', 'licenseUrl', 'dataUrl'].every((key) => isRecord(extract.credit) && isText(extract.credit[key])))) problems.push('轨道的署名和许可没有写全')
@@ -361,10 +385,11 @@ export function packProblems(raw: unknown): string[] {
   if (!/^[0-9a-f]{64}$/.test(String(extract.sha256)) || !isPositive(extract.bytes) || !Array.isArray(extract.relations) || extract.relations.length === 0) problems.push('原包的哈希、大小或关系编号不对')
   if (extract.joins !== undefined && !(Array.isArray(extract.joins) && extract.joins.every((item) => isJoin(item, sources, listOf(extract.relations))))) problems.push('接起来的关系没有写全：编号、接在哪站、来源、哪天起直通和说明都要有')
   if (extract.straights !== undefined && !(Array.isArray(extract.straights) && extract.straights.every((item) => isStraight(item, sources, listOf(extract.relations))))) problems.push('没有折点的长直段没有写全：关系、前后两站、公开站距、来源，说明里要写线形是推定、没有查到平面图和曲线半径、限速怎么来；只给看的写没有折点的长度，说明里要写线形没有查到')
-  if (extract.trims !== undefined && !(Array.isArray(extract.trims) && extract.trims.every((item) => isTrim(item, sources, listOf(extract.relations))))) problems.push('截到尽头站的没有写全：关系、留下的头末两站、公开来源，说明里要写在哪里换头、哪天的时刻表、哪些时段；剪掉头尾的写轨道、折点、剪掉多少米，说明里要写推定和怎么折的')
+  if (extract.trims !== undefined && !(Array.isArray(extract.trims) && extract.trims.every((item) => isTrim(item, sources, listOf(extract.relations), isRecord(raw.lines) ? raw.lines : {})))) problems.push('截到尽头站的没有写全：关系、留下的头末两站、公开来源，说明里要写在哪里换头、哪天的时刻表、哪些时段；剪掉头尾的写轨道、折点、剪掉多少米，说明里要写推定和怎么折的；中途换车的写换车站、两条线、各用几节的什么车，说明里要写必须换车；截掉一头单向环的写环口站、两次停的停靠点、环上各站、原话，说明里要写单向和绕圈')
   if (extract.mirrors !== undefined && !(Array.isArray(extract.mirrors) && extract.mirrors.every((item) => isMirror(item, sources, listOf(extract.relations))))) problems.push('照对向反着走的没有写全：两条关系、公开来源、写着“推定”和断在哪里的说明')
   if (extract.stops !== undefined && !(Array.isArray(extract.stops) && extract.stops.every((item) => isStopEdit(item, sources, listOf(extract.relations))))) problems.push('剔掉或补上的停靠点没有写全：编号、站名、两份公开来源（一份是运营方或政府）、公开站距和说明都要有')
   if (extract.swaps !== undefined && !(Array.isArray(extract.swaps) && extract.swaps.every((item) => isSwap(item, (id) => isRecord(sources[String(id)]) && Object.hasOwn(sources, String(id)) && (sources[String(id)] as Fields).level === 'public', listOf(extract.relations))))) problems.push('互换的轨道没有写全：两条关系、各自的轨道和行车方向标签、公开来源、带“推定”的说明都要有')
+  if (extract.corners !== undefined && !(Array.isArray(extract.corners) && extract.corners.every((item) => isCorner(item, sources, listOf(extract.relations))))) problems.push('折角太急的点没有写全：关系、点、折多少度（60 到 65）、来源和说明都要有')
   if (extract.kinks !== undefined && !(Array.isArray(extract.kinks) && extract.kinks.every((item) => isKink(item, sources, listOf(extract.relations))))) problems.push('点歪的折点没有写全：关系、轨道、点、略过以后短多少米、来源和说明都要有')
   if (extract.strays !== undefined && !(Array.isArray(extract.strays) && extract.strays.every((item) => isStray(item, sources, listOf(extract.relations))))) problems.push('误连的停靠点没有写全：关系、轨道、点、站名、站台编号、来源和说明都要有')
   problems.push(...sourceProblems(sources), ...factProblems('roadSide', roadSide, isSide, sources))
@@ -541,7 +566,7 @@ export interface GuidewayReason { readonly kind: 'guideway'; readonly note: stri
 export interface OneTrackReason { readonly kind: 'one-track'; readonly note: string }
 /** 有站只在一个方向停，或到市中心绕环折返。工具由 oneWayStops 自己看出来 */
 export interface OneWayReason { readonly kind: 'one-way'; readonly note: string }
-/** 两站之间的线形没有查到，画成直线。工具由 extract.straights 里只给看的登记自己看出来 */
+/** 两站之间的线形没有查到、画成直线，或地图线形太粗。工具由 extract.straights 里只给看的登记和 extract.corners 自己看出来 */
 export interface ShapeReason { readonly kind: 'shape'; readonly note: string }
 /** 收得不全的线，选线页和资料条要给玩家看的话：只收了一段、有站只在一个方向停、还有哪里没收。全收了的是 null */
 export function partialNoteOf({ partial, stationOrder, missing = [], names = [] }: Pick<CityLine, 'partial' | 'stationOrder' | 'missing' | 'names'>): string | null {
@@ -559,7 +584,7 @@ export function viewReasonsOf({ lines, extract }: CityPack, network: CityNetwork
   const undrawn = undrawnGuideway(lines[line]?.guideway), own = new Set(network.routes.filter((route) => route.line === line).map(({ relation }) => relation))
   // 两个方向各登一条，只说一次
   const blank = (extract.straights ?? []).filter((item) => 'viewOnly' in item && own.has(item.relation)), isFirst = ({ from, to }: (typeof blank)[number], i: number) => !blank.slice(0, i).some((other) => [other.from, other.to].sort().join() === [from, to].sort().join())
-  return [...(said ? [said] : []), ...(undrawn !== null ? [{ kind: 'guideway' as const, note: undrawn }] : []), ...(lines[line]?.drawnAsOne ? [{ kind: 'one-track' as const, note: '地图把两个方向画在同一条轨道上，两股道分不开' }] : []), ...(lines[line]?.oneWayStops ? [{ kind: 'one-way' as const, note: lines[line]?.loopEnd ? '到市中心绕环一圈再开回来，环上的站只在一个方向停，掉头、会车和选站还没有接好' : '有站只在一个方向停，掉头和选站还没有接好' }] : []), ...(loose.size > 0 ? [{ kind: 'placement' as const, note: `有一站位置没有定论：${[...loose].join('、')}` }] : []), ...blank.filter(isFirst).map(({ from, to }) => ({ kind: 'shape' as const, note: `${from}到${to}之间的线形没有查到，画成直线` }))]
+  return [...(said ? [said] : []), ...(undrawn !== null ? [{ kind: 'guideway' as const, note: undrawn }] : []), ...(lines[line]?.drawnAsOne ? [{ kind: 'one-track' as const, note: '地图把两个方向画在同一条轨道上，两股道分不开' }] : []), ...(lines[line]?.oneWayStops ? [{ kind: 'one-way' as const, note: lines[line]?.loopEnd ? '到市中心绕环一圈再开回来，环上的站只在一个方向停，掉头、会车和选站还没有接好' : '有站只在一个方向停，掉头和选站还没有接好' }] : []), ...(loose.size > 0 ? [{ kind: 'placement' as const, note: `有一站位置没有定论：${[...loose].join('、')}` }] : []), ...blank.filter(isFirst).map(({ from, to }) => ({ kind: 'shape' as const, note: `${from}到${to}之间的线形没有查到，画成直线` })), ...((extract.corners ?? []).some(({ relation }) => own.has(relation)) ? [{ kind: 'shape' as const, note: '地图线形很粗，弯道不是真实样子' }] : [])]
 }
 
 /** 核定加推定不到一半的线必须标只能看，够一半的不许标，除非是这种车开不了。位置没有定论的不在这里标，见 viewReasonsOf */
@@ -577,23 +602,34 @@ function guidewayGaps({ lines }: CityPack, power: unknown): string[] {
   return Object.entries(lines).flatMap(([id, { guideway }]) => { const fact = own[id], sized = isRecord(fact) && isRecord(fact.guideway) ? fact.guideway.kind : undefined; return sized === guideway ? [] : [`${id} 的制式，pack 写 ${guideway ?? '普通钢轨'}，metro-power 写 ${String(sized ?? '普通钢轨')}`] })
 }
 
+/** 画面从供电文件里读轨距，等级和来源在 pack 里：两边要一样。画不了普通钢轨的线两边都不比 */
+function gaugeGaps({ lines }: CityPack, power: unknown): string[] {
+  const own = isRecord(power) && isRecord(power.lines) ? power.lines : {}, rails = isRecord(power) && isRecord(power.rails) ? power.rails : {}
+  return Object.entries(lines).flatMap(([id, { gaugeMm }]) => {
+    const fact = own[id], rail = rails[id], drawn = isRecord(rail) ? rail.gaugeMm ?? 1435 : 1435, isRailed = gaugeMm.value !== null && isRecord(fact) && fact.value !== 'guide-rail'
+    return isRailed && drawn !== gaugeMm.value ? [`${id} 的轨距，pack 写 ${gaugeMm.value}，metro-power 写 ${String(drawn)}`] : []
+  })
+}
+
 /** 同名的站中心隔得再远也该在一个街区里 */
 const TRANSFER_M = 700
 /** 几条线共用的站：站名、英文名一致，挨在一起，各线开始停的日期和另一份资料对得上 */
-function transferProblems({ stations, nameGroups }: CityNetwork, { lines, transfers = [], sources }: CityPack): string[] {
-  const problems: string[] = [], daysOf = (line: string, name: string) => lines[line]?.openings.find((item) => item.stations.includes(name))
+function transferProblems({ stations, nameGroups }: CityNetwork, { lines, transfers = [], splits = [], renames = [], sources }: CityPack): string[] {
+  // 同名拆成几座的，一个站名有几条，照线认哪一条说的是哪一座
+  const isSplit = (name: string) => splits.some((item) => item.name === name), isAbout = (item: CityTransfer, name: string, own: readonly string[]) => item.name === name && (!isSplit(name) || Object.keys(item.opened).some((line) => own.includes(line)))
+  const problems: string[] = [...splits.map((item) => ({ ...item, what: '拆开的' })), ...renames.map((item) => ({ ...item, what: '改英文名的' }))].flatMap(({ name, source, note, what }) => (Object.hasOwn(sources, source) && isText(note) ? [] : [`${what} ${name} 没有来源或没有说明`])), daysOf = (line: string, name: string) => lines[line]?.openings.find((item) => item.stations.includes(name))
   for (const { name, stations: ids, spreadM } of nameGroups) {
     // 站表写的是原文就按原文找，免得碰巧撞上另一座中文同名的站
-    const own = stations.filter(({ id }) => ids.includes(id)), localOf = (line: string): string => own.find((station) => station.line === line)?.name.local ?? name, dayOf = (line: string): string | null => (daysOf(line, localOf(line)) ?? daysOf(line, name))?.value ?? null, entries = transfers.filter((item) => item.name === name), [entry] = entries
+    const own = stations.filter(({ id }) => ids.includes(id)), localOf = (line: string): string => own.find((station) => station.line === line)?.name.local ?? name, dayOf = (line: string): string | null => (daysOf(line, localOf(line)) ?? daysOf(line, name))?.value ?? null, entries = transfers.filter((item) => isAbout(item, name, own.map(({ line }) => line))), [entry] = entries
     if (new Set(own.map((station) => station.name.en)).size > 1) problems.push(`换乘站 ${name} 在各线的英文名不同：${own.map((station) => `${station.line} ${station.name.en}`).join('、')}`)
     if (spreadM > TRANSFER_M) problems.push(`换乘站 ${name} 在各线的位置相距 ${spreadM.toFixed(0)} m`)
     if (!entry || entries.length > 1) { problems.push(`换乘站 ${name} 没有另找资料核对开通日期，或写重了`); continue }
     if (own.map(({ line }) => line).sort().join() !== Object.keys(entry.opened).sort().join()) problems.push(`换乘站 ${name} 有 ${own.map(({ line }) => line).join('、')}，核对开通日期的写了 ${Object.keys(entry.opened).join('、')}`)
     for (const [line, day] of Object.entries(entry.opened)) if (day === null ? !isText(entry.note) : day !== dayOf(line)) problems.push(`换乘站 ${name} 的 ${line} 开通日期，站表写 ${dayOf(line) ?? '未知'}，另一份写 ${day ?? '未知却没说原因'}`)
   }
-  for (const { name, source } of transfers) if (!nameGroups.some((group) => group.name === name) || !Object.hasOwn(sources, source)) problems.push(`换乘站 ${name} 不是几条线共用的，或没有来源`)
-  // 换个中文名、英文名却一样，多半是一座站写成了两个名字
-  for (const [i, { name, line }] of stations.entries()) for (const other of stations.slice(i + 1)) if (other.line !== line && other.name.en === name.en && other.name.zh !== name.zh) problems.push(`${line} 的 ${name.zh} 和 ${other.line} 的 ${other.name.zh} 英文名都是 ${name.en}`)
+  for (const item of transfers) if (!nameGroups.some((group) => isAbout(item, group.name, group.stations.map(lineAt))) || !Object.hasOwn(sources, item.source)) problems.push(`换乘站 ${item.name} 不是几条线共用的，或没有来源`)
+  // 换个中文名、英文名却一样，多半是一座站写成了两个名字；renames 里改过、写明了说明的是查过的同音站
+  for (const [i, { name, line }] of stations.entries()) for (const other of stations.slice(i + 1)) if (other.line !== line && other.name.en === name.en && other.name.zh !== name.zh && !renames.some((item) => item.en === name.en && [name.zh, other.name.zh].includes(item.name))) problems.push(`${line} 的 ${name.zh} 和 ${other.line} 的 ${other.name.zh} 英文名都是 ${name.en}`)
   return problems
 }
 
@@ -702,7 +738,7 @@ export function cityProblems({ pack: rawPack, network: rawNetwork, doors, forms,
   if (problems.length > 0) return problems
   const parts = [
     ['开门侧', doorProblems(doors, network)], ['站台形式', formProblems(forms, network)],
-    ['配车', fleetProblems(fleets, network)], ['供电', powerProblems(power, network.lines)], ['制式', guidewayGaps(pack, power)],
+    ['配车', fleetProblems(fleets, network)], ['供电', powerProblems(power, network.lines)], ['制式', guidewayGaps(pack, power)], ['轨距', gaugeGaps(pack, power)],
   ] as const
   for (const [name, list] of parts) problems.push(...list.map((words) => `${name}：${words}`))
   problems.push(...cityFleetProblems(fleets))

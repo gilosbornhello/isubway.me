@@ -1,0 +1,600 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种车，和承建方对应。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "wiki": {
+      "title": "Riyadh Metro",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392554952",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "六条线的开通日、班次、承建和车辆归属。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "ar-wiki": {
+      "title": "قطار الرياض",
+      "publisher": "阿拉伯文维基百科编者",
+      "url": "https://ar.wikipedia.org/w/index.php?oldid=78172329",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "阿拉伯文站名、最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "innovia": {
+      "title": "Innovia Metro",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1387531062",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "3 号线的车：Innovia Metro 300，第三轨、旋转电机、两节。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "siemens-ds": {
+      "title": "Metro Riyadh, Kingdom of Saudi Arabia",
+      "publisher": "Siemens Mobility",
+      "url": "https://www.mobility.siemens.com/global/en/portfolio/references/riyadh-metro.html",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "厂家资料页：1、2 号线列车的长宽、车门、最高速度、供电",
+      "licence": "厂家公开资料，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "rgi": {
+      "title": "Riyadh Metro",
+      "publisher": "Railway Gazette International",
+      "url": "https://www.railwaygazette.com/data/knowledge-hub/organisation-categories/metro/riyadh-metro/",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "网络概况：1435 mm 轨距、直流 750 V 第三轨、各线车辆和信号供货方",
+      "licence": "新闻网页，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "classes": {
+    "Inspiro（4 节）": {},
+    "Inspiro（2 节）": {},
+    "Innovia Metro 300": {},
+    "Alstom Metropolis": {}
+  },
+  "fleets": {
+    "r1-inspiro-4": {
+      "line": "r1",
+      "type": {
+        "value": "Inspiro（4 节）",
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "siemens-ds",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 75.712,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second",
+        "note": "连车钩，资料写约"
+      },
+      "widthM": {
+        "value": 2.74,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second",
+        "note": "门槛处"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second",
+        "note": "每节六扇，每侧三扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second",
+        "note": "设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second",
+        "note": "写最大起动加速度"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second",
+        "note": "写平均常用减速度"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用略高的 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "wiki",
+        "note": "条目写全自动、无人驾驶，没有写等级"
+      }
+    },
+    "r2-inspiro-2": {
+      "line": "r2",
+      "type": {
+        "value": "Inspiro（2 节）",
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "siemens-ds",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 2,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 37.856,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second",
+        "note": "连车钩，资料写约"
+      },
+      "widthM": {
+        "value": 2.74,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second",
+        "note": "门槛处"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second",
+        "note": "每节六扇，每侧三扇"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second",
+        "note": "设计 90"
+      },
+      "startAccelMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second",
+        "note": "写最大起动加速度"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.2,
+        "level": "public",
+        "source": "siemens-ds",
+        "hand": "second",
+        "note": "写平均常用减速度"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取比常用略高的 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "wiki",
+        "note": "条目写全自动、无人驾驶，没有写等级"
+      }
+    },
+    "r3-innovia-metro-300": {
+      "line": "r3",
+      "type": {
+        "value": "Innovia Metro 300",
+        "level": "public",
+        "source": "innovia",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "innovia",
+        "hand": "second",
+        "note": "条目写这是头一批改用旋转电机的"
+      },
+      "cars": {
+        "value": 2,
+        "level": "public",
+        "source": "innovia",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 36,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同网 4 到 6 号线两节车的 36 m 取"
+      },
+      "widthM": {
+        "value": 2.71,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同网 4 到 6 号线的 2.71 m 取"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "rgi",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ar-wiki",
+        "hand": "second",
+        "note": "条目给全网一个数"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "wiki",
+        "note": "条目写全自动、无人驾驶，没有写等级"
+      }
+    },
+    "r4-alstom-metropolis": {
+      "line": "r4",
+      "type": {
+        "value": "Alstom Metropolis",
+        "level": "public",
+        "source": "wiki",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 2,
+        "level": "public",
+        "source": "rgi",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 36,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.71,
+        "level": "public",
+        "source": "rgi",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按车长推，每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ar-wiki",
+        "hand": "second",
+        "note": "条目给全网一个数"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "wiki",
+        "note": "条目写全自动、无人驾驶，没有写等级"
+      }
+    },
+    "r5-alstom-metropolis": {
+      "line": "r5",
+      "type": {
+        "value": "Alstom Metropolis",
+        "level": "public",
+        "source": "wiki",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 2,
+        "level": "public",
+        "source": "rgi",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 36,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.71,
+        "level": "public",
+        "source": "rgi",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按车长推，每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ar-wiki",
+        "hand": "second",
+        "note": "条目给全网一个数"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "wiki",
+        "note": "条目写全自动、无人驾驶，没有写等级"
+      }
+    },
+    "r6-alstom-metropolis": {
+      "line": "r6",
+      "type": {
+        "value": "Alstom Metropolis",
+        "level": "public",
+        "source": "wiki",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "wiki",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 2,
+        "level": "public",
+        "source": "rgi",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 36,
+        "level": "public",
+        "source": "wiki",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.71,
+        "level": "public",
+        "source": "rgi",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，取同宽度地铁车常见的 3.6 m"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按车长推，每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "ar-wiki",
+        "hand": "second",
+        "note": "条目给全网一个数"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "wiki",
+        "note": "条目写全自动、无人驾驶，没有写等级"
+      }
+    }
+  },
+  "routes": {
+    "r1-sab-bank-to-ad-dar-al-baida": "r1-inspiro-4",
+    "r1-ad-dar-al-baida-to-sab-bank": "r1-inspiro-4",
+    "r2-king-saud-university-to-king-fahad-stadium": "r2-inspiro-2",
+    "r2-king-fahad-stadium-to-king-saud-university": "r2-inspiro-2",
+    "r3-jeddah-road-to-khashm-al-an": "r3-innovia-metro-300",
+    "r3-khashm-al-an-to-jeddah-road": "r3-innovia-metro-300",
+    "r4-kafd-to-airport-t1-2": "r4-alstom-metropolis",
+    "r4-airport-t1-2-to-kafd": "r4-alstom-metropolis",
+    "r5-ministry-of-education-to-national-museum": "r5-alstom-metropolis",
+    "r5-national-museum-to-ministry-of-education": "r5-alstom-metropolis",
+    "r6-kafd-to-an-naseem": "r6-alstom-metropolis",
+    "r6-an-naseem-to-kafd": "r6-alstom-metropolis"
+  },
+  "services": {}
+}

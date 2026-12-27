@@ -1,0 +1,80 @@
+{
+  "schema": "itrain.city-limits/1",
+  "version": "0.1.0",
+  "note": "分段限速，由 tools/city-build.ts 从 network.json 的轨道走向按弯道半径推出，全部是推定，不是这条线的真实限速。算法和上海同一套，见 data/shanghai/metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，null 是没有弯道限制，取代表列车的车速上限。没有查到这条线的设计最小半径，所以没有兜底，地图折线粗的地方可能偏低。超高和系数借新加坡陆路交通管理局 2010 年的设计标准，取绝对上限。各线实际设了多少没有查到。",
+  "sources": {
+    "lta-cdc": {
+      "title": "Civil Design Criteria for Road and Rail Transit Systems E/GD/09/106/A1",
+      "publisher": "Land Transport Authority（新加坡）",
+      "url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/civil_standards/pdf/DC_EGD09106A1_Overall.pdf",
+      "date": "2010-02",
+      "accessed": "2026-12-25",
+      "scope": "新加坡的线路设计标准，借来推弯道",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public"
+    },
+    "network": {
+      "title": "本城线网包：轨道走向",
+      "publisher": "OpenStreetMap contributors, ODbL 1.0",
+      "url": "data/istanbul/network.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "地图折线，半径只能估计",
+      "licence": "ODbL 1.0",
+      "level": "public"
+    },
+    "fleets": {
+      "title": "本城车辆配置：代表列车的车速上限",
+      "publisher": "isubway.me",
+      "url": "data/istanbul/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "全线最高速度，不是区间限速",
+      "licence": "本项目整理的事实",
+      "level": "inferred"
+    }
+  },
+  "method": {
+    "stepM": 10,
+    "windowM": 120,
+    "cantMm": 150,
+    "cantDeficiencyMm": 110,
+    "cantFactor": 11.82,
+    "roundKmh": 5,
+    "minLowM": 200,
+    "minHighM": 300,
+    "level": "inferred",
+    "source": "lta-cdc"
+  },
+  "network": "c693953a9eb53b5427a986c49255c53d8b918720e70f4e089e94270c69f05b00",
+  "routes": {
+  "m1a-yenikapi-to-ataturk-airport": {"topKmh":80,"lengthM":19952.57,"rows":[[6110,80,null],[6470,70,245],[7720,75,280],[8150,80,null],[8360,75,282],[19330,80,null],[19530,75,273],[19952.57,80,null]]},
+  "m1a-ataturk-airport-to-yenikapi": {"topKmh":80,"lengthM":19921.62,"rows":[[400,80,null],[610,75,275],[11570,80,null],[11780,75,280],[12230,80,null],[13600,75,260],[13810,70,240],[19180,80,null],[19390,75,269],[19921.62,80,null]]},
+  "m1b-yenikapi-to-kirazli": {"topKmh":80,"lengthM":14341.16,"rows":[[6110,80,null],[6470,70,244],[7720,75,280],[8140,80,null],[8350,75,274],[8730,80,null],[9050,70,236],[9810,80,null],[10020,75,266],[13320,80,null],[13710,70,245],[14341.16,80,null]]},
+  "m1b-kirazli-to-yenikapi": {"topKmh":80,"lengthM":14356.18,"rows":[[520,80,null],[920,75,257],[4050,80,null],[4430,75,280],[5200,80,null],[5540,70,239],[5740,50,135],[6210,75,280],[6670,80,null],[8030,75,262],[8240,70,240],[13610,80,null],[13820,75,270],[14356.18,80,null]]},
+  "m2-yenikapi-to-haciosman": {"topKmh":80,"lengthM":19581.96,"rows":[[660,80,null],[860,65,222],[10180,80,null],[10380,75,285],[15620,80,null],[15850,65,207],[18750,80,null],[18960,70,244],[19581.96,80,null]]},
+  "m2-haciosman-to-yenikapi": {"topKmh":80,"lengthM":19523.61,"rows":[[580,80,null],[790,70,241],[3690,80,null],[3960,60,188],[9200,80,null],[9400,75,267],[14700,80,null],[14910,75,261],[18680,80,null],[18880,65,203],[19523.61,80,null]]},
+  "m2s-sanayi-mahallesi-to-seyrantepe": {"topKmh":80,"lengthM":1456.47,"rows":[[1456.47,80,null]]},
+  "m2s-seyrantepe-to-sanayi-mahallesi": {"topKmh":80,"lengthM":1456.47,"rows":[[1456.47,80,null]]},
+  "m3-bakirkoy-sahil-to-kayasehir-merkez": {"topKmh":80,"lengthM":25394.39,"rows":[[870,80,null],[1080,65,216],[4100,80,null],[4310,70,232],[6060,80,null],[6260,75,285],[9210,80,null],[9410,75,270],[14290,80,null],[14490,75,257],[18930,80,null],[19130,55,154],[20110,80,null],[20320,70,244],[22310,80,null],[22520,70,232],[25394.39,80,null]]},
+  "m3-kayasehir-merkez-to-bakirkoy-sahil": {"topKmh":80,"lengthM":25280.6,"rows":[[1790,80,null],[2000,75,288],[2940,80,null],[3150,75,281],[3670,80,null],[3880,75,291],[5040,80,null],[5240,65,211],[6140,80,null],[6340,55,149],[10840,80,null],[11040,75,282],[19060,80,null],[19260,75,268],[22140,80,null],[22340,75,275],[24190,80,null],[24420,65,206],[25280.6,80,null]]},
+  "m4-kadikoy-to-sabiha-gokcen-airport": {"topKmh":80,"lengthM":32802.51,"rows":[[32802.51,80,null]]},
+  "m4-sabiha-gokcen-airport-to-kadikoy": {"topKmh":80,"lengthM":32758.07,"rows":[[32758.07,80,null]]},
+  "m5-uskudar-to-sultanbeyli": {"topKmh":80,"lengthM":28166.17,"rows":[[1620,80,null],[1940,75,289],[19370,80,null],[19570,75,287],[28166.17,80,null]]},
+  "m5-sultanbeyli-to-uskudar": {"topKmh":80,"lengthM":28195.34,"rows":[[8530,80,null],[8730,75,288],[28195.34,80,null]]},
+  "m6-levent-to-bogazici-universitesi-hisarustu": {"topKmh":80,"lengthM":3019.19,"rows":[[3019.19,80,null]]},
+  "m6-bogazici-universitesi-hisarustu-to-levent": {"topKmh":80,"lengthM":3021.79,"rows":[[3021.79,80,null]]},
+  "m7-mecidiyekoy-to-mahmutbey": {"topKmh":80,"lengthM":16946.81,"rows":[[6690,80,null],[6900,75,287],[14720,80,null],[14920,60,187],[16946.81,80,null]]},
+  "m7-mahmutbey-to-mecidiyekoy": {"topKmh":80,"lengthM":16970.42,"rows":[[2020,80,null],[2220,65,197],[10040,80,null],[10250,75,290],[16970.42,80,null]]},
+  "m7y-yildiz-to-mecidiyekoy": {"topKmh":80,"lengthM":2120.12,"rows":[[590,80,null],[800,70,227],[2120.12,80,null]]},
+  "m7y-mecidiyekoy-to-yildiz": {"topKmh":80,"lengthM":2077.47,"rows":[[1260,80,null],[1470,65,201],[2077.47,80,null]]},
+  "m8-bostanci-m8-to-parseller": {"topKmh":80,"lengthM":13823.39,"rows":[[13823.39,80,null]]},
+  "m8-parseller-to-bostanci-m8": {"topKmh":80,"lengthM":13813.94,"rows":[[13813.94,80,null]]},
+  "m9-atakoy-to-olimpiyat": {"topKmh":80,"lengthM":16689.59,"rows":[[3420,80,null],[3690,65,193],[8910,80,null],[9110,70,248],[10530,80,null],[10730,75,286],[12540,80,null],[12750,65,200],[13700,80,null],[13910,60,187],[16689.59,80,null]]},
+  "m9-olimpiyat-to-atakoy": {"topKmh":80,"lengthM":16709.43,"rows":[[2740,80,null],[2940,65,195],[3880,80,null],[4090,65,206],[7540,80,null],[7750,70,251],[12960,80,null],[13290,65,222],[14080,80,null],[14290,75,288],[16709.43,80,null]]},
+  "m11-gayrettepe-to-halkali": {"topKmh":120,"lengthM":68588.89,"rows":[[870,115,603],[1990,120,null],[2190,110,597],[5220,120,null],[5490,85,364],[9560,120,null],[9880,75,285],[11390,120,null],[11710,90,371],[12370,120,null],[12580,105,539],[13620,120,null],[13870,70,246],[14640,120,null],[14890,90,486],[15100,85,363],[19940,120,null],[20140,105,538],[22700,120,null],[22910,105,542],[25330,120,null],[25550,95,422],[27850,120,null],[28050,100,477],[30420,120,null],[30620,115,630],[36260,120,null],[36530,100,465],[37050,120,null],[37250,110,595],[40600,120,null],[40910,90,375],[41680,120,null],[42010,105,518],[43450,120,null],[43730,90,371],[46430,120,null],[46630,105,538],[47040,120,null],[47240,105,531],[52100,120,null],[52600,105,532],[52850,70,236],[55130,120,null],[55490,80,313],[56730,120,null],[57080,70,238],[63250,120,null],[63570,95,433],[64180,120,null],[64380,105,520],[68588.89,120,null]]},
+  "m11-halkali-to-gayrettepe": {"topKmh":120,"lengthM":68548.4,"rows":[[1510,120,null],[1710,115,636],[2300,120,null],[2510,110,599],[4180,120,null],[4380,115,615],[5000,120,null],[5270,90,374],[11480,120,null],[11830,65,213],[13060,120,null],[13400,80,327],[15680,120,null],[16430,75,276],[21320,120,null],[21520,110,562],[21900,120,null],[22120,100,496],[24890,120,null],[25150,80,310],[26560,120,null],[26860,110,571],[27720,120,null],[27990,80,325],[31310,120,null],[31510,110,569],[32010,115,613],[32230,100,478],[37820,120,null],[38300,90,407],[38550,95,428],[40470,120,null],[40770,100,456],[42920,120,null],[43150,90,410],[48280,120,null],[48490,105,512],[53420,120,null],[53810,85,354],[54620,120,null],[54890,75,284],[55850,120,null],[56070,105,546],[56760,120,null],[57140,90,372],[58650,120,null],[58920,70,246],[63040,120,null],[63260,90,380],[67610,120,null],[67810,110,572],[68548.4,120,null]]},
+  "m12-60-yil-parki-to-kazim-karabekir-m12": {"topKmh":80,"lengthM":12539.04,"rows":[[12539.04,80,null]]},
+  "m12-kazim-karabekir-m12-to-60-yil-parki": {"topKmh":80,"lengthM":12525.52,"rows":[[12525.52,80,null]]}
+  }
+}

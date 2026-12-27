@@ -15,21 +15,24 @@ import { thinned } from './city-viaducts.ts'
 import { createDecks, deckDetail, deckMaterial, type DeckLine } from './street-deck.ts'
 import { parkedIn, parkedVersion, type Parked } from './green-fill.ts'
 import { carLamp, createRuns, moversNear, settleRuns, VEHICLE_M, walkLamp, type Run, type Tide, type VehicleKind } from './street-flow.ts'
+import type { Roof } from './city-heights.ts'
+import { gateQueues } from './street-gates.ts'
 import { clearCrossings, clearWays, createTrackRoom, keptClear, SPLIT_ID } from './street-clear.ts'
+import { raiseWays, turnedOvers, type Over } from './street-over.ts'
 import { createWater, footprints, deckFixtures, entrancesOf, furnish, isVehicle, standsDry, type Fixture, type Lamp } from './street-furnish.ts'
-import { box, createKitLayer, createPools, FACE, half, Kit, kitMaterial, POOL, wheel, type Part, type Pose } from './street-kit.ts'
+import { box, createKitLayer, createPools, FACE, half, isCutThrough, Kit, kitMaterial, POOL, spanOf, wheel, type Part, type Pose } from './street-kit.ts'
 import { BARGE, BRAKES, dyesOf, fixtureOf, paintOf, placePerson, placeRider, VEHICLES } from './street-models.ts'
 import { createNet, isSketch, waysOfStreet, waysOfTiles, type Net, type Road, type Way } from './street-net.ts'
 import { farPaint, roadGeometry, roadPaint, type Chunk } from './street-paint.ts'
 import { footwaysOf, peopleNear, type Footways } from './street-people.ts'
-import { gatesOf, lotsOf, sideParked } from './street-lots.ts'
+import { gatesOf, lotsOf, sideParked, yardsOf } from './street-lots.ts'
 import { turned, turnedAll, turnedLines, turnedTile, turnPaving } from './street-side.ts'
 import { createSigns } from './street-signs.ts'
 
 // 沿途街景的画面。有真实路网的地方照真实的画，没有的地方画示意街道，两样用同一套画法。
 // 镜头附近的路、街具、车和人每走一段换一批，分几帧备好再换上；远处只留示意街道的一条带子。
 
-export interface StreetView { readonly focus: Flat; readonly distanceM: number; /** 游戏时间。车、人和灯只跟着它走 */ readonly timeS: number; /** 见 CityView.sight */ readonly sight?: Sight | null; /** 高峰有几成，0 至 1。不给当平常 */ readonly busy?: number }
+export interface StreetView { readonly focus: Flat; readonly distanceM: number; /** 游戏时间。车、人和灯只跟着它走 */ readonly timeS: number; /** 见 CityView.sight */ readonly sight?: Sight | null; /** 高峰有几成，0 至 1。不给当平常 */ readonly busy?: number; /** 见 CityView.workMs */ readonly workMs?: number }
 export interface StreetCount { readonly cars: number; readonly people: number; readonly props: number; readonly blocks: number; readonly trees: number; /** 画出来的零件 */ readonly parts: number }
 export interface StreetLayer {
   readonly group: Group
@@ -51,14 +54,22 @@ export interface StreetLayerOptions {
   readonly dropBlocks: (lot: Lot, role: 'near' | 'tree') => void
   /** 沿线真实街道。没有就全用示意 */
   readonly tiles?: StreetTiles | null
+  /** 登记过的湖、江和海湾，街具不立在里面 */
+  readonly isInLake?: (x: number, z: number) => boolean
   /** 高架桥面，宽的在先。标线、护栏、声屏障和灯都照它画 */
   readonly decks?: readonly DeckLine[]
   /** 贴地和高架的轨道，y 是轨面高度，见 lowTracks。路、人、车和立着的东西都给它让开 */
   readonly rails?: readonly (readonly Point[])[]
+  /** 路堑上面的平桥，见 city-heights.ts */
+  readonly roofs?: readonly Roof[]
+  /** 有轨电车的平交道口 */
+  readonly gates?: readonly Roof[]
+  /** 从贴地的轨道上面抬起来过去的路 */
+  readonly overs?: readonly Over[]
 }
 
 /** 楼摆到这么远，要盖住 city.ts 里细楼的范围；小东西和车近得多 */
-const BLOCKS_M = 2450, TREES_M = 1150, PROPS_M = 900, YARD_CARS_M = 480, CARS_M = 760, ROADS_M = 1000, PEOPLE_M = 270, THINGS_M = 780, DECK_M = 800
+const BLOCKS_M = 2450, TREES_M = 1150, PROPS_M = 900, YARD_CARS_M = 480, /** 镜头或剖口挪开这么远才把立着的东西重摆一遍 */ REDRESS_M = 8, CARS_M = 760, ROADS_M = 1000, PEOPLE_M = 270, THINGS_M = 780, DECK_M = 800
 /** 这么近的路分出路缘 */
 const CURB_M = 340
 /** 镜头挪这么远换一批。格点固定，同一处总是同一批 */
@@ -113,15 +124,19 @@ function createRoadMap(ways: readonly Way[]) {
   }
 }
 type RoadMap = ReturnType<typeof createRoadMap>
+/** 人和一盏红绿灯多大。灯跟着灯杆收，灯杆的横臂伸出几米 */
+const PERSON_M = [1.9, 0.4, 0.4] as const, LAMP_M = [1, 6, 6] as const
 /** 备好的一批 */
 interface Scene { readonly net: Net; readonly runs: readonly Run[]; readonly stops: readonly Fixture[]; readonly lamps: readonly Lamp[]; readonly footways: Footways; readonly fixtures: readonly Fixture[] }
 
 /** 看得见的范围，边上多留一圈：转头时不必每一度都重摆 */
 const inSight = (sight: Sight | null, x: number, y: number, z: number, spareM: number): boolean => !sight || sight.exact.every(([a, b, c, d]) => a * x + b * y + c * z + d > -spareM)
 
-export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBlocks, tiles = null, decks = [], rails = [] }: StreetLayerOptions): StreetLayer {
+export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBlocks, isInLake, tiles = null, decks = [], rails = [], roofs = [], gates = [], overs = [] }: StreetLayerOptions): StreetLayer {
   /** 和路一样在翻过来的一面算 */
-  const room = createTrackRoom(rails.map(turnedAll)), isOnTrack = (own: Flat) => room.touches(turned(own))
+  const turnedRoof = ({ a, b, via = [] }: Roof): Roof => ({ a: turned(a), b: turned(b), via: via.map(turned) })
+  const room = createTrackRoom(rails.map(turnedAll), roofs.map(turnedRoof), gates.map(turnedRoof)), isOnTrack = (own: Flat) => room.touches(turned(own))
+  const lifted = turnedOvers(overs), highAt = (p: Flat): number => Math.max(0, ...lifted.map(({ lift }) => lift(p))), raise = (own: Fixture): Fixture => { const y = highAt(own); return y > 0 ? { ...own, y: own.y + y } : own }
   const group = new Group(), hole = { value: new Vector4(0, 0, ROADS_M, 0) }, yard = yardMaterial(uniforms, hole), far = farPaint(uniforms, 3.4, 2.4, STREET.halfM, hole), paving = roadPaint(uniforms, hole), boxes = kitMaterial(uniforms, false), drums = kitMaterial(uniforms, true)
   const flat = (geometry: BufferGeometry, material: Material, order: number): Mesh => {
     const mesh = new Mesh(geometry, material)
@@ -165,7 +180,7 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
   let decksHere: readonly Street[] = [], real: RoadMap = createRoadMap([]), counted = { props: 0, blocks: 0, trees: 0 }, carCount = 0, peopleCount = 0, isDisposed = false
   let roadsNow: { readonly chunks: readonly Chunk[]; readonly all: ArrayLike<number> } = { chunks: [], all: [] }
   /** 街具是照哪个镜头摆的 */
-  let dressed: { readonly x: number; readonly y: number; readonly z: number; readonly axis: readonly number[]; readonly isNear: boolean; readonly version: number } | null = null
+  let dressed: { readonly x: number; readonly y: number; readonly z: number; readonly axis: readonly number[]; readonly isNear: boolean; readonly version: number; /** 剖口的中点和宽 */ readonly cut: readonly number[] } | null = null
   /** 用地里停着的车，近处的压一块影子 */
   let parkedNear: readonly Parked[] = []
 
@@ -198,12 +213,12 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
     const isIn = (p: Flat, reachM: number) => Math.hypot(p.x - at.x, p.z - at.z) < reachM
     // 以下凡是和路有关的都在翻过来的一面算，there 是镜头在那一面的位置；map、楼、树和桥面在原来的一面
     const there = turned(at), kindThere = (p: Flat) => kindAt(turned(p)), flipped = own.map(turnedTile)
-    const isBuilt = footprints(own), cleared = yield* clearWays(waysOfTiles(flipped, kindThere).filter((way) => isWithin(way, there, roadsM + 120)), room, (p) => isBuilt(turned(p)), new Set(flipped.flatMap(({ roads: list }) => list.filter(({ bridge, layer }) => bridge || layer > 0).map(({ id }) => id)))), { ways } = cleared
+    const isBuilt = footprints(own), cleared = yield* clearWays(raiseWays(waysOfTiles(flipped, kindThere), lifted).filter((way) => isWithin(way, there, roadsM + 120)), room, (p) => isBuilt(turned(p)), new Set(flipped.flatMap(({ roads: list }) => list.filter(({ bridge, layer }) => bridge || layer > 0).map(({ id }) => id)))), { ways } = cleared
     yield
     const map = createRoadMap(turnedLines(ways)), bare = plan.near(at.x, at.z, roadsM + 200).flatMap(waysOfStreet).filter((way) => isWithin(way, at, roadsM + 200) && isBare(way, map)), sketches = turnedLines(bare)
     yield
-    const wet = createWater(own), isWet = (p: Flat) => wet(turned(p)), spots = flipped.flatMap((tile) => tile.spots).filter((spot) => isIn(turned(spot.at), thingsM)), { gates, aprons } = entrancesOf(spots, ways, (p) => { const { x, z } = turned(p); return tiles?.covers(x, z) ?? false }, isWet)
-    const isFree = (p: Flat, spareM: number) => { const q = turned(p); return !room.touches(p, spareM) && !map.touches(q.x, q.z, spareM) && !wet(q) && !isBuilt(q) && !isStood(q, 2.4) }
+    const wet = createWater(own, isInLake), isWet = (p: Flat) => wet(turned(p)), spots = flipped.flatMap((tile) => tile.spots).filter((spot) => isIn(turned(spot.at), thingsM)), { gates, aprons } = entrancesOf(spots, ways, (p) => { const { x, z } = turned(p); return tiles?.covers(x, z) ?? false }, isWet)
+    const isYard = yardsOf(own), isFree = (p: Flat, spareM: number) => { const q = turned(p); return !room.touches(p, spareM) && !room.isGate?.(p) && !isYard(q) && !map.touches(q.x, q.z, spareM) && !wet(q) && !isBuilt(q) && !isStood(q, 2.4) }
     yield
     const lots = lotsOf(flipped, (p) => isIn(turned(p), thingsM), isFree, kindThere)
     yield
@@ -212,7 +227,10 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
     const runs = createRuns(net)
     yield
     yield* settleRuns(runs)
-    const paved = turnPaving(yield* roadGeometry(net, (road) => isWithin(road, there, roadsM), (road) => isWithin(road, there, CURB_M)))
+    const lay = (isUp: boolean) => roadGeometry(net, (road) => (road.lift !== undefined) === isUp && isWithin(road, there, roadsM), (road) => isWithin(road, there, CURB_M)), paved = turnPaving(yield* lay(false))
+    // 抬起来的路面写不了深度，和高架桥面一起排在桥身后面画
+    const high = lifted.length > 0 ? yield* lay(true) : null, upAt = high?.geometry.getAttribute('position').array ?? []
+    for (let i = 0; i < upAt.length; i += 3) upAt[i + 1] = (upAt[i + 1] ?? 0) + highAt({ x: upAt[i] ?? 0, z: upAt[i + 2] ?? 0 })
     yield
 
     const decksNear = decks.filter((deck) => isWithin(deck, at, decksM))
@@ -225,7 +243,9 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
     for (const street of plan.near(at.x, at.z, blocksM)) for (let m = 50; m < street.lengthM + 50; m += 100) {
       if (!isIn(pointOn(street, Math.min(m, street.lengthM)), blocksM)) continue
       const cell = frontsOf(street, m - 50, Math.min(street.lengthM, m + 49), plan, cells)
-      for (const block of cell.blocks) if (!isTaken(block) && isOffRoad(block, map) && !isOnTrack(block)) blocks.push(block)
+      const isFit = (block: Block) => !isTaken(block) && isOffRoad(block, map) && !isOnTrack(block), lost = cell.blocks.filter((block) => !isFit(block))
+      // 楼身让了路，压在它上面的机房和塔楼也不留在半空
+      for (const block of cell.blocks) if (isFit(block) && !(block.baseM > 0 && lost.some((low) => low.baseM < block.baseM && Math.hypot(low.x - block.x, low.z - block.z) < Math.max(low.eastWestM, low.northSouthM) / 2))) blocks.push(block)
       for (const tree of cell.trees) if (isIn(tree, TREES_M) && !isTaken(tree) && !map.touches(tree.x, tree.z, 1.5) && !isOnTrack(tree)) trees.push(tree)
       for (const prop of cell.props) if (isIn(prop, PROPS_M) && prop.kind !== 'lamp' && !tiles?.covers(prop.x, prop.z) && !map.touches(prop.x, prop.z, Math.max(prop.alongM, prop.acrossM) / 2 + 3) && !isOnTrack(prop)) props.push(prop)
       yield
@@ -238,7 +258,7 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
     yield
     const allWays = footwaysOf(net, (p) => isBuilt(turned(p)))
     yield
-    const footways = clearCrossings(allWays, room)
+    const queues = gateQueues(ways, room, (p) => !room.touches(p, 1) && !isBuilt(turned(p)) && !wet(turned(p))), footways = { ...clearCrossings(allWays, room), waits: queues.people }
     yield
     // 树池跟着示意街道的行道树；真实街道的树和树池由别处种
     const pits: Fixture[] = []
@@ -249,7 +269,7 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
     yield
     const parked = sideParked(net.roads.filter(isDressed), isFree), gated = gatesOf(spots, ways, isFree)
     yield
-    const standing = yield* keptClear([...furniture.fixtures.filter(isDry), ...lots.cars, ...parked, ...gated, ...pits], room, sizeOf, offRoad), poles = standing.filter(({ kind }) => kind === 'signalPole' || kind === 'walkPole' || kind === 'signPole')
+    const standing = yield* keptClear([...[...furniture.fixtures.filter(isDry), ...parked].map(raise), ...lots.cars, ...queues.cars, ...gated, ...pits], room, sizeOf, offRoad), poles = standing.filter(({ kind }) => kind === 'signalPole' || kind === 'walkPole' || kind === 'signPole')
     const fixtures: Fixture[] = [...turnedAll([...standing, ...cleared.fences, ...rest.fences]), ...things.map((p): Fixture => ({ kind: p.kind, x: p.x, y: p.baseM + (p.kind === 'busStop' ? 0.14 : 0), z: p.z, turnRad: p.turnRad, tone: p.tone, ...(p.kind !== 'busStop' && { size: [p.alongM, p.heightM, p.acrossM] as const }) })), ...yield* deckFixtures(decksNear, deckLanes, at, decksM)]
     // 等车的人在翻过来的一面算，灯和路牌直接画
     furniture.stops.push(...turnedAll(stops.map((p): Fixture => ({ kind: 'busStop', x: p.x, y: 0.14, z: p.z, turnRad: p.turnRad, tone: p.tone }))))
@@ -264,7 +284,7 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
       if (sheet) { sheet.geometry.dispose(); sheet.geometry = geometry } else sheet = flat(geometry, paving, ORDER.near)
       roadsNow = { chunks, all }
       for (const { mesh } of deckParts) { mesh.removeFromParent(); mesh.geometry.dispose() }
-      deckParts = [cropped(flat(decked.walls, concrete, ORDER.wall)), cropped(flat(decked.paint, paving, ORDER.deck))]
+      deckParts = [cropped(flat(decked.walls, concrete, ORDER.wall)), cropped(flat(decked.paint, paving, ORDER.deck)), ...(high ? [cropped(flat(turnPaving(high).geometry, paving, ORDER.deck))] : [])]
       hole.value.set(at.x, at.z, roadsM, 1)
       scene = { net, runs, stops: furniture.stops, lamps, footways, fixtures }
       real = map
@@ -281,14 +301,14 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
   }
   function sideOf(road: Road, at: Flat): number { const p = pointOn({ points: road.points.map(({ x, z }) => ({ x, y: 0, z })), at: road.at }, closestOn({ points: road.points.map(({ x, z }) => ({ x, y: 0, z })), at: road.at }, at.x, at.z)), offM = (at.z - p.z) * Math.cos(p.turnRad) - (at.x - p.x) * Math.sin(p.turnRad); return Math.hypot(at.x - p.x, at.z - p.z) > Math.abs(offM) + 0.1 ? Infinity : offM }
 
-  function arrange(focus: Flat): void {
+  function arrange(focus: Flat, workMs: number, isHurried: boolean): void {
     const movedM = anchor ? Math.max(Math.abs(focus.x - anchor.x), Math.abs(focus.z - anchor.z)) : Infinity, isMoved = movedM > MOVE_M * 0.75
     if (isMoved) anchor = { x: Math.round(focus.x / MOVE_M) * MOVE_M, z: Math.round(focus.z / MOVE_M) * MOVE_M }
     const at = anchor ?? focus, here = tiles?.near(at.x, at.z, ROADS_M) ?? []
     if (isMoved || here.length !== tilesNow.length || here.some((tile) => !tilesNow.includes(tile))) {
       tilesNow = here
       // 换线、跳站一下子到了别处：先摆跟前的，再补远的。都分成小步，摆好之前上一批还在
-      isFirst = movedM > JUMP_M || (isFirst && work !== null)
+      isFirst = !isHurried && (movedM > JUMP_M || (isFirst && work !== null))
       work = gather(at, isFirst ? FIRST_M : BLOCKS_M, here)
       decksHere = [...roads.filter((road) => { const p = pointOn(road, closestOn(road, at.x, at.z)); return Math.hypot(p.x - at.x, p.z - at.z) < CARS_M + MOVE_M })]
     }
@@ -302,14 +322,16 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
       work = isFirst ? gather(at, BLOCKS_M, tilesNow) : null
       isFirst = false
       return
-    } while (performance.now() - startMs < WORK_MS)
+    } while (performance.now() - startMs < workMs)
   }
 
   // ---- 每帧 ----
 
+  /** 摆一件立着的东西。剖口碰到的整件不摆；隔几米才重摆一遍，所以宽放这几米 */
+  function stand(parts: readonly Part[], pose: Pose, awayM: number): void { if (!isCutThrough(uniforms, pose, spanOf(parts), REDRESS_M)) still.kit.place(parts, pose, awayM) }
   /** 单位大小的东西按三边拉长 */
   function placeSized(parts: readonly Part[], pose: Pose, [long, high, wide]: readonly [number, number, number], awayM: number): void {
-    still.kit.place(parts.map((p) => ({ ...p, x: p.x * long, y: p.y * high, z: p.z * wide, long: p.long * long, high: p.high * high, wide: p.wide * wide, front: p.front * long, back: p.back * long, side: p.side * wide })), pose, awayM)
+    stand(parts.map((p) => ({ ...p, x: p.x * long, y: p.y * high, z: p.z * wide, long: p.long * long, high: p.high * high, wide: p.wide * wide, front: p.front * long, back: p.back * long, side: p.side * wide })), pose, awayM)
   }
   /** 路面只交看得见的几段，先后不变 */
   function crop(sight: Sight | null): void {
@@ -324,9 +346,9 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
   }
   /** 镜头挪开几米或转过几度，把立着的东西和路面重挑一遍，只摆看得见的 */
   function dress(sight: Sight | null, isNear: boolean): void {
-    const eye = uniforms.eyeAt.value, axis = sight?.exact.flatMap(([a, b, c]) => [a, b, c]) ?? []
-    if (dressed && dressed.isNear === isNear && dressed.version === parkedVersion() && Math.hypot(dressed.x - eye.x, dressed.y - eye.y, dressed.z - eye.z) < 8 && axis.length === dressed.axis.length && axis.every((v, i) => Math.abs(v - (dressed?.axis[i] ?? 0)) < 0.06)) return
-    dressed = { x: eye.x, y: eye.y, z: eye.z, axis, isNear, version: parkedVersion() }
+    const { eyeAt: { value: eye }, cover: { value: [, middle] }, coverM: { value: { y: cutM } } } = uniforms, axis = sight?.exact.flatMap(([a, b, c]) => [a, b, c]) ?? [], cut = cutM > 0 ? [middle?.x ?? 0, middle?.y ?? 0, cutM] : [0, 0, 0]
+    if (dressed && dressed.isNear === isNear && dressed.version === parkedVersion() && Math.hypot(dressed.x - eye.x, dressed.y - eye.y, dressed.z - eye.z) < REDRESS_M && Math.hypot(...cut.map((v, i) => v - (dressed?.cut[i] ?? 0))) < REDRESS_M && axis.length === dressed.axis.length && axis.every((v, i) => Math.abs(v - (dressed?.axis[i] ?? 0)) < 0.06)) return
+    dressed = { x: eye.x, y: eye.y, z: eye.z, axis, isNear, version: parkedVersion(), cut }
     crop(sight)
     still.kit.clear()
     for (const b of barges) { const awayM = Math.hypot(b.x - eye.x, b.z - eye.z); if (awayM < 6000 && inSight(sight, b.x, 0, b.z, 40 + awayM * 0.1)) still.kit.place(BARGE, { x: b.x, y: 0, z: b.z, turnRad: b.turnRad, dyes: dyesOf('barge', b.tone) }, awayM) }
@@ -335,10 +357,10 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
       if (awayM > PROPS_M || !inSight(sight, x, y, z, 18 + awayM * 0.1)) continue
       const isCar = isVehicle(kind), pose = { x, y, z, turnRad, dyes: isCar ? paintOf(kind, tone) : dyesOf(kind, tone), isTurned }, nearM = Math.max(0, awayM - 9), parts = isCar ? VEHICLES[kind] : fixtureOf(kind)
       if (size) placeSized(parts, pose, size, nearM)
-      else still.kit.place(parts, pose, nearM)
+      else stand(parts, pose, nearM)
     }
     parkedNear = isNear ? tilesNow.flatMap(parkedIn).filter(({ x, z }) => { if (isOnTrack({ x, z })) return false; const awayM = Math.hypot(x - eye.x, z - eye.z); return awayM < YARD_CARS_M && inSight(sight, x, 0, z, 18 + awayM * 0.1) }) : []
-    for (const { kind, x, z, turnRad, tone } of parkedNear) still.kit.place(VEHICLES[kind], { x, y: 0.01, z, turnRad, dyes: paintOf(kind, tone) }, Math.max(0, Math.hypot(x - eye.x, eye.y, z - eye.z) - 9))
+    for (const { kind, x, z, turnRad, tone } of parkedNear) stand(VEHICLES[kind], { x, y: 0.01, z, turnRad, dyes: paintOf(kind, tone) }, Math.max(0, Math.hypot(x - eye.x, eye.y, z - eye.z) - 9))
     still.layer.fill(still.kit)
   }
   function drive(focus: Flat, timeS: number, tide: Tide, sight: Sight | null): void {
@@ -348,16 +370,14 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
     carCount = peopleCount = 0
     /** 快到看不见的地方渐渐收掉，不在边上忽然没了 */
     const fade = (x: number, z: number, reachM: number, overM: number) => Math.max(0, Math.min(1, (reachM - Math.hypot(x - focus.x, z - focus.z)) / overM))
-    /** 列车上方剖开的一截桥面上没有车：开近切口就收掉，不切成半辆 */
-    const { cover: { value: line }, coverM: { value: open } } = uniforms, segment = (p: { x: number; y: number } | undefined, q: { x: number; y: number } | undefined, x: number, z: number): number => { if (!p || !q) return Infinity; const dx = q.x - p.x, dz = q.y - p.y, t = Math.max(0, Math.min(1, ((x - p.x) * dx + (z - p.y) * dz) / Math.max(1e-4, dx * dx + dz * dz))); return Math.hypot(p.x + dx * t - x, p.y + dz * t - z) }
-    const roofed = (x: number, y: number, z: number): number => (open.y <= 0 || y < open.x ? 1 : Math.max(0, Math.min(1, (Math.min(segment(line[0], line[1], x, z), segment(line[1], line[2], x, z)) - open.y - 4) / 10)))
     const putVehicle = (kind: VehicleKind, x: number, y: number, z: number, turnRad: number, shownAs: number, tone: number, rolledM: number, isBraking: boolean, isRiding: boolean): void => {
       carCount++
-      const scale = Math.min(shownAs, fade(x, z, CARS_M, 70), roofed(x, y, z))
-      if (scale <= 0.02) return
+      const scale = Math.min(shownAs, fade(x, z, CARS_M, 70))
+      const isBike = kind === 'ebike' || kind === 'bike' || kind === 'trike', [highM, longWayM, wideWayM] = spanOf(VEHICLES[kind])
+      if (scale <= 0.02 || isCutThrough(uniforms, { x, y, z, turnRad }, [isBike ? PERSON_M[0] : highM, longWayM, wideWayM])) return
       const awayM = away(x, y, z)
       if (!inSight(sight, x, y, z, 9)) return
-      const pose = { x, y, z, turnRad, scale, dyes: paintOf(kind, tone), spinRad: rolledM / 0.33, isTurned: IS_LEFT }, longM = VEHICLE_M[kind], isBike = kind === 'ebike' || kind === 'bike' || kind === 'trike'
+      const pose = { x, y, z, turnRad, scale, dyes: paintOf(kind, tone), spinRad: rolledM / 0.33, isTurned: IS_LEFT }, longM = VEHICLE_M[kind]
       kit.place(VEHICLES[kind], pose, awayM)
       if (isBraking) kit.place(BRAKES[kind] ?? [], pose, awayM)
       if (isBike && isRiding) placeRider(kit, { x, y, z, turnRad, tone, stepRad: rolledM * 1.9, stride: 1, shown: scale }, kind === 'bike', awayM)
@@ -370,7 +390,7 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
       }
     }
     for (const { kind, x, z, turnRad } of parkedNear) if (away(x, 0, z) < 220) pools.add(x, 0.022, z, turnRad, VEHICLE_M[kind] + 0.9, kind === 'truck' ? 3.3 : 2.8, POOL.shade, 0.5 * (1 - 0.5 * night))
-    if (scene) for (const m of turnedAll(moversNear(scene.runs, turned(focus), CARS_M, timeS, tide))) putVehicle(m.kind, m.x, 0.01, m.z, m.turnRad, m.shown, m.tone, m.rolledM, m.isBraking, true)
+    if (scene) for (const m of turnedAll(moversNear(scene.runs, turned(focus), CARS_M, timeS, tide))) putVehicle(m.kind, m.x, m.y + 0.01, m.z, m.turnRad, m.shown, m.tone, m.rolledM, m.isBraking, true)
     // 快速路、大桥照旧；真实的路已经画出来的地方，地面上的这一批让开
     const express = carsNear(decksHere, focus, CARS_M, timeS).filter((car) => car.y > 1 || (!real.touches(car.x, car.z, 4) && !isOnTrack(car))).map((car) => {
       const own = car.id.split(':')[0] ?? '', deck = deckIds.get(Number(own)), byM = deck ? deckLanes.laneOffM(deck, closestOn(deck, car.x, car.z), car.lane === 0 ? 0 : 1, chance(Number(car.id.split(':')[2] ?? 0), car.lane, 263)) - (LANES[car.lane]?.offM ?? 0) : 0
@@ -386,13 +406,13 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
         const body = turned(own)
         peopleCount++
         const awayM = away(body.x, body.y, body.z)
-        if (!inSight(sight, body.x, body.y, body.z, 3)) continue
+        if (!inSight(sight, body.x, body.y, body.z, 3) || isCutThrough(uniforms, body, PERSON_M)) continue
         placePerson(kit, { ...body, shown: Math.min(body.shown, fade(body.x, body.z, PEOPLE_M, 30)) }, awayM)
         if (awayM < 120) pools.add(body.x, body.y + 0.012, body.z, 0, 0.75, 0.75, POOL.shade, 0.42)
       }
       for (const { x, y, z, turnRad, node, phase, walks } of scene.lamps) {
         const awayM = away(x, y, z)
-        if (awayM > 700 || !inSight(sight, x, y, z, 2)) continue
+        if (awayM > 700 || !inSight(sight, x, y, z, 2) || isCutThrough(uniforms, { x, y, z, turnRad }, LAMP_M, REDRESS_M)) continue
         const lit = walks ? (walkLamp(node, walks, timeS) ? 2 : 0) : carLamp(node, phase, timeS), up = walks ? (lit === 2 ? 0 : 0.36) : (2 - lit) * 0.36, lamp = awayM < 90 ? LAMPS[lit] : LAMPS_FAR[lit]
         // 圆灯的轴横着，转过来朝着来车
         const asideM = HERE?.fixtures.signal.isFlat && !walks ? (1 - lit) * 0.4 : null
@@ -405,11 +425,11 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
 
   return {
     group,
-    update({ focus, distanceM, timeS, sight = null, busy = 0.5 }) {
+    update({ focus, distanceM, timeS, sight = null, busy = 0.5, workMs }) {
       if (isDisposed) return
       const isNear = distanceM < FAR_M, isWorn = distanceM < STREET_SEEN_M
       for (const { mesh, crop } of surfaces) { mesh.visible = isWorn; if (isWorn) crop(sight) }
-      if (isWorn) arrange(focus)
+      if (isWorn) arrange(focus, workMs ?? WORK_MS, workMs !== undefined)
       if (scene) hole.value.w = Math.max(0, Math.min(1, (FAR_M - distanceM) / 900))
       if (sheet) sheet.visible = isWorn && hole.value.w > 0
       for (const { mesh, crop } of deckParts) { mesh.visible = isWorn && hole.value.w > 0; if (mesh.visible) crop(sight) }

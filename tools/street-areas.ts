@@ -17,8 +17,10 @@ const LANDUSE: Readonly<Record<string, AreaKind>> = {
   aquaculture: 'water', cemetery: 'grass', greenfield: 'grass', logistics: 'industrial',
 }
 const NATURAL: Readonly<Record<string, AreaKind>> = { water: 'water', wood: 'wood', grassland: 'grass', scrub: 'grass', heath: 'grass' }
+/** 湿地里长树的当树林；光是泥滩的不画，只当没有楼，见 readFlats */
+const WOODED: ReadonlySet<string> = new Set(['mangrove', 'swamp']), BARE_FLATS: ReadonlySet<string> = new Set(['tidalflat', 'mud'])
 /** 从下往上叠 */
-const ORDER: readonly AreaKind[] = ['residential', 'industrial', 'commercial', 'school', 'railway', 'construction', 'farmland', 'park', 'wood', 'grass', 'garden', 'water', 'plaza', 'pitch', 'parking']
+const ORDER: readonly AreaKind[] = ['residential', 'industrial', 'commercial', 'school', 'railway', 'construction', 'farmland', 'park', 'wood', 'grass', 'wetland', 'garden', 'water', 'plaza', 'pitch', 'parking']
 /** 只有中线的河沟按这个宽度画，推定 */
 const STREAM_M: Readonly<Record<string, number>> = { river: 20, canal: 12, stream: 5, ditch: 2.5, drain: 2.5 }
 const TREE_ROW_M = 7
@@ -32,6 +34,7 @@ export function areaKind(tags: Tags): AreaKind | null {
   if (amenity === 'parking') return ['underground', 'multi-storey', 'rooftop', 'street_side'].includes(tags['parking'] ?? '') ? null : 'parking'
   if (tags['waterway'] === 'riverbank' || tags['waterway'] === 'dock') return 'water'
   if (tags['place'] === 'square' || tags['highway'] === 'pedestrian' || tags['highway'] === 'footway' && tags['area'] === 'yes') return 'plaza'
+  if (tags['natural'] === 'wetland') return BARE_FLATS.has(tags['wetland'] ?? '') ? null : WOODED.has(tags['wetland'] ?? '') ? 'wood' : 'wetland'
   return LEISURE[tags['leisure'] ?? ''] ?? NATURAL[tags['natural'] ?? ''] ?? LANDUSE[tags['landuse'] ?? ''] ?? null
 }
 const m2Of = (ring: readonly Step[]): number => metres(metres(Math.abs(areaOf(ring))))
@@ -40,7 +43,7 @@ const m2Of = (ring: readonly Step[]): number => metres(metres(Math.abs(areaOf(ri
 export interface WholeArea { osm: string; kind: AreaKind; isSeen?: boolean; /** 由股道外扩的 */ isStrip?: boolean; name: string | undefined; shape: Shape; ring: Ring; m2: number }
 
 /** 大片空地：上面没有成排的楼。岛和宫殿院落另算 */
-export const GROUND: ReadonlySet<AreaKind> = new Set<AreaKind>(['water', 'park', 'garden', 'plaza'])
+export const GROUND: ReadonlySet<AreaKind> = new Set<AreaKind>(['water', 'park', 'garden', 'plaza', 'wetland'])
 const LEAST_GROUND_M2 = 1000
 export function readAreas({ pack, place, reach, far }: City, broken: string[]): WholeArea[] {
   const near = (points: readonly Step[]): boolean => {
@@ -120,10 +123,10 @@ function patches(shape: Shape, isBlank: (ring: readonly Step[]) => boolean): Sha
 }
 
 /** 按格子切开，去掉洞，化简。reach 外的格子不要 */
-export function cutAreas(areas: readonly WholeArea[], hasTile: (i: number, j: number) => boolean, dropped: string[], isBlank: (ring: readonly Step[]) => boolean = () => true): Map<string, DraftArea[]> {
+export function cutAreas(areas: readonly WholeArea[], hasTile: (i: number, j: number) => boolean, dropped: string[], isBlank: (ring: readonly Step[]) => boolean = () => true, /** 离露天轨道远，边线可以粗一倍 */ isAway: (ring: readonly Step[]) => boolean = () => false): Map<string, DraftArea[]> {
   const out = new Map<string, DraftArea[]>()
   for (const { osm, kind, name, shape, isSeen, isStrip } of areas) {
-    const { x0, z0, x1, z1 } = boxOf(shape.outer), tolerance = steps(isSeen ? SEEN_TOLERANCE_M : isStrip ? STRIP_TOLERANCE_M : kind === 'water' || kind === 'farmland' ? 0.9 : 0.6), leastM2 = isSeen ? SEEN_LEAST_M2 : LEAST_M2
+    const { x0, z0, x1, z1 } = boxOf(shape.outer), tolerance = steps(isSeen ? SEEN_TOLERANCE_M : isStrip ? STRIP_TOLERANCE_M : kind === 'wetland' ? WETLAND_TOLERANCE_M : kind === 'water' || kind === 'farmland' ? 0.9 : 0.6), leastM2 = isSeen ? SEEN_LEAST_M2 : LEAST_M2
     let columns: { i: number; shapes: Shape[] }[] = [], rest = [shape]
     for (let i = Math.floor(x0 / STEPS); i <= Math.floor(x1 / STEPS); i++) {
       if ((i + 1) * STEPS > x1) { columns.push({ i, shapes: rest }); break }
@@ -138,7 +141,7 @@ export function cutAreas(areas: readonly WholeArea[], hasTile: (i: number, j: nu
         const isLast = (j + 1) * STEPS > z1, halves = isLast ? own.map((s): [Shape[], Shape[]] => [[s], []]) : own.map((s) => split(s, 1, (j + 1) * STEPS))
         own = halves.flatMap(([, high]) => high)
         if (!hasTile(i, j)) continue
-        for (const ring of halves.flatMap(([low]) => low).flatMap((s) => (isSeen ? patches(s, isBlank) : [s])).flatMap((s) => withoutHoles(s)).flatMap((r) => simpleRings(r, tolerance))) {
+        for (const ring of halves.flatMap(([low]) => low).flatMap((s) => (isSeen ? patches(s, isBlank) : [s])).flatMap((s) => withoutHoles(s)).flatMap((r) => simpleRings(r, isAway(r) ? Math.max(tolerance, AWAY_TOLERANCE) : tolerance))) {
           if (m2Of(ring) < leastM2) continue
           const key = `${i},${j}`, list = out.get(key) ?? []
           list.push({ kind, ring, name, ...(isSeen || isStrip ? { outlineLevel: 'inferred' as const } : {}) })
@@ -159,17 +162,29 @@ export function cutAreas(areas: readonly WholeArea[], hasTile: (i: number, j: nu
   return out
 }
 
+/** 湿地本来就没有清楚的边 */
+const WETLAND_TOLERANCE_M = 3
+/** 放不下的城市，离露天轨道远的用地边线 */
+const AWAY_TOLERANCE = steps(1.2)
 /** 外扩的带子按 4 m 小格描边，锯齿抹平 */
 const STRIP_TOLERANCE_M = 3
 /** 卫星影像分出来的地表。分辨率 10 m，边上的锯齿抹平；太碎的不要 */
 const SEEN_TOLERANCE_M = 6, SEEN_LEAST_M2 = 900
-const SEEN: Readonly<Record<string, AreaKind>> = { crop: 'farmland', forest: 'wood', shrub: 'grass', grass: 'grass', mangrove: 'wood' }
-/** 裸地、建成区和湿地说不清是什么，不用 */
-export const readSeenAreas = ({ landCover, reach }: City): WholeArea[] => landCover.flatMap(({ id, kind: subtype, rings: [outer, ...holes] }): WholeArea[] => {
-  const kind = SEEN[subtype]
+const SEEN: Readonly<Record<string, AreaKind>> = { crop: 'farmland', forest: 'wood', shrub: 'grass', grass: 'grass', mangrove: 'wood', wetland: 'wetland' }
+/** 裸地和建成区说不清是什么，不用 */
+export const readSeenAreas = ({ config, landCover, reach }: City): WholeArea[] => landCover.flatMap(({ id, kind: subtype, rings: [outer, ...holes] }): WholeArea[] => {
+  const kind = subtype === 'crop' && config.noFarms ? 'grass' : SEEN[subtype]
   if (!kind || !outer || outer.length < 3 || !reach.meets(boxOf(outer))) return []
   return [{ osm: `overture/${id}`, kind, isSeen: true, name: undefined, shape: { outer, holes: holes.filter((ring) => ring.length >= 3) }, ring: outer, m2: m2Of(outer) }]
 }).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || b.m2 - a.m2 || (a.osm < b.osm ? -1 : 1))
+
+const FLATS: ReadonlySet<string> = new Set(['wetland', 'beach', 'sand', 'shingle', 'mud', 'shoal', 'reef', 'bare_rock'])
+/** 地图上的湿地、滩涂和沙滩。和 landCover 一起只用来判断那里没有楼 */
+export const readFlats = ({ pack, place, far }: City): Shape[] => (far ? readOutlines(pack, place, (tags) => FLATS.has(tags['natural'] ?? ''), (points) => far.meets(boxOf(points)), []).flatMap(({ shapes }) => shapes) : [])
+
+const BUILT_UP: ReadonlySet<AreaKind | null> = new Set<AreaKind>(['residential', 'industrial', 'commercial', 'school'])
+/** 地图写明是住宅、工厂、商业和学校的地方。那里影像上的“树林”是院子里的树荫，楼照样有 */
+export const readTowns = ({ pack, place, far }: City): Shape[] => (far ? readOutlines(pack, place, (tags) => BUILT_UP.has(areaKind(tags)), (points) => far.meets(boxOf(points)), []).flatMap(({ shapes }) => shapes) : [])
 
 /** 照规矩不收的几类用地。沿线一带照旧当普通的楼画，不写名字；more 多取的那几片里不收楼。都不放示意楼 */
 export const readQuiet = ({ pack, place, far }: City): Ring[] => (far ? readOutlines(pack, place, (tags) => tags['landuse'] === 'military' || tags['amenity'] === 'prison', (points) => far.touches(points), []).flatMap(({ shapes }) => shapes.map(({ outer }) => outer)) : [])

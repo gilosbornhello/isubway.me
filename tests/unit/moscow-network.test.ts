@@ -8,6 +8,7 @@ import { wayRanges } from '../../tools/city-caps.ts'
 import { settledStructure } from '../../tools/city-network.ts'
 import { readFiles } from '../../tools/city-packs.ts'
 import { cityOf, lineFiles } from '../helpers/city.ts'
+import { plainCity } from '../helpers/plain-network.ts'
 
 // 莫斯科全网，中央环线（mcc）单列。每条线一行，用例照着表循环；4 号线自己的细账在 moscow.test.ts。
 const files = readFiles('moscow'), pack = files.pack as CityPack, network = files.network as CityNetwork, city = cityOf(files)
@@ -18,19 +19,19 @@ const row = (line: string, from: string, to: string, stations: number, cars: str
 const ROWS: readonly Row[] = [
   row('4', 'Кунцевская', 'Александровский сад', 11, '6×81-765.2', [0, 11, 0]),
   row('1', 'Бульвар Рокоссовского', 'Потапово', 27, '8×81-765.4', [27, 0, 0]),
-  row('2', 'Ховрино', 'Алма-Атинская', 24, '8×81-717.5', [0, 24, 0], 4),
+  row('2', 'Ховрино', 'Алма-Атинская', 24, '8×81-775.2', [0, 24, 0], 4),
   row('3', 'Пятницкое шоссе', 'Щёлковская', 22, '5×81-740.4', [0, 22, 0], 4),
   row('4a', 'Александровский сад', 'Москва-Сити', 6, '6×81-765.2', [0, 6, 0]),
   row('5', 'Парк культуры', 'Киевская', 12, '7×81-775', [12, 0, 0]),
   row('6', 'Медведково', 'Новоясеневская', 24, '8×81-760', [0, 24, 0], 6, 1.48, 1.3),
-  row('7', 'Планерная', 'Котельники', 23, '8×81-765', [0, 22, 1], 6),
+  row('7', 'Планерная', 'Котельники', 23, '8×81-765', [0, 23, 0], 6),
   row('8', 'Третьяковская', 'Новокосино', 8, '8×81-760', [0, 8, 0], 2, 1.48, 1.3),
   row('8a', 'Деловой центр', 'Аэропорт Внуково', 14, '8×81-760', [0, 14, 0], 4, 1.48, 1.3),
   row('9', 'Алтуфьево', 'Бульвар Дмитрия Донского', 25, '8×81-760', [25, 0, 0], 6, 1.48, 1.3),
   row('10', 'Физтех', 'Зябликово', 26, '8×81-717.6', [26, 0, 0]),
   row('11', 'Савёловская', 'Марьина Роща', 29, '8×81-775', [0, 29, 0]),
   row('12', 'Битцевский парк', 'Бунинская аллея', 7, '3×81-740.1', [0, 7, 0]),
-  row('15', 'Нижегородская', 'Некрасовка', 8, '8×81-765', [0, 8, 0]),
+  row('15', 'Нижегородская', 'Некрасовка', 8, '8×81-765.4', [0, 8, 0]),
   row('16', 'ЗИЛ', 'Новомосковская', 11, '8×81-775.2', [0, 11, 0]),
   row('17', 'Деловой центр', 'Бульвар Генерала Карбышева', 5, '8×81-775.2', [0, 5, 0]),
   row('mcc', 'Окружная', 'Лихоборы', 31, '5×ЭС2Г', [0, 31, 0], 2, 1, 0.8, 110),
@@ -96,7 +97,7 @@ test('开门侧：每条线核定、推定、未知几站和手抄的一样，�
   assert.equal(city.sideOf('2-khovrino-to-alma-atinskaya', '2/tekhnopark'), 'right')
 })
 
-test('同站台换乘的站，进城和出城开的不是同一侧；说不清停哪股的写未知', () => {
+test('同站台换乘的站，进城和出城开的不是同一侧；车站条目写明开哪边的照写', () => {
   const both = (line: string, a: string, b: string, station: string) => [city.sideOf(`${line}-${a}-to-${b}`, `${line}/${station}`), city.sideOf(`${line}-${b}-to-${a}`, `${line}/${station}`)]
   assert.deepEqual(both('6', 'medvedkovo', 'novoyasenevskaya', 'kitay-gorod'), ['right', 'left'])
   assert.deepEqual(both('6', 'medvedkovo', 'novoyasenevskaya', 'tretyakovskaya'), ['right', 'left'])
@@ -104,7 +105,7 @@ test('同站台换乘的站，进城和出城开的不是同一侧；说不清�
   assert.deepEqual(both('8', 'tretyakovskaya', 'novokosino', 'tretyakovskaya'), ['right', 'left'])
   // 条目写 9 号线只有这站往弗拉德基诺方向在右边
   assert.deepEqual(both('9', 'altufyevo', 'bulvar-dmitriya-donskogo', 'petrovsko-razumovskaya'), ['left', 'right'])
-  assert.deepEqual(both('7', 'planernaya', 'kotelniki', 'polezhayevskaya'), [null, 'left'])
+  assert.deepEqual(both('7', 'planernaya', 'kotelniki', 'polezhayevskaya'), ['right', 'left'])
 })
 
 test('中央环线是干线铁路：接触网、车内信号，最高速度几种说法并列；同名的地铁站不并成一座', () => {
@@ -165,7 +166,7 @@ test('地图轨道上写的限速用上了：套到的地方不比它快，标�
 
 // 哈希原由只有 4 号线那一版（5f187e1）算出。W14 换过一次：站间里程改成推定、满力到 23 km/h、missing 去掉已做的 4А，别的没变
 test('4 号线钉住：站、轨道、开门侧、站台、配车、供电、限速不会跟着别的线变', async () => {
-  const own = lineFiles(files, '4'), of = (value: unknown) => value as Record<string, Record<string, unknown>> // 只取来算哈希，不看里面是什么
+  const own = lineFiles({ ...files, network: plainCity('moscow', network.hash) }, '4'), of = (value: unknown) => value as Record<string, Record<string, unknown>> // 只取来算哈希，不看里面是什么
   const { lines, stations, routes, tracks } = own.network as CityNetwork, { routes: limits } = own.limits as LimitPack
   const digest = await contentHash({ pack: (own.pack as CityPack).lines, lines, stations, routes: routes.map((route) => ({ ...route, tracks: route.tracks.map((index) => tracks[index]) })), doors: of(own.doors).lines, forms: of(own.forms).lines, fleets: of(own.fleets).fleets, power: of(own.power).lines, limits })
   assert.equal(digest, '3dcba1b323e9bf593052468048d0c8ea06271b7409754e3431840f2e5675d6ce')

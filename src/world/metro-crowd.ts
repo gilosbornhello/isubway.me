@@ -1,4 +1,6 @@
 import type { DoorSide } from '../line/metro-doors.ts'
+import { gateAt } from '../line/gate-gaps.ts'
+import { isAtGate } from '../line/metro-gates.ts'
 import type { Person } from './crowd.ts'
 import type { Range } from './frame.ts'
 import { isSlimIsland, type Block, type Hall, type HallSide } from './station-hall.ts'
@@ -129,12 +131,14 @@ interface Leaver extends Looks { readonly side: -1 | 1; readonly delayS: number;
 const plans = new WeakMap<MetroCrowd, Map<string, readonly Leaver[]>>()
 /** 停在哪、开哪侧定了，下车的人和路就定了。算一次记住 */
 function leaversOf(crowd: MetroCrowd, visit: MetroVisit): readonly Leaver[] {
-  if (visit.isStart) return []
+  if (visit.isStart || isShutOut(crowd.hall, visit)) return []
   const made = plans.get(crowd) ?? new Map<string, readonly Leaver[]>(), key = `${visit.frontM} ${visit.side}`, own = made.get(key) ?? planLeavers(crowd, visit)
   plans.set(crowd, made)
   made.set(key, own)
   return own
 }
+/** 站台门对不上，没有打开：没有人上下 */
+const isShutOut = (hall: Hall, visit: MetroVisit): boolean => hall.sides.some(({ side }) => { const gate = opens(visit, side) ? gateAt(hall, side) : null; return gate !== null && !isAtGate(gate.toleranceM, visit.frontM - hall.stopM) })
 const opens = ({ side }: MetroVisit, own: number): boolean => side === null || side === 'both' || (side === 'left' ? -1 : 1) === own
 
 function planLeavers({ hall, doors, halfM, isTerminus, random }: MetroCrowd, visit: MetroVisit): Leaver[] {
@@ -184,7 +188,7 @@ function walkerAt(looks: Looks, side: number, path: readonly Spot[], alongM: num
 export function metroPeopleAt(crowd: MetroCrowd, visit: MetroVisit | null, nowS: number): MetroPerson[] {
   const { hall, waiting, standing } = crowd, { topM } = hall
   const out = standing.map((person): MetroPerson => ({ ...person, height: topM, walkedM: 0, stride: 0 }))
-  for (const person of waiting) { const own = visit && opens(visit, person.side) ? boarderAt(crowd, person, visit, nowS) : waiterAt(crowd, person, 0, false); if (own) out.push(own) }
+  for (const person of waiting) { const own = visit && opens(visit, person.side) && !isShutOut(hall, visit) ? boarderAt(crowd, person, visit, nowS) : waiterAt(crowd, person, 0, false); if (own) out.push(own) }
   if (visit && nowS >= visit.alignS) for (const person of leaversOf(crowd, visit)) { const own = leaverAt(crowd, person, visit, nowS); if (own) out.push(own) }
   return out
 }
@@ -194,10 +198,11 @@ function waiterAt({ hall }: MetroCrowd, { doorM, byM, u, side, rank: _, ...looks
 }
 /** 上车：车停偏了，先跟着门挪；下车的走完，一个一个从门口正中进去。赶不上就留在黄线后面 */
 function boarderAt(crowd: MetroCrowd, person: Waiting, visit: MetroVisit, nowS: number): MetroPerson | null {
-  const { hall, halfM } = crowd, offM = visit.frontM - hall.stopM, { openS, closeS } = visit, shift = ease((nowS - visit.alignS) / (visit.isStart ? 0.01 : DOOR_TIMES.openS - 0.05)), still = waiterAt(crowd, person, offM * shift, shift > 0 && shift < 1 && Math.abs(offM) > 0.3)
+  // 有站台门的站，队伍排在站台门口，不跟着车门挪
+  const { hall, halfM } = crowd, offM = gateAt(hall, person.side) ? 0 : visit.frontM - hall.stopM, { openS, closeS } = visit, shift = ease((nowS - visit.alignS) / (visit.isStart ? 0.01 : DOOR_TIMES.openS - 0.05)), still = waiterAt(crowd, person, offM * shift, shift > 0 && shift < 1 && Math.abs(offM) > 0.3)
   if (openS === null || nowS < openS) return still
-  const { side, doorM, byM, u, rank } = person, edgeM = (hall.sides.find((own) => own.side === side)?.nearM ?? 1.65), door = visit.frontM - doorM, inside = byM > 0 ? 1.05 : -1.05
-  const path: Spot[] = [[door + byM, u], [door, edgeM + QUEUE.holdM], [door, halfM - 0.5], [door + inside, halfM - 0.95]], holdM = distance([door + byM, u], [door, edgeM + QUEUE.holdM]), clearM = holdM + edgeM + QUEUE.holdM - (halfM - 0.35)
+  const { side, doorM, byM, u, rank } = person, edgeM = (hall.sides.find((own) => own.side === side)?.nearM ?? 1.65), door = visit.frontM - doorM, from = hall.stopM + offM - doorM + byM, inside = byM > 0 ? 1.05 : -1.05
+  const path: Spot[] = [[from, u], [door, edgeM + QUEUE.holdM], [door, halfM - 0.5], [door + inside, halfM - 0.95]], holdM = distance([from, u], [door, edgeM + QUEUE.holdM]), clearM = holdM + edgeM + QUEUE.holdM - (halfM - 0.35)
   const startS = openS + (visit.isStart ? TURN.startAfterS : TURN.boardAfterS) + rank * TURN.boardEveryS, endM = lengthOf(path)
   if (closeS !== null && nowS >= closeS) {
     if (startS >= closeS) return still

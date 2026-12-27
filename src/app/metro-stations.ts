@@ -1,5 +1,7 @@
 import { doorOf, platformOf, stationFormOf } from '../line/metro-doors.ts'
 import { berthKindOf } from '../line/metro-forms.ts'
+import { bareRows } from '../line/gate-gaps.ts'
+import { gateOf } from '../line/metro-gates.ts'
 import { servicesOf, terminiOf, type ServiceId } from '../line/metro-fleet.ts'
 import type { Transfer } from '../line/shanghai-route.ts'
 import type { MetroNetwork, MetroRoute } from '../line/shanghai-schema.ts'
@@ -16,15 +18,20 @@ const colourOf = (line: string): number => LINE_COLOURS[line] ?? FALLBACK
 /** 画布和样式用的写法 */
 export const inkOf = (line: string): string => `#${colourOf(line).toString(16).padStart(6, '0')}`
 
-/** 给了 styles，各站才有自己的造型。beside 见 RouteLooks */
-export function looksFor(route: MetroRoute, service: ServiceId | undefined, styles?: StationStyles, beside?: string): RouteLooks {
+/** 给了 styles，各站才有自己的造型。beside 见 RouteLooks。hasGates 是 false 时不画站台门：回看站台门画出来以前的记录 */
+export function looksFor(route: MetroRoute, service: ServiceId | undefined, styles?: StationStyles, beside?: string, hasGates = true): RouteLooks {
   return {
-    id: service ?? 'all', ...(beside !== undefined && { beside }), ...(styles && { styleOf: styles.styleOf }),
+    id: service ?? 'all', ...(!hasGates && { isGateless: true }), ...(beside !== undefined && { beside }), ...(styles && { styleOf: styles.styleOf }),
     lookOf(station) {
-      const form = stationFormOf(station), { side } = doorOf(route.id, station, service), berth = styles && berthKindOf(route.id, station, side)
-      return { side, colour: colourOf(route.line), ...(berth && { berth }), ...(form && { form: form.form }), ...(form?.with !== undefined && { mateColour: colourOf(form.with) }) }
+      const form = stationFormOf(station), { side } = doorOf(route.id, station, service), berth = styles && berthKindOf(route.id, station, side), gate = styles && hasGates && gateOf(station, route.id)
+      return { side, colour: colourOf(route.line), ...(berth && { berth }), ...(gate && { gate }), ...(form && { form: form.form }), ...(form?.with !== undefined && { mateColour: colourOf(form.with) }) }
     },
   }
+}
+
+/** 会伸进车体的几排站台门先不画，见 gate-gaps.ts */
+export function withBareGates(route: string, looks: RouteLooks): RouteLooks {
+  return { ...looks, lookOf(station) { const look = looks.lookOf(station), bareGates = look.gate ? bareRows(route, station) : []; return bareGates.length > 0 ? { ...look, bareGates } : look } }
 }
 
 /** 站牌：站名、开往哪里、站台号、可换的线，并写明是示意。transfersAt 给的是现有换乘点，不保证站内能走通，所以只写「附近」 */

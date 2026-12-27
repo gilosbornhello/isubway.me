@@ -30,7 +30,7 @@ import { Vector4 } from 'three'
 
 // 每座城自己的楼和路：资料齐不齐，照着画出来的对不对；没有资料的上海和原来一样。
 
-const READY = ['newyork', 'tokyo', 'moscow', 'hongkong', 'singapore', 'london', 'osaka'] as const
+const READY = ['newyork', 'tokyo', 'moscow', 'hongkong', 'singapore', 'london', 'osaka', 'bangkok', 'kualalumpur'] as const
 /** 只写了几类楼，其余照上海的城 */
 const PARTLY = ['guangzhou', 'beijing', 'shenzhen'] as const
 const USES: readonly BuildingUse[] = ['house', 'lane', 'slab', 'tower', 'office', 'shop', 'mall', 'school', 'hospital', 'works', 'station', 'public', 'shed', 'other', 'crown']
@@ -101,7 +101,9 @@ for (const city of READY) test(`${city}：每种用途、高矮的楼都有样�
 for (const city of PARTLY) test(`${city}：只有写了的几类楼换样子，圈外的楼、路、街具和招牌同上海一样`, () => {
   const style = read(city) as PartStyle, spots = [{ x: 0, z: 0 }, ...style.buildings.types.flatMap(({ within = [] }) => within.map(([x, z]) => ({ x, z })))] // 格式由第一条用例查
   const street = { id: 1, points: [], class: 'tertiary', widthM: 10, lanes: 2, oneway: false, bridge: false, tunnel: false, layer: 0, ends: [-1, -1] }
-  const bodies = () => spots.flatMap((at) => { const road = { ...street, points: [{ x: at.x - 60, z: at.z + 26 }, { x: at.x + 90, z: at.z + 26 }] } as unknown as RealRoad; return shapes.map((shape) => realBody({ ...shape, ring: shape.ring.map(({ x, z }) => ({ x: x + at.x, z: z + at.z - 14 })) }, frontsOf([road]))) }) // 路上别的字段这里用不到
+  // 又长又薄的墙、特别大的石台、长长的朝房，也各来一个
+  const samples: readonly RealShape[] = [...shapes, { id: 9001, ring: box(40, 3), heightM: 7, use: 'other' }, { id: 9002, ring: box(120, 7), heightM: 10, use: 'works' }, { id: 9003, ring: box(80, 50), heightM: 7, use: 'other' }, { id: 9004, ring: box(200, 14), heightM: 7, use: 'other' }]
+  const bodies = () => spots.flatMap((at) => { const road = { ...street, points: [{ x: at.x - 60, z: at.z + 26 }, { x: at.x + 90, z: at.z + 26 }] } as unknown as RealRoad; return samples.map((shape) => realBody({ ...shape, ring: shape.ring.map(({ x, z }) => ({ x: x + at.x, z: z + at.z - 14 })) }, frontsOf([road]))) }) // 路上别的字段这里用不到
   const before = bodies(), paint = (): string => JSON.stringify([(Object.keys(FIXTURES) as FixtureKind[]).map((kind) => [fixtureOf(kind), dyesOf(kind, 0.4)]), (['sedan', 'taxi', 'bus', 'ebike'] as const).map((kind) => paintOf(kind, 0.3)), roadPaint(uniforms, { value: new Vector4() }).fragmentShader])
   const plain = paint()
   dressCity(style)
@@ -142,15 +144,15 @@ test('人行道窄，门前的台阶往回收，行人走的那一条让出来',
 })
 test('纽约的高架：皇后大道一段是拱，运河上和海边两段包着混凝土，其余是钢排架；没有资料就不走这里', () => {
   const network = networkOf('newyork'), style = styleOf('newyork'), at = (line: string, station: string) => { const route = createShanghaiRoutes(network).route(network.routes.find((own) => own.line === line)?.id ?? ''); return route.poseAt(route.stop(`${line}/${station}`).m) }
-  const bridges = bridgeRuns(levelled(openTracks(network, createTrackHeights(network)))), run = <T>(work: Generator<void, T>): T => { for (;;) { const own = work.next(); if (own.done) return own.value } }
+  const tracks = levelled(openTracks(network, createTrackHeights(network))), bridges = bridgeRuns(tracks), run = <T>(work: Generator<void, T>): T => { for (;;) { const own = work.next(); if (own.done) return own.value } }
   assert.equal(bridgeAt(at('7', '111-st')), null)
-  assert.equal(run(ownBridges(bridges, thinned)), null)
+  assert.equal(run(ownBridges(tracks, thinned)), null)
   const plain = boxMaterial(uniforms, 'pier').fragmentShader
   layBridges(style.bridges, network)
   const kinds = style.bridges?.kinds ?? {}, isKind = (line: string, station: string, name: string): void => { assert.equal(bridgeAt(at(line, station))?.kind, kinds[name], `${line} ${station}`) }
   isKind('7', '40-st-lowery-st', 'arch'); isKind('7x', 'mets-willets-point', 'steel'); isKind('7', '74-st-broadway', 'steel'); isKind('f', 'smith-9-sts', 'cased'); isKind('af', 'beach-44-st', 'cased'); isKind('j', 'marcy-av', 'steel')
   assert.notEqual(boxMaterial(uniforms, 'pier').fragmentShader, plain)
-  const made = run(ownBridges(bridges, thinned))
+  const made = run(ownBridges(tracks, thinned))
   assert.ok(made && made.decks.length >= bridges.length && made.piers.length > 5000)
   for (const { points, depths, halfM } of made.decks) { assert.ok(points.every(({ x, y, z }) => Number.isFinite(x + y + z)) && halfM > 0); if (depths) assert.equal(depths.length, points.length) }
   for (const { heightM, northSouthM, eastWestM, x, z } of made.piers) assert.ok(heightM > 0 && northSouthM > 0 && eastWestM > 0 && Number.isFinite(x + z))

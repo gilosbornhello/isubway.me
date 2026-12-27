@@ -1,6 +1,7 @@
 import type { PierSpot } from '../line/pier-plan.ts'
 import type { Flat, RealJunction, RealRoad, RealTrack } from '../line/street-tiles.ts'
 import type { Block } from './city-blocks.ts'
+import { METRO_HALF_M, type MetroRoom } from './main-rail-metro.ts'
 
 // 轨道桥的示意桥墩给真的街道和国铁让路：墩子不落在车行道里、国铁股道的限界里，也不压路口。只挪墩子，桥面和轨道不动。
 // 全网一次算好存成 data/<城市>/piers.json（tools/piers.ts），画的时候照着摆，见 line/pier-plan.ts。
@@ -55,19 +56,30 @@ export function footOf({ x, z, turnRad }: Pick<Block, 'x' | 'z' | 'turnRad'>, al
   const ux = Math.cos(turnRad), uz = Math.sin(turnRad)
   return { x: x + ux * alongM - uz * asideM, z: z + uz * alongM + ux * asideM }
 }
+/** 顺着桥 alongM 处，横着从 fromM 到 toM 的一根柱子或者一道横梁，碰不碰底下那条地铁的车。见 underTracks */
+export type Blocked = (alongM: number, fromM: number, toM: number, isBeam: boolean) => boolean
+/** 桥从另一条地铁上面过：柱子照国铁的限界让，横梁只要不碰车。topM 是墩顶高 */
+export function underTracks(metro: MetroRoom, topM: number, at: (alongM: number, asideM: number) => Flat): Blocked {
+  return (alongM, fromM, toM, isBeam) => {
+    if (!isBeam) return metro.hits(at(alongM, (fromM + toM) / 2), RAIL_HALF_M + (toM - fromM) / 2, 0, topM)
+    const count = Math.ceil(toM - fromM)
+    return Array.from({ length: count + 1 }, (_, i) => fromM + (toM - fromM) * i / count).some((asideM) => metro.hits(at(alongM, asideM), METRO_HALF_M, topM - BEAM_M, topM))
+  }
+}
 /** 这一根该立在哪。wideM 是横着桥的宽，at 是顺着桥、横着桥各走多远的地方。null 是都放不下，不画 */
-export function findSpot(wideM: number, at: (alongM: number, asideM: number) => Flat, ground: GroundMap): PierSpot | null {
-  const isFree = (alongM: number, asideM: number, halfM: number): boolean => ground.clearOf(at(alongM, asideM), halfM + KERB_M) >= halfM + KERB_M
+export function findSpot(wideM: number, at: (alongM: number, asideM: number) => Flat, ground: GroundMap, isBlocked: Blocked = () => false): PierSpot | null {
+  const isFree = (alongM: number, asideM: number, halfM: number): boolean => ground.clearOf(at(alongM, asideM), halfM + KERB_M) >= halfM + KERB_M && !isBlocked(alongM, asideM - halfM, asideM + halfM, false)
+  const isSpanned = (alongM: number, legs: readonly number[]): boolean => !isBlocked(alongM, Math.min(0, ...legs) - LEG.wideM / 2, Math.max(0, ...legs) + LEG.wideM / 2, true)
   for (const alongM of SLIDES_M) {
     // 隔离带窄，放不下原来的宽墩就用窄的
     for (const isSlim of [false, true]) if (isFree(alongM, 0, (isSlim ? SLIM_M : wideM) / 2)) return { alongM, isSlim, legs: [] }
     const reach = (sign: 1 | -1): number | null => { for (let m = LEG.fromM; m <= LEG.mostM; m += LEG.stepM) if (isFree(alongM, sign * m, LEG.wideM / 2)) return sign * m; return null }
     const left = reach(-1), right = reach(1)
     const under = [left, right].filter((m): m is number => m !== null && Math.abs(m) <= UNDER_M).sort((a, b) => Math.abs(a) - Math.abs(b))[0]
-    if (under !== undefined && (left === null || right === null || Math.abs(left + right) > 1)) return { alongM, isSlim: false, legs: [under] }
+    if (under !== undefined && (left === null || right === null || Math.abs(left + right) > 1) && isSpanned(alongM, [under])) return { alongM, isSlim: false, legs: [under] }
     // 只有一边立得下、又紧挨着桥的，偏着立一根，横梁挑到桥中间
     const isPair = left !== null && right !== null, legs = [left, right].filter((m): m is number => m !== null && (isPair || Math.abs(m) <= ONE_SIDE_M))
-    if (legs.length) return { alongM, isSlim: false, legs }
+    if (legs.length && isSpanned(alongM, legs)) return { alongM, isSlim: false, legs }
   }
   return null
 }

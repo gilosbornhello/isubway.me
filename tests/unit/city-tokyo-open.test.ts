@@ -171,9 +171,9 @@ test('14 趟短程都开得完，停得准', () => {
   }
 })
 
-test('来源页写明查到哪一天、直通车没有做、没有地标；来源不重样，两家的署名都在', async () => {
+test('来源页写明查到哪一天、直通车没有做、地标只画了一部分；来源不重样，两家的署名都在', async () => {
   const { cutoff, sources } = await read(TOKYO.sources) as { readonly cutoff?: string; readonly sources: readonly { title: string; url: string; publisher?: string }[] }
-  assert.match(cutoff ?? '', /资料截至 2026 年 12 月 25 日。.*直通的车没有做.*地标还没有资料，画面里没有画/)
+  assert.match(cutoff ?? '', /资料截至 2026 年 12 月 25 日。.*直通的车没有做.*地标只画了一部分，外形是示意/)
   assert.ok(sources.some(({ publisher }) => publisher?.includes('東京都交通局')))
   assert.equal(new Set(sources.map(({ url, title }) => `${url} ${title}`)).size, sources.length)
   assert.doesNotMatch(JSON.stringify(sources), /tochomae-2/)

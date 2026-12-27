@@ -53,6 +53,14 @@ describe('提前下载', { concurrency: 3 }, () => {
     }
   })
 
+  test('后台线程的脚本一直读不到：主线程自己算，照样开进去', async () => {
+    let refused = 0
+    const { page } = await visit('?ride=3', { prepare: (own) => own.route('**/assets/*-worker-*.js', (route) => { refused++; return route.abort() }) })
+    await arriveInCab(page)
+    assert.ok(refused > 0)
+    await page.context().close()
+  })
+
   test('提前下载时断了网：首页不受影响，通了以后点一条线能进去', async () => {
     let isBroken = true, refused = 0
     const { page } = await visit('', { prepare: (own) => own.route(HEAVY, (route) => { if (!isBroken) return route.continue(); refused++; return route.abort() }) })

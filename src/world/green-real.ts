@@ -7,13 +7,46 @@ import { frameOf, GRASS_M, type Frame, type Paving, type Plot } from './green-gr
 import type { Placement, Tree } from './green-layer.ts'
 import { fillTile, type Parked } from './green-fill.ts'
 import { isInRing, type Room } from './green-room.ts'
+import { THINGS } from './green-shapes.ts'
+import { LAID } from './ground-style.ts'
 import { drawn, DYE, HERE, SHANGHAI } from './green-species.ts'
+import { fenceReachM } from './rail-fence.ts'
+import { KEEP_M } from './street-clear.ts'
 
 // 有真实街道数据的一格里长什么、摆什么。地块、水面、路和楼的位置来自 OpenStreetMap；
 // 除了标明的单棵树和大门，树、围墙和小件都是按地块用途示意的，只放在空处。
 
 export interface Grown { readonly plots: readonly Plot[]; readonly paving: Paving; readonly trees: readonly Tree[]; readonly things: readonly Placement[]; /** 停车场和装卸区里停着的 */ readonly cars: readonly Parked[] }
 
+/** 这么大的广场是空的铺装，只立灯，不撒树，也不排花坛和停车。一座广场在地图上常切成几块，隔着不到 gapM 的合起来算；小于 partM2 的多半是人行道，只有叠在大广场上才算。三个数都是推定的画面口径 */
+const VAST = { leastM2: 10_000, partM2: 2000, gapM: 20 } as const
+/** a 有没有一个角离 b 的边不到 VAST.gapM */
+const isBy = (a: readonly Flat[], b: readonly Flat[]): boolean => a.some((p) => b.some((to, i) => {
+  const from = b.at(i - 1) ?? to, dx = to.x - from.x, dz = to.z - from.z, t = Math.max(0, Math.min(1, ((p.x - from.x) * dx + (p.z - from.z) * dz) / (dx * dx + dz * dz || 1)))
+  return Math.hypot(p.x - from.x - dx * t, p.z - from.z - dz * t) < VAST.gapM
+}))
+function* vastOf(areas: readonly RealArea[]): Generator<void, ReadonlySet<RealArea>> {
+  const plazas = areas.filter(({ kind }) => kind === 'plaza').map((area) => ({ area, ring: area.ring, m2: areaOf(area.ring), frame: frameOf(area.ring) })), parts = plazas.filter(({ m2 }) => m2 >= VAST.partM2), vast = new Set<RealArea>()
+  const meets = (a: (typeof plazas)[number], b: (typeof plazas)[number], gapM: number): boolean => Math.hypot(a.frame.x - b.frame.x, a.frame.z - b.frame.z) < Math.hypot(a.frame.halfX, a.frame.halfZ) + Math.hypot(b.frame.halfX, b.frame.halfZ) + gapM && (isOver(a.ring, b.ring) || gapM > 0 && (isBy(a.ring, b.ring) || isBy(b.ring, a.ring)))
+  for (const own of parts) {
+    let sum = own.m2
+    for (const other of parts) if (other !== own && sum < VAST.leastM2 && meets(own, other, VAST.gapM)) sum += other.m2
+    if (sum >= VAST.leastM2) vast.add(own.area)
+    yield
+  }
+  const whole = parts.filter(({ area }) => vast.has(area))
+  for (const own of plazas) if (own.m2 < VAST.partM2 && whole.some((other) => meets(own, other, 0))) vast.add(own.area)
+  yield
+  return vast
+}
+const GREENS: readonly AreaKind[] = ['park', 'garden', 'grass', 'wood']
+/** 大广场的外圈在资料里常把里面登记的绿地也盖住：这些绿地挪到它上面，照常铺草。比广场还大的不算在里面 */
+function greensOver(areas: readonly RealArea[], vast: ReadonlySet<RealArea>): readonly RealArea[] {
+  const squares = areas.flatMap((area, i) => (vast.has(area) ? [{ i, ring: area.ring, m2: areaOf(area.ring) }] : []))
+  if (squares.length === 0) return areas
+  const level = (area: RealArea, i: number): number => { if (!GREENS.includes(area.kind)) return i; const { x, z } = frameOf(area.ring), m2 = areaOf(area.ring); return Math.max(i, ...squares.filter((own) => own.m2 > m2 && isInRing(own.ring, x, z)).map((own) => own.i + 0.5)) }
+  return areas.map((area, i) => ({ area, at: level(area, i) })).sort((a, b) => a.at - b.at).map(({ area }) => area)
+}
 /** 每种地块里平均多少平方米一棵树 */
 const TREE_M2: Readonly<Partial<Record<AreaKind, number>>> = { wood: 62, garden: 120, park: 135, grass: 230, residential: 300, school: 520, commercial: 750, plaza: 520, industrial: 950, parking: 420 }
 const STREET_CLASSES: readonly string[] = ['primary', 'secondary', 'tertiary', 'residential'] satisfies RealRoad['class'][]
@@ -49,15 +82,18 @@ function realEdges(area: RealArea, same: readonly RealArea[], [west, north, east
   })
 }
 
-interface Site { readonly area: RealArea; /** 盖在它上面的地块 */ readonly above: readonly RealArea[]; /** 这一格里的铁路用地 */ readonly yards: readonly (readonly Flat[])[]; readonly frame: Frame; readonly m2: number; readonly edges: readonly boolean[]; readonly room: Room; readonly trees: Tree[]; readonly things: Placement[] }
+interface Site { readonly area: RealArea; /** 盖在它上面的地块 */ readonly above: readonly RealArea[]; /** 这一格里的铁路用地 */ readonly yards: readonly (readonly Flat[])[]; readonly frame: Frame; readonly m2: number; /** 大广场，见 VAST */ readonly isVast: boolean; readonly edges: readonly boolean[]; readonly room: Room; readonly trees: Tree[]; readonly things: Placement[] }
 const put = ({ things }: Pick<Site, 'things'>, kind: Placement['kind'], at: Flat, turnRad: number, more: Partial<Placement> = {}): void => { things.push({ kind, x: at.x, z: at.z, turnRad, tone: chance(Math.floor(at.x * 4), Math.floor(at.z * 4), 80), ...more }) }
 const treeAt = (x: number, z: number, sizeM: number, species: string, tone: number): Tree => ({ x, z, eastWestM: sizeM, northSouthM: sizeM, heightM: sizeM * 1.25, baseM: 0, turnRad: tone * 6, kind: 'mass', tone, species })
 
+/** 上面叠着湿地：底下公园、草地的树和花丛不长进水洼里 */
+const isMarshy = ({ above }: Site, { x, z }: Flat): boolean => above.some(({ kind, ring }) => kind === 'wetland' && isInRing(ring, x, z))
 /** 在地块里试几处空地，找到就返回 */
-function openSpot({ area, frame, room, things }: Site, seed: number, reachM: number): Flat | null {
+function openSpot(site: Site, seed: number, reachM: number): Flat | null {
+  const { area, frame, room, things } = site
   for (let i = 0; i < 14; i++) {
     const p = inFrame(frame, (chance(area.id, seed * 32 + i, 81) - 0.5) * frame.halfX * 1.7, (chance(area.id, seed * 32 + i, 82) - 0.5) * frame.halfZ * 1.7)
-    if (isInRing(area.ring, p.x, p.z) && room.isFree(p.x, p.z, reachM) && !things.slice(-24).some((own) => Math.hypot(own.x - p.x, own.z - p.z) < reachM * 2)) return p
+    if (isInRing(area.ring, p.x, p.z) && room.isFree(p.x, p.z, reachM) && !things.slice(-24).some((own) => Math.hypot(own.x - p.x, own.z - p.z) < reachM * 2) && !isMarshy(site, p)) return p
   }
   return null
 }
@@ -81,7 +117,7 @@ function scatter(site: Site, perM2: number): void {
   const { area, frame, room, trees } = site, stepM = Math.sqrt(perM2), isPark = area.kind === 'park' || area.kind === 'wood' || area.kind === 'garden'
   for (let u = -frame.halfX, i = 0; u < frame.halfX; u += stepM, i++) for (let v = -frame.halfZ, j = 0; v < frame.halfZ; v += stepM, j++) {
     const key = area.id * 7 + i, pick = (use: number) => chance(key, j, use), p = inFrame(frame, u + pick(83) * stepM, v + pick(84) * stepM), sizeM = 5.4 + 3.4 * pick(85)
-    if (!isInRing(area.ring, p.x, p.z) || !room.isFree(p.x, p.z, sizeM * 0.42 + 0.4)) continue
+    if (!isInRing(area.ring, p.x, p.z) || !room.isFree(p.x, p.z, sizeM * 0.42 + 0.4) || isMarshy(site, p)) continue
     const isByWater = isPark && [0, 1, 2, 3].some((k) => room.isInWater(p.x + 9 * Math.cos(k * 1.57), p.z + 9 * Math.sin(k * 1.57)))
     const { mixes } = HERE, sort = isByWater ? drawn(mixes.water, pick(86)) : isPark ? drawn(area.kind === 'wood' ? mixes.wood : mixes.park, pick(87) < 0.7 ? chance(Math.floor(p.x / 48), Math.floor(p.z / 48), 88) : pick(89)) : drawn(mixes.yard, pick(87) < 0.6 ? chance(area.id, 1, 88) : pick(89))
     trees.push(treeAt(p.x, p.z, sizeM, sort, pick(90)))
@@ -104,7 +140,7 @@ const DRESS: Readonly<Partial<Record<AreaKind, (site: Site) => void>>> = {
   },
   garden(site) { enclose(site, 'hedge', 3); many(site, 'ball', 0.9, site.m2 / 160, 10); many(site, 'bed', 2.6, site.m2 / 900, 60); place(site, [['bench', 1.2]]) },
   grass(site) { many(site, 'ball', 0.9, site.m2 / 420, 10) },
-  plaza(site) { many(site, 'bed', 2.6, site.m2 / 900, 5); many(site, 'bench', 1.2, site.m2 / 500, 50); many(site, 'lamp', 0.5, site.m2 / 500, 95) },
+  plaza(site) { if (!site.isVast) { many(site, 'bed', 2.6, site.m2 / 900, 5); many(site, 'bench', 1.2, site.m2 / 500, 50) } many(site, 'lamp', 0.5, site.m2 / 500, 95) },
   parking(site) { enclose(site, 'hedge', 3) },
   school(site) { enclose(site, 'fence', 6); place(site, [['bikes', 5], ['bed', 2.6], ['bed', 2.6], ['pergola', 4.4]]); many(site, 'ball', 1, site.m2 / 1500, 20) },
   industrial(site) { enclose(site, 'wall', 6); many(site, 'stack', 3.4, site.m2 / 6000, 5) },
@@ -123,6 +159,7 @@ const DRESS: Readonly<Partial<Record<AreaKind, (site: Site) => void>>> = {
     if (nx * nz <= 24) for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) for (const side of [-1, 1]) { const p = inFrame(f, (i + 0.5) * wide - f.halfX + side * (reachM - 1.2), (j + 0.5) * deep - f.halfZ); if (isInRing(site.area.ring, p.x, p.z) && !room.isInHouse(p.x, p.z, 1)) put(site, 'hoop', p, turn + side * Math.PI / 2) }
     if (chance(site.area.id, 1, 94) < 0.8) edgesOf(site.area.ring).forEach(([a, b]) => { for (const { x, z, turnRad } of along(a, b, 6)) if (!room.isInHouse(x, z, 0.4) && !room.isOnRoad(x, z, -0.4)) put(site, 'fence', { x, z }, turnRad, { scale: [1, 1.7, 1] }) })
   },
+  wetland(site) { many(site, 'reed', 1.2, site.m2 / 300, 5) },
   water: dressWater,
 }
 /** 栏杆、岸边的芦苇和荷叶；窄的河浜隔一段架一座小桥 */
@@ -132,6 +169,7 @@ function dressWater(site: Site): void {
   edgesOf(area.ring).forEach(([a, b], i) => {
     if (!edges[i]) return
     for (const { x, z, turnRad, side } of along(a, b, 4)) {
+      if (room.isInLake(x, z)) continue
       const inward = isInRing(area.ring, x + side.x * 0.5, z + side.z * 0.5) ? 1 : -1, at = (byM: number): Flat => ({ x: x + side.x * inward * byM, z: z + side.z * inward * byM }), key = [Math.floor(x * 2), Math.floor(z * 2)] as const, bank = at(-0.75)
       if (!room.isOnRoad(bank.x, bank.z, 0) && !room.isInHouse(bank.x, bank.z, 0.3) && !room.isInWater(bank.x, bank.z)) put(site, 'rail', bank, turnRad)
       if (!isRiver && chance(...key, 95) < 0.42) { const isLotus = chance(...key, 96) >= 0.62, own = at(isLotus ? 1.9 : 1.1), far = at(isLotus ? 4.2 : 2); if (room.isInWater(own.x, own.z) && room.isInWater(far.x, far.z)) put(site, isLotus ? 'lotus' : 'reed', own, turnRad, { scale: [1.1, 0.8 + 0.4 * chance(...key, 97), 1] }) }
@@ -178,6 +216,8 @@ const OPEN = { leastM2: 12_000, built: 0.16 } as const
 const PAVED: readonly AreaKind[] = ['commercial', 'residential']
 /** 楼脚下铺多宽。车站门前是站前空地，宽得多。都是推定 */
 const APRON_M = 5, STATION_APRON_M = 42
+/** 没有登记用地的空地上，高楼脚下整片铺装往外伸 wideM，外面再围 greenM 一条绿化。写了铺面的城才这样。tallM 照建筑设计防火规范里高层公共建筑的 24 m，两个宽度是推定 */
+export const FOOT = { tallM: 24, wideM: 14, sightM: 30, greenM: 3.2 } as const
 /** 楼外面一圈铺装：把外框顺着自己的朝向放宽 */
 function apronOf(ring: readonly Flat[], wideM: number = APRON_M): Flat[] {
   const { x, z, turnRad, halfX, halfZ } = frameOf(ring), c = Math.cos(turnRad), s = Math.sin(turnRad)
@@ -203,22 +243,24 @@ const isOver = (a: readonly Flat[], b: readonly Flat[]): boolean => a.some(({ x,
 /**
  * 没有地块的地方算不算城里，看前后左右各 125 米：楼、路、国铁和广场明显多过田、树林、草地和水，就算，画成草地和土路，楼脚下铺砖；郊外照旧。
  * 前后左右各 300 米里楼占地不到一成的是郊外，不算。水边和高速路外侧由 grassy 留出草地。
+ * 城里的硬地贴着楼铺：前后左右 60 米里楼占地两成多的铺满该有的比例，几乎没有楼的空当留草。
  * 地图没画不等于没有，铺成什么样是示意，比例是推定的
  */
-const TOWN = { sampleM: 31.25, reach: 4, country: 0.8, from: 0.1, rampTo: 0.2, builtReach: 10, builtFrom: 0.1, builtTo: 0.13 } as const
+const TOWN = { sampleM: 31.25, reach: 4, country: 0.8, from: 0.1, rampTo: 0.2, builtReach: 10, builtFrom: 0.1, builtTo: 0.13, denseReach: 2, denseFrom: 0.06, denseTo: 0.22 } as const
 function* pavingOf({ box: [west, north, east] }: StreetTile, room: Room): Generator<void, Paving> {
   const { sampleM, reach, builtReach: pad } = TOWN, across = Math.round((east - west) / sampleM), wide = across + 1 + pad * 2, many = across / 2 + 1, seen: number[] = [], built: number[] = []
   for (let k = 0; k < wide * wide; k++) { const x = west + (k % wide - pad) * sampleM, z = north + (Math.floor(k / wide) - pad) * sampleM, town = room.townAt(x, z); seen.push(town < 0 ? -TOWN.country : town); built.push(town > 0 && room.isInHouse(x, z, 0) ? 1 : 0); if (k % 80 === 0) yield }
   /** 第 k 个点前后左右各 far 格的平均 */
   const mean = (list: readonly number[], k: number, far: number): number => { let sum = 0; for (let j = -far; j <= far; j++) for (let i = -far; i <= far; i++) sum += list[(Math.floor(k / many) * 2 + pad + j) * wide + (k % many) * 2 + pad + i] ?? 0; return sum / (far * 2 + 1) ** 2 }
   const ramp = (value: number, from: number, to: number): number => Math.min(1, Math.max(0, (value - from) / (to - from)))
-  const shares: number[] = [], grassy: number[] = []
+  const shares: number[] = [], dense: number[] = [], grassy: number[] = []
   for (let k = 0; k < many * many; k++) {
     shares.push(ramp(mean(seen, k, reach), TOWN.from, TOWN.rampTo) * ramp(mean(built, k, pad), TOWN.builtFrom, TOWN.builtTo))
+    dense.push(ramp(mean(built, k, TOWN.denseReach), TOWN.denseFrom, TOWN.denseTo))
     grassy.push(room.grassyM(west + (k % many) * sampleM * 2, north + Math.floor(k / many) * sampleM * 2))
     if (k % 40 === 0) yield
   }
-  return { west, north, stepM: sampleM * 2, many, shares, grassy }
+  return { west, north, stepM: sampleM * 2, many, shares, dense, grassy }
 }
 /** 留着草的水边和高速路外侧，零星长几丛灌木。位置是示意 */
 const BUSH = { everyM: 15, share: 0.3, nearM: 5 } as const
@@ -232,19 +274,28 @@ function* bushesOf({ west, north, stepM, many, grassy }: Paving, { areas }: Stre
     if (awayM > BUSH.nearM && awayM < GRASS_M && room.isFree(x, z, 1.5) && !areas.some(({ ring }) => isInRing(ring, x, z))) put({ things }, 'ball', { x, z }, chance(i, j, 114) * 6)
   }
 }
+/** 小件有没有伸进轨道两边的围栏。栏杆 4 米一节、小桥十几米长，只看中心不够，顺着长边隔 2 米以内看一点 */
+const FENCED_M = fenceReachM(0, true) - KEEP_M
+export function isAcrossRail({ kind, x, z, turnRad, scale: [longBy, , deepBy] = [1, 1, 1] }: Placement, room: Pick<Room, 'isOnRail'>): boolean {
+  const { size: [longM, , deepM] } = THINGS[kind], halfM = longM * longBy / 2, n = Math.ceil(halfM), marginM = FENCED_M + deepM * deepBy / 2
+  // 离得远的一眼就过，大多数都是
+  if (!room.isOnRail(x, z, marginM + halfM)) return false
+  return Array.from({ length: n * 2 + 1 }, (_, i) => (i / n - 1) * halfM).some((m) => room.isOnRail(x + Math.cos(turnRad) * m, z + Math.sin(turnRad) * m, marginM))
+}
 const ON_YARD: readonly Placement['kind'][] = ['wall', 'fence', 'rail', 'gate']
 
 /** 一格分很多小步做完 */
 export function* growTile(raw: StreetTile, room: Room): Generator<void, Grown> {
-  const tile = { ...raw, areas: raw.areas.map((area) => (area.outlineReason === 'tracks' ? { ...area, ring: unstepped(area.ring) } : area)) }
+  const own = raw.areas.map((area) => (area.outlineReason === 'tracks' ? { ...area, ring: unstepped(area.ring) } : area)), vast = yield* vastOf(own), tile = { ...raw, areas: greensOver(own, vast) }
+  yield
   const trees: Tree[] = [], things: Placement[] = [], plots: Plot[] = []
   const yards = tile.areas.filter(({ kind }) => kind === 'railway').map(({ ring }) => ring)
   for (const [i, area] of tile.areas.entries()) {
-    const edges = realEdges(area, tile.areas.filter(({ kind }) => kind === area.kind), tile.box), site: Site = { area, above: tile.areas.slice(i + 1), yards, frame: frameOf(area.ring), m2: areaOf(area.ring), edges, room, trees, things }, perM2 = TREE_M2[area.kind]
+    const isVast = vast.has(area), edges = realEdges(area, tile.areas.filter(({ kind }) => kind === area.kind), tile.box), site: Site = { area, above: tile.areas.slice(i + 1), yards, frame: frameOf(area.ring), m2: areaOf(area.ring), isVast, edges, room, trees, things }, perM2 = isVast ? undefined : TREE_M2[area.kind]
     const homes = PAVED.includes(area.kind) && site.m2 > OPEN.leastM2 ? tile.buildings.filter(({ ring: [first] }) => first && isInRing(area.ring, first.x, first.z)) : null
     const isOpen = homes !== null && homes.reduce((sum, { ring }) => sum + areaOf(ring), 0) < site.m2 * OPEN.built
     const isLate = yards.some((yard) => isOver(area.ring, yard))
-    plots.push({ kind: area.kind, isOpen, isLate, ring: area.ring, rims: edges })
+    plots.push({ kind: area.kind, isOpen, isBare: isVast, isLate, ring: area.ring, rims: edges })
     // 地块边上的楼，铺装会伸出去一点，盖不住路和水：它们画在后面
     if (isOpen) for (const { ring } of homes) plots.push({ kind: area.kind, isLate, ring: apronOf(ring), rims: [false, false, false, false] })
     DRESS[area.kind]?.(site)
@@ -274,10 +325,14 @@ export function* growTile(raw: StreetTile, room: Room): Generator<void, Grown> {
   const paving = yield* pavingOf(tile, room)
   // 没有地块的楼只有脚下一圈铺砖，车站门前宽一些
   const isTown = ({ x, z }: Flat): boolean => (paving.shares[Math.round((z - paving.north) / paving.stepM) * paving.many + Math.round((x - paving.west) / paving.stepM)] ?? 0) > 0.5
-  const aprons: Plot[] = []
-  for (const [i, { ring, use }] of tile.buildings.entries()) {
+  const aprons: Plot[] = [], greens: Plot[] = []
+  for (const [i, { ring, use, heightM }] of tile.buildings.entries()) {
     const [at] = ring
-    if (at && isTown(at) && areaOf(ring) > 40 && !tile.areas.some(({ ring: own }) => isInRing(own, at.x, at.z))) aprons.push(use === 'station' ? { kind: 'plaza', skin: 'apron', ring: apronOf(ring, STATION_APRON_M) } : { kind: 'grass', skin: 'apron', ring: apronOf(ring) })
+    if (at && isTown(at) && areaOf(ring) > 40 && !tile.areas.some(({ ring: own }) => isInRing(own, at.x, at.z))) {
+      const isTall = LAID !== null && use !== 'station' && heightM >= FOOT.tallM
+      if (isTall) greens.push({ kind: 'grass', skin: 'lawn', ring: apronOf(ring, FOOT.wideM + FOOT.greenM) })
+      aprons.push(use === 'station' ? { kind: 'plaza', skin: 'apron', ring: apronOf(ring, STATION_APRON_M) } : { kind: 'grass', skin: 'apron', ring: apronOf(ring, isTall ? FOOT.wideM : APRON_M) })
+    }
     if (i % 60 === 59) yield
   }
   const filled = yield* fillTile(tile, plots, aprons, paving, room)
@@ -286,15 +341,23 @@ export function* growTile(raw: StreetTile, room: Room): Generator<void, Grown> {
   const bare = tile.areas.filter(({ kind }) => kind === 'pitch' || kind === 'construction' || kind === 'parking').map(({ ring }) => ring)
   // 铁路用地里不长草木，也没有花坛和长椅；它自己的围墙正好压在边上，留着
   const isInBare = ({ x, z }: Flat) => bare.some((ring) => isInRing(ring, x, z)), isInYard = ({ x, z }: Flat) => yards.length > 0 && tile.areas.filter(({ ring }) => isInRing(ring, x, z)).at(-1)?.kind === 'railway'
+  // 路边成排的树也不进大广场
+  /** 大广场的铺面上没有树。广场里零散登记的草地也只铺草，在登记的公园、花园、树林里的才种 */
+  const isInVast = ({ x, z }: Flat): boolean => {
+    if (vast.size === 0) return false
+    const under = tile.areas.filter(({ ring }) => isInRing(ring, x, z)), top = under.at(-1)
+    return top !== undefined && (vast.has(top) || top.kind === 'grass' && under.some((area) => vast.has(area)) && under.every(({ kind }) => kind === 'grass' || !GREENS.includes(kind)))
+  }
   yield* bushesOf(paving, tile, room, things)
   yield
   // 新排的场地上，原来零散撒的都让开；围墙只在内部路穿过的地方留口
+  const isDry = ({ x, z }: Flat): boolean => !room.isInLake(x, z)
   const stays = (thing: Placement): boolean => (ON_YARD.includes(thing.kind) ? !filled.isDrive(thing) : !filled.isLaid(thing) && !isInYard(thing))
-  const isRight = (thing: Placement): boolean => !(NOT_AT_SHOP.includes(thing.kind) && isAtShop(shops, thing.x, thing.z)) && !((thing.kind === 'wall' || thing.kind === 'fence' || thing.kind === 'hedge') && isInBare(thing))
+  const isRight = (thing: Placement): boolean => !(NOT_AT_SHOP.includes(thing.kind) && isAtShop(shops, thing.x, thing.z)) && !((thing.kind === 'wall' || thing.kind === 'fence' || thing.kind === 'hedge') && isInBare(thing)) && !isAcrossRail(thing, room)
   return {
-    plots: [...aprons, ...plots, ...filled.plots], paving, cars: filled.cars,
-    trees: [...yield* sifted(trees, (tree) => !filled.isLaid(tree) && !isInBare(tree) && !isInYard(tree)), ...yield* sifted(filled.trees, (tree) => room.isClear(tree.x, tree.z, 0) && !isInBare(tree) && !isInYard(tree))],
-    things: [...yield* sifted(things, (thing) => stays(thing) && isRight(thing)), ...yield* sifted(filled.things, isRight)],
+    plots: [...greens, ...aprons, ...plots, ...filled.plots], paving, cars: filled.cars.filter((car) => !isInYard(car) && isDry(car)),
+    trees: [...yield* sifted(trees, (tree) => !filled.isLaid(tree) && !isInBare(tree) && !isInYard(tree) && !isInVast(tree) && isDry(tree)), ...yield* sifted(filled.trees, (tree) => room.isClear(tree.x, tree.z, 0) && !isInBare(tree) && !isInYard(tree) && !isInVast(tree) && isDry(tree))],
+    things: [...yield* sifted(things, (thing) => stays(thing) && isRight(thing) && isDry(thing)), ...yield* sifted(filled.things, (thing) => isRight(thing) && isDry(thing))],
   }
 }
 /** 上万样东西分批挑，一批不到一毫秒 */

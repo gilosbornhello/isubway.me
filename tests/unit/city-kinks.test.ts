@@ -2,11 +2,11 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { packProblems, type CityKink } from '../../src/line/city-pack.ts'
+import { packProblems, type CityKink, type CityNetwork, type CityPack } from '../../src/line/city-pack.ts'
 import { dropKinks } from '../../tools/city-kinks.ts'
 import { cityUrl } from '../../tools/city-network.ts'
-import type { RawElement } from '../../tools/shanghai-source.ts'
-import { chainWays } from '../../tools/city-ways.ts'
+import type { RawElement, SourceElement } from '../../tools/shanghai-source.ts'
+import { blockRepeats, chainWays, repeatProblems } from '../../tools/city-ways.ts'
 
 const M = 1 / 111_320 // 赤道上一米多少度
 /** 从西到东的直轨，点 5 往北歪了 offM。点 1 和 9 是停靠点 */
@@ -76,4 +76,24 @@ test('轨道次序列错的按首尾相接重排，紧挨着的重复只留一�
   assert.throws(() => run([3, 1, 2, 3]), /隔开的重复/)
   assert.throws(() => run([2, 1, 3, 4]), /不止一种接法/)
   assert.throws(() => run([2, 1, 5]), /不止一种接法，或接不起来/)
+})
+
+test('几条轨道连成一段重复列了几遍的，各留一条再接；中间夹着别的轨道的照旧报错', () => {
+  const ends = new Map<number, readonly [number, number]>([[1, [10, 20]], [2, [20, 30]], [3, [40, 30]]]), endsOf = (way: number) => ends.get(way) ?? assert.fail()
+  const run = (ways: readonly number[]) => chainWays(ways, endsOf, '甲→乙', (order) => order[0] === 1)
+  assert.deepEqual([run([1, 2, 2, 1, 1, 2, 3]), run([1, 2, 3, 2, 3])], [[1, 2, 3], [1, 2, 3]])
+  assert.throws(() => run([1, 2, 3, 1]), /隔开的重复/)
+  assert.deepEqual([blockRepeats([1, 2, 2, 1, 1, 2, 3]), blockRepeats([1, 2, 2, 3]), blockRepeats([1, 2, 3, 1])], [[1, 2], [], []])
+})
+
+test('去掉连成一段的重复：要登记、写明是哪几条，理顺后和对向同一段相差不超过 5%', () => {
+  const pack = JSON.parse(readFileSync(cityUrl('guangzhou', 'pack.json'), 'utf8')) as CityPack, node = (id: number, m: number, station: string) => ({ station, node: id, m })
+  const elements = [{ type: 'way', id: 1, tags: {}, marks: [[0, 10], [1, 20]] }, { type: 'way', id: 2, tags: {}, marks: [[0, 20], [1, 30]] }, { type: 'relation', id: 9, tags: {}, ways: [1, 2, 2, 1, 1, 2, 3] }] as SourceElement[]
+  const run = (note?: string, backM = 1030) => repeatProblems(elements, { ...pack, corrections: note === undefined ? [] : [{ element: 'relation/9', tag: 'ways:order', from: null, value: 'track', source: 'osm-tags', note }] }, { routes: [
+    { id: 'a', opposite: 'b', relation: 9, stops: [node(10, 0, '甲'), node(30, 1000, '乙'), node(40, 2000, '丙')] }, { id: 'b', opposite: 'a', relation: 8, stops: [node(41, 0, '丙'), node(31, 1000, '乙'), node(11, 1000 + backM, '甲')] },
+  ] as unknown as CityNetwork['routes'] })
+  assert.deepEqual(run('去掉重复的 1、2'), [])
+  assert.match(run().join(), /没有登记次序/)
+  assert.match(run('去掉重复的 1').join(), /没有写明去掉了重复的轨道 2/)
+  assert.match(run('去掉重复的 1、2', 1300).join(), /相差超过 5%/)
 })

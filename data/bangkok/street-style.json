@@ -1,0 +1,265 @@
+{
+ "schema": "itrain.street-style/1",
+ "city": "bangkok",
+ "status": "ready",
+ "note": "曼谷的楼、路、街具和招牌长什么样。画法是通用的，这里只有数。没有照片、标志和专用字体；公开的写公开，按描述推的都写推定。靠左行车写在 pack.json 的 roadSide。本文件写成时还没有曼谷的沿线街道资料，各类楼占几成是推的",
+ "sources": {
+  "kmutt": {
+   "title": "吞武里国王科技大学 曼谷店屋（空讪区一百栋：三层以上、宽 3.5 到 4 米）",
+   "url": "https://soad.kmutt.ac.th/wp-content/uploads/2019/04/2018INTC31.pdf",
+   "licence": "只取事实",
+   "accessed": "2026-12-25",
+   "level": "public"
+  },
+  "shophouse": {
+   "title": "维基百科 Shophouse",
+   "url": "https://en.wikipedia.org/wiki/Shophouse",
+   "licence": "CC BY-SA 4.0，只取事实",
+   "accessed": "2026-12-25",
+   "level": "public"
+  },
+  "marks": {
+   "title": "FarangDrive：泰国路面标线和路缘颜色（二手）",
+   "url": "https://farangdrive.com/thai-road-markings",
+   "licence": "只取事实",
+   "accessed": "2026-12-25",
+   "level": "public"
+  },
+  "plates": {
+   "title": "泰国公路厅 น.29 路名牌：蓝底、白边、白字（厂家转述）",
+   "url": "https://www.saferoad.co.th/%E0%B8%9B%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%96%E0%B8%99%E0%B8%99-%E0%B8%99-29-%E0%B8%81%E0%B8%A3%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87/",
+   "licence": "只取事实",
+   "accessed": "2026-12-25",
+   "level": "public"
+  },
+  "cables": {
+   "title": "曼谷邮报：首都电力局 2025 年埋线计划",
+   "url": "https://www.bangkokpost.com/business/general/3077684/mea-restarts-overhead-cable-removal-on-key-roads",
+   "licence": "只取事实",
+   "accessed": "2026-12-25",
+   "level": "public"
+  },
+  "taxi": {
+   "title": "The Nation：泰国出租车的颜色",
+   "url": "https://www.nationthailand.com/life/travel/40050103",
+   "licence": "只取事实",
+   "accessed": "2026-12-25",
+   "level": "public"
+  },
+  "bts": {
+   "title": "轻轨公司 2021/22 年报：高架有预制节段箱梁和现浇两种",
+   "url": "https://btsgroup.co.th/storage/download/annual-report/2022/e-book/en/files/basic-html/page46.html",
+   "licence": "只取事实",
+   "accessed": "2026-12-25",
+   "level": "public"
+  },
+  "mono": {
+   "title": "黄线单轨公司：结构和车站（预制梁 25 米、29 米，五孔一联；长的 35 米）",
+   "url": "https://ebm.co.th/en/system-structuer",
+   "licence": "只取事实",
+   "accessed": "2026-12-25",
+   "level": "public"
+  },
+  "project": {
+   "title": "本项目的推定：没有查到逐项的统计，按常见的样子取整，只求看着像",
+   "url": "data/bangkok/street-style.json",
+   "licence": "本项目自拟",
+   "accessed": "2026-12-25",
+   "level": "inferred"
+  }
+ },
+ "buildings": {
+  "panes": {"wideM": 0.8, "cut": 0.02, "level": "inferred", "source": "project", "note": "铝框推拉窗"},
+  "types": [
+   {"id": "shophouse", "uses": ["shop", "lane", "house", "other", "office"], "heightM": [8, 20], "share": 6, "draw": "lane", "bayM": 3.9, "storeyM": 3.4, "groundM": 3.9, "wide": 0.7, "sill": 0.26, "tall": 0.5, "recessM": 0.2, "lit": 0.4, "parapetM": 0.9, "wear": 0.5, "walls": ["#e6e1d5", "#d8d2c4", "#cfc9bc", "#dcd3c0", "#c2beb4", "#d9cdb2", "#cbb795", "#b9a98f", "#d6c0a4", "#c4c8c2"], "trims": ["#efe9dc", "#8f897c", "#a8764f"], "roofs": ["#a8a6a0", "#b9b7b0", "#8f8f8c", "#9a9c98"], "tops": ["flat"], "shops": true, "kit": ["grille", "cooler", "canopy", "slabEdge"], "roofKit": ["tank", "stairhead"], "level": "inferred", "source": "kmutt", "note": "店屋：三到五层，一间挨一间，一间宽 3.5 到 4 米，底下是店、上面住人；颜色和占几成是推的"},
+   {"id": "old-shophouse", "uses": ["shop", "lane"], "heightM": [5, 10], "share": 1, "draw": "lane", "bayM": 3.8, "storeyM": 3.5, "groundM": 3.8, "wide": 0.56, "sill": 0.24, "tall": 0.56, "recessM": 0.16, "lit": 0.35, "parapetM": 0.3, "wear": 0.5, "walls": ["#e3d3a8", "#d9c08f", "#cfd2c0", "#e0c9b0"], "trims": ["#f0e9d8", "#7a8f7c"], "roofs": ["#8f4d38", "#a35a40", "#6f6a64", "#4f6a5a"], "tops": ["gable"], "shops": false, "kit": ["shutters", "canopy"], "roofKit": [], "level": "inferred", "source": "shophouse", "note": "老城里两三层的旧店屋，瓦坡顶，木百叶窗；颜色和占几成是推的"},
+   {"id": "house", "uses": ["house", "lane"], "heightM": [3.5, 10], "share": 4.5, "draw": "house", "bayM": 3.4, "storeyM": 3, "groundM": 0, "wide": 0.56, "sill": 0.26, "tall": 0.48, "recessM": 0.1, "lit": 0.45, "parapetM": 0, "wear": 0.3, "walls": ["#e9e3d5", "#dcd3bf", "#d3dbd2", "#d8c3a6", "#b79468"], "trims": ["#f3eee2", "#8a6c4e"], "roofs": ["#8f4d38", "#a35a40", "#6f6a64", "#4f6a5a"], "tops": ["hip", "gable", "hip", "flat"], "shops": false, "kit": ["cooler", "porch"], "roofKit": [], "level": "inferred", "source": "project", "note": "围墙里的独栋和联排住宅，两层，坡顶"},
+   {"id": "flats", "uses": ["slab", "lane", "house", "tower", "other"], "heightM": [12, 34], "share": 4, "draw": "slab", "bayM": 3.3, "storeyM": 2.9, "groundM": 3.2, "wide": 0.62, "sill": 0.3, "tall": 0.44, "recessM": 0.18, "lit": 0.5, "parapetM": 1, "wear": 0.4, "walls": ["#e6e1d5", "#d8d2c4", "#cfc9bc", "#dcd3c0", "#c2beb4"], "trims": ["#b9b2a2", "#8d877a", "#efe9dc"], "roofs": ["#a8a6a0", "#b9b7b0", "#8f8f8c", "#9a9c98"], "tops": ["flat"], "shops": true, "kit": ["balcony", "cooler"], "roofKit": ["tank", "bulkhead"], "level": "inferred", "source": "project", "note": "四到八层的出租公寓：一间一个小阳台，外面挂空调外机"},
+   {"id": "condo", "uses": ["tower", "slab", "other"], "heightM": [26, 210], "share": 4, "draw": "tower", "bayM": 3, "storeyM": 3, "groundM": 5, "wide": 0.7, "sill": 0.12, "tall": 0.7, "recessM": 0.2, "lit": 0.5, "parapetM": 1.5, "wear": 0.12, "walls": ["#e4e0d6", "#cfcac0", "#b3b0a8", "#d8ccb8", "#a39c92"], "trims": ["#f2efe7", "#6f6f6e"], "roofs": ["#a8a6a0", "#b9b7b0", "#8f8f8c", "#9a9c98"], "tops": ["flat"], "shops": false, "kit": ["balcony", "ledges"], "roofKit": ["bulkhead", "plant"], "level": "inferred", "source": "project", "note": "高层公寓：白灰相间，每户阳台"},
+   {"id": "glass-tower", "uses": ["office", "tower", "mall", "other", "shop", "hospital", "public", "station"], "heightM": [40, 700], "share": 3, "draw": "office", "bayM": 1.6, "storeyM": 4, "groundM": 7, "wide": 0.94, "sill": 0.14, "tall": 0.82, "recessM": 0.08, "lit": 0.5, "parapetM": 1.8, "wear": 0.04, "walls": ["#86a0ac", "#9fb3ba", "#6f8894", "#a7b6b2"], "trims": ["#e2e6e6", "#5f6d75"], "roofs": ["#a8a6a0", "#b9b7b0", "#8f8f8c", "#9a9c98"], "tops": ["flat"], "shops": true, "kit": [], "roofKit": ["plant"], "level": "inferred", "source": "project", "note": "玻璃幕墙的办公楼和酒店"},
+   {"id": "office-mid", "uses": ["office", "shop", "other", "public", "hospital"], "heightM": [12, 70], "share": 3, "draw": "public", "bayM": 3, "storeyM": 3.7, "groundM": 4.6, "wide": 0.88, "sill": 0.28, "tall": 0.5, "recessM": 0.26, "lit": 0.45, "parapetM": 1.3, "wear": 0.2, "walls": ["#d8d2c4", "#bdb7aa", "#c7b598", "#a9aca9"], "trims": ["#ece7db", "#7f8486"], "roofs": ["#a8a6a0", "#b9b7b0", "#8f8f8c", "#9a9c98"], "tops": ["flat"], "shops": true, "kit": ["fins"], "roofKit": ["plant", "tank"], "level": "inferred", "source": "project", "note": "八九十年代的办公楼：横的长窗，窗上有遮阳板"},
+   {"id": "mall", "uses": ["mall", "shop", "other", "station"], "heightM": [4.5, 60], "share": 2.4, "draw": "mall", "bayM": 5, "storeyM": 4.8, "groundM": 6, "wide": 0.8, "sill": 0.12, "tall": 0.74, "recessM": 0.2, "lit": 0.6, "parapetM": 1.4, "wear": 0.08, "walls": ["#d8d4ca", "#b9bcb9", "#c8bda9"], "trims": ["#80868a", "#ece8de"], "roofs": ["#a8a6a0", "#b9b7b0", "#8f8f8c", "#9a9c98"], "tops": ["flat"], "shops": true, "kit": [], "roofKit": ["plant"], "level": "inferred", "source": "project", "note": "商场"},
+   {"id": "factory", "uses": ["works", "shed", "other"], "heightM": [4.5, 40], "share": 3, "draw": "works", "bayM": 5, "storeyM": 4.4, "groundM": 4.6, "wide": 0.7, "sill": 0.36, "tall": 0.36, "recessM": 0.12, "lit": 0.25, "parapetM": 0.9, "wear": 0.35, "walls": ["#c9ccc8", "#a9b7bb", "#d3cab6"], "trims": ["#7c878b", "#a9553f"], "roofs": ["#8e9698", "#a5abab", "#6f8f9a"], "tops": ["flat", "gable"], "shops": false, "kit": [], "roofKit": [], "level": "inferred", "source": "project", "note": "厂房和仓库，铁皮顶"},
+   {"id": "school", "uses": ["school"], "heightM": [0, 60], "share": 3, "draw": "school", "bayM": 3.2, "storeyM": 3.6, "groundM": 0, "wide": 0.72, "sill": 0.3, "tall": 0.5, "recessM": 0.26, "lit": 0.2, "parapetM": 1, "wear": 0.2, "walls": ["#e8dfc8", "#dcd2b8", "#cfd8d2"], "trims": ["#a8593f", "#5f8a92", "#c99a48"], "roofs": ["#8f4d38", "#a35a40", "#6f6a64", "#4f6a5a", "#a8a6a0", "#b9b7b0", "#8f8f8c", "#9a9c98"], "tops": ["flat", "hip"], "shops": false, "kit": ["corridor"], "roofKit": ["tank"], "level": "inferred", "source": "project", "note": "三四层的校舍，一层一条外走廊"},
+   {"id": "civic", "uses": ["public", "hospital", "station"], "heightM": [0, 60], "share": 2, "draw": "public", "bayM": 3.4, "storeyM": 3.9, "groundM": 4.6, "wide": 0.66, "sill": 0.24, "tall": 0.56, "recessM": 0.24, "lit": 0.35, "parapetM": 1.1, "wear": 0.15, "walls": ["#e6e1d4", "#d8cfba", "#cfd2cd"], "trims": ["#f0ebde", "#9a8f78"], "roofs": ["#a8a6a0", "#b9b7b0", "#8f8f8c", "#9a9c98", "#8f4d38"], "tops": ["flat"], "shops": false, "kit": ["fins"], "roofKit": ["plant"], "level": "inferred", "source": "project", "note": "公共建筑"},
+   {"id": "low", "uses": ["shed", "house", "lane", "slab", "shop", "other", "office", "mall", "hospital", "station", "public", "works"], "heightM": [0, 6], "share": 0.7, "draw": "house", "bayM": 3.4, "storeyM": 3, "groundM": 0, "wide": 0.42, "sill": 0.34, "tall": 0.42, "recessM": 0.06, "lit": 0.2, "parapetM": 0.2, "wear": 0.5, "walls": ["#d9cdb2", "#cbb795", "#b9a98f", "#d6c0a4", "#c4c8c2"], "trims": ["#8a7a64", "#e6e0d2"], "roofs": ["#8f8b84", "#9aa1a3", "#8f4d38"], "tops": ["gable", "flat"], "shops": false, "kit": ["canopy"], "roofKit": [], "level": "inferred", "source": "project", "note": "平房、棚子、车库"},
+   {"id": "plain", "uses": ["house", "lane", "slab", "tower", "office", "shop", "mall", "school", "hospital", "works", "station", "public", "shed", "other", "crown"], "heightM": [0, 2000], "share": 0.02, "draw": "lane", "bayM": 3.3, "storeyM": 3.1, "groundM": 0, "wide": 0.56, "sill": 0.28, "tall": 0.5, "recessM": 0.16, "lit": 0.35, "parapetM": 0.9, "wear": 0.3, "walls": ["#e6e1d5", "#d8d2c4", "#cfc9bc", "#dcd3c0", "#c2beb4"], "trims": ["#cfc8b9", "#8d8474"], "roofs": ["#a8a6a0", "#b9b7b0", "#8f8f8c", "#9a9c98"], "tops": ["flat"], "shops": false, "kit": [], "roofKit": ["tank"], "level": "inferred", "source": "project", "note": "兜底：别的都不合适时用"}
+  ],
+  "wallKits": {
+   "grille": {"pieces": [{"on": "0", "every": 0, "floors": [1, 0], "each": true, "share": 0.4, "luck": 3, "kind": "grille", "y": [0.24, 0], "w": [0.74, 0], "h": [0.5, 0], "d": 0.24, "seenM": 80, "color": "#8f8a7c"}], "level": "inferred", "source": "project", "note": "窗外的铁栏，隔几间有"},
+   "canopy": {"pieces": [{"on": "0", "every": 3.9, "share": 0.55, "luck": 5, "leastM": 3, "kind": "awning", "y": [0, 3.1], "w": [0.94, 0], "h": [0, 0.5], "d": 1.3, "seenM": 220, "color": "sign"}], "level": "inferred", "source": "project", "note": "店门上伸出来的棚子，几成有是推的"},
+   "slabEdge": {"pieces": [{"on": "0", "floors": [1, 0], "leastM": 3, "y": [0, -0.1], "w": [1, 0], "h": [0, 0.2], "d": 0.35, "seenM": 260, "color": "trim"}], "level": "inferred", "source": "project", "note": "一层一道出挑的楼板边"},
+   "shutters": {"pieces": [{"on": "0", "every": 0, "floors": [1, 0], "leastM": 3, "kind": "grille", "y": [0.24, 0], "w": [0.62, 0], "h": [0.56, 0], "d": 0.08, "seenM": 110, "color": "#6d7f68"}], "level": "inferred", "source": "project", "note": "木百叶窗"},
+   "cooler": {"pieces": [{"on": "01", "every": 0, "floors": [1, 0], "each": true, "share": 0.3, "luck": 4, "kind": "cooler", "x": [0.36, 0], "y": [0, 0.1], "w": [0, 0.8], "h": [0, 0.56], "d": 0.34, "seenM": 75, "color": "#dcdcd6"}], "level": "inferred", "source": "project", "note": "分体空调外机，几成有是推的"},
+   "balcony": {"pieces": [{"on": "01", "floors": [1, 0], "leastM": 5, "shape": "tray", "kind": "tray", "y": [0, -0.05], "w": [0.8, 0], "h": [0, 1], "d": 1.1, "seenM": 400, "color": "trim"}], "level": "inferred", "source": "project", "note": "一间一个小阳台"},
+   "ledges": {"pieces": [{"on": "01", "floors": [1, 0], "leastM": 6, "y": [0, -0.16], "w": [0.9, 0], "h": [0, 0.16], "d": 0.5, "seenM": 170, "color": "trim"}], "level": "inferred", "source": "project", "note": "窗上的遮阳板"},
+   "fins": {"pieces": [{"on": "012", "floors": [1, 0], "leastM": 6, "y": [0, -0.14], "w": [1, 0], "h": [0, 0.14], "d": 0.7, "seenM": 200, "color": "trim"}], "level": "inferred", "source": "project", "note": "一层一条的遮阳板"},
+   "corridor": {"pieces": [{"on": "0", "floors": [1, 0], "leastM": 8, "shape": "tray", "kind": "tray", "y": [0, -0.05], "w": [0.96, 0], "h": [0, 1.05], "d": 1.4, "seenM": 400, "color": "wall"}], "level": "inferred", "source": "project", "note": "一层一条的外走廊"},
+   "porch": {"pieces": [{"on": "0", "x": [-0.2, 0], "y": [0, 2.5], "w": [0, 3], "h": [0, 0.15], "d": 2.6, "seenM": 200, "color": "trim"}, {"on": "0", "kind": "door", "x": [0.2, 0], "y": [0, 0.1], "w": [0, 1], "h": [0, 2.1], "d": 0.1, "pick": 0.3, "seenM": 120, "color": "#6a4f3a"}], "level": "inferred", "source": "project", "note": "门前的车棚"}
+  },
+  "roofKits": {
+   "tank": {"pieces": [{"leastM2": 70, "perM2": 700, "most": 2, "share": 0.7, "fromM": 9, "w": 2.8, "d": 2.6, "parts": [{"w": 2.4, "h": 2.2, "d": 2.2, "seenM": 700, "color": "#c5c3ba"}]}], "level": "inferred", "source": "project", "note": "屋顶水箱"},
+   "bulkhead": {"pieces": [{"leastM2": 45, "perM2": 700, "most": 2, "share": 0.95, "w": 3.4, "d": 3.4, "parts": [{"kind": "door", "w": 3.1, "h": 3.2, "d": 3.1, "seenM": 900, "color": "wall"}]}], "level": "inferred", "source": "project", "note": "楼梯和电梯出屋面的小间"},
+   "plant": {"pieces": [{"leastM2": 90, "perM2": 300, "most": 8, "share": 0.9, "w": 2.6, "d": 1.8, "parts": [{"kind": "vent", "w": 2.2, "h": 1.7, "d": 1.3, "seenM": 560, "color": "#c9cac6"}]}], "level": "inferred", "source": "project", "note": "屋顶的空调机组"},
+   "stairhead": {"pieces": [{"leastM2": 40, "perM2": 110, "most": 5, "share": 0.8, "w": 3, "d": 3, "parts": [{"kind": "door", "w": 2.6, "h": 2.7, "d": 2.6, "seenM": 700, "color": "wall"}]}], "level": "inferred", "source": "project", "note": "店屋屋顶上的楼梯间"}
+  }
+ },
+ "shops": {
+  "shares": {"pedestrian": 0.95, "primary": 0.7, "secondary": 0.7, "tertiary": 0.6, "residential": 0.25},
+  "awning": 0.5,
+  "signs": ["#d23a2a", "#f0c02e", "#ece6da", "#1f5f9a", "#2f7a4c", "#e0702c", "#7a2f5a", "#1f2326"],
+  "awnings": ["#2f6b4e", "#2f5f8a", "#b5402f", "#d2b06a", "#c9c4b6"],
+  "words": [
+   "ก๋วยเตี๋ยว",
+   "ข้าวมันไก่",
+   "กาแฟ",
+   "ร้านยา",
+   "ตัดผม",
+   "ซักรีด",
+   "ทองคำ",
+   "ผลไม้",
+   "อาหาร",
+   "เบเกอรี่",
+   "หนังสือ",
+   "รองเท้า",
+   "เสื้อผ้า",
+   "ดอกไม้",
+   "แว่นตา",
+   "นาฬิกา",
+   "คลินิก",
+   "ทันตแพทย์",
+   "เครื่องเขียน",
+   "วัสดุ",
+   "ไฟฟ้า",
+   "จักรยาน",
+   "อะไหล่",
+   "เสริมสวย",
+   "นวดไทย",
+   "ขนมไทย",
+   "ชานม",
+   "ข้าวแกง",
+   "ส้มตำ",
+   "กุญแจ",
+   "โรงแรม",
+   "ถ่ายรูป"
+  ],
+  "level": "inferred",
+  "source": "project",
+  "note": "店屋底层多半开着店，几成是推的。招牌只写通用词，不是真实商号"
+ },
+ "roads": {
+  "centre": "#e0b43a",
+  "isDouble": false,
+  "hasStalls": false,
+  "hasGrid": true,
+  "hasRails": false,
+  "hasArrows": true,
+  "hasWaits": false,
+  "level": "inferred",
+  "source": "marks",
+  "note": "双向路的中线是黄的，虚线可以借道、实线不行；同向的车道线是白的，路口有黄色网格。路缘漆成红白的不许停、黄白的只许上下客，漆成两色的画法还没有",
+  "walk": {"tileM": [0.4, 0.4], "color": "#b3ada0", "guide": "#c9a53a", "level": "inferred", "source": "project", "note": "混凝土小方砖人行道，常有高低和破损；盲道黄色"},
+  "ramp": "#b0aaa0",
+  "curb": "#c4c1b8",
+  "rampFrom": {"level": "inferred", "source": "project", "note": "路口降下来的一块；颜色是推的"},
+  "curbFrom": {"level": "inferred", "source": "project", "note": "预制混凝土路缘石。漆成红白、黄白的一段段没有资料，照素的画"},
+  "sides": {
+   "7": {"bikeM": 0, "walkM": 0},
+   "6": {"bikeM": 0, "walkM": 3},
+   "5": {"bikeM": 0, "walkM": 3},
+   "4": {"bikeM": 0, "walkM": 2.6},
+   "3": {"bikeM": 0, "walkM": 1.8},
+   "2": {"bikeM": 0, "walkM": 1.2},
+   "level": "inferred",
+   "source": "project",
+   "note": "没有查到逐条的宽，人行道多半窄"
+  },
+  "parking": {
+   "wideM": 2.2,
+   "shares": {"2": 0.45, "3": 0.35, "4": 0.1},
+   "full": 0.7,
+   "laneMostM": 3.6,
+   "level": "inferred",
+   "source": "project",
+   "note": "几成的路边停车是推的"
+  }
+ },
+ "plates": {
+  "ground": "#1f4f94",
+  "ink": "#f7f7f2",
+  "font": "600 19px \"Thonburi\",\"Leelawadee UI\",\"Noto Sans Thai\",Arial,sans-serif",
+  "short": [],
+  "level": "inferred",
+  "source": "plates",
+  "note": "蓝底白边白字，出自公路厅的路名牌；市里的牌子没有找到正式图样，也照蓝底白字。字体用系统自带的"
+ },
+ "fixtures": {
+  "habits": {
+   "bin": 160,
+   "hydrant": 0,
+   "cabinet": 200,
+   "mailbox": 900,
+   "bench": 0,
+   "locker": 0,
+   "kiosk": 0,
+   "planter": 0,
+   "bikes": 0,
+   "camera": 0,
+   "isFenced": false,
+   "hoarding": 0.04,
+   "level": "inferred",
+   "source": "project",
+   "note": "间距都是推的；路边摊没有画"
+  },
+  "hasBollards": true,
+  "signal": {"car": [[-4, 4.95], [0.3, 2.7]], "walkY": 2.35, "level": "inferred", "source": "project", "note": "大路横臂上一组、杆子上一组，三盏竖着排；尺寸是推的"},
+  "shapes": {
+   "signalPole": [["post", 0, 0, 0.1, [0, 6.2], "#9da3a2", {"side": 0.02, "seenM": 420}], ["box", [-0.05, 0.05], [5.95, 6.05], [-4.2, 0], "#9da3a2", {"seenM": 420}], ["box", [-0.12, 0.12], [4.75, 5.87], [-4.19, -3.81], "#1f2224", {"seenM": 320}], ["box", [-0.32, -0.12], [5.08, 5.12], [-4.16, -3.84], "#1f2224", {"seenM": 60}], ["box", [-0.32, -0.12], [5.44, 5.48], [-4.16, -3.84], "#1f2224", {"seenM": 60}], ["box", [-0.32, -0.12], [5.8, 5.84], [-4.16, -3.84], "#1f2224", {"seenM": 60}], ["box", [-0.12, 0.12], [2.5, 3.62], [0.11, 0.49], "#1f2224", {"seenM": 320}], ["box", [-0.32, -0.12], [2.83, 2.87], [0.14, 0.46], "#1f2224", {"seenM": 60}], ["box", [-0.32, -0.12], [3.19, 3.23], [0.14, 0.46], "#1f2224", {"seenM": 60}], ["box", [-0.32, -0.12], [3.55, 3.59], [0.14, 0.46], "#1f2224", {"seenM": 60}]],
+   "walkPole": [["post", 0, 0, 0.057, [0, 3.1], "#9da3a2", {"seenM": 160}], ["box", [-0.12, 0.12], [2.13, 2.93], [-0.2, 0.2], "#1f2224", {"seenM": 240}], ["box", [-0.09, 0.09], [1, 1.24], [-0.09, 0.09], "#d9b12e", {"seenM": 45}]],
+   "lamp": [["post", 0, 0, 0.13, [0, 1.2], "#aab0ae", {"side": 0.03, "seenM": 120}], ["post", 0, 0, 0.09, [1.2, 9], "#aab0ae", {"side": 0.03, "seenM": 620}], ["box", [-0.04, 0.04], [8.9, 9], [-2, 0], "#aab0ae", {"seenM": 420}], ["box", [-0.15, 0.15], [8.82, 8.9], [-2.5, -1.7], "#f4f1e4", {"face": "glow", "seenM": 520}], ["box", [-0.17, 0.17], [8.9, 9], [-2.55, -1.65], "#aab0ae", {"side": 0.06, "seenM": 200}]],
+   "railing": [["box", [-0.5, 0.5], [0.95, 1], [-0.03, 0.03], "#c9ccca", {"seenM": 220}], ["box", [-0.5, 0.5], [0.12, 0.17], [-0.02, 0.02], "#c9ccca", {"seenM": 140}], ["box", [-0.427, -0.407], [0.17, 0.95], [-0.01, 0.01], "#c9ccca", {"seenM": 45}], ["box", [-0.26, -0.24], [0.17, 0.95], [-0.01, 0.01], "#c9ccca", {"seenM": 45}], ["box", [-0.093, -0.073], [0.17, 0.95], [-0.01, 0.01], "#c9ccca", {"seenM": 45}], ["box", [0.073, 0.093], [0.17, 0.95], [-0.01, 0.01], "#c9ccca", {"seenM": 45}], ["box", [0.24, 0.26], [0.17, 0.95], [-0.01, 0.01], "#c9ccca", {"seenM": 45}], ["box", [0.407, 0.427], [0.17, 0.95], [-0.01, 0.01], "#c9ccca", {"seenM": 45}], ["box", [-0.03, 0.03], [0, 1], [-0.03, 0.03], "#c9ccca", {"seenM": 150}]],
+   "bollard": [["post", 0, 0, 0.07, [0, 1], "#d8d4c6", {"seenM": 110}], ["post", 0, 0, 0.075, [0.82, 0.9], "#c0392b", {"seenM": 60}]],
+   "bin": [["box", [-0.27, 0.27], [0.03, 1.05], [-0.27, 0.27], "#3f7a55", {"seenM": 130}], ["box", [-0.29000000000000004, 0.29000000000000004], [1.05, 1.12], [-0.29000000000000004, 0.29000000000000004], "#2b2d2e", {"seenM": 80}], ["box", [-0.22000000000000003, 0.22000000000000003], [0.78, 0.92], [-0.28, 0.28], "#1b1c1d", {"seenM": 45}]],
+   "cabinet": [["box", [-0.55, 0.55], [0, 1.3], [-0.24, 0.24], "#b9bdb4", {"face": "panel", "seenM": 220}], ["box", [-0.57, 0.57], [1.3, 1.35], [-0.26, 0.26], "#b9bdb4", {"seenM": 90}]],
+   "bench": [["box", [-0.8, 0.8], [0.42, 0.48], [-0.22, 0.22], "#a39a86", {"seenM": 130}], ["box", [-0.64, -0.5599999999999999], [0, 0.42], [-0.2, 0.2], "#7d807c", {"seenM": 70}], ["box", [0.5599999999999999, 0.64], [0, 0.42], [-0.2, 0.2], "#7d807c", {"seenM": 70}]],
+   "busStop": [["post", 5.1, 0, 0.045, [0, 2.7], "#8d9392", {"seenM": 160}], ["box", [4.84, 5.36], [2.1, 2.65], [-0.04, 0.04], "#2a5a94", {"seenM": 240}], ["box", [-2, 2], [2.4, 2.5], [-0.75, 0.6], "#5f7f8f", {"side": 0.04, "seenM": 420}], ["post", -1.8, 0.45, 0.045, [0, 2.4], "#8d9392", {"seenM": 150}], ["post", 1.8, 0.45, 0.045, [0, 2.4], "#8d9392", {"seenM": 150}], ["box", [-1.75, 1.75], [0.35, 2.15], [0.44, 0.47], "#a5b3b4", {"face": "glass", "seenM": 220}], ["box", [-1.4, 1.4], [0.44, 0.5], [0.05, 0.36], "#6f6f6c", {"seenM": 120}]],
+   "mailbox": [["post", 0, 0, 0.25, [0, 0.12], "#1f2021", {"seenM": 80}], ["post", 0, 0, 0.22, [0.12, 1.38], "#b8302a", {"seenM": 150}], ["post", 0, 0, 0.26, [1.38, 1.46], "#b8302a", {"side": 0.03, "seenM": 110}], ["post", 0, 0, 0.2, [1.46, 1.56], "#b8302a", {"side": 0.1, "seenM": 90}], ["box", [-0.12, 0.12], [1.18, 1.23], [-0.225, 0.225], "#1a1a1b", {"seenM": 40}]],
+   "wirePole": [["post", 0, 0, 0.17, [0, 11.8], "#b1aea6", {"side": 0.05, "seenM": 560}], ["post", 0, 0, 0.18, [0.7, 1.5], "#d9b73a", {"seenM": 60}], ["box", [-0.05, 0.05], [11.2, 11.29], [-0.95, 0.95], "#8b8f8e", {"seenM": 180}], ["box", [-0.05, 0.05], [8.9, 8.99], [-0.75, 0.75], "#8b8f8e", {"seenM": 180}], ["post", 0, -0.85, 0.06, [11.29, 11.5], "#e6e4dc", {"seenM": 70}], ["post", 0, 0, 0.06, [11.29, 11.5], "#e6e4dc", {"seenM": 70}], ["post", 0, 0.85, 0.06, [11.29, 11.5], "#e6e4dc", {"seenM": 70}], ["box", [-0.06, 0.06], [6.9, 7.6], [-0.32, 0.32], "#8f9290", {"seenM": 130}]],
+   "wireBox": [["post", 0, -0.42, 0.29, [8, 9.1], "#b7bab7", {"seenM": 260}], ["post", 0, 0.42, 0.29, [8, 9.1], "#b7bab7", {"seenM": 260}], ["box", [-0.1, 0.1], [7.9, 8], [-0.8, 0.8], "#8b8f8e", {"seenM": 120}]],
+   "wire": [["box", [-0.5, 0.5], [11.42, 11.45], [-0.864, -0.836], "#2d2f30", {"seenM": 170}], ["box", [-0.5, 0.5], [11.42, 11.45], [-0.014, 0.014], "#2d2f30", {"seenM": 170}], ["box", [-0.5, 0.5], [11.42, 11.45], [0.836, 0.864], "#2d2f30", {"seenM": 170}], ["box", [-0.5, 0.5], [8.95, 8.99], [-0.62, -0.58], "#2d2f30", {"seenM": 170}], ["box", [-0.5, 0.5], [8.95, 8.99], [0.58, 0.62], "#2d2f30", {"seenM": 170}], ["box", [-0.5, 0.5], [6.98, 7.06], [0.1, 0.18], "#26282a", {"seenM": 230}], ["box", [-0.5, 0.5], [6.55, 6.61], [-0.16, -0.1], "#26282a", {"seenM": 200}]]
+  },
+  "shapesFrom": {"level": "inferred", "source": "project", "note": "街具的颜色和尺寸都是推的；信箱红色，不画标志；电线杆照东京那份的样子画"},
+  "wires": {
+   "everyM": 35,
+   "outM": 0.35,
+   "boxEvery": 5,
+   "shares": {"2": 0.95, "3": 0.9, "4": 0.8, "5": 0.65, "6": 0.5},
+   "bare": [],
+   "level": "inferred",
+   "source": "cables",
+   "note": "电力局 2025 年的计划：要拆架空线的路有 697 条、1563 公里，到 2029 年埋好 313.5 公里，所以多数街还有电线杆，杆上通信线很多。各级路几成有、杆距多少是推的，哪几条已埋掉没有逐条登记"
+  }
+ },
+ "bridges": {
+  "usual": "segment",
+  "kinds": {
+   "segment": {"deck": "slab", "lowM": [2.6, 2.6], "sideM": 2.5, "farM": 2.5, "everyM": 32, "legs": {"outM": 0.9, "alongM": 1.8, "acrossM": 2, "beamM": 1.2, "isOne": true}, "edge": {"topM": 1.1, "isOpen": false, "color": "#c6c3ba"}, "color": "#bebbb2", "pier": "#b5b2a9", "level": "inferred", "source": "bts", "note": "预制节段拼的单箱梁，整体道床；做法是公开的，跨距、梁高和柱子是推的"},
+   "mono": {"deck": "slab", "lowM": [2, 2], "sideM": 1.5, "farM": 1.5, "everyM": 29, "legs": {"outM": 0.6, "alongM": 1.5, "acrossM": 1.6, "beamM": 1.4, "isOne": true}, "edge": {"topM": 0.3, "isOpen": false, "color": "#c9c6be"}, "color": "#c4c1b8", "pier": "#b9b6ad", "level": "inferred", "source": "mono", "note": "跨座单轨：预制混凝土梁 25 米和 29 米两种，五孔连成一联，长的 35 米；这里照 29 米。真的只有两根细梁，中间透空，还画不了，先画成窄桥面"}
+  },
+  "spans": [
+   {"line": "yellow", "from": "yellow/lat-phrao", "to": "yellow/samrong", "kind": "mono", "level": "public", "source": "mono", "note": "黄线全程高架单轨"},
+   {"line": "pink", "from": "pink/nonthaburi-civic-center", "to": "pink/min-buri", "kind": "mono", "level": "inferred", "source": "project", "note": "粉红线和黄线同一种单轨，梁照黄线推"},
+   {"line": "mtt", "from": "mtt/muang-thong-thani", "to": "mtt/lake-muang-thong-thani", "kind": "mono", "level": "inferred", "source": "project", "note": "粉红线支线，梁照黄线推"}
+  ],
+  "level": "inferred",
+  "source": "bts",
+  "note": "素坤逸线、是隆线、蓝线两头和紫线都是混凝土高架，走在大路中间，一排一根柱子。公开的只有两种做法：预制节段箱梁，和用在 30 米以上长跨的现浇梁；平常一跨、柱子多粗是推的"
+ },
+ "cars": {
+  "paints": ["#efefec", "#efefec", "#1d1f21", "#a9adb0", "#7c8184", "#c9cbcc", "#2c3f5c", "#7a2f2c", "#4c5257", "#b9a98a"],
+  "taxi": ["#d8568f", "#d8568f", "#e2b62e", "#2f8a4c", "#e07a2c", "#2f62a8", "#e2b62e", "#2f8a4c"],
+  "level": "inferred",
+  "source": "taxi",
+  "note": "出租车颜色分得很细：单色的多属车行和合作社，黄绿两色的多半是个人的。几成是推的；上下两色还画不了，黄绿的先画成黄或绿一色。私家车颜色是推的"
+ }
+}

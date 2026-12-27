@@ -5,11 +5,11 @@ import { cityRow as row, testCityRows } from '../helpers/city-rows.ts'
 
 // 旧金山湾区。每条线一行；公共的几样在 helpers/city-rows.ts，下面只写这座城特别的事。
 const { files, pack, network } = testCityRows('sfbay', { transfers: [35, 1], viewOnly: [], rows: [
-  row('orange', "Richmond", "Berryessa/North San José", 21, '10D/E', 125, [0, 20, 1], 2, 1.4, 1.34),
+  row('orange', "Richmond", "Berryessa/North San José", 21, '6D/E', 125, [0, 20, 1], 2, 1.4, 1.34),
   row('yellow', "Pittsburg/Bay Point", "San Francisco International Airport", 25, '10D/E', 125, [0, 23, 2], 2, 1.4, 1.34),
-  row('green', "Berryessa/North San José", "Daly City", 22, '10D/E', 125, [0, 20, 2], 2, 1.4, 1.34),
+  row('green', "Berryessa/North San José", "Daly City", 22, '8D/E', 125, [0, 20, 2], 2, 1.4, 1.34),
   row('red', "Richmond", "San Francisco International Airport", 23, '10D/E', 125, [0, 21, 2], 2, 1.4, 1.34),
-  row('blue', "Dublin/Pleasanton", "Daly City", 18, '10D/E', 125, [0, 17, 1], 2, 1.4, 1.34)
+  row('blue', "Dublin/Pleasanton", "Daly City", 18, '8D/E', 125, [0, 17, 1], 2, 1.4, 1.34)
 ] })
 
 test('红线只到机场，写明实际还换头去米尔布雷、哪天的时刻表、哪些时段', () => {

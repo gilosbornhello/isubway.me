@@ -143,6 +143,26 @@ export const idealRunS = (fromM: number, toM: number, trip: Pick<MetroTrip, 'lim
 /** 参考时分，整秒 */
 export const plannedRunS = (idealS: number): number => Math.round(idealS + Math.max(SLACK_S, idealS * SLACK_SHARE))
 
+/** 系统巡航再慢也不低于限速的这么多，不然看着像在磨蹭。游戏约定 */
+export const LEAST_CRUISE = 0.8
+/** 按时刻表开时，不慢到这个程度就会站站早到。游戏约定 */
+export const LEAST_TIMED_CRUISE = 0.65
+const CRUISE_TRIES = 8
+/** 开往第几站的那一段，巡航开到限速的几成，正好用完参考时分。第一站没有，写 1 */
+export function cruiseShares({ stopsM, limits, lengthM }: Pick<MetroTrip, 'stopsM' | 'limits' | 'lengthM'>, rules: MetroRules, least = LEAST_CRUISE): number[] {
+  return stopsM.map((toM, i) => {
+    if (i === 0) return 1
+    const fromM = stopsM[i - 1] ?? 0
+    // 理想驾驶自己还要留 3 km/h，先加回去
+    const took = (share: number): number => idealRunS(fromM, toM, { limits: limits.map((own) => ({ ...own, kmh: own.kmh === 0 ? 0 : Math.min(own.kmh, own.kmh * share + 3) })), lengthM }, rules)
+    const wantS = plannedRunS(idealRunS(fromM, toM, { limits, lengthM }, rules))
+    if (took(least) <= wantS) return least
+    let slow = least, fast = 1
+    for (let n = 0; n < CRUISE_TRIES; n++) { const middle = (slow + fast) / 2; if (took(middle) > wantS) slow = middle; else fast = middle }
+    return fast
+  })
+}
+
 function scoreTrip(trip: MetroTrip, events: readonly SimEvent[], samples: readonly Sample[], rules: MetroRules): ScoreCard {
   const { stations, stopsM } = trip
   const planned = stations.slice(1).map((_, i) => plannedRunS(idealRunS(stopsM[i] ?? 0, stopsM[i + 1] ?? 0, trip, rules)))

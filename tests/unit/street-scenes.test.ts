@@ -51,7 +51,8 @@ test('19 趟首页短程各有登记，重点几段是该有的样子', () => {
     return stations.slice(i, j).map((station, k) => scenes.between(station, stations[i + k + 1] ?? '').id)
   }
   for (const { id } of RIDES) assert.ok(kindsOf(id).length > 0, id)
-  for (const [id, kind] of [['3', 'avenue'], ['4', 'centre'], ['5', 'river'], ['6', 'avenue'], ['10', 'port'], ['16', 'field'], ['17', 'field'], ['pujiang', 'field'], ['2', 'river'], ['14', 'river']] as const) assert.ok(kindsOf(id).includes(kind), `${id}：${kindsOf(id).join()}`)
+  for (const [id, kind] of [['3', 'avenue'], ['4', 'centre'], ['5', 'field'], ['6', 'avenue'], ['10', 'port'], ['16', 'field'], ['17', 'field'], ['pujiang', 'field'], ['2', 'river'], ['14', 'river']] as const) assert.ok(kindsOf(id).includes(kind), `${id}：${kindsOf(id).join()}`)
+  assert.equal(scenes.between('5/jiangchuan-road', '5/xidu').id, 'river', '5 号线过江段')
 })
 
 test('改坏的副本会报出是哪一段、错在哪里', () => {

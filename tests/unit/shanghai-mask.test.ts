@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { pathPoints } from '../../src/line/shanghai-city.ts'
-import { createCityMask } from '../../src/line/shanghai-mask.ts'
+import { createCityMask, isInRows, isInside, isNearRing, isNearSegment, ringOf, rowedRing } from '../../src/line/shanghai-mask.ts'
 import type { ShanghaiCity, ShanghaiCorridor, ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 
 // 地理遮罩：示意建筑哪里不能放。只回答「这里是什么」，不生成东西。
@@ -78,4 +78,23 @@ test('查询够快：一万次以内 100 ms 左右', () => {
   for (let i = 0; i < 10_000; i++) mask.coverAt((i * 7919) % 40_000 - 20_000, (i * 104_729) % 40_000 - 20_000, 20)
   const { user, system } = process.cpuUsage(from), spentMs = (user + system) / 1000
   assert.ok(spentMs < 400, `${spentMs} ms`)
+})
+
+test('点多的环分条存边：问里外、问离边多近，和从头扫一遍的答案都一样', () => {
+  // 最大的一片湾有两千多个点。边只算相邻两点之间的，首尾之间不算
+  const lakes = JSON.parse(readFileSync(new URL('../../data/shenzhen/city-sights.json', import.meta.url), 'utf8')).lakes as { outline: number[] }[]
+  let seed = 7, inside = 0, near = 0
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647
+  for (const { outline } of lakes) {
+    const ring = ringOf(outline), rowed = rowedRing(ring)
+    for (let i = 0; i < 400; i++) {
+      const p = ring.points[Math.floor(random() * ring.points.length)] ?? assert.fail(), x = p.x + (random() - 0.5) * 150, z = p.z + (random() - 0.5) * 150, marginM = [0, 2, 8, 60][i % 4] ?? 0
+      const isIn = isInside(ring, x, z), isNear = isIn || marginM > 0 && ring.points.some((b, k) => { const a = ring.points[k - 1]; return a !== undefined && isNearSegment(x, z, a.x, a.z, b.x, b.z, marginM) })
+      assert.equal(isInRows(rowed, x, z), isIn, `${x} ${z}`)
+      assert.equal(isNearRing(rowed, x, z, marginM), isNear, `${x} ${z} ${marginM}`)
+      if (isIn) inside++
+      else if (isNear) near++
+    }
+  }
+  assert.ok(inside > 1000 && near > 500, `${inside} ${near}`)
 })

@@ -7,10 +7,10 @@ import { OPEN_SIGHT, make, type CityUniforms } from './city-material.ts'
 // 夜里各有各的样子：幕墙一间间亮，石墙从下往上打光，膜和玻璃顶自己透亮。亮哪几间是定死的，不闪。
 
 /** 3 要和 city-landmarks-pen.ts 的 FITTED_KIND 一致 */
-export const KIND = { bare: 0, glass: 1, stone: 2, film: 3, seats: 4, pitch: 5, lantern: 6, arcade: 7, tiles: 8, fins: 9, blocks: 10, brick: 11, /** 竖肋后面是办公的窗，夜里一间间亮 */ ribs: 12 } as const
+export const KIND = { bare: 0, glass: 1, stone: 2, film: 3, seats: 4, pitch: 5, lantern: 6, arcade: 7, tiles: 8, fins: 9, blocks: 10, brick: 11, /** 竖肋后面是办公的窗，夜里一间间亮 */ ribs: 12, /** 高石塔：和石块一样，夜里只从脚下打一道光 */ mast: 13 } as const
 const skin = (kind: number, u: number, v: number) => (seed = 0): Skin => ({ kind, u, v, seed })
 export const curtain = skin(KIND.glass, 1.5, 4.2), windows = skin(KIND.stone, 3.4, 3.9), film = skin(KIND.film, 4, 4), seats = skin(KIND.seats, 0.55, 0.42), pitch = skin(KIND.pitch, 1, 1)
-export const lantern = skin(KIND.lantern, 2, 3), arcade = skin(KIND.arcade, 6, 7), tiles = skin(KIND.tiles, 0.5, 0.45), fins = skin(KIND.fins, 0.9, 4.2), blocks = skin(KIND.blocks, 1.6, 0.8), brick = skin(KIND.brick, 4, 6)
+export const lantern = skin(KIND.lantern, 2, 3), arcade = skin(KIND.arcade, 6, 7), tiles = skin(KIND.tiles, 0.5, 0.45), fins = skin(KIND.fins, 0.9, 4.2), blocks = skin(KIND.blocks, 1.6, 0.8), mast = skin(KIND.mast, 1.8, 0.9), brick = skin(KIND.brick, 4, 6)
 /** 同一种面，换一格的大小 */
 export const sized = (own: Skin, u: number, v: number, from = 0): Skin => ({ ...own, u, v, from })
 
@@ -115,7 +115,7 @@ export const sightMaterial = (uniforms: CityUniforms): ShaderMaterial => make(un
       ${/* 瓦：一垄一垄 */ ''}
       c = lit(c * (1.0 - 0.3 * share(g.x, 0.4, w.x)) * (1.0 - 0.16 * share(g.y, 0.2, w.y)) * 1.12, n);
       glow = vColor * warm * 0.2;
-    } else if (kind < 9.5 || kind > 11.5) {
+    } else if (kind < 9.5 || (kind > 11.5 && kind < 12.5)) {
       ${/* 竖肋 */ ''}
       c = lit(c, n) * (1.0 - 0.42 * share(g.x, 0.45, w.x)) * (1.0 - 0.2 * line(g.y, 0.03, w.y));
       float gap = share(g.x + 0.55, 0.55, w.x);
@@ -125,7 +125,7 @@ export const sightMaterial = (uniforms: CityUniforms): ShaderMaterial => make(un
       ${/* 石块：横缝竖缝错开 */ ''}
       float shift = mod(id.y, 2.0) * 0.5;
       c = lit(c * (1.0 - 0.16 * max(line(g.y, 0.03, w.y), line(g.x + shift, 0.016, w.x))) * (0.95 + 0.1 * mix(hash(floor(vec2(g.x + shift, g.y)) + seed), 0.5, mush)), n);
-      glow = vColor * warm * 0.42 * (0.35 + 0.65 * exp(-fract(vAt.y / 22.0) * 2.2));
+      glow = vColor * warm * 0.42 * (0.35 + 0.65 * exp(-fract(vAt.y / (kind > 12.5 ? 90.0 : 22.0)) * 2.2));
     }
     gl_FragColor = vec4(hazeGlow(c * daylight + glow * night), 1.0);
   }`, { side: DoubleSide })

@@ -8,12 +8,14 @@ import { berthDoorProblems, readCityBerths, type CityBerthRecord, type CityBerth
 import { overtureElement, overtureNodes, type OvertureSegment } from '../../tools/city-berths-overture.ts'
 import { buildCityNetwork, type CitySourceFile } from '../../tools/city-network.ts'
 import { readFiles, readCity } from '../../tools/city-packs.ts'
+import { readStructures, withStructures } from '../../tools/track-structures.ts'
 import { cityOf } from '../helpers/city.ts'
 
 // 外城换股道：小交路停中间股道，登记写在各城的 berths.json。广州 3 号线体育西路是头一处。
 const files = readFiles('guangzhou'), pack = files.pack as CityPack, network = files.network as CityNetwork, city = cityOf(files), limits = files.limits as LimitPack
 const source = readCity('guangzhou', 'source/metro') as CitySourceFile, berths = readCityBerths('guangzhou') ?? assert.fail()
-const plain = buildCityNetwork(source, pack), routes = createShanghaiRoutes(network), old = createShanghaiRoutes(plain as CityNetwork) // 只用轨道和停靠点，用不到校验值
+// 敷设照结构资料补过，两边补成一样再比
+const plain = withStructures(buildCityNetwork(source, pack) as CityNetwork, readStructures('guangzhou')), routes = createShanghaiRoutes(network), old = createShanghaiRoutes(plain) // 只用轨道和停靠点，用不到校验值
 const IN = '3-tonghe-to-tiyu-xilu', OUT = '3-tiyu-xilu-to-tonghe', STATION = '3/tiyu-xilu'
 const lineOf = ({ routes: own, tracks }: Pick<CityNetwork, 'routes' | 'tracks'>, id: string) => (own.find((route) => route.id === id) ?? assert.fail(id)).tracks.map((index) => tracks[index] ?? assert.fail())
 

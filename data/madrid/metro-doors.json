@@ -1,0 +1,1173 @@
+{
+  "schema": "itrain.city-doors/1",
+  "version": "0.1.0",
+  "note": "每条交路、每座站开哪一侧的门。左右按行车方向。公开二手的不是运营方确认；how 为 map 的是在公开地图上量出来的，等级写推定；其余推定的按站台形式和靠左行车推；side 为 null 的没有定论，两侧都能开。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "es-l1": {
+      "title": "Línea 1 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176724595",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "1 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-l1": {
+      "title": "Line 1 (Madrid Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392993681",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "1 号线：里程、轨距。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l2": {
+      "title": "Línea 2 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=175183954",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "2 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l3": {
+      "title": "Línea 3 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=173912310",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "3 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l4": {
+      "title": "Línea 4 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=175325485",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "4 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-l4": {
+      "title": "Line 4 (Madrid Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1380993061",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "4 号线：里程、轨距。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l5": {
+      "title": "Línea 5 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176750283",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "5 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l6": {
+      "title": "Línea 6 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176531791",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "6 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l7": {
+      "title": "Línea 7 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176367336",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "7 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l8": {
+      "title": "Línea 8 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176235934",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "8 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l9": {
+      "title": "Línea 9 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176638738",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "9 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l10": {
+      "title": "Línea 10 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176766736",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "10 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l11": {
+      "title": "Línea 11 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176788344",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "11 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l12": {
+      "title": "Línea 12 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176676719",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "12 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-lr": {
+      "title": "Ramal (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=174629795",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "支线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-net": {
+      "title": "Madrid Metro",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386358038",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "哪些站是岛式、两侧加中央，开哪侧的门；各线编组；班次；7、9、10 号线中途换车。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "stations": {
+      "title": "Categoría:Estaciones del Metro de Madrid",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/wiki/Categoría:Estaciones_del_Metro_de_Madrid",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "逐站条目：阿尔甘达门、卡拉万切尔等站的站台。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "osm-platforms": {
+      "title": "OpenStreetMap 站台面：按每个方向的轨道量出站台在车的哪一侧",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "date": "2026-12-21",
+      "accessed": "2026-12-25",
+      "scope": "地图没有写左右，是本项目量的",
+      "licence": "ODbL 1.0，© OpenStreetMap contributors",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "play": {
+    "both": {
+      "value": "together",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：两侧一起开、一起关"
+    },
+    "unknown": {
+      "value": "either",
+      "level": "inferred",
+      "source": "design",
+      "note": "同上海：说不准的站按哪一侧都能开，不算错"
+    }
+  },
+  "lines": {
+    "l1": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。条目写只用中央站台；两条线朝相反方向发车，照轨道的位置，中央站台都在行车方向左边。推定",
+        "also": [
+          {
+            "source": "en-l1"
+          }
+        ],
+        "routes": [
+          "l1-pinar-de-chamartin-to-valdecarros"
+        ],
+        "stations": [
+          "l1/pinar-de-chamartin"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "stations",
+        "note": "两份说法相反：西班牙文车站条目写两边的侧式站台不用，那么到站、发车是同一股，到站开右；英文线路条目写侧式站台用来到站，那么开左。没有定论",
+        "routes": [
+          "l1-valdecarros-to-pinar-de-chamartin"
+        ],
+        "stations": [
+          "l1/pinar-de-chamartin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l1"
+          }
+        ],
+        "routes": [
+          "l1-pinar-de-chamartin-to-valdecarros",
+          "l1-valdecarros-to-pinar-de-chamartin"
+        ],
+        "stations": [
+          "l1/bambu",
+          "l1/chamartin",
+          "l1/plaza-de-castilla",
+          "l1/valdeacederas",
+          "l1/tetuan",
+          "l1/estrecho",
+          "l1/alvarado",
+          "l1/cuatro-caminos",
+          "l1/rios-rosas",
+          "l1/iglesia",
+          "l1/bilbao",
+          "l1/tribunal",
+          "l1/gran-via",
+          "l1/sol",
+          "l1/tirso-de-molina",
+          "l1/anton-martin",
+          "l1/estacion-del-arte",
+          "l1/atocha",
+          "l1/menendez-pelayo",
+          "l1/pacifico",
+          "l1/puente-de-vallecas",
+          "l1/nueva-numancia",
+          "l1/portazgo",
+          "l1/buenos-aires",
+          "l1/alto-del-arenal",
+          "l1/sierra-de-guadalupe-universidad",
+          "l1/villa-de-vallecas",
+          "l1/congosto",
+          "l1/la-gavia",
+          "l1/las-suertes",
+          "l1/valdecarros"
+        ]
+      },
+      {
+        "side": "both",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写这座站两座侧式加一座中央，车两侧都开门",
+        "routes": [
+          "l1-pinar-de-chamartin-to-valdecarros",
+          "l1-valdecarros-to-pinar-de-chamartin"
+        ],
+        "stations": [
+          "l1/miguel-hernandez"
+        ]
+      }
+    ],
+    "l2": [
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "es-l2",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l2-cuatro-caminos-to-las-rosas",
+          "l2-las-rosas-to-cuatro-caminos"
+        ],
+        "stations": [
+          "l2/cuatro-caminos"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l2"
+          }
+        ],
+        "routes": [
+          "l2-cuatro-caminos-to-las-rosas",
+          "l2-las-rosas-to-cuatro-caminos"
+        ],
+        "stations": [
+          "l2/canal",
+          "l2/quevedo",
+          "l2/san-bernardo",
+          "l2/noviciado",
+          "l2/santo-domingo",
+          "l2/opera",
+          "l2/sol",
+          "l2/sevilla",
+          "l2/banco-de-espana",
+          "l2/retiro",
+          "l2/principe-de-vergara",
+          "l2/goya",
+          "l2/manuel-becerra",
+          "l2/ventas",
+          "l2/la-elipa",
+          "l2/la-almudena",
+          "l2/alsacia",
+          "l2/avenida-de-guadalajara",
+          "l2/las-rosas"
+        ]
+      }
+    ],
+    "l3": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l3"
+          }
+        ],
+        "routes": [
+          "l3-moncloa-to-el-casar",
+          "l3-el-casar-to-moncloa"
+        ],
+        "stations": [
+          "l3/moncloa",
+          "l3/arguelles",
+          "l3/ventura-rodriguez",
+          "l3/plaza-de-espana",
+          "l3/callao",
+          "l3/sol",
+          "l3/lavapies",
+          "l3/embajadores",
+          "l3/palos-de-la-frontera",
+          "l3/delicias",
+          "l3/legazpi",
+          "l3/hospital-12-de-octubre",
+          "l3/san-fermin-orcasur",
+          "l3/ciudad-de-los-angeles",
+          "l3/villaverde-bajo-cruce",
+          "l3/san-cristobal",
+          "l3/el-casar"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目点名写这座站只有一座中央站台，开右门",
+        "routes": [
+          "l3-moncloa-to-el-casar",
+          "l3-el-casar-to-moncloa"
+        ],
+        "stations": [
+          "l3/almendrales",
+          "l3/villaverde-alto"
+        ]
+      }
+    ],
+    "l4": [
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "stations",
+        "note": "没有找到写明开哪侧的资料。条目写只用中央站台；两条线朝相反方向发车，照轨道的位置，中央站台都在行车方向左边。推定",
+        "also": [
+          {
+            "source": "en-l4"
+          }
+        ],
+        "routes": [
+          "l4-pinar-de-chamartin-to-arguelles"
+        ],
+        "stations": [
+          "l4/pinar-de-chamartin"
+        ]
+      },
+      {
+        "side": null,
+        "why": "conflict",
+        "level": "unknown",
+        "source": "stations",
+        "note": "两份说法相反：西班牙文车站条目写两边的侧式站台不用，那么到站、发车是同一股，到站开右；英文线路条目写侧式站台用来到站，那么开左。没有定论",
+        "routes": [
+          "l4-arguelles-to-pinar-de-chamartin"
+        ],
+        "stations": [
+          "l4/pinar-de-chamartin"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l4"
+          }
+        ],
+        "routes": [
+          "l4-pinar-de-chamartin-to-arguelles",
+          "l4-arguelles-to-pinar-de-chamartin"
+        ],
+        "stations": [
+          "l4/manoteras",
+          "l4/hortaleza",
+          "l4/parque-de-santa-maria",
+          "l4/san-lorenzo",
+          "l4/mar-de-cristal",
+          "l4/canillas",
+          "l4/esperanza",
+          "l4/arturo-soria",
+          "l4/avenida-de-la-paz",
+          "l4/alfonso-xiii",
+          "l4/prosperidad",
+          "l4/avenida-de-america",
+          "l4/diego-de-leon",
+          "l4/lista",
+          "l4/goya",
+          "l4/velazquez",
+          "l4/serrano",
+          "l4/colon",
+          "l4/alonso-martinez",
+          "l4/bilbao",
+          "l4/san-bernardo"
+        ]
+      },
+      {
+        "side": null,
+        "why": "unstated",
+        "level": "unknown",
+        "source": "es-l4",
+        "note": "资料没有写开哪侧，站台形式也推不出，地图上量不到",
+        "routes": [
+          "l4-pinar-de-chamartin-to-arguelles",
+          "l4-arguelles-to-pinar-de-chamartin"
+        ],
+        "stations": [
+          "l4/arguelles"
+        ]
+      }
+    ],
+    "l5": [
+      {
+        "side": "both",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写 5 号线只有中间一股，两边都是站台",
+        "routes": [
+          "l5-casa-de-campo-to-alameda-de-osuna",
+          "l5-alameda-de-osuna-to-casa-de-campo"
+        ],
+        "stations": [
+          "l5/casa-de-campo"
+        ]
+      },
+      {
+        "side": "both",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写这座站两座侧式加一座中央，车两侧都开门",
+        "routes": [
+          "l5-casa-de-campo-to-alameda-de-osuna",
+          "l5-alameda-de-osuna-to-casa-de-campo"
+        ],
+        "stations": [
+          "l5/campamento"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l5"
+          }
+        ],
+        "routes": [
+          "l5-casa-de-campo-to-alameda-de-osuna",
+          "l5-alameda-de-osuna-to-casa-de-campo"
+        ],
+        "stations": [
+          "l5/empalme",
+          "l5/eugenia-de-montijo",
+          "l5/vista-alegre",
+          "l5/oporto",
+          "l5/urgel",
+          "l5/marques-de-vadillo",
+          "l5/piramides",
+          "l5/acacias",
+          "l5/puerta-de-toledo",
+          "l5/la-latina",
+          "l5/opera",
+          "l5/callao",
+          "l5/gran-via",
+          "l5/chueca",
+          "l5/alonso-martinez",
+          "l5/ruben-dario",
+          "l5/nunez-de-balboa",
+          "l5/diego-de-leon",
+          "l5/ventas",
+          "l5/el-carmen",
+          "l5/quintana",
+          "l5/pueblo-nuevo",
+          "l5/ciudad-lineal",
+          "l5/suanzes",
+          "l5/torre-arias",
+          "l5/canillejas",
+          "l5/el-capricho",
+          "l5/alameda-de-osuna"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目点名写这座站只有一座中央站台，开右门",
+        "routes": [
+          "l5-casa-de-campo-to-alameda-de-osuna",
+          "l5-alameda-de-osuna-to-casa-de-campo"
+        ],
+        "stations": [
+          "l5/aluche"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "stations",
+        "note": "条目写中央站台停用四十多年，2026-08-28 因施工重新打开；两侧站台是不是同时在用没有查到",
+        "routes": [
+          "l5-casa-de-campo-to-alameda-de-osuna",
+          "l5-alameda-de-osuna-to-casa-de-campo"
+        ],
+        "stations": [
+          "l5/carabanchel"
+        ]
+      }
+    ],
+    "l6": [
+      {
+        "side": "both",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写这座站两座侧式加一座中央，车两侧都开门",
+        "routes": [
+          "l6-inner",
+          "l6-outer"
+        ],
+        "stations": [
+          "l6/laguna",
+          "l6/oporto",
+          "l6/plaza-eliptica",
+          "l6/pacifico",
+          "l6/sainz-de-baranda",
+          "l6/manuel-becerra",
+          "l6/avenida-de-america"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l6"
+          }
+        ],
+        "routes": [
+          "l6-inner",
+          "l6-outer"
+        ],
+        "stations": [
+          "l6/carpetana",
+          "l6/opanel",
+          "l6/usera",
+          "l6/legazpi",
+          "l6/arganzuela-planetario",
+          "l6/mendez-alvaro",
+          "l6/conde-de-casal",
+          "l6/odonnell",
+          "l6/diego-de-leon",
+          "l6/republica-argentina",
+          "l6/nuevos-ministerios",
+          "l6/cuatro-caminos",
+          "l6/guzman-el-bueno",
+          "l6/vicente-aleixandre",
+          "l6/ciudad-universitaria",
+          "l6/moncloa",
+          "l6/arguelles",
+          "l6/puerta-del-angel",
+          "l6/alto-de-extremadura",
+          "l6/lucero"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-net",
+        "note": "条目写两座岛式，6 号线在里面两股。按靠左行车推",
+        "routes": [
+          "l6-inner",
+          "l6-outer"
+        ],
+        "stations": [
+          "l6/principe-pio"
+        ]
+      }
+    ],
+    "l7a": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l7"
+          }
+        ],
+        "routes": [
+          "l7a-pitis-to-estadio-metropolitano",
+          "l7a-estadio-metropolitano-to-pitis"
+        ],
+        "stations": [
+          "l7a/pitis",
+          "l7a/arroyofresno",
+          "l7a/lacoma",
+          "l7a/avenida-de-la-ilustracion",
+          "l7a/penagrande",
+          "l7a/antonio-machado",
+          "l7a/valdezarza",
+          "l7a/francos-rodriguez",
+          "l7a/guzman-el-bueno",
+          "l7a/islas-filipinas",
+          "l7a/canal",
+          "l7a/alonso-cano",
+          "l7a/gregorio-maranon",
+          "l7a/cartagena",
+          "l7a/parque-de-las-avenidas",
+          "l7a/barrio-de-la-concepcion",
+          "l7a/ascao",
+          "l7a/garcia-noblejas",
+          "l7a/simancas",
+          "l7a/san-blas",
+          "l7a/las-musas"
+        ]
+      },
+      {
+        "side": "both",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写这座站两座侧式加一座中央，车两侧都开门",
+        "routes": [
+          "l7a-pitis-to-estadio-metropolitano",
+          "l7a-estadio-metropolitano-to-pitis"
+        ],
+        "stations": [
+          "l7a/avenida-de-america",
+          "l7a/pueblo-nuevo"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "stations",
+        "note": "四股道，两座侧式站台不用，两段的车各停中央站台的一边，来回同一股。哪段停哪边没有写",
+        "routes": [
+          "l7a-pitis-to-estadio-metropolitano",
+          "l7a-estadio-metropolitano-to-pitis"
+        ],
+        "stations": [
+          "l7a/estadio-metropolitano"
+        ]
+      }
+    ],
+    "l7b": [
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "stations",
+        "note": "四股道，两座侧式站台不用，两段的车各停中央站台的一边，来回同一股。哪段停哪边没有写",
+        "routes": [
+          "l7b-estadio-metropolitano-to-hospital-del-henares",
+          "l7b-hospital-del-henares-to-estadio-metropolitano"
+        ],
+        "stations": [
+          "l7b/estadio-metropolitano"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l7"
+          }
+        ],
+        "routes": [
+          "l7b-estadio-metropolitano-to-hospital-del-henares",
+          "l7b-hospital-del-henares-to-estadio-metropolitano"
+        ],
+        "stations": [
+          "l7b/barrio-del-puerto",
+          "l7b/coslada-central",
+          "l7b/la-rambla",
+          "l7b/san-fernando",
+          "l7b/jarama",
+          "l7b/henares",
+          "l7b/hospital-del-henares"
+        ]
+      }
+    ],
+    "l8": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l8"
+          }
+        ],
+        "routes": [
+          "l8-nuevos-ministerios-to-aeropuerto-t4",
+          "l8-aeropuerto-t4-to-nuevos-ministerios"
+        ],
+        "stations": [
+          "l8/nuevos-ministerios",
+          "l8/colombia",
+          "l8/pinar-del-rey",
+          "l8/mar-de-cristal",
+          "l8/aeropuerto-t1-t2-t3",
+          "l8/barajas"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目点名写这座站只有一座中央站台，开右门",
+        "routes": [
+          "l8-nuevos-ministerios-to-aeropuerto-t4",
+          "l8-aeropuerto-t4-to-nuevos-ministerios"
+        ],
+        "stations": [
+          "l8/feria-de-madrid",
+          "l8/aeropuerto-t4"
+        ]
+      }
+    ],
+    "l9a": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l9"
+          }
+        ],
+        "routes": [
+          "l9a-paco-de-lucia-to-puerta-de-arganda",
+          "l9a-puerta-de-arganda-to-paco-de-lucia"
+        ],
+        "stations": [
+          "l9a/paco-de-lucia",
+          "l9a/mirasierra",
+          "l9a/herrera-oria",
+          "l9a/barrio-del-pilar",
+          "l9a/ventilla",
+          "l9a/plaza-de-castilla",
+          "l9a/duque-de-pastrana",
+          "l9a/pio-xii",
+          "l9a/colombia",
+          "l9a/concha-espina",
+          "l9a/cruz-del-rayo",
+          "l9a/avenida-de-america",
+          "l9a/nunez-de-balboa",
+          "l9a/principe-de-vergara",
+          "l9a/ibiza",
+          "l9a/sainz-de-baranda",
+          "l9a/estrella",
+          "l9a/vinateros",
+          "l9a/artilleros",
+          "l9a/pavones",
+          "l9a/valdebernardo",
+          "l9a/vicalvaro",
+          "l9a/san-cipriano"
+        ]
+      },
+      {
+        "side": "both",
+        "level": "inferred",
+        "source": "en-net",
+        "note": "条目写西段的车用两边都有站台的那一股，来回同一股。按这个推两侧都开。地图把到站画在另一股上，是地图的画法",
+        "routes": [
+          "l9a-paco-de-lucia-to-puerta-de-arganda"
+        ],
+        "stations": [
+          "l9a/puerta-de-arganda"
+        ]
+      },
+      {
+        "side": "both",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写西段的车用两边都有站台的那一股，两侧都开",
+        "routes": [
+          "l9a-puerta-de-arganda-to-paco-de-lucia"
+        ],
+        "stations": [
+          "l9a/puerta-de-arganda"
+        ]
+      }
+    ],
+    "l9b": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "en-net",
+        "note": "条目写东段的车用没有侧式站台的那一股，只有中央站台。按靠左行车推",
+        "routes": [
+          "l9b-puerta-de-arganda-to-arganda-del-rey"
+        ],
+        "stations": [
+          "l9b/puerta-de-arganda"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "en-net",
+        "note": "条目写东段的车用没有侧式站台的那一股，来回同一股，只有中央站台：发车开右，到站开左。地图把到站画在另一股上，是地图的画法",
+        "routes": [
+          "l9b-arganda-del-rey-to-puerta-de-arganda"
+        ],
+        "stations": [
+          "l9b/puerta-de-arganda"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目点名写这座站只有一座中央站台，开右门",
+        "routes": [
+          "l9b-puerta-de-arganda-to-arganda-del-rey",
+          "l9b-arganda-del-rey-to-puerta-de-arganda"
+        ],
+        "stations": [
+          "l9b/rivas-urbanizaciones",
+          "l9b/arganda-del-rey"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l9"
+          }
+        ],
+        "routes": [
+          "l9b-puerta-de-arganda-to-arganda-del-rey",
+          "l9b-arganda-del-rey-to-puerta-de-arganda"
+        ],
+        "stations": [
+          "l9b/rivas-futura",
+          "l9b/rivas-vaciamadrid",
+          "l9b/la-poveda"
+        ]
+      }
+    ],
+    "l10a": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l10"
+          }
+        ],
+        "routes": [
+          "l10a-puerta-del-sur-to-tres-olivos",
+          "l10a-tres-olivos-to-puerta-del-sur"
+        ],
+        "stations": [
+          "l10a/puerta-del-sur",
+          "l10a/cuatro-vientos",
+          "l10a/aviacion-espanola",
+          "l10a/colonia-jardin",
+          "l10a/batan",
+          "l10a/lago",
+          "l10a/plaza-de-espana",
+          "l10a/tribunal",
+          "l10a/alonso-martinez",
+          "l10a/gregorio-maranon",
+          "l10a/nuevos-ministerios",
+          "l10a/santiago-bernabeu",
+          "l10a/cuzco",
+          "l10a/plaza-de-castilla",
+          "l10a/chamartin",
+          "l10a/begona",
+          "l10a/fuencarral"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目点名写这座站只有一座中央站台，开右门",
+        "routes": [
+          "l10a-puerta-del-sur-to-tres-olivos",
+          "l10a-tres-olivos-to-puerta-del-sur"
+        ],
+        "stations": [
+          "l10a/joaquin-vilumbrales"
+        ]
+      },
+      {
+        "side": "right",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写 10 号线在外面两股，开右门",
+        "routes": [
+          "l10a-puerta-del-sur-to-tres-olivos",
+          "l10a-tres-olivos-to-puerta-del-sur"
+        ],
+        "stations": [
+          "l10a/casa-de-campo",
+          "l10a/principe-pio"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "stations",
+        "note": "两种说法：线路条目的站台示意图画两座侧式，照全网条目该开左门；车站条目写一座中央、一座侧式，两段的车在中央站台对面换，没有写南段的车靠哪座。没有定论",
+        "routes": [
+          "l10a-puerta-del-sur-to-tres-olivos",
+          "l10a-tres-olivos-to-puerta-del-sur"
+        ],
+        "stations": [
+          "l10a/tres-olivos"
+        ]
+      }
+    ],
+    "l11": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l11"
+          }
+        ],
+        "routes": [
+          "l11-plaza-eliptica-to-la-fortuna",
+          "l11-la-fortuna-to-plaza-eliptica"
+        ],
+        "stations": [
+          "l11/plaza-eliptica",
+          "l11/abrantes",
+          "l11/pan-bendito",
+          "l11/san-francisco",
+          "l11/carabanchel-alto",
+          "l11/la-peseta",
+          "l11/la-fortuna"
+        ]
+      }
+    ],
+    "l12": [
+      {
+        "side": "left",
+        "level": "public",
+        "hand": "second",
+        "source": "en-net",
+        "note": "条目写两座侧式站台的站开左门；这座站是侧式，见线路条目的站台示意图",
+        "also": [
+          {
+            "source": "es-l12"
+          }
+        ],
+        "routes": [
+          "l12-outer",
+          "l12-inner"
+        ],
+        "stations": [
+          "l12/puerta-del-sur",
+          "l12/san-nicasio",
+          "l12/leganes-central",
+          "l12/hospital-severo-ochoa",
+          "l12/casa-del-reloj",
+          "l12/julian-besteiro",
+          "l12/el-carrascal",
+          "l12/el-bercial",
+          "l12/los-espartales-coliseum",
+          "l12/el-casar",
+          "l12/juan-de-la-cierva",
+          "l12/getafe-central",
+          "l12/alonso-de-mendoza",
+          "l12/conservatorio",
+          "l12/arroyo-culebro",
+          "l12/parque-de-los-estados",
+          "l12/fuenlabrada-central",
+          "l12/parque-europa",
+          "l12/hospital-de-fuenlabrada",
+          "l12/loranca",
+          "l12/manuela-malasana",
+          "l12/hospital-de-mostoles",
+          "l12/pradillo",
+          "l12/mostoles-central",
+          "l12/universidad-rey-juan-carlos",
+          "l12/parque-oeste",
+          "l12/alcorcon-central",
+          "l12/parque-lisboa"
+        ]
+      }
+    ],
+    "r": [
+      {
+        "side": "right",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "note": "线路条目写这里只有一座站台。地图上它离轨道 1 米，按行车方向量出在哪边",
+        "routes": [
+          "r-opera-to-principe-pio"
+        ],
+        "stations": [
+          "r/opera"
+        ]
+      },
+      {
+        "side": "left",
+        "level": "inferred",
+        "source": "osm-platforms",
+        "note": "线路条目写这里只有一座站台。地图上它离轨道 1 米，按行车方向量出在哪边",
+        "routes": [
+          "r-principe-pio-to-opera"
+        ],
+        "stations": [
+          "r/opera"
+        ]
+      },
+      {
+        "side": null,
+        "why": "variable",
+        "level": "unknown",
+        "source": "es-lr",
+        "note": "条目写有两座站台，只用其中一股和它的站台，在哪边没有写",
+        "routes": [
+          "r-opera-to-principe-pio",
+          "r-principe-pio-to-opera"
+        ],
+        "stations": [
+          "r/principe-pio"
+        ]
+      }
+    ]
+  },
+  "platforms": [],
+  "forms": []
+}

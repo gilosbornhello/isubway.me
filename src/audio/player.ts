@@ -48,7 +48,20 @@ export const gainOf = (percent: number): number => (percent / 100) ** 2
 
 const ignore = (): void => undefined
 
-export function createPlayer<Moment, Volume>({ volume: initialVolume, openContext = () => new AudioContext({ latencyHint: 'interactive' }), createMix }: PlayerOptions<Moment, Volume>): Player<Moment, Volume> {
+/** Chrome 才有：声音送到哪个设备。类型库还没有 */
+type Routed = AudioContext & { setSinkId?(sinkId: string): Promise<void> }
+/**
+ * 头一次开系统的声音设备要两三百毫秒，页面会跟着停住，正好卡在发车那一帧。
+ * 所以先不接设备，开好了再在后台换到平时的那个，换的时候页面照走。
+ * 没有这个办法的浏览器不认 sinkId，照旧直接开；换不成也不用管，和没有设备一样，只是没有声音。
+ */
+function openQuietly(): AudioContext {
+  const options: AudioContextOptions & { readonly sinkId: { readonly type: 'none' } } = { latencyHint: 'interactive', sinkId: { type: 'none' } }, context: Routed = new AudioContext(options)
+  context.setSinkId?.('').catch(ignore)
+  return context
+}
+
+export function createPlayer<Moment, Volume>({ volume: initialVolume, openContext = openQuietly, createMix }: PlayerOptions<Moment, Volume>): Player<Moment, Volume> {
   let volume = initialVolume
   let live: { readonly context: AudioContext; readonly mix: PlayerMix<Moment, Volume> } | null = null
   let isPaused = false

@@ -7,7 +7,7 @@ import { pathPoints } from '../../src/line/shanghai-city.ts'
 import { fitWhole, type ScreenBox } from '../../src/world/city-frame.ts'
 import { WHOLE_VIEW } from '../../src/world/zoom.ts'
 
-// 看全城：四座城的线网都摆在左右正中；深圳、广州的海画到画面外，看不见直直的切口。
+// 看全城：六座城的线网都摆在左右正中；深圳、广州的海画到画面外，看不见直直的切口。
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), 'utf8')) as T
 const box = (left: number, top: number, width: number, height: number): ScreenBox => ({ left, top, right: left + width, bottom: top + height })
@@ -18,7 +18,7 @@ const SCREENS = [
 /** 线网左右两边留的空，最多差画面宽的这么多。驾驶时读数卡占着左上角四分之一宽，线网要往右让一点 */
 const LEAN = 0.2
 
-for (const city of ['shanghai', 'shenzhen', 'guangzhou', 'beijing', 'tokyo']) test(`${city}：全城图左右摆正`, () => {
+for (const city of ['shanghai', 'shenzhen', 'guangzhou', 'beijing', 'tokyo', 'newyork']) test(`${city}：全城图左右摆正`, () => {
   const points = read<ShanghaiNetwork>(`${city}/network.json`).tracks.flatMap(({ points: own }) => pathPoints(own)).filter((_, i) => i % 5 === 0)
   for (const { width, height, blocked } of SCREENS) {
     const { x, z, scale = 1 } = fitWhole(points, width, height, blocked), { pitchRad, distanceM, fovDeg } = WHOLE_VIEW, awayM = distanceM * scale

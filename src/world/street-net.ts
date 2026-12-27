@@ -1,3 +1,4 @@
+import { isOnSpanRoad } from '../line/span-bridges.ts'
 import { HERE } from './city-style.ts'
 import type { RealRoad, RoadClass, StreetTile } from '../line/street-tiles.ts'
 import { STREET, type StreetKind } from '../line/street-scenes.ts'
@@ -12,6 +13,8 @@ import type { Street } from './city-street-plan.ts'
 export type Paint = 'street' | 'alley' | 'path' | 'lawn' | 'lot'
 /** 路口给每条车道定的去向：全直行、最外侧右转、最内侧左转、两样都有 */
 export type Turns = 0 | 1 | 2 | 3
+/** 这一点的路面多高 */
+export type Lift = (at: Flat) => number
 export interface Way {
   readonly id: number
   readonly points: readonly Flat[]
@@ -32,6 +35,8 @@ export interface Way {
   /** 让过轨道的路才有，见 street-clear.ts：true 是通到断口，不放车和人。cutEnds 是哪一头断开 */
   readonly isShut?: boolean
   readonly cutEnds?: readonly [boolean, boolean]
+  /** 抬起来的路才有，见 street-over.ts */
+  readonly lift?: Lift
 }
 export interface Road extends Way {
   readonly at: readonly number[]
@@ -102,7 +107,7 @@ const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
 
 // ---- 从资料来 ----
 
-const RANK: Readonly<Record<RoadClass, number>> = { motorway: 7, trunk: 6, primary: 5, secondary: 4, tertiary: 3, residential: 2, service: 1, pedestrian: 0, footway: 0, cycleway: 0 }
+export const RANK: Readonly<Record<RoadClass, number>> = { motorway: 7, trunk: 6, primary: 5, secondary: 4, tertiary: 3, residential: 2, service: 1, pedestrian: 0, footway: 0, cycleway: 0 }
 /** 非机动车道和人行道多宽。资料没有，按道路等级推定 */
 const SIDE: Readonly<Record<number, { readonly bikeM: number; readonly walkM: number }>> = { 7: { bikeM: 0, walkM: 0 }, 6: { bikeM: 2.4, walkM: 3.5 }, 5: { bikeM: 2.4, walkM: 3.5 }, 4: { bikeM: 2.2, walkM: 3 }, 3: { bikeM: 1.8, walkM: 2.6 }, 2: { bikeM: 0, walkM: 1.8 } }
 
@@ -113,7 +118,7 @@ const isCarsOnly = ({ name }: RealRoad): boolean => name !== undefined && name !
 export function waysOfTiles(tiles: readonly StreetTile[], kindAt: (at: Flat) => StreetKind): Way[] {
   const seen = new Set<number>(), kept: RealRoad[] = []
   for (const { roads } of tiles) for (const road of roads) {
-    if (seen.has(road.id) || road.tunnel || road.points.length < 2 || (road.bridge && RANK[road.class] >= 6) || (road.ends[0] === road.ends[1] && road.ends[0] >= 0)) continue
+    if (seen.has(road.id) || road.tunnel || isOnSpanRoad(road.id) || road.points.length < 2 || (road.bridge && RANK[road.class] >= 6) || (road.ends[0] === road.ends[1] && road.ends[0] >= 0)) continue
     seen.add(road.id)
     kept.push(road)
   }
@@ -212,7 +217,7 @@ function joined(ways: readonly Way[], isNode: (id: number) => boolean): Way[] {
   ways.forEach(put)
   for (const end of [...byEnd.keys()]) {
     const [a, b, more] = byEnd.get(end) ?? []
-    if (!a || !b || more || isNode(end) || a.isShut !== undefined || b.isShut !== undefined || a.fwd !== b.fwd || a.back !== b.back || a.rank !== b.rank || a.name !== b.name || a.walkL !== b.walkL) continue
+    if (!a || !b || more || isNode(end) || a.isShut !== undefined || b.isShut !== undefined || a.fwd !== b.fwd || a.back !== b.back || a.rank !== b.rank || a.name !== b.name || a.lift !== b.lift || a.walkL !== b.walkL) continue
     // 双向的可以倒过来接，单行的要头接尾
     const first = a.ends[1] === end ? a : b.ends[1] === end ? b : flipped(a), other = first === b ? a : b, second = other.ends[0] === end ? other : flipped(other)
     if ((first.fwd !== first.back || first.parkM > 0) && (first !== a && first !== b || second !== a && second !== b)) continue

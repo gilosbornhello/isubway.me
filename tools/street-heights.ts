@@ -14,7 +14,15 @@ export interface HeightRule {
   readonly isFirm?: true
 }
 /** 查得到公开高度、地图上却没写或只写了层数的大楼。at 落在哪个外框里就是哪栋；name 只给看配置的人对照，不进成品 */
-export interface KnownHeight { readonly name: string; readonly at: readonly [lat: number, lon: number]; readonly heightM: number; readonly source: string; readonly note?: string }
+export interface KnownHeight { readonly name: string; readonly at: readonly [lat: number, lon: number]; readonly heightM: number; readonly source: string; readonly note?: string
+  /** 画成哪一类，不写就当公共建筑 */
+  readonly use?: BuildingUse
+  /** 地图只有连裙房在内的一个外框时，塔楼占多少平方米，推定。写了就照外框的样子缩小、放在正中，其余当裙房 */
+  readonly towerM2?: number
+  /** 塔楼不在正中，在 at 那里 */
+  readonly isTowerAt?: true
+  /** 查到的是层数，米数是换算的。成品里标推定 */
+  readonly isReckoned?: true }
 /** 一个片区。ring 是经纬度围成的圈，不写就是全城。先写的先用 */
 export interface HeightArea { readonly name: string; readonly basis: string; readonly ring?: readonly (readonly [lat: number, lon: number])[]; readonly rules: readonly HeightRule[] }
 

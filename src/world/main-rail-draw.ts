@@ -35,6 +35,13 @@ const bedMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uniforms, `
       if (!isLevel) c = mix(c, vec3(0.69, 0.68, 0.65), bar(y, 0.6, 0.13) * step(abs(x), 1.3));
       c = mix(c, vec3(0.36, 0.27, 0.22), 0.55 * (1.0 - smoothstep(0.05, 0.16, off)));
       c = mix(c, vec3(0.8, 0.82, 0.83), (1.0 - smoothstep(0.036 - soft * 0.5, 0.036 + soft * 0.5, off)) * min(1.0, 0.072 / soft + 0.25));
+    } else if (${is(PART.wall)}) {
+      ${'' /* 混凝土挡墙：墙顶一道压顶，每 6 m 一道竖缝，离地半米一排泄水孔，孔下有水渍。示意 */}
+      float along = abs(fract(y / 2.0) - 0.5) * 2.0, cap = 1.0 - smoothstep(0.4, 0.4 + pixelM, x);
+      c = vec3(0.66, 0.66, 0.63) * mix(1.0, 0.94 + 0.12 * hash(floor(vec2(x, y) / vec2(1.2, 6.0))), 0.8) * (0.96 + 0.04 * stone);
+      c *= 1.0 - 0.45 * bar(y, 6.0, 0.03) * (1.0 - cap) - 0.35 * (1.0 - smoothstep(0.0, 0.12, x - 0.4)) * (1.0 - cap);
+      c *= 1.0 - 0.75 * (1.0 - smoothstep(0.05, 0.05 + pixelM, length(vec2(along, vAt.y - 0.5)))) - 0.18 * (1.0 - smoothstep(0.03, 0.16, along)) * step(vAt.y, 0.5);
+      c = mix(c, vec3(0.76, 0.76, 0.73), cap);
     } else if (${is(PART.bank)}) c = vec3(0.48, 0.46, 0.42) * stone;
     else if (${is(PART.tile)}) {
       c = vec3(0.74) * (1.0 - 0.25 * max(bar(x, 0.6, 0.006), bar(y, 0.6, 0.006)));

@@ -3,7 +3,8 @@ import type { ExteriorPath } from './exterior-path.ts'
 import type { PlacedCar } from './exterior-train.ts'
 import type { Section, Vec3 } from './frame.ts'
 import { finish, type Finish } from './materials.ts'
-import { contactHeightAt, THIRD_RAIL } from './power-draw.ts'
+import { contactHeightAt, THIRD_RAIL, thirdRailAt, TOP_RAIL } from './power-draw.ts'
+import { drawnInOf } from './rail-gauge.ts'
 import type { TrainLayout } from './station.ts'
 import { createSurfaceMesh, type Corner, type Pen } from './track-mesh.ts'
 
@@ -20,13 +21,20 @@ const PANTOGRAPH_CARS: Readonly<Record<number, readonly number[]>> = { 4: [1, 2]
 export const pantographCars = (cars: number): readonly number[] => PANTOGRAPH_CARS[cars] ?? [Math.min(1, cars - 1)]
 
 type Block = (pen: Pen, x: readonly [number, number], y: readonly [number, number], z: readonly [number, number], face: Finish) => void
-/** 一个转向架两侧各一只集电靴，贴着第三轨的底面。坐标同整节车：x 向右，y 离轨面，z 往后 */
-export function drawShoes(pen: Pen, bogieZ: number, block: Block): void {
-  const { lateralM, contactM } = THIRD_RAIL
+/** 一个转向架两侧各一只集电靴，贴着第三轨的底面，或压在顶面上。坐标同整节车：x 向右，y 离轨面，z 往后 */
+export function drawShoes(pen: Pen, bogieZ: number, block: Block, path: ExteriorPath): void {
+  const lateralM = thirdRailAt(path), { contactM } = THIRD_RAIL, inM = drawnInOf(path)
   for (const side of [-1, 1]) {
     const across = (from: number, to: number) => [Math.min(side * from, side * to), Math.max(side * from, side * to)] as const
-    block(pen, across(1.08, 1.22), [contactM - 0.03, 0.46], [bogieZ - 0.24, bogieZ + 0.24], LOOK.holder)
-    block(pen, across(1.2, lateralM + 0.05), [contactM - 0.045, contactM - 0.005], [bogieZ - 0.13, bogieZ + 0.13], LOOK.shoe)
+    if (path.isTopContact) {
+      // 托架在防护板内侧就停住，只有一块薄靴从板和轨之间伸进去，压在轨顶
+      const { contactM: topM, boardHalfM } = TOP_RAIL, inner = lateralM - boardHalfM - 0.03
+      block(pen, across(1.08 - inM, inner), [topM + 0.02, 0.46], [bogieZ - 0.24, bogieZ + 0.24], LOOK.holder)
+      block(pen, across(inner - 0.04, lateralM + 0.045), [topM + 0.002, topM + 0.03], [bogieZ - 0.13, bogieZ + 0.13], LOOK.shoe)
+      continue
+    }
+    block(pen, across(1.08 - inM, 1.22 - inM), [contactM - 0.03, 0.46], [bogieZ - 0.24, bogieZ + 0.24], LOOK.holder)
+    block(pen, across(1.2 - inM, lateralM + 0.05), [contactM - 0.045, contactM - 0.005], [bogieZ - 0.13, bogieZ + 0.13], LOOK.shoe)
   }
 }
 

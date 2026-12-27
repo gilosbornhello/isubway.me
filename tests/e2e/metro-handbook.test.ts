@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
+import { readFileSync } from 'node:fs'
 import type { Page } from 'playwright'
+import { EMPTY_JOURNAL, networkSections } from '../../src/app/journal.ts'
+import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { begin, enterMetro, frames, look, pick, pilot } from './metro.app.ts'
 import { arriveInCab, click, useSite } from './metro-rides.app.ts'
 
@@ -139,6 +142,54 @@ describe('司机手册', () => {
     await openBook(page)
     await shoot(page, 'j-小屏手册')
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    await end()
+  })
+
+  test('城市护照：开完的线有章，没开完的能去看差哪几段，手机横屏不出格', async () => {
+    const network = JSON.parse(readFileSync('data/shanghai/network.json', 'utf8')) as ShanghaiNetwork, sections = networkSections(network.routes, ['1', 'pujiang'])
+    const lit = Object.fromEntries([...sections.values()].flat().slice(1).map((key) => [key, 1])), saved = JSON.stringify({ ...EMPTY_JOURNAL, lit })
+    const { page, end } = await visit('', { prepare: (own) => own.addInitScript((journal) => { localStorage.setItem('itrain:v1:journal', journal); localStorage.setItem('itrain:v1:shenzhen:stamps', JSON.stringify({ of: 17, lines: { 1: { kind: 'own', name: '1 号线', colour: '#00a040', stations: 30, on: '2026-12-25' } } })) }, saved) })
+    await openBook(page)
+    await click(page, '城市护照')
+    assert.equal(await page.locator('.book-stamps .is-driven').count(), 1)
+    assert.match(await read(page, '.book-count'), /上海 1\/19.*一共盖了 2 个章/)
+    assert.match(await read(page, '.book-trips'), /深圳 1\/17/)
+    await shoot(page, 'l-城市护照')
+    for (const size of [{ width: 844, height: 390 }, { width: 1440, height: 900 }]) {
+      await page.setViewportSize(size)
+      assert.equal(await page.locator('.book').evaluate((node) => node.scrollWidth <= node.clientWidth && [...node.querySelectorAll('.book-tab, .book-exit')].every((key) => { const box = key.getBoundingClientRect(); return box.left >= 0 && box.right <= innerWidth })), true, `${size.width}`)
+      if (size.width === 844) await shoot(page, 'm-城市护照-手机')
+    }
+    await page.locator('.book-stamps li', { hasText: '还差 1 段' }).getByRole('button').click()
+    assert.equal(await page.locator('.book-section:not([data-state="lit"])').count(), 1)
+    await end()
+  })
+
+  test('纽约 4、5 号线同一股轨道：开完 4 号线，手册只亮 4 号线，护照只盖 4 号线，5 号线照样差全部', async () => {
+    const network = JSON.parse(readFileSync('data/newyork/network.json', 'utf8')) as ShanghaiNetwork, sections = networkSections(network.routes, ['4', '5'])
+    const saved = JSON.stringify({ ...EMPTY_JOURNAL, lit: Object.fromEntries((sections.get('4') ?? []).map((key) => [key, 1])) }), all = sections.get('5')?.length ?? 0
+    const { page, end } = await visit('?city=newyork', { prepare: (own) => own.addInitScript((journal) => { localStorage.setItem('itrain:v1:newyork:journal', journal) }, saved) })
+    await openBook(page)
+    await click(page, '城市护照')
+    assert.equal(await page.locator('.book-stamps .is-driven').count(), 1)
+    assert.match(await page.locator('.book-stamps .is-driven').innerText(), /^4\s*亲手开完/)
+    await page.locator('.book-stamps li', { hasText: /^5\D/ }).getByRole('button').click()
+    assert.deepEqual([await page.locator('.book-section').count(), await page.locator('.book-section[data-state="lit"]').count()], [all, 0])
+    await end()
+  })
+
+  test('首页：去过的城写盖了几个章、能开几条线，没去过的不写；读屏也说得出', async () => {
+    const stamps = JSON.stringify({ of: 14, lines: { ginza: { kind: 'own', name: '银座线', colour: '#f39700', stations: 19, on: '2026-12-25' } } })
+    const { page, end } = await visit('?city=tokyo', { prepare: (page) => page.addInitScript((own) => { localStorage.setItem('itrain:v1:tokyo:stamps', own) }, stamps) })
+    const key = page.locator('.home-city')
+    await key.waitFor()
+    assert.match(await key.innerText(), /东京\s*1\/14/)
+    assert.equal(await key.getAttribute('aria-label'), '换城市，现在是东京，14 条线盖了 1 个章')
+    await shoot(page, 'n-首页章数')
+    await key.click()
+    assert.deepEqual((await page.locator('.city-key small').allInnerTexts()).map((own) => own.trim()), ['1/14'])
+    assert.equal(await page.getByRole('button', { name: '东京', exact: true }).getAttribute('aria-description'), '14 条线盖了 1 个章')
+    await shoot(page, 'n-选城章数')
     await end()
   })
 })

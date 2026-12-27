@@ -1,0 +1,42 @@
+{
+  "schema": "itrain.shanghai-gate-gaps/1",
+  "level": "inferred",
+  "note": "先不画的站台门。照现在的站台和中线，这一排门会伸进停稳或进出站的车体。数是门的内边离车体最近多少米，负的是伸进去；同一排门在几条交路里都看得到的，取最小的一个。null 是旁边的对向轨道没有画全，对面那一排没有地方立。由 tools/gate-gaps.ts 算出，不要手改；中线、站台、车辆资料变了就重算。",
+  "network": "e1727ebb610e1dc6",
+  "routes": {
+    "1-fujin-road-to-xinzhuang": {
+      "1/hanzhong-road": {"left":-0.001},
+      "1/shanghai-south-railway-station": {"far-left":-0.032}
+    },
+    "1-xinzhuang-to-fujin-road": {
+      "1/shanghai-south-railway-station": {"left":-0.032},
+      "1/hanzhong-road": {"far-left":-0.001}
+    },
+    "11-disney-resort-to-north-jiading": {
+      "11/jiao-tong-university": {"left":-0.039},
+      "11/fengqiao-road": {"far-left":-0.07},
+      "11/taopu-xincun": {"far-left":-0.017}
+    },
+    "11-north-jiading-to-disney-resort": {
+      "11/taopu-xincun": {"left":-0.017},
+      "11/fengqiao-road": {"left":-0.07},
+      "11/jiao-tong-university": {"far-left":-0.039}
+    },
+    "11-disney-resort-to-huaqiao": {
+      "11/jiao-tong-university": {"left":-0.039},
+      "11/fengqiao-road": {"far-left":-0.07},
+      "11/taopu-xincun": {"far-left":-0.017}
+    },
+    "11-huaqiao-to-disney-resort": {
+      "11/taopu-xincun": {"left":-0.017},
+      "11/fengqiao-road": {"left":-0.07},
+      "11/jiao-tong-university": {"far-left":-0.039}
+    },
+    "12-qixin-road-to-jinhai-road": {
+      "12/jinhai-road": {"right":-0.012}
+    },
+    "17-hongqiao-railway-station-to-xicen": {
+      "17/xicen": {"far-left":null}
+    }
+  }
+}

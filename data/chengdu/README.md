@@ -122,3 +122,7 @@ node --import tsx tools/city-check.ts chengdu                                # �
 ```
 
 地图包的网址、大小和 SHA-256 在 `pack.json` 的 `extract`。包本身不入库。
+
+## 站名不同的换乘
+
+写了 2 条，都要出站：双流机场2航站楼和2航站楼东，龙泉驿火车站和火车站南。

@@ -1,0 +1,1437 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，别的车型写在 remark 里。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "es-l1": {
+      "title": "Línea 1 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176724595",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "1 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l2": {
+      "title": "Línea 2 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=175183954",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "2 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l3": {
+      "title": "Línea 3 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=173912310",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "3 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l4": {
+      "title": "Línea 4 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=175325485",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "4 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l5": {
+      "title": "Línea 5 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176750283",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "5 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l6": {
+      "title": "Línea 6 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176531791",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "6 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l7": {
+      "title": "Línea 7 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176367336",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "7 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l8": {
+      "title": "Línea 8 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176235934",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "8 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l9": {
+      "title": "Línea 9 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176638738",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "9 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l10": {
+      "title": "Línea 10 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176766736",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "10 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l11": {
+      "title": "Línea 11 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176788344",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "11 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-l12": {
+      "title": "Línea 12 (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=176676719",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "12 号线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "es-lr": {
+      "title": "Ramal (Metro de Madrid)",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=174629795",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "支线：站序、开通日期、站台示意图、车型、信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-net": {
+      "title": "Madrid Metro",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386358038",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "哪些站是岛式、两侧加中央，开哪侧的门；各线编组；班次；7、9、10 号线中途换车。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-2000": {
+      "title": "Serie 2000",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/wiki/Serie_2000",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "Serie 2000 型车：编组、长、宽、高。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-5000": {
+      "title": "Serie 5000",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/wiki/Serie_5000",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "Serie 5000 型车：编组、长、宽、高。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-7000": {
+      "title": "Series 7000 y 9000",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/wiki/Series_7000_y_9000",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "Series 7000 y 9000 型车：编组、长、宽、高。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-8000": {
+      "title": "Serie 8000",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/wiki/Serie_8000",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "Serie 8000 型车：编组、长、宽、高。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-6000": {
+      "title": "Serie 6000",
+      "publisher": "西班牙文维基百科编者",
+      "url": "https://es.wikipedia.org/wiki/Serie_6000",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "Serie 6000 型车：编组、长、宽、高。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "norma": {
+      "title": "Documento técnico: Geometría de vía，MM-DT-0-01",
+      "publisher": "Metro de Madrid",
+      "url": "https://alamys.org/wp-content/uploads/2021/04/Normativa-Técnica-Básica-de-Vía-Metro-Madrid-2017.pdf",
+      "date": "2004-02",
+      "accessed": "2026-12-25",
+      "scope": "线路设计：超高、欠超高、弯道速度算法，新线和旧线延伸段的最高速度",
+      "licence": "官方技术文件，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "classes": {
+    "Serie 2000A": {},
+    "Serie 3000": {},
+    "Serie 2000B": {},
+    "Serie 8400": {},
+    "Serie 9000": {},
+    "Serie 9700": {},
+    "Serie 8000": {},
+    "Serie 5000": {},
+    "Serie 6000": {},
+    "Serie 7000": {}
+  },
+  "fleets": {
+    "l1-serie-2000a": {
+      "line": "l1",
+      "type": {
+        "value": "Serie 2000A",
+        "level": "public",
+        "source": "es-l1",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l1",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 87,
+        "level": "public",
+        "source": "car-2000",
+        "hand": "second",
+        "note": "两节一组 29 m，三组连挂"
+      },
+      "widthM": {
+        "value": 2.3,
+        "level": "public",
+        "source": "car-2000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.34,
+        "level": "public",
+        "source": "car-2000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "norma",
+        "note": "官方技术文件写旧线延伸段按 70；另有资料写单、双载频信号只准到 70"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l2-serie-3000": {
+      "line": "l2",
+      "type": {
+        "value": "Serie 3000",
+        "level": "public",
+        "source": "es-l2",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l2",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 60,
+        "level": "inferred",
+        "source": "en-net",
+        "note": "一节约 15 m，4 节"
+      },
+      "widthM": {
+        "value": 2.3,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.34,
+        "level": "inferred",
+        "source": "car-2000",
+        "note": "没有查到，按同样宽的 2000 型取"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "norma",
+        "note": "官方技术文件写旧线延伸段按 70；另有资料写单、双载频信号只准到 70"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l3-serie-3000": {
+      "line": "l3",
+      "type": {
+        "value": "Serie 3000",
+        "level": "public",
+        "source": "es-l3",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l3",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 90,
+        "level": "inferred",
+        "source": "en-net",
+        "note": "一节约 15 m，6 节"
+      },
+      "widthM": {
+        "value": 2.3,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.34,
+        "level": "inferred",
+        "source": "car-2000",
+        "note": "没有查到，按同样宽的 2000 型取"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "norma",
+        "note": "官方技术文件写旧线延伸段按 70；另有资料写单、双载频信号只准到 70"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l4-serie-3000": {
+      "line": "l4",
+      "type": {
+        "value": "Serie 3000",
+        "level": "public",
+        "source": "es-l4",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l4",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 60,
+        "level": "inferred",
+        "source": "en-net",
+        "note": "一节约 15 m，4 节"
+      },
+      "widthM": {
+        "value": 2.3,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.34,
+        "level": "inferred",
+        "source": "car-2000",
+        "note": "没有查到，按同样宽的 2000 型取"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "norma",
+        "note": "官方技术文件写旧线延伸段按 70；另有资料写单、双载频信号只准到 70"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l5-serie-2000b": {
+      "line": "l5",
+      "remark": "线上还有 3000 型，偶尔有 2000A",
+      "type": {
+        "value": "Serie 2000B",
+        "level": "public",
+        "source": "es-l5",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l5",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 87,
+        "level": "public",
+        "source": "car-2000",
+        "hand": "second",
+        "note": "两节一组 29 m，三组连挂"
+      },
+      "widthM": {
+        "value": 2.3,
+        "level": "public",
+        "source": "car-2000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.34,
+        "level": "public",
+        "source": "car-2000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "norma",
+        "note": "官方技术文件写旧线延伸段按 70；另有资料写单、双载频信号只准到 70"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l6-serie-8400": {
+      "line": "l6",
+      "remark": "条目写 10000 型 2027 年 3 月起上线，全自动",
+      "type": {
+        "value": "Serie 8400",
+        "level": "public",
+        "source": "es-l6",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l6",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 110,
+        "level": "public",
+        "source": "car-8000",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-8000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-8000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "norma",
+        "note": "没有查到这条线的数。官方写新车最高 110、提高三分之一，倒推现在约 80"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l7a-serie-9000": {
+      "line": "l7a",
+      "type": {
+        "value": "Serie 9000",
+        "level": "public",
+        "source": "es-l7",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l7",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 107,
+        "level": "public",
+        "source": "car-7000",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-7000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.65,
+        "level": "public",
+        "source": "car-7000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "norma",
+        "note": "官方技术文件写新线按 110 设计，信号也准许 110；每条线实际开到多少没有查到，取 80"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l7b-serie-9700": {
+      "line": "l7b",
+      "remark": "9000 型里只用 1500 V 的三节一组，装了 CBTC",
+      "type": {
+        "value": "Serie 9700",
+        "level": "public",
+        "source": "es-l7",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l7",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 53.5,
+        "level": "inferred",
+        "source": "car-7000",
+        "note": "六节 107 m，取一半"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-7000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.65,
+        "level": "public",
+        "source": "car-7000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "norma",
+        "note": "官方技术文件写新线按 110 设计，信号也准许 110；每条线实际开到多少没有查到，取 80"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l8-serie-8000": {
+      "line": "l8",
+      "type": {
+        "value": "Serie 8000",
+        "level": "public",
+        "source": "es-l8",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l8",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 73.3,
+        "level": "inferred",
+        "source": "car-8000",
+        "note": "六节 110 m，按 4 节折算"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-8000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-8000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 105,
+        "level": "public",
+        "source": "es-l8",
+        "hand": "second",
+        "note": "条目写本线列车最高到 105。全线最高速度，不是分段限速"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l9a-serie-5000": {
+      "line": "l9a",
+      "remark": "线上还有 7000、8000、9000 型",
+      "type": {
+        "value": "Serie 5000",
+        "level": "public",
+        "source": "es-l9",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l9",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 108,
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second",
+        "note": "两节一组 36 m，三组连挂"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.55,
+        "level": "public",
+        "source": "car-5000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "norma",
+        "note": "官方技术文件写旧线延伸段按 70；另有资料写单、双载频信号只准到 70"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l9b-serie-6000": {
+      "line": "l9b",
+      "remark": "两节、三节混跑，取两节",
+      "type": {
+        "value": "Serie 6000",
+        "level": "public",
+        "source": "es-l9",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l9",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 2,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 36,
+        "level": "inferred",
+        "source": "en-net",
+        "note": "条目写宽车每节约 18 m，按两节算。6000 型的条目写 29 m，没有写几节，对不上"
+      },
+      "widthM": {
+        "value": 2.766,
+        "level": "public",
+        "source": "car-6000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.88,
+        "level": "public",
+        "source": "car-6000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "car-6000",
+        "note": "6000 型车最高 110；这一段实际开到多少没有查到，取 80"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l10a-serie-7000": {
+      "line": "l10a",
+      "remark": "线上还有 8000、9000 型",
+      "type": {
+        "value": "Serie 7000",
+        "level": "public",
+        "source": "es-l10",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l10",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 107,
+        "level": "public",
+        "source": "car-7000",
+        "hand": "second"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-7000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.65,
+        "level": "public",
+        "source": "car-7000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "norma",
+        "note": "官方技术文件写新线按 110 设计，信号也准许 110；每条线实际开到多少没有查到，取 80"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l11-serie-9000": {
+      "line": "l11",
+      "remark": "2025 年起换成 9000 型三节的",
+      "type": {
+        "value": "Serie 9000",
+        "level": "public",
+        "source": "es-l11",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l11",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 53.5,
+        "level": "inferred",
+        "source": "car-7000",
+        "note": "六节 107 m，取一半"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-7000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.65,
+        "level": "public",
+        "source": "car-7000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "norma",
+        "note": "官方技术文件写新线按 110 设计，信号也准许 110；每条线实际开到多少没有查到，取 80"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l12-serie-8000": {
+      "line": "l12",
+      "remark": "也有 9000 型三节的",
+      "type": {
+        "value": "Serie 8000",
+        "level": "public",
+        "source": "es-l12",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-l12",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 3,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 55.0,
+        "level": "inferred",
+        "source": "car-8000",
+        "note": "六节 110 m，按 3 节折算"
+      },
+      "widthM": {
+        "value": 2.8,
+        "level": "public",
+        "source": "car-8000",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.8,
+        "level": "public",
+        "source": "car-8000",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "inferred",
+        "source": "norma",
+        "note": "官方技术文件写新线按 110 设计，信号也准许 110；每条线实际开到多少没有查到，取 80"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "r-serie-3000": {
+      "line": "r",
+      "type": {
+        "value": "Serie 3000",
+        "level": "public",
+        "source": "es-lr",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "es-lr",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 60,
+        "level": "inferred",
+        "source": "en-net",
+        "note": "一节约 15 m，4 节"
+      },
+      "widthM": {
+        "value": 2.3,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.34,
+        "level": "inferred",
+        "source": "car-2000",
+        "note": "没有查到，按同样宽的 2000 型取"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "inferred",
+        "source": "norma",
+        "note": "官方技术文件写旧线延伸段按 70；另有资料写单、双载频信号只准到 70"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    }
+  },
+  "routes": {
+    "l1-pinar-de-chamartin-to-valdecarros": "l1-serie-2000a",
+    "l1-valdecarros-to-pinar-de-chamartin": "l1-serie-2000a",
+    "l2-cuatro-caminos-to-las-rosas": "l2-serie-3000",
+    "l2-las-rosas-to-cuatro-caminos": "l2-serie-3000",
+    "l3-moncloa-to-el-casar": "l3-serie-3000",
+    "l3-el-casar-to-moncloa": "l3-serie-3000",
+    "l4-pinar-de-chamartin-to-arguelles": "l4-serie-3000",
+    "l4-arguelles-to-pinar-de-chamartin": "l4-serie-3000",
+    "l5-casa-de-campo-to-alameda-de-osuna": "l5-serie-2000b",
+    "l5-alameda-de-osuna-to-casa-de-campo": "l5-serie-2000b",
+    "l6-inner": "l6-serie-8400",
+    "l6-outer": "l6-serie-8400",
+    "l7a-pitis-to-estadio-metropolitano": "l7a-serie-9000",
+    "l7a-estadio-metropolitano-to-pitis": "l7a-serie-9000",
+    "l7b-estadio-metropolitano-to-hospital-del-henares": "l7b-serie-9700",
+    "l7b-hospital-del-henares-to-estadio-metropolitano": "l7b-serie-9700",
+    "l8-nuevos-ministerios-to-aeropuerto-t4": "l8-serie-8000",
+    "l8-aeropuerto-t4-to-nuevos-ministerios": "l8-serie-8000",
+    "l9a-paco-de-lucia-to-puerta-de-arganda": "l9a-serie-5000",
+    "l9a-puerta-de-arganda-to-paco-de-lucia": "l9a-serie-5000",
+    "l9b-puerta-de-arganda-to-arganda-del-rey": "l9b-serie-6000",
+    "l9b-arganda-del-rey-to-puerta-de-arganda": "l9b-serie-6000",
+    "l10a-puerta-del-sur-to-tres-olivos": "l10a-serie-7000",
+    "l10a-tres-olivos-to-puerta-del-sur": "l10a-serie-7000",
+    "l11-plaza-eliptica-to-la-fortuna": "l11-serie-9000",
+    "l11-la-fortuna-to-plaza-eliptica": "l11-serie-9000",
+    "l12-outer": "l12-serie-8000",
+    "l12-inner": "l12-serie-8000",
+    "r-opera-to-principe-pio": "r-serie-3000",
+    "r-principe-pio-to-opera": "r-serie-3000"
+  },
+  "services": {}
+}

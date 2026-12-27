@@ -3,7 +3,7 @@ import { describe, test } from 'node:test'
 import type { Page } from 'playwright'
 import { look, pilot, setHandle } from './loop.pilot.ts'
 import { frames } from './metro.app.ts'
-import { heard, listen, overlap, rollOn, settle, suspended } from './metro-audio.app.ts'
+import { fadeFaults, fadeOf, heard, listen, overlap, rollOn, settle, suspended } from './metro-audio.app.ts'
 import { click, home, useSite } from './metro-rides.app.ts'
 
 // 生产构建、真 Chrome：三站驾驶用的是正式的声音，不是 T08 那两个声源。声音怎么量见 metro-audio.app.ts
@@ -50,12 +50,12 @@ describe('三站的声音', { concurrency: 2 }, () => {
     }
     await panel.getByRole('checkbox', { name: '静音' }).check()
     await click(page, '继续')
-    assert.ok((await settle(page)).levelDb < SILENT_DB)
+    assert.ok((await settle(page)).nowDb < SILENT_DB)
     await page.keyboard.press('Escape')
     await panel.getByRole('checkbox', { name: '静音' }).uncheck()
     for (const name of ['车辆', '环境']) await panel.getByRole('slider', { name }).fill('0')
     await click(page, '继续')
-    assert.ok((await settle(page)).levelDb < SILENT_DB, '车辆和环境都关了，惰行时不该还有声音')
+    assert.ok((await settle(page)).nowDb < SILENT_DB, '车辆和环境都关了，惰行时不该还有声音')
     await page.keyboard.press('Escape')
     for (const name of ['车辆', '环境']) await panel.getByRole('slider', { name }).fill('80')
     await click(page, '继续')
@@ -69,6 +69,30 @@ describe('三站的声音', { concurrency: 2 }, () => {
     await frames(page, 3)
     await page.waitForTimeout(150)
     assert.deepEqual([(await heard(page)).open, (await heard(page)).made], [[], 1])
+    await end()
+  })
+
+  test('静音的整段淡出按 30 毫秒常数走，350 毫秒时全静；淡得慢、留着余音的反例都抓得住', async (t) => {
+    const { page, end } = await visit('', { prepare: listen() })
+    await start(page)
+    await coast(page)
+    const mute = page.getByRole('dialog').getByRole('checkbox', { name: '静音' })
+    for (const kind of ['real', 'slow', 'held'] as const) {
+      let fade = null
+      for (let i = 0; i < 3 && !fade; i++) {
+        await settle(page)
+        fade = await fadeOf(page, async () => { await page.keyboard.press('Escape'); await mute.check(); await click(page, '继续') }, kind)
+        await page.keyboard.press('Escape')
+        await mute.uncheck()
+        await click(page, '继续')
+      }
+      assert.ok(fade, '三次都取晚了')
+      const faults = fadeFaults(fade)
+      t.diagnostic(`${kind}：静音前 ${fade.beforeDb.toFixed(1)}，350 毫秒 ${fade.silentDb.toFixed(1)}；${fade.curve.map(({ ms, db }) => `${ms}:${db.toFixed(0)}`).join(' ')}`)
+      assert.ok(fade.silentDb < SILENT_DB, `${kind} 350 毫秒 ${fade.silentDb}`) // 两个反例在这一刻也都静了，只看这一刻抓不住
+      if (kind === 'real') assert.deepEqual(faults, [])
+      else assert.ok(faults.some((fault) => Number.parseInt(fault) >= 180 && Number.parseInt(fault) <= 340), `${kind} 的余音没有抓住`)
+    }
     await end()
   })
 

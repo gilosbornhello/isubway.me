@@ -9,6 +9,7 @@ import { plotGeometry, type Plot } from '../../src/world/green-ground.ts'
 import { growTile, type Grown } from '../../src/world/green-real.ts'
 import { createRoom, isInRing, type Room } from '../../src/world/green-room.ts'
 import { THINGS } from '../../src/world/green-shapes.ts'
+import { layGround } from '../../src/world/ground-style.ts'
 import { VEHICLE_M } from '../../src/world/street-flow.ts'
 
 // 大块空地里排出来的路、停车场、装卸区和花坛：不压真的东西，每次一样，空砖地剩不下几块。
@@ -100,4 +101,30 @@ test('长方形的场地不三角化，朝上的一面和别的地块一样', ()
     assert.equal(index.length, 6)
     for (let k = 0; k < 6; k += 3) { const [a = 0, b = 0, c = 0] = index.slice(k, k + 3), up = (p.getZ(b) - p.getZ(a)) * (p.getX(c) - p.getX(a)) - (p.getX(b) - p.getX(a)) * (p.getZ(c) - p.getZ(a)); assert.ok(up > 0, `${plot.kind} 朝下`) }
   }
+})
+
+test('1 公顷以上的广场是空的铺装，只立灯；小广场照旧种树', () => {
+  const plaza = (sideM: number) => { const ring = [{ x: 100, z: 100 }, { x: 100 + sideM, z: 100 }, { x: 100 + sideM, z: 100 + sideM }, { x: 100, z: 100 + sideM }]; return { key: '0_0', box: [0, 0, 1000, 1000], buildings: [], roads: [], junctions: [], spots: [], areas: [{ id: 5, kind: 'plaza', ring }] } as unknown as StreetTile } // 只用到这几样
+  const inside = <T extends { x: number; z: number }>(sideM: number, list: readonly T[]): T[] => list.filter(({ x, z }) => x > 100 && z > 100 && x < 100 + sideM && z < 100 + sideM)
+  const grownOn = (sideM: number) => { const tile = plaza(sideM); return finish(growTile(tile, finish(createRoom([tile], { coverAt: () => 'open', isOnLine: () => false })))) }
+  const big = grownOn(300), small = grownOn(90)
+  assert.equal(inside(300, big.trees).length, 0)
+  assert.equal(inside(300, big.cars).length, 0)
+  assert.deepEqual([...new Set(inside(300, big.things).map(({ kind }) => kind))], ['lamp'])
+  assert.ok(inside(90, small.trees).length > 0)
+})
+
+test('写了铺面的城，没有登记用地的高楼脚下整片铺装，外面围一条绿化；矮楼照旧只有一圈', () => {
+  const square = (x: number, z: number, m: number) => [{ x, z }, { x: x + m, z }, { x: x + m, z: z + m }, { x, z: z + m }]
+  // 四周排满矮楼，这里才算城里
+  const low = Array.from({ length: 400 }, (_, i) => ({ id: i, ring: square(i % 20 * 50 + 5, Math.floor(i / 20) * 50 + 5, 30), heightM: 9, use: 'slab' })), tall = { ...low[210], id: 999, heightM: 60 }
+  const tile = { key: '0_0', box: [0, 0, 1000, 1000], buildings: [...low.filter((_, i) => i !== 210), tall], roads: [], junctions: [], spots: [], areas: [] } as unknown as StreetTile // 只用到这几样
+  const wideOf = ({ ring }: Plot) => Math.max(...ring.map(({ x }) => x)) - Math.min(...ring.map(({ x }) => x))
+  const plotsOf = (skin: Plot['skin']) => finish(growTile(tile, finish(createRoom([tile], { coverAt: () => 'open', isOnLine: () => false })))).plots.filter((plot) => plot.skin === skin).map(wideOf)
+  layGround({ openPaved: 0.5 })
+  try {
+    assert.equal(plotsOf('apron').filter((m) => Math.abs(m - 58) < 0.1).length, 1)
+    assert.equal(plotsOf('lawn').filter((m) => Math.abs(m - 64.4) < 0.1).length, 1)
+  } finally { layGround(null) }
+  assert.equal(plotsOf('apron').filter((m) => m > 41).length, 0)
 })

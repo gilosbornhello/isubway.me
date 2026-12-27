@@ -1,5 +1,6 @@
 import type { Vec3 } from './frame.ts'
 import { finish, type Finish } from './materials.ts'
+import { RAIL_AT_M } from './rail-gauge.ts'
 
 // 车身上走近才看得清的东西：转向架、车钩、风挡、车下箱体、空调机组、门槛门罩、侧面的显示屏。
 // 都是地铁车常见的样子，尺寸和个数是示意，不照任何一种真车；侧屏里不写字，真实显示内容没有资料。
@@ -28,10 +29,10 @@ export function crate(panel: Panel, [x0, x1]: Span, [y0, y1]: Span, [z0, z1]: Sp
 const out = (side: number, from: number, to: number): Span => (side < 0 ? [-to, -from] : [from, to])
 const outer = (side: number): Side => (side < 0 ? 'left' : 'right')
 
-const WHEEL = { radiusM: 0.42, halfM: 0.065, gaugeHalfM: 0.7525, wheelbaseM: 2.5, count: 10 } as const
+const WHEEL = { radiusM: 0.42, halfM: 0.065, wheelbaseM: 2.5, count: 10 } as const
 /** 踏面磨得亮，朝外的轮面暗一些。朝里的一面和车底挡住的顶上几块不画 */
 function drawWheel(panel: Panel, side: number, z: number): void {
-  const { radiusM: r, halfM, count, gaugeHalfM } = WHEEL, x = side * gaugeHalfM
+  const { radiusM: r, halfM, count } = WHEEL, x = side * RAIL_AT_M
   const at = (k: number, across: number): Vec3 => { const a = (k / count + 0.05) * 2 * Math.PI; return [x + across * halfM, r + r * Math.sin(a), z + r * Math.cos(a)] }
   for (let k = 0; k < count; k++) if (k < 1 || k > 3) panel([at(k, -1), at(k, 1), at(k + 1, 1), at(k + 1, -1)], LOOK.tread)
   for (let k = 0; k < count / 2 - 1; k++) {
@@ -41,7 +42,9 @@ function drawWheel(panel: Panel, side: number, z: number): void {
 }
 
 /** 两根中间下凹的侧梁，四个轴箱，中央一对空气弹簧，横梁和牵引电机只露个底 */
-export function drawBogie(panel: Panel, z: number): void {
+export function drawBogie(put: Panel, z: number, drawnInM = 0): void {
+  // 轨距窄的车，轮子连着侧梁一起往里收，照 1435 mm 的画完再挪
+  const inward = ([x, y, own]: Vec3): Vec3 => [x - Math.sign(x) * drawnInM, y, own], panel: Panel = drawnInM === 0 ? put : ([a, b, c, d], face) => put([inward(a), inward(b), inward(c), inward(d)], face)
   const half = WHEEL.wheelbaseM / 2
   for (const side of [-1, 1]) {
     const x = out(side, 0.93, 1.1), seen = [outer(side), 'top', 'front', 'back'] as const

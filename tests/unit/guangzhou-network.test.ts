@@ -5,6 +5,7 @@ import { contentHash } from '../../src/line/hash.ts'
 import type { LimitPack } from '../../src/line/metro-limits.ts'
 import { readFiles } from '../../tools/city-packs.ts'
 import { cityOf, lineFiles } from '../helpers/city.ts'
+import { plainCity } from '../helpers/plain-network.ts'
 
 // 广州（含佛山）全网。每条线一行，用例照着表循环；4 号线自己的细账在 guangzhou.test.ts。
 const files = readFiles('guangzhou'), pack = files.pack as CityPack, network = files.network as CityNetwork, city = cityOf(files)
@@ -131,9 +132,11 @@ test('每条线两个方向自动开完，停得准，两遍逐位相同；环�
 test('4 号线和只有它一条线时一样：站、轨道、开门侧、站台、配车、供电、限速都没变', async () => {
   const own = lineFiles(files, '4'), of = (value: unknown) => value as Record<string, Record<string, unknown>> // 只取来算哈希，不看里面是什么
   const { lines, stations, routes, tracks } = own.network as CityNetwork, { routes: limits } = own.limits as LimitPack
+  // 新造到石碁有两股地图没写清，后来照结构资料补成地面。这里换回没补以前的写法再算；补成什么由 track-structures.test.ts 查
+  const before = new Map(plainCity('guangzhou', '').tracks.map((track) => [track.way, track])), asMapped = (track: CityNetwork['tracks'][number] | undefined) => (track?.source === 'osm-structure' ? before.get(track.way) : track)
   // 大学城北后来另添了一份说法相同的来源，写在 also 里。这里去掉 also 字段再算，其余一个字都不能变
   const doors = JSON.parse(JSON.stringify(of(own.doors).lines, (key, value: unknown) => (key === 'also' ? undefined : value))) as unknown
-  const digest = await contentHash({ pack: (own.pack as CityPack).lines, lines, stations, routes: routes.map((route) => ({ ...route, tracks: route.tracks.map((index) => tracks[index]) })), doors, forms: of(own.forms).lines, fleets: of(own.fleets).fleets, power: of(own.power).lines, limits })
+  const digest = await contentHash({ pack: (own.pack as CityPack).lines, lines, stations, routes: routes.map((route) => ({ ...route, tracks: route.tracks.map((index) => asMapped(tracks[index])) })), doors, forms: of(own.forms).lines, fleets: of(own.fleets).fleets, power: of(own.power).lines, limits })
   assert.equal(digest, 'a94ec14b299c0a18946468551492253d987489bbc06a4a176471662ca002d166')
 })
 

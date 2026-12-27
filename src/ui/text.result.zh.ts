@@ -51,7 +51,7 @@ export const resultText = {
     reading: {
       place: (fromStartM: number, station: string, aheadM: number) => `${far(fromStartM)} · ${Math.abs(aheadM) < 1 ? `在${station}` : aheadM > 0 ? `离${station} ${far(aheadM)}` : `过${station} ${far(-aheadM)}`}`,
       speed: (kmh: number) => `${Math.round(kmh)} km/h`,
-      before: (kmh: number) => `上次 ${Math.round(kmh)}`,
+      before: (name: string, kmh: number) => `${name} ${Math.round(kmh)}`,
       limit: (kmh: number | null) => (kmh === null ? '限速未知' : kmh === 0 ? '停车' : `允许 ${kmh}`),
       handle: (handle: number) => `手柄 ${signed(Math.round(handle / 10))}%`,
       missing: '没有开到这里',

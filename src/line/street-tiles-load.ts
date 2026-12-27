@@ -3,8 +3,11 @@ import { COVER_M, decodeTile, STEP_M, TILE_M, tileKey } from './street-tiles-cod
 import type { CityOrigin } from './shanghai-geo.ts'
 import type { StreetTile, StreetTiles } from './street-tiles.ts'
 
-/** 一格一行：列、行、压缩后字节数、文件 SHA-256 的前 16 位、覆盖标记（十六进制，每个数字管东西相邻四个小格，由北往南、由西往东） */
-export type TileRow = readonly [i: number, j: number, bytes: number, hash: string, cover: string]
+/**
+ * 一格一行：列、行、压缩后字节数、文件 SHA-256 的前 16 位、覆盖标记（十六进制，每个数字管东西相邻四个小格，由北往南、由西往东）。
+ * 第六项是荒地标记，写法同覆盖标记，和它一样时写 '='，一个小格也没有就不写
+ */
+export type TileRow = readonly [i: number, j: number, bytes: number, hash: string, cover: string, bare?: string]
 /** 街道里用到的一家资料。来源页照这里列，不另抄一份 */
 export interface StreetCredit {
   /** 用在哪里 */
@@ -26,6 +29,8 @@ export interface StreetIndex {
   readonly tileM: number; readonly stepM: number; readonly coverM: number
   readonly tiles: readonly TileRow[]
 }
+/** 出发前先读起点四周这么远的街道。构建时照它写好每趟短程要哪几格 */
+export const START_REACH_M = 1400
 export interface StreetSource {
   index(): Promise<unknown>
   /** hash 是目录里登记的那一串，拼进网址，内容变了网址就变 */
@@ -88,13 +93,29 @@ export async function loadStreetTiles(source: StreetSource = SHANGHAI_STREETS, o
   return createStreetTiles(checkIndex(await source.index()), source, options)
 }
 
+/** 没有画面要让时，一口气解码这么久 */
+const HURRY_MS = 14
+/** 让别的事先走一步，不等下一帧 */
+const soon = (): Promise<void> => new Promise((go) => {
+  const { port1, port2 } = new MessageChannel()
+  port1.onmessage = () => { port1.close(); go() }
+  port2.postMessage(null)
+})
+
+/** 荒地标记和覆盖标记一样 */
+export const SAME = '='
+function isMarked([i, j]: TileRow, marks: string, x: number, z: number): boolean {
+  const n = Math.floor((z - j * TILE_M) / COVER_M) * COVER_SIDE + Math.floor((x - i * TILE_M) / COVER_M)
+  return (parseInt(marks[n >> 2] ?? '0', 16) >> (n & 3) & 1) === 1
+}
+
 interface Slot { readonly row: TileRow; tile: StreetTile | null; reading: Promise<void> | null; failedAt: number }
 
 export function createStreetTiles(index: StreetIndex, source: Pick<StreetSource, 'tile'>, options: StreetOptions = {}): StreetTiles {
   const { budgetMs = BUDGET_MS, keep = KEEP, nextFrame = frame, now = () => performance.now() } = options
   const slots = new Map<string, Slot>(index.tiles.map((row) => [tileKey(row[0], row[1]), { row, tile: null, reading: null, failedAt: -Infinity }]))
   const loaded = new Set<Slot>(), waiting: (() => void)[] = []
-  let reads = 0, isDisposed = false, centre = { x: 0, z: 0 }, reachNow = 0
+  let isHurried = false, reads = 0, isDisposed = false, centre = { x: 0, z: 0 }, reachNow = 0
 
   const awayM = ([i, j]: TileRow, x: number, z: number): number => Math.hypot(Math.max(i * TILE_M - x, 0, x - (i + 1) * TILE_M), Math.max(j * TILE_M - z, 0, z - (j + 1) * TILE_M))
   function* around(x: number, z: number, reachM: number): Generator<Slot> {
@@ -104,19 +125,21 @@ export function createStreetTiles(index: StreetIndex, source: Pick<StreetSource,
     }
   }
 
+  const slotAt = (x: number, z: number): Slot | undefined => slots.get(tileKey(Math.floor(x / TILE_M), Math.floor(z / TILE_M)))
+  const turn = (): Promise<void> => (isHurried ? soon() : nextFrame())
   // 所有格子共用一份时间，不是每格各 4 毫秒
   let decoding = Promise.resolve(), sliceFrom = -Infinity
   function decode(bytes: Uint8Array, [i, j]: TileRow): Promise<StreetTile> {
     const run = async (): Promise<StreetTile> => {
       const steps = decodeTile(bytes, i, j)
-      await nextFrame()
+      await turn()
       sliceFrom = now()
       for (;;) {
         const step = steps.next()
         if (step.done) return step.value
         // 留一点余地：下一小段不会正好在限额前开始、越过限额
-        if (now() - sliceFrom > budgetMs * 0.6) {
-          await nextFrame()
+        if (now() - sliceFrom > (isHurried ? HURRY_MS : budgetMs * 0.6)) {
+          await turn()
           if (isDisposed) throw new Error('已经关闭')
           sliceFrom = now()
         }
@@ -155,6 +178,7 @@ export function createStreetTiles(index: StreetIndex, source: Pick<StreetSource,
   }
 
   return {
+    hurry(next) { isHurried = next },
     near(x, z, reachM) {
       const out: StreetTile[] = []
       for (const { tile } of around(x, z, reachM)) if (tile) out.push(tile)
@@ -167,11 +191,12 @@ export function createStreetTiles(index: StreetIndex, source: Pick<StreetSource,
       await Promise.all(need.map((slot) => (slot.reading ??= read(slot).finally(() => { slot.reading = null }))))
     },
     covers(x, z) {
-      const slot = slots.get(tileKey(Math.floor(x / TILE_M), Math.floor(z / TILE_M)))
-      if (!slot || (!slot.tile && slot.failedAt > -Infinity)) return false
-      const across = Math.floor((x - slot.row[0] * TILE_M) / COVER_M), down = Math.floor((z - slot.row[1] * TILE_M) / COVER_M)
-      const n = down * COVER_SIDE + across
-      return (parseInt(slot.row[4][n >> 2] ?? '0', 16) >> (n & 3) & 1) === 1
+      const slot = slotAt(x, z)
+      return slot !== undefined && (slot.tile !== null || slot.failedAt === -Infinity) && isMarked(slot.row, slot.row[4], x, z)
+    },
+    isBare(x, z) {
+      const row = slotAt(x, z)?.row, marks = row?.[5]
+      return row !== undefined && marks !== undefined && isMarked(row, marks === SAME ? row[4] : marks, x, z)
     },
     dispose() {
       isDisposed = true

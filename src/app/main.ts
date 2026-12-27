@@ -1,5 +1,6 @@
 import lineUrl from '../../data/lines/cn-shanghai-1/line.json?url'
 import vehicleUrl from '../../data/vehicles/sh-01a06.json?url'
+import { receiveAgain } from '../line/again.ts'
 import { cityIn, isMissingCity, withoutCity } from '../line/cities.ts'
 import { loadPackages, PackageError, type Packages } from './data.ts'
 import { openApp } from './front.ts'
@@ -32,7 +33,7 @@ const kept = keptHref(keptCity(), window.location)
 if (kept) window.history.replaceState(null, '', kept)
 /** 一个页面只开一座城，换城就重新载入 */
 const city = cityIn(window.location.search)
-const load = (): Promise<Packages> => loadPackages({ lineUrl, vehicleUrl }, (url) => fetch(url))
+const load = (): Promise<Packages> => loadPackages({ lineUrl, vehicleUrl }, receiveAgain)
 
 if (new URLSearchParams(window.location.search).get('debug') === '1') openPart(root, debugPart, ({ createDebugPage }) => { openDebug(root, createDebugPage); return () => undefined }, { onBack: () => window.location.assign(window.location.pathname) })
 else if (city.open) openCityFirst(city.open)
@@ -43,7 +44,7 @@ function start(): void {
   // 想去的不是上海，就不直接进上海的那一趟，先在首页说清楚
   const launch = isCityMissing ? null : launchOf(window.location.search)
   if (isCityMissing) window.history.replaceState(null, '', withoutCity(window.location.href))
-  if (launch) warmNow('metro') // 直接进全网的，不等三站资料读完
+  if (launch) warmNow('metro', launch.kind === 'ride' ? launch.ride.id : undefined) // 直接进全网的，不等三站资料读完
   openApp(host, { load, store, build: BUILD, launch, isCityMissing, onHome: forgetLaunch })
 }
 

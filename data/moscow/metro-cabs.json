@@ -1,0 +1,1435 @@
+{
+ "schema": "itrain.city-cabs/1",
+ "version": "0.2.0",
+ "accessed": "2026-12-25",
+ "notes": [
+  "莫斯科 各线的自动化等级、信号和最高速度取自 pack.json。",
+  "按钮叫法、操作次序、停站多久都是游戏约定，不是任何一条线的作业规程。",
+  "司机台和车头都没有查到，一律是示意，不是这批车的样子；没有描照片，没有用运营方的标志和涂装。"
+ ],
+ "levels": {
+  "official": "公开一手",
+  "secondary": "公开二手",
+  "inferred": "推定",
+  "unknown": "未知"
+ },
+ "sources": {
+  "design": {
+   "title": "本项目推定",
+   "publisher": "isubway.me",
+   "url": "docs/07-城市包格式.md",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "没有查到资料、为了能玩而定，可以整项替换",
+   "licence": "本项目",
+   "level": "inferred",
+   "reuse": "open"
+  },
+  "ru-line-1": {
+   "title": "Сокольническая линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156776122",
+   "date": "2026-12-20",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-metro": {
+   "title": "Московский метрополитен",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156814635",
+   "date": "2026-12-23",
+   "accessed": "2026-12-25",
+   "scope": "全网通用的说法：供电、最高速度。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-2": {
+   "title": "Замоскворецкая линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156780002",
+   "date": "2026-12-20",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-3": {
+   "title": "Арбатско-Покровская линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156263566",
+   "date": "2026-11-18",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-4": {
+   "title": "Филёвская линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156489157",
+   "date": "2026-12-02",
+   "accessed": "2026-12-25",
+   "scope": "站序、站间里程、开通日期、信号和车型。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-765": {
+   "title": "Москва (вагон метро)",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156518108",
+   "date": "2026-12-05",
+   "accessed": "2026-12-25",
+   "scope": "81-765 系列的尺寸、车速和加减速度。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-5": {
+   "title": "Кольцевая линия (Москва)",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156775922",
+   "date": "2026-12-20",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-6": {
+   "title": "Калужско-Рижская линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156776008",
+   "date": "2026-12-20",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-7": {
+   "title": "Таганско-Краснопресненская линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156776120",
+   "date": "2026-12-20",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-8": {
+   "title": "Калининская линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156776044",
+   "date": "2026-12-20",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-9": {
+   "title": "Серпуховско-Тимирязевская линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156776074",
+   "date": "2026-12-20",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-10": {
+   "title": "Люблинско-Дмитровская линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156669805",
+   "date": "2026-12-14",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-11": {
+   "title": "Большая кольцевая линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156779575",
+   "date": "2026-12-20",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "comnews-bkl": {
+   "title": "Беспилотный поезд метро Москвы проехал 10 тыс. км без пассажиров",
+   "publisher": "ComNews",
+   "url": "https://www.comnews.ru/content/248248/2026-11-05/2026-w45/1011/bespilotnyy-poezd-metro-moskvy-proekhal-10-tys-km-bez-passazhirov",
+   "date": "2026-11-05",
+   "accessed": "2026-12-25",
+   "scope": "11 号线无人驾驶列车的试验和打算。新闻，二手资料",
+   "licence": "未声明，只引用事实",
+   "level": "public",
+   "reuse": "facts"
+  },
+  "profile-bkl": {
+   "title": "Все поезда на БКЛ метро Москвы будут полностью беспилотными к 2030 году",
+   "publisher": "Профиль",
+   "url": "https://profile.ru/news/society/vse-poezda-na-bkl-metro-moskvy-budut-polnostju-bespilotnymi-k-2030-godu-a999-1883878/",
+   "date": "2026-07-23",
+   "accessed": "2026-12-25",
+   "scope": "11 号线无人驾驶试验从哪个月开始、什么时候载客。新闻，二手资料",
+   "licence": "未声明，只引用事实",
+   "level": "public",
+   "reuse": "facts"
+  },
+  "ru-line-12": {
+   "title": "Бутовская линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156194703",
+   "date": "2026-11-14",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-15": {
+   "title": "Некрасовская линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=154950567",
+   "date": "2026-09-10",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-16": {
+   "title": "Троицкая линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156134036",
+   "date": "2026-11-11",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-17": {
+   "title": "Рублёво-Архангельская линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156576507",
+   "date": "2026-12-08",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-line-8a": {
+   "title": "Солнцевская линия",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156776061",
+   "date": "2026-12-20",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "ru-mcc": {
+   "title": "Московское центральное кольцо",
+   "publisher": "俄文维基百科编者",
+   "url": "https://ru.wikipedia.org/w/index.php?oldid=156174091",
+   "date": "2026-11-12",
+   "accessed": "2026-12-25",
+   "scope": "线路条目：里程、信号、编组、交路，有的写了全线开哪侧车门；和地铁换乘都要过闸机。二手资料，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  },
+  "en-mcc": {
+   "title": "Moscow Central Circle",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/wiki/Moscow_Central_Circle",
+   "date": "2026-12-25 访问",
+   "accessed": "2026-12-25",
+   "scope": "信息框写的最高速度 110 km/h",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "reuse": "open"
+  }
+ },
+ "ways": {
+  "GoA1": {
+   "name": "司机自己开",
+   "short": "加速、刹车、开关门都由司机来",
+   "steps": {
+    "value": [
+     "自己推手柄加速、刹车，停准以后开门",
+     "上下客完关门，看清了再走",
+     "请系统代开时，按提示开门、关门、确认、发车"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "按钮叫法和次序是游戏约定，没有查到各线的作业规程"
+   },
+   "who": "这条线平时由司机自己开。系统代开是游戏设定，门和发车仍由你按。"
+  },
+  "GoA2": {
+   "name": "自动运行，司机值守",
+   "short": "司机关门发车，中间自动开",
+   "steps": {
+    "value": [
+     "车门关好后，看一眼，按“确认”",
+     "按“发车”，列车自己开、自己停",
+     "停稳后按“开门”，上下客完按“关门”"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "按钮叫法和次序是游戏约定，没有查到各线的作业规程"
+   },
+   "who": "你坐在司机的位置，管车门和发车。"
+  },
+  "GoA3": {
+   "name": "全自动，有人值守",
+   "short": "自己开、自己停，车上的人管车门和异常",
+   "steps": {
+    "value": [
+     "停稳后按“开门”，上下客完按“关门”",
+     "关好门，列车自己发车",
+     "有提示时按“确认”，列车才继续走"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "哪些事由车上的人做，没有查到这条线的规程。每趟固定安排一次车门提示，是游戏设定"
+   },
+   "who": "你是车上值守的人，管车门，也管突发情况。"
+  },
+  "GoA4": {
+   "name": "全自动，无人值守",
+   "short": "从开门到发车都由系统自己完成",
+   "steps": {
+    "value": [
+     "列车自己开门、关门、发车、停车",
+     "你可以看前方，也可以按 C 看车外",
+     "想自己开就按“接手”"
+    ],
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "停站多久、什么时候发车是游戏设定"
+   },
+   "who": "平时没有司机。你站在车头看它自己开。",
+   "manual": {
+    "value": "这条线平时没有司机。手动开是游戏设定。",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  }
+ },
+ "cabs": {
+  "dial": {
+   "name": "双针速度表",
+   "note": "一根针指车速，一根针指允许速度",
+   "look": {
+    "value": "圆表盘，两根针",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "screen": {
+   "name": "屏幕速度表",
+   "note": "屏幕上有车速、目标速度和到停车点的距离",
+   "look": {
+    "value": "一块屏幕",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "lid": {
+   "name": "盖板操作台",
+   "note": "操作台平时盖着，接手后才打开",
+   "look": {
+    "value": "盖板收起操作台",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "open": {
+   "name": "开放车头，盖板操作台",
+   "note": "车头和车厢连着，没有单独的司机室",
+   "look": {
+    "value": "不隔出司机室，操作台盖着",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  },
+  "view": {
+   "name": "观景车头",
+   "note": "没有驾驶台，前面是一整块大窗",
+   "look": {
+    "value": "大观景窗",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   }
+  }
+ },
+ "fronts": {
+  "upright": {
+   "name": "直立平脸",
+   "look": {
+    "value": "直立平脸",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "slant": {
+   "name": "上部后倾",
+   "look": {
+    "value": "上部后倾",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "blunt": {
+   "name": "窄身平脸",
+   "look": {
+    "value": "窄身平脸",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "glass": {
+   "name": "大前窗",
+   "look": {
+    "value": "大前窗",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "fast": {
+   "name": "斜面快车脸",
+   "look": {
+    "value": "斜面快车脸",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  },
+  "view": {
+   "name": "整面观景窗",
+   "look": {
+    "value": "整面观景窗",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "只分大类，方便认；没有描任何一种真车的照片"
+   }
+  }
+ },
+ "play": {
+  "dwellS": {
+   "value": 3,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "上下客完成后再等这么久才关门。真实停站时间未知"
+  },
+  "departS": {
+   "value": 2,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "关好门后隔这么久自己发车"
+  },
+  "recoverS": {
+   "value": 5,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "无人值守的线，紧急制动停稳后等这么久自己接着开"
+  },
+  "brakeMs2": {
+   "value": 0.7,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "自动进站用的减速度，留出余量，不用全力制动"
+  },
+  "underKmh": {
+   "value": 3,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "自动运行比上限低这么多，留出余量"
+  },
+  "handlePerStep": {
+   "value": 20,
+   "level": "inferred",
+   "sources": [
+    "design"
+   ],
+   "note": "手柄每 20 毫秒最多动这么多，满格是 1000；接手和交还时不会跳"
+  }
+ },
+ "lines": {
+  "1": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-1"
+    ],
+    "note": "没有查到写明的等级。司机自己开车，АЛС-АРС 防超速，按 GoA1 推"
+   },
+   "signal": {
+    "value": "АЛС-АРС（АРС-Днепр）",
+    "level": "secondary",
+    "sources": [
+     "ru-line-1"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "2": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-2"
+    ],
+    "note": "没有查到写明的等级。司机自己开车，АЛС-АРС 防超速，按 GoA1 推"
+   },
+   "signal": {
+    "value": "АЛС-АРС（МАРС 1/5）",
+    "level": "secondary",
+    "sources": [
+     "ru-line-2"
+    ],
+    "note": "自动闭塞之外另加一套按速度码防超速的设备"
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "3": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-3"
+    ],
+    "note": "没有查到写明的等级。司机自己开车，АЛС-АРС 防超速，按 GoA1 推"
+   },
+   "signal": {
+    "value": "АЛС-АРС",
+    "level": "secondary",
+    "sources": [
+     "ru-line-3"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "4": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-4"
+    ],
+    "note": "没有查到等级。没有车内信号，两人驾驶，只能说低于 2。按 GoA1 推"
+   },
+   "signal": {
+    "value": "地面信号机加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "ru-line-4"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-765"
+    ],
+    "note": "车的运营最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "5": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-5"
+    ],
+    "note": "没有查到写明的等级。司机自己开车，АЛС-АРС 防超速，按 GoA1 推"
+   },
+   "signal": {
+    "value": "АЛС-АРС",
+    "level": "secondary",
+    "sources": [
+     "ru-line-5"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "6": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-6"
+    ],
+    "note": "没有查到写明的等级。司机自己开车，АЛС-АРС 防超速，按 GoA1 推"
+   },
+   "signal": {
+    "value": "АЛС-АРС（МАРС）",
+    "level": "secondary",
+    "sources": [
+     "ru-line-6"
+    ],
+    "note": "自动闭塞之外另加一套按速度码防超速的设备"
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "7": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-7"
+    ],
+    "note": "没有查到写明的等级。司机自己开车，АЛС-АРС 防超速，按 GoA1 推"
+   },
+   "signal": {
+    "value": "АЛС-АРС（МАРС 1/5）",
+    "level": "secondary",
+    "sources": [
+     "ru-line-7"
+    ],
+    "note": "自动闭塞之外另加一套按速度码防超速的设备"
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "8": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-8"
+    ],
+    "note": "没有查到写明的等级。司机自己开车，АЛС-АРС 防超速，按 GoA1 推"
+   },
+   "signal": {
+    "value": "АЛС-АРС",
+    "level": "secondary",
+    "sources": [
+     "ru-line-8"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "9": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-9"
+    ],
+    "note": "没有查到写明的等级。司机自己开车，АЛС-АРС 防超速，按 GoA1 推"
+   },
+   "signal": {
+    "value": "АЛС-АРС（ДАУ-АРС-2）",
+    "level": "secondary",
+    "sources": [
+     "ru-line-9"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "10": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-10"
+    ],
+    "note": "没有查到写明的等级。司机自己开车，АЛС-АРС 防超速，按 GoA1 推"
+   },
+   "signal": {
+    "value": "АЛС-АРС（АРС-Днепр 2/6）",
+    "level": "secondary",
+    "sources": [
+     "ru-line-10"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "11": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-11"
+    ],
+    "note": "没有查到写明的等级。司机自己开车，АЛС-АРС 防超速，按 GoA1 推"
+   },
+   "later": {
+    "value": "2026 年 1 月起试一列无人驾驶的车，不载客。打算 2027 年开始试着载客，2030 年全线改成无人驾驶。",
+    "level": "secondary",
+    "sources": [
+     "comnews-bkl",
+     "profile-bkl"
+    ],
+    "note": "驾驶室里现在有司机。平时载客的车照旧由司机开"
+   },
+   "signal": {
+    "value": "АЛС-АРС",
+    "level": "secondary",
+    "sources": [
+     "ru-line-11"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "12": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-12"
+    ],
+    "note": "没有查到写明的等级。司机自己开车，АЛС-АРС 防超速，按 GoA1 推"
+   },
+   "signal": {
+    "value": "АЛС-АРС",
+    "level": "secondary",
+    "sources": [
+     "ru-line-12"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "15": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-15"
+    ],
+    "note": "没有查到写明的等级。司机自己开车，АЛС-АРС 防超速，按 GoA1 推"
+   },
+   "signal": {
+    "value": "АЛС-АРС",
+    "level": "secondary",
+    "sources": [
+     "ru-line-15"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "16": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-16"
+    ],
+    "note": "没有查到等级，也没有查到用什么信号。别的地铁线都由司机自己开，这条也按 GoA1 推"
+   },
+   "signal": {
+    "value": "未知",
+    "level": "unknown",
+    "sources": [
+     "ru-line-16"
+    ],
+    "note": "条目没有写信号制式"
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "17": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-17"
+    ],
+    "note": "没有查到等级，也没有查到用什么信号。别的地铁线都由司机自己开，这条也按 GoA1 推"
+   },
+   "signal": {
+    "value": "未知",
+    "level": "unknown",
+    "sources": [
+     "ru-line-17"
+    ],
+    "note": "条目没有写信号制式"
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "4a": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-4"
+    ],
+    "note": "没有查到等级。没有车内信号，两人驾驶，只能说低于 2。按 GoA1 推"
+   },
+   "signal": {
+    "value": "地面信号机加机械停车器",
+    "level": "secondary",
+    "sources": [
+     "ru-line-4"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "8a": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-line-8a"
+    ],
+    "note": "没有查到写明的等级。司机自己开车，АЛС-АРС 防超速，按 GoA1 推"
+   },
+   "signal": {
+    "value": "АЛС-АРС（2/6）",
+    "level": "secondary",
+    "sources": [
+     "ru-line-8a"
+    ]
+   },
+   "topKmh": {
+    "value": 80,
+    "level": "secondary",
+    "sources": [
+     "ru-metro"
+    ],
+    "note": "全网的最高速度，不是分段限速"
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "upright",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  },
+  "mcc": {
+   "way": {
+    "value": "GoA1",
+    "level": "inferred",
+    "sources": [
+     "design",
+     "ru-mcc"
+    ],
+    "note": "没有查到等级。车上有司机，条目说可以改成无人驾驶，还没有改，按 GoA1 推"
+   },
+   "signal": {
+    "value": "АЛС-ЕН",
+    "level": "secondary",
+    "sources": [
+     "ru-mcc"
+    ]
+   },
+   "topKmh": {
+    "value": 110,
+    "level": "inferred",
+    "sources": [
+     "design",
+     "en-mcc"
+    ],
+    "note": "几种说法，没有定论：俄文条目写站距短、车速不超过 80 km/h，出处是 2014 年开通前的报道；英文条目写最高 110，地图上绝大多数轨道也写 110；铁路公司 2016 年开通前说最高到 120。开车按 110",
+    "claims": [
+     80,
+     110,
+     120
+    ]
+   },
+   "cab": {
+    "value": "screen",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ],
+    "note": "司机台是示意，不是这批车的样子。样子和按钮排法都没有查到"
+   },
+   "front": {
+    "value": "slant",
+    "level": "inferred",
+    "sources": [
+     "design"
+    ]
+   }
+  }
+ },
+ "trains": {},
+ "routes": {
+  "2-khovrino-to-krasnogvardeyskaya": {
+   "value": "条目写往阿拉木图方向三班车里有两班到赤卫队折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-2"
+   ]
+  },
+  "2-krasnogvardeyskaya-to-khovrino": {
+   "value": "条目写往阿拉木图方向三班车里有两班到赤卫队折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-2"
+   ]
+  },
+  "3-strogino-to-shchyolkovskaya": {
+   "value": "条目写早晚高峰往皮亚尼察公路方向有车到斯特罗吉诺折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-3"
+   ]
+  },
+  "3-shchyolkovskaya-to-strogino": {
+   "value": "条目写早晚高峰往皮亚尼察公路方向有车到斯特罗吉诺折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-3"
+   ]
+  },
+  "6-vdnkh-to-novoyasenevskaya": {
+   "value": "条目写往梅德韦德科沃方向主要在这里折返，没有写时段，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-6"
+   ]
+  },
+  "6-novoyasenevskaya-to-vdnkh": {
+   "value": "条目写往梅德韦德科沃方向主要在这里折返，没有写时段，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-6"
+   ]
+  },
+  "6-medvedkovo-to-belyayevo": {
+   "value": "条目写往新亚谢涅沃方向主要在这里折返，没有写时段，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-6"
+   ]
+  },
+  "6-belyayevo-to-medvedkovo": {
+   "value": "条目写往新亚谢涅沃方向主要在这里折返，没有写时段，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-6"
+   ]
+  },
+  "7-oktyabrskoye-pole-to-kotelniki": {
+   "value": "条目写高峰往滑翔机方向有车在这里折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-7"
+   ]
+  },
+  "7-kotelniki-to-oktyabrskoye-pole": {
+   "value": "条目写高峰往滑翔机方向有车在这里折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-7"
+   ]
+  },
+  "7-planernaya-to-vykhino": {
+   "value": "条目写高峰往科捷利尼基方向有车在这里折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-7"
+   ]
+  },
+  "7-vykhino-to-planernaya": {
+   "value": "条目写高峰往科捷利尼基方向有车在这里折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-7"
+   ]
+  },
+  "9-otradnoye-to-bulvar-dmitriya-donskogo": {
+   "value": "条目写按运行图往阿尔图菲耶沃方向有车在这里折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-9"
+   ]
+  },
+  "9-bulvar-dmitriya-donskogo-to-otradnoye": {
+   "value": "条目写按运行图往阿尔图菲耶沃方向有车在这里折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-9"
+   ]
+  },
+  "9-altufyevo-to-prazhskaya": {
+   "value": "条目写按运行图往德米特里·顿斯科伊林荫路方向有车在这里折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-9"
+   ]
+  },
+  "9-prazhskaya-to-altufyevo": {
+   "value": "条目写按运行图往德米特里·顿斯科伊林荫路方向有车在这里折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-9"
+   ]
+  },
+  "8a-delovoy-tsentr-to-rasskazovka": {
+   "value": "条目写往伏努科沃机场方向三班车里有两班到拉斯卡佐夫卡折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-8a"
+   ]
+  },
+  "8a-rasskazovka-to-delovoy-tsentr": {
+   "value": "条目写往伏努科沃机场方向三班车里有两班到拉斯卡佐夫卡折返，另一头没有写，按对面的终点推",
+   "level": "inferred",
+   "sources": [
+    "design",
+    "ru-line-8a"
+   ]
+  }
+ }
+}

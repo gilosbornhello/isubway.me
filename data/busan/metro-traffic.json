@@ -1,0 +1,37 @@
+{
+  "schema": "itrain.city-traffic/1",
+  "version": "1.0.0",
+  "note": "平日的行车间隔，秒，由官方逐趟时刻表数出来。hours 是早高峰起止、晚高峰起止，推定。",
+  "sources": {
+    "btc-time": {
+      "title": "부산교통공사_부산도시철도 운행 정보",
+      "publisher": "부산교통공사",
+      "url": "https://www.data.go.kr/data/15082980/fileData.do",
+      "date": "2026-07-22",
+      "accessed": "2026-12-25",
+      "scope": "官方：每一趟车逐站的到发时刻",
+      "licence": "이용허락범위 제한 없음（公共数据门户：使用范围不限）",
+      "level": "public",
+      "reuse": "open"
+    },
+    "kr-time": {
+      "title": "국가철도공단_도시광역철도_운행정보",
+      "publisher": "국가철도공단",
+      "url": "https://www.data.go.kr/data/15093878/fileData.do",
+      "date": "2025-11-18",
+      "accessed": "2026-12-25",
+      "scope": "官方：全国城市铁路逐趟时刻。釜山—金海线那一部分标 2022-04-27",
+      "licence": "이용허락범위 제한 없음（公共数据门户：使用范围不限）",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "unknown": {},
+  "lines": {
+    "b1": {"hours": [7, 9, 18, 20], "level": "derived", "kind": "average", "source": "btc-time", "date": "2026-07-22 的时刻表，平日", "trains": [{"from": "dadaepo-beach", "to": "nopo", "first": "05:04", "last": "23:11"}, {"from": "nopo", "to": "dadaepo-beach", "first": "05:08", "last": "23:31"}], "zones": [{"between": ["dadaepo-beach", "sinpyeong"], "am": 285, "flat": [380, 360], "pm": [305, 255], "other": [505, 470]}, {"between": ["sinpyeong", "toseong"], "am": [295, 330], "flat": [355, 360], "pm": [290, 250], "other": [490, 510]}, {"between": ["toseong", "city-hall"], "am": [320, 285], "flat": [360, 365], "pm": [270, 250], "other": [470, 550]}, {"between": ["city-hall", "nopo"], "am": [375, 260], "flat": [360, 365], "pm": [260, 275], "other": [430, 570]}], "note": "占位"},
+    "b2": {"hours": [7, 9, 18, 20], "level": "derived", "kind": "average", "source": "btc-time", "date": "2026-07-22 的时刻表，平日", "trains": [{"from": "jangsan", "to": "yangsan", "first": "05:18", "last": "23:43"}, {"from": "yangsan", "to": "jangsan", "first": "05:12", "last": "23:24"}], "zones": [{"between": ["jangsan", "jurye"], "am": [320, 290], "flat": 375, "pm": [295, 310], "other": [540, 550]}, {"between": ["jurye", "hopo"], "am": [395, 280], "flat": 370, "pm": [285, 360], "other": [465, 605]}, {"between": ["hopo", "yangsan"], "am": 355, "flat": [410, 415], "pm": [415, 405], "other": [615, 620]}], "note": "占位"},
+    "b3": {"hours": [7, 9, 18, 20], "level": "derived", "kind": "average", "source": "btc-time", "date": "2026-07-22 的时刻表，平日", "trains": [{"from": "suyeong", "to": "daejeo", "first": "05:20", "last": "23:59"}, {"from": "daejeo", "to": "suyeong", "first": "05:16", "last": "23:40"}], "zones": [{"between": ["suyeong", "daejeo"], "am": [365, 335], "flat": [410, 405], "pm": [325, 345], "other": [490, 500]}], "note": "占位"},
+    "b4": {"hours": [7, 9, 18, 20], "level": "derived", "kind": "average", "source": "btc-time", "date": "2026-07-22 的时刻表，平日", "trains": [{"from": "minam", "to": "anpyeong", "first": "05:40", "last": "24:20"}, {"from": "anpyeong", "to": "minam", "first": "05:05", "last": "23:44"}], "zones": [{"between": ["minam", "anpyeong"], "am": [320, 305], "flat": [440, 435], "pm": [360, 390], "other": [535, 540]}], "note": "占位"},
+    "bgl": {"hours": [7, 9, 18, 20], "level": "derived", "kind": "average", "source": "kr-time", "date": "2022-04-27 的时刻表，平日，官方汇总文件里最新的一份", "trains": [{"from": "sasang", "to": "kaya-univ", "first": "05:00", "last": "23:26"}, {"from": "kaya-univ", "to": "sasang", "first": "05:00", "last": "23:19"}], "zones": [{"between": ["sasang", "kaya-univ"], "am": [270, 275], "flat": [330, 325], "pm": [280, 315], "other": [400, 430]}], "note": "占位"}
+  }
+}

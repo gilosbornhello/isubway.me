@@ -1,5 +1,6 @@
 import { Mesh, Scene, type PerspectiveCamera, type WebGLRenderer } from 'three'
 import type { DoorSide } from '../line/metro-doors.ts'
+import { interchangesNow } from '../line/metro-transfers.ts'
 import { createShanghaiRoutes, type ShanghaiRoutes } from '../line/shanghai-route.ts'
 import { createCity, type City, type CityData } from './city.ts'
 import type { ScreenBox } from './city-frame.ts'
@@ -72,6 +73,8 @@ export interface OutdoorShot {
   readonly visits?: readonly MetroVisit[]
   /** 见 ExteriorMoment.speedMs */
   readonly speedMs?: number
+  /** 见 CityView.workMs */
+  readonly workMs?: number
   /** 见 ExteriorMoment.others */
   readonly others?: readonly OtherTrain[]
 }
@@ -89,8 +92,12 @@ export interface Outdoors {
   readonly isReady: boolean
   readonly progress: number
   build(budgetMs: number): boolean
-  /** 换一条线路或一列车。旧的近景释放掉。不给 train 就用原来那列 */
-  setPath(path: ExteriorPath, boards?: readonly BoardText[], train?: ExteriorShape): void
+  /** 换一条线路或一列车。旧的近景释放掉。不给 train 就用原来那列。keepsOld：旧的先摘下，等新的画过一次再放。两份用同样的着色器，先放掉就得重编 */
+  setPath(path: ExteriorPath, boards?: readonly BoardText[], train?: ExteriorShape, keepsOld?: boolean): void
+  /** 镜头还远，近景没在画的时候，先照坐在驾驶室里的样子摆好 frontM 处的线路、站牌和车。已经在画就不动它 */
+  foresee(frontM: number, origin: Section): void
+  /** 和 render 一样，只是不画，分成几步。到了要画的那一帧就没有多少要做 */
+  prepare(camera: PerspectiveCamera, origin: Section, shot: OutdoorShot): Generator<void>
   /** camera 已按 shot.pose 摆好，坐标相对 origin */
   render(renderer: WebGLRenderer, camera: PerspectiveCamera, origin: Section, shot: OutdoorShot): void
   /** 最近一次 render 时正在和谁错车 */
@@ -101,8 +108,8 @@ export interface Outdoors {
 }
 
 export function createOutdoors({ data, vehicle }: { readonly data: CityData; readonly vehicle: ExteriorShape }): Outdoors {
-  const { network } = data, scene = new Scene(), city = createCity(data), routes = createShanghaiRoutes(network), light = createRideLight()
-  let heights: TrackHeights | null = null, lines: NetworkLines | null = null, near: { readonly path: ExteriorPath; readonly exterior: Exterior } | null = null
+  const { network } = data, scene = new Scene(), city = createCity(data), routes = createShanghaiRoutes(network, interchangesNow()), light = createRideLight()
+  let heights: TrackHeights | null = null, lines: NetworkLines | null = null, near: { readonly path: ExteriorPath; readonly exterior: Exterior } | null = null, leaving: Exterior | null = null
   let isDisposed = false, shownFromM = 0, at: Pick<Section, 'x' | 'y' | 'z'> = { x: 0, y: 0, z: 0 }
   const heightsNow = () => (heights ??= city.heights ?? createTrackHeights(network, data.rise))
   scene.add(city.group)
@@ -116,6 +123,34 @@ export function createOutdoors({ data, vehicle }: { readonly data: CityData; rea
     if (!endMesh) { endMesh = new Mesh(endsGeometry([]), endPaint); city.group.add(endMesh) }
     endMesh.geometry.dispose()
     endMesh.geometry = endsGeometry(ends.filter(({ x, z, line }) => line !== near?.line && stops.some((stop) => Math.hypot(stop.x - x, stop.z - z) < ENDS_SEEN_M)))
+  }
+
+  /** 画之前要摆的，一样一停 */
+  function* parts(camera: PerspectiveCamera, origin: Section, { pose, value, frontM, doorProgress, doorSide = null, trainShown, hasTunnel, isCab = false, heightPx, timeS = 0, visits = [], speedMs = 0, others = [], workMs }: OutdoorShot): Generator<void> {
+    const groundY = near?.path.groundY ?? 0, distanceM = distanceAt(value), open = slotOpenAt(value)
+    shownFromM = distanceM
+    at = { x: -origin.x, y: groundY - origin.y, z: -origin.z }
+    for (const group of [city.group, lines?.group]) {
+      group?.position.set(at.x, at.y, at.z)
+      group?.updateMatrixWorld()
+    }
+    // 剖开哪一截要先定：街上的车和人照它收掉，晚设就总差一帧，停下以后还会再变一次
+    if (near) {
+      const { points, aboveM } = sectionPoints(near.path, frontM)
+      city.setCover(open > 0 ? points : null, aboveM, open, distanceM)
+    }
+    yield* city.prepare({ focus: { ...pose.focus, y: 0 }, eye: { x: pose.x, y: pose.y - groundY, z: pose.z }, distanceM, pxPerRad: heightPx / 2 / Math.tan(pose.fovDeg * Math.PI / 360), timeS, isBuried: isCab && pose.y < groundY - BURIED_EYE_M, sight: sightOf(camera, at), ...(workMs !== undefined && { workMs }) })
+    yield
+    if (endMesh) endMesh.visible = distanceM < TRAIN_SEEN_M
+    lines?.setPresence(linesAt(value), pose.y - groundY)
+    if (near) {
+      const { path, exterior } = near, { fromM, toM } = exterior.rangeOf(frontM, isCab)
+      exterior.group.visible = distanceM < TRAIN_SEEN_M
+      if (exterior.group.visible) exterior.update({ frontM, doorProgress, doorSide, origin, grown: trainShown, lidM: tunnelLidAt(value), isAlone: !hasTunnel, isCab, timeS, visits, awayM: distanceM, speedMs, others })
+      // 驾驶室里剖面合着，只有引道上的路面让开
+      // 路堑常开的城，不揭剖面时近景那一段槽也照样让出地面，全城那一份在这里让给它
+      city.setSlot(open > 0 || isCab || (city.keepsCutsOpen && exterior.group.visible) ? slotAlong(path, fromM, toM, open) : [], 1)
+    }
   }
 
   return {
@@ -133,35 +168,27 @@ export function createOutdoors({ data, vehicle }: { readonly data: CityData; rea
       scene.add(lines.group)
       return true
     },
-    setPath(path, boards, train = vehicle) {
+    setPath(path, boards, train = vehicle, keepsOld = false) {
       if (isDisposed || near?.path === path) return
-      near?.exterior.dispose()
+      leaving?.dispose()
+      near?.exterior.group.removeFromParent()
+      if (!keepsOld) near?.exterior.dispose()
+      leaving = keepsOld ? near?.exterior ?? null : null
       near = { path, exterior: createExterior({ path, vehicle: train, uniforms: city.uniforms, light, ...(boards && { boards }) }) }
+      near.exterior.group.visible = false // 画之前由 parts 决定
       scene.add(near.exterior.group)
       showEnds(path)
     },
-    render(renderer, camera, origin, { pose, value, frontM, doorProgress, doorSide = null, trainShown, hasTunnel, isCab = false, heightPx, timeS = 0, visits = [], speedMs = 0, others = [] }) {
+    foresee(frontM, origin) {
+      if (near && !near.exterior.group.visible) near.exterior.update({ frontM, doorProgress: 0, origin, grown: 1, lidM: tunnelLidAt(0), isAlone: true, isCab: true })
+    },
+    prepare: parts,
+    render(renderer, camera, origin, shot) {
       if (isDisposed) return
-      const groundY = near?.path.groundY ?? 0, distanceM = distanceAt(value), open = slotOpenAt(value)
-      shownFromM = distanceM
-      at = { x: -origin.x, y: groundY - origin.y, z: -origin.z }
-      for (const group of [city.group, lines?.group]) {
-        group?.position.set(at.x, at.y, at.z)
-        group?.updateMatrixWorld()
-      }
-      city.update({ focus: { ...pose.focus, y: 0 }, eye: { x: pose.x, y: pose.y - groundY, z: pose.z }, distanceM, pxPerRad: heightPx / 2 / Math.tan(pose.fovDeg * Math.PI / 360), timeS, isBuried: isCab && pose.y < groundY - BURIED_EYE_M, sight: sightOf(camera, at) })
-      if (endMesh) endMesh.visible = distanceM < TRAIN_SEEN_M
-      lines?.setPresence(linesAt(value))
-      if (near) {
-        const { path, exterior } = near, { fromM, toM } = exterior.rangeOf(frontM, isCab)
-        exterior.group.visible = distanceM < TRAIN_SEEN_M
-        if (exterior.group.visible) exterior.update({ frontM, doorProgress, doorSide, origin, grown: trainShown, lidM: tunnelLidAt(value), isAlone: !hasTunnel, isCab, timeS, visits, awayM: distanceM, speedMs, others })
-        const { points, aboveM } = sectionPoints(path, frontM)
-        city.setCover(open > 0 ? points : null, aboveM, open)
-        // 驾驶室里剖面合着，只有引道上的路面让开
-        city.setSlot(open > 0 || isCab ? slotAlong(path, fromM, toM, open) : [], 1)
-      }
+      for (const _ of parts(camera, origin, shot));
       renderer.render(scene, camera)
+      leaving?.dispose()
+      leaving = null
     },
     passing: () => near?.exterior.passing() ?? null,
     label(spots, camera, widthPx, heightPx, most, blocked) {
@@ -172,6 +199,7 @@ export function createOutdoors({ data, vehicle }: { readonly data: CityData; rea
     dispose() {
       if (isDisposed) return
       isDisposed = true
+      leaving?.dispose()
       near?.exterior.dispose()
       endMesh?.geometry.dispose()
       endPaint.dispose()

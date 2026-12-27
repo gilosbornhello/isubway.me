@@ -36,6 +36,10 @@
 @media (max-height: 720px), (max-width: 1100px) {
   .hud.metro-stage:has(.metro-pilot:not([hidden])) .hud-caption { left: auto; right: 190px; max-width: calc(100% - 610px); transform: none; }
 }
+/* 电脑窗口窄一些也一样：站名长的线，居中的字会伸到小台底下 */
+@media (min-height: 721px) and (min-width: 1101px) and (max-width: 1700px) {
+  .hud.metro-stage:not(.is-touch):has(.metro-pilot:not([hidden])) .hud-caption { left: auto; right: 222px; max-width: calc(100% - 610px); transform: none; }
+}
 /* 手机横屏中间放不下字幕：两个按钮并排，字幕挪到小台下面 */
 @media (max-height: 500px) {
   .hud .metro-pilot .metro-pilot-main { grid-column: 1; min-height: 44px; }

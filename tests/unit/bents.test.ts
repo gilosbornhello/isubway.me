@@ -9,7 +9,8 @@ import type { MetroNetwork } from '../../src/line/shanghai-schema.ts'
 import type { StreetStyle } from '../../src/line/street-style.ts'
 import { bentOf, bridgeAt, layBridges, lowOf, ownBridges, standsAlong } from '../../src/world/bridge-style.ts'
 import { createTrackHeights } from '../../src/world/city-heights.ts'
-import { bridgeRuns, levelled, openTracks, thinned } from '../../src/world/city-viaducts.ts'
+import { METRO_LOW_M } from '../../src/world/main-rail-metro.ts'
+import { levelled, openTracks, thinned } from '../../src/world/city-viaducts.ts'
 import { createRoutePath, withMate } from '../../src/world/exterior-path.ts'
 import { createExteriorWay } from '../../src/world/exterior-way.ts'
 import type { CityEntry } from '../../src/line/city-entry.ts'
@@ -34,7 +35,7 @@ const run = <T>(work: Generator<void, T>): T => { for (;;) { const own = work.ne
 function raise(city: string) {
   const network = networkOf(city)
   layBridges(bridgesOf(city), network, planOf(city))
-  const made = run(ownBridges(bridgeRuns(levelled(openTracks(network, createTrackHeights(network, readRise(city))))), thinned))
+  const heights = createTrackHeights(network, readRise(city)), made = run(ownBridges(levelled(openTracks(network, heights)), thinned, openTracks(network, heights, METRO_LOW_M)))
   assert.ok(made)
   return made
 }
@@ -152,4 +153,27 @@ test('有自己桥资料的城，入口登记了柱子表', async () => {
     const entry = Object.values(await import(`../../src/line/cities/${file}`) as Record<string, unknown>).find((own): own is CityEntry => typeof own === 'object' && own !== null && 'network' in own)
     assert.ok(entry?.piers?.endsWith(`/data/${city}/piers.json`), city)
   }
+})
+test('莫斯科的大跨钢梁只有过华沙公路的一孔：两头各一排墩，梁高跟着跨度，桥下不碍车', () => {
+  const plan = PLANS.get('moscow'), bridges = bridgesOf('moscow'), girder = bridges?.kinds['girder']
+  assert.ok(plan && girder?.isSingle)
+  assert.deepEqual(CITIES.flatMap((city) => bridgesOf(city)?.spans.filter(({ kind }) => bridgesOf(city)?.kinds[kind]?.isSingle).map(({ line, to }) => `${city} ${line} ${to}`) ?? []), ['moscow mcc mcc/verkhniye-kotly'])
+  dress('moscow')
+  const { bents, decks } = raise('moscow'), far = planOf('moscow').far, on = bents.flatMap((bent, i) => (bent.kind.isSingle ? [{ bent, spot: far.get(i) }] : [])), [a, b] = on
+  assert.ok(a && b && on.length === 2)
+  for (const { bent, spot } of on) {
+    assert.ok(spot !== null && !spot?.alongM && Math.hypot(bent.x - 5768, bent.z - 6039) < 25)
+    for (const off of bentOf(bent.kind, bent.by, spot).legs) assert.equal(plan.floor.harmAt(footOf(bent, 0, off), bent.kind.legs.acrossM / 2), null)
+  }
+  const longM = Math.hypot(a.bent.x - b.bent.x, a.bent.z - b.bent.z)
+  assert.ok(longM > 39 && longM < 42.5, `${longM}`); assert.ok(girder.lowM[0] + girder.edge.topM >= longM / 13)
+  const spans = plan.spans.filter(({ longM: own }) => own > 36.5)
+  assert.ok(spans.length === 2 && spans.every(({ longM: own, x, z }) => own < 43 && Math.hypot(x - 5768, z - 6039) < 25), JSON.stringify(spans))
+  // 全市那一份也只有这一孔：两股道各一条桥面，外侧各一片高出轨面的梁
+  assert.equal(decks.filter(({ halfM, depthM }) => halfM > 1 && depthM < 1.2).length, 2)
+  const sides = decks.filter(({ halfM }) => halfM < 0.2)
+  assert.equal(sides.length, 2)
+  for (const { points } of sides) for (const p of points) assert.ok(Math.hypot(p.x - 5768, p.z - 6039) < 28 && p.y - a.bent.y > 1.2 && p.y - a.bent.y < 2.2)
+  const [one, two] = sides.map(({ points }) => points[0])
+  assert.ok(one && two && Math.min(...(sides[1]?.points ?? []).map((p) => Math.hypot(p.x - one.x, p.z - one.z))) > 10, '两片隔开整座桥宽')
 })

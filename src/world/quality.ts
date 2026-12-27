@@ -221,6 +221,16 @@ export interface Pace {
 /** 停这么久才算停过。快屏上偶尔有一帧和上一帧相同，不算 */
 const IDLE_MS = 100
 
+/** 显卡把前面交给它的活干完了没有，问一次走一步，不停下来等。最多问这么多毫秒 */
+export function* gpuIdle(renderer: WebGLRenderer, mostMs: number): Generator<void> {
+  const gl = renderer.getContext()
+  if (!('fenceSync' in gl)) return
+  const own = gl as WebGL2RenderingContext, fence = own.fenceSync(own.SYNC_GPU_COMMANDS_COMPLETE, 0), untilMs = performance.now() + mostMs
+  own.flush()
+  while (fence && performance.now() < untilMs && own.clientWaitSync(fence, 0, 0) === own.TIMEOUT_EXPIRED) yield
+  own.deleteSync(fence)
+}
+
 export function createPace(gl: WebGLRenderingContext | WebGL2RenderingContext, clock: Clock = CLOCK): Pace {
   const auto = createAutoScale(), note = (costMs: number): void => auto.note(costMs, clock.now())
   // three 早已只用 WebGL 2，这里的判断是给类型看的
@@ -313,6 +323,8 @@ export type Samples = 0 | 2 | 4
 export interface Post {
   /** 每个像素画几个样点，一帧解析一次。0 是一个；2 是三站的高档；全网满是细楼和栏杆，中档就用 2，高档用 4 */
   setSamples(samples: Samples): void
+  /** 着色器先交出去编 */
+  warm(): void
   /** 这一帧从这里开始，之后画的都进离屏画面。大小跟着画布 */
   begin(): void
   /** 全部画完以后调用，画到画布上。amount 是光晕和暗角的轻重，0 至 1，低档和车外是 0 */
@@ -331,7 +343,7 @@ function asScreen(target: WebGLRenderTarget): WebGLRenderTarget {
 function createSampled({ state }: WebGLRenderer, gl: WebGL2RenderingContext, width: number, height: number, samples: number) {
   const framebuffer = gl.createFramebuffer(), color = gl.createRenderbuffer(), depth = gl.createRenderbuffer()
   state.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
-  for (const [item, format, at] of [[color, gl.RGBA8, gl.COLOR_ATTACHMENT0], [depth, gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]] as const) {
+  for (const [item, format, at] of [[color, gl.RGBA8, gl.COLOR_ATTACHMENT0], [depth, gl.DEPTH24_STENCIL8, gl.DEPTH_STENCIL_ATTACHMENT]] as const) {
     gl.bindRenderbuffer(gl.RENDERBUFFER, item)
     gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, format, width, height)
     gl.framebufferRenderbuffer(gl.FRAMEBUFFER, at, gl.RENDERBUFFER, item)
@@ -360,7 +372,7 @@ export function createPost(renderer: WebGLRenderer): Post {
   sheet.frustumCulled = false
   scene.add(sheet)
   /** 画好的一整幅，合成时读它。不多重采样时直接画在它上面 */
-  const frame = asScreen(new WebGLRenderTarget(1, 1, SHEET))
+  const frame = asScreen(new WebGLRenderTarget(1, 1, { ...SHEET, stencilBuffer: true }))
   const context = renderer.getContext(), gl = context instanceof WebGL2RenderingContext ? context : null // three 早已只用 WebGL 2，这里的判断是给类型看的
   let samples: Samples = 0, sampled: { readonly target: WebGLRenderTarget; readonly store: ReturnType<typeof createSampled> } | null = null
   const drop = (): void => {
@@ -377,7 +389,7 @@ export function createPost(renderer: WebGLRenderer): Post {
       for (const target of small) target.setSize(width, height)
     }
     if (samples === 0 || sampled || !gl) return
-    const store = createSampled(renderer, gl, size.x, size.y, samples), target = asScreen(new WebGLRenderTarget(size.x, size.y))
+    const store = createSampled(renderer, gl, size.x, size.y, samples), target = asScreen(new WebGLRenderTarget(size.x, size.y, { stencilBuffer: true }))
     // three 的公开接口，类型库漏了
     ;(renderer as WebGLRenderer & { setRenderTargetFramebuffer(target: WebGLRenderTarget, framebuffer: WebGLFramebuffer): void }).setRenderTargetFramebuffer(target, store.framebuffer)
     sampled = { target, store }
@@ -387,7 +399,7 @@ export function createPost(renderer: WebGLRenderer): Post {
     if (!gl) return
     if (!sampled) {
       renderer.setRenderTarget(frame)
-      gl.invalidateFramebuffer(gl.FRAMEBUFFER, [gl.DEPTH_ATTACHMENT])
+      gl.invalidateFramebuffer(gl.FRAMEBUFFER, [gl.DEPTH_STENCIL_ATTACHMENT])
       return
     }
     renderer.initRenderTarget(frame)
@@ -396,7 +408,7 @@ export function createPost(renderer: WebGLRenderer): Post {
     renderer.state.bindFramebuffer(gl.READ_FRAMEBUFFER, framebuffer)
     renderer.state.bindFramebuffer(gl.DRAW_FRAMEBUFFER, own)
     gl.blitFramebuffer(0, 0, size.x, size.y, 0, 0, size.x, size.y, gl.COLOR_BUFFER_BIT, gl.NEAREST)
-    gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.DEPTH_ATTACHMENT])
+    gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.DEPTH_STENCIL_ATTACHMENT])
     renderer.state.bindFramebuffer(gl.FRAMEBUFFER, null)
   }
   function draw(material: RawShaderMaterial, source: WebGLRenderTarget, to: WebGLRenderTarget | null): void {
@@ -421,6 +433,7 @@ export function createPost(renderer: WebGLRenderer): Post {
       frame.dispose()
       frame.depthBuffer = samples === 0
     },
+    warm() { for (const material of [bright, blur, over]) { sheet.material = material; renderer.compile(scene, camera) } },
     begin() {
       fit()
       renderer.setRenderTarget(sampled?.target ?? frame)

@@ -118,3 +118,7 @@ node --import tsx tools/city-check.ts tianjin                                # �
 ```
 
 地图包的网址、大小和 SHA-256 在 `pack.json` 的 `extract`。包本身不入库。
+
+## 站名不同的换乘
+
+写了 3 条，都要出站，30 分钟内再进站减 1 元：小白楼和徐州道，一号桥和龙涵道，左江道和友谊南路。

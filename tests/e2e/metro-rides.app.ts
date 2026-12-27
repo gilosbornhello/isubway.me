@@ -46,6 +46,11 @@ export function useSite(port: number, shotsName: string) {
   }
 }
 
+/** 莫斯科做完了、先不开放。它自己的用例在打开页面以前，把选城表里那一项改成开放，别的都是正式构建 */
+export const openMoscow = (page: Page) => page.route('**/assets/*.js', async (route) => {
+  const response = await route.fetch(), body = await response.text()
+  await route.fulfill({ response, body: body.replace(/(name:[`"']莫斯科[`"'],region:[`"']欧洲[`"'],isOpen:)!1/, '$1!0') })
+})
 /** 资料真的要读，城市真的要搭，所以真等。退回首页就不必再等 */
 export async function arriveInCab(page: Page): Promise<void> {
   const canvas = page.locator('.metro canvas')

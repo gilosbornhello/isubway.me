@@ -9,6 +9,67 @@
     "station": 500,
     "undergroundStation": 300
   },
+  "around": {
+    "basis": "这几处照线路和车站的远近取不全，旁边会立起 40 m 以上的示意楼。用 tools/street-sketch.ts --around 查出来的",
+    "places": [
+      {
+        "name": "腾讯滨海大厦",
+        "at": [
+          22.52551,
+          113.93055
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "汉京中心",
+        "at": [
+          22.54342,
+          113.93178
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "大运中心",
+        "at": [
+          22.69703,
+          114.21233
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "星河双子塔",
+        "at": [
+          22.60745,
+          114.05602
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "中国华润大厦",
+        "at": [
+          22.51778,
+          113.94161
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "深圳湾体育中心",
+        "at": [
+          22.5206,
+          113.9463
+        ],
+        "reachM": 400
+      },
+      {
+        "name": "深圳国际会展中心",
+        "at": [
+          22.70119,
+          113.76936
+        ],
+        "reachM": 400
+      }
+    ]
+  },
   "open": {
     "note": "游戏在离目标 1400 m 以内读真实街道，再远的读不到。这么近的大片水面、公园、花园和广场都画，和水中的岛一起算作画全，不放示意楼",
     "reachM": 1400
@@ -21,7 +82,7 @@
       "ring": [
         [
           22.515,
-          114.0
+          114
         ],
         [
           22.515,
@@ -37,7 +98,7 @@
         ],
         [
           22.575,
-          114.0
+          114
         ]
       ]
     }
@@ -81,7 +142,7 @@
   "overture": {
     "origin": {
       "lat": 22.6,
-      "lon": 114.0
+      "lon": 114
     },
     "segment": {
       "title": "Overture 交通图层",
@@ -207,18 +268,18 @@
       "date": "2020-12-31",
       "accessed": "2026-12-25",
       "dataUntil": "2020-12-31",
-      "scope": "只补没人画用地的地方的农田、树林和草地",
+      "scope": "只补没人画用地的地方的农田、树林、草地和湿地",
       "license": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
       "licence": "CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）",
       "level": "inferred",
       "note": "卫星影像自动分类，10 m 分辨率，2020 年",
       "reuse": "open",
-      "caveat": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林和草地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。是 2020 年的样子",
+      "caveat": "CC BY 4.0。10 m 分辨率的卫星影像分类，只补没人画用地的地方的农田、树林、草地和湿地；本项目化简过，去掉了 900 m² 以下的碎块，等级一律是推定。另用来判断哪里是水、湿地和树林，那里不放示意楼。是 2020 年的样子",
       "query": "python -I tools/street-overture.py 2026-12-16.0 113.75 22.44 114.45 22.87 land-cover.jsonl land_cover",
       "bytes": 6406070,
       "sha256": "079ce41d12b80c1e6d7d1d88c7966483e5e36635f9d458e4da4fc5668a4cdc2d",
       "credit": {
-        "what": "部分农田、树林和草地",
+        "what": "部分农田、树林、草地和湿地",
         "author": "© ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
         "via": "Overture Maps Foundation",
         "license": "CC BY 4.0",

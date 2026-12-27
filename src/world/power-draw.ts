@@ -1,4 +1,5 @@
 import type { PowerKind } from '../line/metro-power.ts'
+import { drawnInOf } from './rail-gauge.ts'
 import { platformSides, reachOf, TROUGH, type ExteriorPath } from './exterior-path.ts'
 import { ticks, type Range, type Section, type Vec3 } from './frame.ts'
 import { finish, type Finish } from './materials.ts'
@@ -12,7 +13,7 @@ import { drawCap, rectangle, type Pen, type Shape } from './track-mesh.ts'
 
 const LOOK = {
   wire: finish(0x7d5a3c, 0.5), weight: finish(0x8a8f8c, 0.9), carrier: finish(0x6a6d6c, 0.6), bar: finish(0xaab0b1, 0.4), hanger: finish(0x7f8688, 0.6), insulator: finish(0x7a4a38, 0.5), mast: finish(0x9aa3a5, 0.6),
-  rail: finish(0xb8bdbd, 0.35), cover: finish(0xd8d2b8, 0.7), bracket: finish(0x6f7472, 0.8), feeder: finish(0xb06f3c, 0.4), backing: finish(0x2d3233, 0.8),
+  rail: finish(0xb8bdbd, 0.35), top: finish(0xd5dadb, 0.25), foot: finish(0x6b5b4f, 0.8), cover: finish(0xd8d2b8, 0.7), bracket: finish(0x6f7472, 0.8), feeder: finish(0xb06f3c, 0.4), backing: finish(0x2d3233, 0.8),
 } as const
 
 /** 短构件：柱子、横臂、吊架、支架。放样只有四周的面，两头也要封上，不然正面看是空的 */
@@ -194,6 +195,14 @@ function drawWeights(pen: Pen, path: ExteriorPath, m: number, lateral: number, l
 
 /** 离轨道中线、集电靴从下面贴着的高度，断口多长。推定：照直流 1500 V 下部受流的常见做法 */
 export const THIRD_RAIL = { lateralM: 1.46, contactM: 0.18, gapM: 12, bracketM: 5 } as const
+/**
+ * 从上面取电的。轨中心离本侧走行轨内侧 700 mm、轨顶高出走行轨 140 mm，差不过 5 mm：北京 5 号线公开（宋家庄停车场接触轨安装，http://www.9to.com/Article/show-2683.html ），别处推定。
+ * 防护板宽 216 mm、厚 38 mm，平架在轨的正上方：纽约 1904 年公开（8½×1½ 英寸，https://www.nycsubway.org/wiki/The_New_York_Subway:_Chapter_05,_System_of_Electrical_Supply ），别处推定。
+ * 板底离轨顶多高没有查到，推定 80 mm，够靴子伸进去；轨高 100 mm 也是推定。
+ */
+export const TOP_RAIL = { lateralM: 1.4175, contactM: 0.14, deepM: 0.1, gapM: 0.08, boardHalfM: 0.108, boardM: 0.038 } as const
+/** 第三轨中心离轨道中线，跟着轨距收放：离走行轨的距离不变 */
+export const thirdRailAt = (path: ExteriorPath): number => (path.isTopContact ? TOP_RAIL : THIRD_RAIL).lateralM - drawnInOf(path)
 export interface RailSpan extends Range { readonly side: -1 | 1 }
 const spans = new WeakMap<ExteriorPath, RailSpan[]>()
 /**
@@ -220,18 +229,39 @@ export function thirdRailSpans(path: ExteriorPath): RailSpan[] {
 const RAMP = { longM: 6, riseM: 0.09 } as const
 
 const RAIL_DETAIL = [{ behindM: 8, aheadM: 52 }, { behindM: 0, aheadM: 40 }] as const
+interface TopPart { readonly side: -1 | 1; readonly at: number; readonly stepM: number; readonly isNear: boolean; riseAt(m: number): number; /** 这根支架画不画 */ isSkipped(m: number): boolean }
+/** 从上面取电：轨坐在绝缘子上，顶面磨亮；防护板由外侧的弯臂架在上方，朝车的一面空着，靴子从那里伸进来 */
+function drawTopRail(pen: Pen, frame: ExteriorPath['frame'], range: Range, { side, at, stepM, isNear, riseAt, isSkipped }: TopPart): void {
+  const { contactM: topM, deepM, gapM, boardHalfM: half, boardM } = TOP_RAIL, boardLowM = topM + gapM, boardTopM = boardLowM + boardM
+  const box = (x0: number, x1: number, h0: number, h1: number) => (m: number): Shape => rectangle(Math.min(side * x0, side * x1), Math.max(side * x0, side * x1), h0 + riseAt(m), h1 + riseAt(m))
+  lay(pen, frame, range, [], { stepM, finishes: isNear ? [LOOK.top, LOOK.foot] : [LOOK.rail], outline: box(at - 0.035, at + 0.035, topM - deepM, topM) })
+  lay(pen, frame, range, [], { stepM, finishes: [LOOK.cover], outline: box(at - half, at + half, boardLowM, boardTopM) })
+  for (const m of ticks(range, THIRD_RAIL.bracketM)) {
+    if (isSkipped(m)) continue
+    const up = riseAt(m), own = { fromM: m, toM: m + 0.12 }
+    drawPost(pen, frame, own, box(at - 0.06, at + 0.06, -0.42 - up, topM - deepM)(m), LOOK.insulator)
+    if (!isNear) continue
+    drawPost(pen, frame, { fromM: m - 0.06, toM: m + 0.18 }, box(at - 0.1, at + 0.12, -0.42 - up, -0.34 - up)(m), LOOK.bracket)
+    // 弯臂：从轨底外侧伸出去，立起来，托住板的外沿
+    drawPost(pen, frame, { fromM: m + 0.03, toM: m + 0.09 }, box(at + 0.03, at + half + 0.02, topM - deepM, topM - deepM + 0.025)(m), LOOK.bracket)
+    drawPost(pen, frame, { fromM: m + 0.03, toM: m + 0.09 }, box(at + half, at + half + 0.02, topM - deepM + 0.025, boardTopM)(m), LOOK.bracket)
+  }
+}
 function drawThirdRail(pen: Pen, path: ExteriorPath, { part, view }: SupplyPart): void {
-  const { frame } = path, { lateralM: at, contactM: low, bracketM } = THIRD_RAIL
+  if (path.berth?.isGuideway) return // 走导向梁的胶轮车旁边没有走行轨，怎么取电没有查到
+  const { frame, isTopContact = false } = path, { contactM: low, bracketM } = THIRD_RAIL, at = thirdRailAt(path)
   for (const { side, fromM, toM } of thirdRailSpans(path)) {
     const own = { fromM: Math.max(part.fromM, fromM), toM: Math.min(part.toM, toM) }
     if (own.toM - own.fromM < 0.5) continue
-    const riseAt = (m: number) => RAMP.riseM * Math.max(0, 1 - Math.min(m - fromM, toM - m) / RAMP.longM) ** 1.6
+    // 靴子从下面顶着的，两头往上翘；从上面压着的，两头往下弯
+    const riseAt = (m: number) => (isTopContact ? -RAMP.riseM : RAMP.riseM) * Math.max(0, 1 - Math.min(m - fromM, toM - m) / RAMP.longM) ** 1.6
     const box = (x0: number, x1: number, h0: number, h1: number) => (m: number): Shape => rectangle(Math.min(side * x0, side * x1), Math.max(side * x0, side * x1), h0 + riseAt(m), h1 + riseAt(m))
     const bent = (points: readonly (readonly [number, number])[]) => (m: number): Shape => { const up = riseAt(m), own = points.map(([x, h]) => [side * x, h + up] as const); return side > 0 ? own : own.reverse() }
     const { near, far } = banded(own, view, ...RAIL_DETAIL)
     for (const [range, isNear] of [...(near ? [[near, true] as const] : []), ...far.map((range) => [range, false] as const)]) {
       // 弯头那几米要短一些的步子才弯得出来
       const isEnd = range.fromM < fromM + RAMP.longM || range.toM > toM - RAMP.longM, stepM = isEnd ? 1.5 : isNear ? 6 : 12
+      if (isTopContact) { drawTopRail(pen, frame, range, { side, at, stepM, isNear, riseAt, isSkipped: (m) => m + 0.12 > own.toM || (view !== undefined && Math.abs(m - view.atM) > 150) }); continue }
       lay(pen, frame, range, [], { stepM, finishes: [LOOK.rail], outline: box(at - 0.04, at + 0.04, low, low + 0.09) })
       // 防护罩盖住顶面和外侧，顶上往外斜好排水；朝车的一面和底下留给集电靴
       lay(pen, frame, range, [], { stepM, finishes: [LOOK.cover], outline: bent([[at - 0.09, low + 0.1], [at - 0.08, low + 0.15], [at + 0.1, low + 0.14], [at + 0.15, low + 0.1], [at + 0.15, low - 0.02]]) })

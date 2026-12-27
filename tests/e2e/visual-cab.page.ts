@@ -1,5 +1,5 @@
 import { BufferGeometry, Mesh, PerspectiveCamera, Texture, Vector3, WebGLRenderer, type Material, type Object3D } from 'three'
-import { createCab, IDLE_READING, type Cab, type CabReading, type CabWords } from '../../src/world/cab.ts'
+import { cabSteps, createCab, IDLE_READING, type Cab, type CabReading, type CabWords } from '../../src/world/cab.ts'
 import { needleAngle, SCALE_KMH } from '../../src/world/gauges.ts'
 
 // T11 驾驶台的测试页：只画驾驶台，背景涂成洋红，数得出哪里是开口。
@@ -199,4 +199,26 @@ export function leftover(times: number): typeof live {
   const before = { ...live }
   for (let i = 0; i < times; i++) once()
   return { textures: live.textures - before.textures, buffers: live.buffers - before.buffers, framebuffers: live.framebuffers - before.framebuffers }
+}
+
+/** 搭到第几步就不要了，一步一种，各丢 times 次。kept 是丢之前显存里多了几张贴图，left 是丢完还剩多少 */
+export function abandoned(times: number): { readonly kept: number; readonly left: typeof live }[] {
+  const { renderer } = current(), out: { kept: number; left: typeof live }[] = []
+  for (let most = 0, isWhole = false; !isWhole; most++) {
+    const once = (): number => {
+      const work = cabSteps(renderer, words) as Generator<void, Cab | null>, before = live.textures
+      for (let i = 0; i < most; i++) { const step = work.next(); if (step.done) { step.value?.dispose(); isWhole = true } }
+      const kept = live.textures - before
+      work.return(null)
+      return kept
+    }
+    if (most > 9) throw new Error('步数不对')
+    once()
+    if (isWhole) break
+    const before = { ...live }
+    let kept = 0
+    for (let i = 0; i < times; i++) kept = once()
+    out.push({ kept, left: { textures: live.textures - before.textures, buffers: live.buffers - before.buffers, framebuffers: live.framebuffers - before.framebuffers } })
+  }
+  return out
 }

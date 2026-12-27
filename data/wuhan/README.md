@@ -98,3 +98,7 @@ node --import tsx tools/city-check.ts wuhan                                # 比
 ```
 
 地图包的网址、大小和 SHA-256 在 `pack.json` 的 `extract`。包本身不入库。
+
+## 站名不同的换乘
+
+写了 3 条，都是虚拟换乘，要出站：武汉火车站和东、西广场，武昌火车站和东广场，汉口火车站和北广场。

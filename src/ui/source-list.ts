@@ -23,7 +23,7 @@ export function openSourceList(root: HTMLElement, line: Pick<Line, 'sources' | '
   const also = (list?.more ?? []).map(({ scope, attribution, license, licenseUrl, dataUrl }) => el('li', '', el('strong', '', attribution), url(dataUrl), el('span', '', scope), el('span', '', own.credit.license(license)), url(licenseUrl)))
   const close = openDialog(root, 'sources source-list', own.title, [
     button(stationText.close, 'menu-secondary sources-close', () => close()), // 放最前面，打开时焦点在它上面，不会一开就滚到底
-    ...(list?.cutoff ? [el('p', 'sources-cutoff', list.cutoff)] : []), el('p', '', stationText.levelsNote), el('p', '', text.zoom.schematic), ...(bare ? [] : [el('p', '', own.train)]), el('p', '', own.offline),
+    ...(list?.cutoff ? [el('p', 'sources-cutoff', list.cutoff)] : []), el('p', '', stationText.levelsNote), el('p', '', text.zoom.schematic), el('p', '', text.zoom.mouth), ...(bare ? [] : [el('p', '', own.train)]), el('p', '', own.offline),
     el('h2', '', own.osm), el('p', 'sources-osm', owner), ...(also.length > 0 ? [el('p', '', own.also), el('ul', 'sources-maps', ...also)] : []), el('p', '', bare ? own.osmNoteBare(owner) : own.osmNote),
     ...(list ? [el('ul', 'sources-maps', ...list.credits.map(credited))] : [el('p', '', url(bare?.copyrightUrl ?? line.alignment.sourceUrl)), el('p', 'sources-partial', bare ? own.partialBare : own.partial)]),
     el('h2', '', own.outside(outside.length)), el('ul', '', ...outside.map(row)),

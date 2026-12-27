@@ -1,3 +1,4 @@
+import { receiveTwice } from './again.ts'
 import { openCity, type CityCentre, type CityFile } from './city-facts.ts'
 import { contentHash } from './hash.ts'
 import { setOpenedCity, type OpenedCity } from './opened-city.ts'
@@ -11,6 +12,10 @@ export interface CityEntry {
   readonly name: string
   /** 首页“几条”什么。不写是地铁 */
   readonly lineWord?: string
+  /** 列的是车次、不是线，如“个车次”。写了就不用 lineWord */
+  readonly runWord?: string
+  /** 线名后面都带括号别名、写全了顶栏放不下的，开车时只写括号前那截 */
+  readonly cutsAlias?: true
   /** 选线键上的短名，线号 → 字。照线名截得好的不写 */
   readonly shorts?: Readonly<Record<string, string>>
   readonly manifest: string; readonly network: string
@@ -26,7 +31,7 @@ export interface CityEntry {
 }
 /** 由 tools/city-packs.ts 生成 */
 export interface CityManifest extends Pick<PackHead, 'version' | 'attribution' | 'license' | 'licenseUrl' | 'dataUrl'> {
-  readonly schema: string; readonly id: string; readonly status: 'draft' | 'open'
+  readonly schema: string; readonly id: string; readonly status: 'draft' | 'held' | 'open'
   /** 线网以外另取自别家的，各署各的名 */
   readonly credits?: readonly { readonly scope: string; readonly attribution: string; readonly license: string; readonly licenseUrl: string; readonly dataUrl: string }[]
   readonly extract: { readonly dataUntil: string }
@@ -42,9 +47,7 @@ export interface CityManifest extends Pick<PackHead, 'version' | 'attribution' |
 export { openedCity } from './opened-city.ts'
 
 export async function readJson(url: string): Promise<unknown> {
-  const response = await fetch(url)
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
-  return response.json()
+  return (await receiveTwice(url)).json()
 }
 
 const said = (error: unknown): string => (error instanceof Error ? error.message : String(error))
@@ -70,6 +73,6 @@ export async function openEntry(entry: CityEntry, read: ReadJson = readJson): Pr
   ])
   if (manifest.schema !== 'itrain.city-manifest/1' || manifest.id !== entry.id) throw new Error(`${entry.id} 的清单不对`)
   const files = Object.fromEntries(await Promise.all(packs.map(async ([name, raw]) => [name, await check(manifest, name, raw)] as const)))
-  openCity({ id: entry.id, name: entry.name, credit: [manifest, ...manifest.credits ?? []].map(({ attribution }) => attribution).join('；'), lines: manifest.counts.lines, ...(manifest.viewOnly && { viewOnly: manifest.viewOnly }), ...(manifest.partial && { partial: manifest.partial }), centre: entry.centre, ...(entry.lineWord !== undefined && { lineWord: entry.lineWord }), ...(entry.shorts && { shorts: entry.shorts }), files })
+  openCity({ id: entry.id, name: entry.name, credit: [manifest, ...manifest.credits ?? []].map(({ attribution }) => attribution).join('；'), lines: manifest.counts.lines, ...(manifest.viewOnly && { viewOnly: manifest.viewOnly }), ...(manifest.partial && { partial: manifest.partial }), centre: entry.centre, ...(entry.lineWord !== undefined && { lineWord: entry.lineWord }), ...(entry.runWord !== undefined && { runWord: entry.runWord }), ...(entry.cutsAlias && { cutsAlias: true }), ...(entry.shorts && { shorts: entry.shorts }), files })
   setOpenedCity({ entry, manifest })
 }

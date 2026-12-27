@@ -13,6 +13,8 @@ export interface BerthRecord {
   relation: number
   /** 站的中文名，核对用 */
   station: string
+  /** 同一段股道上接着还停哪几站，站名同上。中间没有渡线、只能整段换的才写 */
+  also?: readonly string[]
   /** normal 是站站停的车，fast 是大站车和直达车。不写就是所有的车 */
   only?: 'normal' | 'fast'
   /** 在哪个节点离开原来的中线，null 是从起点就不走原来的；在哪个节点回到原来的中线，null 是走到头 */
@@ -121,11 +123,12 @@ export function createBerths({ file: { records }, evidence }: { file: Pick<Berth
       last = piece.points.at(-1)
     }
     const stops = route.stops.map((stop, i): RouteStop => {
-      const at = must(original[i], route.id), station = nameOf(stop.station), berth = own.find((record) => record.station === station)
+      const at = must(original[i], route.id), station = nameOf(stop.station), kept = spans.find(({ piece }) => !piece.berth && piece.points.some((p) => String(p) === String(at)))
+      // 同一站停两次的线，只换了其中一次的股道：停车点还在没换的那几段上，就是另外那一次
+      const isOther = kept !== undefined && route.stops.filter((other) => other.station === stop.station).length > 1, berth = isOther ? undefined : own.find((record) => record.station === station || record.also?.includes(station))
       // 没换股道的站，停车点还在原来那个折点上，只是前面走的路长了一点
       if (!berth) {
-        const span = spans.find(({ piece }) => !piece.berth && piece.points.some((p) => String(p) === String(at)))
-        return { ...stop, m: cm(must(span?.along[span.piece.points.findIndex((p) => String(p) === String(at))], `${route.id}：${station}不在换过的中线上`)) }
+        return { ...stop, m: cm(must(kept?.along[kept.piece.points.findIndex((p) => String(p) === String(at))], `${route.id}：${station}不在换过的中线上`)) }
       }
       let best = { m: 0, asideM: Infinity }
       for (const { piece, along } of spans) if (piece.berth === berth) piece.points.forEach((b, k) => {
@@ -137,12 +140,16 @@ export function createBerths({ file: { records }, evidence }: { file: Pick<Berth
       if (best.asideM > MOST_ASIDE_M) throw new Error(`${berth.id}：新股道离原来的停车点 ${best.asideM.toFixed(1)} m`)
       return { station: stop.station, node: null, m: cm(best.m), placed: { level: 'inferred', source: OSM_BERTHS, centre: `node/${String(stop.node)}`, offsetM: cm(best.asideM), note: '停在另一股。取原停靠点到这一股的垂足，两股并排' } }
     })
-    const berths = own.map((record): Berth => {
-      const { id, station, turnout, source, evidence, note, undoWhen } = record, stop = stops.find((own) => nameOf(own.station) === station)
-      if (!stop?.placed) throw new Error(`${id}：${route.id} 不停${station}`)
+    const berths = own.flatMap((record): Berth[] => {
+      const { id, station, also = [], turnout, source, evidence, note, undoWhen } = record
       const slow = spans.filter(({ piece }) => piece.berth === record && turnout.ways.includes(piece.way)).map(({ fromM, toM }): [number, number] => [cm(fromM), cm(toM)])
       if (slow.length !== turnout.ways.length) throw new Error(`${id}：侧向过岔的轨道不在走法里`)
-      return { id, route: route.id, station: stop.station, path: 'main', turnouts: { kmh: turnout.kmh, spans: slow, level: 'inferred', source: turnout.source, note: turnout.note }, level: 'inferred', source, evidence, note, undoWhen }
+      // 一站写一条，过岔的几段只写在头一条里，免得同一处限速算几遍
+      return [station, ...also].map((name, k): Berth => {
+        const stop = stops.find((own) => own.placed && nameOf(own.station) === name)
+        if (!stop) throw new Error(`${id}：${route.id} 不停${name}`)
+        return { id: k === 0 ? id : `${id}-${k + 1}`, route: route.id, station: stop.station, path: 'main', turnouts: { kmh: turnout.kmh, spans: k === 0 ? slow : [], level: 'inferred', source: turnout.source, note: turnout.note }, level: 'inferred', source, evidence, note, undoWhen }
+      })
     })
     const wayTrack = (piece: Piece | undefined): Track | undefined => (piece && !piece.berth ? tracks[route.tracks.find((i) => tracks[i]?.way === piece.way) ?? -1] : undefined)
     const likes = pieces.map((piece, i) => { for (let by = 0; by < pieces.length; by++) { const found = wayTrack(pieces[i - by]) ?? wayTrack(pieces[i + by]); if (found) return found } throw new Error(`${route.id} 没有剩下原来的正线：way/${piece.way}`) })

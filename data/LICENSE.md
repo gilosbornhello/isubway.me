@@ -15,6 +15,7 @@
 | `shanghai/network.json` | 线网、站位、交路 |
 | `shanghai/city.json` | 江河、海岸、快速路、高架、公园、地标 |
 | `shanghai/corridor.json` | 三站沿线的道路、公园、水面、建筑外框 |
+| `shanghai/gate-gaps.json` | 哪些站台门先不画，由中线和站台算出 |
 | `shanghai/city-sights.json` | 地标和街区的位置、外框 |
 | `shanghai/streets/` | 沿线的楼、路、用地、水面、街具和国铁股道。部分楼房外框另取自 Qian Shi 等的[东亚楼房数据](https://doi.org/10.5281/zenodo.8174931)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，经 Overture Maps Foundation 取得并化简过；部分农田、树林和草地另取自 [ESA WorldCover 2020](https://esa-worldcover.org/)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，同样经 Overture 取得并化简过；用到时几家都要署名，写法见 `shanghai/streets/index.json` 的 `credits` 和 `attribution` |
 | `shenzhen/streets/` | 深圳沿线街道。OpenStreetMap 的部分经 Overture Maps Foundation 和 Geofabrik 取得，另两家来源和上海相同；署名写法见 `shenzhen/streets/index.json` |
@@ -29,10 +30,10 @@
 | `tokyo/source/metro.json` | 东京原始快照里留下的部分 |
 | `tokyo/streets/` | 东京的沿线街道。OpenStreetMap 的部分取自 Geofabrik 关东提取包（内容截至 2026-12-24）。部分楼房外框来自两家，分开署名：Qian Shi 等，CC BY 4.0；[Microsoft](https://github.com/microsoft/GlobalMLBuildingFootprints)，ODbL 1.0。部分地表来自 ESA WorldCover 2020，CC BY 4.0。后三份经 Overture Maps Foundation 取得并化简过；署名写法见 `index.json` |
 | `newyork/streets/` | 纽约的沿线街道。全部取自 OpenStreetMap，BBBike 纽约提取包（内容截至 2026-12-19）；署名写法见 `index.json`。旁边的地铁线网不在内，见 `newyork/README.md` |
-| `moscow/streets/` | 莫斯科的沿线街道，还没进游戏。全部取自 OpenStreetMap：BBBike 莫斯科提取包（内容截至 2026-12-19），提取包切掉的四条边经 Overture Maps Foundation 补；署名写法见 `index.json`。旁边的地铁线网不在内，见 `moscow/README.md` |
+| `moscow/streets/` | 莫斯科的沿线街道。全部取自 OpenStreetMap：BBBike 莫斯科提取包（内容截至 2026-12-19），提取包切掉的四条边经 Overture Maps Foundation 补；署名写法见 `index.json`。旁边的地铁线网不在内，见 `moscow/README.md` |
 | `nanjing/streets/`、`hangzhou/streets/`、`suzhou/streets/` | 三座城的沿线街道，还没进游戏。OpenStreetMap 的部分经 Overture Maps Foundation 和 Geofabrik（江苏、浙江、安徽提取包，内容截至 2026-12-23）取得，另两家来源和上海相同；署名写法见各自的 `index.json` |
 | `shenzhen/city-sights.json` | 地标、桥、山和水面的位置、外框，还没进游戏。出处见同目录的 `city-sights.md` |
-| `guangzhou/city-sights.json`、`beijing/city-sights.json`、`tokyo/city-sights.json` | 同上 |
+| `guangzhou/city-sights.json`、`beijing/city-sights.json`、`tokyo/city-sights.json`、`newyork/city-sights.json`、`moscow/city-sights.json` | 同上 |
 | `shanghai/manifest.json` | 上面几个包的版本和哈希 |
 | `shanghai/source/` 下除 `supplements/heights.json` 外的全部 JSON | 原始快照里留下的部分 |
 
@@ -66,12 +67,13 @@
 - `stations/research.json`
 - `shanghai/research/`
 - `shanghai/source/supplements/heights.json`
-- `shanghai/metro-cabs.json`、`metro-doors.json`、`metro-forms.json`、`metro-power.json`、`minpu-bridge.json`
+- `shanghai/metro-cabs.json`、`metro-doors.json`、`metro-forms.json`、`metro-gates.json`、`metro-power.json`、`minpu-bridge.json`
 - `shenzhen/metro-cabs.json`、`metro-doors.json`、`metro-forms.json`、`metro-power.json`
 - `guangzhou/metro-cabs.json`、`metro-doors.json`、`metro-forms.json`、`metro-power.json`
 - `beijing/metro-cabs.json`、`metro-doors.json`、`metro-forms.json`、`metro-power.json`
 - `tokyo/metro-cabs.json`、`metro-doors.json`、`metro-forms.json`、`metro-power.json`
 - `newyork/pack.json`、`metro-cabs.json`、`metro-fleets.json`、`metro-forms.json`、`metro-power.json`、`metro-traffic.json`
+- `moscow/metro-cabs.json`、`metro-fleets.json`、`metro-forms.json`、`metro-power.json`、`metro-traffic.json`
 
 ## 三、本项目整理的混合资料，按 ODbL 1.0
 
@@ -121,3 +123,7 @@
 | `newyork/metro-rides.json`、`street-scenes.json` | 选段、标题和画法是本项目定的，站名、里程和分段取自线网包 |
 | `newyork/metro-sound.json`、`metro-stations.json` | 本项目自己定的声音和造型，全部推定 |
 | `newyork/sources.json` | 全部来源的目录 |
+| `moscow/metro-doors.json` | 多数站的开门侧在公开地图上量得，其余由线路条目和站台形式推定 |
+| `moscow/metro-rides.json`、`street-scenes.json` | 选段、标题和画法是本项目定的，站名、里程和分段取自线网包 |
+| `moscow/metro-sound.json`、`metro-stations.json` | 本项目自己定的声音和造型，全部推定 |
+| `moscow/sources.json` | 全部来源的目录 |

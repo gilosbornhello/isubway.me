@@ -5,7 +5,7 @@ import { DEFAULT_BINDINGS, type DriveAction } from '../../src/input/actions.ts'
 import { createMapper } from '../../src/input/mapper.ts'
 import { line, options, vehicle, type Driver } from '../helpers/autodriver.ts'
 import { tapsFor } from '../unit/loop-driver.ts'
-import { look, type Seen } from './loop.pilot.ts'
+import { look, untilCab, type Seen } from './loop.pilot.ts'
 
 // 开正式页面的司机。Node 里用同一套内核和按键规则跟跑一份影子，只用来决定什么时候按什么键；
 // 页面收到的只有真的键盘和鼠标，时钟由测试一帧一帧推。页面上的读数要一路和影子对得上，对不上就是页面漏了输入或步数。
@@ -35,6 +35,7 @@ export function createRide(page: Page) {
   const release = (action: DriveAction) => mapper.release(action, 'test', nowMs)
 
   async function frame(ms = FRAME_MS): Promise<void> {
+    if (!isTimed) await untilCab(page) // 画布出来才开始走帧。早推一下，页面就比影子晚一帧
     await page.clock.fastForward(ms)
     nowMs += ms
     if (isTimed) for (let at = nowMs - ms + STEP_MS; at <= nowMs; at += STEP_MS) events.push(...sim.step(mapper.next(at)))

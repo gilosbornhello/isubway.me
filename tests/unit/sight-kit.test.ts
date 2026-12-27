@@ -16,7 +16,7 @@ import { KIND } from '../../src/world/sight-skin.ts'
 
 const file = (city: string, name: string) => new URL(`../../data/${city}/${name}.json`, import.meta.url)
 const read = <T>(city: string, name: string): T => JSON.parse(readFileSync(file(city, name), 'utf8')) as T // 各份资料有自己的格式检查
-const CITIES = ['shanghai', 'shenzhen', 'guangzhou', 'beijing', 'tokyo'].filter((city) => existsSync(file(city, 'sight-shapes')))
+const CITIES = ['shanghai', 'shenzhen', 'guangzhou', 'beijing', 'tokyo', 'newyork', 'moscow'].filter((city) => existsSync(file(city, 'sight-shapes')))
 /** 离轨道中线这么近、从地面到高架接触网顶上不许有东西。地面段也按高架那么高查，只严不松 */
 const CLEAR_M = 1.6, WIRE_M = 7.5 + HEIGHT_M.elevated
 

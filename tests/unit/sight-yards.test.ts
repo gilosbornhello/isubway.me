@@ -4,6 +4,8 @@ import { readFile } from 'node:fs/promises'
 import { after, test } from 'node:test'
 import { BEIJING } from '../../src/line/cities/beijing.ts'
 import { TOKYO } from '../../src/line/cities/tokyo.ts'
+import { MOSCOW } from '../../src/line/cities/moscow.ts'
+import { NEWYORK } from '../../src/line/cities/newyork.ts'
 import { GUANGZHOU } from '../../src/line/cities/guangzhou.ts'
 import { SHENZHEN } from '../../src/line/cities/shenzhen.ts'
 import { openEntry, type CityEntry } from '../../src/line/city-entry.ts'
@@ -58,7 +60,7 @@ async function treesOn(city: string): Promise<{ trees: number; bad: string[] }> 
   return { trees, bad }
 }
 
-const CITIES: readonly (readonly [city: string, entry: CityEntry | null])[] = [['shanghai', null], ['shenzhen', SHENZHEN], ['guangzhou', GUANGZHOU], ['beijing', BEIJING], ['tokyo', TOKYO]]
+const CITIES: readonly (readonly [city: string, entry: CityEntry | null])[] = [['shanghai', null], ['shenzhen', SHENZHEN], ['guangzhou', GUANGZHOU], ['beijing', BEIJING], ['tokyo', TOKYO], ['newyork', NEWYORK], ['moscow', MOSCOW]]
 for (const [city, entry] of CITIES) test(`${city}：地标脚下和挨着的广场上不长树`, async (t) => {
   resetCity()
   if (entry) await openEntry(entry, async (url) => JSON.parse(await readFile(new URL(url), 'utf8')) as unknown)

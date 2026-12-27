@@ -1,0 +1,1248 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车。topKmh 是全线最高速度，不是任何一段的限速。车长按厂家宽轨车一节的数加起来，推定。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "en-red": {
+      "title": "Red Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1368957245",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-yellow": {
+      "title": "Yellow Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386754397",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-blue": {
+      "title": "Blue Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389190490",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-green": {
+      "title": "Green Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390234627",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-violet": {
+      "title": "Violet Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1387768274",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-pink": {
+      "title": "Pink Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390071946",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-magenta": {
+      "title": "Magenta Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389194709",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-grey": {
+      "title": "Grey Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1388890127",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-airport": {
+      "title": "Airport Express Line (Delhi Metro)",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1390241107",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "站序、开通日期、站台形式、全长、轨距、供电、编组、车的最高速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-net": {
+      "title": "Delhi Metro",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392768793",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "全网轨距、列车自动控制、无人驾驶从哪天起、供货厂家。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "trg": {
+      "title": "Delhi Metro – Information, Route Maps, Fares, Tenders & Updates",
+      "publisher": "The Metro Rail Guy",
+      "url": "https://themetrorailguy.com/delhi-metro-information-map-updates/",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "最高速度、轨距、供电、各线信号方式",
+      "licence": "新闻网页，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "beml": {
+      "title": "25 kV AC broad gauge metro car",
+      "publisher": "BEML",
+      "url": "https://alumni.bemlindia.in/writereaddata/Downloads/2017082207385325KV_AC.pdf",
+      "date": "2017-08-22",
+      "accessed": "2026-12-25",
+      "scope": "宽轨车一节车体多长。原文件打不开，只看到检索结果里的摘录",
+      "licence": "厂家公开资料，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "statesman": {
+      "title": "Broad-sized coaches to ply on standard gauge Magenta Line",
+      "publisher": "The Statesman",
+      "url": "https://www.thestatesman.com/cities/broad-sized-coaches-ply-standard-gauge-magenta-linedmrc-1502550600.html",
+      "date": "2017-08",
+      "accessed": "2026-12-25",
+      "scope": "8 号线的标准轨列车宽 3.2 m，和宽轨车一样宽",
+      "licence": "新闻网页，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    },
+    "alstom": {
+      "title": "Delhi metro Line 7 and Line 8 extension commences revenue service",
+      "publisher": "Alstom",
+      "url": "https://www.alstom.com/press-releases-news/2026/3/delhi-metro-line-7-and-line-8-extension-commences-revenue-service-alstoms-trains-and-signalling-system",
+      "date": "2026-03-09",
+      "accessed": "2026-12-25",
+      "scope": "7 号线按 GoA4 无人驾驶；2026 年新开的一段用 Urbalis Flo",
+      "licence": "厂家新闻稿，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "classes": {
+    "三菱—现代罗特姆宽轨车": {},
+    "庞巴迪 MOVIA 宽轨车": {},
+    "三菱—罗特姆—BEML 宽轨车": {},
+    "三菱—罗特姆—BEML 标准轨车": {},
+    "现代罗特姆宽体标准轨车": {},
+    "阿尔斯通 Metropolis": {},
+    "CAF 机场快线车": {}
+  },
+  "fleets": {
+    "l1-": {
+      "line": "l1",
+      "type": {
+        "value": "三菱—现代罗特姆宽轨车",
+        "level": "public",
+        "source": "en-red",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-red",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "en-red",
+        "hand": "second",
+        "note": "2024 年起全部是八节"
+      },
+      "lengthM": {
+        "value": 178.6,
+        "level": "inferred",
+        "source": "beml",
+        "note": "厂家写头车车体 21.6 m、中间车 21.3 m，加上车钩每节约多 0.95 m，相加。"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "en-green",
+        "hand": "second",
+        "note": "条目拿宽轨车作比较时写的"
+      },
+      "heightM": {
+        "value": 3.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到可靠的数，取 3.9 m，不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "trg",
+        "hand": "second",
+        "note": "全网最高速度，不是分段限速。线路条目写车的最高速度 100 km/h，那是车的，不取"
+      },
+      "startAccelMs2": {
+        "value": 0.82,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 0.82"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l2-movia": {
+      "line": "l2",
+      "type": {
+        "value": "庞巴迪 MOVIA 宽轨车",
+        "level": "public",
+        "source": "en-yellow",
+        "hand": "second",
+        "note": "三菱、现代罗特姆、BEML 的车也有"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-yellow",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "en-yellow",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 178.6,
+        "level": "inferred",
+        "source": "beml",
+        "note": "厂家写头车车体 21.6 m、中间车 21.3 m，加上车钩每节约多 0.95 m，相加。"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "en-green",
+        "hand": "second",
+        "note": "条目拿宽轨车作比较时写的"
+      },
+      "heightM": {
+        "value": 3.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到可靠的数，取 3.9 m，不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "trg",
+        "hand": "second",
+        "note": "全网最高速度，不是分段限速。线路条目写车的最高速度 100 km/h，那是车的，不取"
+      },
+      "startAccelMs2": {
+        "value": 0.82,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 0.82"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l3-beml": {
+      "line": "l3",
+      "type": {
+        "value": "三菱—罗特姆—BEML 宽轨车",
+        "level": "public",
+        "source": "en-blue",
+        "hand": "second",
+        "note": "庞巴迪 MOVIA 也有"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-blue",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "en-blue",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 178.6,
+        "level": "inferred",
+        "source": "beml",
+        "note": "厂家写头车车体 21.6 m、中间车 21.3 m，加上车钩每节约多 0.95 m，相加。"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "en-green",
+        "hand": "second",
+        "note": "条目拿宽轨车作比较时写的"
+      },
+      "heightM": {
+        "value": 3.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到可靠的数，取 3.9 m，不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "trg",
+        "hand": "second",
+        "note": "全网最高速度，不是分段限速。线路条目写车的最高速度 100 km/h，那是车的，不取"
+      },
+      "startAccelMs2": {
+        "value": 0.82,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 0.82"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l3b-beml": {
+      "line": "l3b",
+      "type": {
+        "value": "三菱—罗特姆—BEML 宽轨车",
+        "level": "public",
+        "source": "en-blue",
+        "hand": "second",
+        "note": "庞巴迪 MOVIA 也有"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-blue",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "en-blue",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 178.6,
+        "level": "inferred",
+        "source": "beml",
+        "note": "厂家写头车车体 21.6 m、中间车 21.3 m，加上车钩每节约多 0.95 m，相加。"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "en-green",
+        "hand": "second",
+        "note": "条目拿宽轨车作比较时写的"
+      },
+      "heightM": {
+        "value": 3.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到可靠的数，取 3.9 m，不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "en-net",
+        "hand": "second",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "trg",
+        "hand": "second",
+        "note": "全网最高速度，不是分段限速。线路条目写车的最高速度 100 km/h，那是车的，不取"
+      },
+      "startAccelMs2": {
+        "value": 0.82,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 0.82"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l5-beml": {
+      "line": "l5",
+      "type": {
+        "value": "三菱—罗特姆—BEML 标准轨车",
+        "level": "public",
+        "source": "en-green",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-green",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "en-green",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 89.7,
+        "level": "inferred",
+        "source": "beml",
+        "note": "厂家写头车车体 21.6 m、中间车 21.3 m，加上车钩每节约多 0.95 m，相加。标准轨的车没有查到，照宽轨车算"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "public",
+        "source": "en-green",
+        "hand": "second",
+        "note": "条目写比宽轨车窄"
+      },
+      "heightM": {
+        "value": 3.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到可靠的数，取 3.9 m，不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按宽轨车的四扇取，每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "trg",
+        "hand": "second",
+        "note": "全网最高速度，不是分段限速。线路条目写车的最高速度 100 km/h，那是车的，不取"
+      },
+      "startAccelMs2": {
+        "value": 0.82,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 0.82"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l5b-beml": {
+      "line": "l5b",
+      "type": {
+        "value": "三菱—罗特姆—BEML 标准轨车",
+        "level": "public",
+        "source": "en-green",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-green",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "en-green",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 89.7,
+        "level": "inferred",
+        "source": "beml",
+        "note": "厂家写头车车体 21.6 m、中间车 21.3 m，加上车钩每节约多 0.95 m，相加。标准轨的车没有查到，照宽轨车算"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "public",
+        "source": "en-green",
+        "hand": "second",
+        "note": "条目写比宽轨车窄"
+      },
+      "heightM": {
+        "value": 3.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到可靠的数，取 3.9 m，不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按宽轨车的四扇取，每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "trg",
+        "hand": "second",
+        "note": "全网最高速度，不是分段限速。线路条目写车的最高速度 100 km/h，那是车的，不取"
+      },
+      "startAccelMs2": {
+        "value": 0.82,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 0.82"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l6-beml": {
+      "line": "l6",
+      "type": {
+        "value": "三菱—罗特姆—BEML 标准轨车",
+        "level": "public",
+        "source": "en-violet",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-violet",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-violet",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 134.2,
+        "level": "inferred",
+        "source": "beml",
+        "note": "厂家写头车车体 21.6 m、中间车 21.3 m，加上车钩每节约多 0.95 m，相加。标准轨的车没有查到，照宽轨车算"
+      },
+      "widthM": {
+        "value": 2.9,
+        "level": "public",
+        "source": "en-violet",
+        "hand": "second",
+        "note": "条目写比宽轨车窄"
+      },
+      "heightM": {
+        "value": 3.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到可靠的数，取 3.9 m，不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按宽轨车的四扇取，每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "trg",
+        "hand": "second",
+        "note": "全网最高速度，不是分段限速。线路条目写车的最高速度 100 km/h，那是车的，不取"
+      },
+      "startAccelMs2": {
+        "value": 0.82,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 0.82"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l7-": {
+      "line": "l7",
+      "type": {
+        "value": "现代罗特姆宽体标准轨车",
+        "level": "public",
+        "source": "en-pink",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-pink",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-pink",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 134.2,
+        "level": "inferred",
+        "source": "beml",
+        "note": "厂家写头车车体 21.6 m、中间车 21.3 m，加上车钩每节约多 0.95 m，相加。标准轨的车没有查到，照宽轨车算"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "statesman",
+        "hand": "second",
+        "note": "标准轨上的宽体车"
+      },
+      "heightM": {
+        "value": 3.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到可靠的数，取 3.9 m，不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按宽轨车的四扇取，每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "trg",
+        "hand": "second",
+        "note": "全网最高速度，不是分段限速。线路条目写车的最高速度 100 km/h，那是车的，不取"
+      },
+      "startAccelMs2": {
+        "value": 0.82,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 0.82"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "public",
+        "source": "alstom",
+        "hand": "second"
+      }
+    },
+    "l8-": {
+      "line": "l8",
+      "type": {
+        "value": "现代罗特姆宽体标准轨车",
+        "level": "public",
+        "source": "en-magenta",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-magenta",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-magenta",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 134.2,
+        "level": "inferred",
+        "source": "beml",
+        "note": "厂家写头车车体 21.6 m、中间车 21.3 m，加上车钩每节约多 0.95 m，相加。标准轨的车没有查到，照宽轨车算"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "statesman",
+        "hand": "second",
+        "note": "标准轨上的宽体车"
+      },
+      "heightM": {
+        "value": 3.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到可靠的数，取 3.9 m，不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按宽轨车的四扇取，每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "trg",
+        "hand": "second",
+        "note": "全网最高速度，不是分段限速。线路条目写车的最高速度 100 km/h，那是车的，不取"
+      },
+      "startAccelMs2": {
+        "value": 0.82,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 0.82"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "en-net",
+        "note": "条目写无人驾驶，没有写等级"
+      }
+    },
+    "l8n-metropolis": {
+      "line": "l8n",
+      "type": {
+        "value": "阿尔斯通 Metropolis",
+        "level": "public",
+        "source": "en-magenta",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-magenta",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-magenta",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 134.2,
+        "level": "inferred",
+        "source": "beml",
+        "note": "厂家写头车车体 21.6 m、中间车 21.3 m，加上车钩每节约多 0.95 m，相加。标准轨的车没有查到，照宽轨车算"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "inferred",
+        "source": "statesman",
+        "note": "按同线的老车取"
+      },
+      "heightM": {
+        "value": 3.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到可靠的数，取 3.9 m，不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按宽轨车的四扇取，每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "trg",
+        "hand": "second",
+        "note": "全网最高速度，不是分段限速。线路条目写车的最高速度 100 km/h，那是车的，不取"
+      },
+      "startAccelMs2": {
+        "value": 0.82,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 0.82"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l9-": {
+      "line": "l9",
+      "type": {
+        "value": "现代罗特姆宽体标准轨车",
+        "level": "public",
+        "source": "en-grey",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-grey",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-grey",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 134.2,
+        "level": "inferred",
+        "source": "beml",
+        "note": "厂家写头车车体 21.6 m、中间车 21.3 m，加上车钩每节约多 0.95 m，相加。标准轨的车没有查到，照宽轨车算"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "inferred",
+        "source": "statesman",
+        "note": "和 8 号线用同一种车"
+      },
+      "heightM": {
+        "value": 3.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到可靠的数，取 3.9 m，不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按宽轨车的四扇取，每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "trg",
+        "hand": "second",
+        "note": "全网最高速度，不是分段限速。线路条目写车的最高速度 100 km/h，那是车的，不取"
+      },
+      "startAccelMs2": {
+        "value": 0.82,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 0.82"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "lax-caf": {
+      "line": "lax",
+      "type": {
+        "value": "CAF 机场快线车",
+        "level": "public",
+        "source": "en-airport",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-airport",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-airport",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 134.2,
+        "level": "inferred",
+        "source": "beml",
+        "note": "厂家写头车车体 21.6 m、中间车 21.3 m，加上车钩每节约多 0.95 m，相加。标准轨的车没有查到，照宽轨车算"
+      },
+      "widthM": {
+        "value": 3.1,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按机场快线常见的 3.1 m 取"
+      },
+      "heightM": {
+        "value": 3.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到可靠的数，取 3.9 m，不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按机场快线的车取，每节每侧"
+      },
+      "topKmh": {
+        "value": 120,
+        "level": "public",
+        "source": "en-airport",
+        "hand": "second",
+        "note": "2023 年 9 月起。头几年开过 50、100、110"
+      },
+      "startAccelMs2": {
+        "value": 0.8,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 0.8"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      }
+    },
+    "l7b-": {
+      "line": "l7b",
+      "type": {
+        "value": "现代罗特姆宽体标准轨车",
+        "level": "public",
+        "source": "en-pink",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "en-pink",
+        "note": "钢轮钢轨的普通电动机，条目没有另写直线电机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "en-pink",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 134.2,
+        "level": "inferred",
+        "source": "beml",
+        "note": "厂家写头车车体 21.6 m、中间车 21.3 m，加上车钩每节约多 0.95 m，相加。标准轨的车没有查到，照宽轨车算"
+      },
+      "widthM": {
+        "value": 3.2,
+        "level": "public",
+        "source": "statesman",
+        "hand": "second",
+        "note": "标准轨上的宽体车"
+      },
+      "heightM": {
+        "value": 3.9,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到可靠的数，取 3.9 m，不含受电弓"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按宽轨车的四扇取，每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "trg",
+        "hand": "second",
+        "note": "全网最高速度，不是分段限速。线路条目写车的最高速度 100 km/h，那是车的，不取"
+      },
+      "startAccelMs2": {
+        "value": 0.82,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 0.82"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.3,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按同类地铁车取 1.3"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "alstom",
+        "note": "厂家写 7 号线按 GoA4 开，没有单独写支线"
+      }
+    }
+  },
+  "routes": {
+    "l1-rithala-to-shaheed-sthal-new-bus-adda": "l1-",
+    "l1-shaheed-sthal-new-bus-adda-to-rithala": "l1-",
+    "l1-rithala-to-dilshad-garden": "l1-",
+    "l1-dilshad-garden-to-rithala": "l1-",
+    "l2-samaypur-badli-to-millennium-city-centre-gurugram": "l2-movia",
+    "l2-millennium-city-centre-gurugram-to-samaypur-badli": "l2-movia",
+    "l2-vishwavidyalaya-to-millennium-city-centre-gurugram": "l2-movia",
+    "l2-millennium-city-centre-gurugram-to-vishwavidyalaya": "l2-movia",
+    "l3-noida-electronic-city-to-dwarka-sector-21": "l3-beml",
+    "l3-dwarka-sector-21-to-noida-electronic-city": "l3-beml",
+    "l3-noida-electronic-city-to-dwarka-kakrola": "l3-beml",
+    "l3-dwarka-kakrola-to-noida-electronic-city": "l3-beml",
+    "l3b-yamuna-bank-to-vaishali": "l3b-beml",
+    "l3b-vaishali-to-yamuna-bank": "l3b-beml",
+    "l5-inderlok-to-brigadier-hoshiyar-singh-bahadurgarh-city-park": "l5-beml",
+    "l5-brigadier-hoshiyar-singh-bahadurgarh-city-park-to-inderlok": "l5-beml",
+    "l5-inderlok-to-mundka": "l5-beml",
+    "l5-mundka-to-inderlok": "l5-beml",
+    "l5b-kirti-nagar-to-ashok-park-main": "l5b-beml",
+    "l5b-ashok-park-main-to-kirti-nagar": "l5b-beml",
+    "l6-kashmere-gate-to-raja-nahar-singh": "l6-beml",
+    "l6-raja-nahar-singh-to-kashmere-gate": "l6-beml",
+    "l6-kashmere-gate-to-badarpur-border": "l6-beml",
+    "l6-badarpur-border-to-kashmere-gate": "l6-beml",
+    "l7-outer": "l7-",
+    "l7-inner": "l7-",
+    "l8-botanical-garden-to-krishna-park-extension": "l8-",
+    "l8-krishna-park-extension-to-botanical-garden": "l8-",
+    "l8-botanical-garden-to-janakpuri-west": "l8-",
+    "l8-janakpuri-west-to-botanical-garden": "l8-",
+    "l8n-majlis-park-to-deepali-chowk": "l8n-metropolis",
+    "l8n-deepali-chowk-to-majlis-park": "l8n-metropolis",
+    "l9-dwarka-kakrola-to-dhansa-bus-stand": "l9-",
+    "l9-dhansa-bus-stand-to-dwarka-kakrola": "l9-",
+    "lax-yashobhoomi-dwarka-sector-25-to-new-delhi": "lax-caf",
+    "lax-new-delhi-to-yashobhoomi-dwarka-sector-25": "lax-caf",
+    "l7b-shiv-vihar-to-maujpur-babarpur": "l7b-",
+    "l7b-maujpur-babarpur-to-shiv-vihar": "l7b-"
+  },
+  "services": {}
+}

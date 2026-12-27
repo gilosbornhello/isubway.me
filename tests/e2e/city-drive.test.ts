@@ -123,7 +123,8 @@ describe('驾驶室和城市之间来回', { concurrency: 3 }, () => {
   }
 
   test('停着的时候来回一趟，驾驶室画面和出去之前一样；半路改主意也不跳', async () => {
-    const { context, page, problems } = await open(), ride = await begin(page)
+    // 「自动」在机器忙的时候会降低清晰度，两张图就不一样大了。这里比的是镜头回没回原处，所以固定用中档
+    const { context, page, problems } = await open(undefined, (own) => own.addInitScript(() => localStorage.setItem('itrain:v1:settings', JSON.stringify({ quality: 'medium' })))), ride = await begin(page)
     await ride.key('close')
     await ride.wait(8)
     const home = await picture(page)

@@ -12,6 +12,18 @@ export interface TrackRise {
   readonly roads: readonly (readonly [track: number, atM: number, road: RoadUnder])[]
   /** 露天轨道跨过的水面：tracks 的下标，从哪里到哪里。贴着地的一段画成小桥，水从下面过 */
   readonly waters: readonly (readonly [track: number, fromM: number, toM: number])[]
+  /** 路堑上面有横路的地方：tracks 的下标、离这段轨道起点多少米 */
+  readonly cuts?: readonly (readonly [track: number, atM: number])[]
+  /** 路堑上面的平桥盖住轨道的哪一截：tracks 的下标，从多少米到多少米。只有路和人行道那么宽，两头仍露天 */
+  readonly lids?: readonly (readonly [track: number, fromM: number, toM: number])[]
+  /** 有轨电车的平交道口：tracks 的下标、离这段轨道起点多少米、车行道半宽、人行道宽（没有是 0） */
+  readonly gates?: readonly (readonly [track: number, atM: number, halfM: number, walkM: number, skew: number])[]
+  /** 贴地的轨道上面抬起来过去的路：由哪几条路连成；桥面中线的点，写法同 road-decks.ts，车道数是 0 */
+  readonly overs?: readonly (readonly [ways: readonly number[], line: readonly number[]])[]
+  /** 查到最大坡度的线，‰。没列的照推定的 30‰ */
+  readonly grades?: Readonly<Record<string, number>>
+  /** 过江大桥上的股道：tracks 的下标，离起点多少米、轨面多高。落在里面的点就是这么高，两头照坡度接。由 river-bridges.json 算出 */
+  readonly spans?: readonly (readonly [track: number, line: readonly (readonly [atM: number, heightM: number])[]])[]
   /** 地图写高架、另一份公开资料写地面线的短桥：先不抬，轨面照原来那么高 */
   readonly held?: readonly (readonly [track: number, heightM: number])[]
 }

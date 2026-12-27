@@ -1,0 +1,539 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，别的写在 remark。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "ko-bgl": {
+      "title": "부산-김해 경전철",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=42453156",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "釜山—金海轻电铁：里程、行车方向、车体长度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "en-bgl": {
+      "title": "Busan–Gimhae Light Rail Transit",
+      "publisher": "英文维基百科编者",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1393252196",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "釜山—金海轻电铁：信号、轨距、无人驾驶。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-1": {
+      "title": "부산교통공사 1000호대 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=42998866",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "1000 型车：编组、运营最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-2": {
+      "title": "부산교통공사 2000호대 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=43024097",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "2000 型车：编组、运营最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-3": {
+      "title": "부산교통공사 3000호대 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=42236959",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "3000 型车：编组、运营最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-4": {
+      "title": "부산교통공사 4000호대 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=42209286",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "4000 型车：编组、运营最高速度、加减速度。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "btc-cars": {
+      "title": "부산교통공사_전동차 호선별 주요제원",
+      "publisher": "부산교통공사",
+      "url": "https://www.data.go.kr/data/15072688/fileData.do",
+      "date": "2026-07-28",
+      "accessed": "2026-12-25",
+      "scope": "官方：1 到 4 号线车辆的轨距、供电、长宽高、车门、车载信号",
+      "licence": "이용허락범위 제한 없음（公共数据门户：使用范围不限）",
+      "level": "public",
+      "reuse": "open"
+    },
+    "it-bgl": {
+      "title": "부산-김해경전철 1000호대 전동차",
+      "publisher": "IT위키 编者",
+      "url": "https://itwiki.kr/w/부산-김해경전철_1000호대_전동차",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "釜山—金海线列车的尺寸、最高速度、加减速度。个人编写的百科，二手",
+      "licence": "没有查到许可，只引用单条事实",
+      "level": "public",
+      "reuse": "facts"
+    }
+  },
+  "classes": {
+    "1000 型": {},
+    "2000 型": {},
+    "3000 型": {},
+    "4000 型": {}
+  },
+  "fleets": {
+    "b1-1000": {
+      "line": "b1",
+      "remark": "2017 年以后的新车一节 17.9 m",
+      "type": {
+        "value": "1000 型",
+        "level": "public",
+        "source": "car-1",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first",
+        "note": "异步电动机，一部分是永磁同步电动机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 140.0,
+        "level": "inferred",
+        "source": "btc-cars",
+        "note": "官方表一节 17.5 m，8 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 2.75,
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.67,
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first"
+      },
+      "doorsPerCar": {
+        "value": 3,
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-1",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-1",
+        "hand": "second",
+        "note": "条目的单位是 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "public",
+        "source": "car-1",
+        "hand": "second",
+        "note": "换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-1",
+        "hand": "second",
+        "note": "换算"
+      }
+    },
+    "b2-2000": {
+      "line": "b2",
+      "type": {
+        "value": "2000 型",
+        "level": "public",
+        "source": "car-2",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first",
+        "note": "异步电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 105.0,
+        "level": "inferred",
+        "source": "btc-cars",
+        "note": "官方表一节 17.5 m，6 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 2.75,
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.64,
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "条目的单位是 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "换算"
+      }
+    },
+    "b3-3000": {
+      "line": "b3",
+      "type": {
+        "value": "3000 型",
+        "level": "public",
+        "source": "car-3",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first",
+        "note": "异步电动机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "car-3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 70.0,
+        "level": "inferred",
+        "source": "btc-cars",
+        "note": "官方表一节 17.5 m，4 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 2.75,
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-3",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-3",
+        "hand": "second",
+        "note": "条目的单位是 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-3",
+        "hand": "second",
+        "note": "换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-3",
+        "hand": "second",
+        "note": "换算"
+      }
+    },
+    "b4-4000": {
+      "line": "b4",
+      "type": {
+        "value": "4000 型",
+        "level": "public",
+        "source": "car-4",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first",
+        "note": "异步电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 54.84,
+        "level": "inferred",
+        "source": "btc-cars",
+        "note": "官方表一节 9.14 m，6 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 2.4,
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first"
+      },
+      "heightM": {
+        "value": 3.5,
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "public",
+        "source": "btc-cars",
+        "hand": "first",
+        "note": "每节每侧"
+      },
+      "topKmh": {
+        "value": 60,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second",
+        "note": "条目的单位是 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second",
+        "note": "换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second",
+        "note": "换算"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "car-4",
+        "note": "条目写完全无人运行，没有写等级"
+      }
+    },
+    "bgl-1000": {
+      "line": "bgl",
+      "type": {
+        "value": "1000 型",
+        "level": "public",
+        "source": "it-bgl",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "inferred",
+        "source": "it-bgl",
+        "note": "普通电动机，不是直线电机"
+      },
+      "cars": {
+        "value": 2,
+        "level": "public",
+        "source": "it-bgl",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 27,
+        "level": "public",
+        "source": "ko-bgl",
+        "hand": "second",
+        "note": "一列两节，不含车钩。另一处写 28 m"
+      },
+      "widthM": {
+        "value": 2.65,
+        "level": "public",
+        "source": "it-bgl",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.7,
+        "level": "public",
+        "source": "it-bgl",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 2,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到，按车长推，每节每侧"
+      },
+      "topKmh": {
+        "value": 70,
+        "level": "public",
+        "source": "it-bgl",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 1.11,
+        "level": "public",
+        "source": "it-bgl",
+        "hand": "second",
+        "note": "写 4.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 1.0,
+        "level": "inferred",
+        "source": "design",
+        "note": "条目只写 4.7 km/h/s，没有说是常用还是紧急，常用取 1.0"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.31,
+        "level": "inferred",
+        "source": "it-bgl",
+        "note": "条目写 4.7 km/h/s，没有说是哪一种制动，当紧急用"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "en-bgl",
+        "note": "条目写 fully automated，没有写等级"
+      }
+    }
+  },
+  "routes": {
+    "b1-dadaepo-beach-to-nopo": "b1-1000",
+    "b1-nopo-to-dadaepo-beach": "b1-1000",
+    "b2-jangsan-to-yangsan": "b2-2000",
+    "b2-yangsan-to-jangsan": "b2-2000",
+    "b2-jangsan-to-hopo": "b2-2000",
+    "b2-hopo-to-jangsan": "b2-2000",
+    "b3-suyeong-to-daejeo": "b3-3000",
+    "b3-daejeo-to-suyeong": "b3-3000",
+    "b4-minam-to-anpyeong": "b4-4000",
+    "b4-anpyeong-to-minam": "b4-4000",
+    "bgl-sasang-to-kaya-univ": "bgl-1000",
+    "bgl-kaya-univ-to-sasang": "bgl-1000"
+  },
+  "services": {}
+}

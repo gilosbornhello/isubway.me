@@ -1,5 +1,6 @@
 import type { Busy } from '../core/metro-events.ts'
 import type { DutyFact, DutyTimes } from '../core/metro-duty.ts'
+import type { ShiftLeg, WatchCount } from '../core/metro-shift.ts'
 import { isOnTime } from '../core/on-time.ts'
 import type { Sky } from '../line/metro-weather.ts'
 import type { MetroRoute } from '../line/shanghai-schema.ts'
@@ -21,6 +22,8 @@ export interface TripSetup {
   readonly sky: Sky
   /** 第 0 步几点、计划几点开，路上别的车照它排。以前的记录没有，回看时就没有别的车 */
   readonly clock?: { readonly startS: number; readonly departS: number }
+  /** 有站台门的一趟：当时依次各站停偏多少米以内门才开，没有站台门的站是 null。没有这一项就照没有站台门的老规则放，所以旧记录不变样，资料以后改了也不变样 */
+  readonly gatesM?: readonly (number | null)[]
 }
 /** 录带和对得上它的东西：key 是当时的资料，hash 是走完以后的样子 */
 export interface Tape { readonly key: string; readonly text: string; readonly hash: string }
@@ -174,14 +177,20 @@ export function addTrip(journal: Journal, trip: TripRecord): Journal {
 
 /** 这趟交路里开完的一程。运行图把几程画在一起 */
 export interface LegRecord { readonly route: string; readonly stops: readonly StopRecord[] }
+/** 一个班开到哪里：一共几趟、开完的几趟、照不照平时的方式开，和现在这一趟值守得怎样 */
+export interface ShiftMark { readonly of: number; readonly isUsual: boolean; readonly legs: readonly ShiftLeg[]; readonly watch?: WatchCount }
 /** 开到一半的交路。时刻全由发车时刻加步数算，离开多久都不会变成晚点 */
 export interface DutySave {
   readonly setup: TripSetup
   /** 第 0 步是几点；第一站计划几点开 */
   readonly startS: number; readonly departS: number
   readonly legs: readonly LegRecord[]
+  /** 时刻表每站停多久照 metro-dwell.ts 分站算。以前存下的没有这一项，接着开时仍照每站 25 秒 */
+  readonly dwell?: 'station'
   readonly tape: Tape
   readonly pilot: PilotMark | null
+  /** 在班上才有 */
+  readonly shift?: ShiftMark
   /** 给首页写一行字，全是中文名：首页没有全网资料，查不到 */
   readonly where: { readonly line: string; readonly from: string; readonly to: string; readonly station: string; readonly isAt: boolean; readonly lateS: number }
 }

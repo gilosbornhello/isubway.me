@@ -1,0 +1,64 @@
+{
+  "schema": "itrain.city-limits/1",
+  "version": "0.1.0",
+  "note": "分段限速，由 tools/city-build.ts 从 network.json 的轨道走向按弯道半径推出，全部是推定，不是这条线的真实限速。算法和上海同一套，见 data/shanghai/metro-limits.md。每段写 [到哪里 m, 限速 km/h, 这一段最小半径 m 或 null]，null 是没有弯道限制，取代表列车的车速上限。没有查到这条线的设计最小半径，所以没有兜底，地图折线粗的地方可能偏低。超高和系数借新加坡陆路交通管理局 2010 年的设计标准，取绝对上限。各线实际设了多少没有查到。",
+  "sources": {
+    "lta-cdc": {
+      "title": "Civil Design Criteria for Road and Rail Transit Systems E/GD/09/106/A1",
+      "publisher": "Land Transport Authority（新加坡）",
+      "url": "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/civil_standards/pdf/DC_EGD09106A1_Overall.pdf",
+      "date": "2010-02",
+      "accessed": "2026-12-25",
+      "scope": "新加坡的线路设计标准，借来推弯道",
+      "licence": "政府网页，没有开放许可，只引用单条事实",
+      "level": "public"
+    },
+    "network": {
+      "title": "本城线网包：轨道走向",
+      "publisher": "OpenStreetMap contributors, ODbL 1.0",
+      "url": "data/riyadh/network.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "地图折线，半径只能估计",
+      "licence": "ODbL 1.0",
+      "level": "public"
+    },
+    "fleets": {
+      "title": "本城车辆配置：代表列车的车速上限",
+      "publisher": "isubway.me",
+      "url": "data/riyadh/metro-fleets.json",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "全线最高速度，不是区间限速",
+      "licence": "本项目整理的事实",
+      "level": "inferred"
+    }
+  },
+  "method": {
+    "stepM": 10,
+    "windowM": 120,
+    "cantMm": 150,
+    "cantDeficiencyMm": 110,
+    "cantFactor": 11.82,
+    "roundKmh": 5,
+    "minLowM": 200,
+    "minHighM": 300,
+    "level": "inferred",
+    "source": "lta-cdc"
+  },
+  "network": "f04904ced78615511c240deb5caf872e0214a864c0c1f4d9d6f100bd169c81e7",
+  "routes": {
+  "r1-sab-bank-to-ad-dar-al-baida": {"topKmh":80,"lengthM":36605.04,"rows":[[6170,80,null],[6610,75,276],[7900,70,226],[8110,60,191],[8440,80,null],[8650,75,284],[12220,80,null],[12430,70,239],[13140,80,null],[13340,65,217],[22020,80,null],[22220,65,209],[25150,80,null],[25360,60,166],[27960,80,null],[28400,50,122],[29560,80,null],[29810,45,111],[31190,80,null],[31450,45,110],[36605.04,80,null]]},
+  "r1-ad-dar-al-baida-to-sab-bank": {"topKmh":80,"lengthM":36605.04,"rows":[[5120,80,null],[5370,45,111],[6750,80,null],[7000,45,111],[8160,80,null],[8600,50,121],[11210,80,null],[11410,60,167],[14340,80,null],[14550,65,209],[23230,80,null],[23430,65,214],[24160,80,null],[24360,70,240],[27960,80,null],[28450,75,283],[28660,60,191],[29470,70,228],[29780,80,null],[29990,70,225],[30440,75,278],[36605.04,80,null]]},
+  "r2-king-saud-university-to-king-fahad-stadium": {"topKmh":80,"lengthM":24221.69,"rows":[[620,80,null],[940,60,174],[4580,80,null],[4780,70,223],[22610,80,null],[22850,60,174],[23900,80,null],[24221.69,50,121]]},
+  "r2-king-fahad-stadium-to-king-saud-university": {"topKmh":80,"lengthM":24213.23,"rows":[[280,50,122],[1320,80,null],[1560,60,173],[19410,80,null],[19610,65,222],[20080,75,281],[23190,80,null],[23570,60,177],[24213.23,80,null]]},
+  "r3-jeddah-road-to-khashm-al-an": {"topKmh":80,"lengthM":39744.75,"rows":[[300,80,null],[710,60,180],[5080,80,null],[5330,50,122],[6750,80,null],[6980,55,158],[8720,80,null],[9440,70,248],[23570,80,null],[23770,75,269],[24970,80,null],[25170,60,189],[25900,80,null],[26100,60,176],[39744.75,80,null]]},
+  "r3-khashm-al-an-to-jeddah-road": {"topKmh":80,"lengthM":39733.55,"rows":[[13610,80,null],[13820,60,183],[14530,80,null],[14740,60,179],[15980,80,null],[16190,75,264],[30290,80,null],[30930,70,248],[32720,80,null],[32950,55,154],[34380,80,null],[34640,50,124],[39030,80,null],[39440,60,175],[39733.55,80,null]]},
+  "r4-kafd-to-airport-t1-2": {"topKmh":80,"lengthM":29006.78,"rows":[[370,70,235],[8980,80,null],[9280,65,221],[11710,80,null],[11920,75,261],[13170,80,null],[13370,70,249],[29006.78,80,null]]},
+  "r4-airport-t1-2-to-kafd": {"topKmh":80,"lengthM":29008.71,"rows":[[15600,80,null],[15800,70,238],[17080,80,null],[17290,75,258],[19720,80,null],[19950,65,215],[28750,80,null],[29008.71,65,219]]},
+  "r5-ministry-of-education-to-national-museum": {"topKmh":80,"lengthM":12536.96,"rows":[[330,40,90],[2200,80,null],[2410,60,173],[3390,80,null],[3630,50,127],[5760,80,null],[5960,75,275],[12220,80,null],[12536.96,65,194]]},
+  "r5-national-museum-to-ministry-of-education": {"topKmh":80,"lengthM":12536.96,"rows":[[250,65,194],[6570,80,null],[6780,75,275],[8870,80,null],[9120,50,128],[10090,80,null],[10290,60,174],[12160,80,null],[12536.96,40,90]]},
+  "r6-kafd-to-an-naseem": {"topKmh":80,"lengthM":29064.85,"rows":[[370,70,235],[9040,80,null],[9290,60,171],[11160,80,null],[11370,75,281],[11980,80,null],[12230,55,147],[15920,80,null],[16190,65,197],[20510,80,null],[20780,75,258],[23040,80,null],[23590,60,175],[29064.85,80,null]]},
+  "r6-an-naseem-to-kafd": {"topKmh":80,"lengthM":29082.49,"rows":[[5420,80,null],[5970,60,181],[8210,80,null],[8470,75,262],[12880,80,null],[13140,65,202],[16820,80,null],[17050,55,141],[17730,80,null],[17960,75,275],[19760,80,null],[20020,60,175],[28830,80,null],[29082.49,65,218]]}
+  }
+}

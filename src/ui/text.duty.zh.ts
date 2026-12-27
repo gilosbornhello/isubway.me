@@ -22,6 +22,7 @@ const STEPS: Readonly<Record<TurnStepId, { readonly does: string; readonly doing
 }
 
 export const dutyText = {
+  stamped: (names: readonly string[]) => `${names.join('、')}全线开完，城市护照上盖了章。`,
   begin: '按时刻表开', leave: '发车时刻', leaveOf: (seconds: number) => clockOf(seconds).slice(0, 5),
   basis: '每站几点到、几点开是按限速推算的，不是真实时刻表。',
   strip: '时刻表（推定）', clock: '现在',

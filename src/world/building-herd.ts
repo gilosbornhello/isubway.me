@@ -4,7 +4,7 @@ import type { Flat, Point } from './city-geometry.ts'
 import type { CityUniforms } from './city-material.ts'
 import type { Lot, Sight } from './city-sight.ts'
 import { realBody, schematicBody, type Body, type FrontWall, type RealShape } from './building-body.ts'
-import { CONTACT, footMaterial, FORM, GONE, partMaterial, roofMaterial, shadeMaterial, wallMaterial, type BuildingUniforms } from './building-material.ts'
+import { BACK, CONTACT, footMaterial, FORM, GONE, partMaterial, roofMaterial, shadeMaterial, wallMaterial, type BuildingUniforms } from './building-material.ts'
 import { PART_FLOATS, roofGroups, SHAPES, TRIANGLES, wallGroups, type Group, type Shape } from './building-parts.ts'
 import { insetRing, type Patch, type PatchKind } from './building-shape.ts'
 import { signTexture } from './building-signs.ts'
@@ -24,7 +24,8 @@ export interface BuildingHerd {
   /** 示意的楼哪些该给真楼让开。换了一格真数据就再说一遍，只重看这个框里的 */
   yieldTo(isTaken: (body: Body) => boolean, box: readonly [west: number, north: number, east: number, south: number]): void
   /** 提前备料，做完返回 true。不给 lot 就是全部 */
-  warm(budgetMs: number, lot?: Lot): boolean
+  /** eye 是到时候从哪里看，不给就是现在的镜头：在跟前的连屋顶、墙面的小件一起备 */
+  warm(budgetMs: number, lot?: Lot, eye?: Point): boolean
   drop(lot: Lot): void
   crop(view: BuildingView): void
   /** 这一帧一栋也不画，也不花工夫去挑 */
@@ -279,7 +280,7 @@ export function createBuildings(uniforms: CityUniforms, sun: Point, order: { rea
 
   const isReached = ({ body, isAlways, isReal, isTaken }: Kept, { focus, eye, reachM, realM }: BuildingView, spareM: number): boolean => {
     const awayM = Math.hypot(body.x - focus.x, body.z - focus.z)
-    return (isAlways ? eye.y > GONE.lowM - SPARE_M || awayM < GONE.fromM + body.topM * GONE.perM + spareM : awayM < reachM + spareM) && (!isReal || awayM < realM + spareM) && (!isTaken || awayM > realM * 0.8 - spareM)
+    return (isAlways ? eye.y > GONE.lowM - SPARE_M || awayM < GONE.fromM + body.topM * GONE.perM + spareM : awayM < reachM + spareM) && (!isReal || awayM < realM + spareM) && (!isTaken || awayM > realM * BACK.from - spareM)
   }
   function eachShown(visit: (kept: Kept) => void): void { for (const { isShown, kept } of lots) if (isShown) for (const own of kept) visit(own) }
   /** 画面里有没有还没抄进去的。只看上次抄的时候够得着、却在画面外的那些 */
@@ -416,7 +417,7 @@ export function createBuildings(uniforms: CityUniforms, sun: Point, order: { rea
         isStale = true
       }
     },
-    warm(budgetMs, only) {
+    warm(budgetMs, only, eye = at) {
       const startMs = performance.now()
       for (const lot of lots) if (!only || lot === only) while (lot.pending.length > 0) {
         if (performance.now() - startMs > budgetMs) return false
@@ -425,7 +426,7 @@ export function createBuildings(uniforms: CityUniforms, sun: Point, order: { rea
         own.refs++
         lot.kept.push(own)
         // 一亮出来就在跟前的，部件也先备好，免得挤在一帧里
-        const awayM = awayFrom(at, own.body)
+        const awayM = awayFrom(eye, own.body)
         if (awayM < ROOF_PARTS_M) own.onRoof ??= roofGroups(own.body, own.id)
         if (awayM < WALL_PARTS_M) own.onWalls ??= wallGroups(own.body, own.id)
       }

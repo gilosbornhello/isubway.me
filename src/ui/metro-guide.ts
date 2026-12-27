@@ -9,6 +9,11 @@ const { say } = text.metro
 export type Tone = 'alarm' | 'caution' | 'hint' | 'plain'
 /** 车速低于这个还没推满，就提示加速 */
 const SLOW_MS = 5
+/** 拉着刹车、离停车点这么近，就是在进站 */
+const HOLD_M = 20
+/** 和正好准点的速度差这么多以内不用管；开得慢时按一成算 */
+const NEAR_KMH = 4
+const nearOf = (kmh: number): number => Math.min(NEAR_KMH, kmh / 10)
 /** 建议的减速度换成手柄百分比，取整到 5 */
 const percentOf = (needMs2: number, { serviceBrakeMs2 }: MetroRules): number => Math.min(100, Math.max(20, Math.ceil(needMs2 / serviceBrakeMs2 * 20) * 5))
 /** 以七成左右的力度，从多远开始刹 */
@@ -20,38 +25,51 @@ export const passAhead = (passes: TripPlan['passes'], x: number): TripPlan['pass
 const PASS_SAY_M = 800
 
 /** 这一站开哪一侧，是不是自己选。side 为 null 是没有资料 */
-export interface DoorPlan { readonly side: MetroSide | null; readonly chooses: boolean }
+export interface DoorPlan { readonly side: MetroSide | null; readonly chooses: boolean; /** 站台门停偏多少米以内才开，null 和没给都是没有站台门 */ readonly gateM?: number | null }
+const isGateOff = ({ alignment, distanceM }: MetroSnapshot['stop'], doors: DoorPlan | null): boolean => alignment === 'ok' && Math.abs(distanceM) > (doors?.gateM ?? Infinity)
 
-export function guideOf(now: MetroSnapshot, handle: number, station: string, notice: string | null, rules: MetroRules = METRO_RULES, pass: { readonly station: string; readonly distanceM: number } | null = null, doors: DoorPlan | null = null, plan: string | null = null): readonly [Tone, string] {
+/** 按时刻表自己开：再过几秒该关门、发车，0 以下是到点了；开到多快正好准点，km/h。null 是不用管 */
+export interface Pace { readonly closeS: number; readonly departS: number; readonly kmh: number | null }
+
+export function guideOf(now: MetroSnapshot, handle: number, station: string, notice: string | null, rules: MetroRules = METRO_RULES, pass: { readonly station: string; readonly distanceM: number } | null = null, doors: DoorPlan | null = null, plan: string | null = null, saysBrake = true, pace: Pace | null = null): readonly [Tone, string] {
   const { v, door, stop, needMs2 } = now, { distanceM } = stop
   if (now.finished) return ['plain', '']
   if (now.emergency) return ['alarm', notice ?? say.emergency]
   if (notice) return ['caution', notice]
-  if (door.state !== 'closed') return doorsSay(now, handle, station, rules)
+  if (door.state !== 'closed') return doorsSay(now, handle, station, rules, isGateOff(stop, doors), pace)
   if (now.creeping) return ['hint', say.creeping]
   if (v === 0) {
+    if (isGateOff(stop, doors)) return ['caution', handle > 0 ? say.creepNeutral : say.gateOff(distanceM)]
     if (stop.alignment === 'ok') return ['hint', doors ? (doors.chooses ? say.openChosen : say.openEasy)[doors.side ?? 'unknown'] : say.open]
     if (stop.alignment !== 'away') return handle > 0 ? ['caution', say.creepNeutral] : ['caution', distanceM > 0 ? say.short(distanceM) : say.over(-distanceM)]
     if (now.needNeutral) return ['caution', say.neutral]
+    if (pace && pace.departS > 0) return ['plain', say.early(Math.ceil(pace.departS))]
     return ['hint', say.ready]
   }
   if (now.assisting) return ['hint', say.assisting]
   if (distanceM < 0) return ['caution', say.passed]
   const pulled = -handle / 1000 * rules.serviceBrakeMs2
-  if (now.shouldBrake && pulled < needMs2 * 0.85) return ['caution', say.brake(percentOf(needMs2, rules))]
+  if (saysBrake && now.shouldBrake && pulled < needMs2 * 0.85) return ['caution', say.brake(percentOf(needMs2, rules))]
   // 快停下时差一点点就会显得「多」，不催
   if (pulled > 0 && v > 2) return pulled > Math.max(0.15, needMs2 * 1.5) ? ['hint', say.ease] : ['plain', say.hold]
+  // 已经刹到站台边上了，别又叫人推
+  if (pulled > 0 && distanceM <= HOLD_M) return ['plain', say.hold]
   if (now.needNeutral) return ['caution', say.neutral]
-  if (v < SLOW_MS && handle <= 0) return ['hint', say.push]
+  // 限速很低的长段，准点的速度本来就慢，差不多到了就不叫人推
+  const enough = pace?.kmh == null ? null : Math.round(pace.kmh), isUp = v >= SLOW_MS || (enough !== null && v * 3.6 > enough - nearOf(enough))
+  if (!isUp && handle <= 0) return ['hint', say.push]
+  if (enough !== null && handle > 0 && v * 3.6 >= enough) return ['caution', say.enough]
+  if (enough !== null && v * 3.6 > enough + nearOf(enough)) return ['hint', say.slower(enough)]
   if (pass && pass.distanceM <= PASS_SAY_M) return ['plain', say.passing(pass.station)]
-  return ['plain', v >= SLOW_MS ? plan ?? say.plan(brakeFromM(v, rules)) : '']
+  return ['plain', isUp ? (enough === null ? '' : say.pace(enough)) + (plan ?? (saysBrake ? say.plan(brakeFromM(v, rules)) : '')) : '']
 }
 
-function doorsSay({ door }: MetroSnapshot, handle: number, station: string, { boardS }: MetroRules): readonly [Tone, string] {
+function doorsSay({ door, stop }: MetroSnapshot, handle: number, station: string, { boardS }: MetroRules, isOff: boolean, pace: Pace | null): readonly [Tone, string] {
   if (door.state === 'opening') return ['plain', say.opening]
   if (door.state === 'closing') return ['plain', say.closing]
   if (handle > 0) return ['caution', say.pushedOpen]
-  return door.boarded < 1 ? ['plain', say.boarding(station, Math.ceil((1 - door.boarded) * boardS))] : ['hint', say.close]
+  if (isOff && !stop.isLast) return ['caution', say.gateShut]
+  return door.boarded < 1 ? ['plain', say.boarding(station, Math.ceil((1 - door.boarded) * boardS))] : pace && pace.closeS > 0 ? ['plain', say.wait(Math.ceil(pace.departS))] : ['hint', say.close]
 }
 
 export interface MetroDesk {
@@ -64,16 +82,17 @@ export interface MetroDesk {
 /** 小窗只有三位数 */
 const WINDOW_M = 999
 const fastestKmh = (distanceM: number, { topSpeedMs, assistMs2 }: MetroRules): number => Math.min(Math.round(topSpeedMs * 3.6), Math.floor(Math.sqrt(2 * assistMs2 * distanceM) * 3.6 / 5) * 5)
-export function deskOf({ v, door, stop, emergency, shouldBrake, isBraking }: MetroSnapshot, handle: number, assist: boolean, rules: MetroRules = METRO_RULES, doors: DoorPlan | null = null, mostKmh: number | null = null): MetroDesk {
-  const isStill = v === 0 && door.state === 'closed', canCreep = isStill && handle <= 0 && (stop.alignment === 'short' || stop.alignment === 'over')
+export function deskOf({ v, door, stop, emergency, shouldBrake, isBraking }: MetroSnapshot, handle: number, assist: boolean, rules: MetroRules = METRO_RULES, doors: DoorPlan | null = null, mostKmh: number | null = null, pace: Pace | null = null): MetroDesk {
+  const isStill = v === 0 && door.state === 'closed', isOff = isGateOff(stop, doors), canCreep = isStill && handle <= 0 && (isOff || stop.alignment === 'short' || stop.alignment === 'over')
   const ready: DeskAction[] = []
-  if (door.state === 'open' && door.boarded === 1) ready.push('close')
-  if (isStill && stop.alignment === 'ok') {
+  // 站台门没打开就没有人上车，不用等到点；关好了仍会叫人等一等
+  if (door.state === 'open' && door.boarded === 1 && (isOff || !(pace && pace.closeS > 0))) ready.push('close')
+  if (isStill && stop.alignment === 'ok' && !isOff) {
     const only = doors?.chooses && doors.side !== 'both' ? doors.side : null
     if (only !== 'right') ready.push('openLeft')
     if (only !== 'left') ready.push('openRight')
   }
   if (canCreep) ready.push('creep')
   if (assist) ready.push('requestOverride')
-  return { lamps: { overspeed: shouldBrake, aligned: stop.alignment === 'ok', locked: door.locked, braking: isBraking || emergency, emergency }, ready, next: door.state === 'closed' && stop.distanceM >= 0 && stop.distanceM <= WINDOW_M ? { aheadM: stop.distanceM, codeKmh: Math.min(fastestKmh(stop.distanceM, rules), mostKmh === null ? Infinity : Math.floor(mostKmh / 5 + 1e-9) * 5) } : null }
+  return { lamps: { overspeed: shouldBrake, aligned: stop.alignment === 'ok' && !isOff, locked: door.locked, braking: isBraking || emergency, emergency }, ready, next: door.state === 'closed' && stop.distanceM >= 0 && stop.distanceM <= WINDOW_M ? { aheadM: stop.distanceM, codeKmh: Math.min(fastestKmh(stop.distanceM, rules), mostKmh === null ? Infinity : Math.floor(mostKmh / 5 + 1e-9) * 5) } : null }
 }

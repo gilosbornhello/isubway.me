@@ -4,6 +4,7 @@ import type { ExteriorPath } from './exterior-path.ts'
 import type { Section, TrackFrame, Vec3 } from './frame.ts'
 import { finish, type Finish } from './materials.ts'
 import { createPantographs, drawShoes } from './power-train.ts'
+import { drawnInOf } from './rail-gauge.ts'
 import { drawBogie, drawCooler, drawCoupling, drawDoorTrim, drawSideDisplay, drawSideLines, drawUnderfloor, type Panel } from './rail-car.ts'
 import { createTrain, DOOR, skirtOf, TRAIN, type Car, type TrainLayout, type VehicleShape } from './station.ts'
 import { createSurfaceMesh, type Corner, type Pen } from './track-mesh.ts'
@@ -114,14 +115,14 @@ function drawTyres(pen: Pen, lengthM: number): void {
 }
 
 /** 一节车的附件，坐标与 drawCar 相同：x 向右，y 离轨面，z 往后 */
-function drawDetails(pen: Pen, car: Car, doorsM: readonly number[], { widthM, heightM: topM, isTyred = false, front, mark }: ExteriorShape, hasRightDoors: boolean, hasShoes: boolean): void {
+function drawDetails(pen: Pen, car: Car, doorsM: readonly number[], { widthM, heightM: topM, isTyred = false, front, mark }: ExteriorShape, hasRightDoors: boolean, path?: ExteriorPath): void {
   const lengthM = car.rearM - car.frontM, middleM = (car.frontM + car.rearM) / 2, halfM = widthM / 2, bogieM = Math.min(BOGIE.centreM, lengthM / 2 - BOGIE.endM)
   const put: Panel = (corners, face) => panel(pen, corners, face), doors = doorsM.map((m) => m - middleM)
   if (isTyred) drawTyres(pen, lengthM)
   else {
     for (const bogieZ of [-bogieM, bogieM]) {
-      drawBogie(put, bogieZ)
-      if (hasShoes) drawShoes(pen, bogieZ, block)
+      drawBogie(put, bogieZ, path ? drawnInOf(path) : 0)
+      if (path?.supply === 'third-rail') drawShoes(pen, bogieZ, block, path)
     }
     drawUnderfloor(put, 2 * (bogieM - 2), halfM, skirtOf({ isTyred }))
   }
@@ -209,7 +210,7 @@ export function createExteriorTrain(frame: TrackFrame, vehicle: ExteriorShape, m
     const cars = layout.cars.flatMap((car, index) => (kindOf(car) === kind ? [{ car, index }] : [])), [first] = cars
     if (!first) throw new Error('编组是空的')
     const surface = createSurfaceMesh(DETAIL_QUADS, material), doors = layout.doors.filter((m) => m > first.car.frontM && m < first.car.rearM)
-    surface.refill(here, new Sphere(), (pen) => drawDetails(pen, first.car, doors, vehicle, hasRightDoors, path?.supply === 'third-rail'))
+    surface.refill(here, new Sphere(), (pen) => drawDetails(pen, first.car, doors, vehicle, hasRightDoors, path))
     const mesh = new InstancedMesh(surface.mesh.geometry, material, cars.length)
     mesh.frustumCulled = false
     return { mesh, cars }

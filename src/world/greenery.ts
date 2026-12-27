@@ -1,15 +1,16 @@
-import { BufferAttribute, BufferGeometry, DataTexture, Mesh, NearestFilter, RedFormat, type Material } from 'three'
-import type { CityMask } from '../line/shanghai-mask.ts'
-import type { StreetTile, StreetTiles } from '../line/street-tiles.ts'
+import { BufferAttribute, BufferGeometry, DataTexture, LinearFilter, Mesh, NearestFilter, RGFormat, type Material } from 'three'
+import type { AreaKind, StreetTile, StreetTiles } from '../line/street-tiles.ts'
 import type { Cell } from './city-blocks.ts'
 import { chance } from './city-districts.ts'
 import type { Flat } from './city-geometry.ts'
+import { areaM2 } from './building-shape.ts'
 import { cropped, type Cropped, type Lot, type Sight } from './city-sight.ts'
 import { keepParked } from './green-fill.ts'
 import { pavingGeometry, plotGeometry, type Plot } from './green-ground.ts'
 import type { Green, Placement } from './green-layer.ts'
 import { growTile, type Grown } from './green-real.ts'
-import { createRoom, isInRing, type Room } from './green-room.ts'
+import { HERE } from './green-species.ts'
+import { createRoom, isInRing, type Room, type RoomMask } from './green-room.ts'
 import { yardOf, type IsFree, type Trails } from './green-yards.ts'
 
 // 镜头走到哪里，哪里的真实地块、树和小件就摆出来；走远了收掉。没有真实数据的地方用示意的院子。
@@ -18,7 +19,7 @@ export interface GreeneryOptions {
   readonly green: Green
   readonly tiles: StreetTiles | null
   /** 只管海、地标和轨道 */
-  readonly mask: Pick<CityMask, 'coverAt' | 'isOnLine'>
+  readonly mask: RoomMask
   /** 没有真实数据时能不能放小件：示意的街道、江河、轨道都要让开 */
   readonly isOpen: IsFree
   /** 江边的栏杆、桥下的灌木能不能放 */
@@ -34,7 +35,7 @@ export interface GreeneryOptions {
 export interface Greenery {
   /** 先地块后水面：高架下的绿化带画在两者之间，过江时才不会盖住水 */
   readonly sheets: readonly Mesh[]
-  update(view: { readonly focus: Flat; readonly eye: Flat; readonly isNear: boolean; readonly sight: Sight | null }): void
+  update(view: { readonly focus: Flat; readonly eye: Flat; readonly isNear: boolean; readonly sight: Sight | null; /** 见 CityView.workMs */ readonly workMs?: number }): void
   readonly isSettled: boolean
   /** 已经读到的都摆好了。还在路上的数据不算，所以不用等网络 */
   readonly isAtRest: boolean
@@ -48,21 +49,78 @@ const ROOM_M = 760
 const THINGS = { reachM: 235, moveM: 36, yardM: 190 } as const
 const WORK_MS = 1.6, MOST_YARDS = 160
 
-/** 哪些格子已经画上真实水面：示意宽度的江在这些格子里不画 */
+/** 一格里真农田至少多少平方米、又比楼和建成的用地加起来多，没画全的地方才补成田。推定：上海远郊有成片田的格子多在 10 公顷以上，建成区几乎没有 */
+const FARM = { leastM2: 100_000, built: ['residential', 'industrial', 'commercial', 'school', 'construction'] as readonly string[] } as const
+export function isFarmland({ areas, buildings }: Pick<StreetTile, 'areas' | 'buildings'>): boolean {
+  const sum = (own: readonly { readonly ring: readonly Flat[] }[]): number => own.reduce((all, { ring }) => all + areaM2(ring), 0), farmM2 = sum(areas.filter(({ kind }) => kind === 'farmland'))
+  return farmM2 >= FARM.leastM2 && farmM2 > sum(areas.filter(({ kind }) => FARM.built.includes(kind))) + sum(buildings)
+}
+/** 每格两样。红：已经画上真实水面，示意宽度的江在这些格子里不画；绿：这里是田。没有资料的格子跟着挨着的走 */
 export const REAL_MAP = { px: 256, cellM: 1000 } as const
-export function createRealMap(): { readonly texture: DataTexture; set(tile: StreetTile, isOn: boolean): void } {
-  const data = new Uint8Array(REAL_MAP.px ** 2), texture = new DataTexture(data, REAL_MAP.px, REAL_MAP.px, RedFormat)
+/**
+ * 没有登记用地的空地是什么颜色：照读好的街区里林、草、田和裸地各占几成调，一格一公里，连着挨着的几格一起平均，越远越淡回底色。
+ * 颜色是推定，不说那里就是林子或田
+ */
+const TONE = { reach: 4, enoughM2: 200_000, nature: { wood: 'wood', park: 'wood', garden: 'wood', grass: 'grass', wetland: 'grass', farmland: 'farm', construction: 'bare' } as Readonly<Partial<Record<AreaKind, 'wood' | 'grass' | 'farm' | 'bare'>>> } as const
+const between = (a: readonly number[], b: readonly number[]): number[] => a.map((v, i) => (v + (b[i] ?? 0)) / 2)
+/** 四种地远看的平均色，和 green-ground.ts 画出来的一样 */
+function tonesNow(): Readonly<Record<'wood' | 'grass' | 'farm' | 'bare', readonly number[]>> {
+  const { turf, crops } = HERE.ground, grass = between(turf[0] ?? [], turf[1] ?? [])
+  return { grass, wood: grass.map((v, i) => v * ([0.7, 0.77, 0.65][i] ?? 1)), farm: [0, 1, 2].map((i) => crops.reduce((sum, [share, own]) => sum + share * (own[i] ?? 0), 0)), bare: [0.6, 0.525, 0.4] }
+}
+/** 一格的颜色和天然地占几成。空地上什么都没读到就不作数 */
+export function toneOf({ areas, buildings }: Pick<StreetTile, 'areas' | 'buildings'>): { readonly color: readonly number[]; readonly nature: number; readonly weight: number } {
+  const tones = tonesNow(), color = [0, 0, 0]
+  let natural = 0, built = buildings.reduce((all, { ring }) => all + areaM2(ring), 0)
+  for (const { kind, ring } of areas) {
+    const own = TONE.nature[kind], m2 = areaM2(ring)
+    if (own) { natural += m2; tones[own].forEach((v, i) => { color[i] = (color[i] ?? 0) + v * m2 }) } else if (kind !== 'water') built += m2
+  }
+  const all = natural + built
+  return { color: color.map((v) => v / (natural || 1)), nature: all > 0 ? natural / all : 0, weight: Math.min(1, all / TONE.enoughM2) }
+}
+export function createRealMap(): { readonly texture: DataTexture; /** 空地的颜色，已经乘过浓淡；第四个数是浓淡 */ readonly tone: DataTexture; set(tile: StreetTile, isOn: boolean): void; /** 读好的几格里哪些是田 */ farm(tiles: readonly StreetTile[]): void } {
+  const data = new Uint8Array(REAL_MAP.px ** 2 * 2), texture = new DataTexture(data, REAL_MAP.px, REAL_MAP.px, RGFormat), known = new Set<number>()
+  const shades = new Uint8Array(REAL_MAP.px ** 2 * 4), tone = new DataTexture(shades, REAL_MAP.px, REAL_MAP.px), sums = new Float32Array(REAL_MAP.px ** 2 * 5)
+  tone.minFilter = tone.magFilter = LinearFilter
+  const indexOf = ({ box: [west, north, east, south] }: StreetTile): number => { const half = REAL_MAP.px / 2; return (Math.floor((north + south) / 2 / REAL_MAP.cellM) + half) * REAL_MAP.px + Math.floor((west + east) / 2 / REAL_MAP.cellM) + half }
   texture.minFilter = texture.magFilter = NearestFilter
   texture.needsUpdate = true
-  return { texture, set({ box: [west, north, east, south] }, isOn) { const half = REAL_MAP.px / 2, i = Math.floor((west + east) / 2 / REAL_MAP.cellM) + half, j = Math.floor((north + south) / 2 / REAL_MAP.cellM) + half; data[j * REAL_MAP.px + i] = isOn ? 255 : 0; texture.needsUpdate = true } }
+  /** 新读好的一格，往四周各摊几格。先读哪一格，结果都一样 */
+  function spread(tile: StreetTile): void {
+    const { color, nature, weight } = toneOf(tile), at = indexOf(tile)
+    if (weight === 0) return
+    for (let j = -TONE.reach; j <= TONE.reach; j++) for (let i = -TONE.reach; i <= TONE.reach; i++) {
+      const by = at + j * REAL_MAP.px + i, w = weight * Math.max(0, 1 - Math.hypot(i, j) / (TONE.reach + 0.5)) ** 2
+      if (w === 0 || by < 0 || by >= REAL_MAP.px ** 2) continue
+      for (const [k, v] of [...color.map((own) => own * nature), nature, 1].entries()) sums[by * 5 + k] = (sums[by * 5 + k] ?? 0) + v * w
+      const all = sums[by * 5 + 4] ?? 1, much = Math.min(1, all) / all
+      for (let k = 0; k < 4; k++) shades[by * 4 + k] = Math.round((sums[by * 5 + k] ?? 0) * much * 255)
+    }
+  }
+  return {
+    texture, tone,
+    set(tile, isOn) { data[indexOf(tile) * 2] = isOn ? 255 : 0; texture.needsUpdate = true },
+    farm(tiles) {
+      const fresh = tiles.filter((tile) => !known.has(indexOf(tile)))
+      for (const tile of fresh) { spread(tile); known.add(indexOf(tile)); data[indexOf(tile) * 2 + 1] = isFarmland(tile) ? 255 : 0 }
+      for (const tile of fresh) if (isFarmland(tile)) for (const j of [-1, 0, 1]) for (const i of [-1, 0, 1]) { const by = indexOf(tile) + j * REAL_MAP.px + i; if (!known.has(by)) data[by * 2 + 1] = 255 }
+      if (fresh.length > 0) texture.needsUpdate = tone.needsUpdate = true
+    },
+  }
 }
 
-type Split = readonly [land: BufferGeometry, water: BufferGeometry]
+type Split = readonly [land: BufferGeometry, banks: BufferGeometry, water: BufferGeometry]
+/** 第二张先铺各处的石岸、再铺各处的水面：登记过的湖和江盖得住街区里旧的岸线 */
+export const stacked = (splits: readonly Split[], sheet: number): BufferGeometry[] => (sheet === 0 ? [0] : [1, 2]).flatMap((layer) => splits.flatMap((own) => own[layer] ?? []))
 const isLate = ({ kind, isLate: isOver }: Plot): boolean => isOver === true || kind === 'water' || kind === 'railway'
 /** 水面和铁路用地后画：高架下和轨道边的绿化带排在两层中间，伸不进江里和站场里 */
-const split = (plots: readonly Plot[]): Split => [plotGeometry(plots.filter((plot) => !isLate(plot))), plotGeometry(plots.filter(isLate))]
+export function split(plots: readonly Plot[]): Split {
+  const late = plots.filter(isLate)
+  return [plotGeometry(plots.filter((plot) => !isLate(plot))), plotGeometry(late, 'banks'), plotGeometry(late, 'rest')]
+}
 /** 示意的树不种在这些真实地块上 */
-const BARE: readonly Plot['kind'][] = ['pitch', 'parking', 'construction', 'farmland', 'plaza', 'water', 'railway']
+const BARE: readonly Plot['kind'][] = ['pitch', 'parking', 'construction', 'farmland', 'plaza', 'water', 'railway', 'wetland']
 interface Shown { readonly tile: StreetTile; readonly grown: Grown; readonly geometries: Split; readonly paving: BufferGeometry; readonly room: Room; readonly lots: readonly Lot[] }
 /** 密林每格留这么多棵画到最远，其余的走近了才有。远处树冠本来就连成一片 */
 const DENSE = { cellM: 48, most: 8 } as const
@@ -80,11 +138,11 @@ const awayM = ({ box: [west, north, east, south] }: StreetTile, { x, z }: Flat):
 
 export function createGreenery({ green, tiles, mask, isOpen, isBeside, cellsNear, trails, fixed, material, orders }: GreeneryOptions, real: ReturnType<typeof createRealMap>): Greenery {
   const shown = new Map<StreetTile, Shown>(), yards = new Map<number, readonly Placement[]>(), base = split(fixed)
-  const sheets = base.map((own, i) => { const mesh = new Mesh(joined([own]), material); mesh.renderOrder = orders[i] ?? 0; mesh.matrixAutoUpdate = false; return mesh })
+  const sheets = orders.map((order, i) => { const mesh = new Mesh(joined(stacked([base], i)), material); mesh.renderOrder = order; mesh.matrixAutoUpdate = false; return mesh })
   let crops: readonly Cropped[] = sheets.map(cropped), work: Generator<void> | null = null, room: Room | null = null, thingsAt: Flat | null = null, isDisposed = false, wantedAt: Flat | null = null, isWanting = false, needsThings = true, isTending = false
 
   function redraw(): void {
-    sheets.forEach((mesh, i) => { mesh.geometry.dispose(); mesh.geometry = joined([...(i === 0 ? [...shown.values()].map(({ paving }) => paving) : []), ...[base, ...[...shown.values()].map(({ geometries }) => geometries)].flatMap((own) => own[i] ?? [])]) })
+    sheets.forEach((mesh, i) => { mesh.geometry.dispose(); mesh.geometry = joined([...(i === 0 ? [...shown.values()].map(({ paving }) => paving) : []), ...stacked([base, ...[...shown.values()].map(({ geometries }) => geometries)], i)]) })
     crops = sheets.map(cropped)
   }
 
@@ -141,15 +199,15 @@ export function createGreenery({ green, tiles, mask, isOpen, isBeside, cellsNear
   }
 
   /** 要数据、收远处、长近处，一帧只做一小会儿 */
-  function tend(focus: Flat, eye: Flat): void {
+  function tend(focus: Flat, eye: Flat, workMs: number, isHurried: boolean): void {
     if (tiles && !isWanting && !(wantedAt && Math.hypot(focus.x - wantedAt.x, focus.z - wantedAt.z) < 60)) {
       wantedAt = { x: focus.x, z: focus.z }
       isWanting = true
-      void tiles.want(focus.x, focus.z, TILE.wantM).finally(() => { isWanting = false })
+      void tiles.want(focus.x, focus.z, TILE.wantM).then(() => { if (!isDisposed) real.farm(tiles.near(focus.x, focus.z, TILE.wantM)) }).finally(() => { isWanting = false })
     }
     if (!work) choose(focus, eye)
     const startMs = performance.now()
-    while (work && performance.now() - startMs < WORK_MS) if (work.next().done) work = null
+    while (work && performance.now() - startMs < workMs) if (work.next().done) { work = null; if (isHurried) choose(focus, eye) }
     // 还有下一件就先排上，免得中间有一帧看着像做完了
     if (!work) choose(focus, eye)
   }
@@ -165,10 +223,10 @@ export function createGreenery({ green, tiles, mask, isOpen, isBeside, cellsNear
     get isSettled() { return work === null && !isWanting && !needsThings },
     get isAtRest() { return !isTending || (work === null && !needsThings) },
     count: () => green.count(),
-    update({ focus, eye, isNear, sight }) {
+    update({ focus, eye, isNear, sight, workMs }) {
       if (isDisposed) return
       isTending = isNear
-      if (isNear) tend(focus, eye)
+      if (isNear) tend(focus, eye, workMs ?? WORK_MS, workMs !== undefined)
       // 放在最后：刚重拼的网格当帧就要裁，不然会有一帧画出全城
       for (const crop of crops) crop.crop(sight)
     },
@@ -180,6 +238,7 @@ export function createGreenery({ green, tiles, mask, isOpen, isBeside, cellsNear
       yards.clear()
       for (const own of [...base, ...sheets.map(({ geometry }) => geometry)]) own.dispose()
       real.texture.dispose()
+      real.tone.dispose()
     },
   }
 }

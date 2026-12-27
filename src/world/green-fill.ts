@@ -28,8 +28,8 @@ const SIZE: Readonly<Record<Module, readonly [number, number]>> = { dock: [36, 2
 const MIX: Readonly<Record<Use, readonly Module[]>> = {
   works: ['dock', 'crates', 'heap', 'cars', 'dock', 'lawn', 'heap', 'green'], shops: ['cars', 'bed', 'lawn', 'bed', 'ramp', 'green'], homes: ['lawn', 'play', 'cars', 'lawn', 'bikes', 'green'], school: ['lawn', 'flag', 'bed', 'lawn', 'bikes', 'green'], waste: ['copse', 'copse', 'crops', 'copse', 'copse'],
 }
-/** 有的城没地块的地方多半是硬地：院子和窄巷，不是荒地 */
-const isHardTown = (): boolean => (LAID?.openPaved ?? 0) > 0.5
+/** 写了硬地占几成、又不算少的城，没地块的地方是院子和窄巷，不是荒地 */
+const isHardTown = (): boolean => (LAID?.openPaved ?? 0) > 0.2
 const HARD: readonly Module[] = ['cars', 'green', 'copse', 'green', 'copse']
 const CELL_M = 5, GAP_M = 3, BLOCK_M = 250, REACH_M = 3.2, LEAST_RUN_M = 28, LEAST_CELLS = 24, FRONT_M = 260, UNASKED = 0, OPEN = 1, TAKEN = 2, NOBODY = -1
 /** 一步里最多问这么多个格子，一步不到 1 毫秒 */
@@ -77,8 +77,8 @@ export function* fillTile(tile: StreetTile, plots: readonly Plot[], aprons: read
   for (let k = 0; k < side * side; k++) { const i = Math.round((k % side + 0.5) * CELL_M / paving.stepM), j = Math.round((Math.floor(k / side) + 0.5) * CELL_M / paving.stepM), at = j * paving.many + i; if ((paving.shares[at] ?? 0) < 0.5 || (paving.grassy[at] ?? 0) <= GRASS_M) owner[k] = NOBODY }
   yield
   const fronts = aprons.filter((own) => own.kind === 'plaza')
-  for (const [i, { kind, ring, isOpen, isLate = false }] of [...fronts, ...plots].entries()) {
-    const use = isOpen ? undefined : USE[kind]
+  for (const [i, { kind, ring, isOpen, isBare, isLate = false }] of [...fronts, ...plots].entries()) {
+    const use = isOpen || isBare ? undefined : USE[kind]
     paint(owner, side, west, north, ring, use ? sites.length : NOBODY)
     // 紧挨着车站的商业地块也算站前
     const isFront = i < fronts.length || use === 'shops' && fronts.some((own) => { const { x, z } = frameOf(own.ring); return ring.some((p) => Math.hypot(p.x - x, p.z - z) < FRONT_M) })
@@ -171,7 +171,7 @@ export function* fillTile(tile: StreetTile, plots: readonly Plot[], aprons: read
       const corner = inside(site.frame, u, v)
       if (!isOpenAt(site, corner.x, corner.z)) continue
       // 草地上疏疏落落的才像，不排成行
-      if (use === 'waste' && chance(seed + j, i, 146) > 0.12) continue
+      if (use === 'waste' && chance(seed + j, i, 146) > (isHardTown() ? 0.3 : 0.12)) continue
       const first = Math.floor(chance(seed + j, i, 143) * mix.length)
       for (let k = 0; k < mix.length; k++) {
         const what = mix[(first + k) % mix.length] ?? 'green', [longM, deepM] = SIZE[what]

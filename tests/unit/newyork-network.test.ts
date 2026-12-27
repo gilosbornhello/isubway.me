@@ -6,6 +6,7 @@ import type { LimitPack } from '../../src/line/metro-limits.ts'
 import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import { readFiles } from '../../tools/city-packs.ts'
 import { cityOf, lineFiles } from '../helpers/city.ts'
+import { plainCity } from '../helpers/plain-network.ts'
 
 // 纽约全网。每个车次一行，只算工作日白天的走法；7 号线慢车自己的细账在 newyork.test.ts，开车在 newyork-ride.test.ts。
 const files = readFiles('newyork'), pack = files.pack as CityPack, network = files.network as CityNetwork, limits = files.limits as LimitPack, city = cityOf(files)
@@ -49,10 +50,14 @@ const englishOf = new Map(network.stations.map(({ id, name }) => [id, name.en]))
 /** 这个车次两个方向在这座站各开哪一侧，头一个是离开站表头一站的方向 */
 const sidesAt = (line: string, station: string) => routesOf(line).map(({ id, stops }) => city.sideOf(id, stops.find((stop) => englishOf.get(stop.station) === station)?.station ?? assert.fail(`${line} ${station}`)))
 
-// 7 号线后来只多了地图轨道上写的限速。头一个哈希不含限速，由没做全网之前那一版的资料照同一算法算出
+// 7 号线后来只多了地图轨道上写的限速，和按位置套上去的隧道、桥（对着没套之前的线网核）。头一个哈希不含限速，由没做全网之前那一版的资料照同一算法算出
 test('7 号线慢车除了限速都和原来一字不差：站、轨道、开门侧、站台、配车、供电', async () => {
-  const own = lineFiles(files, '7'), of = (value: unknown) => value as Record<string, unknown> // 只取来算哈希，不看里面是什么
-  const { lines, stations, routes, tracks } = own.network as CityNetwork, { caps, ...facts } = lineOf('7')
+  const own = lineFiles({ ...files, network: plainCity('newyork', network.hash) }, '7'), of = (value: unknown) => value as Record<string, unknown> // 只取来算哈希，不看里面是什么
+  const { lines, stations, routes, tracks } = own.network as CityNetwork, { caps, missing, ...rest } = lineOf('7')
+  // 后来补写的一条说明：往法拉盛因为施工跳过两站。摘出来，别的照旧比
+  const [first, closed, ...others] = missing ?? [], facts = { ...rest, missing: [first] }
+  assert.match(closed?.what ?? '', /往法拉盛的慢车因为施工跳过 52 街和 69 街/)
+  assert.equal(others.length, 0)
   const kept = { pack: facts, lines, stations, routes: routes.map((route) => ({ ...route, tracks: route.tracks.map((index) => tracks[index]) })), doors: of(own.doors).lines, forms: { lines: of(own.forms).lines, notes: of(own.forms).notes }, fleets: of(own.fleets).fleets, power: of(own.power).lines }
   assert.equal(await contentHash(kept), '3802f3774ccafedab7e1da3103ab2db1584ddf38153af5ee3ff91bc2e212336a')
   assert.equal(await contentHash({ caps, limits: of(own.limits).routes }), '31e989033955e7a2279f488d5408f00c9cd1f4e42eb019657f5c239527c7f8a5')

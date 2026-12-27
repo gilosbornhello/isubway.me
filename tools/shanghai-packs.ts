@@ -10,6 +10,7 @@ import { buildSampleLink } from './shanghai-link.ts'
 import { buildNetwork, type Draft } from './shanghai-network.ts'
 import { ATTRIBUTION, LICENSE, SOURCE_NAMES, type SourceFile } from './shanghai-source.ts'
 import { applyHeights, applySupplements, SUPPLEMENT_NAMES, type HeightFile, type SupplementFiles } from './shanghai-supplements.ts'
+import { readStructures, withStructures } from './track-structures.ts'
 
 const data = new URL('../data/', import.meta.url)
 export const packUrl = (name: string) => new URL(`shanghai/${name}.json`, data)
@@ -49,7 +50,7 @@ export async function buildPacks(): Promise<Packs> {
   const { origin, polyline } = read('lines/cn-shanghai-1/alignment.seed.json')
   const files = readCitySources(), supplements = readSupplements()
   const corrections = readCorrections(), berths = readBerths()
-  const draft = buildNetwork(files.metro, origin, HEAD, corrections, berths)
+  const draft = withStructures(buildNetwork(files.metro, origin, HEAD, corrections, berths), readStructures('shanghai'))
   const sampleLink = buildSampleLink(draft, polyline, await loadLine(read('lines/cn-shanghai-1/line.json')))
   const packs = {
     network: await seal<ShanghaiNetwork>({ ...draft, sampleLink }),

@@ -1,0 +1,1321 @@
+{
+  "schema": "itrain.city-fleets/1",
+  "version": "0.1.0",
+  "note": "每条线一种代表列车，别的写在 remark。topKmh 是全线最高速度，不是任何一段的限速。",
+  "sources": {
+    "design": {
+      "title": "本项目推定",
+      "publisher": "isubway.me",
+      "url": "docs/07-城市包格式.md",
+      "date": "2026-12-25",
+      "accessed": "2026-12-25",
+      "scope": "没有查到资料、为了能玩而定，可以整项替换",
+      "licence": "本项目",
+      "level": "inferred",
+      "reuse": "open"
+    },
+    "ko-dx": {
+      "title": "신분당선",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=42145056",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "新盆唐线：站表、里程、开通日期、行车方向、走法。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-1": {
+      "title": "서울교통공사 1000호대 VVVF 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=43003841",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "서울교통공사 1000호대 VVVF 전동차：编组、尺寸、最高速度、加减速度、车载信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-2": {
+      "title": "서울교통공사 2000호대 VVVF 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=43034278",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "서울교통공사 2000호대 VVVF 전동차：编组、尺寸、最高速度、加减速度、车载信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-3": {
+      "title": "서울교통공사 3000호대 VVVF 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=42998862",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "서울교통공사 3000호대 VVVF 전동차：编组、尺寸、最高速度、加减速度、车载信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-4": {
+      "title": "서울교통공사 4000호대 VVVF 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=43009405",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "서울교통공사 4000호대 VVVF 전동차：编组、尺寸、最高速度、加减速度、车载信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-5": {
+      "title": "서울교통공사 5000호대 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=43002440",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "서울교통공사 5000호대 전동차：编组、尺寸、最高速度、加减速度、车载信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-6": {
+      "title": "서울교통공사 6000호대 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=42663821",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "서울교통공사 6000호대 전동차：编组、尺寸、最高速度、加减速度、车载信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-7": {
+      "title": "서울교통공사 7000호대 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=42649406",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "서울교통공사 7000호대 전동차：编组、尺寸、最高速度、加减速度、车载信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-8": {
+      "title": "서울교통공사 8000호대 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=42645401",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "서울교통공사 8000호대 전동차：编组、尺寸、最高速度、加减速度、车载信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-9": {
+      "title": "서울시메트로9호선 9000호대 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=42748161",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "서울시메트로9호선 9000호대 전동차：编组、尺寸、最高速度、加减速度、车载信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    },
+    "car-dx": {
+      "title": "신분당선 D000호대 전동차",
+      "publisher": "韩文维基百科编者",
+      "url": "https://ko.wikipedia.org/w/index.php?oldid=42305978",
+      "date": "2026-12-25 访问",
+      "accessed": "2026-12-25",
+      "scope": "신분당선 D000호대 전동차：编组、尺寸、最高速度、加减速度、车载信号。二手资料，不是运营方确认",
+      "licence": "CC BY-SA 4.0",
+      "level": "public",
+      "reuse": "open"
+    }
+  },
+  "classes": {
+    "1000 型": {},
+    "2000 型": {},
+    "3000 型": {},
+    "4000 型": {},
+    "4000 型直流车": {},
+    "5000 型": {},
+    "6000 型": {},
+    "7000 型": {},
+    "8000 型": {},
+    "9000 型": {},
+    "D000 型": {}
+  },
+  "fleets": {
+    "s1-1000": {
+      "line": "s1",
+      "remark": "地铁段和国铁段都有铁道公社的 311000 型在跑",
+      "type": {
+        "value": "1000 型",
+        "level": "public",
+        "source": "car-1",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-1",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "public",
+        "source": "car-1",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 195.0,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "条目写一节 19.5 m，10 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "public",
+        "source": "car-1",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.75,
+        "level": "public",
+        "source": "car-1",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "car-1",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-1",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-1",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-1",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      }
+    },
+    "s2-2000": {
+      "line": "s2",
+      "type": {
+        "value": "2000 型",
+        "level": "public",
+        "source": "car-2",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 195.0,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到车长，借同一家的 1000 型，一节 19.5 m，10 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到宽度，借同一家的 1000 型"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "car-5",
+        "note": "这种车没有查到高度，借同一家的 5000 型"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 90,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      }
+    },
+    "s2s-2000": {
+      "line": "s2s",
+      "type": {
+        "value": "2000 型",
+        "level": "public",
+        "source": "car-2",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 4,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 78.0,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到车长，借同一家的 1000 型，一节 19.5 m，4 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到宽度，借同一家的 1000 型"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "car-5",
+        "note": "这种车没有查到高度，借同一家的 5000 型"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 90,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      }
+    },
+    "s2k-2000": {
+      "line": "s2k",
+      "type": {
+        "value": "2000 型",
+        "level": "public",
+        "source": "car-2",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.0,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到车长，借同一家的 1000 型，一节 19.5 m，6 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到宽度，借同一家的 1000 型"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "car-5",
+        "note": "这种车没有查到高度，借同一家的 5000 型"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 90,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-2",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      }
+    },
+    "s3-3000": {
+      "line": "s3",
+      "type": {
+        "value": "3000 型",
+        "level": "public",
+        "source": "car-3",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-3",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "public",
+        "source": "car-3",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 195.0,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到车长，借同一家的 1000 型，一节 19.5 m，10 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到宽度，借同一家的 1000 型"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "car-5",
+        "note": "这种车没有查到高度，借同一家的 5000 型"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-3",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-3",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-3",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-3",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      }
+    },
+    "s4-4000": {
+      "line": "s4",
+      "remark": "过南泰岭的车要能用直流和交流两种电，首尔交通公社 52 列里有 26 列能，另有铁道公社的 341000 型 30 列。只能用直流的车到舍堂或南泰岭为止",
+      "type": {
+        "value": "4000 型",
+        "level": "public",
+        "source": "car-4",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-4",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 195.0,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到车长，借同一家的 1000 型，一节 19.5 m，10 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到宽度，借同一家的 1000 型"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "car-5",
+        "note": "这种车没有查到高度，借同一家的 5000 型"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 100,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second",
+        "note": "ATS 区段（安山线）100，ATC 区段 80"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      }
+    },
+    "s4-4000-short": {
+      "line": "s4",
+      "remark": "只能用直流，到舍堂或南泰岭为止",
+      "type": {
+        "value": "4000 型直流车",
+        "level": "public",
+        "source": "car-4",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-4",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 10,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 195.0,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到车长，借同一家的 1000 型，一节 19.5 m，10 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到宽度，借同一家的 1000 型"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "car-5",
+        "note": "这种车没有查到高度，借同一家的 5000 型"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second",
+        "note": "ATC 区段"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-4",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      }
+    },
+    "s5-5000": {
+      "line": "s5",
+      "type": {
+        "value": "5000 型",
+        "level": "public",
+        "source": "car-5",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-5",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 156.0,
+        "level": "inferred",
+        "source": "car-5",
+        "note": "条目写一节 19.5 m，8 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      }
+    },
+    "s5m-5000": {
+      "line": "s5m",
+      "type": {
+        "value": "5000 型",
+        "level": "public",
+        "source": "car-5",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-5",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 156.0,
+        "level": "inferred",
+        "source": "car-5",
+        "note": "条目写一节 19.5 m，8 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-5",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      }
+    },
+    "s6-6000": {
+      "line": "s6",
+      "type": {
+        "value": "6000 型",
+        "level": "public",
+        "source": "car-6",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-6",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-6",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 156.0,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到车长，借同一家的 1000 型，一节 19.5 m，8 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "inferred",
+        "source": "car-1",
+        "note": "这种车没有查到宽度，借同一家的 1000 型"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "inferred",
+        "source": "car-5",
+        "note": "这种车没有查到高度，借同一家的 5000 型"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-6",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-6",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-6",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-6",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      }
+    },
+    "s7-7000": {
+      "line": "s7",
+      "remark": "一部分是 6000 型和仁川交通公社的车",
+      "type": {
+        "value": "7000 型",
+        "level": "public",
+        "source": "car-7",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-7",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 8,
+        "level": "public",
+        "source": "car-7",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 156.0,
+        "level": "inferred",
+        "source": "car-7",
+        "note": "条目写一节 19.5 m，8 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "public",
+        "source": "car-7",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "public",
+        "source": "car-7",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-7",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-7",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-7",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-7",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      }
+    },
+    "s8-8000": {
+      "line": "s8",
+      "type": {
+        "value": "8000 型",
+        "level": "public",
+        "source": "car-8",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-8",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-8",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.0,
+        "level": "inferred",
+        "source": "car-8",
+        "note": "条目写一节 19.5 m，6 节相加，没有算车钩"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "public",
+        "source": "car-8",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "public",
+        "source": "car-8",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-8",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-8",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-8",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-8",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      }
+    },
+    "s9-9000": {
+      "line": "s9",
+      "type": {
+        "value": "9000 型",
+        "level": "public",
+        "source": "car-9",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-9",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-9",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 118.85,
+        "level": "public",
+        "source": "car-9",
+        "hand": "second",
+        "note": "条目写的编组长度"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "public",
+        "source": "car-9",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "public",
+        "source": "car-9",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 80,
+        "level": "public",
+        "source": "car-9",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-9",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-9",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-9",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      }
+    },
+    "sdx-d000": {
+      "line": "sdx",
+      "type": {
+        "value": "D000 型",
+        "level": "public",
+        "source": "car-dx",
+        "hand": "second"
+      },
+      "motor": {
+        "value": "rotary",
+        "level": "public",
+        "source": "car-dx",
+        "hand": "second",
+        "note": "三相交流电动机"
+      },
+      "cars": {
+        "value": 6,
+        "level": "public",
+        "source": "car-dx",
+        "hand": "second"
+      },
+      "lengthM": {
+        "value": 117.85,
+        "level": "public",
+        "source": "car-dx",
+        "hand": "second",
+        "note": "条目写的编组长度"
+      },
+      "widthM": {
+        "value": 3.12,
+        "level": "public",
+        "source": "car-dx",
+        "hand": "second"
+      },
+      "heightM": {
+        "value": 3.6,
+        "level": "public",
+        "source": "car-dx",
+        "hand": "second"
+      },
+      "doorsPerCar": {
+        "value": 4,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到写明的数，按韩国 20 米级通勤车每侧四扇推"
+      },
+      "topKmh": {
+        "value": 90,
+        "level": "public",
+        "source": "ko-dx",
+        "hand": "second"
+      },
+      "startAccelMs2": {
+        "value": 0.83,
+        "level": "public",
+        "source": "car-dx",
+        "hand": "second",
+        "note": "写 3.0 km/h/s，换算"
+      },
+      "fullForceToKmh": {
+        "value": 40,
+        "level": "inferred",
+        "source": "design",
+        "note": "没有查到牵引曲线，取和本项目普通旋转电机车相同的 40"
+      },
+      "serviceBrakeMs2": {
+        "value": 0.97,
+        "level": "public",
+        "source": "car-dx",
+        "hand": "second",
+        "note": "写 3.5 km/h/s，换算"
+      },
+      "emergencyBrakeMs2": {
+        "value": 1.25,
+        "level": "public",
+        "source": "car-dx",
+        "hand": "second",
+        "note": "写 4.5 km/h/s，换算"
+      },
+      "automation": {
+        "value": "GoA4",
+        "level": "inferred",
+        "source": "ko-dx",
+        "note": "条目写全程无人自动驾驶，没有写等级"
+      }
+    }
+  },
+  "routes": {
+    "s1-cheongnyangni-to-guro-station": "s1-1000",
+    "s1-guro-station-to-cheongnyangni": "s1-1000",
+    "s2-inner": "s2-2000",
+    "s2-outer": "s2-2000",
+    "s2s-seongsu-to-sinseoldong": "s2s-2000",
+    "s2s-sinseoldong-to-seongsu": "s2s-2000",
+    "s2k-sindorim-to-kkachisan": "s2k-2000",
+    "s2k-kkachisan-to-sindorim": "s2k-2000",
+    "s3-ogeum-to-daehwa": "s3-3000",
+    "s3-daehwa-to-ogeum": "s3-3000",
+    "s3-ogeum-to-gupabal": "s3-3000",
+    "s3-gupabal-to-ogeum": "s3-3000",
+    "s3-suseo-to-gupabal": "s3-3000",
+    "s3-gupabal-to-suseo": "s3-3000",
+    "s4-jinjeop-to-oido": "s4-4000",
+    "s4-oido-to-jinjeop": "s4-4000",
+    "s4-jinjeop-to-sadang": "s4-4000-short",
+    "s4-sadang-to-jinjeop": "s4-4000-short",
+    "s4-buramsan-to-sadang": "s4-4000-short",
+    "s4-sadang-to-buramsan": "s4-4000-short",
+    "s5-banghwa-to-hanam-geomdansan": "s5-5000",
+    "s5-hanam-geomdansan-to-banghwa": "s5-5000",
+    "s5-banghwa-to-sangil-dong": "s5-5000",
+    "s5-sangil-dong-to-banghwa": "s5-5000",
+    "s5m-banghwa-to-macheon": "s5m-5000",
+    "s5m-macheon-to-banghwa": "s5m-5000",
+    "s6-eungam-to-sinnae": "s6-6000",
+    "s6-sinnae-to-eungam": "s6-6000",
+    "s6-eungam-to-bonghwasan": "s6-6000",
+    "s6-bonghwasan-to-eungam": "s6-6000",
+    "s7-jangam-to-seongnam": "s7-7000",
+    "s7-seongnam-to-jangam": "s7-7000",
+    "s7-jangam-to-onsu": "s7-7000",
+    "s7-onsu-to-jangam": "s7-7000",
+    "s7-dobongsan-to-seongnam": "s7-7000",
+    "s7-seongnam-to-dobongsan": "s7-7000",
+    "s7-dobongsan-to-onsu": "s7-7000",
+    "s7-onsu-to-dobongsan": "s7-7000",
+    "s8-byeollae-to-moran": "s8-8000",
+    "s8-moran-to-byeollae": "s8-8000",
+    "s9-gaehwa-to-vhs-medical-center": "s9-9000",
+    "s9-vhs-medical-center-to-gaehwa": "s9-9000",
+    "sdx-sinsa-to-gwanggyo": "sdx-d000",
+    "sdx-gwanggyo-to-sinsa": "sdx-d000"
+  },
+  "services": {}
+}

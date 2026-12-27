@@ -22,8 +22,10 @@ export function editsOf({ extract, corrections = [] }: CityPack, { routes }: Cit
     ...(extract.straights ?? []).map(({ from, to, relation }) => ({ kind: 'straights' as const, place: [from, to].sort().join('到'), lines: lineOf(relation) })),
     ...(extract.swaps ?? []).map(({ relations }) => ({ kind: 'swaps' as const, place: relations.join(), lines: relations.flatMap(lineOf) })),
     ...(extract.kinks ?? []).map(({ node, relation }) => ({ kind: 'kinks' as const, place: String(node), lines: lineOf(relation) })),
+    // 也是折点画得不准，和 kinks 算在一栏
+    ...(extract.corners ?? []).map(({ node, relation }) => ({ kind: 'kinks' as const, place: String(node), lines: lineOf(relation) })),
     ...corrections.filter(({ tag }) => tag === 'ways:order' || tag === 'members:order').map(({ element, tag, note }) => ({ kind: 'order' as const, place: tag === 'members:order' ? note ?? element : element, lines: lineOf(Number(element.split('/')[1])) })),
-    ...(extract.trims ?? []).map((own) => ({ kind: 'trims' as const, place: 'keep' in own ? [...own.keep].sort().join('到') : String(own.beyond), lines: lineOf(own.relation) })),
+    ...(extract.trims ?? []).map((own) => ({ kind: 'trims' as const, place: 'keep' in own ? [...own.keep].sort().join('到') : 'change' in own ? own.change : 'loop' in own ? own.loop : String(own.beyond), lines: lineOf(own.relation) })),
   ]
   const merged = new Map<string, CityEdit>()
   for (const own of all) { const key = `${own.kind} ${own.place}`, before = merged.get(key); merged.set(key, { ...own, lines: [...new Set([...before?.lines ?? [], ...own.lines])] }) }

@@ -5,12 +5,14 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { createRiverBridge } from '../src/line/river-bridge.ts'
 import { pathPoints } from '../src/line/shanghai-city.ts'
 import { createProjection } from '../src/line/shanghai-geo.ts'
+import { laidTracks } from '../src/line/round-tracks.ts'
 import { createShanghaiRoutes } from '../src/line/shanghai-route.ts'
 import type { ShanghaiNetwork } from '../src/line/shanghai-schema.ts'
 import { loadStreetTiles } from '../src/line/street-tiles-load.ts'
 import type { RealRoad } from '../src/line/street-tiles.ts'
 import { createTrackHeights } from '../src/world/city-heights.ts'
 import { readCitySources, readSupplements } from './shanghai-packs.ts'
+import { spotOn } from '../src/world/street-net.ts'
 import { readRise } from './city-rise.ts'
 import { decodeGeo } from './shanghai-source.ts'
 
@@ -129,18 +131,19 @@ const toLand = spread(nodes, lands, 4000)
 nodes.forEach((node, i) => { const m = toLand.get(i) ?? 4000, t = Math.min(1, m / RULE.rampM); node.y = RULE.landY + (RULE.usualY - RULE.landY) * t * t * (3 - 2 * t); node.capY = Math.min(RULE.landY + m * RULE.steepest, RULE.mostY) })
 
 // ---- 地上的轨道 ----
-const heights = createTrackHeights(network, readRise('shanghai')), rails: Rail[] = [], railEnds = new Map<string, number>(), seen = new Set<number>()
+const heights = createTrackHeights(network, readRise('shanghai')), rails: Rail[] = [], railEnds = new Map<string, number>(), seen = new Set<number>(), courses = laidTracks(network)
 for (const route of network.routes) { const heightAt = heights.along(route.id); for (const index of route.tracks) {
   const track = network.tracks[index]
   if (!track || seen.has(index)) continue
   seen.add(index)
-  let m = 0, last = -1
-  const startM = heights.startOf(route.id, index), line = pathPoints(track.points)
+  let last = -1
+  const startM = heights.startOf(route.id, index), course = courses(index), longM = course.at.at(-1) ?? 0, count = Math.max(1, Math.ceil(longM / RULE.stepM))
+  // 弯里的点很密，匀着取，不然同一处要算好几遍
+  const at = Array.from({ length: count + 1 }, (_, i) => longM * i / count), line = at.map((m) => spotOn(course, m))
   line.forEach((b, i) => {
     const a = line[i - 1] ?? b, longM = hypot(a, b), n = i === 0 ? 1 : Math.max(1, Math.ceil(longM / RULE.stepM))
     for (let s = 1; s <= n; s++) {
-      const p = { x: a.x + (b.x - a.x) * s / n, z: a.z + (b.z - a.z) * s / n }, byM = longM / n
-      m += byM
+      const p = { x: a.x + (b.x - a.x) * s / n, z: a.z + (b.z - a.z) * s / n }, byM = longM / n, m = (at[i - 1] ?? 0) + ((at[i] ?? 0) - (at[i - 1] ?? 0)) * s / n
       rails.push({ ...p, turnRad: Math.atan2(b.z - a.z, b.x - a.x), baseY: heightAt(startM + m), layer: Number(track.layerTag ?? 0) || 0, track: index, m, line: route.id.split('-')[0] ?? '', next: [] })
       const own = rails.length - 1
       if (last >= 0) link(rails, last, own, byM)

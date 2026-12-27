@@ -49,7 +49,7 @@ test('前车放行后越走越远：手算 10 秒走 50 米，26 秒走 288 米'
 })
 
 test('各线照资料里的信号制式分三类', () => {
-  assert.deepEqual(['1', '3', '4', '2', '10', 'pujiang'].map((line) => blockingOf(lineCabOf(line).signal.value)), ['fixed', 'quasi', 'quasi', 'moving', 'moving', 'moving'])
+  assert.deepEqual(['1', '3', '4', '2', '10', 'pujiang'].map((line) => blockingOf(lineCabOf(line).signal.value)), ['fixed', 'moving', 'moving', 'moving', 'moving', 'moving'])
 })
 
 /** 找一个种子，排出来正好只有这一件 */

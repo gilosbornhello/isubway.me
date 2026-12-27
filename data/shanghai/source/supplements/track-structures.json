@@ -1,0 +1,130 @@
+{
+ "schema": "itrain.track-structures/1",
+ "note": "地图写高架、另外两处公开资料写地面的轨道，画面按地面画，等级推定。两种说法并列写在每一条的 note 里。spans 是 [到多少米为止, 什么, 横向差]，里程从这段轨道靠西的一头量起；null 是照地图原来的写法。另有几段地图没写清、线网原来写未知的，照地图的层号和两头定，等级推定，每条写明 source；别的来源写过的一概不动。",
+ "sources": {
+  "wiki-east-changji": {
+   "title": "昌吉东路站（中文维基百科）",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%98%8C%E5%90%89%E4%B8%9C%E8%B7%AF%E7%AB%99&oldid=95838641",
+   "date": "2026-11-26",
+   "accessed": "2026-12-24",
+   "scope": "车站信息框：地面车站，地面站厅、高架站厅。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public"
+  },
+  "wiki-11": {
+   "title": "上海轨道交通11号线（中文维基百科）",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A11%E5%8F%B7%E7%BA%BF&oldid=95859797",
+   "date": "2026-11-27",
+   "accessed": "2026-12-25",
+   "scope": "地面区间写着昌吉东路东北到昌吉东路西南，高架区间从昌吉东路西南到花桥。编者汇编，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public"
+  },
+  "osm-structure": {
+   "title": "OpenStreetMap 上股道的隧道、桥、路堑、层号标签（Geofabrik 上海提取包 261224）",
+   "url": "https://download.geofabrik.de/asia/china/shanghai.html",
+   "caveat": "数据截至 2026-12-24，不代表实时；SHA-256 7b8a5d7f4228ba0262740fb236daea243b11f6d629cc2557f5dd784f612eca37",
+   "publisher": "OpenStreetMap contributors",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors",
+   "level": "inferred",
+   "date": "2026-12-25",
+   "accessed": "2026-12-25",
+   "scope": "线网里写未知的股道，逐条看标签"
+  }
+ },
+ "source": "wiki-east-changji",
+ "ways": [
+  {
+   "way": 68578440,
+   "lengthM": 2037.54,
+   "spans": [
+    [
+     1374.5,
+     null,
+     null
+    ],
+    [
+     2037.54,
+     "surface",
+     null
+    ]
+   ],
+   "note": "说法不同，并列写：地图把站台一段写成高架、在第 1 层；中文维基百科的车站条目写地面车站，线路条目写地面区间从昌吉东路东北到昌吉东路西南。横路昌吉东路在地图上是桥、在第 2 层，和地面的说法对得上。画面按地面画。地面段到站台西头外约 130 m 为止是推定，资料没有写到哪里"
+  },
+  {
+   "way": 68578439,
+   "lengthM": 2041.76,
+   "spans": [
+    [
+     1378.7,
+     null,
+     null
+    ],
+    [
+     2041.76,
+     "surface",
+     null
+    ]
+   ],
+   "note": "说法不同，并列写：地图把站台一段写成高架、在第 1 层；中文维基百科的车站条目写地面车站，线路条目写地面区间从昌吉东路东北到昌吉东路西南。横路昌吉东路在地图上是桥、在第 2 层，和地面的说法对得上。画面按地面画。地面段到站台西头外约 130 m 为止是推定，资料没有写到哪里"
+  },
+  {
+   "way": 1356811212,
+   "lengthM": 197.54,
+   "spans": [
+    [
+     197.54,
+     "surface",
+     null
+    ]
+   ],
+   "isWhole": true,
+   "note": "地图：tunnel=building_passage。两头都是地面，中间从房子底下穿过，照地面画，推定",
+   "source": "osm-structure"
+  },
+  {
+   "way": 1356811214,
+   "lengthM": 197.63,
+   "spans": [
+    [
+     197.63,
+     "surface",
+     null
+    ]
+   ],
+   "isWhole": true,
+   "note": "地图：tunnel=building_passage。两头都是地面，中间从房子底下穿过，照地面画，推定",
+   "source": "osm-structure"
+  },
+  {
+   "way": 414035316,
+   "lengthM": 285.53,
+   "spans": [
+    [
+     285.53,
+     "cutting",
+     null
+    ]
+   ],
+   "isWhole": true,
+   "note": "地图：layer=-1。没有写隧道；一头是洞口，一头是高架，在下面一层，照敞口的路堑画，推定",
+   "source": "osm-structure"
+  },
+  {
+   "way": 427782948,
+   "lengthM": 286.2,
+   "spans": [
+    [
+     286.2,
+     "cutting",
+     null
+    ]
+   ],
+   "isWhole": true,
+   "note": "地图：layer=-1。没有写隧道；一头是洞口，一头是高架，在下面一层，照敞口的路堑画，推定",
+   "source": "osm-structure"
+  }
+ ]
+}

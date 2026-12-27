@@ -1,6 +1,6 @@
 // 全网交路的位置查询。纯函数，只依赖已载入的数据包；没有高度，因为资料里没有埋深和桥高。
 import type { Provenance } from './schema.ts'
-import { unpackLine } from './shanghai-geo.ts'
+import { laidTracks } from './round-tracks.ts'
 import type { MetroRoute, RouteStop, ShanghaiNetwork, Structure } from './shanghai-schema.ts'
 
 /** 与驾驶画面同一坐标系：x 东、z 南（m）。朝向从正北顺时针，连续展开；环线每多走一圈差 2π */
@@ -9,7 +9,11 @@ export interface StructureSpan { fromM: number; toM: number; structure: Structur
 export interface StopRef extends RouteStop { index: number }
 /** distanceM 沿线量，站在前方为正 */
 export interface StopDistance extends StopRef { distanceM: number }
-export interface Transfer { line: string; station: string; route: string; m: number; sameStation: boolean }
+/** 怎么走过去：站内连通、要出站，null 是资料没有写 */
+export type Walk = 'inside' | 'outside' | null
+export interface Transfer { line: string; station: string; route: string; m: number; sameStation: boolean; /** 站名不同的换乘才有 */ walk?: Walk }
+/** 站名不同、资料写明能换的一组站，几座之间都能互相换 */
+export interface Interchange { readonly stations: readonly string[]; readonly walk: Walk }
 
 export interface RouteGeometry {
   id: string; info: MetroRoute; lengthM: number; loop: boolean
@@ -32,7 +36,7 @@ export interface RouteGeometry {
 export interface ShanghaiRoutes {
   /** service 是开法。不给就是站站停的车；大站车、直达车在几座站走的股道不同，里程也就不同 */
   route(id: string, service?: string): RouteGeometry
-  /** 在这座站能换到的全部交路，含本线其他方向和分支 */
+  /** 在这座站能换到的全部交路，含本线其他方向和分支。同名的在前，站名不同的在后，要出站的最后 */
   transfersAt(station: string): Transfer[]
 }
 
@@ -49,17 +53,15 @@ function get<T>(list: readonly T[], i: number): T {
 const wrapAngle = (rad: number) => rad - 2 * Math.PI * Math.round(rad / (2 * Math.PI))
 
 interface Vertex { x: number; z: number; m: number }
-type RouteData = Pick<ShanghaiNetwork, 'routes' | 'stations' | 'tracks' | 'nameGroups'>
+type RouteData = Pick<ShanghaiNetwork, 'routes' | 'stations' | 'tracks' | 'nameGroups'> & { readonly hash?: string | undefined }
 
 function readVertices(network: RouteData, route: MetroRoute): { vertices: Vertex[]; structures: StructureSpan[] } {
   const vertices: Vertex[] = [], structures: StructureSpan[] = []
   for (const index of route.tracks) {
     const track = get(network.tracks, index)
-    const fromM = vertices.at(-1)?.m ?? 0
-    for (const [xCm, yCm] of unpackLine(track.points).slice(vertices.length === 0 ? 0 : 1)) {
-      const x = xCm / 100, z = -yCm / 100, last = vertices.at(-1)
-      vertices.push({ x, z, m: last ? last.m + Math.hypot(x - last.x, z - last.z) : 0 })
-    }
+    const fromM = vertices.at(-1)?.m ?? 0, { points, at } = laidTracks(network)(index)
+    // 里程是原折线上的，位置是圆顺后的。没有圆顺资料的城市两样本来就是一条线
+    points.forEach(({ x, z }, i) => { if (i > 0 || vertices.length === 0) vertices.push({ x, z, m: fromM + (at[i] ?? 0) }) })
     const toM = vertices.at(-1)?.m ?? 0, previous = structures.at(-1)
     if (previous?.structure === track.structure) previous.toM = toM
     else structures.push({ fromM, toM, structure: track.structure, level: track.level })
@@ -160,10 +162,11 @@ function wrapTo(value: number, lap: number): number {
   return value - lap * Math.round(value / lap)
 }
 
-export function createShanghaiRoutes(network: RouteData): ShanghaiRoutes {
+/** interchanges 是站名不同的换乘，不给就只认同名站 */
+export function createShanghaiRoutes(network: RouteData, interchanges: readonly Interchange[] = []): ShanghaiRoutes {
   const infos = new Map(network.routes.map((r) => [r.id, r]))
   const stations = new Map(network.stations.map((s) => [s.id, s]))
-  const built = new Map<string, RouteGeometry>()
+  const built = new Map<string, RouteGeometry>(), linked = [...interchanges].sort((a, b) => Number(a.walk === 'outside') - Number(b.walk === 'outside'))
   return {
     // 用到哪条才展开哪条，首屏不必算全网
     route(id, service) {
@@ -178,9 +181,11 @@ export function createShanghaiRoutes(network: RouteData): ShanghaiRoutes {
     transfersAt(station) {
       if (!stations.has(station)) throw new Error(`没有车站 ${station}`)
       const near = network.nameGroups.find((g) => g.near && g.stations.includes(station))?.stations ?? [station]
-      return near.flatMap((id) => network.routes.flatMap((route): Transfer[] => {
+      const walks = new Map<string, Walk | undefined>(near.map((id) => [id, undefined]))
+      for (const { stations: group, walk } of linked) if (group.includes(station)) for (const id of group) if (!walks.has(id)) walks.set(id, walk)
+      return [...walks].flatMap(([id, walk]) => network.routes.flatMap((route): Transfer[] => {
         const stop = route.stops.find((s) => s.station === id)
-        return stop ? [{ line: route.line, station: id, route: route.id, m: stop.m, sameStation: id === station }] : []
+        return stop ? [{ line: route.line, station: id, route: route.id, m: stop.m, sameStation: id === station, ...(walk !== undefined && { walk }) }] : []
       }))
     },
   }

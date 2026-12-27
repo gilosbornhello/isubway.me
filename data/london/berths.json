@@ -1,0 +1,72 @@
+{
+ "schema": "itrain.city-berths/1",
+ "note": "线路关系画的股道和实际停的不是同一股，这里逐条登记，构建时把中线换过去。大都会线每站都停的车在温布利公园和山上哈罗之间走慢线，中间没有渡线，几站一起换，写在 also；艾奇韦尔路区域线和环线的终到股道画反了。没有来源说明停哪一股的不登记。写法见 docs/07 第 6 节",
+ "sources": {
+  "culg-met-tracks": {
+   "title": "Clive's Underground Line Guides：Metropolitan line",
+   "publisher": "Clive D. W. Feather",
+   "url": "https://www.davros.org/rail/culg/metropolitan.html",
+   "accessed": "2026-12-25",
+   "licence": "作者保留版权，只取单条事实",
+   "level": "public",
+   "caveat": "二手资料，不是运营方确认。写明快线在外、慢线在内，山上哈罗各站台平时给哪种车用"
+  },
+  "en-harrow": {
+   "title": "Harrow-on-the-Hill station",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/wiki/Harrow-on-the-Hill_station",
+   "accessed": "2026-12-25",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "caveat": "二手资料。写明快线在沼泽公园、哈罗和温布利公园之间的各站没有站台"
+  },
+  "en-met": {
+   "title": "Metropolitan line",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1389201202",
+   "accessed": "2026-12-25",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "caveat": "二手资料，不是运营方确认"
+  },
+  "en-edgware-road": {
+   "title": "Edgware Road tube station (Circle, District and Hammersmith & City lines)",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1385337519",
+   "accessed": "2026-12-25",
+   "licence": "CC BY-SA 4.0",
+   "level": "public",
+   "caveat": "二手资料。写明平时 2 号站台给区域线，3 号给环线，乱时会变"
+  },
+  "osm-met-tracks": {
+   "title": "OpenStreetMap 轨道标签 railway:track_ref：Northbound Local、Southbound Local 和 Fast",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/286465190",
+   "accessed": "2026-12-25",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors",
+   "level": "public",
+   "caveat": "哪几段是快线、哪几段是慢线，照地图的标签；站台多边形量出来也在慢线旁边"
+  },
+  "osm-harrow-crossover": {
+   "title": "OpenStreetMap 轨道 157741217：山上哈罗站南渡线，限速标 20 mph",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/157741217",
+   "accessed": "2026-12-25",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors",
+   "level": "public",
+   "caveat": "地图标签，不是运营方的限速表"
+  }
+ },
+ "records": [
+  {"id": "mea-local-out", "route": "mea-aldgate-to-amersham", "station": "温布利公园", "track": "慢线，温布利公园 2 号站台", "level": "inferred", "side": "right", "also": [{"station": "普勒斯顿路", "side": "right"}, {"station": "诺斯维克公园", "side": "right"}], "source": "culg-met-tracks", "evidence": ["culg-met-tracks", "en-harrow", "en-met", "osm-met-tracks"], "after": 1698593098, "before": 1699943653, "path": [{"way": 157610928, "from": 1698593098, "to": 2907810049}, {"way": 287131751, "from": 2907810049, "to": 2907810073}, {"way": 287131752, "from": 2907810073, "to": 2901411232}, {"way": 286465191, "from": 2901411232, "to": 2901411238}, {"way": 286465190, "from": 2901411238, "to": 1699913648}, {"way": 157741169, "from": 1699913648, "to": 1699913659}, {"way": 157741237, "from": 1699913659, "to": 10224565253}, {"way": 1117929401, "from": 10224565253, "to": 1699943635}, {"way": 157741217, "from": 1699943635, "to": 10186307150}, {"way": 1113402070, "from": 10186307150, "to": 1699943653}], "turnout": {"kmh": 30, "source": "osm-harrow-crossover", "note": "推定：地图在渡线头一段标 20 mph，折 32 km/h，限速只写 5 的倍数，往下取 30，整条渡线照它写；没有运营方的限速表", "ways": [157741217, 1113402070]}, "note": "条目写快线在中间两站没有站台，每站都停的车走慢线；线路指南写往沃特福德、阿默舍姆、切舍姆的车平时停山上哈罗 3 号站台，所以在站南的渡线回到快线。在哪里进慢线没有写，照地图在温布利公园以南分岔处进，推定", "undoWhen": "地图上每站都停的关系改走慢线，或运营方改了快慢线的用法以后"},
+  {"id": "mea-local-back", "route": "mea-amersham-to-aldgate", "station": "山上哈罗", "track": "慢线，山上哈罗 5 号站台", "level": "inferred", "side": "left", "also": [{"station": "诺斯维克公园", "side": "right"}, {"station": "普勒斯顿路", "side": "right"}, {"station": "温布利公园", "side": "right"}], "source": "culg-met-tracks", "evidence": ["culg-met-tracks", "en-harrow", "en-met", "osm-met-tracks"], "after": 1699914345, "before": 1698593078, "path": [{"way": 185279365, "from": 1699914345, "to": 1699914317}, {"way": 1117924370, "from": 1699914317, "to": 450594654}, {"way": 1113402065, "from": 450594654, "to": 10224541513}, {"way": 1117924371, "from": 10224541513, "to": 10186307145}, {"way": 1113402066, "from": 10186307145, "to": 10186307146}, {"way": 23032635, "from": 10186307146, "to": 1699913995}, {"way": 286438737, "from": 1699913995, "to": 1699914001}, {"way": 286438736, "from": 1699914001, "to": 1699913663}, {"way": 9227257, "from": 1699913663, "to": 1699913652}, {"way": 9227256, "from": 1699913652, "to": 2901411249}, {"way": 286465200, "from": 2901411249, "to": 2901411236}, {"way": 286465201, "from": 2901411236, "to": 2907810105}, {"way": 287131750, "from": 2907810105, "to": 2907810082}, {"way": 287131755, "from": 2907810082, "to": 1698593078}], "turnout": {"kmh": 30, "source": "osm-harrow-crossover", "note": "没有另写过岔限速：两头是进出慢线的分岔，哪一股是直股、限速多少没有资料", "ways": []}, "note": "线路指南写每站都停的往市区方向的车平时停山上哈罗 5 号站台，再走慢线；快线在中间两站没有站台。在哪里进出慢线照地图的分岔处，推定", "undoWhen": "地图上每站都停的关系改走慢线，或运营方改了快慢线的用法以后"},
+  {"id": "mec-local-out", "route": "mec-aldgate-to-chesham", "station": "温布利公园", "track": "慢线，温布利公园 2 号站台", "level": "inferred", "side": "right", "also": [{"station": "普勒斯顿路", "side": "right"}, {"station": "诺斯维克公园", "side": "right"}], "source": "culg-met-tracks", "evidence": ["culg-met-tracks", "en-harrow", "en-met", "osm-met-tracks"], "after": 1698593098, "before": 1699943653, "path": [{"way": 157610928, "from": 1698593098, "to": 2907810049}, {"way": 287131751, "from": 2907810049, "to": 2907810073}, {"way": 287131752, "from": 2907810073, "to": 2901411232}, {"way": 286465191, "from": 2901411232, "to": 2901411238}, {"way": 286465190, "from": 2901411238, "to": 1699913648}, {"way": 157741169, "from": 1699913648, "to": 1699913659}, {"way": 157741237, "from": 1699913659, "to": 10224565253}, {"way": 1117929401, "from": 10224565253, "to": 1699943635}, {"way": 157741217, "from": 1699943635, "to": 10186307150}, {"way": 1113402070, "from": 10186307150, "to": 1699943653}], "turnout": {"kmh": 30, "source": "osm-harrow-crossover", "note": "推定：地图在渡线头一段标 20 mph，折 32 km/h，限速只写 5 的倍数，往下取 30，整条渡线照它写；没有运营方的限速表", "ways": [157741217, 1113402070]}, "note": "条目写快线在中间两站没有站台，每站都停的车走慢线；线路指南写往沃特福德、阿默舍姆、切舍姆的车平时停山上哈罗 3 号站台，所以在站南的渡线回到快线。在哪里进慢线没有写，照地图在温布利公园以南分岔处进，推定", "undoWhen": "地图上每站都停的关系改走慢线，或运营方改了快慢线的用法以后"},
+  {"id": "mec-local-back", "route": "mec-chesham-to-aldgate", "station": "山上哈罗", "track": "慢线，山上哈罗 5 号站台", "level": "inferred", "side": "left", "also": [{"station": "诺斯维克公园", "side": "right"}, {"station": "普勒斯顿路", "side": "right"}, {"station": "温布利公园", "side": "right"}], "source": "culg-met-tracks", "evidence": ["culg-met-tracks", "en-harrow", "en-met", "osm-met-tracks"], "after": 1699914345, "before": 1698593078, "path": [{"way": 185279365, "from": 1699914345, "to": 1699914317}, {"way": 1117924370, "from": 1699914317, "to": 450594654}, {"way": 1113402065, "from": 450594654, "to": 10224541513}, {"way": 1117924371, "from": 10224541513, "to": 10186307145}, {"way": 1113402066, "from": 10186307145, "to": 10186307146}, {"way": 23032635, "from": 10186307146, "to": 1699913995}, {"way": 286438737, "from": 1699913995, "to": 1699914001}, {"way": 286438736, "from": 1699914001, "to": 1699913663}, {"way": 9227257, "from": 1699913663, "to": 1699913652}, {"way": 9227256, "from": 1699913652, "to": 2901411249}, {"way": 286465200, "from": 2901411249, "to": 2901411236}, {"way": 286465201, "from": 2901411236, "to": 2907810105}, {"way": 287131750, "from": 2907810105, "to": 2907810082}, {"way": 287131755, "from": 2907810082, "to": 1698593078}], "turnout": {"kmh": 30, "source": "osm-harrow-crossover", "note": "没有另写过岔限速：两头是进出慢线的分岔，哪一股是直股、限速多少没有资料", "ways": []}, "note": "线路指南写每站都停的往市区方向的车平时停山上哈罗 5 号站台，再走慢线；快线在中间两站没有站台。在哪里进出慢线照地图的分岔处，推定", "undoWhen": "地图上每站都停的关系改走慢线，或运营方改了快慢线的用法以后"},
+  {"id": "mew-local-out", "route": "mew-baker-street-to-watford", "station": "温布利公园", "track": "慢线，温布利公园 2 号站台", "level": "inferred", "side": "right", "also": [{"station": "普勒斯顿路", "side": "right"}, {"station": "诺斯维克公园", "side": "right"}], "source": "culg-met-tracks", "evidence": ["culg-met-tracks", "en-harrow", "en-met", "osm-met-tracks"], "after": 1698593098, "before": 1699943653, "path": [{"way": 157610928, "from": 1698593098, "to": 2907810049}, {"way": 287131751, "from": 2907810049, "to": 2907810073}, {"way": 287131752, "from": 2907810073, "to": 2901411232}, {"way": 286465191, "from": 2901411232, "to": 2901411238}, {"way": 286465190, "from": 2901411238, "to": 1699913648}, {"way": 157741169, "from": 1699913648, "to": 1699913659}, {"way": 157741237, "from": 1699913659, "to": 10224565253}, {"way": 1117929401, "from": 10224565253, "to": 1699943635}, {"way": 157741217, "from": 1699943635, "to": 10186307150}, {"way": 1113402070, "from": 10186307150, "to": 1699943653}], "turnout": {"kmh": 30, "source": "osm-harrow-crossover", "note": "推定：地图在渡线头一段标 20 mph，折 32 km/h，限速只写 5 的倍数，往下取 30，整条渡线照它写；没有运营方的限速表", "ways": [157741217, 1113402070]}, "note": "条目写快线在中间两站没有站台，每站都停的车走慢线；线路指南写往沃特福德、阿默舍姆、切舍姆的车平时停山上哈罗 3 号站台，所以在站南的渡线回到快线。在哪里进慢线没有写，照地图在温布利公园以南分岔处进，推定", "undoWhen": "地图上每站都停的关系改走慢线，或运营方改了快慢线的用法以后"},
+  {"id": "mew-local-back", "route": "mew-watford-to-baker-street", "station": "山上哈罗", "track": "慢线，山上哈罗 5 号站台", "level": "inferred", "side": "left", "also": [{"station": "诺斯维克公园", "side": "right"}, {"station": "普勒斯顿路", "side": "right"}, {"station": "温布利公园", "side": "right"}], "source": "culg-met-tracks", "evidence": ["culg-met-tracks", "en-harrow", "en-met", "osm-met-tracks"], "after": 1699914345, "before": 1698593078, "path": [{"way": 185279365, "from": 1699914345, "to": 1699914317}, {"way": 1117924370, "from": 1699914317, "to": 450594654}, {"way": 1113402065, "from": 450594654, "to": 10224541513}, {"way": 1117924371, "from": 10224541513, "to": 10186307145}, {"way": 1113402066, "from": 10186307145, "to": 10186307146}, {"way": 23032635, "from": 10186307146, "to": 1699913995}, {"way": 286438737, "from": 1699913995, "to": 1699914001}, {"way": 286438736, "from": 1699914001, "to": 1699913663}, {"way": 9227257, "from": 1699913663, "to": 1699913652}, {"way": 9227256, "from": 1699913652, "to": 2901411249}, {"way": 286465200, "from": 2901411249, "to": 2901411236}, {"way": 286465201, "from": 2901411236, "to": 2907810105}, {"way": 287131750, "from": 2907810105, "to": 2907810082}, {"way": 287131755, "from": 2907810082, "to": 1698593078}], "turnout": {"kmh": 30, "source": "osm-harrow-crossover", "note": "没有另写过岔限速：两头是进出慢线的分岔，哪一股是直股、限速多少没有资料", "ways": []}, "note": "线路指南写每站都停的往市区方向的车平时停山上哈罗 5 号站台，再走慢线；快线在中间两站没有站台。在哪里进出慢线照地图的分岔处，推定", "undoWhen": "地图上每站都停的关系改走慢线，或运营方改了快慢线的用法以后"},
+  {"id": "dix-edgware-road-in", "route": "dix-wimbledon-to-edgware-road", "station": "艾奇韦尔路", "track": "2 号站台", "level": "public", "side": "left", "source": "en-edgware-road", "evidence": ["en-edgware-road"], "after": 1725162504, "before": null, "path": [{"way": 184934752, "from": 1725162504, "to": 600847730}, {"way": 153052872, "from": 600847730, "to": 1658039435}, {"way": 160464424, "from": 1658039435, "to": 1264705751}], "turnout": {"kmh": 30, "source": "osm-harrow-crossover", "note": "没有另写过岔限速：站西的分岔哪一股是直股、限速多少没有资料", "ways": []}, "note": "条目写区域线平时用 2 号站台。地图上 2 号站台在北边那股中间股道旁，地图关系走的却是 3 号站台那股。线路指南的站场图写区域线到站开左，和 2 号站台相符；掉头发车时同一座站台在右边", "undoWhen": "地图把两条线的股道改过来，或运营方改了站台用法以后"},
+  {"id": "dix-edgware-road-out", "route": "dix-edgware-road-to-wimbledon", "station": "艾奇韦尔路", "track": "2 号站台", "level": "public", "side": "right", "source": "en-edgware-road", "evidence": ["en-edgware-road"], "after": null, "before": 66238789, "path": [{"way": 160464424, "from": 1264705751, "to": 1658039435}, {"way": 153052872, "from": 1658039435, "to": 600847730}, {"way": 160458975, "from": 600847730, "to": 66238789}], "turnout": {"kmh": 30, "source": "osm-harrow-crossover", "note": "没有另写过岔限速：站西的分岔哪一股是直股、限速多少没有资料", "ways": []}, "note": "条目写区域线平时用 2 号站台。地图上 2 号站台在北边那股中间股道旁，地图关系走的却是 3 号站台那股。线路指南的站场图写区域线到站开左，和 2 号站台相符；掉头发车时同一座站台在右边", "undoWhen": "地图把两条线的股道改过来，或运营方改了站台用法以后"},
+  {"id": "cir-edgware-road-in", "route": "cir-hammersmith-h-and-c-and-circle-lines-to-edgware-road", "station": "艾奇韦尔路", "track": "3 号站台", "level": "public", "side": "right", "source": "en-edgware-road", "evidence": ["en-edgware-road"], "after": 1725162504, "before": null, "path": [{"way": 160458992, "from": 1725162504, "to": 1725162512}, {"way": 153052899, "from": 1725162512, "to": 1658039428}, {"way": 160464426, "from": 1658039428, "to": 1658039505}], "turnout": {"kmh": 30, "source": "osm-harrow-crossover", "note": "没有另写过岔限速：站西的分岔哪一股是直股、限速多少没有资料", "ways": []}, "note": "条目写环线终到用 3 号站台。地图上 3 号站台在南边那股中间股道旁，地图关系走的却是 2 号站台那股。线路指南的站场图写环线到站开右，和 3 号站台相符；掉头发车时同一座站台在左边。从哈默史密斯来中途那一次停 1 号站台，不换", "undoWhen": "地图把两条线的股道改过来，或运营方改了站台用法以后"},
+  {"id": "cir-edgware-road-out", "route": "cir-edgware-road-to-hammersmith-h-and-c-and-circle-lines", "station": "艾奇韦尔路", "track": "3 号站台", "level": "public", "side": "left", "source": "en-edgware-road", "evidence": ["en-edgware-road"], "after": null, "before": 66238789, "path": [{"way": 160464426, "from": 1658039505, "to": 1658039428}, {"way": 153052899, "from": 1658039428, "to": 1725162512}, {"way": 185333518, "from": 1725162512, "to": 66238789}], "turnout": {"kmh": 30, "source": "osm-harrow-crossover", "note": "没有另写过岔限速：站西的分岔哪一股是直股、限速多少没有资料", "ways": []}, "note": "条目写环线终到用 3 号站台。地图上 3 号站台在南边那股中间股道旁，地图关系走的却是 2 号站台那股。线路指南的站场图写环线到站开右，和 3 号站台相符；掉头发车时同一座站台在左边。从哈默史密斯来中途那一次停 1 号站台，不换", "undoWhen": "地图把两条线的股道改过来，或运营方改了站台用法以后"}
+ ]
+}

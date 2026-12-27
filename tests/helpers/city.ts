@@ -84,7 +84,7 @@ const pick = (own: unknown, keep: (key: string) => boolean): LineRecord => Objec
 /** 全网的资料里只留一条线，其余一字不动。给一座城只有一条线时写的用例用，它们的断言说的就是那条线 */
 export function lineFiles(files: CityFiles, line: string): CityFiles {
   const pack = files.pack as CityPack, network = files.network as CityNetwork, [doors, forms, fleets, power, limits] = [files.doors, files.forms, files.fleets, files.power, files.limits] as [LineRecord, LineRecord, LineRecord, LineRecord, LineRecord] // 用例先用 cityProblems 核对过
-  const { transfers: _transfers, corrections: _corrections, ...city } = pack, isOwn = (key: string): boolean => key === line, runs = new Set(network.routes.filter((route) => route.line === line).map(({ id }) => id)), isRun = (key: string): boolean => runs.has(key)
+  const { transfers: _transfers, interchanges: _interchanges, splits: _splits, corrections: _corrections, ...city } = pack, isOwn = (key: string): boolean => key === line, runs = new Set(network.routes.filter((route) => route.line === line).map(({ id }) => id)), isRun = (key: string): boolean => runs.has(key)
   const routes = pick(fleets.routes, isRun), cars = new Set(Object.values(routes))
   return {
     pack: { ...city, lines: pick(pack.lines, isOwn) },
@@ -92,7 +92,7 @@ export function lineFiles(files: CityFiles, line: string): CityFiles {
     doors: { ...doors, lines: pick(doors.lines, isOwn) },
     forms: { ...forms, lines: pick(forms.lines, isOwn), notes: pick(forms.notes, (key) => key.startsWith(`${line}/`)), rightIsland: (forms.rightIsland as { route: string }[]).filter(({ route }) => isRun(route)) },
     fleets: { ...fleets, fleets: pick(fleets.fleets, (key) => cars.has(key)), routes },
-    power: { ...power, lines: pick(power.lines, isOwn) },
+    power: { ...power, lines: pick(power.lines, isOwn), rails: pick(power.rails ?? {}, isOwn) },
     limits: { ...limits, routes: pick(limits.routes, isRun) },
   }
 }
