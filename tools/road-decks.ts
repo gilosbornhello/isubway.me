@@ -14,7 +14,7 @@ import type { RealRoad } from '../src/line/street-tiles.ts'
 import { createTrackHeights } from '../src/world/city-heights.ts'
 import { readCitySources, readSupplements } from './shanghai-packs.ts'
 import { spotOn } from '../src/world/street-net.ts'
-import { readRise } from './city-rise.ts'
+import { openNetwork } from './open-network.ts'
 import { decodeGeo } from './shanghai-source.ts'
 
 interface Flat { readonly x: number; readonly z: number }
@@ -103,7 +103,8 @@ function eased(nodes: readonly { readonly next: readonly [number, number][] }[],
   for (let q = 0; q < queue.length; q++) { const i = queue[q] ?? 0; for (const [j, byM] of nodes[i]?.next ?? []) { const least = (heights[i] ?? 0) - byM * slope; if (least > (heights[j] ?? 0) + 0.01) { heights[j] = least; queue.push(j) } } }
 }
 
-const network = json('network.json') as ShanghaiNetwork, routes = createShanghaiRoutes(network), bridge = createRiverBridge(routes)
+// 照页面上的线网：市域机场线不在线网包里，并进来才让得开它的高架
+const { network, rise } = await openNetwork('shanghai'), routes = createShanghaiRoutes(network), bridge = createRiverBridge(routes)
 const real = await realRoads(), joints = new Joints(), landed = new Set<number>(), onBridge = new Set<number>()
 const near: Omit<Way, 'from' | 'to'>[] = real.filter((road) => isDeck(road) && !road.tunnel).map(({ points, lanes, lanesLevel, widthM, layer, name = '', class: own }) => ({ points, lanes: Math.max(1, lanes), halfM: widthM / 2 + 0.5, layer: Math.max(1, layer), name, rank: RANK[own] ?? 6, isPublic: lanesLevel === 'public' }))
 const { ways: more, grounds } = farWays(real)
@@ -129,7 +130,7 @@ chains.forEach((chain, c) => {
   spans.push({ from, to: nodes.length - 1 })
 })
 // ---- 地上的轨道 ----
-const heights = createTrackHeights(network, readRise('shanghai')), rails: Rail[] = [], railEnds = new Map<string, number>(), seen = new Set<number>(), courses = laidTracks(network)
+const heights = createTrackHeights(network, rise), rails: Rail[] = [], railEnds = new Map<string, number>(), seen = new Set<number>(), courses = laidTracks(network)
 for (const route of network.routes) { const heightAt = heights.along(route.id); for (const index of route.tracks) {
   const track = network.tracks[index]
   if (!track || seen.has(index)) continue

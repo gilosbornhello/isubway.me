@@ -1,6 +1,7 @@
 import type { MetroSnapshot } from '../core/metro.ts'
 import { isShanghai } from '../line/city-facts.ts'
 import { lineCabOf } from '../line/metro-cabs.ts'
+import type { CurveStop } from '../ui/curve.ts'
 import { el } from '../ui/start.ts'
 import { brakeText as words } from '../ui/text.brake.zh.ts'
 import type { JournalStore } from './journal-store.ts'
@@ -26,20 +27,24 @@ export function rowOf(offs: ReadonlyMap<number, number>, stop: number): number {
 }
 
 export interface StopTale { readonly fromM: number; readonly pulls: number; readonly coastM: number }
+/** 离站这么近还推一把，是在往前挪，前面的刹车照算。只在上海 */
+const NUDGE_M = 5
 /** 一站一站地看手柄。最后一次牵引以后第一把从哪里开始，一共几把，不推不刹滑了多远 */
 export function createStopLog() {
-  let fromM: number | null = null, pulls = 0, coastM = 0, before = 0, lastM = 0
+  let fromM: number | null = null, pulls = 0, coastM = 0, before = 0, lastM = 0, offM: number | null = null
   return {
-    reset(): void { fromM = null; pulls = coastM = before = 0 },
+    reset(): void { fromM = offM = null; pulls = coastM = before = 0 },
     note({ v, x, stop }: Pick<MetroSnapshot, 'v' | 'x' | 'stop'>, handle: number): void {
       if (v > 0) {
         if (handle === 0) coastM += Math.max(0, x - lastM)
-        if (handle > 0) { fromM = null; pulls = 0 }
+        if (handle > 0 && (fromM === null || !isShanghai() || stop.distanceM > NUDGE_M)) { fromM = offM = null; pulls = 0 }
         if (handle < 0 && before >= 0) { pulls++; fromM ??= stop.distanceM }
-      }
+      } else if (fromM !== null) offM ??= -stop.distanceM
       before = handle
       lastM = x
     },
+    /** 第一次停下时差多少，正为停过了。后来慢慢挪的不算 */
+    get offM(): number | null { return offM },
     get tale(): StopTale | null { return fromM === null ? null : { fromM, pulls, coastM } },
   }
 }
@@ -76,10 +81,15 @@ export function createBrakeDesk(store: JournalStore | null) {
     /** 停稳开门时说的话 */
     opened({ stop }: Pick<MetroSnapshot, 'stop'>): string {
       if (!isTold) return ''
-      offs.set(stop.index, -stop.distanceM)
+      const offM = (isShanghai() ? log.offM : null) ?? -stop.distanceM
+      offs.set(stop.index, offM)
       const row = rowOf(offs, stop.index)
-      return `${log.tale ? words.stopped({ ...log.tale, offM: -stop.distanceM }) : ''}${row >= ROW_FROM ? words.row(row) : ''}`
+      return `${log.tale ? words.stopped({ ...log.tale, offM, moved: offM !== -stop.distanceM }) : ''}${row >= ROW_FROM ? words.row(row) : ''}`
     },
+    /** 上海每站第一次停下时差多少，按站记。别的城市照旧看开门时的，这里是空的 */
+    get offs(): ReadonlyMap<number, number> { return isShanghai() ? offs : new Map() },
+    /** 逐站表写第一次停在哪里，后来慢慢挪准的不算；没记的照旧 */
+    first(stops: readonly CurveStop[]): CurveStop[] { return stops.map((stop, i) => ({ ...stop, errorM: this.offs.get(i) ?? stop.errorM })) },
     finish(): void { if (isTrip && counts && typeof kept === 'number' && kept < FREE_TRIPS) store?.saveBrake(++kept) },
   }
 }

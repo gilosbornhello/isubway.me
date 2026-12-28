@@ -1,5 +1,6 @@
 import { BufferAttribute, BufferGeometry, type ShaderMaterial } from 'three'
 import { isShanghai } from '../line/city-facts.ts'
+import type { DugPier } from '../line/pier-plan.ts'
 import type { RoadDeckPoint } from '../line/road-decks.ts'
 import type { Block } from './city-blocks.ts'
 import { chance } from './city-districts.ts'
@@ -232,6 +233,16 @@ function* reaches(deck: DeckLine, decks: Decks, at: Flat, reachM: number): Gener
     fromM = toM
   }
 }
+/** 防撞墙立在桥身外沿上：桥身在哪里拐，它就在哪里拐，左右伸出去的方向也一样。只取两头的话，弯桥中间桥身会从墙面里戳出来，侧面看是一条条细黑缝 */
+function edgeSpots(deck: DeckLine, fromM: number, toM: number) {
+  const { points, at } = deck
+  return [fromM, ...at.filter((m) => m > fromM + 0.05 && m < toM - 0.05), toM].map((m) => {
+    let i = 1
+    while (i < points.length - 1 && (at[i] ?? 0) < m) i++
+    const beforeM = at[i - 1] ?? 0, t = Math.max(0, Math.min(1, (m - beforeM) / Math.max(0.01, (at[i] ?? 0) - beforeM))), a = (points[i - 1]?.halfM ?? 0) * (1 - t), b = (points[i]?.halfM ?? 0) * t, halfM = a + b, [ax, az] = acrossAt(points, i - 1), [bx, bz] = acrossAt(points, i)
+    return { m, p: pointOn(deck, m), shape: { halfM }, sx: (ax * a + bx * b) / (halfM || 1), sz: (az * a + bz * b) / (halfM || 1) }
+  })
+}
 /** 防撞墙画到多远：再远不到两个像素高，只留桥面的边 */
 const WALLS_M = 600
 export interface DeckNear { readonly paint: BufferGeometry; readonly walls: BufferGeometry }
@@ -251,11 +262,12 @@ export function* deckDetail(lines: readonly DeckLine[], decks: Decks, at: Flat, 
       count += 4
     }
     const middle = pointOn(deck, (fromM + toM) / 2)
+    const edge = isShanghai() ? edgeSpots(deck, fromM, toM) : spots // 别的城的画面先不动
     if (Math.hypot(middle.x - at.x, middle.z - at.z) < WALLS_M) for (const sign of [-1, 1] as const) {
       if (!(sign === 1 ? a.wallR && b.wallR : a.wallL && b.wallL)) continue
       let last: number[] | null = null
       // 从右往左看过去里外相反，换一下先后
-      for (const { m, p, shape, sx, sz } of sign === 1 ? spots : [...spots].reverse()) {
+      for (const { m, p, shape, sx, sz } of sign === 1 ? edge : [...edge].reverse()) {
         const put = (inM: number, y: number, normal: readonly [number, number, number]) => body.add(p.x + sx * sign * (shape.halfM - inM), p.y + y, p.z + sz * sign * (shape.halfM - inM), normal, p.y, sign * (shape.halfM - inM), m, shape.halfM, SKIN.wall), nx = sx * sign, nz = sz * sign
         const row = [put(WALL_M, 0, [-nx * 0.95, 0.3, -nz * 0.95]), put(0.24, WALL_HIGH_M, [-nx * 0.95, 0.3, -nz * 0.95]), put(0.24, WALL_HIGH_M, [0, 1, 0]), put(-0.03, WALL_HIGH_M, [0, 1, 0]), put(-0.03, WALL_HIGH_M, [nx, 0, nz]), put(-0.03, -SKIRT_M, [nx, 0, nz])]
         strip(body, last, row)
@@ -310,8 +322,11 @@ export const deckMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uni
 const PIER = { everyM: 30, thickM: 1.7, railM: 4.3, platformM: 10.5, mostM: 17, apartM: 6, stationM: 125, deckM: 6.6 } as const
 /** 量近不近时多收一点，免得四舍五入漏掉边上的 */
 const SLACK_M = 0.01
-/** 一幅一排墩。正下方有轨道的，改成门式：两根柱子立在轨道桥两边，上面一根横梁。样子是推定 */
-export function* deckPiers(decks: readonly DeckLine[], rails: readonly (readonly Point[])[], stops: readonly Flat[]): Generator<void, Block[]> {
+/**
+ * 一幅一排墩。正下方有轨道的，改成门式：两根柱子立在轨道桥两边，上面一根横梁。样子是推定。
+ * dug 是引道槽边上要照资料改立的几根：这里看不到路在哪，由 tools/piers.ts 先算好
+ */
+export function* deckPiers(decks: readonly DeckLine[], rails: readonly (readonly Point[])[], stops: readonly Flat[], dug: readonly DugPier[] = []): Generator<void, Block[]> {
   const out: Block[] = [], tracks = createLineMap(rails), beside = createLineMap(decks.map(({ points }) => points)), taken = new Map<number, Flat[]>(), cell = (v: number) => Math.floor(v / 20)
   const isTaken = (p: Flat, apartM: number): boolean => {
     const i = cell(p.x), j = cell(p.z)
@@ -333,14 +348,26 @@ export function* deckPiers(decks: readonly DeckLine[], rails: readonly (readonly
       const rails = tracks.around(p, clearM + reachM + SLACK_M, -0.6, p.y), under = beside.around(p, PIER.deckM + reachM + SLACK_M, 1, p.y - 3, k)
       return (offM: number, halfWideM: number): boolean => passes(rails, at(offM), clearM + halfWideM, -0.6, p.y) || passes(under, at(offM), PIER.deckM + halfWideM, 1, p.y - 3)
     }
-    const wideM = Math.max(1.5, Math.min(3.2, halfM * 0.48)), post = (offM: number, widthM: number, highM: number): void => { const own = at(offM); if (isTaken(own, 2.4)) return; const key = cellKey(cell(own.x), cell(own.z)); taken.set(key, [...(taken.get(key) ?? []), own]); out.push({ ...own, eastWestM: PIER.thickM, northSouthM: widthM, heightM: highM, baseM: 0, deckM: p.y + PAINT_UP_M, turnRad: p.turnRad, kind: 'mapped', tone: 0 }) }
-    if (!gather(wideM / 2)(0, wideM / 2)) { if (!isTaken(at(0), PIER.apartM)) post(0, wideM, topM); continue }
+    const wideM = Math.max(1.5, Math.min(3.2, halfM * 0.48)), stand = (offM: number, widthM: number, highM: number): void => { out.push({ ...at(offM), eastWestM: PIER.thickM, northSouthM: widthM, heightM: highM, baseM: 0, deckM: p.y + PAINT_UP_M, turnRad: p.turnRad, kind: 'mapped', tone: 0 }) }
+    const take = (own: Flat): void => { const key = cellKey(cell(own.x), cell(own.z)); taken.set(key, [...(taken.get(key) ?? []), own]) }, post = (offM: number, widthM: number, highM: number): void => { const own = at(offM); if (isTaken(own, 2.4)) return; take(own); stand(offM, widthM, highM) }
+    const beam = (left: number, right: number): void => { out.push({ ...at((left + right) / 2), eastWestM: PIER.thickM + 0.3, northSouthM: right - left + 2.2, heightM: 1.7, baseM: topM - 1.7, deckM: p.y + PAINT_UP_M, turnRad: p.turnRad, kind: 'mapped', tone: 0 }) }
+    if (!gather(wideM / 2)(0, wideM / 2)) {
+      if (isTaken(at(0), PIER.apartM)) continue
+      const own = dug.find(([x = 0, z = 0]) => Math.hypot(x / 10 - p.x, z / 10 - p.z) < 1)
+      if (!own) { post(0, wideM, topM); continue }
+      // 原来那一处仍算占着，别的墩才不跟着变
+      take(at(0))
+      const [, , left = 0, right = 0, ...legs] = own, hasBeam = left < right
+      for (const leg of legs) stand(leg / 10, 1.7, topM - (hasBeam ? 0.4 : 0))
+      if (hasBeam) beam(left / 10, right / 10)
+      continue
+    }
     const isBarred = gather(PIER.mostM + 0.85)
     const free = (sign: 1 | -1): number => { for (let offM = 1.5; offM <= PIER.mostM; offM += 0.5) if (!isBarred(sign * offM, 0.85)) return sign * offM; return sign * 99 }
     const left = free(-1), right = free(1)
     if (left < -PIER.mostM || right > PIER.mostM) continue
     post(left, 1.7, topM - 0.4); post(right, 1.7, topM - 0.4)
-    out.push({ ...at((left + right) / 2), eastWestM: PIER.thickM + 0.3, northSouthM: right - left + 2.2, heightM: 1.7, baseM: topM - 1.7, deckM: p.y + PAINT_UP_M, turnRad: p.turnRad, kind: 'mapped', tone: 0 })
+    beam(left, right)
   }
   return out
 }

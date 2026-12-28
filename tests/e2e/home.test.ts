@@ -2,21 +2,21 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, test } from 'node:test'
 import type { Page } from 'playwright'
-import { rides } from '../../src/line/metro-rides.ts'
+import { lineRides } from '../../src/line/metro-rides.ts'
 import { checkLayout } from './drive.layout.ts'
 import { frames, look } from './metro.app.ts'
 import { arriveInCab, click, home, ride, useSite, zoomOf } from './metro-rides.app.ts'
 
-const RIDES = rides()
+const RIDES = lineRides()
 
-// 首页：全网在第一眼，19 条线一处看全、点一个就开，三站挑战照旧。生产构建、真 Chrome、真鼠标和键盘。
+// 首页：全网在第一眼，21 条线一处看全、点一个就开，三站挑战照旧。生产构建、真 Chrome、真鼠标和键盘。
 
 const { visit, shoot } = useSite(4188, 'home')
 const keyOf = (page: Page, id: string) => page.locator('.home-keys').getByRole('button', { name: new RegExp(`^${ride(id).name}，`) })
 const SIZES = [{ width: 1440, height: 900 }, { width: 1024, height: 640 }, { width: 390, height: 844 }, { width: 844, height: 390 }] as const
 
 describe('首页', { concurrency: 3 }, () => {
-  test('1440×900 和 1024×640：全网驾驶、上海全网、19 条线、三站挑战都在一屏里，不相叠', async () => {
+  test('1440×900 和 1024×640：全网驾驶、上海全网、21 条线、三站挑战都在一屏里，不相叠', async () => {
     const { page, asked, end } = await visit()
     await page.getByRole('heading', { name: '上海轨道交通' }).waitFor()
     await checkLayout(page, 'home', '.start')
@@ -59,10 +59,11 @@ describe('首页', { concurrency: 3 }, () => {
     await end()
   })
 
-  test('19 个线路键次序、站名、说明和资料一致；鼠标移上去、键盘走到都先看得到从哪开到哪', async () => {
+  test('21 个线路键次序、站名、说明和资料一致；鼠标移上去、键盘走到都先看得到从哪开到哪', async () => {
     const { page, end } = await visit()
     const keys = page.locator('.home-keys button')
-    assert.deepEqual(await keys.locator('strong').allTextContents(), [...Array.from({ length: 18 }, (_, i) => String(i + 1)), '浦江'])
+    assert.deepEqual(await keys.locator('strong').allTextContents(), [...Array.from({ length: 18 }, (_, i) => String(i + 1)), '浦江', '磁浮', '机场'])
+    assert.deepEqual(await page.locator('.home-grid button strong').allTextContents().then((all) => all.slice(21)), ['5 过江段'], '过江段不是一条线，排在最后')
     const labels = await keys.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('aria-label') ?? ''))
     RIDES.forEach(({ name, stations, title }, i) => assert.ok([name, ...stations, title].every((words) => labels[i]?.includes(words)), labels[i]))
     const preview = page.locator('.home-preview')

@@ -7,7 +7,7 @@ import type { FleetSource } from './metro-fleet.ts'
 export const GATE_CONFIG: unknown = config
 export type GateKind = 'high' | 'half' | 'none' | 'unknown'
 interface GateRow {
-  readonly kind: GateKind; readonly level: 'public' | 'inferred' | 'unknown'; readonly source: string; readonly hand?: 'second'; readonly also?: readonly string[]
+  readonly kind: GateKind; readonly level: 'public' | 'inferred' | 'unknown'; readonly source: string; readonly hand?: 'first' | 'second'; readonly also?: readonly string[]
   readonly heightM?: number; readonly heightLevel?: 'public' | 'inferred'; readonly since?: string; readonly note?: string
   readonly stations: readonly string[]
   /** 只管这几条交路：同一座站两侧站台不一样时另写一条，盖过整站那一条 */
@@ -38,6 +38,8 @@ export function gateOf(station: string, route = ''): PlatformGate | null {
   const { known } = gates()
   return known.get(`${route}|${station}`) ?? known.get(`|${station}`) ?? null
 }
+/** 这条线哪几站有没有，是不是都出自一手资料。多数线只有二手的 */
+export const isFirstHand = (line: string): boolean => (cityHas('metro-gates') ? gates().lines[line] : undefined)?.every(({ hand }) => hand === 'first') ?? false
 /** 这条线几站高的、几站半高、几站没有装、几站没有查到。为个别交路另写的不重复数。整条线都没有登记是 null */
 export function gateCounts(line: string): Readonly<Record<GateKind, number>> | null {
   const rows = cityHas('metro-gates') ? gates().lines[line] : undefined

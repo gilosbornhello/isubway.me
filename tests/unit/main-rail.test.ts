@@ -150,3 +150,27 @@ test('车场里停着的列车：只停在地铁自己的场线上，不擦旁�
   const { quads } = mainRailAround(planMainRail({ ...bare, tracks: yard(5) }), { x: 30, z: 0 })
   assert.equal(quads.filter(({ part }) => part === PART.car).length, 180)
 })
+
+test('国铁渡线并进地面上的地铁：挨着的一截和地铁同高，旁边那股从那里才起坡，道床和挡墙不伸进车体', () => {
+  // 地铁在 x=0，轨面 0.8 米。旁边一股在 x=5，往北上长桥；渡线从它斜着并到地铁上，中间一处分岔离地铁 2.3 米
+  const metro = metroRoom([[{ x: 0, y: 0.8, z: 400 }, { x: 0, y: 0.8, z: -400 }]]), tracks: MainTrack[] = [
+    { ...track(1, 5, 0, 0, { ends: [10, 11] }), points: [{ x: 5, z: 45 }, { x: 5, z: -45 }] }, track(2, 5, -45, -145, { ends: [11, 12] }), track(3, 5, -145, -500, { bridge: true, layer: 1, ends: [12, -1] }),
+    { ...track(4, 0, 0, 0, { ends: [11, 13] }), points: [{ x: 5, z: -45 }, { x: 2.3, z: 0 }] }, { ...track(5, 0, 0, 0, { ends: [13, -1] }), points: [{ x: 2.3, z: 0 }, { x: 0, z: 45 }] }]
+  const most = (own: Partial<MainRailData>) => Math.max(...mainRailAround(planMainRail({ ...bare, roadsOn: () => [], tracks, ...own }), { x: 0, z: 0 }).quads.filter(({ part }) => part !== PART.wire).flatMap(({ corners }) => corners).filter(({ x }) => x < 1.65).map(({ y }) => y))
+  assert.ok(most({}) > 0.8 + 0.3, '不看地铁的话本来伸得进来')
+  assert.ok(most({ metro }) <= 0.8 + 0.01, `${most({ metro })}`)
+})
+
+test('上海的场线桥：护栏、挑檐、往里收的梁身分得开，侧面不是一整片板；远处面数不多', () => {
+  const metro = metroRoom([[{ x: 500, y: 11, z: -100, isEased: true }, { x: 500, y: 11, z: 100, isEased: true }]]), plan = planMainRail({ ...bare, metro, tracks: [track(1, 0, -100, 100, { bridge: true, layer: 1 })] }), railY = plan.runs[0]?.spots[0]?.y ?? 0
+  assert.ok(railY > 5)
+  const sides = (z: number) => mainRailAround(plan, { x: 0, z }).quads.filter(({ part }) => part === PART.girder), near = sides(0)
+  const spanOf = ({ corners }: (typeof near)[number], of: (p: (typeof corners)[number]) => number): readonly [number, number] => { const all = corners.map(of); return [Math.min(...all), Math.max(...all)] }
+  // 最外面竖着的那一片只有护栏和桥面板那么高，梁底收到桥面半宽的一半
+  const plumb = near.filter((own) => { const [from, to] = spanOf(own, ({ x }) => Math.abs(x)); return to - from < 0.01 })
+  assert.ok(plumb.length > 0 && plumb.every((own) => { const [low, top] = spanOf(own, ({ y }) => y - railY); return top - low < 1 }))
+  const lowest = Math.min(...near.flatMap(({ corners }) => corners.map(({ y }) => y))), feet = near.flatMap(({ corners }) => corners.filter(({ y }) => y < lowest + 0.01)), widest = Math.max(...near.flatMap(({ corners }) => corners.map(({ x }) => Math.abs(x))))
+  assert.ok(railY - lowest < 2 && feet.every(({ x }) => Math.abs(x) < widest * 0.55))
+  assert.ok(!mainRailAround(planMainRail({ ...bare, tracks: [track(1, 0, -100, 100, { bridge: true, layer: 1 })] }), { x: 0, z: 0 }).quads.some(({ part }) => part === PART.girder), '没有高低资料的城照原来的画')
+  assert.ok(sides(600).length > 0 && sides(600).length * 3 === near.length)
+})

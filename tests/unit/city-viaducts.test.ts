@@ -16,6 +16,19 @@ import { readRise } from '../../tools/city-rise.ts'
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../../data/shanghai/${name}.json`, import.meta.url), 'utf8'))
 const city: ShanghaiCity = read('city'), corridor: ShanghaiCorridor = read('corridor'), network: ShanghaiNetwork = read('network')
 const tracks = openTracks(network, createTrackHeights(network, readRise('shanghai'))), bridges = bridgeRuns(tracks)
+/** 正线从正线上面过的那几股，写了高度的点；10 m 以内最高的一个 */
+const levelSpots: readonly { x: number; z: number; y: number }[] = (readRise('shanghai')?.levels ?? []).flatMap(([track, line]) => {
+  let m = 0
+  return pathPoints(network.tracks[track]?.points ?? []).flatMap((p, i, all) => {
+    const q = i ? all[i - 1] ?? p : p, longM = Math.hypot(p.x - q.x, p.z - q.z), steps = Math.max(1, Math.ceil(longM / 5)), fromM = m
+    m += longM
+    return Array.from({ length: steps }, (_, n) => (n + 1) / steps).flatMap((t) => {
+      const atM = fromM + longM * t, k = line.findIndex(([end]) => end >= atM), b = line[k], a = line[k - 1] ?? b
+      return a && b && atM >= (line[0]?.[0] ?? 0) ? [{ x: q.x + (p.x - q.x) * t, z: q.z + (p.z - q.z) * t, y: a[1] + (b[1] - a[1]) * (atM - a[0]) / (b[0] - a[0] || 1) }] : []
+    })
+  })
+})
+const levelNear = ({ x, z }: { x: number; z: number }): number => levelSpots.reduce((most, p) => (Math.hypot(p.x - x, p.z - z) < 10 ? Math.max(most, p.y) : most), 0)
 const lengthOf = (line: readonly { x: number; z: number }[]) => line.reduce((sum, p, i) => { const q = line[i - 1]; return q ? sum + Math.hypot(p.x - q.x, p.z - q.z) : 0 }, 0)
 
 test('全市的轨道桥都建了，隧道不建；桥面在列车附近的细桥以内，不会穿出来', () => {
@@ -32,7 +45,9 @@ test('全市的轨道桥都建了，隧道不建；桥面在列车附近的细�
 test('桥墩落在地上、顶在桥底，上下行合用一排，不挤在一起', () => {
   const piers = piersAlong(bridges, { topM: 2, wideM: 2.4, thickM: 1.8 })
   assert.ok(piers.length > 4000 && piers.length < 30_000, `${piers.length}`)
-  assert.ok(piers.every(({ baseM, heightM }) => baseM === 0 && heightM > 1 && heightM < 10))
+  assert.ok(piers.every(({ baseM, heightM }) => baseM === 0 && heightM > 1))
+  // 墩子平常不到 10 m；只有 track-levels.json 写了高度的那几股底下可以更高，也不高过写的数减掉桥厚
+  for (const p of piers.filter(({ heightM }) => heightM >= 10)) assert.ok(p.heightM <= levelNear(p) - 2 + 0.06, `${p.x.toFixed(0)},${p.z.toFixed(0)} ${p.heightM}`)
   const cells = new Map<string, typeof piers>()
   for (const p of piers) { const key = `${Math.floor(p.x / 100)},${Math.floor(p.z / 100)}`; cells.set(key, [...(cells.get(key) ?? []), p]) }
   for (const own of cells.values()) own.forEach((a, i) => own.slice(i + 1).forEach((b) => assert.ok(Math.hypot(a.x - b.x, a.z - b.z) >= 14.9)))

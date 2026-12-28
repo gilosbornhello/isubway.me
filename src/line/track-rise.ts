@@ -28,6 +28,10 @@ export interface TrackRise {
   readonly grades?: Readonly<Record<string, number>>
   /** 过江大桥上的股道：tracks 的下标，离起点多少米、轨面多高。落在里面的点就是这么高，两头照坡度接。由 river-bridges.json 算出 */
   readonly spans?: readonly (readonly [track: number, line: readonly (readonly [atM: number, heightM: number])[]])[]
+  /** 正线和正线上下错开的几处，格式同 spans。这里头两个方向各照各的，不并成一样高。由 track-levels.json 算出 */
+  readonly levels?: TrackRise['spans']
+  /** 挨着正线走的场线，近处的栏板、围栏在那里开口：一股股折线，每三个数一点，x、z、轨面高，分米 */
+  readonly yards?: readonly (readonly number[])[]
   /** 地图写高架、另一份公开资料写地面线的短桥：先不抬，轨面照原来那么高 */
   readonly held?: readonly (readonly [track: number, heightM: number])[]
 }

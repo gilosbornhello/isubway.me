@@ -3,11 +3,13 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { deviation, MAX_DEVIATION_M } from '../src/line/fit.ts'
+import { openLine, type AddedLine } from '../src/line/added-lines.ts'
+import { resetCity } from '../src/line/city-facts.ts'
 import { loadLine, loadVehicle } from '../src/line/load.ts'
 import { doorOf, doorSourceOf, stationFormOf } from '../src/line/metro-doors.ts'
 import { servicesOf } from '../src/line/metro-fleet.ts'
 import type { StationPack } from '../src/line/schema.ts'
-import type { ShanghaiNetwork } from '../src/line/shanghai-schema.ts'
+import type { MetroNetwork, ShanghaiNetwork } from '../src/line/shanghai-schema.ts'
 import { allCardProblems, stationProblems } from '../src/line/station-facts-check.ts'
 import { unpackResearch } from '../src/line/station-facts-load.ts'
 import { createStationFacts, writtenStations } from '../src/line/station-facts.ts'
@@ -72,17 +74,20 @@ if (linkGaps.length > 0) throw new Error(`上海的换乘不合格：\n${linkGap
 const marks = readFileSync(MARKS_URL, 'utf8'), markGaps = markProblems(JSON.parse(marks), (JSON.parse(readFileSync(new URL('../data/shanghai/network.json', import.meta.url), 'utf8')) as ShanghaiNetwork).routes)
 if (markGaps.length > 0) throw new Error(`上海的停车点不合格：\n${markGaps.join('\n')}`)
 if (marks !== marksText(buildMarks().pack)) throw new Error('shanghai/stop-marks.json 与重算结果不同，请运行 node --import tsx tools/stop-marks-build.ts')
-if (readFileSync(GAPS_URL, 'utf8') !== gapsText(gapsOf(measureGaps()))) throw new Error('shanghai/gate-gaps.json 与重算结果不同，请运行 node --import tsx tools/gate-gaps.ts')
+if (readFileSync(GAPS_URL, 'utf8') !== gapsText(gapsOf(await measureGaps()))) throw new Error('shanghai/gate-gaps.json 与重算结果不同，请运行 node --import tsx tools/gate-gaps.ts')
 if (readFileSync(new URL('../data/shanghai/track-rise.json', import.meta.url), 'utf8') !== riseText('shanghai')) throw new Error('shanghai/track-rise.json 与重算结果不同，请运行 node --import tsx tools/city-rise.ts shanghai')
 // 这份工具一引入就会重写文件，所以另起一个进程，用它自己的 --check 重算比对，约 5 秒
-execFileSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('./maglev.ts', import.meta.url)), '--check'], { stdio: ['ignore', 'ignore', 'inherit'] })
+for (const name of ['maglev', 'airport']) execFileSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL(`./${name}.ts`, import.meta.url)), '--check'], { stdio: ['ignore', 'ignore', 'inherit'] })
+// 上海和另外三城的桥墩整份重算比对，约半分钟
+execFileSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('./piers.ts', import.meta.url)), '--check'], { stdio: ['ignore', 'ignore', 'inherit'] })
 execFileSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('./road-decks.ts', import.meta.url)), '--check'], { stdio: ['ignore', 'ignore', 'inherit'] })
 console.log('数据包全部通过')
 
 /** 车站卡：写好的、逐站查来的都要有来源，全部车站都拼得出卡片，来源总表是最新的 */
 function checkStations(): void {
   const stations = new URL('../data/stations/', import.meta.url), shanghai = new URL('../data/shanghai/', import.meta.url)
-  const network = read('network.json', shanghai) as ShanghaiNetwork, styles = read('metro-stations.json', shanghai), known = new Map(network.stations.map(({ id, name }) => [id, name.zh]))
+  // 后加的线照页面上的办法并进来，它们的站也要拼得出卡片；查完就放掉，后面几样仍查原来的线网
+  const network = ['maglev', 'airport'].reduce<MetroNetwork>((all, name) => openLine(all, read(`${name}.json`, shanghai) as AddedLine), read('network.json', shanghai) as ShanghaiNetwork), styles = read('metro-stations.json', shanghai), known = new Map(network.stations.map(({ id, name }) => [id, name.zh]))
   const packs = readdirSync(stations).filter((name) => name.endsWith('.json') && name !== 'sources.json' && name !== 'research.json').map((name) => ({ name, data: read(name, stations) as unknown }))
   const found = readResearch(), slim = packResearch(found)
   const problems = [
@@ -98,5 +103,6 @@ function checkStations(): void {
   const list = sourceListOf(readPacks())
   if (!existsSync(SOURCES_FILE) || readFileSync(SOURCES_FILE, 'utf8') !== formatSources(list)) throw new Error('来源总表过期，运行 node --import tsx tools/station-sources.ts')
   for (const city of sourceCities()) if (!existsSync(citySourcesFile(city)) || readFileSync(citySourcesFile(city), 'utf8') !== formatSources(sourceListOf(readCityPacks(city), city))) throw new Error(`${city} 的来源总表过期，运行 node --import tsx tools/station-sources.ts`)
+  resetCity()
   console.log(`车站卡：${all.length} 站，写好 ${packs.length} 份，逐站查来 ${Object.keys(slim.stations).length} 站，来源 ${list.sources.length} 份`)
 }

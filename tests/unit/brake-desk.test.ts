@@ -54,4 +54,16 @@ describe('手动线的刹车提示', () => {
     assert.equal(brakeText.row(3), '连着 3 站停在 30 厘米内。')
     assert.doesNotMatch(brakeText.row(3), /快|加油|用时/)
   })
+
+  test('停短了再慢慢挪准的，记第一次停下时差多少；没停就又推了一把的不算停下', () => {
+    const log = createStopLog(), offOf = (steps: readonly (readonly [x: number, v: number, handle: number])[]) => { log.reset(); for (const [x, v, handle] of steps) log.note(at(x, v), handle); return log.offM }
+    assert.equal(offOf([[100, 15, 1000], [600, 15, 0], [700, 15, -500]]), null)
+    assert.equal(offOf([[100, 15, 1000], [700, 15, -500], [998, 0, -200], [999, 0.5, 0], [1000, 0, 0]]), -2)
+    assert.equal(offOf([[100, 15, 1000], [500, 15, -500], [700, 0, -500], [750, 5, 400], [900, 5, -500], [1000, 0, -300]]) || 0, 0)
+    // 最后几米往前补了一把再轻轻刹住：前面从 300 米开始的那把还算
+    log.reset()
+    for (const [x, v, handle] of [[100, 15, 1000], [700, 15, -500], [998, 0.8, 0], [999.5, 0.6, 200], [999.8, 0.6, -200], [1000, 0, -200]] as const) log.note(at(x, v), handle)
+    assert.deepEqual([log.tale?.fromM, log.tale?.pulls], [300, 2])
+    assert.equal(brakeText.stopped({ fromM: 300, pulls: 1, coastM: 0, offM: -1.64, moved: true }), '离站 300 米开始刹，一把停下，滑行 0 米，停短 164 厘米，再对准。')
+  })
 })

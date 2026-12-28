@@ -5,6 +5,7 @@ import type { PartStyle, StreetStyle } from '../line/street-style.ts'
 import { tellMissing } from '../line/again.ts'
 import { loadTrackRise, type TrackRise } from '../line/track-rise.ts'
 import { openedCity } from '../line/opened-city.ts'
+import { withAdded } from '../line/added-lines.ts'
 import { bareGround, loadNetwork } from '../line/city-network-load.ts'
 import { loadShanghaiCity, loadShanghaiCorridor } from '../line/shanghai-load.ts'
 import { loadPierPlan } from '../line/pier-plan.ts'
@@ -48,7 +49,7 @@ let loaded: Promise<CityData> | null = null
 export function loadCityData(): Promise<CityData> {
   const own = openedCity()
   loaded ??= (own ? loadOwn(own.entry, own.manifest.roadSide) : Promise.all([loadNetwork(), loadShanghaiCity(), loadShanghaiCorridor(), orNull('街道目录', loadStreetTiles()), orNull('高架桥面', loadRoadDecks()), orNull('桥墩', loadPierPlan()), orNull('轨面高低', loadTrackRise())])
-    .then(([network, city, corridor, streets, decks, piers, rise]) => ({ network, city, corridor, streets, decks, piers, ...(rise && { rise }) })))
+    .then(([network, city, corridor, streets, decks, piers, rise]) => ({ network, city, corridor, streets, decks, piers, ...(rise && { rise: withAdded(rise) }) })))
     .catch((error: unknown) => {
       loaded = null
       throw error

@@ -30,7 +30,7 @@ const PLACES: readonly Place[] = [
 /** 照目录算：一定要有的，和可以有的 */
 async function listed({ city, route, station }: Place): Promise<{ readonly must: readonly string[]; readonly may: readonly string[] }> {
   const network = city === 'shanghai' ? await loadNetwork((url) => Promise.resolve(JSON.parse(readFileSync(new URL(url), 'utf8')))) : read(`${city}/network`) as ShanghaiNetwork
-  const own = createShanghaiRoutes(network).route(route || (network.routes.find(({ line, name }) => line === network.lines.at(-1)?.id && /龙阳路.+浦东/.test(name.zh))?.id ?? assert.fail('磁浮的交路')))
+  const own = createShanghaiRoutes(network).route(route || (network.routes.find(({ line, name }) => line === 'maglev' && /龙阳路.+浦东/.test(name.zh))?.id ?? assert.fail('磁浮的交路')))
   const { x, z } = own.poseAt(own.stop(station || (own.info.stops[0]?.station ?? '')).m), { tiles } = read(`${city}/streets/index`) as StreetIndex
   const within = (reachM: number) => tiles.filter(([i, j]) => Math.hypot(Math.max(i * TILE_M - x, 0, x - (i + 1) * TILE_M), Math.max(j * TILE_M - z, 0, z - (j + 1) * TILE_M)) <= reachM).map(([i, j]) => tileKey(i, j))
   return { must: within(START_REACH_M - SLACK_M), may: within(START_REACH_M + SLACK_M) }

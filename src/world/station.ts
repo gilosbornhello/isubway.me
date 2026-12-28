@@ -686,7 +686,7 @@ function drawArrow(context: CanvasRenderingContext2D, x: number, y: number, size
 // 车体居中放置只是画面上的推定，不改全长、停车点和物理。
 
 /** doorsPerCar 是每节每侧几扇客门，不给就按 A 型车 */
-export type VehicleShape = Pick<VehicleData, 'formation' | 'carLengthM' | 'lengthM' | 'widthM' | 'heightM'> & { /** 走 T 形导轨梁的高速磁浮 */ readonly isBeam?: true; readonly doorsPerCar?: number; /** 客门净宽，不给就是 1.4 m */ readonly doorWidthM?: number; /** 同一节车相邻两扇客门的中心距，不给就均分 */ readonly doorGapM?: number; /** 前后两节的同一扇门离多远。给了，门从车头起一节一节地数，不管车有几节 */ readonly carPitchM?: number; /** 车厢之间不贯通 */ readonly isSplit?: true; /** 几列连着开，每列两头都有司机室。不给就是一列 */ readonly units?: number }
+export type VehicleShape = Pick<VehicleData, 'formation' | 'carLengthM' | 'lengthM' | 'widthM' | 'heightM'> & { /** 走 T 形导轨梁的高速磁浮 */ readonly isBeam?: true; readonly doorsPerCar?: number; /** 客门净宽，不给就是 1.4 m */ readonly doorWidthM?: number; /** 同一节车相邻两扇客门的中心距，不给就均分 */ readonly doorGapM?: number; /** 前后两节的同一扇门离多远。给了，门从车头起一节一节地数，不管车有几节 */ readonly carPitchM?: number; /** 头尾车靠司机室的那一扇不设 */ readonly isCabDoorless?: true; /** 车厢之间不贯通 */ readonly isSplit?: true; /** 几列连着开，每列两头都有司机室。不给就是一列 */ readonly units?: number }
 /** frontM、rearM 从车头里程往后量，两端含车钩 */
 export interface Car { readonly kind: string; readonly frontM: number; readonly rearM: number; readonly cab: 'front' | 'rear' | null }
 export interface TrainLayout {
@@ -710,10 +710,10 @@ const SHARED_CAB_M = 1
 
 const saloonOf = ({ frontM, rearM, cab }: Car, cabM = CAB_M): { readonly frontM: number; readonly rearM: number } =>
   ({ frontM: frontM + (cab === 'front' ? cabM : 0), rearM: rearM - (cab === 'rear' ? cabM : 0) })
-const doorsOf = (car: Car, { doorsPerCar: count = DOORS_PER_CAR, doorGapM, carPitchM }: Pick<VehicleShape, 'doorsPerCar' | 'doorGapM' | 'carPitchM'>): number[] => {
+const doorsOf = (car: Car, { doorsPerCar: count = DOORS_PER_CAR, doorGapM, carPitchM, isCabDoorless }: Pick<VehicleShape, 'doorsPerCar' | 'doorGapM' | 'carPitchM' | 'isCabDoorless'>): number[] => {
   const bodyM = (car.frontM + car.rearM) / 2, middleM = carPitchM ? (Math.floor(bodyM / carPitchM) + 0.5) * carPitchM : bodyM
   // 只知道门距的车，门照车体正中对称排，推定
-  if (doorGapM) return Array.from({ length: count }, (_, i) => middleM + (i - (count - 1) / 2) * doorGapM)
+  if (doorGapM) return Array.from({ length: count }, (_, i) => middleM + (i - (count - 1) / 2) * doorGapM).slice(isCabDoorless && car.cab === 'front' ? 1 : 0, isCabDoorless && car.cab === 'rear' ? -1 : count)
   const { frontM, rearM } = saloonOf(car), everyM = (rearM - frontM) / count
   return Array.from({ length: count }, (_, i) => frontM + (i + 0.5) * everyM)
 }
@@ -762,7 +762,7 @@ const LOCAL_FRAME: TrackFrame = {
 }
 
 /** 一节车。左侧是真的门洞，看得进车厢；门扇另画。右侧站台门常闭，画成整面 */
-export function drawCar(pen: Pen, car: Car, vehicle: Pick<VehicleShape, 'widthM' | 'heightM' | 'doorsPerCar' | 'doorWidthM' | 'doorGapM' | 'carPitchM' | 'isSplit'> & { readonly isTyred?: boolean }): void {
+export function drawCar(pen: Pen, car: Car, vehicle: Pick<VehicleShape, 'widthM' | 'heightM' | 'doorsPerCar' | 'doorWidthM' | 'doorGapM' | 'carPitchM' | 'isCabDoorless' | 'isSplit'> & { readonly isTyred?: boolean }): void {
   const { widthM, heightM, isTyred } = vehicle, door = doorOf(vehicle)
   const half = widthM / 2, halfM = (car.rearM - car.frontM) / 2, middleM = (car.rearM + car.frontM) / 2, inner = half - 0.09
   const toLocal = (behindM: number) => middleM - behindM
@@ -878,12 +878,13 @@ export function createTrain({ frame, vehicle, material, draw = drawCar }: TrainO
   }
 
   function eachLeaf(headM: number, doorProgress: number, origin: Section, use: (index: number, matrix: Matrix4) => void): void {
-    const slideM = door.widthM / 4 + door.slideM * Math.max(0, Math.min(1, doorProgress)), { doorsPerCar = DOORS_PER_CAR } = vehicle
-    for (const [k, car] of layout.cars.entries()) {
+    const slideM = door.widthM / 4 + door.slideM * Math.max(0, Math.min(1, doorProgress))
+    let index = 0
+    for (const car of layout.cars) {
       const pose = poseOf(car, headM, origin)
-      for (const [i, doorM] of doorsOf(car, vehicle).entries()) for (const [j, side] of [1, -1].entries()) {
+      for (const doorM of doorsOf(car, vehicle)) for (const side of [1, -1]) {
         const alongM = (car.frontM + car.rearM) / 2 - doorM + side * slideM
-        use((k * doorsPerCar + i) * 2 + j, shift.makeTranslation(-vehicle.widthM / 2 - DOOR_OFFSET_M, 0, -alongM).premultiply(pose))
+        use(index++, shift.makeTranslation(-vehicle.widthM / 2 - DOOR_OFFSET_M, 0, -alongM).premultiply(pose))
       }
     }
   }

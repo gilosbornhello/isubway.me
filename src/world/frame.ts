@@ -159,3 +159,6 @@ export function createQuadMesh(capacity: number, material: Material): QuadMesh {
     dispose: () => geometry.dispose(),
   }
 }
+
+/** from 以前是 0，to 以后是 1，中间两头缓 */
+export const smooth = (from: number, to: number, value: number): number => { const t = Math.max(0, Math.min(1, (value - from) / (to - from))); return t * t * (3 - 2 * t) }

@@ -17,7 +17,7 @@ import type { Step } from './street-encode.ts'
 import { alignmentOf, alignmentText, isAligned } from './street-align.ts'
 import { laidLines, OPEN_FILE, type OpenTracks } from './street-open.ts'
 import { areaOf, boxOf, createGrid, gapOf, isInRing, isSimple } from './street-shape.ts'
-import { extractsOf, hasExtracts, PRIVATE, readConfig, reachFrom, readOpened, steps } from './street-source.ts'
+import { extractsOf, hasExtracts, networkOf, PRIVATE, readConfig, reachFrom, readOpened, steps } from './street-source.ts'
 
 export const LIMITS = { tileBytes: 150_000, totalBytes: 5_500_000, startBytes: 300_000 } as const
 /** 点一条线到能开之前要读的范围；整个目录也算在内 */
@@ -177,8 +177,8 @@ export function startBytes(index: StreetIndex, network: ShanghaiNetwork | RailMa
 }
 
 export async function checkStreets(configPath: string, cache = process.env['OSM_CACHE']): Promise<string> {
-  const { config, dir } = readConfig(configPath), network = JSON.parse(readFileSync(join(dir, config.network), 'utf8')) as ShanghaiNetwork | RailMap
-  const files = readStreetFiles(dir), problems: string[] = [], tiles = decodeAll(files, problems), opened = readOpened(dir, config), reach = config.reachM.underground === 0 ? reachFrom(network, config, opened) : null
+  const { config, dir } = readConfig(configPath), joined = config.added ? networkOf(dir, config) : null, network = joined?.network ?? JSON.parse(readFileSync(join(dir, config.network), 'utf8')) as ShanghaiNetwork | RailMap
+  const files = readStreetFiles(dir), problems: string[] = [], tiles = decodeAll(files, problems), opened = readOpened(dir, config), reach = config.reachM.underground === 0 ? reachFrom(network, config, opened, joined?.fromTrack) : null
   const found = tileProblems(tiles, { tracks: network.tracks, opened }, reach ? (x, z) => reach.has(steps(x), steps(z)) : undefined), sizes = files.index.tiles.map(([, , bytes]) => bytes)
   problems.push(...found.problems)
   const total = sizes.reduce((sum, own) => sum + own, 0) + gzipSync(readFileSync(join(dir, 'index.json'))).length, start = startBytes(files.index, network), largest = sizes.reduce((a, b) => Math.max(a, b), 0)

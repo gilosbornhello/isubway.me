@@ -1,4 +1,5 @@
 import type { MetroSnapshot } from '../core/metro.ts'
+import { laidLine } from '../line/added-lines.ts'
 import { isShanghai, partialOf, rideLineName, viewOnlyOf } from '../line/city-facts.ts'
 import { linesFor } from '../line/joined-lines.ts'
 import { isBare } from '../line/gate-gaps.ts'
@@ -76,6 +77,8 @@ export interface MetroMoment {
   readonly pace?: Pace | null
   /** 这里最快能开多少，不高于限速牌 */
   readonly mostKmh?: number | null
+  /** 轻轻刹也赶得及前方每一处降速，现在能开多快 */
+  readonly easyKmh?: number | null
   /** 现在这一站，或前面这一站 */
   readonly doors: DoorPlan
   /** 短程的第一段，把常用的几个键摆出来 */
@@ -132,6 +135,7 @@ export function openMetro(root: HTMLElement, { network, colourOf, factOf, credit
   const message = el('p', 'hud-message')
   message.setAttribute('role', 'status')
   const guide = el('div', 'hud-guide', message, keys.of('view'), keys.of('pause'))
+  keys.name('view', words.lookOut) // 建好时写的是三站的「看左侧站台」，手机上放不下；等系统把车接过去的那一会儿也看得见
   const meter = (className: string, label: string, least: number, most: number) => {
     const node = el('p', className)
     for (const [name, value] of [['role', 'meter'], ['aria-label', label], ['aria-valuemin', least], ['aria-valuemax', most]] as const) node.setAttribute(name, String(value))
@@ -169,11 +173,12 @@ export function openMetro(root: HTMLElement, { network, colourOf, factOf, credit
       speedNow.setAttribute('aria-valuemax', String(driving.topKmh))
       top.set(route, plan, driving, service, choosesSide)
       setDriving(true)
+      if (isShanghai()) tools.hidden = true // 第一次刷新才知道在不在车外；先露出来会和报站字幕叠在一起
     },
-    update({ now, handle, assist, isOutside, structure, notice, plan, saysBrake, pace, mostKmh, doors, teaches, auto }) {
+    update({ now, handle, assist, isOutside, structure, notice, plan, saysBrake, pace, mostKmh, easyKmh, doors, teaches, auto }) {
       if (!driving) return
       if (top.lesson.hidden === teaches) top.lesson.hidden = !teaches
-      const rules = rulesOf(driving), [tone, line]: readonly [Tone, string] = auto && !notice && !now.emergency && !now.finished ? [auto.isAsking ? 'hint' : 'plain', auto.line] : guideOf(now, handle, top.nameAt(now.stop.index), notice, rules, top.passAhead(now.x), doors, plan, saysBrake, pace, mostKmh), kmh = Math.round(Math.abs(now.v) * 3.6), percent = Math.round(handle / 10)
+      const rules = rulesOf(driving), [tone, line]: readonly [Tone, string] = auto && !notice && !now.emergency && !now.finished ? [auto.isAsking ? 'hint' : 'plain', auto.line] : guideOf(now, handle, top.nameAt(now.stop.index), notice, rules, top.passAhead(now.x), doors, plan, saysBrake, pace, mostKmh, easyKmh), kmh = Math.round(Math.abs(now.v) * 3.6), percent = Math.round(handle / 10)
       top.update(now, structure)
       write(message, keyed?.say(line, keyNames) ?? line)
       if (message.dataset.tone !== tone) message.dataset.tone = tone
@@ -293,7 +298,7 @@ function createChooser(network: MetroOptions['network'], colourOf: MetroOptions[
     show(choice: MetroChoice, isAssisted: boolean, choosesSide: boolean, own: Fleet = fleetOf(choice.route.id)): void {
       const { route, service, from, to } = choice, { line } = route.info, plan = planTrip(route, from, to, service?.stops), note = lineNote(line) ?? own.remark
       fleet.show(own)
-      write(basisNote, own.glide ? words.glideNote : words.note)
+      write(basisNote, own.glide ? words.glideNote : laidLine()?.added.line === line ? words.suburbanNote : words.note)
       doors.show({ route: route.id, stations: plan.stations, service: service?.id })
       const runs = runsOf(route.info), isWhole = from === route.info.stops[0]?.station && to === route.info.stops.at(-1)?.station
       services.show(runs.length === 0 ? servicesOf(route.id).map(({ id, name, note }) => ({ name, note, isOn: id === service?.id, onPick: () => actions.onService(id) }))

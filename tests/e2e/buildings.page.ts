@@ -25,7 +25,7 @@ const current = (): AtlasScene => { if (!scene) throw new Error('还没打开');
 export async function open(width: number, height: number, isReal = true): Promise<number> {
   const own = await loadCityData()
   data = isReal ? own : { ...own, streets: null }
-  scene = createAtlasScene({ data, vehicle: toVehicleData(await loadVehicle(rawVehicle)), boardOf: (_, station) => ({ title: station.split('/')[1] ?? '', toward: '', note: '示意站台' }) })
+  scene = createAtlasScene({ data, vehicle: toVehicleData(await loadVehicle(rawVehicle)), boardOf: (_, station) => ({ title: own.network.stations.find(({ id }) => id === station)?.name.zh ?? '', toward: '', note: '示意站台' }) })
   scene.resize(width, height, 1)
   document.body.style.margin = '0'
   document.body.replaceChildren(scene.canvas)

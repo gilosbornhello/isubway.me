@@ -1,6 +1,6 @@
 import type { Medal, SimOptions } from '../core/index.ts'
 import type { CityChoice } from '../line/cities.ts'
-import { optionalRides, rides, type Ride } from '../line/metro-rides.ts'
+import { lineRides, optionalRides, type Ride } from '../line/metro-rides.ts'
 import type { Line } from '../line/schema.ts'
 import { cityButton, type Shown } from './city-pick.ts'
 import { installHint } from './full-screen.ts'
@@ -41,7 +41,7 @@ export interface StartActions {
   readonly resume?: { readonly label: string; readonly note: string; readonly onOpen: () => void } | null
   /** 去练习和值守。不给就没有这个入口 */
   readonly onPractice?: () => void
-  /** 直接开某条线的示范短程。不给就没有 19 条线那一块 */
+  /** 直接开某条线的示范短程。不给就没有选线那一块 */
   readonly onRide?: (ride: Ride) => void
   /** 不给就没有「设置」 */
   readonly onSettings?: () => void
@@ -138,8 +138,8 @@ function chooseRide(onRide: (ride: Ride) => void, stamped: Shown['stamped']): HT
     key.addEventListener('focus', show)
     return key
   }
-  // 可选段接在后面的空格里，但不算进每条线一趟的那一组
-  return el('section', 'home-rides', el('div', 'home-rides-head', el('h2', '', home.rides), preview), el('div', 'home-grid', el('div', 'home-keys', ...rides().map(keyOf)), ...optionalRides().map(keyOf)))
+  // 可选段不是一条线，排在所有线后面
+  return el('section', 'home-rides', el('div', 'home-rides-head', el('h2', '', home.rides), preview), el('div', 'home-grid', el('div', 'home-keys', ...lineRides().map(keyOf)), ...optionalRides().filter(({ id, line }) => id !== line).map(keyOf)))
 }
 
 function chooseDifficulty(selected: Difficulty, onChange: (difficulty: Difficulty) => void): HTMLElement {

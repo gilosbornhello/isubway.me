@@ -9,13 +9,14 @@ import { validateNetwork } from './shanghai-validate.ts'
 // 现在开的城的线网。上海照旧走 shanghai-load.ts，读完再把要出站换乘的同名站拆开。
 
 // 地址写成字面量，Vite 才当独立文件输出
-const MAGLEV_URL = new URL('../../data/shanghai/maglev.json', import.meta.url).href
+const MAGLEV_URL = new URL('../../data/shanghai/maglev.json', import.meta.url).href, AIRPORT_URL = new URL('../../data/shanghai/airport.json', import.meta.url).href
 
 export async function loadNetwork(read: ReadJson = readJson): Promise<MetroNetwork> {
   const own = openedCity()
   if (!own) {
-    const [network, added] = await Promise.all([loadShanghaiNetwork(read), read(MAGLEV_URL).catch((cause: unknown) => { throw new Error(`磁浮线资料没有读到：${String(cause)}`, { cause }) })])
-    return openLine(splitGroups(network, splitsNow()), added as AddedLine) // 格式和每个数由 maglev-data.test.ts 查
+    const more = (url: string, name: string): Promise<AddedLine> => read(url).then((raw) => raw as AddedLine, (cause: unknown) => { throw new Error(`${name}资料没有读到：${String(cause)}`, { cause }) }) // 格式和每个数由 maglev-data、airport-data 两份用例查
+    const [network, maglev, airport] = await Promise.all([loadShanghaiNetwork(read), more(MAGLEV_URL, '磁浮线'), more(AIRPORT_URL, '市域机场线')])
+    return openLine(openLine(splitGroups(network, splitsNow()), maglev), airport)
   }
   const raw = await readPack(own, 'network', own.entry.network, read), { counts, attribution } = own.manifest
   const problems = validateNetwork(raw, { counts, attribution })

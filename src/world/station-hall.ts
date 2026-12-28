@@ -4,8 +4,10 @@ import type { PlatformGate } from '../line/metro-gates.ts'
 import type { StationLevel, StationStyle } from '../line/station-styles.ts'
 import type { RouteGeometry } from '../line/shanghai-route.ts'
 import { boardMarksOf, isIslandLook, isTrough, PLATFORM_TOP, platformSides, reachOf, type ExteriorPath, type StopLook } from './exterior-path.ts'
+import { clearOf } from './rail-clear.ts'
 import type { Range } from './frame.ts'
 import { railAtOf } from './rail-gauge.ts'
+import { clearAt } from './rail-mouths.ts'
 import { mateEdgeM, type Mate } from './rail-mate.ts'
 
 // 一座站的布局：站台多宽，楼梯、直梯、柱子、长椅摆在哪。只算位置，不画；几何、乘客都照它来。
@@ -55,6 +57,8 @@ export interface HallSide {
   readonly roof: Range
 }
 export interface Hall extends Range {
+  /** 岛的远边从哪里起才铺满：尾端有场线插进来的，那一小截窄一条 */
+  readonly tailM: number
   readonly stopM: number
   readonly middleM: number
   readonly design: StopDesign
@@ -77,11 +81,13 @@ export interface Hall extends Range {
   /** 另一条轨道的中线，左边为负。只有画了才有 */
   readonly trackM: number | null
   /** 对面那座站台，只有露天侧式站有 */
-  readonly across: { readonly side: -1 | 1; readonly nearM: number; readonly farM: number; readonly roof: Range } | null
+  readonly across: { readonly side: -1 | 1; readonly nearM: number; readonly farM: number; readonly toM: number; readonly roof: Range } | null
   /** 站里其余几股各在哪，站房让到它们外面 */
   readonly idleM: readonly number[]
   /** 右边再外一条越行线 */
   readonly bypassM: number | null
+  /** 地下站轨道正上方的顶离轨面，照这条线的接触线留 */
+  readonly trackRoofM: number
   /** 地面在轨面以上多高，高架为负 */
   footAt(m: number): number
 }
@@ -95,6 +101,10 @@ const TWIN_SIDE_M = 7
 const ACROSS_M = 4.8
 /** 黄线后面留给候车和走路的地方，任何东西都在它外面 */
 const CLEAR_M = 4.45
+/** 岛的尾端让场线的那一截窄多少 */
+export const TAIL_M = 2.2
+/** 场线从站台边那股岔开这么多，才算占着站台 */
+const CLOSE_M = 0.2
 /** 柱子落在这个间距上 */
 export const BAY_M = 4.8
 const POST_BAYS = 2
@@ -149,6 +159,8 @@ function blocksFor(hall: Range & { readonly middleM: number; readonly stopM: num
   return blocks
 }
 
+/** 地下站的顶：站台上方的垂板底，和垂板在站台边里多远 */
+export const SOFFIT = { lowM: 4.6, aheadM: 0.6 } as const
 const known = new WeakMap<ExteriorPath, Map<string, Hall>>()
 /** 第 index 座站，停车点在 stopM（环线上每圈各有一个）。没有造型的站不能问 */
 export function hallOf(path: ExteriorPath, index: number, stopM: number): Hall {
@@ -174,7 +186,8 @@ function layOut(path: ExteriorPath, index: number, stopM: number): Hall {
   // 一岛两侧：除了停靠的这座，岛或者外侧那座也在，对向轨道外面还有一座
   const twin = look.isTwin && !isUnder && !isNarrow ? facing : null
   const boardsM = boardMarksOf(path).map((mark) => stopM + mark), clearM = Math.min(CHASE.mostM, lengthM * CHASE.share)
-  const roofOn = (side: -1 | 1): Range => ({ fromM: fromM + 2, toM: side > 0 ? stopM - clearM : toM - 2 })
+  // 一岛两侧的龙阳路有整座大顶盖着（city-sights.json），站台上不另搭棚
+  const roofOn = (side: -1 | 1): Range => (twin ? { fromM: stopM, toM: stopM } : { fromM: fromM + 2, toM: side > 0 ? stopM - clearM : toM - 2 })
   // 对向轨道从本站台外侧不远处过，站台收到它里面
   const fits = (side: number) => (mated && mated.kind !== 'blocked' && mated.offM * side > 0 ? Math.min(farM, mated.leastM - mateEdgeM(nearM)) : farM)
   const sideOf = (side: -1 | 1, isIsland: boolean, farM: number): HallSide => {
@@ -185,19 +198,23 @@ function layOut(path: ExteriorPath, index: number, stopM: number): Hall {
   if (twin) sides.push(sideOf(at === 1 ? -1 : 1, !isIsland, isIsland ? nearM + TWIN_SIDE_M : twin.leastM - mateEdgeM(nearM)))
   // 侧式站的两条轨道挨着，对面还有一座站台，都在开门的另一边。两侧都开门或者不清楚的，不替它编对面
   const isSide = own.length === 1 && !isIsland && !isUnder && !isNarrow && (!mated || isAcross), sideM = isAcross ? Math.abs(mated.offM) + mateEdgeM(nearM) - nearM : Math.max(MATE_M.sideFrom, Math.min(MATE_M.sideTo, Math.abs(mateM ?? MATE_M.sideFrom)))
+  /** 对面的站台：场线从对向轨道上岔出来的地方收住 */
+  const acrossOf = (side: -1 | 1, nearM: number, wideM: number): NonNullable<Hall['across']> => {
+    const endM = clearAt(path.mouths, toM, -1, side, [nearM + CLOSE_M, nearM + wideM]), { fromM, toM: roofM } = roofOn(side)
+    return { side, nearM, farM: nearM + wideM, toM: endM, roof: { fromM, toM: Math.min(roofM, endM) } }
+  }
   /** 示意的对面站台会压到真的股道上，就不编它 */
   const isAcrossFree = isAcross || !((path.besides?.gapM(middleM, 0, at === 1 ? -1 : 1) ?? Infinity) < sideM + nearM + ACROSS_M + 2)
   // 对向轨道画不进站的，也不另外示意一条假的。岛的另一边是别的线、别的股道的，照旧示意；那边已经有一股照资料画了的，就不再示意
   const isMade = isIsland && mated?.kind !== 'blocked' && !(path.besides && path.besides.gapM(middleM, 0, at) < farM + nearM + 5)
   const hall: Hall = {
-    fromM, toM, middleM, stopM, design, look, isUnder, isNarrow, gate: look.gate ?? null, bare: look.bareGates ?? [], isGuideway: path.berth?.isGuideway ?? false, railAtM: railAtOf(path), topM: PLATFORM_TOP.topM + (deep.length > 0 ? PLATFORM_TOP.deepM : 0), sides, footAt,
-    mate: isAcross || isBetween ? (isIdle ? idle.beside : path.mate ?? null) : null, trackM: isBetween ? mated.offM : isMade ? at * (farM + nearM) : isAcross ? mated.offM : isSide && isAcrossFree ? -at * sideM : null, across: isSide && isAcrossFree ? { side: at === 1 ? -1 : 1, nearM: sideM + nearM, farM: sideM + nearM + ACROSS_M, roof: roofOn(at === 1 ? -1 : 1) } : null,
+    fromM, toM, tailM: isIsland ? clearAt(path.mouths, fromM, 1, at, [farM - 1, farM - CLOSE_M]) : fromM, middleM, stopM, design, look, isUnder, isNarrow, gate: look.gate ?? null, bare: look.bareGates ?? [], isGuideway: path.berth?.isGuideway ?? false, railAtM: railAtOf(path), trackRoofM: clearOf(path).roofM, topM: PLATFORM_TOP.topM + (deep.length > 0 ? PLATFORM_TOP.deepM : 0), sides, footAt,
+    mate: isAcross || isBetween ? (isIdle ? idle.beside : path.mate ?? null) : null, trackM: isBetween ? mated.offM : isMade ? at * (farM + nearM) : isAcross ? mated.offM : isSide && isAcrossFree ? -at * sideM : null, across: isSide && isAcrossFree ? acrossOf(at === 1 ? -1 : 1, sideM + nearM, ACROSS_M) : null,
     idleM: isUnder ? [] : path.besides?.list.flatMap((own) => own.offsetAt(middleM) ?? []) ?? [],
     bypassM: !isUnder && !idle && style.sights.includes('bypass') && isIsland && at === -1 ? 6.3 : null,
   }
   if (!twin) return hall
-  const beyond = Math.sign(twin.offM) < 0 ? -1 : 1, farEdgeM = Math.abs(twin.offM) + mateEdgeM(nearM)
-  return { ...hall, mate: path.mate ?? null, trackM: twin.offM, across: { side: beyond, nearM: farEdgeM, farM: farEdgeM + TWIN_SIDE_M, roof: roofOn(beyond) } }
+  return { ...hall, mate: path.mate ?? null, trackM: twin.offM, across: acrossOf(Math.sign(twin.offM) < 0 ? -1 : 1, Math.abs(twin.offM) + mateEdgeM(nearM), TWIN_SIDE_M) }
 }
 
 /** 环线上每圈各有一个停车点，取和这一段沾边的 */

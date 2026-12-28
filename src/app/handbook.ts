@@ -1,5 +1,6 @@
 import '../styles/duty.css'
 import '../styles/handbook.css'
+import { inferredOf, limitsOf } from '../line/metro-limits.ts'
 import { isOnTime } from '../core/metro-duty.ts'
 import { lineCabOf, trainOf, trainsOf } from '../line/metro-cabs.ts'
 import { rulesOf } from '../line/metro-fleet.ts'
@@ -97,7 +98,7 @@ function describeTrip({ id, at, line, setup, km, seconds, autoS, isTimed, stops,
     facts: words.trips.facts(km, seconds, stops.slice(1).filter(({ fact }) => fact.arriveS !== null).length), timed: isTimed ? words.trips.timed(gaps.filter(isOnTime).length, stops.length - 1) : null, isAuto: autoS > 0,
     noReplay: tape === null ? words.trips.noTape : isFresh ? null : words.trips.stale,
     samples: points.map(([m, speedKmh, limitKmh, handle, atS]) => ({ m, speedKmh, limitKmh, handle, atS })), stops: stops.map(({ station, m, errorM }) => ({ m, station, name: nameOf(station), errorM })),
-    duty: isTimed ? stops.map((stop) => ({ ...stop, name: nameOf(stop.station) })) : null,
+    isLimitInferred: inferredOf(limitsOf(setup.route)), duty: isTimed ? stops.map((stop) => ({ ...stop, name: nameOf(stop.station) })) : null,
   }
 }
 /** 同一种车几条线都有的只列一次 */

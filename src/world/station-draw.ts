@@ -2,7 +2,7 @@ import { overlap, type Range } from './frame.ts'
 import { RAIL_AT_M } from './rail-gauge.ts'
 import { drawProps } from './rail-platform.ts'
 import { mateEdgeM } from './rail-mate.ts'
-import { isSlimIsland, type Block, type Hall, type HallSide } from './station-hall.ts'
+import { isSlimIsland, TAIL_M, type Block, type Hall, type HallSide } from './station-hall.ts'
 import { drawHouse } from './station-house.ts'
 import { shade, type Kit } from './station-pen.ts'
 import { drawRoof } from './station-roofs.ts'
@@ -174,30 +174,33 @@ function drawStairDown(kit: Kit, topM: number, side: number, { fromM, toM, nearM
 // ---- 地下 ----
 
 function drawUnder(kit: Kit, hall: Hall, { own, wall }: Paints): void {
-  const { style } = hall.design, ends = [hall.fromM, hall.toM], { floorM, soffitM, topM: capM } = ROOM
+  const { style } = hall.design, ends = [hall.fromM, hall.toM], { floorM, soffitM, topM: capM } = ROOM, { trackRoofM } = hall, isTall = trackRoofM > soffitM + 0.01
   for (const side of hall.sides) {
     const { side: s, nearM, farM, isIsland } = side, wallM = isIsland ? farM + nearM + ROOM.farTrackM : farM, innerM = nearM + 0.6, outerM = isIsland ? farM - 0.6 : farM
     drawFloor(kit, hall, side, own, floorM)
     const lat = across(s, innerM, outerM)
     drawRoof(kit, { range: hall, middleM: hall.middleM, left: lat[0], right: lat[1], isUnder: true }, style.roof, own)
     // 轨道上方是平顶，站台上方抬高，两者之间一道垂板，灯带藏在垂板里
-    kit.sheet(hall, across(s, -ROOM.blindM, innerM).map((l) => [l, soffitM] as const), [shade(own.roof, 0.78)])
+    kit.sheet(hall, across(s, -ROOM.blindM, innerM).map((l) => [l, trackRoofM] as const), [shade(own.roof, 0.78)])
     for (const at of isIsland ? [innerM, outerM] : [innerM]) {
       kit.box(hall, across(s, at - 0.08, at + 0.08), [soffitM - 0.12, capM], shade(own.roof, 0.92))
       kit.sheet(hall, across(s, at - 0.05, at + 0.05).map((l) => [l, soffitM - 0.135] as const), [own.light])
     }
     if (isIsland) {
-      kit.sheet(hall, across(s, outerM, wallM).map((l) => [l, soffitM] as const), [shade(own.roof, 0.78)])
+      kit.sheet(hall, across(s, outerM, wallM).map((l) => [l, trackRoofM] as const), [shade(own.roof, 0.78)])
       kit.sheet(hall, across(s, SLAB_M, wallM).map((l) => [l, floorM] as const), [shade(own.bed, 0.7)])
       drawTrack(kit, hall, s * (farM + nearM), own, hall)
     }
-    drawWall(kit, { range: hall, middleM: hall.middleM, lateral: s * wallM, into: s > 0 ? -1 : 1, lowM: isIsland ? 0.6 : hall.topM, highM: isIsland ? soffitM : capM, relief: 1 }, style.wall, wall)
+    drawWall(kit, { range: hall, middleM: hall.middleM, lateral: s * wallM, into: s > 0 ? -1 : 1, lowM: isIsland ? 0.6 : hall.topM, highM: isIsland ? trackRoofM : capM, relief: 1 }, style.wall, wall)
     if (isIsland) kit.sheet(hall, [[s * wallM, floorM], [s * wallM, 0.6]], [shade(wall.wall, 0.6)])
     // 两头的端墙，另一条轨道的洞口涂黑
     for (const m of ends) {
       const inward = m === hall.fromM ? 0.02 : -0.02, [l, r] = across(s, SLAB_M, wallM)
       kit.face([m, l, floorM], [m, r, floorM], [m, r, soffitM], [m, l, soffitM], shade(wall.wall, 0.86))
-      kit.face([m, -ROOM.blindM * s, soffitM], [m, wallM * s, soffitM], [m, wallM * s, capM], [m, -ROOM.blindM * s, capM], shade(wall.wall, 0.8))
+      // 轨道上方抬高的线，自己这一格留给洞口去封，见 exterior-way.ts 的 drawRoomEnd
+      const [from, to] = isTall ? [innerM, outerM] : [-ROOM.blindM, wallM]
+      kit.face([m, from * s, soffitM], [m, to * s, soffitM], [m, to * s, capM], [m, from * s, capM], shade(wall.wall, 0.8))
+      if (isTall && isIsland) kit.face([m, outerM * s, soffitM], [m, wallM * s, soffitM], [m, wallM * s, trackRoofM], [m, outerM * s, trackRoofM], shade(wall.wall, 0.86))
       if (isIsland) {
         const c = s * (farM + nearM), arc = Array.from({ length: 9 }, (_, i) => { const a = Math.PI * i / 8; return [c - Math.cos(a) * 2.35, 1.7 + Math.sin(a) * 2.35] as const })
         for (let i = 1; i < arc.length; i++) { const p = arc[i - 1], q = arc[i]; if (p && q) kit.face([m + inward, p[0], floorM], [m + inward, q[0], floorM], [m + inward, q[0], q[1]], [m + inward, p[0], p[1]], shade(own.dark, 0.35)) }
@@ -206,7 +209,7 @@ function drawUnder(kit: Kit, hall: Hall, { own, wall }: Paints): void {
     drawFurniture(kit, hall, side, own, 5.35)
   }
   // 没有站台的一侧，墙贴着车，凹凸要浅
-  for (const s of [-1, 1] as const) if (!hall.sides.some(({ side }) => side === s)) drawWall(kit, { range: hall, middleM: hall.middleM, lateral: s * ROOM.blindM, into: s > 0 ? -1 : 1, lowM: 0.9, highM: soffitM, relief: 0.3 }, style.wall, wall)
+  for (const s of [-1, 1] as const) if (!hall.sides.some(({ side }) => side === s)) drawWall(kit, { range: hall, middleM: hall.middleM, lateral: s * ROOM.blindM, into: s > 0 ? -1 : 1, lowM: 0.9, highM: trackRoofM, relief: 0.3 }, style.wall, wall)
 }
 
 // ---- 露天 ----
@@ -216,7 +219,8 @@ function drawOpen(kit: Kit, hall: Hall, paint: Paint, mateKit: Kit | null): void
   const isLow = hall.footAt(hall.middleM) > -2.3, lowM = isLow ? hall.footAt(hall.middleM) - 0.1 : -0.95
   for (const side of sides) {
     const { side: s, nearM, farM, isIsland, roof } = side
-    drawFloor(kit, hall, side, paint, -0.42, mateKit)
+    if (hall.tailM > hall.fromM) drawFloor(kit, { ...hall, toM: hall.tailM }, { ...side, farM: farM - TAIL_M, isIsland: false }, paint, -0.42)
+    drawFloor(kit, { ...hall, fromM: hall.tailM }, side, paint, -0.42, mateKit)
     const eaveM = isSlimIsland(side) ? 0.9 : 1.95, lat = across(s, nearM + eaveM, isIsland ? farM - eaveM : farM + 0.35)
     drawRoof(kit, { range: roof, middleM: hall.middleM, left: lat[0], right: lat[1], isUnder: false }, style.roof, paint)
     drawFurniture(kit, hall, side, paint, 4.9)
@@ -224,12 +228,12 @@ function drawOpen(kit: Kit, hall: Hall, paint: Paint, mateKit: Kit | null): void
     if (!isIsland || trackM === null) { drawDeck(kit, hall, across(s, 4.6, farM + 0.35), lowM, paint); drawOutside(kit, hall, roof, s, farM + 0.15, paint) }
   }
   // 桥面、道床和钢轨由 exterior-way.ts 照对向中线画，这里只接对面的站台
-  if (mateKit && trackM !== null && far) drawAcross(mateKit, hall, { ...far, nearM: far.nearM - Math.abs(trackM), farM: far.farM - Math.abs(trackM) }, lowM, paint)
+  if (mateKit && trackM !== null && far) drawAcross(mateKit, { ...hall, toM: far.toM }, { ...far, nearM: far.nearM - Math.abs(trackM), farM: far.farM - Math.abs(trackM) }, lowM, paint)
   if (!mateKit && trackM !== null) {
     const s = Math.sign(trackM), at = Math.abs(trackM), nearM = sides[0]?.nearM ?? 1.65, edgeM = far ? far.farM : at + nearM + 1.25
     drawDeck(kit, hall, across(s, 4.6, edgeM + 0.3), lowM, paint)
     if (!far) drawBarrier(kit, hall, s, edgeM, paint)
-    if (far) drawAcross(kit, hall, far, null, paint)
+    if (far) drawAcross(kit, { ...hall, toM: far.toM }, far, null, paint)
     drawTrack(kit, hall, trackM, paint, hall)
   }
   if (bypassM !== null) {

@@ -1,6 +1,6 @@
 import { balconyAt, dice, isStair, shopFront, storeysOf, type Body, type Wall } from './building-body.ts'
 import type { Look } from './building-styles.ts'
-import { BUILT, HERE, inkOf } from './city-style.ts'
+import { BUILT, HERE, inkRgb } from './city-style.ts'
 import type { Span } from '../line/street-style.ts'
 import type { Flat } from './city-geometry.ts'
 import { isWithin, spotIn, toEdgeM } from './building-shape.ts'
@@ -28,7 +28,6 @@ const WHITE: Rgb = [0.88, 0.88, 0.86], STEEL: Rgb = [0.66, 0.68, 0.69], DARK: Rg
 const dim = ([r, g, b]: Rgb, by: number): Rgb => [r * by, g * by, b * by]
 const SIGNS: readonly Rgb[] = [[0.68, 0.27, 0.22], [0.2, 0.42, 0.46], [0.83, 0.6, 0.26], [0.25, 0.42, 0.31], [0.24, 0.32, 0.46], [0.86, 0.83, 0.75], [0.42, 0.28, 0.23], [0.55, 0.24, 0.32], [0.3, 0.33, 0.35]]
 const AWNINGS: readonly Rgb[] = [[0.72, 0.36, 0.28], [0.3, 0.5, 0.42], [0.36, 0.46, 0.6], [0.82, 0.74, 0.58]]
-const inkAt = (own: string): Rgb => { const v = inkOf(own); return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255] }
 const kindOf = (name = 'plain'): number => KIND[name as keyof typeof KIND] // 名字由 street-style-check.ts 查
 const pickOne = <T>(list: readonly T[], share: number): T => list[Math.min(list.length - 1, Math.floor(share * list.length))] as T // 上面几张表都不空
 /** 一间铺面多宽 */
@@ -70,14 +69,14 @@ function oneWall(body: Body, id: number, wall: Wall): Group[] {
   const { look, seed, baseM, topM } = body, { style, storeyM, groundM, wall: skin, trim } = look, { a, b, lengthM, role, index, bays } = wall, kit = new Kit(), turnRad = Math.atan2(b.z - a.z, b.x - a.x), storeys = storeysOf(body), bayM = lengthM / Math.max(1, bays), highM = topM - baseM
   const put = (part: Part, band = 0): void => { if (part.right < 0.05 || part.right > lengthM - 0.05) return; const t = part.right / lengthM; kit.add(`${band}`, id, { x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t }, turnRad, { ...part, y: baseM + part.y }) }
   const roll = (i: number, j: number, use: number): number => dice(i + index * 97, j, seed * 16 + use)
-  const isHome = style === 'slab' || style === 'tower' || style === 'lane' || style === 'house' || style === 'shop', isOld = !look.own && look.wear > 0.55, dye = (own: string): Rgb => (own === 'wall' ? skin : own === 'trim' ? trim : inkAt(own))
+  const isHome = style === 'slab' || style === 'tower' || style === 'lane' || style === 'house' || style === 'shop', isOld = !look.own && look.wear > 0.55, dye = (own: string): Rgb => (own === 'wall' ? skin : own === 'trim' ? trim : inkRgb(own))
 
   // 资料里写的附件：一格一格放。人行道窄的地方，门前的台阶和雨棚往回收，行人走的一条让出来
   const shyOf = (y: number, d: number): number => (d > 0.4 && y < 2.4 && wall.gapM !== undefined ? d * Math.max(0.05, Math.min(1, (wall.gapM - (HERE?.roads.walk.lineM ?? 1.4) - ASIDE_M) / STEPS_M)) : d)
   for (const { on, every, floors, share = 1, luck = 0, each, leastM = 3, kind, shape, x = [0, 0], y, w, h, d, off, tilt, pick, seenM, color } of kitOf(body).flatMap((name) => BUILT?.wallKits[name]?.pieces ?? [])) {
     if (!on.includes(`${role}`) || lengthM < leastM || baseM > 0) continue
     const cells = every === 0 ? bays : every ? Math.max(1, Math.round(lengthM / every)) : 1, cellM = lengthM / cells, [from, to] = floors ? [floors[0], storeys - floors[1]] : [0, 1], tallM = floors ? storeyM : highM, sized = ([part, moreM]: Span, all: number): number => part * all + moreM
-    for (let i = 0; i < cells; i++) for (let j = from; j < to; j++) if (roll(i, each ? j : 0, 100 + luck) < share && (floors || sized(y, tallM) + sized(h, tallM) < highM + 1.5) && !(wall.hasShops && j === 0 && (floors || luck > 0))) put({ kind: kindOf(kind), right: (i + 0.5) * cellM + sized(x as Span, cellM), y: (floors ? groundM + j * storeyM : 0) + sized(y, tallM), w: sized(w, cellM), h: sized(h, tallM), d: shyOf(y[1], d), seenM, seed: pick ?? roll(i, j, 99), color: color === 'sign' ? pickOne(HERE ? HERE.shops.signs.map(inkAt) : SIGNS, roll(i, j, 98)) : dye(color), ...(shape && { shape }), ...(off && { offM: off }), ...(tilt && { tilt }) }, floors ? Math.floor(j / BAND) : 0)
+    for (let i = 0; i < cells; i++) for (let j = from; j < to; j++) if (roll(i, each ? j : 0, 100 + luck) < share && (floors || sized(y, tallM) + sized(h, tallM) < highM + 1.5) && !(wall.hasShops && j === 0 && (floors || luck > 0))) put({ kind: kindOf(kind), right: (i + 0.5) * cellM + sized(x as Span, cellM), y: (floors ? groundM + j * storeyM : 0) + sized(y, tallM), w: sized(w, cellM), h: sized(h, tallM), d: shyOf(y[1], d), seenM, seed: pick ?? roll(i, j, 99), color: color === 'sign' ? pickOne(HERE ? HERE.shops.signs.map(inkRgb) : SIGNS, roll(i, j, 98)) : dye(color), ...(shape && { shape }), ...(off && { offM: off }), ...(tilt && { tilt }) }, floors ? Math.floor(j / BAND) : 0)
   }
 
   // 一扇窗一扇窗来
@@ -147,11 +146,11 @@ function oneWall(body: Body, id: number, wall: Wall): Group[] {
   // 沿街铺面：一间一块招牌，雨篷、台阶、隔墙、空调
   const units = wall.hasShops ? Math.max(1, Math.floor(lengthM / SHOP_M + 0.5)) : 0, { openM, signM } = shopFront(look)
   for (let k = 0; k < units; k++) {
-    const w = lengthM / units, right = (k + 0.5) * w, color = pickOne(HERE ? HERE.shops.signs.map(inkAt) : SIGNS, roll(k, 0, 20))
+    const w = lengthM / units, right = (k + 0.5) * w, color = pickOne(HERE ? HERE.shops.signs.map(inkRgb) : SIGNS, roll(k, 0, 20))
     put({ kind: KIND.sign, right, y: openM, w: w - 0.16, h: signM, d: 0.3, seenM: 330, seed: roll(k, 0, 21), color })
     put({ right: k * w + 0.16, y: 0, w: 0.34, h: openM, d: 0.24, seenM: 130, color: dim(skin, 0.92) })
     put({ right, y: 0, w: w - 0.1, h: 0.15, d: 0.7, seenM: 90, color: STONE })
-    if (roll(k, 0, 22) < (HERE?.shops.awning ?? 0.36)) put({ kind: KIND.awning, right, y: openM - 0.6, w: w - 0.5, h: 0.62, d: 1.35, tilt: 0.86, seenM: 200, seed: roll(k, 0, 23), color: pickOne(HERE ? HERE.shops.awnings.map(inkAt) : AWNINGS, roll(k, 0, 24)) })
+    if (roll(k, 0, 22) < (HERE?.shops.awning ?? 0.36)) put({ kind: KIND.awning, right, y: openM - 0.6, w: w - 0.5, h: 0.62, d: 1.35, tilt: 0.86, seenM: 200, seed: roll(k, 0, 23), color: pickOne(HERE ? HERE.shops.awnings.map(inkRgb) : AWNINGS, roll(k, 0, 24)) })
     if (!HERE && roll(k, 0, 25) < 0.6) put({ kind: KIND.cooler, right: right + w * 0.25, y: openM + signM + 0.12, w: 0.9, h: 0.62, d: 0.4, seenM: 130, seed: roll(k, 0, 26), color: WHITE })
     if (roll(k, 0, 29) < 0.24) put({ kind: KIND.sign, right: k * w + w * 0.22, y: 0.04, w: 0.62, h: 1.25, d: 0.3, offM: 1, seenM: 110, seed: roll(k, 0, 36), color: dim(color, 1.08) })
     if (roll(k, 0, 27) < 0.3) put({ kind: KIND.sign, right: k * w + w * 0.9, y: openM - 0.6, w: 0.12, h: 0.7, d: 0.75, seenM: 120, seed: roll(k, 0, 28), color: dim(color, 1.1) })
@@ -242,7 +241,7 @@ export function roofGroups(body: Body, id: number): Group[] {
 
   // 资料里写的屋顶上的东西：一套一套放
   if (look.own) look.own.roofKit.flatMap((name) => BUILT?.roofKits[name]?.pieces ?? []).forEach(({ leastM2, perM2, most, share, fromM = 0, w, d, parts }, n) => {
-    if (area >= leastM2 && topM >= fromM && roll(60 + n) < share) scatter(Math.min(most, Math.ceil(area / perM2)), 70 + n, w, d, (right, down) => { for (const { kind, x = 0, z = 0, color, ...part } of parts) put(right + x, down + z, { ...part, kind: kindOf(kind), color: color === 'wall' ? skin : color === 'trim' ? trim : inkAt(color) }) })
+    if (area >= leastM2 && topM >= fromM && roll(60 + n) < share) scatter(Math.min(most, Math.ceil(area / perM2)), 70 + n, w, d, (right, down) => { for (const { kind, x = 0, z = 0, color, ...part } of parts) put(right + x, down + z, { ...part, kind: kindOf(kind), color: color === 'wall' ? skin : color === 'trim' ? trim : inkRgb(color) }) })
   })
 
   // 平屋顶

@@ -4,6 +4,7 @@ import { TILE_M } from '../line/street-tiles-codec.ts'
 import { isWithin, type Ring } from './building-shape.ts'
 import type { Body } from './building-body.ts'
 import { PART_FLOATS, wallGroups } from './building-parts.ts'
+import { laidPlatform, wideBoreOf } from '../line/added-lines.ts'
 import { berthKindOf } from '../line/metro-forms.ts'
 import { doorOf, type DoorSide } from '../line/metro-doors.ts'
 import { cityRaw } from '../line/city-facts.ts'
@@ -63,16 +64,17 @@ export function clearOf(mask: Pick<CityMask, 'coverAt'>, isOnTrack?: (body: Body
  * 站台一段照 station-hall.ts、station-house.ts 画的外沿再留 1 m，依次是站台、吊着的站厅两头的楼梯、地面站的站楼、站厅的檐。
  * side 侧式开门的一侧。island 岛式开门的一侧，岛那边的一股轨道也算在里面。across 侧式对面的站台，画在对向轨道外面。back 岛式背后，behind 是对向那一股的背后
  * pairM 对向靠得比这还近的，rail-mate.ts 画的时候往外让到这么远，前后 easeN 段慢慢过渡，楼跟着多让；bareM 以内的对向在资料里算地下，画的时候照样跟着本线露天
+ * 一个大洞走两股的，洞顶比轨面高约 7 m：埋得比 wideDeepM 浅的，洞壁里 wideM 以内都让
  * cutM 站台处轨面低过这么多，是路堑里的站，那里让到挡墙外沿 cutLineM（exterior-path.ts 的 stationWallM 加墙厚）。partM 是墙上的东西最多伸出多远；carM、deckM 是车顶在轨道面上、桥底在轨道面下多少
  */
-const NEAR = { lineM: 5, stepM: 10, cellM: 60, deepM: 5, pairM: 3.45, easeN: 8, bareM: 8, hangM: 2.3, cutM: 3, cutLineM: 6.2, partM: 4, carM: 3.8, deckM: 2.4, side: [8, 11, 20.4, 8.5], island: [15.5, 18, 27.7, 15.8], across: [11.5, 14.5, 11.5, 12.1], back: [5, 9, 5, 6.5], behind: [5, 9, 18, 5] } as const
+const NEAR = { lineM: 5, stepM: 10, cellM: 60, deepM: 5, wideDeepM: 9, wideM: 8.5, pairM: 3.45, easeN: 8, bareM: 8, hangM: 2.3, cutM: 3, cutLineM: 6.2, partM: 4, carM: 3.8, deckM: 2.4, side: [8, 11, 20.4, 8.5], island: [15.5, 18, 27.7, 15.8], across: [11.5, 14.5, 11.5, 12.1], back: [5, 9, 5, 6.5], behind: [5, 9, 18, 5] } as const
 /** 停在这座站：开哪一侧，是不是岛 */
 interface Stand { readonly side: DoorSide | null; readonly isIsland: boolean }
 const standOf = (route: string, station: string): Stand => { const { side } = doorOf(route, station), kind = berthKindOf(route, station, side); return { side, isIsland: kind ? kind === 'island' : side === 'left' } }
 /** 往左、往右各让多远。左右按 a 到 b 的走向 */
 type Reach = readonly [number, number]
 /** index 是哪一股。reach 量完全网还会再放宽 */
-interface Piece { readonly index: number; readonly a: Flat; readonly b: Flat; reach: Reach; /** 轨道面离地多高 */ readonly topM: number; /** 所在的一股还没量过对向 */ run?: Piece[] | undefined }
+interface Piece { readonly index: number; readonly a: Flat; readonly b: Flat; reach: Reach; /** 轨道面离地多高 */ readonly topM: number; /** 埋得浅的大洞 */ readonly isWide?: boolean; /** 所在的一股还没量过对向 */ run?: Piece[] | undefined }
 /** 格子的行列合成一个数，一边最多这么多格 */
 const CELLS = 2 ** 20
 type Fleets = { readonly routes: Readonly<Record<string, string>>; readonly fleets: Readonly<Record<string, { readonly lengthM: { readonly value: number } }>> }
@@ -82,7 +84,7 @@ function toSegment(x: number, z: number, { a, b }: Pick<Piece, 'a' | 'b'>): numb
   return Math.hypot(x - a.x - dx * t, z - a.z - dz * t)
 }
 /** 楼压没压着轨道；awayM 是一点离桥边、站台和站房多远，最多答到 mostM */
-export type OnTrack = ((body: Body) => boolean) & { awayM(x: number, z: number, mostM: number): number }
+export type OnTrack = ((body: Body) => boolean) & { awayM(x: number, z: number, mostM: number): number; /** 在埋得浅的大洞里面：洞顶比地面高，地面上的东西会伸进来 */ isInBore(x: number, z: number): boolean }
 /** 量的是每一股轨道，所以三线、四线和道岔自然按最外侧那股算 */
 export function* tracksOf({ hash, tracks, routes, stationTracks = [] }: Pick<MetroNetwork, 'tracks' | 'routes' | 'stationTracks'> & { readonly hash?: string | undefined }, heights: TrackHeights, standAt: (route: string, station: string) => Stand = standOf): Generator<void, OnTrack> {
   const cells = new Map<number, Piece[]>(), runs: Piece[][] = [], shut: { readonly piece: Piece; readonly mates: ReadonlySet<number> }[] = [], seen = new Set<number>(), raw = cityRaw('metro-fleets') as Fleets | undefined, { cellM, stepM, lineM } = NEAR // 格式由 metro-fleet.ts 查
@@ -103,9 +105,9 @@ export function* tracksOf({ hash, tracks, routes, stationTracks = [] }: Pick<Met
     return least
   }
   const laid = laidTracks({ hash, tracks }, 'far')
-  for (const { id, opposite, tracks: own, stops, loop } of routes) {
-    const mates = new Set(routes.find((other) => other.id === opposite)?.tracks)
-    const heightAt = heights.along(id), longM = raw?.fleets[raw.routes[id] ?? '']?.lengthM.value ?? 186, behindM = Math.ceil(longM) + 4, aheadM = Math.max(10, Math.min(18, Math.round(longM / 10)))
+  for (const { id, line, opposite, tracks: own, stops, loop } of routes) {
+    const mates = new Set(routes.find((other) => other.id === opposite)?.tracks), bore = wideBoreOf(id)
+    const heightAt = heights.along(id), longM = raw?.fleets[raw.routes[id] ?? '']?.lengthM.value ?? 186, standM = laidPlatform(line), behindM = standM?.[0] ?? Math.ceil(longM) + 4, aheadM = standM?.[1] ?? Math.max(10, Math.min(18, Math.round(longM / 10)))
     const middleM = (aheadM - behindM) / 2, stands = berthsOf({ id, stops }, behindM, aheadM).map(({ stopM: m, station }) => ({ at: m, middleY: heightAt(m + middleM), ...standAt(id, station) }))
     /** 停车点往前 d 米，左右各让多远 */
     const zoneM = (d: number, { middleY, side, isIsland }: typeof stands[number], isOwn: boolean): Reach => {
@@ -144,8 +146,8 @@ export function* tracksOf({ hash, tracks, routes, stationTracks = [] }: Pick<Met
         for (const stand of close) if (Math.abs(at - stand.at) <= reachM) for (const isOwn of [true, false]) zoneM(isOwn ? at - stand.at : stand.at - at, stand, isOwn).forEach((far, side) => { reach[side] = Math.max(reach[side] ?? 0, far) })
         // 别的交路已经放过、又不在站台旁的，没有新东西
         if (!isNew && reach[0] <= lineM && reach[1] <= lineM) { if (i % 32 === 0) yield; continue }
-        const topM = heightAt(at), piece: Piece = { index, a, b, reach, topM }
-        if (!isOpen && topM <= -NEAR.deepM) { if (isNew) shut.push({ piece, mates }) } else if (isNew || Math.max(...reach) > lineM) { run.push(piece); put(piece) }
+        const topM = heightAt(at), isWide = !isOpen && bore !== undefined && at >= bore.fromM && at <= bore.toM, piece: Piece = { index, a, b, reach: isWide ? [NEAR.wideM, NEAR.wideM] : reach, topM, ...(isWide && { isWide }) }
+        if (!isOpen && topM <= -(isWide ? NEAR.wideDeepM : NEAR.deepM)) { if (isNew) shut.push({ piece, mates }) } else if (isNew || Math.max(...reach) > lineM) { run.push(piece); put(piece) }
         if (i % 32 === 0) yield
       }
       runs.push(run)
@@ -168,6 +170,7 @@ export function* tracksOf({ hash, tracks, routes, stationTracks = [] }: Pick<Met
   }
   /** 楼看在 b 的哪一侧 */
   const sideOf = ({ x, z }: Flat, { a, b }: Piece): 0 | 1 => ((z - a.z) * (b.x - a.x) < (x - a.x) * (b.z - a.z) ? 0 : 1)
+  const isInBore = (x: number, z: number): boolean => cellsBy([{ x, z }], 0).some((key) => (cells.get(key) ?? []).some((piece) => piece.isWide && toSegment(x, z, piece) < NEAR.wideM))
   const awayM = (x: number, z: number, mostM: number): number => {
     let least = mostM
     for (const key of cellsBy([{ x, z }], mostM)) for (const piece of cells.get(key) ?? []) {
@@ -191,7 +194,7 @@ export function* tracksOf({ hash, tracks, routes, stationTracks = [] }: Pick<Met
       }
       return false
     })
-  }, { awayM })
+  }, { awayM, isInBore })
 }
 
 /** loaded 是已经读好的几格。街道目录里写着楼画全了的，格子没读好也让，不然远处会冒出一排示意高楼；其余没读好的照样画示意的；水、湿地和树林除外，那里等读完也没有楼 */

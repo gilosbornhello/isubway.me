@@ -1,43 +1,55 @@
 import assert from 'node:assert/strict'
-import { after, before, describe, test } from 'node:test'
-import { chromium, type Browser } from 'playwright'
-import { preview, type PreviewServer } from 'vite'
-import { enterAtlas, openHome } from './city.app.ts'
-import { frames } from './metro.app.ts'
+import { describe, test } from 'node:test'
+import { lineRides } from '../../src/line/metro-rides.ts'
+import { enterAtlas } from './city.app.ts'
+import { frames, look } from './metro.app.ts'
+import { arriveInCab, click, home, useSite } from './metro-rides.app.ts'
 
-// 全网漫游里的「开这条线」：直接到全网驾驶的选线页，线路和分支都选好了。
+// 从全网漫游去开正在看的线。上海直接坐进首页那一格的同一趟车；别的城到全网驾驶的选线页，线路和方向都选好了。
 
-let server: PreviewServer | undefined
-let browser: Browser | undefined
-before(async () => {
-  server = await preview()
-  browser = await chromium.launch({ channel: 'chrome' })
-})
-after(async () => {
-  await browser?.close()
-  await server?.close()
-})
+const { visit } = useSite(4243, 'atlas-trains')
+const RIDES = lineRides(), GROUP = 7
 
-describe('从漫游去全网驾驶', { concurrency: 3 }, () => {
-  for (const [line, route, cars] of [['浦江线', '沈杜公路 → 汇臻路', '4 节胶轮小车'], ['5 号线', '莘庄 → 闵行开发区', '4 节 C 型车'], ['5 号线', '莘庄 → 奉贤新城', '6 节 C 型车']] as const) {
-    test(`${line} ${route}：选好这条交路，车是${cars}，回得了开始页`, async () => {
-      const { context, page, problems } = await openHome(browser, { width: 1024, height: 640 })
-      await enterAtlas(page)
-      await page.locator('.atlas-lines').getByRole('button', { name: line }).first().click()
-      await frames(page, 1)
-      await page.locator('.atlas-routes').getByRole('button', { name: route, exact: true }).click()
-      await frames(page, 2)
-      await page.getByRole('button', { name: `开这条线，到全网驾驶开${line}`, exact: true }).click()
-      for (let i = 0; i < 600 && !await page.locator('.metro canvas').count(); i++) { await page.waitForTimeout(15); await page.clock.fastForward(20) }
-      await page.locator('.metro canvas').waitFor()
-      await frames(page, 3)
-      assert.equal(await page.locator('.atlas-window').count(), 0, '漫游没有收走')
-      assert.deepEqual(await page.locator('.atlas-routes [aria-pressed=true]').allInnerTexts(), [route])
-      assert.ok((await page.locator('.metro-fleet').first().textContent())?.includes(cars))
-      await page.getByRole('button', { name: '返回首页' }).first().click()
-      await page.getByRole('heading', { name: '徐家汇 → 常熟路' }).waitFor()
-      assert.deepEqual(problems, [])
-      await context.close()
+describe('从漫游去开车', { concurrency: 3 }, () => {
+  for (let first = 0; first < RIDES.length; first += GROUP) {
+    const group = RIDES.slice(first, first + GROUP)
+    test(`上海 ${group.map(({ name }) => name).join('、')}：点进驾驶室开这条线，就在首页那一格的起点站`, { timeout: 240_000 }, async () => {
+      const { page, end } = await visit('', { size: { width: 1024, height: 640 } })
+      for (const { name, stations } of group) {
+        await home(page).waitFor()
+        await enterAtlas(page)
+        await page.locator('.atlas-lines').getByRole('button', { name }).first().click()
+        // 磁浮的画法选了才下载，要真等
+        for (let i = 0; i < 400 && await page.locator('.atlas-title').innerText() !== name; i++) { await page.waitForTimeout(15); await frames(page, 1, 20) }
+        assert.match(await page.locator('.atlas-grade').innerText(), new RegExp(`从${stations[0]}开到${stations.at(-1)}。`))
+        await page.getByRole('button', { name: `进驾驶室开这条线，${name}`, exact: true }).click()
+        await arriveInCab(page)
+        assert.equal(await page.locator('.atlas-window').count(), 0, '漫游没有收走')
+        assert.deepEqual([(await look(page)).station, await page.locator('.metro-panel').isVisible()], [stations[0], false], name)
+        await page.keyboard.press('Escape')
+        await click(page, '返回首页')
+      }
+      await home(page).waitFor()
+      await end()
     })
   }
+
+  test('深圳照旧：到全网驾驶的选线页，正在看的方向选好了，回得了首页', async () => {
+    const { page, end } = await visit('?city=shenzhen', { size: { width: 1024, height: 640 } }), route = '松岗 → 科学馆'
+    await page.getByRole('button', { name: /深圳全网/ }).first().click()
+    for (let i = 0; i < 600 && !await page.locator('.atlas-window canvas').count(); i++) { await page.waitForTimeout(15); await page.clock.fastForward(20) }
+    await frames(page, 3)
+    assert.match(await page.locator('.atlas-grade').innerText(), /这里只看不开。想自己开，到全网驾驶选这条线。/)
+    await page.locator('.atlas-lines').getByRole('button', { name: '6 号线', exact: true }).click()
+    await frames(page, 1)
+    await page.locator('.atlas-routes').getByRole('button', { name: route, exact: true }).click()
+    await frames(page, 2)
+    await page.getByRole('button', { name: '开这条线，到全网驾驶开6 号线', exact: true }).click()
+    await arriveInCab(page)
+    assert.equal(await page.locator('.atlas-window').count(), 0, '漫游没有收走')
+    assert.deepEqual(await page.locator('.atlas-routes [aria-pressed=true]').allInnerTexts(), [route])
+    await click(page, '返回首页')
+    await page.getByRole('heading', { name: '深圳轨道交通' }).waitFor()
+    await end()
+  })
 })

@@ -83,10 +83,13 @@ export function limitsOf(route: string): RouteLimits {
 export const INFERRED_CAP = 'inferred-cap'
 /** 地图轨道上写的上限用这个来源编号。地图是大家画的，也不算公开条目写明 */
 export const MAP_CAP = 'map-cap'
+const citedOf = ([, , , source]: LimitRow): string | undefined => (source === INFERRED_CAP || source === MAP_CAP ? undefined : source)
+/** 这条交路的限速是不是推定的。partly 是有的段写着公开来源 */
+export const inferredOf = ({ rows }: Pick<PathLimits, 'rows'>): boolean | 'partly' => { const cited = rows.filter((row) => citedOf(row) !== undefined).length; return cited === 0 || (cited < rows.length && 'partly') }
 /** 这一处的限速写着哪个公开来源的编号。没有就是推定 */
 function citedIdAt({ rows, lengthM }: RouteLimits, m: number): string | undefined {
-  const local = m - (m > lengthM ? Math.floor(m / lengthM) * lengthM : 0), source = rows.find(([toM]) => local < toM)?.[3]
-  return source === INFERRED_CAP || source === MAP_CAP ? undefined : source
+  const local = m - (m > lengthM ? Math.floor(m / lengthM) * lengthM : 0), row = rows.find(([toM]) => local < toM)
+  return row && citedOf(row)
 }
 /** 前方这一段的限速有没有公开资料。没有就是推定 */
 export const isCitedAt = (limits: RouteLimits, m: number): boolean => citedIdAt(limits, m) !== undefined

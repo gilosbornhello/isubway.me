@@ -4,8 +4,10 @@
 export interface PierSpot { readonly alongM: number; readonly isSlim: boolean; readonly legs: readonly number[] }
 /** 没列到的照原样立；null 是放不下，不画 */
 export type PierMoves = ReadonlyMap<number, PierSpot | null>
-export interface PierPlan { /** 键是 piersAlong 给的次序 */ readonly far: PierMoves; /** 离开几米的两座桥各立各的墩，见 piersAlong 的 isEach */ readonly isEach?: boolean; /** 列车近旁画的，按交路和走法分，见 nearIdOf；键是 pierKey */ readonly near: Readonly<Record<string, PierMoves>> }
-export interface PierPack { readonly schema: string; readonly isEach?: true; readonly far: readonly number[]; readonly near: Readonly<Record<string, readonly number[]>> }
+export interface PierPlan { /** 键是 piersAlong 给的次序 */ readonly far: PierMoves; /** 算的时候 piersAlong 一共给了几根。对不上就是线网不同，次序全错位，一根都不能套 */ readonly count?: number; /** 离开几米的两座桥各立各的墩，见 piersAlong 的 isEach */ readonly isEach?: boolean; /** 引道槽边上的几根公路墩改立在哪，见 DugPier */ readonly road?: readonly DugPier[]; /** 列车近旁画的，按交路和走法分，见 nearIdOf；键是 pierKey */ readonly near: Readonly<Record<string, PierMoves>> }
+/** 轨道往地下走、槽还敞着的一截上面，公路墩改立在哪，全是分米：原来那根的 x、z，横梁从桥中线左边多远到右边多远（都是 0 就没有横梁），再是每根柱子离桥中线多远，右为正 */
+export type DugPier = readonly number[]
+export interface PierPack { readonly schema: string; readonly road?: readonly DugPier[]; readonly isEach?: true; readonly count?: number; readonly far: readonly number[]; readonly near: Readonly<Record<string, readonly number[]>> }
 export const PIER_SCHEMA = 'itrain.piers/1'
 
 /** 近旁画的桥墩立在哪条线上：本线、对向轨道自己的桥、两股道正中间 */
@@ -40,5 +42,5 @@ const SHANGHAI_PIERS = new URL('../../data/shanghai/piers.json', import.meta.url
 export async function loadPierPlan(url = SHANGHAI_PIERS): Promise<PierPlan> {
   const response = await fetch(url), pack = await response.json() as PierPack // 下一行核对
   if (pack.schema !== PIER_SCHEMA) throw new Error('桥墩数据不合格')
-  return { far: unpackMoves(pack.far), isEach: pack.isEach === true, near: Object.fromEntries(Object.entries(pack.near).map(([id, row]) => [id, unpackMoves(row)])) }
+  return { far: unpackMoves(pack.far), ...(pack.count !== undefined && { count: pack.count }), isEach: pack.isEach === true, ...(pack.road && { road: pack.road }), near: Object.fromEntries(Object.entries(pack.near).map(([id, row]) => [id, unpackMoves(row)])) }
 }

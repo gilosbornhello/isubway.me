@@ -97,7 +97,7 @@ export interface MetroRoute {
 }
 
 export interface MetroLine {
-  id: string; name: Name; mode: 'subway' | 'light_rail' | 'maglev'
+  id: string; name: Name; mode: 'subway' | 'light_rail' | 'maglev' | 'suburban'
   /** 地图上区分线路用的颜色，不是涂装 */
   colour: Sourced<string>
   stations: string[]; routes: string[]

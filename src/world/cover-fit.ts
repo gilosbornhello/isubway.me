@@ -1,3 +1,4 @@
+import { smooth } from './frame.ts'
 import type { Flat } from './city-geometry.ts'
 import { passes, type createLineMap } from './street-deck.ts'
 
@@ -9,7 +10,6 @@ const SHUT_M = { fromM: 110, toM: 180 } as const
 const HIDDEN = { from: 0.35, to: 0.6 } as const
 /** 桥面中线离轨道这么近，算盖住 */
 const OVER_M = 9, SPOTS = 30
-const smooth = (from: number, to: number, value: number): number => { const t = Math.max(0, Math.min(1, (value - from) / (to - from))); return t * t * (3 - 2 * t) }
 
 /** 切口开几成。awayM 是镜头离车多远，aboveM 是从多高起会挡住车 */
 export function coverShare(points: readonly [Flat, Flat, Flat], decks: ReturnType<typeof createLineMap> | null, aboveM: number, awayM: number): number {

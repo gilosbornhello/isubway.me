@@ -1,6 +1,6 @@
 import type { SpeedLimit } from '../core/metro-atc.ts'
 import { closeAtTicks, dutyNow, plannedElapsedS, type DutyLog, type DutyPlan, type DutyTrip } from '../core/metro-duty.ts'
-import { helpOf } from '../core/metro-glide.ts'
+import { helpOf, resistOf } from '../core/metro-glide.ts'
 import { cruiseRun, cruiseShares, LEAST_TIMED_CRUISE } from '../core/metro-score.ts'
 import type { MetroRules, MetroSnapshot } from '../core/metro.ts'
 import type { Pace } from '../ui/metro-guide.ts'
@@ -47,12 +47,61 @@ export function paceAt(duty: DutyPlan, facts: DutyLog['facts'], now: MetroSnapsh
   const { at, index, planS, clockS } = dutyNow(duty, facts, now)
   if (planS === null || at === 'end') return { closeS: 0, departS: 0, kmh: null }
   if (at === 'stop') return { closeS: ((closeAtTicks(duty, 'GoA2')[index] ?? 0) - now.tick) / TICKS_PER_S, departS: planS - clockS, kmh: null }
-  const leftS = planS - EARLY_S - clockS
+  return runPace(now, pacing, planS - EARLY_S - clockS)
+}
+/** 走着时还剩 leftS 秒该停稳，开到多快正好 */
+export function runPace(now: MetroSnapshot, pacing: PacePlan, leftS: number): Pace {
   let slow = LEAST_MS, fast = pacing.rules.topSpeedMs
   // 快进站了只看刹车；怎么开都晚了就照限速开
   if (now.needMs2 > NEAR_MS2 || tookS(now, pacing, fast) > leftS + LATE_S) return { closeS: 0, departS: 0, kmh: null }
   for (let n = 0; n < TRIES; n++) { const middle = (slow + fast) / 2; if (tookS(now, pacing, middle) > leftS) slow = middle; else fast = middle }
   return { closeS: 0, departS: 0, kmh: fast * 3.6 }
+}
+/** 该开多快差出这么多才换个数说，免得一秒改一回，km/h。游戏约定 */
+const HELD_KMH = 3
+/** 按时到站的练习：开到多快正好。每开一次要一个新的 */
+export function steadyPace(pacing: PacePlan, plannedS: number): (now: MetroSnapshot, runS: number) => Pace {
+  let held: Pace | null = null
+  return (now, runS) => {
+    const next = runPace(now, pacing, plannedS - runS)
+    if (held?.kmh == null || next.kmh === null || Math.abs(next.kmh - held.kmh) >= HELD_KMH) held = next
+    return held
+  }
+}
+/** 练最省电：巡航照参考时分的这么多倍来，省下的时间留给最后滑；比最多的时间早这么多秒到。游戏约定 */
+const SAVE_SHARE = 1.07
+const SPARE_S = 12
+/** 算过滑得到才叫松手，慢了这么多秒才又叫推，免得来回改 */
+const REGRET_S = 8
+/** 还没到刹车的地方就慢成这样，算滑不到，m/s */
+const LEAST_COAST_MS = 25
+/** 现在松手，滑到该刹车的地方再刹停，还要多少秒。滑不到是 Infinity */
+export function coastS({ v, stop: { distanceM } }: MetroSnapshot, { rules }: PacePlan): number {
+  let at = v, leftM = distanceM, seconds = 0
+  while (at > LEAST_COAST_MS) {
+    const brakeMs2 = rules.adviseMs2 + helpOf(rules, at)
+    if (at * at / 2 / brakeMs2 >= leftM) return seconds + at / brakeMs2
+    leftM -= at
+    at -= resistOf(rules, at)
+    seconds++
+  }
+  return Infinity
+}
+/** 最省电的练习，只给磁浮：阻力大，一早松手滑不到站，要先推到省电的车速，最后一长段再滑。每开一次要一个新的 */
+export function savingPace(pacing: PacePlan, plannedS: number, mostS: number): (now: MetroSnapshot, runS: number) => Pace {
+  const paceOf = steadyPace(pacing, plannedS * SAVE_SHARE)
+  let kmh: number | null = null, coasts = false
+  return (now, runS) => {
+    if (!coasts) kmh = paceOf(now, runS).kmh ?? kmh
+    coasts = coastS(now, pacing) <= mostS - SPARE_S - runS + (coasts ? REGRET_S : 0)
+    return { closeS: 0, departS: 0, kmh, saves: coasts ? 'coast' : 'hold' }
+  }
+}
+/** 最平稳的练习，只给磁浮：推得轻，提速久，照参考时分的这么多倍来。游戏约定 */
+const SOFT_SHARE = 1.11
+export function softPace(pacing: PacePlan, plannedS: number): (now: MetroSnapshot, runS: number) => Pace {
+  const paceOf = steadyPace(pacing, plannedS * SOFT_SHARE)
+  return (now, runS) => ({ ...paceOf(now, runS), saves: 'soft' })
 }
 /** 一段长过这么多，才照系统的慢巡航算走到哪里该用多久。大站车一段十几公里，照理想驾驶按比例放慢来比，走在快的一截会以为晚了，赶起来就早到。短的一段差不出几秒，照旧。游戏约定 */
 const LONG_M = 10_000

@@ -1,0 +1,4611 @@
+{
+ "schema": "itrain.shanghai-research/1",
+ "version": "0.2.0",
+ "accessed": "2026-12-27",
+ "scope": "上海市域机场线虹桥2号航站楼到浦东1号2号航站楼，以 2026-12-27 能查到的公开资料为准。含开通范围、车站、行车方向、线形、限速、车辆、供电、信号驾驶、运营、共线、换乘",
+ "levels": {
+  "公开一手": "政府、运营方、设计施工、车辆厂家的文件，已打开读到",
+  "公开二手": "百科、新闻、论文、招标转载，已打开读到",
+  "推定": "由公开资料推算或量地图，写明理由",
+  "未知": "没有查到，值为 null"
+ },
+ "notes": [
+  "给程序读的数在 lines.airport.model：每个叶子都有 value、unit、level、sources、how。说法不一的多带 disputed 和 options；没有哪份更可信时 value 是 null。",
+  "同一项有几条，就是几份资料说法不一，都列着，没有替谁选。",
+  "里程有两套：设计里程和地图里程。中春路以后地图短约 320–550 m，用的时候不要混。",
+  "176 km/h 是试验速度，不能当限速。浦东3号航站楼、上海东站、上海南支线都没有载客。",
+  "限速论文是转载稿，没有查到正式发表处；它的站间距离和设计里程一致。"
+ ],
+ "sources": {
+  "op-open": {
+   "title": "12月27日首班车起市域线机场联络线开通初期运营",
+   "publisher": "上海地铁",
+   "url": "https://service.shmetro.com/yygg/4735.htm",
+   "date": "2024-12-25",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "开通日期、7 座站、地面地下、岛式侧式、站台门屏、票价里程"
+  },
+  "jtw-2025": {
+   "title": "市域铁路机场联络线后通段实现结构贯通",
+   "publisher": "上海市交通委员会",
+   "url": "https://jtw.sh.gov.cn/xydt/20261013/648eef9b0e4c4899b13ef2eaffd523f5.html",
+   "date": "2026-10-12",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "现行运营范围，后通段进度"
+  },
+  "gov-hours": {
+   "title": "全天多运营30分钟！4月1日起市域机场线调整优化首末班车时间",
+   "publisher": "上海市人民政府",
+   "url": "https://www.shanghai.gov.cn/nw17239/20260401/5131b375c3d44c22a2222266ede0a326.html",
+   "date": "2026-04-01",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "现行首末班、间隔"
+  },
+  "cctv-east": {
+   "title": "上海机场联络线夯实电力保障根基",
+   "publisher": "央视网",
+   "url": "https://news.cctv.cn/2026/12/03/ARTIcHyzZ2ygug6RSvodgSs0261203.shtml",
+   "date": "2026-12-03",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "后通段受电，还没开"
+  },
+  "rail-east": {
+   "title": "机场联络线后通段进展",
+   "publisher": "中国铁路网站",
+   "url": "https://www.chnrailway.com/index/shows?catid=10&id=34262",
+   "date": "2026-12",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "后通段还没开"
+  },
+  "bid-646019": {
+   "title": "机场联络线招标公告",
+   "publisher": "上海公共资源交易平台",
+   "url": "https://www.shggzy.com/jyxxwzcggg/646019",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "全长、虹桥站至浦东机场站长度、供电分区"
+  },
+  "wiki-line": {
+   "title": "上海轨道交通机场联络线",
+   "publisher": "中文维基百科，CC BY-SA 4.0",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E6%9C%BA%E5%9C%BA%E8%81%94%E7%BB%9C%E7%BA%BF&oldid=96238184",
+   "date": "2026-12-26",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "站表里程（引环评变动说明）、车站形式"
+  },
+  "wiki-jh": {
+   "title": "景洪路站",
+   "publisher": "中文维基百科，CC BY-SA 4.0",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%99%AF%E6%B4%AA%E8%B7%AF%E7%AB%99&oldid=95874388",
+   "date": "2026-11-28",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "楼层表、开门侧、四股道"
+  },
+  "wiki-sl": {
+   "title": "三林南站",
+   "publisher": "中文维基百科，CC BY-SA 4.0",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%89%E6%9E%97%E5%8D%97%E7%AB%99&oldid=93758433",
+   "date": "2026-08-03",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "楼层表、开门侧"
+  },
+  "wiki-kq": {
+   "title": "康桥东站",
+   "publisher": "中文维基百科，CC BY-SA 4.0",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E5%BA%B7%E6%A1%A5%E4%B8%9C%E7%AB%99&oldid=95421084",
+   "date": "2026-11-05",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "楼层表、开门侧、正线和到发线"
+  },
+  "wiki-hq": {
+   "title": "虹桥2号航站楼站（市域铁路）",
+   "publisher": "中文维基百科，CC BY-SA 4.0",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E8%99%B9%E6%A1%A52%E5%8F%B7%E8%88%AA%E7%AB%99%E6%A5%BC%E7%AB%99_%28%E5%B8%82%E5%9F%9F%E9%93%81%E8%B7%AF%29&oldid=94288396",
+   "date": "2026-09-11",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "站台布置、站台高度注记"
+  },
+  "wiki-pd": {
+   "title": "浦东1号2号航站楼站",
+   "publisher": "中文维基百科，CC BY-SA 4.0",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B5%A6%E4%B8%9C1%E5%8F%B72%E5%8F%B7%E8%88%AA%E7%AB%99%E6%A5%BC%E7%AB%99&oldid=95407528",
+   "date": "2026-11-04",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "站台布置、站长"
+  },
+  "wiki-dj": {
+   "title": "上海国际旅游度假区站",
+   "publisher": "中文维基百科，CC BY-SA 4.0",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA%E7%AB%99&oldid=92572464",
+   "date": "2026-05-07",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "站台形式沿革"
+  },
+  "psd-bid": {
+   "title": "站台门系统安装工程中标",
+   "publisher": "中铁八局",
+   "url": "http://www.cr8gc.com/cr8ge/xwzx/qyyw/2023120814315849115/index.html",
+   "date": "2023-01-15",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "地面站半高、地下站全高，各站几侧"
+  },
+  "bid-sl": {
+   "title": "三林南站装修及安装施工招标",
+   "publisher": "采招网转载上海建设工程招标公告",
+   "url": "https://www.bidcenter.com.cn/newscontent-228243934-1.html",
+   "date": "2023-05-15",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "三林南站台长宽、埋深、停车方式"
+  },
+  "scg-2024": {
+   "title": "机场联络线建设情况",
+   "publisher": "上海建工",
+   "url": "https://www.scg.com.cn/scg_jtyw/2024-06-26/2D228C41C88F49CB9D4F01FD9020C03F.htm",
+   "date": "2024-06-26",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "三林南站台、7 标隧道"
+  },
+  "ghzy-2023": {
+   "title": "市域铁路系列——机场联络线",
+   "publisher": "上海规划资源，上观新闻转载",
+   "url": "https://www.jfdaily.com/sgh/detail?id=1053577",
+   "date": "2023-06-16",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "各站长宽、层数"
+  },
+  "paper-plan": {
+   "title": "上海机场联络线开行方案探究",
+   "publisher": "期刊论文，文档网转载",
+   "url": "https://m.wendangwang.com/doc/1732c72f0f6f20af42fc270ec6043cd244f47b7b/2",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "站台长度、折返线、越行条件"
+  },
+  "paper-sim": {
+   "title": "C2+ATO市域铁路列车追踪间隔优化仿真研究分析",
+   "publisher": "论文稿，豆丁网转载，没有查到正式发表处",
+   "url": "https://www.docin.com/touch_new/preview_new.do?id=4739863780",
+   "date": "2024-10-02",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "按本线参数仿真：各类限速、站间距离、站间时分、停站时间"
+  },
+  "blog-ops": {
+   "title": "机场联络线运营组织介绍",
+   "publisher": "新浪微博用户 J_C_Y114",
+   "url": "https://www.sina.cn/news/detail/5126800969040730.html",
+   "date": "2025-01-25",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "折返、站台使用、单程时间"
+  },
+  "eia": {
+   "title": "上海市轨道交通机场联络线环境影响报告书",
+   "publisher": "原创力文档转载，中铁第四勘察设计院编",
+   "url": "https://m.book118.com/html/2018/1106/8044121012001132.shtm",
+   "date": "2018",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "2018 年阶段的坡度、供电、轨道"
+  },
+  "tunnel-12": {
+   "title": "机场联络线12标进展",
+   "publisher": "上海市住房和城乡建设管理委员会",
+   "url": "https://zjw.sh.gov.cn/gzdt/20231016/60211ba35dbf44bdbc003069c4a2384e.html",
+   "date": "2023-10-16",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "两段双洞的坡度和埋深"
+  },
+  "tunnel-3": {
+   "title": "机场联络线3标进展",
+   "publisher": "上海市住房和城乡建设管理委员会",
+   "url": "https://zjw.sh.gov.cn/gzdt/20230907/00dc27165dd44259a82815b96a1b98fb.html",
+   "date": "2023-09-07",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "2 号风井到景洪路的盾构段"
+  },
+  "tunnel-river": {
+   "title": "机场联络线过江段始发",
+   "publisher": "上海浦东",
+   "url": "https://www.pudong.gov.cn/rmt_pdxw/20221013/739318.html",
+   "date": "2022-10-13",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "景洪路到三林南单洞双线，江中段 1.1 km"
+  },
+  "tunnel-depth": {
+   "title": "即将下穿黄浦江",
+   "publisher": "上观新闻，今日头条转载",
+   "url": "http://m.toutiao.com/group/7153803691990975010/",
+   "date": "2022-10-13",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "过江段最大埋深 49.6 m"
+  },
+  "tunnel-id": {
+   "title": "“东方号”“明珠号”盾构机",
+   "publisher": "中国交通新闻网",
+   "url": "https://www.zgjtb.com/m/zhitong/2023-11/27/content_387442.html",
+   "date": "2023-11-27",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "隧道内径 12.5 m，单洞双线"
+  },
+  "whb-2019": {
+   "title": "机场联络线怎么建",
+   "publisher": "文汇网",
+   "url": "https://wenhui.whb.cn/third/zaker/201906/27/273073.html",
+   "date": "2019-06-27",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "地下、桥梁、路基长度"
+  },
+  "emu-4": {
+   "title": "CCD2031（4 辆编组）",
+   "publisher": "china-emu.cn（爱好者网站）",
+   "url": "https://www.china-emu.cn/Trains/Model/CCD2031-4/",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "4 节车参数"
+  },
+  "emu-8": {
+   "title": "CCD2031（8 辆编组）",
+   "publisher": "china-emu.cn（爱好者网站）",
+   "url": "https://www.china-emu.cn/Trains/Model/CCD2031-8/",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "8 节车参数"
+  },
+  "fgw-body": {
+   "title": "上海市发展和改革委员会公告",
+   "publisher": "上海市发展和改革委员会",
+   "url": "https://fgw.sh.gov.cn/fgw_jjjctk/20240816/152a185233fc4884940a3764c48bb51c.html",
+   "date": "2024-08-16",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "车体宽 3.3 m"
+  },
+  "coupled": {
+   "title": "12月31日起多种编组列车混跑",
+   "publisher": "上海地铁发布，新浪转载",
+   "url": "https://www.sina.cn/news/detail/5249655692591388.html",
+   "date": "2025-12-30",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "每节几扇门、重联时哪两个站台门不开"
+  },
+  "crrc-44": {
+   "title": "“4+4”重联市域列车",
+   "publisher": "中国中车，澎湃号",
+   "url": "https://m.thepaper.cn/newsDetail_forward_32328837",
+   "date": "2026-01-06",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "重联运营、门间距不变"
+  },
+  "crrc-first": {
+   "title": "国内首列市域C型列车下线",
+   "publisher": "中国中车，澎湃号",
+   "url": "https://www.thepaper.cn/newsDetail_forward_25510132",
+   "date": "2023-12-01",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "最高速度"
+  },
+  "pd-2024": {
+   "title": "机场联络线加快建设",
+   "publisher": "浦东时报",
+   "url": "https://www.pudong.gov.cn/0060011/20240819/784895.html",
+   "date": "2024-08-19",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "定员 748／1604"
+  },
+  "door-ref": {
+   "title": "“粉色涂装动车组”内部配置",
+   "publisher": "澎湃号",
+   "url": "https://www.thepaper.cn/newsDetail_forward_9161118",
+   "date": "2020-09-13",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "北京怀密线的车侧门净开 1300 mm。不是本线的车，只作参考"
+  },
+  "test-176": {
+   "title": "国内最先进市域动车组 上海机场联络线列车亮相",
+   "publisher": "人民网转载解放网",
+   "url": "http://sh.people.com.cn/n2/2024/0712/c138654-40909790.html",
+   "date": "2024-07-12",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "176 km/h 是试验速度"
+  },
+  "casco": {
+   "title": "市域机场线三大技术创新",
+   "publisher": "中新网上海",
+   "url": "https://www.sh.chinanews.com.cn/fzzx/2024-12-27/131939.shtml",
+   "date": "2024-12-27",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "有司机，一键自动折返"
+  },
+  "casco-doc": {
+   "title": "市域机场线开通“满月”",
+   "publisher": "卡斯柯",
+   "url": "https://www.casco.com.cn/news/detail.aspx?id=4596",
+   "date": "2025-01-23",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "信号制式、车门和站台门联动"
+  },
+  "nanhui": {
+   "title": "关于南汇支线（两港市域铁路）工程初步设计的批复",
+   "publisher": "上海市住房和城乡建设管理委员会，沪建综规〔2021〕823 号",
+   "url": "https://shanghai.gov.cn/cmsres/33/33392680cc064f289a14f5efceff548b/4b5f674177222f46177aed604085a0e1.pdf",
+   "date": "2021",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "另一条市域线，和机场线贯通、共用站台和车辆段：左侧行车、线间距、站台长、坡度、半径"
+  },
+  "wiki-en": {
+   "title": "Airport Link Line (Shanghai)",
+   "publisher": "英文维基百科，CC BY-SA 4.0",
+   "url": "https://en.wikipedia.org/w/index.php?title=Airport_Link_Line_(Shanghai)&oldid=1376615092",
+   "date": "2026-09-25",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "4 节车编组代号和受电弓、站名英文"
+  },
+  "op-transfer": {
+   "title": "市域机场线哪些站点可以换乘地铁？",
+   "publisher": "上海地铁",
+   "url": "http://m.shmetro.com/workspace/shmetrotest/viewfaq.aspx?did=6941&catalogId=1412",
+   "date": "2025-06-06",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "开通初期的换乘：中春路站内，另外三站出站"
+  },
+  "jh-transfer": {
+   "title": "Metro-airport line transfer now easier at Jinghong Road station",
+   "publisher": "City News Service",
+   "url": "https://www.citynewsservice.cn/news/Metro-airport-line-transfer-now-easier-at-Jinghong-Road-station-bmep9p6k",
+   "date": "2025-07-04",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "景洪路 2025-07-05 起站内换乘 15 号线"
+  },
+  "gmw-2026": {
+   "title": "从机场返回上海市区，除了打车还有什么选择？",
+   "publisher": "光明网转载潇湘晨报",
+   "url": "https://m.gmw.cn/2026-12/24/content_1304597874.htm",
+   "date": "2026-12-24",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "中春路、景洪路现在都能站内换乘"
+  },
+  "walk-2024": {
+   "title": "市域机场线今早开通，记者亲测搭乘超全攻略",
+   "publisher": "新闻晨报，网易转载",
+   "url": "https://www.163.com/dy/article/JKEGH7EJ0514A42S.html",
+   "date": "2024-12-27",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "三林南、康桥东、度假区没有地铁换乘"
+  },
+  "people-2025": {
+   "title": "超1500万人次！上海机场联络线交出一年“成绩单”",
+   "publisher": "人民日报客户端",
+   "url": "https://www.peopleapp.com/column/30051067245-500007275309",
+   "date": "2025-12-27",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "运营方负责人说虹桥站待发车一直开着门"
+  },
+  "sg-2024": {
+   "title": "虹桥到浦东仅40分钟，市域机场线实施闸机“常开门”",
+   "publisher": "上观新闻，腾讯网转载",
+   "url": "https://news.qq.com/rain/a/20241227A045NN00",
+   "date": "2024-12-27",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "两端两侧站台轮流发车，跨线运营的设想"
+  },
+  "plan-2027": {
+   "title": "2026申活地铁焕新，2027上海轨道交通将触达更多美好",
+   "publisher": "东方网，上观新闻转载",
+   "url": "https://www.jfdaily.com.cn/sgh/detail?id=4117404",
+   "date": "2026-12-23",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "后通段、南汇支线的开通计划和贯通运营"
+  },
+  "hot-2026": {
+   "title": "市域铁路南汇支线及机场联络线后通段顺利完成首次热滑试验",
+   "publisher": "上海市交通委员会，上海市人民政府网站",
+   "url": "https://www.shanghai.gov.cn/nw31406/20261020/7637776c112240188dd7628e9f6ec253.html",
+   "date": "2026-10-19",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "后通段热滑，南汇支线和本线已经连通"
+  },
+  "atb-paper": {
+   "title": "上海机场联络线列车自动折返方案研究",
+   "publisher": "杨俐，城市轨道交通研究 2022 年第 11 期",
+   "url": "https://umt1998.tongji.edu.cn/article/doi/10.16037/j.1007-869x.2022.11.003",
+   "date": "2022-11",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "自动折返 3 分钟内，换端 20 秒内（仿真）"
+  },
+  "atb-test": {
+   "title": "上海市域铁路机场联络线C2+ATO列控系统自动折返功能联调联试",
+   "publisher": "周欣、张浩淼，铁路技术创新 2024 年第 6 期",
+   "url": "https://qikan.cqvip.com/Qikan/Article/Detail?id=7200245647",
+   "date": "2024-12",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "现场试验：折返间隔 2 分 30 秒，换端平均 4.4 秒（只读了摘要）"
+  },
+  "casco-story": {
+   "title": "上海市域机场线开跑，卡斯柯从0到1打造又一个行业新标杆",
+   "publisher": "卡斯柯",
+   "url": "https://www.casco.com.cn/brand/story_2024_2.aspx",
+   "date": "2024-12-27",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "自动折返、自动报站、车门和站台门联动、精准停站"
+  },
+  "mh-2024": {
+   "title": "上海市域铁路机场联络线的这些“之最”",
+   "publisher": "上海市闵行区人民政府，转市交通委",
+   "url": "http://www.shmh.gov.cn/shmh/xyw/20240418/569611.html",
+   "date": "2024-04-18",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "头车和中间车等长，站台门活动门等间距"
+  },
+  "qiuwen": {
+   "title": "上海轨道交通市域线机场联络线",
+   "publisher": "求闻百科",
+   "url": "https://www.qiuwenbaike.cn/wiki/%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%9F%9F%E9%93%81%E8%B7%AF%E6%9C%BA%E5%9C%BA%E8%81%94%E7%BB%9C%E7%BA%BF",
+   "date": "2026-08-09",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "信号机常态灭灯、到发线长、盾构表"
+  },
+  "video-left": {
+   "title": "机场联络线视频说明",
+   "publisher": "B 站用户视频",
+   "url": "https://www.bilibili.com/video/BV1hrFaeNEoF/",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "写明靠左行车"
+  },
+  "video-left2": {
+   "title": "机场联络线视频说明",
+   "publisher": "B 站用户视频",
+   "url": "https://www.bilibili.com/video/BV1Qv411n7wQ/",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "写明靠左行车"
+  },
+  "bendibao": {
+   "title": "市域机场线时刻",
+   "publisher": "上海本地宝",
+   "url": "https://sh.bendibao.com/ditie/shike_747.shtml",
+   "date": "2026",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "各站首班时刻，推单程时分"
+  },
+  "osm": {
+   "title": "OpenStreetMap，ODbL",
+   "publisher": "OpenStreetMap 贡献者",
+   "url": "https://www.openstreetmap.org/relation/16404066",
+   "date": "2026-12-27",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "地图几何；距离、半径、道岔位置是我量的"
+  }
+ },
+ "defects": [],
+ "unknownDoors": [],
+ "lines": {
+  "airport": {
+   "name": "市域机场线",
+   "facts": [
+    {
+     "topic": "开通范围",
+     "item": "开通日期",
+     "value": "2024-12-27 首班车起",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-open"
+     ],
+     "scope": "虹桥2号航站楼到浦东1号2号航站楼，约 59 km，7 座站",
+     "period": "现在"
+    },
+    {
+     "topic": "开通范围",
+     "item": "现在载客的站",
+     "value": "虹桥2号航站楼、中春路、景洪路、三林南、康桥东、上海国际旅游度假区、浦东1号2号航站楼",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-open",
+      "jtw-2025"
+     ],
+     "scope": "此后没有加站",
+     "period": "现在"
+    },
+    {
+     "topic": "开通范围",
+     "item": "还没载客",
+     "value": "浦东3号航站楼、上海东站",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "cctv-east",
+      "rail-east"
+     ],
+     "scope": "后通段 2026 年 12 月初刚受电，还在调试。不能算开通",
+     "period": "现在"
+    },
+    {
+     "topic": "开通范围",
+     "item": "还没载客",
+     "value": "上海南站支线（从三林南分出）",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-line",
+      "paper-plan"
+     ],
+     "scope": "仍在规划，没有动工依据",
+     "period": "现在"
+    },
+    {
+     "topic": "站序里程",
+     "item": "设计里程",
+     "value": {
+      "虹桥2号航站楼": 0,
+      "中春路": 5200,
+      "景洪路": 19892,
+      "三林南": 24595,
+      "康桥东": 37250,
+      "上海国际旅游度假区": 43539,
+      "浦东1号2号航站楼": 58523
+     },
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "wiki-line",
+      "paper-sim"
+     ],
+     "scope": "两处一致：论文的站间距离 5199.942、14692.02、4702.951、12655.01、6289.018、14983.98",
+     "period": "现在"
+    },
+    {
+     "topic": "站序里程",
+     "item": "地图里程（去浦东）",
+     "value": {
+      "虹桥2号航站楼": 0,
+      "中春路": 5208,
+      "景洪路": 19568,
+      "三林南": 24115,
+      "康桥东": 36723,
+      "上海国际旅游度假区": 42994,
+      "浦东1号2号航站楼": 57986
+     },
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "停车点到停车点。中春路以后比设计短约 320–550 m，差最多在中春路到景洪路。没有查到为什么",
+     "period": "现在"
+    },
+    {
+     "topic": "站序里程",
+     "item": "地图里程（去虹桥）",
+     "value": {
+      "浦东1号2号航站楼": 0,
+      "上海国际旅游度假区": 14988,
+      "康桥东": 21260,
+      "三林南": 33868,
+      "景洪路": 38414,
+      "中春路": 52784,
+      "虹桥2号航站楼": 57994
+     },
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "停车点到停车点",
+     "period": "现在"
+    },
+    {
+     "topic": "站序里程",
+     "item": "虹桥站至浦东机场站",
+     "value": 58.52,
+     "unit": "km",
+     "level": "公开一手",
+     "sources": [
+      "bid-646019"
+     ],
+     "scope": "招标公告，和设计里程相符",
+     "period": "现在"
+    },
+    {
+     "topic": "站序里程",
+     "item": "全长",
+     "value": 68.627,
+     "unit": "km",
+     "level": "公开一手",
+     "sources": [
+      "bid-646019",
+      "psd-bid"
+     ],
+     "scope": "到上海东站，含没开通的两站",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "虹桥2号航站楼 形式",
+     "value": "地面，岛式",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-open"
+     ],
+     "scope": "运营方开通公告",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "中春路 形式",
+     "value": "地面，侧式",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-open"
+     ],
+     "scope": "运营方开通公告",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "景洪路 形式",
+     "value": "地下，侧式",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-open"
+     ],
+     "scope": "运营方开通公告",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "三林南 形式",
+     "value": "地下，侧式",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-open"
+     ],
+     "scope": "运营方开通公告",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "康桥东 形式",
+     "value": "地下，侧式",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-open"
+     ],
+     "scope": "运营方开通公告",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "上海国际旅游度假区 形式",
+     "value": "地下，侧式",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-open"
+     ],
+     "scope": "运营方开通公告",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "浦东1号2号航站楼 形式",
+     "value": "地下，岛式",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-open"
+     ],
+     "scope": "运营方开通公告",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "三林南 形式",
+     "value": "地下四层双岛四线",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "bid-sl",
+      "scg-2024"
+     ],
+     "scope": "和运营方说的“侧式”不冲突：现在只用里面两股正线，外面两股留给南站支线，所以乘客看到的像侧式",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "景洪路 股道",
+     "value": "两座侧式站台夹四股：靠站台两股停车，中间两股通过",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-jh",
+      "paper-plan"
+     ],
+     "scope": "停车的车要拐进侧线",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "康桥东 股道",
+     "value": "两座侧式站台夹四股：靠站台两股停车，中间两股通过",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-kq",
+      "paper-plan"
+     ],
+     "scope": "停车的车要拐进侧线",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "浦东1号2号航站楼 股道",
+     "value": "一座岛式站台两边停车，最外两股通过",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-pd",
+      "blog-ops"
+     ],
+     "scope": "地下二层",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "有效站台长",
+     "value": 220,
+     "unit": "m",
+     "level": "公开一手",
+     "sources": [
+      "bid-sl",
+      "scg-2024"
+     ],
+     "scope": "三林南，招标公告和施工方",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "有效站台长",
+     "value": 220,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "paper-plan",
+      "wiki-pd"
+     ],
+     "scope": "其余各站按 8 节设计；浦东1号2号两端另有疏散用的窄站台，合 450 m",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "度假区站台长",
+     "value": 450,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "paper-plan"
+     ],
+     "scope": "早期方案，按 16 节",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "度假区站台长",
+     "value": "按 8 节",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-dj"
+     ],
+     "scope": "最后定稿，和上一条矛盾；车站全长只有 467.5 m [ghzy-2023]，按 8 节更合理",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "三林南站台宽",
+     "value": "12＋12",
+     "unit": "m",
+     "level": "公开一手",
+     "sources": [
+      "bid-sl"
+     ],
+     "scope": "两座岛",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "站台门",
+     "value": "地面站半高，地下站全高",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "psd-bid"
+     ],
+     "scope": "虹桥2号、中春路半高，其余五站全高。具体高度没有查到",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "站台边高",
+     "value": 1.71,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "wiki-hq"
+     ],
+     "scope": "虹桥2号航站楼楼层表里市域站台旁注的数，按上下文是站台高度，词条没有解释，别站没有写",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "开门侧",
+     "value": "五座中间站两个方向都开左门",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-jh",
+      "wiki-sl",
+      "wiki-kq"
+     ],
+     "scope": "景洪路、三林南、康桥东的楼层表写明左侧；中春路、度假区由侧式站台加靠左行车推得，算推定",
+     "period": "现在"
+    },
+    {
+     "topic": "车站",
+     "item": "开门侧",
+     "value": "虹桥2号、浦东1号2号：一座岛式两边都用，停哪股决定开哪边",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-hq",
+      "wiki-pd",
+      "op-open"
+     ],
+     "scope": "按正常靠左的股道，进站和出站都开右门；停在对面那股就开左门",
+     "period": "现在"
+    },
+    {
+     "topic": "行车方向",
+     "item": "靠哪边走",
+     "value": "靠左",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "video-left",
+      "video-left2",
+      "wiki-jh"
+     ],
+     "scope": "两条视频说明写明；景洪路等侧式站台开左门，也只有靠左才成立。没有找到运营方原文",
+     "period": "现在"
+    },
+    {
+     "topic": "行车方向",
+     "item": "靠哪边走",
+     "value": "地图上两个方向的轨道也是靠左",
+     "unit": null,
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "我量的位置",
+     "period": "现在"
+    },
+    {
+     "topic": "行车方向",
+     "item": "靠哪边走",
+     "value": "南汇支线批复写明左侧行车，建成后和机场线贯通运营、在浦东3号航站楼共用站台",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "nanhui"
+     ],
+     "scope": "那是另一条线的文件，但两条线要直通，靠边必须一致。这是靠左最硬的旁证",
+     "period": "现在"
+    },
+    {
+     "topic": "行车方向",
+     "item": "虹桥2号折返",
+     "value": "站前交叉渡线，两侧站台隔日轮换",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "blog-ops"
+     ],
+     "scope": "2025-01 的情况；运营方也说两侧轮流发车 [op-open]",
+     "period": "现在"
+    },
+    {
+     "topic": "行车方向",
+     "item": "浦东1号2号折返",
+     "value": "车在度假区站东侧的交叉渡线换线，度假区到浦东1号2号之间单线来回跑，两股轮换",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "blog-ops"
+     ],
+     "scope": "2025-01 的情况，后通段没开以前的做法。现在是不是还这样没有查到",
+     "period": "现在"
+    },
+    {
+     "topic": "行车方向",
+     "item": "折返时间",
+     "value": 6,
+     "unit": "min",
+     "level": "公开二手",
+     "sources": [
+      "blog-ops"
+     ],
+     "scope": "单端，2025-01",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "正线数",
+     "value": "双线",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "eia"
+     ],
+     "scope": "全线",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "敷设长度",
+     "value": {
+      "地下km": 56.7,
+      "桥梁km": 8.0,
+      "路基km": 3.9
+     },
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "whb-2019",
+      "eia"
+     ],
+     "scope": "2018–2019 年的说法，含没开通的两站",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "敷设长度",
+     "value": {
+      "地下km": 60.65,
+      "桥梁km": 4.36,
+      "路基km": 2.28
+     },
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "paper-sim"
+     ],
+     "scope": "不含虹桥枢纽，共 67.29 km。度假区以东后来改到地下，这一组更接近现在",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "地面、桥、隧道分界（去浦东，地图里程）",
+     "value": [
+      {
+       "fromM": 0,
+       "toM": 1055,
+       "kind": "地面"
+      },
+      {
+       "fromM": 1055,
+       "toM": 1199,
+       "kind": "桥"
+      },
+      {
+       "fromM": 1199,
+       "toM": 1338,
+       "kind": "地面"
+      },
+      {
+       "fromM": 1338,
+       "toM": 5458,
+       "kind": "桥"
+      },
+      {
+       "fromM": 5458,
+       "toM": 5544,
+       "kind": "地面"
+      },
+      {
+       "fromM": 5544,
+       "toM": 5598,
+       "kind": "桥"
+      },
+      {
+       "fromM": 5598,
+       "toM": 5934,
+       "kind": "地面"
+      },
+      {
+       "fromM": 5934,
+       "toM": 57986,
+       "kind": "隧道"
+      }
+     ],
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "地图标的。中春路停车点 5208 在桥上：规划资源写“横跨河流，地面二层站” [ghzy-2023]，运营方叫地面站",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "地面、桥、隧道分界（去虹桥，地图里程）",
+     "value": [
+      {
+       "fromM": 0,
+       "toM": 52060,
+       "kind": "隧道"
+      },
+      {
+       "fromM": 52060,
+       "toM": 52395,
+       "kind": "地面"
+      },
+      {
+       "fromM": 52395,
+       "toM": 52448,
+       "kind": "桥"
+      },
+      {
+       "fromM": 52448,
+       "toM": 52534,
+       "kind": "地面"
+      },
+      {
+       "fromM": 52534,
+       "toM": 56657,
+       "kind": "桥"
+      },
+      {
+       "fromM": 56657,
+       "toM": 56796,
+       "kind": "地面"
+      },
+      {
+       "fromM": 56796,
+       "toM": 56940,
+       "kind": "桥"
+      },
+      {
+       "fromM": 56940,
+       "toM": 57994,
+       "kind": "地面"
+      }
+     ],
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "从浦东停车点量起",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "洞口",
+     "value": {
+      "去浦东进洞": 5934,
+      "去虹桥出洞": 52060
+     },
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "从虹桥2号停车点算都是约 5.93 km，两个方向一致",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "过黄浦江",
+     "value": "景洪路到三林南之间，在隧道里，江中段约 1.1 km",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "tunnel-river"
+     ],
+     "scope": "这一段最大埋深 49.6 m [tunnel-depth]",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "最大坡度",
+     "value": {
+      "一般": 20,
+      "困难": 30
+     },
+     "unit": "‰",
+     "level": "公开一手",
+     "sources": [
+      "eia"
+     ],
+     "scope": "2018 年环评的设计标准，不是实际坡",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "实际最大坡度",
+     "value": 11.53,
+     "unit": "‰",
+     "level": "公开一手",
+     "sources": [
+      "tunnel-12"
+     ],
+     "scope": "7 号风井到凌空路，埋深 12.1–21.55 m，W 字形",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "实际最大坡度",
+     "value": 9,
+     "unit": "‰",
+     "level": "公开一手",
+     "sources": [
+      "tunnel-12"
+     ],
+     "scope": "7 号风井到浦东1号2号，埋深 12.15–20.39 m，V 字形",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "其余各段坡度",
+     "value": null,
+     "unit": "‰",
+     "level": "未知",
+     "sources": [],
+     "scope": "没有查到",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "最小曲线半径",
+     "value": null,
+     "unit": "m",
+     "level": "未知",
+     "sources": [],
+     "scope": "没有查到设计值。同标准的南汇支线是一般 1400、困难 1300 [nanhui]，只作参考",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "两股正线中心距",
+     "value": 4.0,
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "nanhui"
+     ],
+     "scope": "桥和路基段。这是南汇支线的批复值，同为 160 km/h 市域线，本线自己的没有查到。地图画得更窄，不能用",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "两股正线中心距，隧道段",
+     "value": null,
+     "unit": "m",
+     "level": "未知",
+     "sources": [],
+     "scope": "没有查到；单洞双线，中间有隔墙，会比 4.0 宽",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "地图量的弯道",
+     "value": [
+      {
+       "fromM": 350,
+       "toM": 500,
+       "radiusM": 1977,
+       "turn": "左"
+      },
+      {
+       "fromM": 1850,
+       "toM": 2250,
+       "radiusM": 1672,
+       "turn": "右"
+      },
+      {
+       "fromM": 2500,
+       "toM": 3300,
+       "radiusM": 1044,
+       "turn": "左"
+      },
+      {
+       "fromM": 9900,
+       "toM": 10250,
+       "radiusM": 3352,
+       "turn": "右"
+      },
+      {
+       "fromM": 11450,
+       "toM": 13500,
+       "radiusM": 1333,
+       "turn": "左"
+      },
+      {
+       "fromM": 18250,
+       "toM": 18600,
+       "radiusM": 2180,
+       "turn": "右"
+      },
+      {
+       "fromM": 20950,
+       "toM": 21950,
+       "radiusM": 1785,
+       "turn": "左"
+      },
+      {
+       "fromM": 22750,
+       "toM": 23850,
+       "radiusM": 1573,
+       "turn": "右"
+      },
+      {
+       "fromM": 31300,
+       "toM": 31600,
+       "radiusM": 2330,
+       "turn": "右"
+      },
+      {
+       "fromM": 33300,
+       "toM": 33800,
+       "radiusM": 1728,
+       "turn": "右"
+      },
+      {
+       "fromM": 33950,
+       "toM": 34400,
+       "radiusM": 1437,
+       "turn": "左"
+      },
+      {
+       "fromM": 43400,
+       "toM": 44000,
+       "radiusM": 1776,
+       "turn": "左"
+      },
+      {
+       "fromM": 45150,
+       "toM": 45550,
+       "radiusM": 1868,
+       "turn": "右"
+      },
+      {
+       "fromM": 51850,
+       "toM": 52650,
+       "radiusM": 2520,
+       "turn": "右"
+      },
+      {
+       "fromM": 53050,
+       "toM": 53700,
+       "radiusM": 1765,
+       "turn": "右"
+      },
+      {
+       "fromM": 54000,
+       "toM": 54450,
+       "radiusM": 1745,
+       "turn": "右"
+      },
+      {
+       "fromM": 56550,
+       "toM": 57050,
+       "radiusM": 2831,
+       "turn": "右"
+      }
+     ],
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "去浦东方向，三点法，弦长 300 m，取中位数。地图点稀，误差可到一两成",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "隧道",
+     "value": {
+      "单洞双线内径m": 12.5,
+      "盾构直径m": 14.04
+     },
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "tunnel-id"
+     ],
+     "scope": "一个洞里两股道，中间有隔墙",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "隧道",
+     "value": "2 号风井到景洪路约 7.9 km，单洞双线，开挖直径 14.07 m",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "tunnel-3"
+     ],
+     "scope": "盾构施工方的数",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "隧道",
+     "value": "凌空路以东到浦东1号2号是双洞，每洞一股，盾构 9 m 级",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "tunnel-12"
+     ],
+     "scope": "外径、内径没有查到",
+     "period": "现在"
+    },
+    {
+     "topic": "限速",
+     "item": "设计和运营最高速度",
+     "value": 160,
+     "unit": "km/h",
+     "level": "公开一手",
+     "sources": [
+      "op-open",
+      "crrc-first"
+     ],
+     "scope": "全线",
+     "period": "现在"
+    },
+    {
+     "topic": "限速",
+     "item": "试验速度",
+     "value": 176,
+     "unit": "km/h",
+     "level": "公开二手",
+     "sources": [
+      "test-176"
+     ],
+     "scope": "联调联试跑的，不能当运营限速",
+     "period": "过去"
+    },
+    {
+     "topic": "限速",
+     "item": "站台区",
+     "value": 80,
+     "unit": "km/h",
+     "level": "公开二手",
+     "sources": [
+      "paper-sim"
+     ],
+     "scope": "论文按本线参数列的规定",
+     "period": "现在"
+    },
+    {
+     "topic": "限速",
+     "item": "道岔侧向",
+     "value": {
+      "9号": 35,
+      "12号": 45,
+      "18号": 80
+     },
+     "unit": "km/h",
+     "level": "公开二手",
+     "sources": [
+      "paper-sim"
+     ],
+     "scope": "论文按本线参数列的规定",
+     "period": "现在"
+    },
+    {
+     "topic": "限速",
+     "item": "景洪路、康桥东进站",
+     "value": 45,
+     "unit": "km/h",
+     "level": "公开二手",
+     "sources": [
+      "paper-sim"
+     ],
+     "scope": "停车的车走 12 号道岔进侧线，车尾出岔前一直保持 45。论文说设想过把道岔提到 50，也还是受 45 管",
+     "period": "现在"
+    },
+    {
+     "topic": "限速",
+     "item": "浦东1号2号外侧通过线",
+     "value": 45,
+     "unit": "km/h",
+     "level": "公开二手",
+     "sources": [
+      "blog-ops"
+     ],
+     "scope": "12 号道岔侧向；平时不走",
+     "period": "现在"
+    },
+    {
+     "topic": "限速",
+     "item": "道岔位置（去浦东，地图里程）",
+     "value": {
+      "虹桥2号后": [
+       566,
+       650,
+       672,
+       758
+      ],
+      "景洪路": [
+       19245,
+       19309,
+       19828
+      ],
+      "三林南": [
+       24481,
+       24531
+      ],
+      "康桥东": [
+       36387,
+       37029,
+       37125
+      ],
+      "度假区": [
+       43175,
+       43230
+      ],
+      "浦东1号2号": [
+       57688
+      ]
+     },
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "景洪路停车点 19568，康桥东停车点 36723：进侧线的岔分别在 19309 和 36387，出岔在 19828 和 37029",
+     "period": "现在"
+    },
+    {
+     "topic": "限速",
+     "item": "道岔位置（去虹桥，地图里程）",
+     "value": {
+      "浦东1号2号后": [
+       306
+      ],
+      "度假区": [
+       14749,
+       14808
+      ],
+      "康桥东": [
+       20929,
+       20954,
+       21596
+      ],
+      "三林南": [
+       33352,
+       33518
+      ],
+      "景洪路": [
+       38155,
+       38674,
+       38798
+      ],
+      "虹桥2号": [
+       57322,
+       57344,
+       57428,
+       57450
+      ]
+     },
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "从浦东停车点量起",
+     "period": "现在"
+    },
+    {
+     "topic": "限速",
+     "item": "弯道、隧道、洞口的单独限速",
+     "value": null,
+     "unit": "km/h",
+     "level": "未知",
+     "sources": [],
+     "scope": "没有查到",
+     "period": "现在"
+    },
+    {
+     "topic": "限速",
+     "item": "弯道能不能跑 160",
+     "value": "R1333 及以上都能",
+     "unit": null,
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "按超高加欠超高共 235 mm 算（取值是我按铁路常用上限定的）：V＝√(R×235/11.8)，R1333 得 163。2500–3300 m 那个 R1044 得 144，但站在虹桥出站加速、中春路进站前，影响不大",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "车型",
+     "value": "CCD2031 市域C型动车组，中车长客",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "emu-4",
+      "emu-8"
+     ],
+     "scope": "4 节 14 列 JC4001–4014，8 节 3 列 JC8001–8003",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "编组",
+     "value": "4 节 3 动 1 拖；8 节 4 动 4 拖；4＋4 重联",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-open",
+      "coupled"
+     ],
+     "scope": "前两种开通时就有，重联从 2025-12-31 首班车起。动拖比出自 [emu-4] [emu-8]",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "全长",
+     "value": {
+      "4节": 100.5,
+      "8节": 200.5
+     },
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "emu-4",
+      "emu-8"
+     ],
+     "scope": "论文写 8 节 201 m [paper-sim]。重联全长没有写，按 2×100.5 推约 201",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "车长",
+     "value": {
+      "头车": 25.25,
+      "中间车体": 24.5,
+      "车钩中心距": 25.0
+     },
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "emu-4",
+      "emu-8"
+     ],
+     "scope": "头车和中间车占的长度一样",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "车宽",
+     "value": 3.3,
+     "unit": "m",
+     "level": "公开一手",
+     "sources": [
+      "fgw-body",
+      "emu-4"
+     ],
+     "scope": "车体",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "车高",
+     "value": 3.88,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "emu-4"
+     ],
+     "scope": "环评写 3.86 [eia]",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "每侧车门",
+     "value": "头尾车 2 扇，中间车 3 扇",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "coupled"
+     ],
+     "scope": "8 节一侧 22 扇，4 节 10 扇，重联 20 扇；重联时第 11、12 号站台门正对中间两个司机室，不开",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "门间距",
+     "value": 8.333,
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "coupled",
+      "crrc-44"
+     ],
+     "scope": "门等间距、每 25 m 三个位置，头车靠司机室那个位置没有门。照这样排，重联时空出来的正好是第 11、12 号，和公告对得上",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "门宽",
+     "value": null,
+     "unit": "m",
+     "level": "未知",
+     "sources": [],
+     "scope": "没有查到。北京怀密线同类车净开 1.3 m [door-ref]，可以借来用，但要标推定",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "最大载员",
+     "value": {
+      "4节": 1016,
+      "8节": 2180
+     },
+     "unit": "人",
+     "level": "公开二手",
+     "sources": [
+      "emu-4",
+      "emu-8"
+     ],
+     "scope": "每平方米站 8 人",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "座位",
+     "value": {
+      "4节": 164,
+      "8节": 332
+     },
+     "unit": "座",
+     "level": "公开二手",
+     "sources": [
+      "emu-4",
+      "emu-8"
+     ],
+     "scope": "固定座，另有折叠座",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "定员",
+     "value": {
+      "4节": 748,
+      "8节": 1604
+     },
+     "unit": "人",
+     "level": "公开二手",
+     "sources": [
+      "pd-2024"
+     ],
+     "scope": "每平方米站几人没有写",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "起步加速度",
+     "value": {
+      "4节": 1.0,
+      "8节": 0.8
+     },
+     "unit": "m/s²",
+     "level": "公开二手",
+     "sources": [
+      "emu-4",
+      "emu-8"
+     ],
+     "scope": "页面写 3.6 和 2.88 km/h/s，注明是标定值，不是平时用的",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "装机功率",
+     "value": {
+      "4节": 3000,
+      "8节": 4000
+     },
+     "unit": "kW",
+     "level": "公开二手",
+     "sources": [
+      "emu-4",
+      "emu-8"
+     ],
+     "scope": "12 台和 16 台 250 kW 电机",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "常用制动",
+     "value": 0.8,
+     "unit": "m/s²",
+     "level": "推定",
+     "sources": [
+      "paper-sim",
+      "emu-8"
+     ],
+     "scope": "没有公开值。用度假区到浦东 14984 m 走 406.2 秒、浦东1号2号到3号航站楼 3750 m 走 152.4 秒倒推，起步取 0.8，两段同时对得上时制动约 0.8、恒功率约 11 kW/t",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "紧急制动",
+     "value": null,
+     "unit": "m/s²",
+     "level": "未知",
+     "sources": [],
+     "scope": "没有查到",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "自重和满载重",
+     "value": null,
+     "unit": "t",
+     "level": "未知",
+     "sources": [],
+     "scope": "没有查到。只知道轴重上限 17 t：4 节不超过 272 t，8 节不超过 544 t [emu-4]",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "通过最小曲线",
+     "value": 145,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "emu-4"
+     ],
+     "scope": "车辆能力，不是线路最小半径",
+     "period": "现在"
+    },
+    {
+     "topic": "供电",
+     "item": "制式",
+     "value": "单相交流 25 kV、50 Hz，架空接触网，受电弓取电",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "eia"
+     ],
+     "scope": "没有第三轨。车上允许 22.5–29 kV [emu-4]",
+     "period": "现在"
+    },
+    {
+     "topic": "供电",
+     "item": "接触网样子",
+     "value": "全补偿简单链形悬挂",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "eia"
+     ],
+     "scope": "2018 年环评的说法；隧道里是不是换成刚性的没有查到",
+     "period": "现在"
+    },
+    {
+     "topic": "供电",
+     "item": "落弓高度",
+     "value": 4.64,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "emu-4"
+     ],
+     "scope": "车上受电弓落下时离轨面",
+     "period": "现在"
+    },
+    {
+     "topic": "供电",
+     "item": "供电分区",
+     "value": "三林南、下盐路两座牵引所，虹桥、浦东两座分区所",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "bid-646019"
+     ],
+     "scope": "电分相通常就在这几处附近（推定）",
+     "period": "现在"
+    },
+    {
+     "topic": "供电",
+     "item": "电分相在哪里",
+     "value": null,
+     "unit": "m",
+     "level": "未知",
+     "sources": [],
+     "scope": "没有查到。论文只说景洪路、康桥东进站那一段没有分相 [paper-sim]",
+     "period": "现在"
+    },
+    {
+     "topic": "供电",
+     "item": "受电弓在第几节",
+     "value": {
+      "4节": [
+       2,
+       3
+      ]
+     },
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-en",
+      "emu-4"
+     ],
+     "scope": "编组代号 TMc＋Mp＋Mp＋TMc，词条注明 p 是受电弓。平时升哪一个没有查到",
+     "period": "现在"
+    },
+    {
+     "topic": "供电",
+     "item": "受电弓在第几节",
+     "value": {
+      "8节": [
+       3,
+       6
+      ]
+     },
+     "unit": null,
+     "level": "推定",
+     "sources": [
+      "emu-8",
+      "wiki-en"
+     ],
+     "scope": "编组 Tc M Tp M M Tp M Tc，按同样的代号推；变压器也在 3、6 车",
+     "period": "现在"
+    },
+    {
+     "topic": "运营",
+     "item": "平时开几节的车",
+     "value": null,
+     "unit": null,
+     "level": "未知",
+     "sources": [],
+     "scope": "各占多少没有查到。车队是 14 列 4 节、3 列 8 节 [emu-4] [emu-8]；2025-01 平时用 6 列，按客流安排 [blog-ops]；2025-12-31 起三种混跑 [coupled]。按列数看 4 节或两列 4 节重联应当更常见，这只是推测",
+     "period": "现在"
+    },
+    {
+     "topic": "运营",
+     "item": "首末班",
+     "value": {
+      "虹桥2号航站楼": "5:45–22:00",
+      "浦东1号2号航站楼": "6:00–22:15"
+     },
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "gov-hours"
+     ],
+     "scope": "2026-04-01 起",
+     "period": "现在"
+    },
+    {
+     "topic": "运营",
+     "item": "间隔",
+     "value": 15,
+     "unit": "min",
+     "level": "公开一手",
+     "sources": [
+      "gov-hours",
+      "op-open"
+     ],
+     "scope": "全天",
+     "period": "现在"
+    },
+    {
+     "topic": "运营",
+     "item": "单程时间",
+     "value": {
+      "去浦东": 39,
+      "去虹桥": 40
+     },
+     "unit": "min",
+     "level": "公开二手",
+     "sources": [
+      "bendibao",
+      "blog-ops"
+     ],
+     "scope": "首班车时刻推得，含停站",
+     "period": "现在"
+    },
+    {
+     "topic": "运营",
+     "item": "停法",
+     "value": "站站停，平日没有大站车",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-open"
+     ],
+     "scope": "只有一种交路",
+     "period": "现在"
+    },
+    {
+     "topic": "运营",
+     "item": "站间时分（仿真）",
+     "value": {
+      "虹桥2号→中春路": 209.7,
+      "中春路→景洪路": 478.2,
+      "景洪路→三林南": 187.2,
+      "三林南→康桥东": 385.2,
+      "康桥东→度假区": 224.1,
+      "度假区→浦东1号2号": 406.2
+     },
+     "unit": "s",
+     "level": "公开二手",
+     "sources": [
+      "paper-sim"
+     ],
+     "scope": "不含停站，顶着限速跑；合 1890.6 秒，加停站约 35 分，比时刻表快约 4 分",
+     "period": "现在"
+    },
+    {
+     "topic": "运营",
+     "item": "停站时间（仿真参考）",
+     "value": {
+      "虹桥2号": 40,
+      "中春路": 40,
+      "景洪路": 35,
+      "三林南": 40,
+      "康桥东": 34,
+      "度假区": 40,
+      "浦东1号2号": 40
+     },
+     "unit": "s",
+     "level": "公开二手",
+     "sources": [
+      "paper-sim"
+     ],
+     "scope": "论文取值，不是时刻表",
+     "period": "现在"
+    },
+    {
+     "topic": "运营",
+     "item": "各站首末班",
+     "value": {
+      "去浦东": {
+       "虹桥2号航站楼": "05:45–22:00",
+       "中春路": "05:50–22:05",
+       "景洪路": "05:59–22:14",
+       "三林南": "06:03–22:18",
+       "康桥东": "06:11–22:26",
+       "上海国际旅游度假区": "06:17–22:32",
+       "浦东1号2号航站楼": "到 06:24–22:39"
+      },
+      "去虹桥": {
+       "浦东1号2号航站楼": "06:00–22:15",
+       "上海国际旅游度假区": "06:09–22:24",
+       "康桥东": "06:14–22:29",
+       "三林南": "06:22–22:37",
+       "景洪路": "06:26–22:41",
+       "中春路": "06:35–22:50",
+       "虹桥2号航站楼": "到 06:40–22:55"
+      }
+     },
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "bendibao"
+     ],
+     "scope": "两头的时刻和政府网站一致；平日、周末相同",
+     "period": "现在"
+    },
+    {
+     "topic": "运营",
+     "item": "虹桥站等发车",
+     "value": "待发的车一直开着门",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "people-2025"
+     ],
+     "scope": "运营方负责人的话",
+     "period": "现在"
+    },
+    {
+     "topic": "运营",
+     "item": "两端发车",
+     "value": "两侧站台轮流发车",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "sg-2024",
+      "blog-ops"
+     ],
+     "scope": "开通时的安排",
+     "period": "现在"
+    },
+    {
+     "topic": "运营",
+     "item": "大站车",
+     "value": "规划只停虹桥2号、度假区、浦东1号2号，没有开行",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "qiuwen"
+     ],
+     "scope": "越行股道已建，现在每站都停",
+     "period": "现在"
+    },
+    {
+     "topic": "共线和跨线",
+     "item": "现在有没有别的线的车",
+     "value": "没有",
+     "unit": null,
+     "level": "推定",
+     "sources": [
+      "op-open",
+      "jtw-2025"
+     ],
+     "scope": "只公布了单一交路，也没有别的市域线开通",
+     "period": "现在"
+    },
+    {
+     "topic": "共线和跨线",
+     "item": "后通段",
+     "value": "2026-10 完成热滑，争取和上海东站同时开通",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "hot-2026"
+     ],
+     "scope": "浦东3号航站楼、上海东站，现在不载客。开通计划出自 [plan-2027]，说的是 2027 年",
+     "period": "现在"
+    },
+    {
+     "topic": "共线和跨线",
+     "item": "南汇支线",
+     "value": "开通后和本线直通，滴水湖北到虹桥2号约 1 小时",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "plan-2027",
+      "nanhui"
+     ],
+     "scope": "还没开",
+     "period": "现在"
+    },
+    {
+     "topic": "共线和跨线",
+     "item": "嘉闵线、示范区线",
+     "value": "计划在虹桥和本线互通",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "sg-2024",
+      "qiuwen"
+     ],
+     "scope": "都在建",
+     "period": "现在"
+    },
+    {
+     "topic": "共线和跨线",
+     "item": "国铁",
+     "value": "三林南预留国铁车进来的条件，要等上海南支线",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "casco-doc"
+     ],
+     "scope": "没有开行",
+     "period": "现在"
+    },
+    {
+     "topic": "换乘",
+     "item": "虹桥2号航站楼",
+     "value": "2 号线、10 号线、17 号线，出站换乘",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-transfer"
+     ],
+     "scope": "2、10 号线有同名站；17 号线在虹桥火车站",
+     "period": "现在"
+    },
+    {
+     "topic": "换乘",
+     "item": "中春路",
+     "value": "9 号线，站内换乘",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-transfer",
+      "gmw-2026"
+     ],
+     "scope": "开通时就是站内",
+     "period": "现在"
+    },
+    {
+     "topic": "换乘",
+     "item": "景洪路",
+     "value": "15 号线，站内换乘",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "jh-transfer",
+      "gmw-2026"
+     ],
+     "scope": "2025-07-05 起",
+     "period": "2025-07-05 起"
+    },
+    {
+     "topic": "换乘",
+     "item": "景洪路",
+     "value": "15 号线，出站换乘",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-transfer"
+     ],
+     "scope": "运营方问答页写的是开通初期，页面没有更新",
+     "period": "2024-12-27 至 2025-07-04"
+    },
+    {
+     "topic": "换乘",
+     "item": "浦东1号2号航站楼",
+     "value": "2 号线、磁浮线，出站换乘",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-transfer"
+     ],
+     "scope": "两条线都有同名站",
+     "period": "现在"
+    },
+    {
+     "topic": "换乘",
+     "item": "三林南、康桥东、上海国际旅游度假区",
+     "value": "没有地铁换乘",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "walk-2024"
+     ],
+     "scope": "19、21 号线在建，没开",
+     "period": "现在"
+    },
+    {
+     "topic": "换乘",
+     "item": "度假区和迪士尼",
+     "value": "不是同一座站，不能并成换乘站",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "walk-2024"
+     ],
+     "scope": "11 号线的站叫迪士尼；从本线度假区站走到迪士尼小镇约 2.5 km",
+     "period": "现在"
+    },
+    {
+     "topic": "换乘",
+     "item": "站名写法",
+     "value": "虹桥2号航站楼、中春路、景洪路、浦东1号2号航站楼和现有线路资料写法一致",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-open"
+     ],
+     "scope": "另外三站是新名",
+     "period": "现在"
+    },
+    {
+     "topic": "线形",
+     "item": "隧道里的疏散平台",
+     "value": "和轨面一样高的低平台；单洞双线有中隔墙和防火门，双洞有联络通道",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "qiuwen"
+     ],
+     "scope": "词条引期刊论文",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "头车和中间车",
+     "value": "等长，站台门活动门等间距",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "mh-2024"
+     ],
+     "scope": "支持门距 8.333 m 的推定",
+     "period": "现在"
+    },
+    {
+     "topic": "信号和驾驶",
+     "item": "列控",
+     "value": "CTCS2＋ATO，带自动折返",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "casco-doc"
+     ],
+     "scope": "和国铁同一制式，加了城轨的自动折返、自动报站、站台门联动",
+     "period": "现在"
+    },
+    {
+     "topic": "信号和驾驶",
+     "item": "有没有司机",
+     "value": "有。折返时司机按一下，车自己完成",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "casco"
+     ],
+     "scope": "区间由 ATO 开",
+     "period": "现在"
+    },
+    {
+     "topic": "信号和驾驶",
+     "item": "区间怎么开",
+     "value": "ATO 自动驾驶，司机在驾驶室",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "casco-doc",
+      "casco-story"
+     ],
+     "scope": "不是全自动无人驾驶；厂家说的“无人自动折返”只指折返",
+     "period": "现在"
+    },
+    {
+     "topic": "信号和驾驶",
+     "item": "停站对标",
+     "value": "ATO 精准停车，误差多少没有查到",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "casco-story"
+     ],
+     "scope": "",
+     "period": "现在"
+    },
+    {
+     "topic": "信号和驾驶",
+     "item": "车门",
+     "value": "车门和站台门联动开关",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "casco-doc",
+      "casco-story"
+     ],
+     "scope": "",
+     "period": "现在"
+    },
+    {
+     "topic": "信号和驾驶",
+     "item": "车门谁开关",
+     "value": null,
+     "unit": null,
+     "level": "未知",
+     "sources": [],
+     "scope": "是自动开还是司机按，没有查到。游戏里由司机开关要写明是游戏约定",
+     "period": "现在"
+    },
+    {
+     "topic": "信号和驾驶",
+     "item": "自动折返时间",
+     "value": {
+      "间隔s": 150,
+      "换端平均s": 4.4
+     },
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "atb-test"
+     ],
+     "scope": "长春外场试验的站后折返，不是日常数",
+     "period": "现在"
+    },
+    {
+     "topic": "信号和驾驶",
+     "item": "自动折返时间",
+     "value": {
+      "全程min": "3 以内",
+      "换端s": "20 以内"
+     },
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "atb-paper"
+     ],
+     "scope": "仿真",
+     "period": "现在"
+    },
+    {
+     "topic": "信号和驾驶",
+     "item": "进侧线的信号",
+     "value": "双黄灯，限 45 km/h",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "paper-sim"
+     ],
+     "scope": "论文仿真条件；和“车站信号机平时灭灯”并列，平时司机看的是车载显示",
+     "period": "现在"
+    },
+    {
+     "topic": "信号和驾驶",
+     "item": "司机台和车载显示的样子",
+     "value": null,
+     "unit": null,
+     "level": "未知",
+     "sources": [],
+     "scope": "没有查到能用的公开资料",
+     "period": "现在"
+    },
+    {
+     "topic": "信号和驾驶",
+     "item": "信号机",
+     "value": "区间没有通过信号机，车站信号机平时灭灯",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "qiuwen"
+     ],
+     "scope": "词条引《城市轨道交通研究》论文",
+     "period": "现在"
+    }
+   ],
+   "stations": [
+    {
+     "id": "airport/hongqiao-airport-terminal-2",
+     "name": "虹桥2号航站楼",
+     "structure": "地面",
+     "form": "岛式",
+     "doorsInLineTable": null,
+     "opened": "2024年12月27日",
+     "transfer": "2号线 10号线 17号线",
+     "level": "公开一手",
+     "sources": [
+      "op-open",
+      "wiki-hq"
+     ],
+     "stationPage": {
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E8%99%B9%E6%A1%A52%E5%8F%B7%E8%88%AA%E7%AB%99%E6%A5%BC%E7%AB%99_%28%E5%B8%82%E5%9F%9F%E9%93%81%E8%B7%AF%29&oldid=94288396",
+      "date": "2026-09-11",
+      "accessed": "2026-12-27",
+      "publisher": "中文维基百科",
+      "title": "虹桥2号航站楼站（市域铁路）"
+     },
+     "doorsInStationPage": {
+      "两个方向": "两侧轮换"
+     }
+    },
+    {
+     "id": "airport/zhongchun-road",
+     "name": "中春路",
+     "structure": "地面",
+     "form": "侧式",
+     "doorsInLineTable": null,
+     "opened": "2024年12月27日",
+     "transfer": "9号线",
+     "level": "公开一手",
+     "sources": [
+      "op-open",
+      "wiki-line"
+     ],
+     "stationPage": {
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E6%9C%BA%E5%9C%BA%E8%81%94%E7%BB%9C%E7%BA%BF&oldid=96238184",
+      "date": "2026-12-26",
+      "accessed": "2026-12-27",
+      "publisher": "中文维基百科",
+      "title": "上海轨道交通机场联络线"
+     },
+     "doorsInStationPage": {}
+    },
+    {
+     "id": "airport/jinghong-road",
+     "name": "景洪路",
+     "structure": "地下",
+     "form": "侧式",
+     "doorsInLineTable": null,
+     "opened": "2024年12月27日",
+     "transfer": "15号线",
+     "level": "公开一手",
+     "sources": [
+      "op-open",
+      "wiki-jh"
+     ],
+     "stationPage": {
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%99%AF%E6%B4%AA%E8%B7%AF%E7%AB%99&oldid=95874388",
+      "date": "2026-11-28",
+      "accessed": "2026-12-27",
+      "publisher": "中文维基百科",
+      "title": "景洪路站"
+     },
+     "doorsInStationPage": {
+      "两个方向": "左侧"
+     }
+    },
+    {
+     "id": "airport/south-sanlin",
+     "name": "三林南",
+     "structure": "地下",
+     "form": "侧式",
+     "doorsInLineTable": null,
+     "opened": "2024年12月27日",
+     "transfer": "",
+     "level": "公开一手",
+     "sources": [
+      "op-open",
+      "wiki-sl"
+     ],
+     "stationPage": {
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%89%E6%9E%97%E5%8D%97%E7%AB%99&oldid=93758433",
+      "date": "2026-08-03",
+      "accessed": "2026-12-27",
+      "publisher": "中文维基百科",
+      "title": "三林南站"
+     },
+     "doorsInStationPage": {
+      "两个方向": "左侧"
+     }
+    },
+    {
+     "id": "airport/east-kangqiao",
+     "name": "康桥东",
+     "structure": "地下",
+     "form": "侧式",
+     "doorsInLineTable": null,
+     "opened": "2024年12月27日",
+     "transfer": "",
+     "level": "公开一手",
+     "sources": [
+      "op-open",
+      "wiki-kq"
+     ],
+     "stationPage": {
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E5%BA%B7%E6%A1%A5%E4%B8%9C%E7%AB%99&oldid=95421084",
+      "date": "2026-11-05",
+      "accessed": "2026-12-27",
+      "publisher": "中文维基百科",
+      "title": "康桥东站"
+     },
+     "doorsInStationPage": {
+      "两个方向": "左侧"
+     }
+    },
+    {
+     "id": "airport/shanghai-international-resort",
+     "name": "上海国际旅游度假区",
+     "structure": "地下",
+     "form": "侧式",
+     "doorsInLineTable": null,
+     "opened": "2024年12月27日",
+     "transfer": "",
+     "level": "公开一手",
+     "sources": [
+      "op-open",
+      "wiki-dj"
+     ],
+     "stationPage": {
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA%E7%AB%99&oldid=92572464",
+      "date": "2026-05-07",
+      "accessed": "2026-12-27",
+      "publisher": "中文维基百科",
+      "title": "上海国际旅游度假区站"
+     },
+     "doorsInStationPage": {}
+    },
+    {
+     "id": "airport/pudong-airport-terminal-1-and-2",
+     "name": "浦东1号2号航站楼",
+     "structure": "地下",
+     "form": "岛式",
+     "doorsInLineTable": null,
+     "opened": "2024年12月27日",
+     "transfer": "2号线 磁浮线",
+     "level": "公开一手",
+     "sources": [
+      "op-open",
+      "wiki-pd"
+     ],
+     "stationPage": {
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B5%A6%E4%B8%9C1%E5%8F%B72%E5%8F%B7%E8%88%AA%E7%AB%99%E6%A5%BC%E7%AB%99&oldid=95407528",
+      "date": "2026-11-04",
+      "accessed": "2026-12-27",
+      "publisher": "中文维基百科",
+      "title": "浦东1号2号航站楼站"
+     },
+     "doorsInStationPage": {
+      "两个方向": "两侧轮换"
+     }
+    }
+   ],
+   "model": {
+    "train": {
+     "model": {
+      "value": "CCD2031 市域C型",
+      "unit": null,
+      "level": "公开二手",
+      "sources": [
+       "emu-4",
+       "emu-8"
+      ],
+      "how": null
+     },
+     "four": {
+      "cars": {
+       "value": 4,
+       "unit": "节",
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "motorTrailer": {
+       "value": "3M1T",
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "emu-4"
+       ],
+       "how": null
+      },
+      "lengthM": {
+       "value": 100.5,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "emu-4"
+       ],
+       "how": null
+      },
+      "doorsPerSide": {
+       "value": 10,
+       "unit": "扇",
+       "level": "公开一手",
+       "sources": [
+        "coupled"
+       ],
+       "how": "头尾车各 2，中间车各 3"
+      },
+      "startAccelerationMs2": {
+       "value": 1.0,
+       "unit": "m/s²",
+       "level": "公开二手",
+       "sources": [
+        "emu-4"
+       ],
+       "how": "标定值，页面注明不是平时实际用的"
+      },
+      "powerKw": {
+       "value": 3000,
+       "unit": "kW",
+       "level": "公开二手",
+       "sources": [
+        "emu-4"
+       ],
+       "how": null
+      },
+      "motors": {
+       "value": 12,
+       "unit": "台",
+       "level": "公开二手",
+       "sources": [
+        "emu-4"
+       ],
+       "how": "每台 250 kW"
+      },
+      "crushLoad": {
+       "value": 1016,
+       "unit": "人",
+       "level": "公开二手",
+       "sources": [
+        "emu-4"
+       ],
+       "how": "每平方米 8 人"
+      },
+      "ratedLoad": {
+       "value": 748,
+       "unit": "人",
+       "level": "公开二手",
+       "sources": [
+        "pd-2024"
+       ],
+       "how": null
+      },
+      "emptyMassT": {
+       "value": null,
+       "unit": "t",
+       "level": "未知",
+       "sources": [],
+       "how": "没有查到"
+      },
+      "fullMassMaxT": {
+       "value": 272,
+       "unit": "t",
+       "level": "推定",
+       "sources": [
+        "emu-4"
+       ],
+       "how": "轴重上限 17 t 乘轴数，是上限，不是实际重量"
+      }
+     },
+     "eight": {
+      "cars": {
+       "value": 8,
+       "unit": "节",
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "motorTrailer": {
+       "value": "4M4T",
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "emu-8"
+       ],
+       "how": null
+      },
+      "lengthM": {
+       "value": 200.5,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "emu-8"
+       ],
+       "how": null
+      },
+      "doorsPerSide": {
+       "value": 22,
+       "unit": "扇",
+       "level": "公开一手",
+       "sources": [
+        "coupled"
+       ],
+       "how": "头尾车各 2，中间车各 3"
+      },
+      "startAccelerationMs2": {
+       "value": 0.8,
+       "unit": "m/s²",
+       "level": "公开二手",
+       "sources": [
+        "emu-8"
+       ],
+       "how": "标定值，页面注明不是平时实际用的"
+      },
+      "powerKw": {
+       "value": 4000,
+       "unit": "kW",
+       "level": "公开二手",
+       "sources": [
+        "emu-8"
+       ],
+       "how": null
+      },
+      "motors": {
+       "value": 16,
+       "unit": "台",
+       "level": "公开二手",
+       "sources": [
+        "emu-8"
+       ],
+       "how": "每台 250 kW"
+      },
+      "crushLoad": {
+       "value": 2180,
+       "unit": "人",
+       "level": "公开二手",
+       "sources": [
+        "emu-8"
+       ],
+       "how": "每平方米 8 人"
+      },
+      "ratedLoad": {
+       "value": 1604,
+       "unit": "人",
+       "level": "公开二手",
+       "sources": [
+        "pd-2024"
+       ],
+       "how": null
+      },
+      "emptyMassT": {
+       "value": null,
+       "unit": "t",
+       "level": "未知",
+       "sources": [],
+       "how": "没有查到"
+      },
+      "fullMassMaxT": {
+       "value": 544,
+       "unit": "t",
+       "level": "推定",
+       "sources": [
+        "emu-8"
+       ],
+       "how": "轴重上限 17 t 乘轴数，是上限，不是实际重量"
+      }
+     },
+     "coupled": {
+      "cars": {
+       "value": "4+4",
+       "unit": "节",
+       "level": "公开一手",
+       "sources": [
+        "coupled"
+       ],
+       "how": null
+      },
+      "since": {
+       "value": "2025-12-31",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "coupled"
+       ],
+       "how": null
+      },
+      "lengthM": {
+       "value": 201,
+       "unit": "m",
+       "level": "推定",
+       "sources": [
+        "emu-4"
+       ],
+       "how": "2×100.5"
+      },
+      "doorsPerSide": {
+       "value": 20,
+       "unit": "扇",
+       "level": "公开一手",
+       "sources": [
+        "coupled"
+       ],
+       "how": "站台门第 11、12 号不开"
+      }
+     },
+     "endCarLengthM": {
+      "value": 25.25,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "emu-4"
+      ],
+      "how": null
+     },
+     "middleCarLengthM": {
+      "value": 24.5,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "emu-4"
+      ],
+      "how": "车体"
+     },
+     "couplerPitchM": {
+      "value": 25.0,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "emu-4"
+      ],
+      "how": "头车、中间车相同"
+     },
+     "widthM": {
+      "value": 3.3,
+      "unit": "m",
+      "level": "公开一手",
+      "sources": [
+       "fgw-body",
+       "emu-4"
+      ],
+      "how": null
+     },
+     "heightM": {
+      "value": 3.88,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "emu-4"
+      ],
+      "how": null,
+      "disputed": true,
+      "options": [
+       {
+        "value": 3.88,
+        "level": "公开二手",
+        "sources": [
+         "emu-4"
+        ]
+       },
+       {
+        "value": 3.86,
+        "level": "公开一手",
+        "sources": [
+         "eia"
+        ]
+       }
+      ]
+     },
+     "floorHeightM": {
+      "value": null,
+      "unit": "m",
+      "level": "未知",
+      "sources": [],
+      "how": "没有查到"
+     },
+     "couplerHeightM": {
+      "value": 0.86,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "emu-4"
+      ],
+      "how": null
+     },
+     "bogieCentresM": {
+      "value": 17.5,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "emu-4"
+      ],
+      "how": null
+     },
+     "wheelbaseM": {
+      "value": 2.5,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "emu-4"
+      ],
+      "how": null
+     },
+     "wheelDiameterM": {
+      "value": 0.92,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "emu-4"
+      ],
+      "how": "新轮"
+     },
+     "axleLoadT": {
+      "value": 17,
+      "unit": "t",
+      "level": "公开二手",
+      "sources": [
+       "emu-4"
+      ],
+      "how": null
+     },
+     "doorsPerCarSide": {
+      "value": {
+       "end": 2,
+       "middle": 3
+      },
+      "unit": "扇",
+      "level": "公开一手",
+      "sources": [
+       "coupled"
+      ],
+      "how": null
+     },
+     "doorPitchM": {
+      "value": 8.333,
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "coupled",
+       "crrc-44"
+      ],
+      "how": "25 m 分三等份"
+     },
+     "doorCentresEndCarM": {
+      "value": [
+       12.75,
+       21.083
+      ],
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "coupled",
+       "emu-4"
+      ],
+      "how": "从车头鼻尖量。25 m 节距内三个位置，靠司机室的不设门"
+     },
+     "doorCentresMiddleCarM": {
+      "value": [
+       4.167,
+       12.5,
+       20.833
+      ],
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "coupled",
+       "emu-4"
+      ],
+      "how": "从车钩中心面量；从车体端面量各减 0.25"
+     },
+     "doorWidthM": {
+      "value": null,
+      "unit": "m",
+      "level": "未知",
+      "sources": [],
+      "how": "没有查到。北京怀密线同类车 1.3 m [door-ref]，借用要标推定"
+     },
+     "maxSpeedKmh": {
+      "value": 160,
+      "unit": "km/h",
+      "level": "公开一手",
+      "sources": [
+       "op-open",
+       "crrc-first"
+      ],
+      "how": null
+     },
+     "serviceBrakeMs2": {
+      "value": 0.8,
+      "unit": "m/s²",
+      "level": "推定",
+      "sources": [
+       "paper-sim",
+       "emu-8"
+      ],
+      "how": "由两段站间时分倒推，没有公开值"
+     },
+     "emergencyBrakeMs2": {
+      "value": null,
+      "unit": "m/s²",
+      "level": "未知",
+      "sources": [],
+      "how": "没有查到"
+     },
+     "powerPerTonneKw": {
+      "value": 11,
+      "unit": "kW/t",
+      "level": "推定",
+      "sources": [
+       "paper-sim"
+      ],
+      "how": "同一次倒推，恒功率段；阻力取 0.015＋0.00004v²（m/s²），是我假设的"
+     },
+     "pantographCar": {
+      "value": {
+       "4": [
+        2,
+        3
+       ],
+       "8": [
+        3,
+        6
+       ]
+      },
+      "unit": "节",
+      "level": "推定",
+      "sources": [
+       "wiki-en",
+       "emu-4",
+       "emu-8"
+      ],
+      "how": "4 节是公开二手，8 节按同样代号推。平时升几个、升哪个没有查到"
+     },
+     "pantographStowedM": {
+      "value": 4.64,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "emu-4"
+      ],
+      "how": null
+     }
+    },
+    "line": {
+     "running": {
+      "value": "左",
+      "unit": null,
+      "level": "公开二手",
+      "sources": [
+       "video-left",
+       "video-left2",
+       "wiki-jh"
+      ],
+      "how": "侧式站台开左门，只有靠左才成立"
+     },
+     "tracks": {
+      "value": 2,
+      "unit": "股",
+      "level": "公开一手",
+      "sources": [
+       "eia"
+      ],
+      "how": null
+     },
+     "gaugeMm": {
+      "value": 1435,
+      "unit": "mm",
+      "level": "公开二手",
+      "sources": [
+       "qiuwen"
+      ],
+      "how": null
+     },
+     "trackSpacingM": {
+      "value": 4.0,
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "nanhui"
+      ],
+      "how": "桥和路基段，借南汇支线的批复值；隧道段没有查到"
+     },
+     "designChainageM": {
+      "value": [
+       0,
+       5200,
+       19892,
+       24595,
+       37250,
+       43539,
+       58523
+      ],
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "wiki-line",
+       "paper-sim"
+      ],
+      "how": "站序见 stations"
+     },
+     "mapChainageToPudongM": {
+      "value": [
+       0,
+       5208,
+       19568,
+       24115,
+       36723,
+       42994,
+       57986
+      ],
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "osm"
+      ],
+      "how": null
+     },
+     "mapChainageToHongqiaoM": {
+      "value": [
+       0,
+       14988,
+       21260,
+       33868,
+       38414,
+       52784,
+       57994
+      ],
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "osm"
+      ],
+      "how": "从浦东量起"
+     },
+     "turnbackHongqiao": {
+      "value": "站前交叉渡线，两股轮换",
+      "unit": null,
+      "level": "公开二手",
+      "sources": [
+       "blog-ops"
+      ],
+      "how": "2025-01"
+     },
+     "turnbackPudong": {
+      "value": "度假区东侧渡线换线，到浦东1号2号单线来回，两股轮换",
+      "unit": null,
+      "level": "公开二手",
+      "sources": [
+       "blog-ops"
+      ],
+      "how": "2025-01；现在是否如此没有查到"
+     }
+    },
+    "limits": {
+     "maxKmh": {
+      "value": 160,
+      "unit": "km/h",
+      "level": "公开一手",
+      "sources": [
+       "op-open"
+      ],
+      "how": null
+     },
+     "platformKmh": {
+      "value": 80,
+      "unit": "km/h",
+      "level": "公开二手",
+      "sources": [
+       "paper-sim"
+      ],
+      "how": "站台区"
+     },
+     "turnoutDivergingKmh": {
+      "value": {
+       "9": 35,
+       "12": 45,
+       "18": 80
+      },
+      "unit": "km/h",
+      "level": "公开二手",
+      "sources": [
+       "paper-sim"
+      ],
+      "how": null
+     },
+     "loopStations": {
+      "value": [
+       {
+        "station": "景洪路",
+        "kmh": 45,
+        "toPudongM": [
+         19309,
+         19828
+        ],
+        "toHongqiaoM": [
+         38155,
+         38674
+        ]
+       },
+       {
+        "station": "康桥东",
+        "kmh": 45,
+        "toPudongM": [
+         36387,
+         37029
+        ],
+        "toHongqiaoM": [
+         20954,
+         21596
+        ]
+       }
+      ],
+      "unit": "km/h",
+      "level": "公开二手",
+      "sources": [
+       "paper-sim",
+       "osm"
+      ],
+      "how": "45 出自论文；起止里程是地图上两端道岔的位置，算推定。车尾出岔前都要保持"
+     },
+     "curves": {
+      "value": [
+       {
+        "fromM": 350,
+        "toM": 500,
+        "radiusM": 1977,
+        "turn": "左"
+       },
+       {
+        "fromM": 1850,
+        "toM": 2250,
+        "radiusM": 1672,
+        "turn": "右"
+       },
+       {
+        "fromM": 2500,
+        "toM": 3300,
+        "radiusM": 1044,
+        "turn": "左"
+       },
+       {
+        "fromM": 9900,
+        "toM": 10250,
+        "radiusM": 3352,
+        "turn": "右"
+       },
+       {
+        "fromM": 11450,
+        "toM": 13500,
+        "radiusM": 1333,
+        "turn": "左"
+       },
+       {
+        "fromM": 18250,
+        "toM": 18600,
+        "radiusM": 2180,
+        "turn": "右"
+       },
+       {
+        "fromM": 20950,
+        "toM": 21950,
+        "radiusM": 1785,
+        "turn": "左"
+       },
+       {
+        "fromM": 22750,
+        "toM": 23850,
+        "radiusM": 1573,
+        "turn": "右"
+       },
+       {
+        "fromM": 31300,
+        "toM": 31600,
+        "radiusM": 2330,
+        "turn": "右"
+       },
+       {
+        "fromM": 33300,
+        "toM": 33800,
+        "radiusM": 1728,
+        "turn": "右"
+       },
+       {
+        "fromM": 33950,
+        "toM": 34400,
+        "radiusM": 1437,
+        "turn": "左"
+       },
+       {
+        "fromM": 43400,
+        "toM": 44000,
+        "radiusM": 1776,
+        "turn": "左"
+       },
+       {
+        "fromM": 45150,
+        "toM": 45550,
+        "radiusM": 1868,
+        "turn": "右"
+       },
+       {
+        "fromM": 51850,
+        "toM": 52650,
+        "radiusM": 2520,
+        "turn": "右"
+       },
+       {
+        "fromM": 53050,
+        "toM": 53700,
+        "radiusM": 1765,
+        "turn": "右"
+       },
+       {
+        "fromM": 54000,
+        "toM": 54450,
+        "radiusM": 1745,
+        "turn": "右"
+       },
+       {
+        "fromM": 56550,
+        "toM": 57050,
+        "radiusM": 2831,
+        "turn": "右"
+       }
+      ],
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "osm"
+      ],
+      "how": "去浦东，地图里程，约数"
+     },
+     "curveKmh": {
+      "value": [
+       {
+        "fromM": 2500,
+        "toM": 3300,
+        "kmh": 140
+       }
+      ],
+      "unit": "km/h",
+      "level": "推定",
+      "sources": [
+       "osm"
+      ],
+      "how": "没有公开值。R1044 按超高加欠超高 235 mm 算得 144，取 140；半径误差一两成，这个数也跟着变。其余弯道容得下 160"
+     },
+     "maxGradePermille": {
+      "value": {
+       "normal": 20,
+       "difficult": 30
+      },
+      "unit": "‰",
+      "level": "公开一手",
+      "sources": [
+       "eia"
+      ],
+      "how": "设计标准"
+     },
+     "knownGradePermille": {
+      "value": [
+       {
+        "section": "7号风井—凌空路",
+        "max": 11.53,
+        "depthM": [
+         12.1,
+         21.55
+        ],
+        "shape": "W"
+       },
+       {
+        "section": "7号风井—浦东1号2号航站楼",
+        "max": 9,
+        "depthM": [
+         12.15,
+         20.39
+        ],
+        "shape": "V"
+       }
+      ],
+      "unit": "‰",
+      "level": "公开一手",
+      "sources": [
+       "tunnel-12"
+      ],
+      "how": null
+     },
+     "minRadiusM": {
+      "value": null,
+      "unit": "m",
+      "level": "未知",
+      "sources": [],
+      "how": "没有查到"
+     },
+     "testKmhNotForUse": {
+      "value": 176,
+      "unit": "km/h",
+      "level": "公开二手",
+      "sources": [
+       "test-176"
+      ],
+      "how": "试验速度，不要当限速"
+     }
+    },
+    "power": {
+     "system": {
+      "value": "AC 25 kV 50 Hz",
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "eia"
+      ],
+      "how": null
+     },
+     "supply": {
+      "value": "架空接触网、受电弓；没有第三轨",
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "eia"
+      ],
+      "how": null
+     },
+     "catenary": {
+      "value": "全补偿简单链形悬挂",
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "eia"
+      ],
+      "how": "2018 年文件；隧道里没有查到"
+     },
+     "substations": {
+      "value": [
+       "三林南",
+       "下盐路"
+      ],
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "bid-646019"
+      ],
+      "how": null
+     },
+     "sectioningPosts": {
+      "value": [
+       "虹桥",
+       "浦东"
+      ],
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "bid-646019"
+      ],
+      "how": null
+     },
+     "neutralSections": {
+      "value": null,
+      "unit": "m",
+      "level": "未知",
+      "sources": [],
+      "how": "没有查到位置。论文说景洪路、康桥东进站段没有 [paper-sim]"
+     },
+     "contactWireM": {
+      "value": 5.0,
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "emu-4"
+      ],
+      "how": "接触线离轨面多高没有查到。这种车受电弓落下时高 4.64 m [emu-4]，线要比它高，弓子才升得起来、取得到流。取 5 m：同类市域线的论文摘要写洞里取 5 m（doi 10.16037/j.1007-869x.2020.12.017，只看到检索摘要，原文没打开）。露天和洞里取同一个数"
+     }
+    },
+    "structure": {
+     "sectionsToPudong": {
+      "value": [
+       {
+        "fromM": 0,
+        "toM": 1055,
+        "kind": "地面"
+       },
+       {
+        "fromM": 1055,
+        "toM": 1199,
+        "kind": "桥"
+       },
+       {
+        "fromM": 1199,
+        "toM": 1338,
+        "kind": "地面"
+       },
+       {
+        "fromM": 1338,
+        "toM": 5458,
+        "kind": "桥"
+       },
+       {
+        "fromM": 5458,
+        "toM": 5544,
+        "kind": "地面"
+       },
+       {
+        "fromM": 5544,
+        "toM": 5598,
+        "kind": "桥"
+       },
+       {
+        "fromM": 5598,
+        "toM": 5934,
+        "kind": "地面"
+       },
+       {
+        "fromM": 5934,
+        "toM": 57986,
+        "kind": "隧道"
+       }
+      ],
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "osm"
+      ],
+      "how": null
+     },
+     "sectionsToHongqiao": {
+      "value": [
+       {
+        "fromM": 0,
+        "toM": 52060,
+        "kind": "隧道"
+       },
+       {
+        "fromM": 52060,
+        "toM": 52395,
+        "kind": "地面"
+       },
+       {
+        "fromM": 52395,
+        "toM": 52448,
+        "kind": "桥"
+       },
+       {
+        "fromM": 52448,
+        "toM": 52534,
+        "kind": "地面"
+       },
+       {
+        "fromM": 52534,
+        "toM": 56657,
+        "kind": "桥"
+       },
+       {
+        "fromM": 56657,
+        "toM": 56796,
+        "kind": "地面"
+       },
+       {
+        "fromM": 56796,
+        "toM": 56940,
+        "kind": "桥"
+       },
+       {
+        "fromM": 56940,
+        "toM": 57994,
+        "kind": "地面"
+       }
+      ],
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "osm"
+      ],
+      "how": "从浦东量起"
+     },
+     "portalM": {
+      "value": {
+       "toPudongIn": 5934,
+       "toHongqiaoOut": 52060
+      },
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "osm"
+      ],
+      "how": null
+     },
+     "boreInnerDiameterM": {
+      "value": 12.5,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "tunnel-id"
+      ],
+      "how": "单洞双线，中间隔墙"
+     },
+     "twinBore": {
+      "value": "凌空路以东到浦东1号2号，每洞一股",
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "tunnel-12"
+      ],
+      "how": null
+     },
+     "river": {
+      "value": {
+       "between": [
+        "景洪路",
+        "三林南"
+       ],
+       "kind": "隧道",
+       "underRiverM": 1100
+      },
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "tunnel-river"
+      ],
+      "how": null
+     },
+     "singleBoreInnerDiameterM": {
+      "value": 8.0,
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "tunnel-12"
+      ],
+      "how": "凌空路以东每洞一股，资料只说是 9 m 级盾构 [tunnel-12]，内径没有查到。扣掉两边管片各约半米取 8 m"
+     }
+    },
+    "control": {
+     "system": {
+      "value": "CTCS2+ATO",
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "casco-doc"
+      ],
+      "how": null
+     },
+     "driver": {
+      "value": "有司机",
+      "unit": null,
+      "level": "公开二手",
+      "sources": [
+       "casco"
+      ],
+      "how": null
+     },
+     "automatic": {
+      "value": "区间 ATO，按键后自动折返",
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "casco-doc",
+       "casco-story"
+      ],
+      "how": null
+     },
+     "doorsLinked": {
+      "value": "车门和站台门联动",
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "casco-doc",
+       "casco-story"
+      ],
+      "how": null
+     },
+     "doorOperator": {
+      "value": null,
+      "unit": null,
+      "level": "未知",
+      "sources": [],
+      "how": "自动开还是司机按，没有查到"
+     },
+     "turnbackS": {
+      "value": 150,
+      "unit": "s",
+      "level": "公开二手",
+      "sources": [
+       "atb-test"
+      ],
+      "how": "外场试验的站后折返；日常折返约 6 分钟 [blog-ops]"
+     },
+     "changeEndsS": {
+      "value": null,
+      "unit": "s",
+      "level": "公开二手",
+      "sources": [
+       "atb-test",
+       "atb-paper"
+      ],
+      "how": "试验和仿真说法不一",
+      "disputed": true,
+      "options": [
+       {
+        "value": 4.4,
+        "level": "公开二手",
+        "sources": [
+         "atb-test"
+        ]
+       },
+       {
+        "value": 20,
+        "level": "公开二手",
+        "sources": [
+         "atb-paper"
+        ]
+       }
+      ]
+     },
+     "signals": {
+      "value": "区间没有通过信号机，车站信号机平时灭灯",
+      "unit": null,
+      "level": "公开二手",
+      "sources": [
+       "qiuwen"
+      ],
+      "how": null
+     },
+     "loopAspect": {
+      "value": "双黄，限 45 km/h",
+      "unit": null,
+      "level": "公开二手",
+      "sources": [
+       "paper-sim"
+      ],
+      "how": "论文仿真条件"
+     }
+    },
+    "service": {
+     "headwayMin": {
+      "value": 15,
+      "unit": "min",
+      "level": "公开一手",
+      "sources": [
+       "gov-hours",
+       "op-open"
+      ],
+      "how": null
+     },
+     "firstLast": {
+      "value": {
+       "虹桥2号航站楼": [
+        "05:45",
+        "22:00"
+       ],
+       "浦东1号2号航站楼": [
+        "06:00",
+        "22:15"
+       ]
+      },
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "gov-hours"
+      ],
+      "how": null
+     },
+     "runMin": {
+      "value": {
+       "toPudong": 39,
+       "toHongqiao": 40
+      },
+      "unit": "min",
+      "level": "公开二手",
+      "sources": [
+       "bendibao",
+       "blog-ops"
+      ],
+      "how": null
+     },
+     "dwellS": {
+      "value": [
+       40,
+       40,
+       35,
+       40,
+       34,
+       40,
+       40
+      ],
+      "unit": "s",
+      "level": "公开二手",
+      "sources": [
+       "paper-sim"
+      ],
+      "how": "论文取值"
+     },
+     "sectionRunS": {
+      "value": [
+       209.7,
+       478.2,
+       187.2,
+       385.2,
+       224.1,
+       406.2
+      ],
+      "unit": "s",
+      "level": "公开二手",
+      "sources": [
+       "paper-sim"
+      ],
+      "how": "不含停站，去浦东"
+     },
+     "stopping": {
+      "value": "站站停",
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "op-open"
+      ],
+      "how": null
+     },
+     "typicalCars": {
+      "value": null,
+      "unit": "节",
+      "level": "未知",
+      "sources": [],
+      "how": "各占多少没有查到；配属 14 列 4 节、3 列 8 节"
+     },
+     "doorsOpenWaiting": {
+      "value": "虹桥2号待发车一直开门",
+      "unit": null,
+      "level": "公开二手",
+      "sources": [
+       "people-2025"
+      ],
+      "how": null
+     },
+     "firstLastByStation": {
+      "value": {
+       "toPudong": [
+        [
+         "05:45",
+         "22:00"
+        ],
+        [
+         "05:50",
+         "22:05"
+        ],
+        [
+         "05:59",
+         "22:14"
+        ],
+        [
+         "06:03",
+         "22:18"
+        ],
+        [
+         "06:11",
+         "22:26"
+        ],
+        [
+         "06:17",
+         "22:32"
+        ],
+        [
+         "06:24",
+         "22:39"
+        ]
+       ],
+       "toHongqiao": [
+        [
+         "06:40",
+         "22:55"
+        ],
+        [
+         "06:35",
+         "22:50"
+        ],
+        [
+         "06:26",
+         "22:41"
+        ],
+        [
+         "06:22",
+         "22:37"
+        ],
+        [
+         "06:14",
+         "22:29"
+        ],
+        [
+         "06:09",
+         "22:24"
+        ],
+        [
+         "06:00",
+         "22:15"
+        ]
+       ]
+      },
+      "unit": null,
+      "level": "公开二手",
+      "sources": [
+       "bendibao"
+      ],
+      "how": "都按虹桥2号到浦东的站序排；终点那格是到达时间"
+     },
+     "transfers": {
+      "value": [
+       {
+        "station": "虹桥2号航站楼",
+        "lines": [
+         "2号线",
+         "10号线",
+         "17号线"
+        ],
+        "how": "出站"
+       },
+       {
+        "station": "中春路",
+        "lines": [
+         "9号线"
+        ],
+        "how": "站内"
+       },
+       {
+        "station": "景洪路",
+        "lines": [
+         "15号线"
+        ],
+        "how": "站内"
+       },
+       {
+        "station": "浦东1号2号航站楼",
+        "lines": [
+         "2号线",
+         "磁浮线"
+        ],
+        "how": "出站"
+       }
+      ],
+      "unit": null,
+      "level": "公开二手",
+      "sources": [
+       "op-transfer",
+       "jh-transfer",
+       "gmw-2026"
+      ],
+      "how": "景洪路 2025-07-05 起改站内"
+     }
+    },
+    "stations": {
+     "airport/hongqiao-airport-terminal-2": {
+      "name": {
+       "value": "虹桥2号航站楼",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "level": {
+       "value": "地面，站台在 1 层",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "form": {
+       "value": "岛式",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "tracks": {
+       "value": 2,
+       "unit": "股",
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": "9 个站台里平时只用 4、5"
+      },
+      "doors": {
+       "value": {
+        "toPudong": "右",
+        "toHongqiao": "右"
+       },
+       "unit": null,
+       "level": "推定",
+       "sources": [
+        "wiki-hq",
+        "wiki-pd"
+       ],
+       "how": "按靠左的正常股道算。岛式两股轮换，停在对面那股时开左门"
+      },
+      "platformLengthM": {
+       "value": 220,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "paper-plan"
+       ],
+       "how": "按 8 节设计"
+      },
+      "platformDoors": {
+       "value": "半高",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "psd-bid"
+       ],
+       "how": "高度没有查到"
+      },
+      "platformHeightM": {
+       "value": 1.71,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "wiki-hq"
+       ],
+       "how": "楼层表注记，词条没有解释"
+      }
+     },
+     "airport/zhongchun-road": {
+      "name": {
+       "value": "中春路",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "level": {
+       "value": "地面，轨道在桥上",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "form": {
+       "value": "侧式",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "tracks": {
+       "value": 2,
+       "unit": "股",
+       "level": "公开二手",
+       "sources": [
+        "paper-plan"
+       ],
+       "how": null
+      },
+      "doors": {
+       "value": {
+        "toPudong": "左",
+        "toHongqiao": "左"
+       },
+       "unit": null,
+       "level": "推定",
+       "sources": [
+        "op-open",
+        "video-left"
+       ],
+       "how": "侧式加靠左"
+      },
+      "platformLengthM": {
+       "value": 220,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "paper-plan"
+       ],
+       "how": "按 8 节设计"
+      },
+      "platformDoors": {
+       "value": "半高",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "psd-bid"
+       ],
+       "how": "高度没有查到"
+      },
+      "platformHeightM": {
+       "value": null,
+       "unit": "m",
+       "level": "未知",
+       "sources": [],
+       "how": "没有查到"
+      },
+      "hallWidthM": {
+       "value": 26.1,
+       "unit": "m",
+       "level": "公开一手",
+       "sources": [
+        "ghzy-2023"
+       ],
+       "how": "车站宽；全长 236.4"
+      }
+     },
+     "airport/jinghong-road": {
+      "name": {
+       "value": "景洪路",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "level": {
+       "value": "地下四层",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "form": {
+       "value": "侧式",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "tracks": {
+       "value": 4,
+       "unit": "股",
+       "level": "公开二手",
+       "sources": [
+        "wiki-jh",
+        "paper-plan"
+       ],
+       "how": "外两股停车，中间两股通过"
+      },
+      "doors": {
+       "value": {
+        "toPudong": "左",
+        "toHongqiao": "左"
+       },
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "wiki-jh"
+       ],
+       "how": null
+      },
+      "platformLengthM": {
+       "value": 220,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "paper-plan"
+       ],
+       "how": "按 8 节设计"
+      },
+      "platformDoors": {
+       "value": "全高",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "psd-bid"
+       ],
+       "how": "高度没有查到"
+      },
+      "platformHeightM": {
+       "value": null,
+       "unit": "m",
+       "level": "未知",
+       "sources": [],
+       "how": "没有查到"
+      },
+      "stationWidthM": {
+       "value": 36.7,
+       "unit": "m",
+       "level": "公开一手",
+       "sources": [
+        "ghzy-2023"
+       ],
+       "how": "全长 564.92"
+      }
+     },
+     "airport/south-sanlin": {
+      "name": {
+       "value": "三林南",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "level": {
+       "value": "地下四层",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "form": {
+       "value": "侧式",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "tracks": {
+       "value": 4,
+       "unit": "股",
+       "level": "公开一手",
+       "sources": [
+        "bid-sl"
+       ],
+       "how": "双岛四线，外两股留给南站支线，没有用"
+      },
+      "doors": {
+       "value": {
+        "toPudong": "左",
+        "toHongqiao": "左"
+       },
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "wiki-sl"
+       ],
+       "how": "正线走里面两股，各靠自己左手边那座岛"
+      },
+      "platformLengthM": {
+       "value": 220,
+       "unit": "m",
+       "level": "公开一手",
+       "sources": [
+        "bid-sl",
+        "scg-2024"
+       ],
+       "how": null
+      },
+      "platformDoors": {
+       "value": "全高",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "psd-bid"
+       ],
+       "how": "高度没有查到"
+      },
+      "platformHeightM": {
+       "value": null,
+       "unit": "m",
+       "level": "未知",
+       "sources": [],
+       "how": "没有查到"
+      },
+      "structureForm": {
+       "value": "双岛",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "bid-sl",
+        "scg-2024"
+       ],
+       "how": "运营方按用法叫侧式"
+      },
+      "platformWidthM": {
+       "value": 12,
+       "unit": "m",
+       "level": "公开一手",
+       "sources": [
+        "bid-sl"
+       ],
+       "how": "每座"
+      },
+      "stationWidthM": {
+       "value": 44.8,
+       "unit": "m",
+       "level": "公开一手",
+       "sources": [
+        "bid-sl"
+       ],
+       "how": "全长 665.53"
+      }
+     },
+     "airport/east-kangqiao": {
+      "name": {
+       "value": "康桥东",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "level": {
+       "value": "地下二层",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "form": {
+       "value": "侧式",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "tracks": {
+       "value": 4,
+       "unit": "股",
+       "level": "公开二手",
+       "sources": [
+        "wiki-kq",
+        "paper-plan"
+       ],
+       "how": "外两股停车，中间两股通过"
+      },
+      "doors": {
+       "value": {
+        "toPudong": "左",
+        "toHongqiao": "左"
+       },
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "wiki-kq"
+       ],
+       "how": null
+      },
+      "platformLengthM": {
+       "value": 220,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "paper-plan"
+       ],
+       "how": "按 8 节设计"
+      },
+      "platformDoors": {
+       "value": "全高",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "psd-bid"
+       ],
+       "how": "高度没有查到"
+      },
+      "platformHeightM": {
+       "value": null,
+       "unit": "m",
+       "level": "未知",
+       "sources": [],
+       "how": "没有查到"
+      },
+      "stationWidthM": {
+       "value": 37.2,
+       "unit": "m",
+       "level": "公开一手",
+       "sources": [
+        "ghzy-2023"
+       ],
+       "how": "全长 691.20"
+      }
+     },
+     "airport/shanghai-international-resort": {
+      "name": {
+       "value": "上海国际旅游度假区",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "level": {
+       "value": "地下二层",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "form": {
+       "value": "侧式",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "tracks": {
+       "value": 2,
+       "unit": "股",
+       "level": "公开二手",
+       "sources": [
+        "paper-plan",
+        "wiki-dj"
+       ],
+       "how": null
+      },
+      "doors": {
+       "value": {
+        "toPudong": "左",
+        "toHongqiao": "左"
+       },
+       "unit": null,
+       "level": "推定",
+       "sources": [
+        "op-open",
+        "video-left"
+       ],
+       "how": "侧式加靠左"
+      },
+      "platformLengthM": {
+       "value": null,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "wiki-dj",
+        "paper-plan"
+       ],
+       "how": "说法不一，8 节长更合理",
+       "disputed": true,
+       "options": [
+        {
+         "value": 220,
+         "level": "推定",
+         "sources": [
+          "wiki-dj"
+         ]
+        },
+        {
+         "value": 450,
+         "level": "公开二手",
+         "sources": [
+          "paper-plan"
+         ]
+        }
+       ]
+      },
+      "platformDoors": {
+       "value": "全高",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "psd-bid"
+       ],
+       "how": "高度没有查到"
+      },
+      "platformHeightM": {
+       "value": null,
+       "unit": "m",
+       "level": "未知",
+       "sources": [],
+       "how": "没有查到"
+      },
+      "stationWidthM": {
+       "value": 27.8,
+       "unit": "m",
+       "level": "公开一手",
+       "sources": [
+        "ghzy-2023"
+       ],
+       "how": "全长 467.5"
+      }
+     },
+     "airport/pudong-airport-terminal-1-and-2": {
+      "name": {
+       "value": "浦东1号2号航站楼",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "level": {
+       "value": "地下二层",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "form": {
+       "value": "岛式",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "op-open"
+       ],
+       "how": null
+      },
+      "tracks": {
+       "value": 4,
+       "unit": "股",
+       "level": "公开二手",
+       "sources": [
+        "wiki-pd",
+        "blog-ops"
+       ],
+       "how": "岛两边停车，最外两股通过"
+      },
+      "doors": {
+       "value": {
+        "toPudong": "右",
+        "toHongqiao": "右"
+       },
+       "unit": null,
+       "level": "推定",
+       "sources": [
+        "wiki-hq",
+        "wiki-pd"
+       ],
+       "how": "按靠左的正常股道算。岛式两股轮换，停在对面那股时开左门"
+      },
+      "platformLengthM": {
+       "value": 220,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "wiki-pd",
+        "paper-plan"
+       ],
+       "how": "两端另有疏散窄站台，合 450"
+      },
+      "platformDoors": {
+       "value": "全高",
+       "unit": null,
+       "level": "公开一手",
+       "sources": [
+        "psd-bid"
+       ],
+       "how": "高度没有查到"
+      },
+      "platformHeightM": {
+       "value": null,
+       "unit": "m",
+       "level": "未知",
+       "sources": [],
+       "how": "没有查到"
+      },
+      "stationWidthM": {
+       "value": 35,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "wiki-pd"
+       ],
+       "how": "全长 557"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -46,7 +46,7 @@ export interface AtlasOptions {
   /** 去开徐家汇到常熟路。在点击里调用 */
   readonly onDrive: () => void
   /** 到全网驾驶去，先选好这条交路 */
-  readonly onMetro: (route: string) => void
+  readonly onMetro: (route: string, line: string) => void
   readonly onError: (error: unknown) => void
   /** 打开「资料来源」，返回值用来关掉 */
   readonly openSources: () => () => void
@@ -175,7 +175,7 @@ function openTour(root: HTMLElement, { module, data: { network }, scene, onExit,
     onFlat: () => rig.setFlat(!rig.isFlat),
     onReset: rig.reset,
     onSources() { ride.play(false); closeSources = openSources() },
-    onDrive, onExit, onMetro: () => onMetro(ride.route.id),
+    onDrive, onExit, onMetro: () => onMetro(ride.route.id, ride.route.info.line),
   })
   view.window.prepend(scene.canvas)
   const { lines } = scene.outdoors, guard = createGuard(view.window.parentElement ?? view.window, view.window, () => (lines ? [...lines.spots, ...lines.samples] : []))

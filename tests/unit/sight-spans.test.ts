@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { pathPoints } from '../../src/line/shanghai-city.ts'
 import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
-import type { TrackRise } from '../../src/line/track-rise.ts'
 import type { Flat } from '../../src/world/city-geometry.ts'
 import { HEIGHT_M, createTrackHeights } from '../../src/world/city-heights.ts'
 import { Pen } from '../../src/world/city-landmarks-pen.ts'
@@ -12,6 +11,7 @@ import { isOnOwnBridge, SIGHT_DATA, sightShapes, spotOf } from '../../src/world/
 import { bridgeRuns, levelled, openTracks, piersAlong } from '../../src/world/city-viaducts.ts'
 import { Parts } from '../../src/world/sight-parts.ts'
 import { unpackMoves, type PierPack } from '../../src/line/pier-plan.ts'
+import { openNetwork } from '../../tools/open-network.ts'
 
 // 轨道从中间穿过去的两处：凯旋路轨道桥和磁浮龙阳路站。车和接触网走得过，最高处对得上，桥底下没有多余的示意桥墩。
 
@@ -46,11 +46,11 @@ test('最高处等于登记的高度，车走的地方是空的', () => {
   }
 })
 
-test('凯旋路轨道桥自己托着的一段，示意的桥墩都不立', () => {
-  const held = kits.filter(({ selfHeldM }) => selfHeldM), far = unpackMoves(read<PierPack>('piers').far), heights = createTrackHeights(network, read<TrackRise>('track-rise'))
+test('凯旋路轨道桥自己托着的一段，示意的桥墩都不立', async () => {
+  const { network: full, rise } = await openNetwork('shanghai'), held = kits.filter(({ selfHeldM }) => selfHeldM), far = unpackMoves(read<PierPack>('piers').far), heights = createTrackHeights(full, rise)
   assert.equal(held.length, 1)
   assert.ok(held.every(({ at }) => isOnOwnBridge(spotOf(at))))
   let count = 0
-  piersAlong(bridgeRuns(levelled(openTracks(network, heights))), { topM: 2, wideM: 2.4, thickM: 1.8 }).forEach((pier, i) => { if (isOnOwnBridge(pier)) { count++; assert.equal(far.get(i), null) } })
+  piersAlong(bridgeRuns(levelled(openTracks(full, heights))), { topM: 2, wideM: 2.4, thickM: 1.8, isEach: true }).forEach((pier, i) => { if (isOnOwnBridge(pier)) { count++; assert.equal(far.get(i), null) } })
   assert.ok(count > 0)
 })

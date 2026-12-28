@@ -89,3 +89,27 @@ test('网格没有坏点；同一处每次都一样', () => {
   assert.deepEqual(a.paint.getAttribute('position').array, b.paint.getAttribute('position').array)
   assert.match(deckMaterial(createCityUniforms()).fragmentShader, /openCover\(\)/)
 })
+
+test('护栏挡得住桥身的外沿：弯桥上桥身也不从墙面里戳出来，侧面没有细黑缝', (t) => {
+  // 16 号线罗山路往华夏中路，跨过轨道的几幅弯桥
+  const { x, z } = createShanghaiRoutes(network).route('16-dishui-lake-to-longyang-road').poseAt(53_580), near = decks.filter(({ points }) => points.some((p) => Math.hypot(p.x - x, p.z - z) < 400))
+  let count = 0, worstM = 0
+  for (const deck of near) {
+    const { walls } = drain(deckDetail([deck], shapes, { x, z }, 400)), body = deckBodies([deck])
+    const rowsOf = (geometry: typeof body, isEdge: (offM: number, halfM: number, kind: number, y: number, deckY: number) => boolean) => {
+      const at = geometry.getAttribute('position'), skin = geometry.getAttribute('skin'), deckY = geometry.getAttribute('deckY')
+      return Array.from({ length: at.count }, (_, i) => ({ i, x: at.getX(i), y: at.getY(i), z: at.getZ(i), offM: skin.getX(i), m: skin.getY(i), halfM: skin.getZ(i), kind: skin.getW(i), deckY: deckY.getX(i) })).filter((own) => isEdge(own.offM, own.halfM, own.kind, own.y, own.deckY))
+    }
+    const outer = rowsOf(walls, (offM, halfM, _, y, deckY) => Math.abs(offM) > halfM + 0.01 && y < deckY), corners = rowsOf(body, (offM, halfM, kind, y, deckY) => kind === 1 && Math.abs(offM) > halfM - 0.01 && Math.abs(y - deckY) < 0.01)
+    // 只看真的连成一片的两排
+    const byIndex = new Map(outer.map((own) => [own.i, own])), index = walls.index ?? assert.fail('没有次序'), pieces = Array.from({ length: index.count }, (_, k) => [byIndex.get(index.getX(k)), byIndex.get(index.getX(k - k % 3 + (k + 1) % 3))] as const).filter(([p, q]) => p && q && p.m < q.m).concat(Array.from({ length: index.count }, (_, k) => [byIndex.get(index.getX(k - k % 3 + (k + 1) % 3)), byIndex.get(index.getX(k))] as const).filter(([p, q]) => p && q && p.m < q.m))
+    for (const corner of corners) for (const [a, b] of pieces) {
+      if (!a || !b || a.offM * corner.offM < 0 || b.offM * corner.offM < 0 || corner.m < a.m - 0.01 || corner.m > b.m + 0.01 ) continue
+      const mid = pointOn(deck, corner.m), k = (corner.m - a.m) / (b.m - a.m), wall = { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k }, long = Math.hypot(corner.x - mid.x, corner.z - mid.z) || 1
+      worstM = Math.max(worstM, -((wall.x - corner.x) * (corner.x - mid.x) + (wall.z - corner.z) * (corner.z - mid.z)) / long)
+      count++
+    }
+  }
+  t.diagnostic(`${count} 处，桥身最多露出 ${worstM.toFixed(3)} 米`)
+  assert.ok(count > 100 && worstM < 0.001, `${count} 处，露出 ${worstM}`)
+})

@@ -1,5 +1,5 @@
 import { finish, type Finish } from './materials.ts'
-import type { Hall, HallSide } from './station-hall.ts'
+import { TAIL_M, type Hall, type HallSide } from './station-hall.ts'
 import { shade, type Kit } from './station-pen.ts'
 import { bays, speckle, type Paint } from './station-walls.ts'
 
@@ -71,7 +71,7 @@ function drawTactile(kit: Kit, hall: Hall, { side, blocks, farM, isIsland }: Hal
     const at = mouthM === undefined ? toM + 0.35 : mouthM === toM ? toM + 0.3 : mouthM - 0.6, [l, r] = signed(side, nearM, outM)
     kit.sheet({ fromM: at, toM: at + 0.3 }, [[l, high], [r, high]], [yellow])
   }
-  if (isIsland) { const [l, r] = signed(side, farM - 1.42, farM - 1.12); kit.sheet(hall, [[l, high], [r, high]], [yellow]) }
+  if (isIsland) { const [l, r] = signed(side, farM - 1.42, farM - 1.12); kit.sheet({ ...hall, fromM: hall.tailM }, [[l, high], [r, high]], [yellow]) }
 }
 
 /** 顶下面挂着的：隔一根柱子一块两面的电子屏（亮着几行点，不写字），柱头上喇叭和摄像头轮着来；露天的柱子背后一根落水管 */
@@ -93,9 +93,10 @@ function drawFixtures(kit: Kit, hall: Hall, { side, blocks, roof, isIsland, near
 }
 
 /** 站台两头：一道矮栏带小门，挡住往轨道去的路 */
-function drawEndGates(kit: Kit, { fromM, toM, topM }: Hall, { side, nearM, farM, isIsland }: HallSide, paint: Paint, { yellow }: Inks): void {
-  const from = nearM + 0.35, to = isIsland ? farM - 0.35 : farM - 0.05
+function drawEndGates(kit: Kit, { fromM, toM, topM, tailM }: Hall, { side, nearM, farM, isIsland }: HallSide, paint: Paint, { yellow }: Inks): void {
+  const from = nearM + 0.35
   for (const m of [fromM + 0.12, toM - 0.18]) {
+    const to = farM - (isIsland ? 0.35 : 0.05) - (m < tailM ? TAIL_M : 0)
     for (const high of [0.55, 1.08]) kit.box({ fromM: m, toM: m + 0.05 }, signed(side, from, to), [topM + high, topM + high + 0.05], paint.metal)
     for (const at of [from, from + 0.95, (from + to) / 2 + 0.4, to]) kit.box({ fromM: m, toM: m + 0.05 }, [side * at - 0.03, side * at + 0.03], [topM, topM + 1.13], paint.metal)
     // 门扇上一块黄牌：乘客到此为止

@@ -1,3 +1,4 @@
+import { tellMissing } from './again.ts'
 import { cityRaw, isShanghai } from './city-facts.ts'
 import { disputesNow, interchangesNow, transferSourceOf } from './metro-transfers.ts'
 import type { StationPack } from './schema.ts'
@@ -43,7 +44,7 @@ export async function loadStationFacts(network: MetroNetwork | null, read: ReadJ
   const hasOwn = isShanghai()
   const [pack, styles, doors, research] = await Promise.all([
     hasOwn ? read(PACK_URL) : null, network ? (hasOwn ? read(STYLES_URL) : cityRaw('metro-stations')) : null, network ? readDoors() : null,
-    network && hasOwn ? read(RESEARCH_URL).then((raw) => raw as ResearchPack).catch(() => null) : null, // 内容由 data:check 核对
+    network && hasOwn ? read(RESEARCH_URL).then((raw) => raw as ResearchPack).catch((error: unknown) => { tellMissing('逐站查来的资料', error, '卡片上先少几项'); return null }) : null, // 内容由 data:check 核对
   ])
   const drawn = styles === null ? null : { factOf: createStationStyles(styles).factOf, checked: (styles as { accessed?: string }).accessed ?? '' } // 格式由 createStationStyles 核对
   return createStationFacts({ whole: network && doors && { network, doors, linked: { interchanges: interchangesNow(), disputes: disputesNow(), sourceOf: transferSourceOf } }, styles: drawn, written: [...(pack === null ? [] : [writtenStations(pack as StationPack)]), ...(research ? [unpackResearch(research)] : [])] }) // 内容由 data:check 核对

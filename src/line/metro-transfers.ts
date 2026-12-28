@@ -14,6 +14,8 @@ export interface InterchangeRow extends Interchange {
   /** 各站中心最远隔多少米，照线网的停车位置量 */
   readonly spreadM: number
   readonly level: 'public' | 'inferred'; readonly source: string; readonly page?: string; readonly note: string
+  /** 资料只说这两座站之间能换，没说和它们同名的别线也能。不用带全 */
+  readonly isPair?: true
 }
 /** 怎么换，几份资料说法不一。只写进车站介绍，不改能不能换；by 是哪一种资料 */
 export interface TransferDispute { readonly stations: readonly string[]; readonly claims: readonly { readonly by: string; readonly source: string; readonly note: string }[] }
@@ -100,12 +102,12 @@ export function transferProblems({ sources, interchanges, splits = [], disputes 
       ...claims.flatMap(({ by, source, note }) => (sources[source] && by.trim() !== '' && note.trim() !== '' ? [] : [`${said}：${by} 没有来源 ${source}，或没有写怎么说`])),
     ]
   })
-  return [...lone, ...torn, ...interchanges.flatMap(({ stations, walk, spreadM, level, source, note }) => {
+  return [...lone, ...torn, ...interchanges.flatMap(({ stations, walk, spreadM, level, source, note, isPair }) => {
     const said = `换乘 ${stations.map((id) => names.get(id) ?? id).filter((name, i, all) => all.indexOf(name) === i).join('、')}`, lost = stations.filter((id) => !names.has(id)), key = [...stations].sort().join()
     if (lost.length > 0) return [`${said}：没有车站 ${lost.join('、')}`]
     const problems: string[] = [], real = measure(stations), most = walk === 'outside' ? OUTSIDE_M : INSIDE_M
     if (new Set(stations.map((id) => alikeOf(network, id).join())).size < 2) problems.push('本来就是同一座站，不用另写')
-    if (stations.some((id) => alikeOf(network, id).some((own) => !stations.includes(own)))) problems.push('同名连通的线没有带全')
+    if (isPair ? stations.length !== 2 : stations.some((id) => alikeOf(network, id).some((own) => !stations.includes(own)))) problems.push('同名连通的线没有带全')
     if (new Set(stations).size !== stations.length || seen.has(key)) problems.push('写重了')
     if (walk !== 'inside' && walk !== 'outside' && walk !== null) problems.push('walk 只能写 inside、outside 或 null')
     if (Math.abs(real - spreadM) > 0.05) problems.push(`相距写 ${spreadM} m，量得 ${real} m`)

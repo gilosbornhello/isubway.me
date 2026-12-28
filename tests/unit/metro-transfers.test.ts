@@ -110,9 +110,11 @@ test('上海四座同名站要出站才能换：拆开后写明出站，站内�
   assert.deepEqual([wayOf('2/west-nanjing-road'), wayOf('12/west-nanjing-road')], [{ 12: 'outside', 13: 'outside' }, { 2: 'outside', 13: 'outside' }])
   assert.deepEqual([wayOf('7/changqing-road'), wayOf('14/caoyang-road'), wayOf('11/caoyang-road')], [{ 13: 'outside' }, { 3: 'outside', 4: 'outside', 11: 'outside' }, { 3: 'same', 4: 'same', 14: 'outside' }])
   // 站内通道 2010 年就有，不能跟着拆；虹桥2号航站楼往市区方向能同台换，也不拆
-  assert.deepEqual([wayOf('9/yishan-road'), wayOf('2/hongqiao-airport-terminal-2')], [{ 3: 'same', 4: 'same' }, { 10: 'same' }])
-  assert.deepEqual([own.hash, own.stations, own.routes], [raw.hash, raw.stations, raw.routes])
-  assert.equal(own.nameGroups.length, raw.nameGroups.length - 2)
+  assert.deepEqual([wayOf('9/yishan-road'), wayOf('2/hongqiao-airport-terminal-2')], [{ 3: 'same', 4: 'same' }, { 10: 'same', airport: 'same' }])
+  // 市域机场线后来加开，站和交路接在最后，中春路、景洪路因此多了两组同名站
+  assert.deepEqual([own.hash, own.stations.slice(0, raw.stations.length), own.routes.slice(0, raw.routes.length)], [raw.hash, raw.stations, raw.routes])
+  assert.ok([...own.stations.slice(raw.stations.length), ...own.routes.slice(raw.routes.length)].every(({ line }) => line === 'airport'))
+  assert.equal(own.nameGroups.length, raw.nameGroups.length - 2 + 2)
   // 换乘的人不在这个站台上挤，停站按站内能换的线数算
   const before = createShanghaiRoutes(raw), at = ['2/west-nanjing-road', '1/shanghai-railway-station', '11/caoyang-road', '9/yishan-road'], lone = dwellsOf(all, ['1/hengshan-road'], 'shanghai')[0]
   assert.deepEqual(dwellsOf(all, at, 'shanghai').slice(0, 2), [lone, lone])
@@ -159,7 +161,7 @@ test('虹桥2号航站楼：介绍里两种说法各占一条、各有来源，�
   // 写错的早报
   const file = read('shanghai/metro-transfers.json') as TransferFile, [first] = disputesNow()
   assert.ok(first)
-  const spoil = (edit: Partial<typeof first>): string => transferProblems({ ...file, disputes: [{ ...first, ...edit }] }, own).join()
+  const spoil = (edit: Partial<typeof first>): string => transferProblems({ ...file, disputes: [{ ...first, ...edit }] }, splitGroups(read('shanghai/network.json') as ShanghaiNetwork, splitsNow())).join() // 资料照线网包核对，和 data:check 一样；后来加开的线自己带换乘
   assert.equal(spoil({}), '')
   assert.match(spoil({ stations: ['2/hongqiao-airport-terminal-2', '10/xujiahui'] }), /要正好是同名连通的那几座站/)
   assert.match(spoil({ claims: first.claims.slice(0, 1) }), /至少写两种/)
@@ -182,10 +184,10 @@ test('旧存档：四座站拆开以后，到过的站数、点亮的区间和�
     const lit = Object.fromEntries(sections.filter((section) => section.line === line).map(({ id }) => [id, 1])), stations = Object.fromEntries(split.filter((id) => id.startsWith(`${line}/`)).map((id) => [id, 2]))
     const saved = JSON.stringify({ ...EMPTY_JOURNAL, lit, stations, lines: { [line]: { stop: { errorM: 0.1, station: '1' }, gap: null, trip: null } } }), loaded = parseJournal(JSON.parse(saved))
     assert.deepEqual([loaded.lit, loaded.stations], [lit, stations])
-    // 磁浮是后来加开的，只在新的线网里有，旧存档里一段都没点亮
+    // 磁浮和市域机场线是后来加开的，只在新的线网里有，旧存档里一段都没点亮
     const now = progressOf(loaded, own)
-    assert.deepEqual(now.filter((one) => one.line !== 'maglev'), progressOf(loaded, raw))
-    assert.deepEqual(now.filter((one) => one.line === 'maglev').map(({ left, sections }) => [left, sections]), [[1, 1]])
+    assert.deepEqual(now.filter((one) => one.line !== 'maglev' && one.line !== 'airport'), progressOf(loaded, raw))
+    assert.deepEqual(now.filter((one) => one.line === 'maglev' || one.line === 'airport').map(({ line: added, left, sections: all }) => [added, left, all]), [['maglev', 1, 1], ['airport', 6, 6]])
     assert.equal(progressOf(loaded, own).find((one) => one.line === line)?.kind, 'own')
   }
 })

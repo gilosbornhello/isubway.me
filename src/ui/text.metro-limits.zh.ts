@@ -1,5 +1,6 @@
 import type { MetroAtcState } from '../core/metro-atc.ts'
-import { cityCount } from '../line/city-facts.ts'
+import { isShanghai } from '../line/city-facts.ts'
+import { lineCount } from '../line/metro-rides.ts'
 
 // 全网限速的文字，写法见 text.zh.ts。
 
@@ -8,16 +9,18 @@ const metres = (m: number): string => (m >= 1000 ? `${(m / 1000).toFixed(1)} km`
 export const limitText = {
   choose: '手动时怎么开',
   /** 照平时的方式开时，上面两种不能选的原因 */
-  autoOnly: '只有“手动驾驶”能选。现在是照平时的方式开，系统总是守限速，不评分。',
+  autoOnly: () => (isShanghai() ? '选“手动驾驶”才能改。系统总是守限速。' : '只有“手动驾驶”能选。现在是照平时的方式开，系统总是守限速，不评分。'),
   /** 照平时的方式开时，限速牌最下面那行 */
   autoModes: { auto: '系统守着限速', taken: '你在开，超速会自动制动' },
   modes: {
     easy: { name: '轻松开', note: '只显示限速，超了也不管，不评分。' },
     limits: { name: '按限速开', note: '超速会自动制动，到终点有成绩。' },
   },
-  get source() { return `限速按弯道推定，不是各线真实限速。超速防护 ${cityCount()}用同一套游戏规则，不代表各线真实的信号制式。` },
+  get source() { return `限速按弯道推定，不是各线真实限速。超速防护 ${lineCount()}用同一套游戏规则，不代表各线真实的信号制式。` },
   /** 磁浮的限速有公开的，不能说全是推定 */
   glideSource: (openKmh: number, bendKmh: number) => `限速 ${openKmh} 是公开的，出自运营方时刻表；弯道 ${bendKmh} 按半径推定。超速防护是各线同一套游戏规则，不代表真实的信号制式。`,
+  /** 市域机场线：哪几个数是一手、二手、推定，照资料分开写 */
+  mixedSource: (first: string, second: string, bend: string) => `限速 ${first} 是公开的，出自运营方；站台区和侧线 ${second} 是二手资料；弯道 ${bend} 按半径推定。超速防护是各线同一套游戏规则，不代表真实的信号制式。`,
   label: '限速', inferred: '推定', cited: '公开资料', secondary: '二手资料', unknown: '未知',
   sign: (kmh: string, level: string) => `当前限速 ${kmh}，${level}`,
   drop: (m: number, kmh: number) => `前方 ${metres(m)} 降到 ${kmh}`,

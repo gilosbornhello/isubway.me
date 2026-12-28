@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { cityProjection, packLine, unpackLine, type CityOrigin } from '../src/line/shanghai-geo.ts'
 
 // 由 data/shanghai/research/maglev.json 生成 data/shanghai/maglev.json：能开磁浮线要的全部数。
 // 用法：node --import tsx tools/maglev.ts [--check]。--check 只比对，不写。
@@ -9,11 +10,12 @@ type Level = '公开一手' | '公开二手' | '推定' | '未知'
 interface Leaf { readonly value: unknown; readonly level: Level; readonly sources: readonly string[]; readonly how?: string; readonly options?: readonly { readonly value: unknown }[] }
 type Tree = { readonly [key: string]: Tree | Leaf }
 interface Research { readonly sources: Readonly<Record<string, Readonly<Record<string, string>>>>; readonly lines: { readonly maglev: { readonly model: Tree } } }
-interface Net { readonly routes: readonly { readonly id: string; readonly line: string; readonly lengthM: number; readonly stops: readonly { readonly station: string; readonly m: number }[] }[] }
+interface Net { readonly origin: CityOrigin; readonly tracks: readonly { readonly points: readonly number[] }[]; readonly routes: readonly { readonly id: string; readonly line: string; readonly tracks: readonly number[]; readonly lengthM: number; readonly stops: readonly { readonly station: string; readonly m: number }[] }[] }
 interface Fact { readonly value: unknown; readonly level: 'public' | 'inferred'; readonly source: string; readonly note?: string }
 
 const ROOT = new URL('../data/shanghai/', import.meta.url), OUT = new URL('maglev.json', ROOT)
 const EAST = 'maglev-longyang-road-to-pudong-airport-terminal-1-and-2', WEST = 'maglev-pudong-airport-terminal-1-and-2-to-longyang-road'
+interface Spur { readonly url: string; readonly ways: readonly { readonly way: number; readonly nodes: readonly [number, number]; readonly points: readonly (readonly [lat: number, lon: number])[] }[] }
 const LONGYANG = 'maglev/longyang-road', AIRPORT = 'maglev/pudong-airport-terminal-1-and-2'
 const read = (name: string): unknown => JSON.parse(readFileSync(new URL(name, ROOT), 'utf8'))
 const round = (value: number, digits = 3): number => Number(value.toFixed(digits))
@@ -111,7 +113,7 @@ export function buildMaglev(research: Research, network: Net) {
       flangeM: guess(0.35, '功能件多厚没有公开尺寸'), wrapM: guess(WRAP_M, '裙边包到梁顶以下多深没有公开尺寸，按功能件厚度加悬浮磁铁估'), clearM: guess(Math.max(gapM, 0.03), '画面上放大到 3 cm，免得两个面叠在一起闪'),
       highM: fact('guideway.beamTopAboveGroundM', ([a, b]: readonly [number, number]) => (a + b) / 2),
     },
-    switches: { [EAST]: switchesOf(leaf('guideway.switches'), numberOf(fact('guideway.switchLengthM')), network, false), [WEST]: switchesOf(leaf('guideway.switches'), numberOf(fact('guideway.switchLengthM')), network, true) },
+    ...spurOf(network, read('source/maglev-spur.json') as Spur, leaf('guideway.switches'), numberOf(fact('guideway.switchLengthM')), mark(leaf('guideway.switches').sources)),
     sources,
   }
 }
@@ -124,14 +126,55 @@ function prefixed(sources: Readonly<Record<string, unknown>>, name: string, text
   const { sources: old = {} } = read(`${name}.json`) as { readonly sources?: Readonly<Record<string, unknown>> }
   return Object.fromEntries(Object.entries(sources).filter(([id]) => text.includes(`"${id}"`) && !Object.hasOwn(old, id)))
 }
-/** 只有量到位置的才画。道岔两头离站台近的那一头里程写在资料里 */
-function switchesOf({ value }: Leaf, lengthM: number, { routes }: Net, isBack: boolean): readonly { readonly fromM: number; readonly toM: number }[] {
-  const full = routes.find(({ id }) => id === EAST)?.lengthM ?? 0, back = routes.find(({ id }) => id === WEST)?.lengthM ?? 0
-  return (value as readonly { readonly atM: number | null }[]).flatMap(({ atM }) => {
-    if (atM === null) return []
-    const fromM = isBack ? back * (1 - (atM + lengthM) / full) : atM
-    return [{ fromM: round(fromM, 1), toM: round(fromM + lengthM, 1) }]
-  }).sort((a, b) => a.fromM - b.fromM)
+type Spot = readonly [x: number, y: number]
+/** 一条中线，米 */
+function lineOf({ tracks, routes }: Net, id: string): Spot[] {
+  const own = routes.find((route) => route.id === id)?.tracks.map((index) => unpackLine(tracks[index]?.points ?? []).map(([x, y]): Spot => [x / 100, y / 100])) ?? []
+  return own.flatMap((points, i) => (i === 0 ? points : points.slice(1)))
+}
+/** 一点落在中线的哪一里程、离多远，行车方向右边为正 */
+function footOf(line: readonly Spot[], [x, y]: Spot): { readonly m: number; readonly offM: number } {
+  let alongM = 0, best = { m: 0, offM: Infinity }
+  line.slice(1).forEach(([bx, by], i) => {
+    const [ax, ay] = line[i] ?? [bx, by], dx = bx - ax, dy = by - ay, long = Math.hypot(dx, dy)
+    if (long === 0) return
+    const t = Math.max(0, Math.min(long, ((x - ax) * dx + (y - ay) * dy) / long)), offM = ((x - ax) * dy - (y - ay) * dx) / long, awayM = Math.hypot(x - ax - dx * t / long, y - ay - dy * t / long)
+    if (awayM < Math.abs(best.offM)) best = { m: alongM + t, offM: awayM * (offM < 0 ? -1 : 1) }
+    alongM += long
+  })
+  return best
+}
+const lengthOf = (line: readonly Spot[]): number => line.slice(1).reduce((sum, [x, y], i) => sum + Math.hypot(x - (line[i]?.[0] ?? x), y - (line[i]?.[1] ?? y)), 0)
+/** 从头量去掉 lengthM */
+function without(line: readonly Spot[], lengthM: number): Spot[] {
+  let leftM = lengthM
+  for (const [i, [bx, by]] of line.slice(1).entries()) {
+    const [ax, ay] = line[i] ?? [bx, by], long = Math.hypot(bx - ax, by - ay)
+    if (long > leftM) return [[ax + (bx - ax) * leftM / long, ay + (by - ay) * leftM / long], ...line.slice(i + 1)]
+    leftM -= long
+  }
+  return []
+}
+/**
+ * 进维修基地的一股和三处道岔。地图上基地那一股从往龙阳路的中线上岔出去；真的是整根钢梁弯过去，固定的梁从钢梁会动的那一头开始，所以掐掉一个道岔长。
+ * 机场站后的渡线，两股各一组，会动的两头在两股中间碰上。龙阳路站前的位置没有量到，不画。
+ */
+function spurOf(network: Net, spur: Spur, { value }: Leaf, lengthM: number, source: string): object {
+  const { toLocal } = cityProjection(network.origin), east = lineOf(network, EAST), west = lineOf(network, WEST)
+  const whole = spur.ways.flatMap(({ points }, i) => points.slice(i === 0 ? 0 : 1).map(([lat, lon]): Spot => { const { x, y } = toLocal({ lat, lon }); return [x, y] })), [root] = whole, line = without(whole, lengthM), [tip] = line, first = spur.ways[0], last = spur.ways.at(-1)
+  const crossing = (value as readonly { readonly atM: number | null; readonly toM: number | null }[]).find(({ atM, toM }) => atM !== null && toM !== null)
+  if (!root || !tip || !first || !last || crossing?.atM == null) throw new Error('道岔的资料不全')
+  const from = footOf(west, root), to = footOf(west, tip)
+  if (Math.abs(from.offM) > 0.1) throw new Error(`基地那一股没有接在中线上，差 ${from.offM} m`)
+  const depot = (line: readonly Spot[], isBack: boolean): object => { const [a, b] = [footOf(line, root), footOf(line, tip)].map(({ m }) => round(m, 1)); return { fromM: isBack ? b : a, toM: isBack ? a : b, reachM: round(isBack ? -to.offM : to.offM, 2), ...(isBack && { isBack }) } }
+  const crossover = (isWest: boolean): object[] => {
+    const full = lengthOf(isWest ? west : east), fromM = isWest ? full * (1 - ((crossing.atM ?? 0) + lengthM) / lengthOf(east)) : crossing.atM ?? 0, span = { fromM: round(fromM, 1), toM: round(fromM + lengthM, 1) }, halfM = round(Math.abs(footOf(west, [...without(east, crossing.atM ?? 0)][0] ?? root).offM) / 2, 2)
+    return [{ ...span, reachM: -halfM, isBack: true }, { ...span, reachM: halfM, isMate: true }]
+  }
+  return {
+    stationTracks: [{ station: AIRPORT, way: first.way, nodes: [first.nodes[0], last.nodes[1]], part: [0, line.length - 1], structure: 'elevated', level: 'inferred', source, note: '进维修基地的一股，不载客。中线照抄公开地图，头上掐掉一个道岔长；高低没有资料，照旁边的正线', points: packLine(line.map(([x, y]) => [Math.round(x * 100), Math.round(y * 100)])), usedBy: [] }],
+    switches: { [EAST]: [{ ...depot(east, true), isMate: true }, ...crossover(false)], [WEST]: [...crossover(true), depot(west, false)] },
+  }
 }
 
 interface Aero { readonly k: number; readonly perCar: number; readonly fixed: number }

@@ -1,4 +1,5 @@
 import type { AdviceCode, DrillId, Miss } from '../core/metro-drill.ts'
+import { isShanghai } from '../line/city-facts.ts'
 import type { WayId } from '../line/metro-cabs.ts'
 
 // 练习和值守的文字，写法见 text.zh.ts。
@@ -34,10 +35,12 @@ export const practiceText = {
     limit: (runS: number, mostS: number) => `走了 ${Math.floor(runS)} 秒，最多 ${Math.floor(mostS)} 秒`, plan: (s: number) => `计划 ${s} 秒`,
   },
   say: {
-    align: (tries: string) => `${tries}。看着站台收制动，一次停准。`,
+    align: (tries: string) => `${tries}。${isShanghai() ? '按住 S 轻轻刹，快到时慢慢松' : '看着站台收制动'}，一次停准。`,
     blind: (tries: string) => `${tries}。距离不显示，看着站台头刹车。`,
     stopped: (m: number | null) => (m === null ? '停偏太多了。马上再来。' : `${signed(m)}。马上再来。`),
     begin: { eco: '按住 W 起步。推到差不多就松手，让车滑。', smooth: '轻轻推，慢慢收，别来回换。', ontime: '起步就开始计时。看着小牌子上的时间开。' },
+    /** 磁浮阻力大，一早松手滑不到站，一路上另有提示说推多少、开多快。开头和路上的要对得上 */
+    beginGlide: { eco: '按住 W 推满。先开到提示的车速，叫松手时再滑。', smooth: '按住 W，轻轻推到约 +60%，稳住。手柄少动。', ontime: '起步就开始计时。按住 W 推满，再照提示的车速开。' },
   },
 
   result: {
@@ -48,6 +51,8 @@ export const practiceText = {
     took: (runS: number, plannedS: number) => `走了 ${runS.toFixed(0)} 秒，参考 ${plannedS} 秒。`,
     each: '每一次', error: (m: number | null) => (m === null ? '偏太多' : signed(m)),
     advice: '一条建议',
+    /** 上海这几条换个说法，别的城市照下面的。不写成 getter：那样整份文字压不小 */
+    advicesHere: { late: '晚了。早点推满，一次停准。', early: '早了。中间开慢一点。', slow: '开得太慢。前半段再开快一点。' } as Partial<Record<AdviceCode, string>>,
     advices: {
       over: '多半停过了。早一秒开始刹车。', short: '多半停早了。最后十米把制动松一点。', spread: '有时过、有时差。每次在同一个地方开始刹车，再微调。', fine: '很准了。试试不看距离。',
       coast: '到了够用的车速就松手柄，让车自己滑，少推少刹最省电。', slower: '到得比计划早。最高车速低一点，更省电。', ecoFine: '滑得很好。下次再早一点松手柄试试。',

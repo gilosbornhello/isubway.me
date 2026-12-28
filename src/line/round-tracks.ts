@@ -1,4 +1,5 @@
 import config from '../../data/shanghai/track-round.json' with { type: 'json' }
+import { laidLine } from './added-lines.ts'
 import { unpackLine } from './shanghai-geo.ts'
 import type { MetroNetwork } from './shanghai-schema.ts'
 
@@ -26,10 +27,10 @@ const NOTHING: LaidTrack = { points: [], at: [] }
 export function laidTracks({ hash, tracks }: Rails, size: keyof typeof FINE = 'near'): Lines {
   const rows = hash !== undefined && pack?.network === hash ? pack.tracks : null, key = rows ? size : 'raw', sets = known.get(tracks) ?? new Map<string, Lines>(), old = sets.get(key)
   if (old) return old
-  const made = new Map<number, LaidTrack>(), lines: Lines = (index) => {
+  const made = new Map<number, LaidTrack>(), more = laidLine(), lines: Lines = (index) => {
     const own = made.get(index), track = tracks[index]
     if (own || !track) return own ?? NOTHING
-    const raw = laid(unpackLine(track.points).map(([x, y]) => ({ x: x / 100, z: -y / 100 }))), out = rows ? unfold(rows[index] ?? [], raw.at.at(-1) ?? 0, FINE[size]) : raw
+    const raw = laid(unpackLine(track.points).map(([x, y]) => ({ x: x / 100, z: -y / 100 }))), row = rows?.[index] ?? (rows && more?.added.round?.tracks[index - more.fromTrack]), out = row ? unfold(row, raw.at.at(-1) ?? 0, FINE[size]) : raw
     made.set(index, out)
     return out
   }
@@ -38,7 +39,7 @@ export function laidTracks({ hash, tracks }: Rails, size: keyof typeof FINE = 'n
 }
 /** 终点站前方的尾轨，里程从正线尽头数起 */
 export function laidTail({ hash }: Pick<Rails, 'hash'>, route: string, points: readonly number[]): LaidTrack {
-  const raw = laid(unpackLine(points).map(([x, y]) => ({ x: x / 100, z: -y / 100 }))), rows = hash !== undefined && pack?.network === hash ? pack.tails[route] : undefined
+  const raw = laid(unpackLine(points).map(([x, y]) => ({ x: x / 100, z: -y / 100 }))), rows = hash !== undefined && pack?.network === hash ? pack.tails[route] ?? laidLine()?.added.round?.tails[route] : undefined
   return rows ? unfold(rows, raw.at.at(-1) ?? 0, FINE.near) : raw
 }
 export function laid(points: readonly Flat[]): LaidTrack {

@@ -1,0 +1,385 @@
+{
+ "schema": "itrain.track-levels/1",
+ "note": "正线和正线在图上同高相交的几处，照地图层号上下错开。route、station 见 network.json；turns 是变坡点：[离停车点多少米（顺着车开的方向）, 轨面高 m（空的接原来的高低）, 竖曲线半径 m]；mates 是一样高的对向交路。平面、停车点、限速都不动。真实标高和坡度没有查到，坡度不超过 30‰，竖曲线半径不小于 2000 m。",
+ "sources": {
+  "osm-levels": {
+   "title": "OpenStreetMap 上海轨道，layer、bridge 标签和节点",
+   "publisher": "OpenStreetMap contributors，Geofabrik 分发",
+   "url": "https://download.geofabrik.de/asia/china/shanghai.html",
+   "date": "2026-12-24",
+   "accessed": "2026-12-27",
+   "scope": "四处相交的两股轨道各在第几层、有没有共用节点。只说谁在上面，没有标高",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors",
+   "level": "public"
+  },
+  "wiki-luoshan-zh": {
+   "title": "罗山路站（中文维基百科）",
+   "publisher": "中文维基百科编者",
+   "url": "https://zh.wikipedia.org/wiki/罗山路站",
+   "date": "2026-12-24",
+   "accessed": "2026-12-24",
+   "scope": "16 号线在三层。编者汇编，二手，不是运营方确认",
+   "licence": "CC BY-SA 4.0",
+   "level": "public"
+  },
+  "wiki-luoshan-en": {
+   "title": "Luoshan Road station（英文维基百科）",
+   "publisher": "英文维基百科编者",
+   "url": "https://en.wikipedia.org/wiki/Luoshan_Road_station",
+   "date": "网页未注明",
+   "accessed": "2026-12-27",
+   "scope": "站台表：11 号线在地上二层，16 号线在三层，都是岛式。编者汇编，二手，由搜索摘要读到",
+   "licence": "CC BY-SA 4.0",
+   "level": "public"
+  }
+ },
+ "places": [
+  {
+   "name": "宝山路—东宝兴路：4 号线跨 3 号线",
+   "level": "inferred",
+   "basis": "两边都是桥，没有共用节点，也没有道岔，是立交。4 号线往宝山路一股（路径 175759819）在第 2 层，3 号线两股（97550422、144554238）在第 1 层。错开多少、坡多陡是推定",
+   "source": [
+    "osm-levels"
+   ],
+   "crossings": [
+    {
+     "over": 175759819,
+     "under": 97550422
+    },
+    {
+     "over": 175759819,
+     "under": 144554238
+    }
+   ],
+   "profiles": [
+    {
+     "route": "4-outer",
+     "mates": [],
+     "station": "4/baoshan-road",
+     "turns": [
+      [
+       -886,
+       null,
+       0
+      ],
+      [
+       -628,
+       16.0,
+       3000
+      ],
+      [
+       -424,
+       16.0,
+       3000
+      ],
+      [
+       -257,
+       11,
+       2000
+      ],
+      [
+       -215,
+       11,
+       0
+      ]
+     ]
+    },
+    {
+     "route": "3-shanghai-south-railway-station-to-north-jiangyang-road",
+     "mates": [
+      "3-north-jiangyang-road-to-shanghai-south-railway-station"
+     ],
+     "station": "3/baoshan-road",
+     "turns": [
+      [
+       80,
+       11,
+       0
+      ],
+      [
+       123,
+       11,
+       2000
+      ],
+      [
+       238,
+       7.6,
+       3000
+      ],
+      [
+       430,
+       7.6,
+       3000
+      ],
+      [
+       600,
+       11,
+       3000
+      ],
+      [
+       640,
+       11,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "东川路：5 号线往奉贤一股跨闵行开发区两股",
+   "level": "inferred",
+   "basis": "两边都是桥，没有共用节点，也没有道岔，是立交。往奉贤一股（路径 491748660）在第 2 层，去闵行开发区的两股（659492358、659492357）在第 1 层。错开多少、坡多陡是推定",
+   "source": [
+    "osm-levels"
+   ],
+   "crossings": [
+    {
+     "over": 491748660,
+     "under": 659492358
+    },
+    {
+     "over": 491748660,
+     "under": 659492357
+    }
+   ],
+   "profiles": [
+    {
+     "route": "5-xinzhuang-to-fengxian-xincheng",
+     "mates": [],
+     "station": "5/dongchuan-road",
+     "turns": [
+      [
+       12,
+       11,
+       0
+      ],
+      [
+       43,
+       11,
+       2000
+      ],
+      [
+       210,
+       16.0,
+       3000
+      ],
+      [
+       305,
+       16.0,
+       3000
+      ],
+      [
+       475,
+       11,
+       3000
+      ],
+      [
+       525,
+       11,
+       0
+      ]
+     ]
+    },
+    {
+     "route": "5-xinzhuang-to-minhang-development-zone",
+     "mates": [
+      "5-minhang-development-zone-to-xinzhuang"
+     ],
+     "station": "5/dongchuan-road",
+     "turns": [
+      [
+       42,
+       11,
+       0
+      ],
+      [
+       74,
+       11,
+       2000
+      ],
+      [
+       195,
+       7.4,
+       3000
+      ],
+      [
+       330,
+       7.4,
+       3000
+      ],
+      [
+       500,
+       11,
+       3000
+      ],
+      [
+       540,
+       11,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "嘉定新城：11 号线往嘉定北两股跨往花桥一股",
+   "level": "inferred",
+   "basis": "两边都是桥，没有共用节点，也没有道岔，是立交。往嘉定北两股（路径 376618226、376618225）在第 2 层，往花桥一股在相交处（68578445）是第 1 层，过去以后下到地面和隧道。错开多少、坡多陡是推定",
+   "source": [
+    "osm-levels"
+   ],
+   "crossings": [
+    {
+     "over": 376618226,
+     "under": 68578445
+    },
+    {
+     "over": 376618225,
+     "under": 68578445
+    }
+   ],
+   "profiles": [
+    {
+     "route": "11-disney-resort-to-north-jiading",
+     "mates": [
+      "11-north-jiading-to-disney-resort"
+     ],
+     "station": "11/jiading-xincheng",
+     "turns": [
+      [
+       110,
+       11,
+       0
+      ],
+      [
+       160,
+       11,
+       3000
+      ],
+      [
+       380,
+       16.0,
+       3000
+      ],
+      [
+       720,
+       16.0,
+       3000
+      ],
+      [
+       960,
+       11,
+       3000
+      ],
+      [
+       1010,
+       11,
+       0
+      ]
+     ]
+    },
+    {
+     "route": "11-disney-resort-to-huaqiao",
+     "mates": [],
+     "station": "11/jiading-xincheng",
+     "turns": [
+      [
+       150,
+       11,
+       0
+      ],
+      [
+       200,
+       11,
+       3000
+      ],
+      [
+       420,
+       7.6,
+       3000
+      ],
+      [
+       930,
+       7.6,
+       3000
+      ],
+      [
+       1053,
+       null,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "罗山路：16 号线在 11 号线上面一层",
+   "level": "inferred",
+   "basis": "两边都是桥，没有共用节点，也没有道岔，是立交。16 号线在三层、11 号线在二层：公开、二手，两份来源。地图上两条线在站台一带中线只差 0.2 米，16 号线标第 4、5 层，11 号线标第 3 层。站台仍是平的。抬 9.8 米是推定：桥厚 2 米、横梁 1.6 米，底下留 11 号线的柱顶 6.1 米。坡多陡也是推定",
+   "source": [
+    "osm-levels",
+    "wiki-luoshan-zh",
+    "wiki-luoshan-en"
+   ],
+   "crossings": [
+    {
+     "over": 1044602537,
+     "under": 318121570
+    },
+    {
+     "over": 1044602537,
+     "under": 321205015
+    },
+    {
+     "over": 299283078,
+     "under": 321205019
+    },
+    {
+     "over": 299283078,
+     "under": 318121571
+    }
+   ],
+   "profiles": [
+    {
+     "route": "16-dishui-lake-to-longyang-road",
+     "mates": [
+      "16-longyang-road-to-dishui-lake"
+     ],
+     "station": "16/luoshan-road",
+     "turns": [
+      [
+       -1060,
+       11,
+       0
+      ],
+      [
+       -1000,
+       11,
+       3000
+      ],
+      [
+       -600,
+       20.8,
+       3000
+      ],
+      [
+       660,
+       20.8,
+       3000
+      ],
+      [
+       1060,
+       11,
+       3000
+      ],
+      [
+       1120,
+       11,
+       0
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

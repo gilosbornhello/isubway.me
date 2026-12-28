@@ -2,7 +2,7 @@ import { createSoundDesk } from '../audio/desk.ts'
 import type { SimOptions } from '../core/index.ts'
 import { cityHref, openCities } from '../line/cities.ts'
 import { cityCredit, cityHas, cityId, isShanghai } from '../line/city-facts.ts'
-import { rides, type Ride } from '../line/metro-rides.ts'
+import { lineRides, rides, type Ride } from '../line/metro-rides.ts'
 import type { MetroTask } from './metro-task.ts'
 import { openPart } from '../ui/part.ts'
 import { openStart } from '../ui/start.ts'
@@ -172,8 +172,10 @@ export function openApp(root: HTMLElement, { load, store, build, launch = null, 
 
     /** 全网漫游不经过控制层，成绩和存档都不动 */
     function onAtlas(): void {
+      // 上海直接坐进首页那一格的同一趟车，别的城先到选线页
+      const onMetro = (route: string, line: string): void => { const ride = isShanghai() ? lineRides().find(({ id }) => id === line) : undefined; if (ride) openMetro(ride); else openMetro(null, route) }
       warmNow('atlas')
-      show(() => openPart(root, atlasPart, ({ openAtlasPage }) => openAtlasPage(root, { vehicle, quality: game.settings.quality, onExit: showStart, onDrive: onStart, onMetro: (route) => openMetro(null, route), onError: crash, openSources: onSources }), { onBack: showStart }))
+      show(() => openPart(root, atlasPart, ({ openAtlasPage }) => openAtlasPage(root, { vehicle, quality: game.settings.quality, onExit: showStart, onDrive: onStart, onMetro, onError: crash, openSources: onSources }), { onBack: showStart }))
     }
 
     function onDifficulty(difficulty: SimOptions['difficulty']): void {

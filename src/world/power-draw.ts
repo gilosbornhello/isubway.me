@@ -3,7 +3,10 @@ import { drawnInOf } from './rail-gauge.ts'
 import { isCarried, platformSides, reachOf, TROUGH, type ExteriorPath } from './exterior-path.ts'
 import { ticks, type Range, type Section, type Vec3 } from './frame.ts'
 import { finish, type Finish } from './materials.ts'
+import { MAST_BAND, RAIL_BAND } from './rail-mouths.ts'
 import { banded, between, lay, tube, type RailView } from './rail-view.ts'
+import { clearOf, USUAL } from './rail-clear.ts'
+import { wideRoof } from './rail-wide.ts'
 import { createOverhead, SPAN_M, wireHalfM, wireMarks, type Overhead } from './rail-wire.ts'
 import { hallsIn } from './station-hall.ts'
 import { drawCap, rectangle, type Pen, type Shape } from './track-mesh.ts'
@@ -29,13 +32,13 @@ function drawPost(pen: Pen, frame: ExteriorPath['frame'], range: Range, outline:
 // ---- 接触网 ----
 
 /** 接触线离轨面：洞里低，露天高，下坡时慢慢过渡。推定，照地铁常见做法 */
-export const CONTACT = { underM: 4.05, openM: 4.6, fromDepthM: 0.5, toDepthM: 4.5 } as const
+export const CONTACT = { underM: USUAL.wireUnderM, openM: USUAL.wireOpenM, fromDepthM: 0.5, toDepthM: 4.5 } as const
 /** 0 是露天，1 是洞里 */
 function sunkAt({ frame, groundY }: ExteriorPath, m: number): number {
   const t = Math.max(0, Math.min(1, (groundY - frame.at(m).y - CONTACT.fromDepthM) / (CONTACT.toDepthM - CONTACT.fromDepthM)))
   return t * t * (3 - 2 * t)
 }
-export const contactHeightAt = (path: ExteriorPath, m: number): number => CONTACT.openM + (CONTACT.underM - CONTACT.openM) * sunkAt(path, m)
+export const contactHeightAt = (path: ExteriorPath, m: number): number => { const { wireUnderM, wireOpenM } = clearOf(path); return wireOpenM + (wireUnderM - wireOpenM) * sunkAt(path, m) }
 
 /** 支柱和桥墩同一处，每 30 m 一根。承力索、拉出值见 rail-wire.ts */
 const MAST = { everyM: SPAN_M, lateralM: 4.1, halfM: 0.11, topM: 6.1 } as const
@@ -45,7 +48,7 @@ const pairs = (marks: readonly number[]): (readonly [number, number])[] => marks
 /** 一个锚段多长、下锚处的坠砣几块。推定：常见 1200 至 1500 m，真实位置未知 */
 export const TENSION = { everyM: 1200, weights: 12 } as const
 /** 洞里是刚性悬挂：一根铝排，隔一段一个吊架 */
-const HANGER = { everyM: 8, barM: 0.11, topM: 4.62 } as const
+const HANGER = { everyM: 8, barM: 0.11, intoM: 0.02 } as const
 const WIRE = { contactM: 0.008, carrierM: 0.007, dropperM: 0.004, earthM: 0.006 } as const
 /** 支柱、吊弦、绝缘子画细到多远；再远只剩线和一根柱子 */
 const DETAIL = [{ behindM: 10, aheadM: 110 }, { behindM: 95, aheadM: 65 }] as const, RIGID = [{ behindM: 6, aheadM: 58 }, { behindM: 0, aheadM: 0 }] as const
@@ -84,7 +87,7 @@ export function platformAt(path: ExteriorPath, m: number, marginM = 0): number |
 function mastAt(path: ExteriorPath, m: number): boolean {
   if (path.masts?.isFree) return path.masts.isFree(m)
   const index = platformAt(path, m, 1), side = mastSideAt(path, m)
-  if (path.besides?.isFree(m, 0, side) === false) return false
+  if (path.besides?.isFree(m, 0, side) === false || path.mouths?.hits(m, 0, side, MAST_BAND)) return false
   if (index === null) return true
   return !platformSides(path, index).includes(side) && !hallsIn(path, { fromM: m - 1, toM: m + 1 }).some(({ trackM }) => trackM !== null && trackM * side > 0)
 }
@@ -162,8 +165,10 @@ function drawRigid(pen: Pen, path: ExteriorPath, { part, lidM, view }: SupplyPar
   const { near, far } = banded(part, view, ...RIGID)
   for (const range of far) lay(pen, frame, range, [], { stepM: 12, finishes: [LOOK.bar], outline: (m) => { const x = line.lateralAt(m), h = baseAt(m); return [[x + 0.04, h + HANGER.barM], [x + 0.02, h], [x - 0.02, h], [x - 0.04, h + HANGER.barM]] } })
   if (near) lay(pen, frame, near, [], { stepM: 6, finishes: [LOOK.bar], outline: (m) => { const x = line.lateralAt(m), h = baseAt(m); return [[x - 0.045, h + HANGER.barM], [x + 0.045, h + HANGER.barM], [x + 0.02, h + 0.05], [x + 0.02, h], [x - 0.02, h], [x - 0.02, h + 0.05], [x - 0.045, h + HANGER.barM]] } })
-  if (lidM < HANGER.topM) return
+  const { roofM: soffitM, radiusM, centreM } = clearOf(path)
+  if (lidM < soffitM + HANGER.intoM) return
   for (const m of ticks(part, HANGER.everyM)) {
+    const bore = path.mate?.boreAt(m), roofM = path.bore && bore === 'wide' ? wideRoof(path.bore.radiusM) : (bore === 'room' || bore === 'box' ? soffitM : centreM + radiusM) + HANGER.intoM
     const x = line.lateralAt(m), low = baseAt(m) + HANGER.barM, at = { fromM: m, toM: m + 0.07 }
     if (!near || m < near.fromM || m >= near.toM) { // 远处只留迎面看得见的两块
       drawCap(pen, frame, m, [[x - 0.32, low + 0.12], [x + 0.32, low + 0.12]], [[x - 0.32, low + 0.17], [x + 0.32, low + 0.17]], LOOK.hanger)
@@ -172,7 +177,7 @@ function drawRigid(pen: Pen, path: ExteriorPath, { part, lidM, view }: SupplyPar
     }
     post(at, rectangle(x - 0.045, x + 0.045, low, low + 0.12), LOOK.insulator)
     post(at, rectangle(x - 0.32, x + 0.32, low + 0.12, low + 0.17), LOOK.hanger)
-    for (const side of [-0.3, 0.3]) post(at, rectangle(x + side - 0.015, x + side + 0.015, low + 0.17, HANGER.topM), LOOK.hanger)
+    for (const side of [-0.3, 0.3]) post(at, rectangle(x + side - 0.015, x + side + 0.015, low + 0.17, roofM), LOOK.hanger)
   }
 }
 
@@ -231,10 +236,12 @@ export const TOP_RAIL = { lateralM: 1.4175, contactM: 0.14, deepM: 0.1, gapM: 0.
 /** 第三轨中心离轨道中线，跟着轨距收放：离走行轨的距离不变 */
 export const thirdRailAt = (path: ExteriorPath): number => (path.isTopContact ? TOP_RAIL : THIRD_RAIL).lateralM - drawnInOf(path)
 export interface RailSpan extends Range { readonly side: -1 | 1 }
+/** 隔几米看一眼有没有场线过，断口两头各多让这么远 */
+const BREAK_M = 3
 const spans = new WeakMap<ExteriorPath, RailSpan[]>()
 /**
  * 第三轨在哪一侧、从哪里到哪里。没有公开资料，推定：
- * 站台处放在站台对侧，乘客碰不到；两侧都有站台或没有资料时放左边。相邻两站不在同一侧，就在两站正中断开换边。道岔处的断口没有资料，不画。
+ * 站台处放在站台对侧，乘客碰不到；两侧都有站台或没有资料时放左边。相邻两站不在同一侧，就在两站正中断开换边。道岔处的断口也没有逐处资料，照画出来的场线推定。
  */
 export function thirdRailSpans(path: ExteriorPath): RailSpan[] {
   const known = spans.get(path)
@@ -249,18 +256,22 @@ export function thirdRailSpans(path: ExteriorPath): RailSpan[] {
     last.toM = middleM - THIRD_RAIL.gapM / 2
     out.push({ side, fromM: middleM + THIRD_RAIL.gapM / 2, toM: path.frame.toM })
   })
-  spans.set(path, out)
-  return out
+  // 场线从道岔里岔出去的一截断开，车轮和转向架才过得去。
+  const { mouths, offAt } = path
+  // 断开的后半截接在队尾，轮到它时再往下找。两头剩的太短的不立
+  if (mouths) for (const span of out) for (let m = span.fromM; m < span.toM; m += BREAK_M) if (mouths.hits(m, offAt?.(m) ?? 0, span.side, RAIL_BAND)) { out.push({ ...span, fromM: m + BREAK_M }); span.toM = m - BREAK_M }
+  const whole = out.filter(({ fromM, toM }) => toM - fromM > THIRD_RAIL.gapM)
+  spans.set(path, whole)
+  return whole
 }
 /** 断口两头往上翘，靴子才接得顺 */
 const RAMP = { longM: 6, riseM: 0.09 } as const
 
 const RAIL_DETAIL = [{ behindM: 8, aheadM: 52 }, { behindM: 0, aheadM: 40 }] as const
-interface TopPart { readonly side: -1 | 1; readonly at: number; readonly stepM: number; readonly isNear: boolean; riseAt(m: number): number; /** 这根支架画不画 */ isSkipped(m: number): boolean }
+interface TopPart { readonly at: number; readonly stepM: number; readonly isNear: boolean; riseAt(m: number): number; box(x0: number, x1: number, h0: number, h1: number): (m: number) => Shape; /** 这根支架画不画 */ isSkipped(m: number): boolean }
 /** 从上面取电：轨坐在绝缘子上，顶面磨亮；防护板由外侧的弯臂架在上方，朝车的一面空着，靴子从那里伸进来 */
-function drawTopRail(pen: Pen, frame: ExteriorPath['frame'], range: Range, { side, at, stepM, isNear, riseAt, isSkipped }: TopPart): void {
+function drawTopRail(pen: Pen, frame: ExteriorPath['frame'], range: Range, { at, stepM, isNear, riseAt, box, isSkipped }: TopPart): void {
   const { contactM: topM, deepM, gapM, boardHalfM: half, boardM } = TOP_RAIL, boardLowM = topM + gapM, boardTopM = boardLowM + boardM
-  const box = (x0: number, x1: number, h0: number, h1: number) => (m: number): Shape => rectangle(Math.min(side * x0, side * x1), Math.max(side * x0, side * x1), h0 + riseAt(m), h1 + riseAt(m))
   lay(pen, frame, range, [], { stepM, finishes: isNear ? [LOOK.top, LOOK.foot] : [LOOK.rail], outline: box(at - 0.035, at + 0.035, topM - deepM, topM) })
   lay(pen, frame, range, [], { stepM, finishes: [LOOK.cover], outline: box(at - half, at + half, boardLowM, boardTopM) })
   for (const m of ticks(range, THIRD_RAIL.bracketM)) {
@@ -288,7 +299,7 @@ function drawThirdRail(pen: Pen, path: ExteriorPath, { part, view }: SupplyPart)
     for (const [range, isNear] of [...(near ? [[near, true] as const] : []), ...far.map((range) => [range, false] as const)]) {
       // 弯头那几米要短一些的步子才弯得出来
       const isEnd = range.fromM < fromM + RAMP.longM || range.toM > toM - RAMP.longM, stepM = isEnd ? 1.5 : isNear ? 6 : 12
-      if (isTopContact) { drawTopRail(pen, frame, range, { side, at, stepM, isNear, riseAt, isSkipped: (m) => m + 0.12 > own.toM || (view !== undefined && Math.abs(m - view.atM) > 150) }); continue }
+      if (isTopContact) { drawTopRail(pen, frame, range, { at, stepM, isNear, riseAt, box, isSkipped: (m) => m + 0.12 > own.toM || (view !== undefined && Math.abs(m - view.atM) > 150) }); continue }
       lay(pen, frame, range, [], { stepM, finishes: [LOOK.rail], outline: box(at - 0.04, at + 0.04, low, low + 0.09) })
       // 防护罩盖住顶面和外侧，顶上往外斜好排水；朝车的一面和底下留给集电靴
       lay(pen, frame, range, [], { stepM, finishes: [LOOK.cover], outline: bent([[at - 0.09, low + 0.1], [at - 0.08, low + 0.15], [at + 0.1, low + 0.14], [at + 0.15, low + 0.1], [at + 0.15, low - 0.02]]) })

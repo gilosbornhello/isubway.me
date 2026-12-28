@@ -46,14 +46,16 @@ test('没有重新编码的照原样交回；编码坏了会说出来', () => {
   assert.throws(() => loosen({ schema: TIGHT, ways: [], words: [], bits: '', rest: '~3' }), /编码不对/)
 })
 
+/** 加开的线各一份资料，别的地址给 null */
+const addedAt = (url: string): string | null => { const name = /\/(maglev|airport)\.json$/.exec(url)?.[1]; return name ? read(`shanghai/${name}`) : null }
 test('线网、城市、沿线：不管用哪个读法，读到重新编码的都会还原，照旧核对哈希', async () => {
   for (const [name, load] of [['network', loadNetwork], ['city', loadShanghaiCity], ['corridor', loadShanghaiCorridor]] as const) {
-    // 读线网时还要读磁浮那份，照地址给，不能都给线网
-    const raw = read(`shanghai/${name}`), once = (text: string) => (url: string): Promise<unknown> => Promise.resolve(JSON.parse(/\/maglev\.json$/.test(url) ? read('shanghai/maglev') : text))
+    // 读线网时还要读磁浮和市域机场线那两份，照地址给，不能都给线网
+    const raw = read(`shanghai/${name}`), once = (text: string) => (url: string): Promise<unknown> => Promise.resolve(JSON.parse(addedAt(url) ?? text))
     assert.deepEqual(await load(once(tighten(JSON.parse(raw)))), await load(once(raw)))
   }
-  const maglev = JSON.parse(read('shanghai/maglev')) as { line: string }, network = await loadNetwork((url) => Promise.resolve(JSON.parse(/\/maglev\.json$/.test(url) ? read('shanghai/maglev') : tighten(JSON.parse(read('shanghai/network'))))))
-  assert.equal(network.lines.at(-1)?.id, maglev.line, '重新编码的线网里也开得出磁浮')
+  const lines = ['maglev', 'airport'].map((name) => (JSON.parse(read(`shanghai/${name}`)) as { line: string }).line), network = await loadNetwork((url) => Promise.resolve(JSON.parse(addedAt(url) ?? tighten(JSON.parse(read('shanghai/network'))))))
+  assert.deepEqual(network.lines.slice(-2).map(({ id }) => id), lines, '重新编码的线网里也开得出磁浮和市域机场线')
 })
 
 test('正式构建：输出的是重新编码过的，还原以后和仓库里的一样', async () => {

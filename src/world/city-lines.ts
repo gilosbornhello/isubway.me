@@ -14,7 +14,7 @@ import { metroMaterial, rgb, stopMaterial, type CityUniforms, type LineUniforms 
 /** 自己配的一套颜色，只为在冷灰底上分得开，与运营方的线路色无关 */
 export const LINE_COLOURS: Readonly<Record<string, number>> = {
   1: 0x1f8f7d, 2: 0xc4553b, 3: 0x3c6fb4, 4: 0xd08a1f, 5: 0x7a9a35, 6: 0x9b4f86, 7: 0x2f7fa3, 8: 0xa8433f, 9: 0x5f62b8, 10: 0x4f9a52,
-  11: 0xb8622a, 12: 0x3a5f78, 13: 0xc2587c, 14: 0x6f7d2c, 15: 0x7b55a8, 16: 0x2a9a9c, 17: 0x9a6b3f, 18: 0x4a86c9, 20: 0x2c8a6e, '6b': 0xb06a95, pujiang: 0x7c6f8e, maglev: 0x59666c,
+  11: 0xb8622a, 12: 0x3a5f78, 13: 0xc2587c, 14: 0x6f7d2c, 15: 0x7b55a8, 16: 0x2a9a9c, 17: 0x9a6b3f, 18: 0x4a86c9, 20: 0x2c8a6e, '6b': 0xb06a95, pujiang: 0x7c6f8e, maglev: 0x59666c, airport: 0x2e3f8a,
   // 北京
   19: 0x8c6bb5, fangshan: 0xb58a3a, batong: 0x4aa595, daxing: 0xdba552, changping: 0xa85f9a, yizhuang: 0xc0507a, yanfang: 0xc46f45, 'daxing-airport': 0x3d72a8, s1: 0x8a6a4c, xijiao: 0x5a9440,
   // 东京

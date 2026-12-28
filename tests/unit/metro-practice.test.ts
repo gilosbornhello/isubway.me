@@ -17,8 +17,8 @@ import { easesHere } from '../../src/line/metro-dwell.ts'
 import { fleetOf, rulesOf } from '../../src/line/metro-fleet.ts'
 import { limitsOf, tripLimits } from '../../src/line/metro-limits.ts'
 import { drillLeg, drillRides, dutyLines, dutyStart, DUTY_STOPS, energyRuleOf, PRACTICE_CONFIG } from '../../src/line/metro-practice.ts'
-import { IDLE, network, pilotOf, routes } from './metro-limits.shared.ts'
-import './maglev.shared.ts'
+import { open as network, routes } from './airport.shared.ts'
+import { IDLE, pilotOf } from './metro-limits.shared.ts'
 
 const RULE = { massT: 200, rotaryFactor: 0.08, efficiency: 0.95 }
 const near = (own: number, wanted: number, share = 0.01): void => assert.ok(Math.abs(own - wanted) <= Math.abs(wanted) * share, `${own} 应该约为 ${wanted}`)
@@ -177,9 +177,9 @@ test('自动运行退出：车自己停下，停稳再接手不扣分，拖过�
   assert.equal(scoreDuty(DUTY_START, 0).total, 100)
 })
 
-test('专项练习：上海 19 条线和磁浮都有，写的起讫、公里数和参考时分跟线网算出来的一样', () => {
+test('专项练习：上海 19 条线、磁浮和市域机场线都有，写的起讫、公里数和参考时分跟线网算出来的一样', () => {
   const lines = drillRides().map(({ line }) => line)
-  assert.deepEqual([lines.length, new Set(lines).size, lines.at(-1)], [20, 20, 'maglev'])
+  assert.deepEqual([lines.length, new Set(lines).size, lines.at(-1)], [21, 21, 'airport'])
   for (const ride of drillRides()) {
     const route = routes.route(ride.route), plan = planTrip(route, ride.from), [fromM = 0, toM = 0] = plan.stopsM, fleet = fleetOf(ride.route), leg = drillLeg(ride)
     assert.equal(leg?.from, ride.stations[0], ride.line)

@@ -22,6 +22,8 @@ import { SUPPLEMENT_PICK, supplementOf, type OwnLines } from './street-supplemen
 import { seaOf } from './city-sights-sea.ts'
 import { awayFrom, boxOf, centreOf, createGrid, isInRing, type Box, type Grid, type Shape } from './street-shape.ts'
 import { yardLines } from './street-yards.ts'
+import { AIRPORT_LINE, buildAirport } from './airport-lines.ts'
+import type { SourceFile } from './shanghai-source.ts'
 
 /** 以米写的数换成步 */
 export const steps = (m: number): number => Math.round(m / STEP_M)
@@ -37,6 +39,8 @@ export interface CityConfig {
   city: string; name: string; version: string
   /** 线网包，相对配置文件。格式同 data/shanghai/network.json。从 Overture 取轨道的城市是构建时写出来的 rails.json */
   network: string
+  /** 线网包以外另加的线，写事实子集的文件，相对配置文件。只取地面、高架的一段和那里的站：洞里的一段地面上看不见，太长，放不下。basis 是理由 */
+  added?: { readonly basis: string; readonly source: string }
   /** 路上写的是当地文字的城市写 local：名字用原文，不挑中文译名 */
   names?: 'local'
   /** 没写用途的小楼怎么猜，不写就照上海。dense：密集的当什么，上海是里弄；leastM2：小于这么大的当棚子，上海是 45，note 是理由 */
@@ -64,7 +68,7 @@ export interface CityConfig {
   /** 国铁和私铁并行的城市：经营者里有哪几个字算哪一边。不写就不分 */
   railOwners?: Readonly<Partial<Record<RailOwner, readonly string[]>>>
   /** 地铁停车场、车辆段里的股道也收，和国铁股道放在一起。basis 写来源和推定。不写就不收 */
-  metroYards?: { readonly basis: string }
+  metroYards?: { readonly basis: string; /** 场线和正线之间的联络线，地图上没标用途，线网包里也没有，逐条点名；一律当牵出线 */ readonly links?: { readonly basis: string; readonly ways: readonly number[] } }
   /** 露天正线两旁地图没画的空地补一条防护绿带，见 street-belt.ts。不写就不补 */
   belts?: BeltConfig
   /** 各类在这座城怎么称呼，写进 rail.md。不写就照日本 */
@@ -236,19 +240,28 @@ function nearby(pack: OsmPack, place: (geo: Geo) => Step, reach: Reach, far: Rea
   }) }
 }
 
+/** 线网包，加上另加的线。reachFrom 只用得到地上的，所以洞里的轨道和站在 laidNetwork 里去掉 */
+export function networkOf(dir: string, { network, added }: CityConfig): { readonly network: ShanghaiNetwork; readonly fromTrack: number } {
+  const read = (name: string): unknown => JSON.parse(readFileSync(join(dir, name), 'utf8')), base = read(network) as ShanghaiNetwork
+  if (!added) return { network: base, fromTrack: Infinity }
+  const { tracks, routes, stations } = buildAirport(read(added.source) as SourceFile, base.origin, base), fromTrack = base.tracks.length
+  const line = { id: AIRPORT_LINE, name: { zh: '市域机场线', en: 'Airport Link Line' }, mode: 'suburban' as const, colour: { value: '', level: 'unknown' as const, source: '' }, stations: stations.map(({ id }) => id), routes: routes.map(({ id }) => id) }
+  return { network: { ...base, lines: [...base.lines, line], tracks: [...base.tracks, ...tracks], stations: [...base.stations, ...stations], routes: [...base.routes, ...routes.map((route) => ({ ...route, tracks: route.tracks.map((track) => track + fromTrack) }))] }, fromTrack }
+}
 interface Laid { origin: Geo; tracks: { points: { x: number; z: number }[]; isOpen: boolean; isMain: boolean }[]; stops: City['stops'] }
 const toStep = ({ x, z }: { x: number; z: number }): Step => [steps(x), steps(z)]
 /** 停在没写地下还是地上的一段时，这么近有露天的轨道就算地上站 */
 const STOP_OPEN_M = 60
-function laidNetwork(network: ShanghaiNetwork, opened: OpenTracks | null): Laid {
+function laidNetwork(network: ShanghaiNetwork, opened: OpenTracks | null, fromTrack = Infinity): Laid {
   const laid = laidLines(network, opened), open = laid.filter(({ isOpen }) => isOpen).flatMap(({ points }) => points)
   // 街道和楼照站的位置收，不照车头停在哪；取多大一片照地图原线，名单才不变
   const { drawn: routes } = createShanghaiRoutes({ ...network, hash: undefined }), names = new Map(network.stations.map(({ id, name }) => [id, name.zh])), lines = new Map(network.lines.map(({ id, name }) => [id, name.zh]))
   return {
-    origin: network.origin, tracks: laid.map((own) => ({ ...own, isMain: true })),
-    stops: network.routes.flatMap((info) => info.stops.map((stop) => {
+    origin: network.origin, tracks: laid.flatMap((own, i) => (i >= fromTrack && !own.isOpen ? [] : [{ ...own, isMain: true }])),
+    stops: network.routes.flatMap((info) => info.stops.flatMap((stop) => {
       // 末站的里程取了两位小数，会比轨道长几毫米
       const path = routes.route(info.id), pose = path.poseAt(Math.min(stop.m, path.lengthM))
+      if (pose.structure === 'underground' && (info.tracks[0] ?? 0) >= fromTrack) return []
       return { name: names.get(stop.station) ?? '', line: info.line, lineName: lines.get(info.line) ?? '', at: toStep(pose), isOpen: opened && pose.structure === 'unknown' ? open.some(({ x, z }) => Math.hypot(x - pose.x, z - pose.z) <= STOP_OPEN_M) : pose.structure !== 'underground' }
     })),
   }
@@ -280,7 +293,7 @@ function reachOf({ origin, tracks, stops }: Laid, { reachM, open, around, more =
   return { isExtra, leastSeenM2: (ring) => { const [x, z] = centreOf(ring); return isExtra(ring) ? Math.max(0, ...more.map(({ leastSeenM2 = 0 }, i) => (isInRing(rings[i] ?? [], x, z) ? leastSeenM2 : 0))) : 0 }, reach: createReach(reaches, grown(bounds, steps(1000)), rings, out), bare: out, far: open && wide ? createReach(wide, grown(bounds, steps(open.reachM)), rings) : null }
 }
 /** 只由入库的线网算出取数的范围，校验用 */
-export const reachFrom = (network: ShanghaiNetwork | RailMap, config: CityConfig, opened: OpenTracks | null = null): Reach => reachOf('stops' in network ? laidRails(network) : laidNetwork(network, opened), config).reach
+export const reachFrom = (network: ShanghaiNetwork | RailMap, config: CityConfig, opened: OpenTracks | null = null, fromTrack = Infinity): Reach => reachOf('stops' in network ? laidRails(network) : laidNetwork(network, opened, fromTrack), config).reach
 export const readOpened = (dir: string, config: CityConfig): OpenTracks | null => (config.unknownTracks === 'map' ? JSON.parse(readFileSync(join(dir, OPEN_FILE), 'utf8')) as OpenTracks : null)
 
 /** 有线网包的城市照线网取范围，没有的才从 Overture 认轨道、写成这个文件 */
@@ -291,7 +304,7 @@ export function readCity(configPath: string, cache: string, /** 普查时临时�
   const extra = overture?.supplement && supplementOf(overture.supplement.map((own) => readPbf(checked(cache, own), SUPPLEMENT_PICK, WORLD)), overture.lines)
   const seen = overture && paths ? readRails(paths, overture.without, overture.lines ? extra : null) : null
   const rails = overture && seen && config.network === OWN_RAILS ? railMapOf(seen, overture.origin, '© OpenStreetMap contributors，经 Overture Maps Foundation', overture.segment.license) : null
-  const network = rails ? null : JSON.parse(readFileSync(join(dir, config.network), 'utf8')) as ShanghaiNetwork, first = rails ? laidRails(rails) : network ? laidNetwork(network, null) : null
+  const joined = rails ? null : networkOf(dir, config), network = joined?.network ?? null, first = rails ? laidRails(rails) : joined ? laidNetwork(joined.network, null, joined.fromTrack) : null
   if (!first) throw new Error('没有线网')
   const { origin } = first, projection = cityProjection(origin)
   const place = (geo: Geo): Step => { const { x, y } = projection.toLocal(geo); return [steps(x), steps(-y)] }
@@ -300,7 +313,7 @@ export function readCity(configPath: string, cache: string, /** 普查时临时�
   const low = projection.toGeo({ x: least(xs) - MARGIN_M, y: -most(zs) - MARGIN_M }), high = projection.toGeo({ x: most(xs) + MARGIN_M, y: -least(zs) + MARGIN_M })
   const extracted = paths ? null : readExtracts(config, cache, { south: low.lat, west: low.lon, north: high.lat, east: high.lon })
   const opened = network && extracted && config.unknownTracks === 'map' ? openTracksOf(network, extracted, (geo) => { const { x, y } = projection.toLocal(geo); return [x * 100, y * 100] }) : null
-  const laid = network && opened ? laidNetwork(network, opened) : first, { tracks, stops } = laid
+  const laid = network && opened ? laidNetwork(network, opened, joined?.fromTrack) : first, { tracks, stops } = laid
   const mapped = extracted ? railsOf(extracted, place) : rails || !seen ? [] : seen.pieces.map(({ points }) => points.map((geo) => { const { x, y } = projection.toLocal(geo); return { x, z: -y } })), alignment = rails ? null : alignmentOf(first.tracks.map(({ points }) => points), mapped)
   const openTracks = createGrid<readonly [Step, Step]>(TRACK_CELL), cutTracks = createGrid<readonly [Step, Step]>(TRACK_CELL)
   for (const { points, isCutting } of network?.tracks ?? []) if (isCutting) pathPoints(points).map(toStep).forEach((b, i, all) => { const a = all[i - 1]; if (a) cutTracks.add([a, b], boxOf([a, b])) })

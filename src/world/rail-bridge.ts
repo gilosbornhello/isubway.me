@@ -67,11 +67,12 @@ export interface BridgePart {
 export function drawViaduct(pen: Pen, path: ExteriorPath, own: BridgePart): void {
   const pieces = partsOf(path.frame.at, own.part)
   if (pieces) { for (const { range, kind } of pieces) drawOwnBridge(pen, path, range, kind, own); return }
-  const { frame } = path, { part, view, mate } = own, wide = banded(part, view, ...WIDE)
+  const { frame, mouths } = path, { part, view, mate } = own, wide = banded(part, view, ...WIDE)
   // 坐在车里看不见梁底
   const isAbove = view?.isCab === true
-  const edgesAt = (m: number): Edges => { const by = mate?.offsetAt(m) ?? 0; return [Math.min(0, by) - HALF_M, Math.max(0, by) + HALF_M] }
-  const outline = (isFar: boolean): Shape | ((m: number) => Shape) => { const cut = (own: Shape) => (isAbove ? own.slice(0, 3) : own); return mate ? (m) => cut(girderOf(edgesAt(m), isFar)) : cut(isFar ? GIRDER_FAR : GIRDER) }
+  const outM = (m: number, atM: number, side: -1 | 1) => mouths?.deckM(m, atM + (path.offAt?.(m) ?? 0), side, HALF_M) ?? HALF_M
+  const edgesAt = (m: number): Edges => { const by = mate?.offsetAt(m) ?? 0; const l = Math.min(0, by), r = Math.max(0, by); return [l - outM(m, l, -1), r + outM(m, r, 1)] }
+  const outline = (isFar: boolean): Shape | ((m: number) => Shape) => { const cut = (own: Shape) => (isAbove ? own.slice(0, 3) : own), whole = isFar ? GIRDER_FAR : GIRDER; return mate ? (m) => cut(girderOf(edgesAt(m), isFar)) : mouths ? (m) => { const [l, r] = edgesAt(m); return cut(whole.map(([x, h, across = 0]) => [Math.max(l, Math.min(r, x)), h, across] as const)) } : cut(whole) }
   if (wide.near) lay(pen, frame, wide.near, [], { stepM: 6, tileM: 1, outline: outline(false), finishes: [LOOK.deck, LOOK.parapet, LOOK.soffit] })
   for (const range of wide.far) lay(pen, frame, range, [], { stepM: 12, tileM: 1, outline: outline(true), finishes: [LOOK.deck, LOOK.parapet, LOOK.soffit] })
   // 桥面变宽变窄的地方，梁端封上

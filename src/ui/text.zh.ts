@@ -2,6 +2,7 @@ import { cityCount, cityLineWord, cityName, isShanghai, shortOf } from '../line/
 import type { AdviceCode, Medal, ScoreItem, SimOptions } from '../core/index.ts'
 import type { ReasonDetail } from '../core/score.ts'
 import type { Structure } from '../line/shanghai-schema.ts'
+import { lineCount, lineRides, rides } from '../line/metro-rides.ts'
 
 // 界面上的全部中文。用普通短句，不夸大。
 
@@ -92,8 +93,8 @@ function cabWith(keyOf: (action: DeskKey) => string | null) {
   }
 }
 
-/** 上海有轻轨；北京连磁浮和有轨电车一起数 */
-const linesOf = (): string => `${cityCount(cityLineWord())}${isShanghai() ? '和轻轨，另有磁浮' : ''}`
+/** 上海连磁浮和市域机场线一起数；别的城照自己的说法，北京连磁浮和有轨电车一起数 */
+const linesOf = (): string => (isShanghai() ? lineCount() : cityCount(cityLineWord()))
 
 export const text = {
   difficulty: {
@@ -135,7 +136,7 @@ export const text = {
   /** 首页上全网的部分 */
   home: {
     get title() { return `${cityName()}轨道交通` },
-    get lead() { return `${linesOf()}，坐进驾驶室自己开。` },
+    get lead() { return isShanghai() ? `${linesOf()}都能开，${lineRides().slice(rides().length).map(({ name }) => name).join('和')}也在内。` : `${linesOf()}，坐进驾驶室自己开。` },
     cities: { city: '城市 ', change: ' · 换城', label: (name: string) => `换城市，现在是${name}`, stamped: (count: number, of: number) => ` ${count}/${of}`, stampedLabel: (count: number, of: number) => `，${of} 条线盖了 ${count} 个章`, title: '选一座城', close: '关闭', rule: '城名后面的数，是开满了几条线：一条线从头到尾每一段都开过，就算一条，手册里盖一个章。分几次开也行。' }, cityMissing: '没有这座城市，先打开上海。',
     rides: '选一条线，马上发车',
     stamped: (count: number, of: number) => `右上角 ${count}/${of}：一条线每一段都开过才算一条，分几次开也行。`,
@@ -232,19 +233,21 @@ export const text = {
     pictureStuck: '画面没能恢复。请重新载入，再进来就好，这里没有要保存的东西。', reload: '重新载入',
     get title() { return `${cityName()}全网` },
     get entry() { return `${cityName()}全网` },
-    get entryNote() { return `${linesOf()}，坐车看` },
+    get entryNote() { return `${linesOf()}，${isShanghai() ? '能看也能开' : '坐车看'}` },
     exit: '回开始页',
     choose: '选线和站',
     /** 小屏上收起来的两块 */
     openLines: '选线', openMore: '更多',
-    get legend() { return isShanghai() ? `${linesOf()}，都能漫游。带黄点的有一段能自己开。` : `${cityCount()}都能漫游。` },
+    get legend() { return isShanghai() ? `${linesOf()}都能漫游，也都能自己开。带黄点的另有三站挑战。` : `${cityCount()}都能漫游。` },
     /** 磁浮的画法选了才下载 */
     kitFailed: '磁浮线的画面没有读到，请再选一次。',
     /** 小方块上的字：几号线只写数字 */
     /** 有自己名字的支线只写支线名：14 号线知识城支线是“知识城支线” */
-    short: (id: string, name: string) => shortOf(id) ?? (/^\d+$/.test(id) ? id : /^\d+ 号线(.{2,}支线)$/.exec(name)?.[1] ?? name.replace('线', '')),
-    drivableLine: (name: string) => `${name}，有一段可以自己开`,
-    canDrive: '这里只看不开。下面这一段能自己开，整条线到全网驾驶开。',
+    short: (id: string, name: string) => shortOf(id) ?? (/^\d+$/.test(id) ? id : /^\d+ 号线(.{2,}支线)$/.exec(name)?.[1] ?? name.replace(/^市域/, '').replace('线', '')),
+    drivableLine: (name: string) => `${name}，另有三站挑战`,
+    /** 上海：一个键坐进首页那一格的同一趟车 */
+    toCab: '进驾驶室开这条线', toCabLabel: (line: string) => `进驾驶室开这条线，${line}`,
+    cabTrip: (from: string, to: string) => `从${from}开到${to}。`, canDrive: '下面是三站挑战，另有计分。',
     roamOnly: '这里只看不开。想自己开，到全网驾驶选这条线。',
     /** 直接到全网驾驶，选好正在看的这条交路 */
     toMetro: '开这条线', toMetroLabel: (line: string) => `开这条线，到全网驾驶开${line}`,
@@ -306,6 +309,8 @@ export const text = {
     note: '每条线配一种代表列车，停准和开关门的规则各线相同。车速上限不是哪一段的限速；各线真实的限速、坡度和信号没有资料。',
     /** 磁浮：现在的最高速有公开资料 */
     glideNote: '按公开资料配一种代表列车，停准和开关门的规则和别的线相同。车的设计最高速不是限速；现在的最高速是公开的，弯道限速是推定，坡度和信号没有资料。',
+    /** 市域机场线：限速大多有来源 */
+    suburbanNote: '按公开资料配一种代表列车，停准和开关门的规则和别的线相同。最高速、站台区和侧线的限速有公开资料，弯道的是推定。坡度没有资料。',
     /** 供电方式几份资料对不上时，选线页和资料条都写这一句 */
     power: {
       doubt: ({ papers, areAssessments, drawn }: { readonly papers: number; readonly areAssessments: boolean; readonly drawn: 'catenary' | 'third-rail' | 'guide-rail' }) => `供电方式未知：${['零', '一', '两', '三', '四', '五'][papers] ?? papers}份${areAssessments ? '环评' : '资料'}说法不一，画面按${{ catenary: '架空接触网', 'third-rail': '接触轨', 'guide-rail': '导向梁供电轨' }[drawn]}示意`,
@@ -319,7 +324,7 @@ export const text = {
     /** 站台门，选线页上的一句 */
     gates: {
       name: '站台门', counts: { high: (n: number) => `${n} 站是高的`, half: (n: number) => `${n} 站是半高的`, none: (n: number) => `${n} 站没有装`, unknown: (n: number) => `${n} 站没有查到` },
-      basis: '公开，二手', drawn: '样子是示意，车停得够准才会开；比列车长的一段是固定玻璃，推定', absent: '还没有登记资料，没有画',
+      basis: '公开，二手', firstBasis: '公开，一手', drawn: '样子是示意，车停得够准才会开；比列车长的一段是固定玻璃，推定', absent: '还没有登记资料，没有画',
       bare: '站台门：这一侧的门还没画', bareCount: (n: number) => `这一趟有 ${n} 站，这一侧的门还没画：站台在弯道上，照现在的样子摆会碰到车。这几站按没有站台门的规则开，哪几站见“开门依据”。`,
     },
     doors: {
@@ -355,7 +360,7 @@ export const text = {
       caveat: '这是从某个工程或某批车里挑的一个代表，不表示这条线现在只有这种车。车速上限是车型或工程指标，不是哪一段的限速。',
       facts: { type: '车型', cars: '节数', lengthM: '全长', widthM: '车宽', doorsPerCar: '车门', topKmh: '车速上限', nowKmh: '现在最高', heightM: '车高', startAccelMs2: '起步加速', fullForceToKmh: '满力到', serviceBrakeMs2: '常用制动', emergencyBrakeMs2: '紧急制动', automation: '自动运行' },
       value: (name: string, value: string | number): string => {
-        if (name === 'type') return ({ APM: '胶轮导向小车', L: '直线电机车', LRV: '有轨电车', maglev: '磁浮车' } as Readonly<Record<string, string>>)[value] ?? `${value} 型`
+        if (name === 'type') return ({ APM: '胶轮导向小车', L: '直线电机车', LRV: '有轨电车', maglev: '磁浮车', CCD: '市域 C 型' } as Readonly<Record<string, string>>)[value] ?? `${value} 型`
         if (name === 'automation') return `${value === 'GoA3' ? '全自动但有人值守' : '全自动'}（${value}），手动开是游戏设定`
         if (name === 'cars') return `${value} 节`
         if (name === 'doorsPerCar') return `每节每侧${Number.isInteger(value) ? '' : '平均'} ${value} 个`
@@ -405,7 +410,7 @@ export const text = {
       pushedOpen: '门没关好，车不会动。先按 X 回零，再按 R 关门。',
       opening: '正在开门。', closing: '正在关门，等「门关好」灯亮。',
       open: '停准了。按 Q 开门。',
-      openEasy: { left: '停准了，站台在左边。按 Q 开门。', right: '停准了，站台在右边。按 Q 开门。', both: '停准了，两边都是站台。按 Q 开两侧的门。', unknown: '停准了。开门侧没有资料，按 Q 开门。' },
+      openEasy: { left: '停准了，站台在左边。按 Q 开门。', right: '停准了，站台在右边。按 E 开门。', both: '停准了，两边都是站台。按 Q 开两侧的门。', unknown: '停准了。开门侧没有资料，按 Q 开门。' },
       openChosen: { left: '停准了，站台在左边。按 Q 开左门。', right: '停准了，站台在右边。按 E 开右门。', both: '停准了，两边都是站台。按 Q 或 E，两侧一起开。', unknown: '停准了。开门侧没有资料，按 Q 或 E 都行。' },
       /** 刚关好门、还没开走又按开门 */
       justClosed: '这一站的门已经关好，不能再开。',
@@ -421,8 +426,11 @@ export const text = {
       halted: '停在两站之间。按住 W 接着开。',
       assisting: '辅助进站正在刹车。',
       brake: (percent: number) => `该刹车了。按住 S，拉到约 −${percent}%。`,
+      /** 已经在刹，还差一点。不说“该刹车了”，那像是刹晚了 */
+      more: (percent: number) => `再拉一点，拉到约 −${percent}%，停前再松。`,
       hold: '刹得正好，稳住。',
       ease: '刹得有点多。点几下 W 松一点。',
+      soft: (percent: number) => `快停了。按住 W，松到约 −${percent}%。`,
       passed: '过了停车点。停下后按住 F 能退回来，也可以接着开下一站。',
       push: '按住 W 加速。',
       /** leftM 是还要走多远才到那里，跟着变，路上才看得出在往前 */
@@ -431,6 +439,16 @@ export const text = {
       gaining: '正在加速。车速够了按 X 收回牵引，让车自己滑。',
       /** 磁浮松了手柄慢得快，离站还远要推着走。百分比照读数写，照做就行 */
       glide: {
+        /** 练习「按时到站」，或照时刻表开：照现在这样会早到，说慢到多少，再说保持多少 */
+        slower: (percent: number, kmh: number) => `会早到。按住 S，松到约 +${percent}%，慢到 ${kmh} 就准点。`,
+        onTime: (kmh: number) => `推着保持 ${kmh}，正好准点。`,
+        /** 练习「最省电」：先保持不快的车速，滑得到站了再松手 */
+        saving: (kmh: number) => `推着保持 ${kmh}，省电又赶得上。`,
+        coast: '滑得到站了。按 X 收回牵引，让车滑。',
+        coasting: '让车滑，不用推。',
+        /** 练习「最平稳」：推得轻，定住少动 */
+        steady: (kmh: number) => `推着保持 ${kmh}，手柄少动。`,
+        gentle: (percent: number) => `推得有点猛。按住 S，松到约 +${percent}%。`,
         push: (percent: number) => `按住 W，推到约 +${percent}%。`,
         enough: (percent: number, kmh: number) => `够快了。按住 S，松到约 +${percent}%，保持 ${kmh}。`,
         ease: (percent: number) => `刹得有点多。按住 W，松到约 −${percent}%。`,

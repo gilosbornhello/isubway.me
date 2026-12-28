@@ -21,7 +21,7 @@ export function createModePicker(onMode: (mode: Mode) => void): { readonly node:
         node.disabled = isAuto
         node.setAttribute('aria-pressed', String(!isAuto && own === mode))
       }
-      write(note, isAuto ? words.autoOnly : words.modes[mode].note)
+      write(note, isAuto ? words.autoOnly() : words.modes[mode].note)
     },
   }
 }

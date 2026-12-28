@@ -31,10 +31,10 @@ export function createShiftDesk(nameOf: (station: string) => string) {
     isNextByHand: (line: string): boolean => after !== null && after.isUsual && after.legs.length < after.of && isByHandTrip(lineCabOf(line).way.value, after.legs.length),
     misses: (seed: number, stops: number): readonly number[] | undefined => (mark ? missesOf(seed, stops) : undefined),
     note({ tick }: MetroSnapshot, isAuto: boolean, asks: string | null): void { if (mark) watch.note(tick, isAuto, asks) },
-    /** 开完一趟，返回成绩单。total 是手动开的得分；isWatched 是系统开过，看值守 */
-    finish({ setup: { from, to }, stops }: TripRecord, total: number | null, isWatched: boolean): HTMLElement | null {
+    /** 开完一趟，返回成绩单。total 是手动开的得分；isWatched 是系统开过，看值守。offs 是每站第一次停下差多少，慢慢挪准的不算停得准；没有的看最后停在哪里 */
+    finish({ setup: { from, to }, stops }: TripRecord, total: number | null, isWatched: boolean, offs: ReadonlyMap<number, number>): HTMLElement | null {
       if (!mark) return null
-      const calls = stops.slice(1), errors = calls.flatMap(({ station, errorM }) => (errorM === null ? [] : [{ station, errorM }])).sort((a, b) => Math.abs(a.errorM) - Math.abs(b.errorM))
+      const calls = stops.slice(1), errors = calls.flatMap(({ station, errorM }, i) => (errorM === null ? [] : [{ station, errorM: offs.get(i + 1) ?? errorM }])).sort((a, b) => Math.abs(a.errorM) - Math.abs(b.errorM))
       const leg: ShiftLeg = {
         from, to, score: isWatched ? scoreWatch(watch.count) : total, called: calls.length, onTime: calls.filter(({ plan, fact }) => plan?.arriveS != null && fact.arriveS !== null && isOnTime(fact.arriveS - plan.arriveS)).length,
         meanM: errors.length > 0 ? errors.reduce((sum, { errorM }) => sum + Math.abs(errorM), 0) / errors.length : null, best: isWatched ? null : errors[0] ?? null, turn: null, ...(isWatched && { isAuto: true }),

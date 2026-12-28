@@ -101,6 +101,13 @@ test('车辆段：写了 metroYards 才收场线，正线、渡线和隧道里�
   assert.equal(edgeOf({ id: 1, refs: [1, 2], tags: { railway: 'rail', service: 'yard' } }, true)?.owner, undefined, '国铁的还是国铁')
 })
 
+test('车辆段：点名的联络线没标用途也收，当牵出线；没写 metroYards 照旧不收', () => {
+  const way = { id: 7, refs: [1, 2], tags: { railway: 'subway', bridge: 'yes', layer: '4' } }
+  assert.deepEqual([edgeOf(way, true), edgeOf(way, false, true)], [null, null])
+  const own = edgeOf(way, true, true)
+  assert.deepEqual([own?.owner, own?.role, own?.layer, own?.bridge], ['metro', 'spur', 4, true])
+})
+
 test('车辆段：场线进库就截到墙上，墙上一个门洞；库改成厂房，写明的用途和站房不动', () => {
   const ring: Step[] = [[steps(100), steps(-30)], [steps(100), steps(30)], [steps(300), steps(30)], [steps(300), steps(-30)]]
   const hall = (own: Partial<DraftBuilding> = {}): DraftBuilding => ({ ring, heightM: 17.5, heightLevel: 'inferred', use: 'slab', useLevel: 'inferred', ...own })

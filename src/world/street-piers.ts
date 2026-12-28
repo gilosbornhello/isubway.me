@@ -1,4 +1,4 @@
-import type { PierSpot } from '../line/pier-plan.ts'
+import type { PierPlan, PierSpot } from '../line/pier-plan.ts'
 import type { Flat, RealJunction, RealRoad, RealTrack } from '../line/street-tiles.ts'
 import type { Block } from './city-blocks.ts'
 import { METRO_HALF_M, type MetroRoom } from './main-rail-metro.ts'
@@ -14,6 +14,8 @@ const KERB_M = 0.3, JUNCTION_M = 9
 /** 两边的柱子：宽，离桥中线最近、最远 */
 export const LEG = { wideM: 1.2, fromM: 2, mostM: 24, stepM: 0.5 } as const
 export const SLIM_M = 1.4
+/** main-rail-metro.ts 里车体连顶上设备算到轨面以上这么高 */
+const CAR_M = 4
 /** 偏到这么近还在桥面底下，单立一根就够，不必跨过整条路去做门架；再偏一点的，两边都没有地方才用 */
 const UNDER_M = 3.5, ONE_SIDE_M = 5, BEAM_M = 1.6, CELL_M = 60
 
@@ -58,12 +60,16 @@ export function footOf({ x, z, turnRad }: Pick<Block, 'x' | 'z' | 'turnRad'>, al
 }
 /** 顺着桥 alongM 处，横着从 fromM 到 toM 的一根柱子或者一道横梁，碰不碰底下那条地铁的车。见 underTracks */
 export type Blocked = (alongM: number, fromM: number, toM: number, isBeam: boolean) => boolean
-/** 桥从另一条地铁上面过：柱子照国铁的限界让，横梁只要不碰车。topM 是墩顶高 */
-export function underTracks(metro: MetroRoom, topM: number, at: (alongM: number, asideM: number) => Flat): Blocked {
+/** 桥从另一条地铁上面过：柱子照国铁的限界让，横梁只要不碰车。topM 是墩顶高。
+ *  room 只有上海给：横梁离底下的轨面至少 beamM，让开接触网；柱子不立在底下那条线的站台上，也不隔着站台去够对面 */
+export function underTracks(metro: MetroRoom, topM: number, at: (alongM: number, asideM: number) => Flat, room?: { readonly beamM: number; isOnPlatform(at: Flat, topM: number): boolean }): Blocked {
   return (alongM, fromM, toM, isBeam) => {
-    if (!isBeam) return metro.hits(at(alongM, (fromM + toM) / 2), RAIL_HALF_M + (toM - fromM) / 2, 0, topM)
+    if (!isBeam) {
+      const asideM = (fromM + toM) / 2, steps = Math.ceil(Math.abs(asideM))
+      return metro.hits(at(alongM, asideM), RAIL_HALF_M + (toM - fromM) / 2, 0, topM) || (room !== undefined && Array.from({ length: steps + 1 }, (_, i) => (steps ? asideM * i / steps : 0)).some((by) => room.isOnPlatform(at(alongM, by), topM)))
+    }
     const count = Math.ceil(toM - fromM)
-    return Array.from({ length: count + 1 }, (_, i) => fromM + (toM - fromM) * i / count).some((asideM) => metro.hits(at(alongM, asideM), METRO_HALF_M, topM - BEAM_M, topM))
+    return Array.from({ length: count + 1 }, (_, i) => fromM + (toM - fromM) * i / count).some((asideM) => metro.hits(at(alongM, asideM), METRO_HALF_M, topM - BEAM_M - (room ? room.beamM - CAR_M : 0), topM))
   }
 }
 /** 这一根该立在哪。wideM 是横着桥的宽，at 是顺着桥、横着桥各走多远的地方。null 是都放不下，不画 */
@@ -89,5 +95,7 @@ export function standPier(pier: Block, { alongM, isSlim, legs }: PierSpot): Bloc
   const leg = (asideM: number): Block => ({ ...pier, ...footOf(pier, alongM, asideM), asideM, eastWestM: Math.min(pier.eastWestM, LEG.wideM), northSouthM: LEG.wideM, heightM: pier.heightM - BEAM_M })
   return [...legs.map(leg), { ...pier, ...footOf(pier, alongM, (first + second) / 2), asideM: (first + second) / 2, northSouthM: Math.abs(second - first) + LEG.wideM, heightM: BEAM_M, baseM: pier.heightM - BEAM_M }]
 }
+/** 全城那一层照存好的摆，piers 照 piersAlong 给的次序来。根数和算的时候不同就照原样立：套错了会立到别的轨道中间 */
+export const standFar = (piers: readonly Block[], plan: PierPlan | null): readonly Block[] => (!plan || (plan.count ?? piers.length) !== piers.length ? piers : piers.flatMap((pier, i) => { const spot = plan.far.get(i); return spot ? standPier(pier, spot) : spot === null ? [] : [pier] }))
 /** piers 照 piersAlong 给的来 */
 export const piersOffRoads = (piers: readonly Block[], ground: GroundMap): Block[] => piers.flatMap((pier) => { const spot = findSpot(pier.northSouthM, (alongM, asideM) => footOf(pier, alongM, asideM), ground); return spot ? standPier(pier, spot) : [] })

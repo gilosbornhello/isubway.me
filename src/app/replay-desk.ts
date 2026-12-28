@@ -1,7 +1,7 @@
 import type { Grip } from '../core/metro-grip.ts'
 import type { MetroRules, MetroSide } from '../core/metro.ts'
 import { createReplayBar, VIEWS, type ReplayView } from '../ui/replay.ts'
-import { limitsOf, tripLimits } from '../line/metro-limits.ts'
+import { inferredOf, limitsOf, tripLimits } from '../line/metro-limits.ts'
 import type { TripPlan } from '../line/metro-drive.ts'
 import type { CameraPose, ZoomScene } from '../world/zoom.ts'
 import type { Tape, TripRecord } from './journal.ts'
@@ -50,7 +50,7 @@ export function openReplay({ page, record, tape, plan, rules, lengthM, sides, lo
   const look = (next: ReplayView): void => { view = next; page.classList.toggle('is-on-platform', next === 'platform'); onView(next) }
   const run = createReplayRun(film, { onPlay: () => run.play(!run.isPlaying), onView: () => look(VIEWS[(VIEWS.indexOf(view) + 1) % VIEWS.length] ?? 'outside') })
   const samples = points.map(([m, speedKmh, limitKmh, handle, atS]) => ({ m, speedKmh, limitKmh, handle, atS }))
-  const bar = createReplayBar({ samples, stops: stops.map(({ station, m, errorM }) => ({ m, station, name: nameOf(station), errorM })), lengthS: run.lengthS, isLimitInferred: limitsOf(setup.route).rows.some(([, , , source]) => source === undefined) }, {
+  const bar = createReplayBar({ samples, stops: stops.map(({ station, m, errorM }) => ({ m, station, name: nameOf(station), errorM })), lengthS: run.lengthS, isLimitInferred: inferredOf(limitsOf(setup.route)) }, {
     onPlay: () => run.play(!run.isPlaying), onRate: run.setRate, onView: look, onSeek(timeS) { run.seek(timeS); onSeek() }, onClose,
   })
   page.append(bar.node)

@@ -19,3 +19,10 @@ test('不动的：入口、只有一处要的、搭城市和后台线程要的�
   const own = togetherIn(graph, ROOTS)
   for (const id of ['首页', '全网', '只有首页要', '只有全网要', '城市', '线路', '树', '路上的事', '资料']) assert.equal(own.get(id), undefined, id)
 })
+
+test('搭城市的分成两块：分出去的那块不反过来引用剩下的，别处也要的、要等资料的不带', () => {
+  const links: Record<string, string[]> = { ...LINKS, 城市: ['线路', '车外', '街道'], 车外: ['轨道', '树', '供电', '线路'], 轨道: ['颜色'], 供电: ['资料'], 颜色: [], 街道: ['颜色', '轨道'] }
+  const own = togetherIn({ ...graph, to: new Map(Object.entries(links)) }, { ...ROOTS, outside: '车外' }), split = [...own].flatMap(([id, name]) => (name === 'exterior' ? [id] : []))
+  assert.deepEqual(split.sort(), ['车外', '轨道', '颜色', '供电'].sort())
+  for (const id of split) for (const next of links[id] ?? []) assert.ok(next !== '城市' && next !== '街道', `${id} → ${next}`)
+})

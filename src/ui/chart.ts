@@ -13,8 +13,8 @@ export interface ChartData {
   readonly isPreviousStale?: boolean
   /** 虚线是哪一遍。不写是「上次」 */
   readonly previousName?: string | undefined
-  /** 限速是推定的，图例上要写明 */
-  readonly isLimitInferred?: boolean
+  /** 限速是推定的，图例上要写明。partly 是有的段有公开资料 */
+  readonly isLimitInferred?: boolean | 'partly'
   /** 回看时和录像连在一起：玩家挪了游标就告诉它，它也能挪游标 */
   readonly link?: { readonly onMove: (m: number) => void; bind(moveTo: (m: number) => void): void }
 }
@@ -57,7 +57,7 @@ export function createChart({ samples, stops, previous, isPreviousStale = false,
   const place = el('span', 'chart-place'), speed = el('strong', ''), last = el('span', ''), allowed = el('span', ''), lever = el('span', '')
   const reading = el('p', 'chart-reading', place, speed, last, allowed, lever)
   const legend = el('p', 'chart-legend', el('span', 'chart-key is-now', words.now), ...(previous ? [el('span', 'chart-key is-before', previousName)] : []),
-    ...(known === 'none' ? [] : [el('span', 'chart-key is-limit', isLimitInferred ? words.limitInferred : words.limit)]), el('span', 'chart-unit', words.unit))
+    ...(known === 'none' ? [] : [el('span', 'chart-key is-limit', isLimitInferred === 'partly' ? words.limitPartly : isLimitInferred ? words.limitInferred : words.limit)]), el('span', 'chart-unit', words.unit))
   const remarks = [previous ? (isPreviousStale ? words.staleBefore : '') : link ? '' : words.noBefore, words.limitMissing[known]].filter(Boolean).join('')
 
   const x = (m: number): number => (m - range.fromM) / (range.toM - range.fromM) * WIDTH, y = (kmh: number): number => HEIGHT - kmh / top * HEIGHT

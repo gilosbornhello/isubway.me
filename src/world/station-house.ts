@@ -1,3 +1,5 @@
+import { isShanghai } from '../line/city-facts.ts'
+import { HEIGHT_M } from './city-heights.ts'
 import type { Hall } from './station-hall.ts'
 import { shade, type Kit, type Spot } from './station-pen.ts'
 import { bays, type Paint } from './station-walls.ts'
@@ -31,11 +33,13 @@ function widthOf(hall: Hall): readonly [number, number] {
   const edges = [-4.5, 4.5, ...hall.sides.map(({ side, farM }) => side * farM), ...(hall.across ? [hall.across.side * hall.across.farM] : []), ...(hall.trackM === null ? [] : [hall.trackM + Math.sign(hall.trackM) * 2.6]), ...hall.idleM.map((m) => m + Math.sign(m) * 2.6), ...(hall.bypassM === null ? [] : [hall.bypassM + 1.8])]
   return [Math.min(...edges), Math.max(...edges)]
 }
+/** 站台离地比这还高，底下还有一条线的站台，两条线合用吊在底下那座桥下面的站厅。上海只有罗山路 16 号线这样。推定 */
+const UPPER_M = 17
 function drawHangingHouse(kit: Kit, hall: Hall, paint: Paint, footM: number): void {
   const { middleM, design: { style } } = hall, [left, right] = widthOf(hall), halfM = Math.min(HOUSE.halfM, (hall.toM - hall.fromM) * HOUSE.halfShare), range = { fromM: middleM - halfM, toM: middleM + halfM }
-  const storeys = style.sights.includes('tall') ? 2 : 1, wanted = HOUSE.topM - HOUSE.storeyM * storeys, floorM = wanted - footM < 1.8 ? footM : wanted
+  const storeys = style.sights.includes('tall') ? 2 : 1, hangM = HOUSE.topM - (isShanghai() && -footM > UPPER_M ? -footM - HEIGHT_M.elevated : 0), wanted = hangM - HOUSE.storeyM * storeys, floorM = wanted - footM < 1.8 ? footM : wanted
   for (let i = 0; i < storeys; i++) {
-    const high = HOUSE.topM + (floorM - HOUSE.topM) * i / storeys, low = HOUSE.topM + (floorM - HOUSE.topM) * (i + 1) / storeys
+    const high = hangM + (floorM - hangM) * i / storeys, low = hangM + (floorM - hangM) * (i + 1) / storeys
     for (const [at, into] of [[left, -1], [right, 1]] as const) windowWall(kit, hall, range.fromM, range.toM, at, into, [low, high], paint)
     for (const m of [range.fromM, range.toM]) {
       kit.face([m, left, low], [m, right, low], [m, right, high], [m, left, high], shade(paint.wall, 0.84))
@@ -46,7 +50,7 @@ function drawHangingHouse(kit: Kit, hall: Hall, paint: Paint, footM: number): vo
   kit.sheet(range, [[left, floorM], [right, floorM]], [shade(paint.stone, 0.62)])
   if (style.sights.includes('glasshouse')) drawFoldedGlass(kit, hall, range.fromM, range.toM, [left, right], floorM, paint)
   // 桥面下的站厅外沿探出一圈檐
-  for (const [a, b] of [[left - 0.9, left], [right, right + 0.9]] as const) kit.box({ fromM: range.fromM - 1, toM: range.toM + 1 }, [a, b], [HOUSE.topM - 0.05, HOUSE.topM + 0.2], paint.roof)
+  for (const [a, b] of [[left - 0.9, left], [right, right + 0.9]] as const) kit.box({ fromM: range.fromM - 1, toM: range.toM + 1 }, [a, b], [hangM - 0.05, hangM + 0.2], paint.roof)
   if (floorM > footM + 0.5) for (const sign of [-1, 1]) for (const [at, into] of [[left, -1], [right, 1]] as const) drawStairTower(kit, sign, middleM + sign * (halfM - 3), at, into, floorM, (m) => hall.footAt(m), paint)
 }
 /** 出入口的楼梯：先从站厅探出来，再顺着街斜下去，盖着顶 */

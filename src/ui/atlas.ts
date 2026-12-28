@@ -1,5 +1,7 @@
 import { fullKeys } from './full-screen.ts'
+import { isShanghai } from '../line/city-facts.ts'
 import { linesFor } from '../line/joined-lines.ts'
+import { lineRides } from '../line/metro-rides.ts'
 import type { MetroLine, MetroRoute, ShanghaiNetwork, Structure } from '../line/shanghai-schema.ts'
 import { button, el, openDialog } from './start.ts'
 import { text, type ShownStructure } from './text.zh.ts'
@@ -21,7 +23,7 @@ export interface AtlasActions extends ZoomActions {
   readonly onFlat: () => void
   readonly onReset: () => void
   readonly onDrive: () => void
-  /** 到全网驾驶去开正在看的这条交路 */
+  /** 上海直接坐进正在看的这条线的驾驶室；别的城到全网驾驶，选好这条交路 */
   readonly onMetro: () => void
   readonly onExit: () => void
   /** 点了角上的「资料来源」 */
@@ -80,10 +82,10 @@ export function openAtlas(root: HTMLElement, { network, colourOf, rates, credit:
     chip.classList.toggle('is-drivable', drivable.has(id))
     return chip
   }
-  const routes = el('div', 'atlas-routes'), stops = el('ol', 'atlas-stops'), title = el('h2', 'atlas-title'), metro = button(words.toMetro, 'menu-secondary atlas-metro', actions.onMetro), grade = el('p', 'atlas-grade')
+  const routes = el('div', 'atlas-routes'), stops = el('ol', 'atlas-stops'), title = el('h2', 'atlas-title'), isDirect = isShanghai(), metro = button(isDirect ? words.toCab : words.toMetro, `${isDirect ? 'menu-primary' : 'menu-secondary'} atlas-metro`, actions.onMetro), grade = el('p', 'atlas-grade')
   routes.setAttribute('role', 'group')
   routes.setAttribute('aria-label', words.direction)
-  const drive = button(words.drive, 'menu-primary atlas-drive', actions.onDrive)
+  const drive = button(words.drive, 'menu-secondary atlas-drive', actions.onDrive)
   const panel = el('aside', 'atlas-panel',
     el('header', 'atlas-head', el('h1', '', words.title), button(words.exit, 'menu-secondary atlas-exit', actions.onExit)),
     el('div', 'atlas-lines', ...chips.values()), el('p', 'atlas-legend', words.legend),
@@ -136,13 +138,13 @@ export function openAtlas(root: HTMLElement, { network, colourOf, rates, credit:
     if (route.id === shownRoute) return
     shownRoute = route.id
     shownAt = ''
-    const line = lines.find(({ id }) => id === route.line), canDrive = drivable.has(route.line)
+    const line = lines.find(({ id }) => id === route.line), canDrive = drivable.has(route.line), trip = isDirect ? lineRides().find(({ id }) => id === route.line)?.stations : undefined
     page.style.setProperty('--line', colourOf(route.line))
     const joined = linesFor(network, route)
     for (const [id, chip] of chips) chip.setAttribute('aria-pressed', String(joined.includes(id)))
     write(title, joined.map((id) => lines.find((own) => own.id === id)?.name.zh ?? id).join('、'))
-    metro.setAttribute('aria-label', words.toMetroLabel(line?.name.zh ?? route.line))
-    write(grade, canDrive ? words.canDrive : words.roamOnly)
+    metro.setAttribute('aria-label', (isDirect ? words.toCabLabel : words.toMetroLabel)(line?.name.zh ?? route.line))
+    write(grade, trip ? words.cabTrip(trip[0] ?? '', trip.at(-1) ?? '') + (canDrive ? words.canDrive : '') : words.roamOnly)
     drive.hidden = !canDrive
     routes.replaceChildren(...network.routes.filter(({ line: own }) => own === route.line).map((other) => {
       const node = button(words.routeName(other.loop, nameOf(other.stops[0]?.station ?? ''), nameOf(other.stops.at(-1)?.station ?? '')), 'atlas-route', () => actions.onRoute(other.id))

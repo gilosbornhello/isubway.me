@@ -153,6 +153,16 @@ describe('正式页面', { concurrency: 1 }, () => {
     await context.close()
   })
 
+  test('逐站查来的资料没有读到：卡片照样打得开，界面不说，控制台只留一条错', async () => {
+    const { page, context, problems } = await openHome(browser, SMALL, (own) => own.route('**/assets/**/research-*.json', (route) => route.fulfill({ status: 404, body: '' })))
+    await enterMetro(page)
+    await pick(page, { line: '1 号线', route: '莘庄 → 富锦路' })
+    await openCard(page)
+    assert.doesNotMatch(await page.locator('body').innerText(), /没有读到/)
+    assert.equal(problems.filter((own) => /^逐站查来的资料没有读到，卡片上先少几项/.test(own)).length, 1, problems.join('\n'))
+    await context.close()
+  })
+
   test('三站挑战：资料条带公开和推定，暂停页打开衡山路的卡，内容与资料一致', async () => {
     const { page, context, problems } = await openHome(browser, LARGE)
     await page.getByRole('radio', { name: '体验' }).check()

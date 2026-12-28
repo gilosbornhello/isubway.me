@@ -39,7 +39,7 @@ export const resultText = {
 
   chart: {
     title: '速度曲线',
-    now: '本次', before: '上次', limit: '允许速度', limitInferred: '允许速度（推定）',
+    now: '本次', before: '上次', limit: '允许速度', limitInferred: '允许速度（推定）', limitPartly: '允许速度（部分推定）',
     /** 画不出红线时要说明 */
     limitMissing: { all: '', some: '有几段限速未知，那里不画红线。', none: '限速未知，不画红线。' } satisfies Record<LimitKnown, string>,
     noBefore: '还没有上一趟的曲线。',

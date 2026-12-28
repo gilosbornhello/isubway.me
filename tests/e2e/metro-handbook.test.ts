@@ -152,7 +152,7 @@ describe('司机手册', () => {
     await openBook(page)
     await click(page, '城市护照')
     assert.equal(await page.locator('.book-stamps .is-driven').count(), 1)
-    assert.match(await read(page, '.book-count'), /上海 1\/20.*一共盖了 2 个章/)
+    assert.match(await read(page, '.book-count'), /上海 1\/21.*一共盖了 2 个章/)
     assert.match(await read(page, '.book-trips'), /深圳 1\/17/)
     await shoot(page, 'l-城市护照')
     for (const size of [{ width: 844, height: 390 }, { width: 1440, height: 900 }]) {

@@ -33,14 +33,15 @@ const root = fileURLToPath(new URL('../../', import.meta.url)), folder = mkdtemp
 const PORTS = { 不瘦: 4171, 瘦: 4172 } as const
 type Side = keyof typeof PORTS
 const SIDES = ['不瘦', '瘦'] as const
-const TIGHT = 'itrain-tight-data'
-/** 两边只差名字里带 slim 的几个插件，和重新编码资料的那一个。正式构建怎么分块是照首页排的，测试页的入口不同，照搬会互相等，所以不用；画面和分块无关 */
+/** 重新编码资料的，和把属性名换短的 */
+const MORE = ['itrain-tight-data', 'itrain-short-names']
+/** 两边只差名字里带 slim 的几个插件，和上面两个。正式构建怎么分块是照首页排的，测试页的入口不同，照搬会互相等，所以不用；画面和分块无关 */
 async function make(side: Side) {
   const { config } = await loadConfigFromFile({ command: 'build', mode: 'production' }, join(root, 'vite.config.ts')) ?? assert.fail('没有构建配置')
   const plugins = (config.plugins as Plugin[]).filter(({ name }) => side === '瘦' || !name.includes('slim')), outDir = join(folder, side === '瘦' ? 'slim' : 'plain') // 配置里只写了单个的插件
   assert.equal((config.plugins as Plugin[]).length - plugins.length, side === '瘦' ? 0 : 3)
-  assert.ok(plugins.some(({ name }) => name === TIGHT), '没有重新编码的插件，改名了？')
-  await build({ ...config, root, configFile: false, logLevel: 'error', plugins: side === '瘦' ? plugins : plugins.filter(({ name }) => name !== TIGHT), build: { ...config.build, outDir, emptyOutDir: true, manifest: false, rolldownOptions: { ...config.build?.rolldownOptions, input: { slim: join(root, 'tests/e2e/slim.entry.ts') }, output: { ...config.build?.rolldownOptions?.output as object, codeSplitting: true, entryFileNames: '[name].js' } } } })
+  for (const own of MORE) assert.ok(plugins.some(({ name }) => name === own), `没有 ${own}，改名了？`)
+  await build({ ...config, root, configFile: false, logLevel: 'error', plugins: side === '瘦' ? plugins : plugins.filter(({ name }) => !MORE.includes(name)), build: { ...config.build, outDir, emptyOutDir: true, manifest: false, rolldownOptions: { ...config.build?.rolldownOptions, input: { slim: join(root, 'tests/e2e/slim.entry.ts') }, output: { ...config.build?.rolldownOptions?.output as object, codeSplitting: true, entryFileNames: '[name].js' } } } })
   writeFileSync(join(outDir, 'index.html'), '<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><script type="module" src="/slim.js"></script>')
   return preview({ root, configFile: false, logLevel: 'error', build: { outDir }, preview: { host: '127.0.0.1', port: PORTS[side], strictPort: true } })
 }

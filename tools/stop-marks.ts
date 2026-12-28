@@ -102,8 +102,11 @@ const HEAD = {
 
 export interface MarkRow { readonly key: string; readonly station: string; readonly m: number; readonly seen: Seen; readonly mark: StopMark }
 export interface Built { readonly pack: MarkPack; readonly rows: readonly MarkRow[] }
-export function buildMarks(): Built {
-  const network = JSON.parse(readFileSync(url('network'), 'utf8')) as ShanghaiNetwork, { elements } = JSON.parse(readFileSync(PLATFORMS_URL, 'utf8')) as SourceFile, { drawn } = createShanghaiRoutes({ ...network, hash: undefined }), { toLocal } = createProjection(network.origin)
+/** 算哪张网、用哪份外形。另外加开的线自己带一份来，算法同一套 */
+export interface MarkInput { readonly network: ShanghaiNetwork; readonly shapes: Pick<SourceFile, 'elements'>; readonly tailWays: Readonly<Record<string, readonly number[]>>; readonly trainM: (route: string) => number }
+const shanghaiInput = (): MarkInput => ({ network: JSON.parse(readFileSync(url('network'), 'utf8')) as ShanghaiNetwork, shapes: JSON.parse(readFileSync(PLATFORMS_URL, 'utf8')) as SourceFile, tailWays: TAIL_WAYS, trainM: (route) => fleetOf(route).lengthM })
+export function buildMarks({ network, shapes: { elements }, tailWays, trainM }: MarkInput = shanghaiInput()): Built {
+  const { drawn } = createShanghaiRoutes({ ...network, hash: undefined }), { toLocal } = createProjection(network.origin)
   const placed = elements.map(({ id, tags, line = [] }) => ({ id, tags, line: unpackLine(line).map((at): Spot => { const { x, y } = toLocal(decodeGeo(at)); return { x, z: -y } }) }))
   const shapes = placed.filter(({ tags }) => isPlatform(tags)).map(({ id, line }): Shape => ({ way: id, spots: edgeOf(line) })), own = new Set(network.lines.map(({ id }) => id))
   const paths = network.routes.flatMap((info) => [undefined, info.through?.services[0]].flatMap((service, i) => (i === 1 && service === undefined ? [] : [{ info, service, route: drawn.route(info.id, service) }])))
@@ -115,10 +118,10 @@ export function buildMarks(): Built {
     const facing = found.get(pathKey(back.id, back.isThrough))?.get(station)?.find(({ nearM }) => nearM < RULE.nearM)?.way
     const platform = candidates.find(({ nearM }) => nearM < RULE.nearM) ?? candidates.find(({ way, nearM }) => way === facing && nearM < RULE.sharedM) ?? null
     const a = spotAt(route, stop.m), b = there && spotAt(back, there.m)
-    return { lengthM: fleetOf(route.id).lengthM, gapM: b ? (a.x - b.x) * a.sin - (a.z - b.z) * a.cos : null, platform }
+    return { lengthM: trainM(route.id), gapM: b ? (a.x - b.x) * a.sin - (a.z - b.z) * a.cos : null, platform }
   }
   const tails: Record<string, StopTail> = {}
-  for (const [id, ways] of Object.entries(TAIL_WAYS)) {
+  for (const [id, ways] of Object.entries(tailWays)) {
     const route = drawn.route(id), end = route.poseAt(route.lengthM), points: Spot[] = [{ x: end.x, z: end.z }]
     let runM = 0
     for (const way of ways) {

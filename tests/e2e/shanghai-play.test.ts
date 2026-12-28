@@ -20,13 +20,13 @@ async function hear(page: Page): Promise<string[]> {
 }
 
 describe('上海玩法', () => {
-  test('专项练习：19 条地铁轻轨和磁浮一个选单，写清哪一段多长；小屏放得下；挑平时没有的 16 号线就开 16 号线', { timeout: 120_000 }, async () => {
+  test('专项练习：19 条地铁轻轨、磁浮和市域机场线一个选单，写清哪一段多长；小屏放得下；挑平时没有的 16 号线就开 16 号线', { timeout: 120_000 }, async () => {
     const { page, end } = await visit()
     await click(page, /^练习和值守/)
     const where = page.getByLabel('在哪条线')
     await where.waitFor()
     const names = await where.locator('option').allInnerTexts()
-    assert.equal(names.length, 20)
+    assert.equal(names.length, 21)
     for (const name of names) assert.match(name, /^.+线：.+ → .+，[\d.]+ 公里$/)
     for (const size of [PHONE, DESK]) {
       await page.setViewportSize(size)

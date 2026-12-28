@@ -358,7 +358,7 @@ export function* growTile(raw: StreetTile, room: Room): Generator<void, Grown> {
   yield* bushesOf(paving, tile, room, things)
   yield
   // 新排的场地上，原来零散撒的都让开；围墙只在内部路穿过的地方留口
-  const isDry = ({ x, z }: Flat): boolean => !room.isInLake(x, z)
+  const isDry = ({ x, z }: Flat): boolean => !room.isInLake(x, z) && !room.isInBore?.(x, z)
   const stays = (thing: Placement): boolean => (ON_YARD.includes(thing.kind) ? !filled.isDrive(thing) : !filled.isLaid(thing) && !isInYard(thing))
   const isRight = (thing: Placement): boolean => !(NOT_AT_SHOP.includes(thing.kind) && isAtShop(shops, thing.x, thing.z)) && !((thing.kind === 'wall' || thing.kind === 'fence' || thing.kind === 'hedge') && isInBare(thing)) && !isAcrossRail(thing, room)
   return {

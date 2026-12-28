@@ -6,6 +6,7 @@ import { createMeter, type Meter } from '../core/metro-meter.ts'
 import { idealRunS, plannedRunS } from '../core/metro-score.ts'
 import { startOf, type MetroRules, type MetroSnapshot, type MetroState } from '../core/metro.ts'
 import type { TripPlan } from '../line/metro-drive.ts'
+import type { Pace } from '../ui/metro-guide.ts'
 import type { Fleet } from '../line/metro-fleet.ts'
 import { limitsOf, tripLimits } from '../line/metro-limits.ts'
 import { dutyStart, DUTY_STOPS, energyRuleOf, practiceRules } from '../line/metro-practice.ts'
@@ -15,7 +16,7 @@ import { createDrillCard, describeDuty, openDrillEnd } from '../ui/practice.ts'
 import { practiceText as words } from '../ui/text.practice.zh.ts'
 import { createDrillStore } from './drill-store.ts'
 import { createDutyWatch, type DutyWatch } from './metro-watch-run.ts'
-import { tookS, type PacePlan } from './metro-pace.ts'
+import { savingPace, softPace, steadyPace, tookS, type PacePlan } from './metro-pace.ts'
 import type { EventWatch } from './metro-events-run.ts'
 import { bestName, type MetroTask } from './metro-task.ts'
 
@@ -27,7 +28,7 @@ const SHOW_TICKS = 90
 const GAIN_MS = 0.002
 const MOVING_MS = 8
 
-export interface TaskSay { /** 该说的话 */ readonly line: string | null; /** 连「该刹车了」也换掉 */ readonly isWhole: boolean; /** 还不该关门，键先不亮 */ readonly isEarly?: boolean }
+export interface TaskSay { /** 该说的话 */ readonly line: string | null; /** 连「该刹车了」也换掉 */ readonly isWhole: boolean; /** 还不该关门，键先不亮 */ readonly isEarly?: boolean; /** 按时到站和最省电：开到多快正好 */ readonly pace?: Pace }
 export interface TaskDesk {
   readonly task: MetroTask
   /** 在哪条交路、从哪站附近、往前停几站 */
@@ -60,11 +61,11 @@ export function createTaskDesk(page: HTMLElement, window: HTMLElement, task: Met
   if (!ride) throw new Error(`${task.line} 没有短程`)
   const id: DrillId | null = task.kind === 'drill' ? task.id : null, isBlind = id === 'blind', name = bestName(id ?? 'duty', task.line, task.sky.weather)
   let plan: TripPlan | null = null, meter: Meter | null = null, last: MetroSnapshot | null = null, plannedS = 0, makeMeter = (): Meter | null => null
-  let seed = freshSeed(), tries: TryResult[] = [], stoppedTick: number | null = null, hasMoved = false, duty: DutyWatch | null = null, pacing: PacePlan | null = null, isGaining = false
+  let seed = freshSeed(), tries: TryResult[] = [], stoppedTick: number | null = null, hasMoved = false, duty: DutyWatch | null = null, pacing: PacePlan | null = null, isGaining = false, paceAt: ReturnType<typeof steadyPace> | null = null
   page.classList.toggle('is-blind', isBlind)
   if (id) window.querySelector('.metro-limit')?.append(card.node)
 
-  const newTry = (): void => { stoppedTick = null; hasMoved = false; last = null; meter = makeMeter() }
+  const newTry = (): void => { stoppedTick = null; hasMoved = false; last = null; paceAt = !pacing?.rules.glide ? null : id === 'ontime' ? steadyPace(pacing, plannedS) : id === 'eco' ? savingPace(pacing, plannedS, mostS()) : id === 'smooth' ? softPace(pacing, plannedS) : null; meter = makeMeter() }
   const mostS = (): number => plannedS * practiceRules.timeShare
   /** 门已经关好，马上能走 */
   function begins(): MetroState {
@@ -112,7 +113,9 @@ export function createTaskDesk(page: HTMLElement, window: HTMLElement, task: Met
       if (id) {
         card.update(cardOf(id, now))
         const { say } = words
-        if (!isAligning(id)) return { line: now.v === 0 && !hasMoved ? say.begin[id as 'eco' | 'smooth' | 'ontime'] : null, isWhole: false }
+        // 地铁松了手自己滑，早晚看小牌子就行；磁浮一路推着，得说开多快
+        const own = now.v > 0 && stoppedTick === null ? paceAt?.(now, meter?.read().runS ?? 0) : null
+        if (!isAligning(id)) return { line: now.v === 0 && !hasMoved ? (pacing?.rules.glide ? say.beginGlide : say.begin)[id as 'eco' | 'smooth' | 'ontime'] : null, isWhole: false, ...(own && { pace: own }) }
         if (stoppedTick !== null) return { line: say.stopped(tries.at(-1)?.errorM ?? null), isWhole: true }
         return { line: say[id as 'align' | 'blind'](words.card.tries(tries.length + 1, TRIES[id])), isWhole: true }
       }

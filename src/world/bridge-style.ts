@@ -8,7 +8,7 @@ import type { Block } from './city-blocks.ts'
 import { createBars } from './city-bridge.ts'
 import type { Deck, Flat, Point, Rgb } from './city-geometry.ts'
 import { bridgeRuns } from './city-viaducts.ts'
-import { inkOf } from './city-style.ts'
+import { inkRgb } from './city-style.ts'
 import { ticks, type Range } from './frame.ts'
 
 // 一座城自己的高架桥：哪一段是哪一种，柱子立在哪，全市那一份怎么画。列车近旁的一份见 rail-bridge-own.ts。
@@ -113,11 +113,10 @@ export function partsOf(at: (m: number) => Flat, { fromM, toM }: Range): { reado
   return out
 }
 
-const rgbOf = (hex: string): Rgb => { const v = inkOf(hex); return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255] }
 /** 桥墩的色调一格里，0 是原来的素混凝土，往上依次是第几种桥 */
 const toneOf = (kind: BridgeKind): number => (kinds.indexOf(kind) + 1) / 8
 /** 着色器里桥墩的颜色 */
-export const pierInk = (old: string): string => (kinds.length === 0 ? old : `(${kinds.reduceRight((rest, { pier }, i) => `fract(vCode) > ${((i + 0.5) / 8).toFixed(4)} && fract(vCode) < ${((i + 1.5) / 8).toFixed(4)} ? vec3(${rgbOf(pier).map((v) => v.toFixed(3)).join()}) : ${rest}`, old)})`)
+export const pierInk = (old: string): string => (kinds.length === 0 ? old : `(${kinds.reduceRight((rest, { pier }, i) => `fract(vCode) > ${((i + 0.5) / 8).toFixed(4)} && fract(vCode) < ${((i + 1.5) / 8).toFixed(4)} ? vec3(${inkRgb(pier).map((v) => v.toFixed(3)).join()}) : ${rest}`, old)})`)
 
 /** 一排柱子：在哪条股道的中线上，朝哪，最左、最右一股道离它多远 */
 export interface Bent extends Point { readonly kind: BridgeKind; readonly by: readonly [number, number]; readonly turnRad: number; /** 写明的第几段、第几排 */ readonly span: number | undefined; readonly bent: number }
@@ -172,7 +171,7 @@ function trussesOf(bents: readonly Bent[]): BufferGeometry | null {
     const from = on[i - 1], { truss } = to.kind
     if (!from || !truss || from.span !== to.span || to.bent !== from.bent + 1) return
     // 两孔之间留一道缝
-    const a = middleOf(from), b = middleOf(to), along = b.clone().sub(a), longM = along.length(), count = Math.max(3, Math.round(longM / truss.panelM)), side = new Vector3().crossVectors(along, up).normalize(), tint = rgbOf(to.kind.color)
+    const a = middleOf(from), b = middleOf(to), along = b.clone().sub(a), longM = along.length(), count = Math.max(3, Math.round(longM / truss.panelM)), side = new Vector3().crossVectors(along, up).normalize(), tint = inkRgb(to.kind.color)
     const at = (k: number, x: number, y: number): Vector3 => a.clone().addScaledVector(along, 0.006 + 0.988 * k / count).addScaledVector(side, x * truss.halfM).addScaledVector(up, y)
     for (const x of [-1, 1]) {
       bars.bar(at(0, x, -truss.footM), at(count, x, -truss.footM), side, 0.5, 0.8, tint)
@@ -248,13 +247,13 @@ export function* ownBridges(tracks: readonly (readonly Point[])[], thin: (line: 
       wentM += longM
     }
   }
-  const decks = pieces.filter(({ points }) => points.length > 1).map(({ kind, points, depths }): Deck => ({ points: (isVault(kind) ? points : thin(points)).map((p) => ({ ...p, y: p.y - SUNK_M })), halfM: kind.farM, depthM: kind.lowM[0] - SUNK_M, color: rgbOf(kind.color), ...(isVault(kind) && { depths }) }))
+  const decks = pieces.filter(({ points }) => points.length > 1).map(({ kind, points, depths }): Deck => ({ points: (isVault(kind) ? points : thin(points)).map((p) => ({ ...p, y: p.y - SUNK_M })), halfM: kind.farM, depthM: kind.lowM[0] - SUNK_M, color: inkRgb(kind.color), ...(isVault(kind) && { depths }) }))
   for (const own of pieces) {
     const { kind, points } = own, [a, b] = [points[0], points.at(-1)]
     if (!kind.isSingle || !a || !b) continue
     // 大梁高出桥面的那一截，只在整座桥的两边，两股道中间没有
     const longM = Math.hypot(b.x - a.x, b.z - a.z) || 1, nx = (a.z - b.z) / longM, nz = (b.x - a.x) / longM, [mate = 0] = pieces.flatMap((twin) => { const [c, d] = [twin.points[0], twin.points.at(-1)]; if (twin === own || twin.kind !== kind || !c || !d) return []; const off = ((c.x + d.x - a.x - b.x) * nx + (c.z + d.z - a.z - b.z) * nz) / 2; return Math.abs(off) < TWIN_M ? [off] : [] })
-    for (const side of [-1, 1]) if (side * mate <= 0) decks.push({ points: thin(points).map((p) => ({ x: p.x + nx * side * (kind.sideM - 0.16), z: p.z + nz * side * (kind.sideM - 0.16), y: p.y + kind.edge.topM - 0.05 })), halfM: 0.13, depthM: kind.edge.topM + SUNK_M, color: rgbOf(kind.edge.color) })
+    for (const side of [-1, 1]) if (side * mate <= 0) decks.push({ points: thin(points).map((p) => ({ x: p.x + nx * side * (kind.sideM - 0.16), z: p.z + nz * side * (kind.sideM - 0.16), y: p.y + kind.edge.topM - 0.05 })), halfM: 0.13, depthM: kind.edge.topM + SUNK_M, color: inkRgb(kind.edge.color) })
   }
   yield
   const piers: Block[] = []

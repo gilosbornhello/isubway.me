@@ -9,7 +9,7 @@ const words = dutyText.replay
 export type ReplayView = 'cab' | 'outside' | 'platform'
 export const VIEWS: readonly ReplayView[] = ['outside', 'platform', 'cab']
 const RATES = [1, 2, 4, 8] as const
-export interface ReplayBarData { readonly samples: readonly CurveSample[]; readonly stops: readonly CurveStop[]; readonly lengthS: number; readonly isLimitInferred: boolean }
+export interface ReplayBarData { readonly samples: readonly CurveSample[]; readonly stops: readonly CurveStop[]; readonly lengthS: number; readonly isLimitInferred: boolean | 'partly' }
 export interface ReplayBarActions { readonly onPlay: () => void; readonly onRate: (rate: number) => void; readonly onView: (view: ReplayView) => void; readonly onSeek: (timeS: number) => void; readonly onClose: () => void }
 export interface ReplayBar { readonly node: HTMLElement; update(state: { readonly timeS: number; readonly x: number; readonly isPlaying: boolean; readonly rate: number; readonly view: ReplayView }): void }
 

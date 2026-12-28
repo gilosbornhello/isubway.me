@@ -9,7 +9,6 @@ import { doorOf } from '../src/line/metro-doors.ts'
 import { servicesOf, type ServiceId } from '../src/line/metro-fleet.ts'
 import { gateCounts } from '../src/line/metro-gates.ts'
 import { createShanghaiRoutes } from '../src/line/shanghai-route.ts'
-import type { ShanghaiNetwork } from '../src/line/shanghai-schema.ts'
 import { besideTracks } from '../src/line/station-tracks.ts'
 import { createStationStyles } from '../src/line/station-styles.ts'
 import { createTrackHeights } from '../src/world/city-heights.ts'
@@ -19,7 +18,7 @@ import { createBesides } from '../src/world/rail-beside.ts'
 import { GATE_HALF_M, gateRows, type Row } from '../src/world/station-gates.ts'
 import { designStops, hallOf } from '../src/world/station-hall.ts'
 import { createTrain, layoutTrain } from '../src/world/station.ts'
-import { readRise } from './city-rise.ts'
+import { openNetwork } from './open-network.ts'
 
 // 上海全网每一排站台门离车体多远。用画面上同一套中线、站台和车：先看停稳时整列车，再看进出站时车身从头到尾扫过去。
 // 小于 0 的那一排先不画，写进 data/shanghai/gate-gaps.json。--check 只核对，--table 逐排列出。
@@ -54,8 +53,8 @@ function nearest(frame: TrackFrame, p: Vector3, guessM: number): { readonly m: n
 const isStraight = (frame: TrackFrame, fromM: number, toM: number): boolean => { const first = frame.at(fromM).heading; for (let m = fromM; m <= toM; m += 5) if (Math.abs(wrap(frame.at(m).heading - first)) > STRAIGHT.rad) return false; return true }
 
 /** 全网逐排量一遍。only 只量这几条交路 */
-export function measureGaps(only?: readonly string[]): Gap[] {
-  const network = read('../data/shanghai/network.json') as ShanghaiNetwork, routes = createShanghaiRoutes(network), heights = createTrackHeights(network, readRise('shanghai')), styles = createStationStyles(read('../data/shanghai/metro-stations.json') as Parameters<typeof createStationStyles>[0])
+export async function measureGaps(only?: readonly string[]): Promise<Gap[]> {
+  const { network, rise } = await openNetwork('shanghai'), routes = createShanghaiRoutes(network), heights = createTrackHeights(network, rise), styles = createStationStyles(read('../data/shanghai/metro-stations.json') as Parameters<typeof createStationStyles>[0])
   const least = new Map<string, Gap>(), material = new MeshBasicMaterial()
   const pathOf = (id: string, service: ServiceId | undefined, shape: ReturnType<typeof shapeOfTrain>): ExteriorPath => {
     const route = routes.route(id, service), opposite = routes.route(route.info.opposite, service), along = heights.along(id, service)
@@ -129,7 +128,7 @@ export function gapsText(routes: GateGaps): string {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const all = measureGaps(), known = gapsOf(all), text = gapsText(known)
+  const all = await measureGaps(), known = gapsOf(all), text = gapsText(known)
   if (process.argv.includes('--table')) for (const { route, station, row, gapM, isStopped, atM } of [...all].sort((a, b) => a.gapM - b.gapM)) console.log([gapM.toFixed(3), station, row, isStopped ? '停稳' : '进出站', atM.toFixed(0), route].join('\t'))
   else if (process.argv.includes('--check')) { if (readFileSync(GAPS_URL, 'utf8') !== text) throw new Error('gate-gaps.json 与重算结果不同，请运行 node --import tsx tools/gate-gaps.ts') }
   else { writeFileSync(GAPS_URL, text); console.log(`${all.length} 排，量出来伸进车体 ${all.filter(({ gapM }) => gapM < 0).length} 排，连同各交路里的同一排先不画 ${Object.values(known).flatMap((own) => Object.values(own)).reduce((sum, rows) => sum + Object.keys(rows).length, 0)} 排，${Buffer.byteLength(text)} 字节`) }

@@ -1,6 +1,7 @@
 import type * as TrainPens from './exterior-train.ts'
 import type { LampSpot } from './exterior-fronts.ts'
 import type * as Frames from './frame.ts'
+import type { BeamSwitch } from './exterior-path.ts'
 import type { Range, TrackFrame } from './frame.ts'
 import type * as Materials from './materials.ts'
 import type { Finish } from './materials.ts'
@@ -72,10 +73,10 @@ export function createMaglevKit(size: BeamSize, { block, panel, ticks, finish, b
     }
 
     /** 道岔底下的台车和横轨：钢梁弯过去时在上面横着移 */
-    function drawCarriages(pen: Pen, frame: TrackFrame, { fromM, toM }: Range, whole: Range, sideM: number): void {
+    function drawCarriages(pen: Pen, frame: TrackFrame, { fromM, toM, reachM: sideM, isBack }: BeamSwitch, whole: Range): void {
       const count = Math.max(2, Math.round((toM - fromM) / 15))
       for (let i = 0; i <= count; i++) {
-        const m = fromM + (toM - fromM) * i / count, share = i / count, reachM = sideM * share * share
+        const m = fromM + (toM - fromM) * i / count, share = isBack ? 1 - i / count : i / count, reachM = sideM * share * share
         if (m - 0.7 < whole.fromM || m + 0.7 > whole.toM) continue
         const [l, r] = [Math.min(0, reachM) - b - 0.5, Math.max(0, reachM) + b + 0.5]
         lay(pen, frame, { fromM: m - 0.5, toM: m + 0.5 }, [], { stepM: 6, outline: [[l, -d - 0.5], [l, -d - 0.22], [r, -d - 0.22], [r, -d - 0.5]], finishes: [LOOK.carriage] })
@@ -85,12 +86,12 @@ export function createMaglevKit(size: BeamSize, { block, panel, ticks, finish, b
 
     return {
       drawBeam(pen, path, { part, view, footAt, mateAt, hasPier }) {
-        const { frame } = path, all = path.bends ?? [], edges = [part.fromM, ...all.flatMap(({ fromM, toM }) => [fromM, toM]).filter((m) => m > part.fromM && m < part.toM).sort((x, y) => x - y), part.toM]
+        const { frame } = path, all = (path.bends ?? []).filter(({ isMate }) => !isMate), edges = [part.fromM, ...all.flatMap(({ fromM, toM }) => [fromM, toM]).filter((m) => m > part.fromM && m < part.toM).sort((x, y) => x - y), part.toM]
         edges.slice(1).forEach((toM, i) => {
           const fromM = edges[i] ?? toM, isBend = isSteel(all, (fromM + toM) / 2)
           if (toM - fromM > 0.01) drawSpan(pen, frame, { fromM, toM }, view, isBend ? [LOOK.steel, LOOK.side, LOOK.stator, LOOK.steel] : FACES)
         })
-        for (const own of all) if (own.toM > part.fromM && own.fromM < part.toM) drawCarriages(pen, frame, own, part, mateAt?.((own.fromM + own.toM) / 2) ?? 3)
+        for (const own of all) if (own.toM > part.fromM && own.fromM < part.toM) drawCarriages(pen, frame, own, part)
         for (const m of ticks(part, spanM)) {
           if (m - PIER.alongM < part.fromM || m + PIER.alongM > part.toM || hasPier?.(m) === false) continue
           const by = mateAt?.(m) ?? 0, footM = footAt(m), isNear = view === undefined || (m > view.atM - 95 && m < view.atM + 95), reach = b + PIER.spreadM

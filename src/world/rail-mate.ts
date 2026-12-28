@@ -1,5 +1,8 @@
+import { isShanghai } from '../line/city-facts.ts'
 import type { Range, Section, TrackFrame } from './frame.ts'
 import { createBores, type Bore } from './rail-bore.ts'
+import { clearOf, type Clear } from './rail-clear.ts'
+import { WIDE_GAP, type WideRange } from './rail-wide.ts'
 
 // 对向轨道：反方向交路自己的中线，换到本线的里程上来。
 // 左右、远近都由两条中线量出来，不写死哪一边。中线来自公开地图；轨面标高本来就是示意，两股道共一座桥时跟本线取平。
@@ -19,6 +22,11 @@ const ONCE_M = 1.5
 const MOST_M = 60
 /** 从共用到各走各的，这么长一段顺着坡接上 */
 const RAMP_M = 90
+/**
+ * 上海有几处分开的时候对向已经在爬坡，照 RAMP_M 一段补回来会陡到 70‰。改成离开共用桥面以后每米最多差出 grade，
+ * 头 easeM 慢慢起，追上它自己的标高为止。推定
+ */
+const CATCH = { grade: 0.045, easeM: 20 } as const
 /** 共用不共用按这么长一格判断；进岛式站越分越开的一段最多往外连这么远 */
 export const MATE_CELL_M = 6
 const FLARE_M = 480
@@ -78,6 +86,8 @@ export interface MateSource {
   readonly groundY: number
   readonly stopsM: readonly number[]
   readonly lapM?: number
+  readonly bore?: WideRange
+  readonly clear?: Clear
 }
 export interface MateSetting {
   /** 本线和反方向各多长，驶出两头的部分是顺着画直的 */
@@ -114,7 +124,7 @@ export function mateStopOf(offs: readonly number[], { sides, isIsland }: ReturnT
 interface Foot { readonly offM: number; readonly at: Section; readonly there: number }
 
 export function createMate(path: MateSource, opposite: TrackFrame, setting: MateSetting): Mate {
-  const { frame, groundY, stopsM, lapM } = path, { lengthM, oppositeM, nearM, reach, reachAt = () => reach } = setting
+  const { frame, groundY, stopsM, lapM, bore } = path, { lengthM, oppositeM, nearM, reach, reachAt = () => reach } = setting
   // 对向的里程倒着走。环线接着绕下去，数一直往小里减
   const anchors = setting.pairs.reduce<(readonly [number, number])[]>((out, [m, there]) => {
     const last = out.at(-1)
@@ -194,6 +204,8 @@ export function createMate(path: MateSource, opposite: TrackFrame, setting: Mate
   const easedAt = (m: number): number => { const at = m / MATE_CELL_M, cell = Math.floor(at), t = at - cell; return easedOf(cell) * (1 - t) + easedOf(cell + 1) * t }
   const middleOf = (cell: number) => (cell + 0.5) * MATE_CELL_M, cellOf = (m: number) => Math.floor(m / MATE_CELL_M)
   const bores = createBores({
+    radiusM: clearOf(path).radiusM,
+    ...(bore && { isWide: (cell: number) => { const m = middleOf(cell), awayM = Math.abs(rawAt(m)?.offM ?? 0); return m > bore.fromM && m < bore.toM && awayM > WIDE_GAP.leastM && awayM < WIDE_GAP.mostM } }),
     isCut: (cell) => groundY - frame.at(middleOf(cell)).y >= STACKED.deepM,
     isRoom: (cell) => stopsM.some((own, index) => { const { behindM, aheadM } = reachAt(index), by = middleOf(cell) - own, m = lapM === undefined ? by : by - Math.round(by / lapM) * lapM; return m > -behindM - MATE_CELL_M / 2 && m < aheadM + MATE_CELL_M / 2 }),
     offOf(cell) {
@@ -260,22 +272,31 @@ export function createMate(path: MateSource, opposite: TrackFrame, setting: Mate
     const depthM = groundY - frame.at(m).y
     return awayM <= SHARED_M || (awayM <= SUNK_M && depthM > 0) || (awayM <= LOW.wideM && Math.cos(foot.at.heading - frame.at(m).heading) < -LOW.alongCos && depthM > -LOW.upM && depthM < LOW.deepM) || (awayM <= ISLAND_M && isFlared(m))
   })
-  /** 0 是跟本线取平，1 是照对向自己的标高 */
-  const looseAt = (m: number): number => {
+  /** 离两股共用的桥面多远，最多量到 mostM */
+  const apartAt = (m: number, mostM: number): number => {
     const own = cellOf(m)
-    let awayM = RAMP_M
-    for (let k = 0; k * MATE_CELL_M < RAMP_M + MATE_CELL_M; k++) {
+    let awayM = mostM
+    for (let k = 0; k * MATE_CELL_M < mostM + MATE_CELL_M; k++) {
       if (isPair(own - k)) { awayM = Math.min(awayM, Math.max(0, m - (own - k + 1) * MATE_CELL_M)); break }
       if (isPair(own + k)) { awayM = Math.min(awayM, Math.max(0, (own + k) * MATE_CELL_M - m)); break }
     }
-    const t = awayM / RAMP_M
-    return t * t * (3 - 2 * t)
+    return awayM
+  }
+  /** 对向画多高：共用桥面的地方跟本线取平，离开以后接到它自己的标高 y 上 */
+  const heightAt = (m: number, ownY: number, y: number): number => {
+    const upM = y - ownY
+    if (isShanghai()) {
+      const { grade, easeM } = CATCH, awayM = apartAt(m, Math.abs(upM) / grade + easeM), mostM = grade * (awayM < easeM ? awayM * awayM / (2 * easeM) : awayM - easeM / 2)
+      return ownY + Math.sign(upM) * Math.min(Math.abs(upM), mostM)
+    }
+    const t = apartAt(m, RAMP_M) / RAMP_M
+    return ownY + upM * (t * t * (3 - 2 * t))
   }
   const sections = memo(6000, (m: number): Section => {
     // 同一股刚岔开的那一格，起头照资料的位置，不拿本线顶替，不然一格里折出一两米
     const own = frame.at(m), foot = footAt(m) ?? rawAt(m)
     if (!foot) return own
-    const { at } = foot, heading = at.heading + Math.PI, y = own.y + (at.y - own.y) * looseAt(m), east = Math.cos(heading), south = Math.sin(heading), place = (lateral: number, height: number) => [at.x + east * lateral, y + height, at.z + south * lateral] as const
+    const { at } = foot, heading = at.heading + Math.PI, y = heightAt(m, own.y, at.y), east = Math.cos(heading), south = Math.sin(heading), place = (lateral: number, height: number) => [at.x + east * lateral, y + height, at.z + south * lateral] as const
     return { x: at.x, y, z: at.z, heading, cant: 0, slope: own.slope, place, placeOnTrack: place }
   })
   // 反查按 6 m 一格记下来再插值：里程只用来取标高、判断在不在旁边，左右位置始终照对向自己的中线
@@ -307,7 +328,7 @@ export function createMate(path: MateSource, opposite: TrackFrame, setting: Mate
       const m = ownOf(there, nearM)
       if (m === null || isBlocked(m) || oneAt(m)) return null
       const [startM = -Infinity, endM = Infinity] = endAt, foot = footAt(m)
-      const at = foot && (m < startM || m > endM) ? foot.at : easedFrom(m, opposite.at(lapped(there, nearM)), (foot?.offM ?? -1) < 0 ? -1 : 1), own = frame.at(m).y, y = own + (at.y - own) * looseAt(m), east = Math.cos(at.heading), south = Math.sin(at.heading), place = (lateral: number, height: number) => [at.x + east * lateral, y + height, at.z + south * lateral] as const
+      const at = foot && (m < startM || m > endM) ? foot.at : easedFrom(m, opposite.at(lapped(there, nearM)), (foot?.offM ?? -1) < 0 ? -1 : 1), own = frame.at(m).y, y = heightAt(m, own, at.y), east = Math.cos(at.heading), south = Math.sin(at.heading), place = (lateral: number, height: number) => [at.x + east * lateral, y + height, at.z + south * lateral] as const
       return { ...at, y, place, placeOnTrack: place }
     },
     frame: { fromM: frame.fromM, toM: frame.toM, at: sections },

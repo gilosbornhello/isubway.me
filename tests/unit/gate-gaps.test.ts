@@ -41,13 +41,15 @@ function drivenPath(id: string, list?: GateGaps) {
 }
 afterEach(() => resetCity())
 
-test('全网画出来的门，离停稳和进出站的车体都不小于 0；名单和重算的一样', (t) => {
-  const all = measureGaps(), drawn = all.filter(({ route, station, row }) => !bareRows(route, station).includes(row))
+test('全网画出来的门，离停稳和进出站的车体都不小于 0；名单和重算的一样', async (t) => {
+  const all = await measureGaps(), drawn = all.filter(({ route, station, row }) => !bareRows(route, station).includes(row))
   for (const { route, station, row, gapM } of drawn) assert.ok(gapM >= 0, `${route} ${station} ${row} 伸进车体 ${-gapM} m`)
   assert.equal(readFileSync(GAPS_URL, 'utf8'), gapsText(gapsOf(all)))
   // 每条交路每座有站台门的站，自己这一侧都量到了，没有漏
   const seen = new Set(all.filter(({ row, gapM }) => !row.startsWith('far') && Number.isFinite(gapM)).map(({ route, station }) => `${route} ${station}`))
   for (const { id, stops } of network.routes) for (const { station } of stops) if (gateOf(station, id)) assert.ok(seen.has(`${id} ${station}`), `${id} ${station} 没有量`)
+  // 市域机场线后加，也照页面上的线网量
+  assert.equal([...seen].filter((own) => own.startsWith('airport-')).length, 14)
   t.diagnostic(`${all.length} 排，画 ${drawn.length} 排，离车体最近 ${Math.min(...drawn.map(({ gapM }) => gapM)).toFixed(3)} m`)
 })
 

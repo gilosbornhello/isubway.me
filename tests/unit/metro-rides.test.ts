@@ -7,10 +7,11 @@ import { sidesOf, stationFormOf } from '../../src/line/metro-doors.ts'
 import { planTrip } from '../../src/line/metro-drive.ts'
 import { fleetOf, rulesOf, serviceOf } from '../../src/line/metro-fleet.ts'
 import { rideProblems, tripOf } from '../../src/line/metro-rides-check.ts'
-import { rides, RIDES_CONFIG, rideOf, type Ride, type RideSight } from '../../src/line/metro-rides.ts'
+import { lineCount, lineRides, optionalRides, rides, RIDES_CONFIG, rideOf, type Ride, type RideSight } from '../../src/line/metro-rides.ts'
 import { createCityMask } from '../../src/line/shanghai-mask.ts'
 import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import type { ShanghaiCity, ShanghaiCorridor, ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
+import { open, routes as openRoutes } from './airport.shared.ts'
 
 const RIDES = rides()
 
@@ -18,6 +19,8 @@ const RIDES = rides()
 const read = <T>(name: string): T => JSON.parse(readFileSync(new URL(`../../data/shanghai/${name}.json`, import.meta.url), 'utf8')) as T
 const network = read<ShanghaiNetwork>('network'), city = read<ShanghaiCity>('city'), routes = createShanghaiRoutes(network)
 const huangpu = createCityMask({ ...city, rivers: city.rivers.filter(({ id }) => id === 'huangpu'), landmarks: [] }, read<ShanghaiCorridor>('corridor'), network)
+// 站和交路带上后加的线，好核对它们可选的那一段；「每条线一趟」仍只管 19 条线
+const withAdded = { ...open, lines: network.lines, separateLines: open.lines.slice(network.lines.length) }
 const LINES = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', 'pujiang']
 
 /** 起讫之间每隔 20 m 看一次：分层依次怎么变，在哪一层过江 */
@@ -50,7 +53,7 @@ const CHECKS: Readonly<Record<RideSight, (ride: Ride) => boolean>> = {
 }
 
 test('19 条线各一趟，次序和线网相同；站名、方向、里程、颜色都和资料对得上', () => {
-  assert.deepEqual(rideProblems(RIDES_CONFIG, network, routes), [])
+  assert.deepEqual(rideProblems(RIDES_CONFIG, withAdded, openRoutes), [])
   assert.deepEqual(RIDES.map(({ id }) => id), LINES)
   for (const { id, line, colour, stations } of RIDES) {
     assert.deepEqual([line, colour], [id, inkOf(id)])
@@ -60,12 +63,19 @@ test('19 条线各一趟，次序和线网相同；站名、方向、里程、�
   assert.deepEqual(RIDES.find(({ id }) => id === 'pujiang')?.stations, ['沈杜公路', '三鲁公路', '闵瑞路'])
 })
 
+test('能开的线一个次序：18 条、浦江线，第 20 条磁浮，第 21 条机场线；和线网并进来的次序相同，条数是数出来的；过江段不是一条线', () => {
+  assert.deepEqual(lineRides().map(({ id }) => id), [...LINES, 'maglev', 'airport'])
+  assert.deepEqual(open.lines.map(({ id }) => id), lineRides().map(({ id }) => id), '全网驾驶、上海全网、司机手册照线网列')
+  assert.equal(lineCount(), '21 条线')
+  assert.deepEqual(optionalRides().filter((ride) => !lineRides().includes(ride)).map(({ id }) => id), ['5-bridge'])
+})
+
 test('资料写错会报出来：反方向、没有的站、多停一站、站名对不上、没有依据、少一条线', () => {
   type Raw = { rides: { id: string; from: string; to: string; route: string; service?: string; stations: string[]; title: string; basis: string; source: string; km: number }[] }
   const spoil = (id: string, change: (ride: Raw['rides'][number], raw: Raw) => void): string[] => {
     const raw = structuredClone(RIDES_CONFIG) as Raw, ride = raw.rides.find((own) => own.id === id) ?? assert.fail(id)
     change(ride, raw)
-    return rideProblems(raw, network, routes)
+    return rideProblems(raw, withAdded, openRoutes)
   }
   assert.ok(spoil('3', (ride) => { [ride.from, ride.to] = [ride.to, ride.from] }).length > 0, '起讫反了')
   assert.ok(spoil('3', (ride) => { ride.to = '3/nowhere' }).length > 0)

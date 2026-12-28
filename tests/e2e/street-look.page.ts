@@ -1,12 +1,14 @@
 import { InstancedBufferGeometry, Mesh, type BufferGeometry } from 'three'
-import network from '../../data/shanghai/network.json'
 import city from '../../data/shanghai/city.json'
 import corridor from '../../data/shanghai/corridor.json'
 import rawVehicle from '../../data/vehicles/sh-01a06.json'
 import { looksFor } from '../../src/app/metro-stations.ts'
 import { loadVehicle, toVehicleData } from '../../src/line/load.ts'
 import { fleetOf, shapeOf } from '../../src/line/metro-fleet.ts'
-import type { ShanghaiCity, ShanghaiCorridor, ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
+import type { ShanghaiCity, ShanghaiCorridor } from '../../src/line/shanghai-schema.ts'
+import { withAdded } from '../../src/line/added-lines.ts'
+import { loadNetwork } from '../../src/line/city-network-load.ts'
+import { loadTrackRise } from '../../src/line/track-rise.ts'
 import { loadPierPlan } from '../../src/line/pier-plan.ts'
 import { loadRoadDecks } from '../../src/line/road-decks.ts'
 import { loadStreetTiles } from '../../src/line/street-tiles-load.ts'
@@ -31,9 +33,9 @@ proto.drawArrays = function (...args) { tally.draws++; tally.triangles += args[2
 proto.drawArraysInstanced = function (...args) { tally.draws++; tally.triangles += args[2] / 3 * args[3]; drawArraysInstanced.apply(this, args) }
 
 export async function open(width: number, height: number): Promise<void> {
-  const vehicle = toVehicleData(await loadVehicle(rawVehicle)), streets = await loadStreetTiles(), decks = await loadRoadDecks(), piers = await loadPierPlan()
+  const vehicle = toVehicleData(await loadVehicle(rawVehicle)), streets = await loadStreetTiles(), decks = await loadRoadDecks(), piers = await loadPierPlan(), network = await loadNetwork(), rise = withAdded(await loadTrackRise()) // 桥墩的次序照加开以后的线网排
   // JSON 里的联合类型读进来是普通字符串，格式由数据校验保证
-  scene = createAtlasScene({ data: { network: network as unknown as ShanghaiNetwork, city: city as unknown as ShanghaiCity, corridor: corridor as unknown as ShanghaiCorridor, streets, decks, piers }, vehicle, boardOf: (_, station) => ({ title: station.split('/')[1] ?? '', toward: '', note: '示意站台' }) })
+  scene = createAtlasScene({ data: { network, rise, city: city as unknown as ShanghaiCity, corridor: corridor as unknown as ShanghaiCorridor, streets, decks, piers }, vehicle, boardOf: (_, station) => ({ title: station.split('/')[1] ?? '', toward: '', note: '示意站台' }) })
   scene.resize(width, height, 1)
   document.body.style.margin = '0'
   document.body.replaceChildren(scene.canvas)

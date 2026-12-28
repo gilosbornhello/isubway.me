@@ -4,10 +4,10 @@ import { after, before, describe, test } from 'node:test'
 import { chromium, type Browser, type Page } from 'playwright'
 import { preview, type PreviewServer } from 'vite'
 import type { MetroLine } from '../../src/line/shanghai-schema.ts'
-import { open as network } from '../unit/maglev.shared.ts'
+import { open as network } from '../unit/airport.shared.ts'
 import { enterAtlas, openHome } from './city.app.ts'
 
-// 正式页面上逐条点过 19 条地铁轻轨和磁浮、46 条交路，屏幕上的站名表与资料包逐站对照。
+// 正式页面上逐条点过 19 条地铁轻轨、磁浮和市域机场线、48 条交路，屏幕上的站名表与资料包逐站对照。
 // 期望值全部从 data/ 读，不在这里另抄一份名单。
 
 const SHOTS = process.env.OSSTACK_SCRATCH_ROOT ? `${process.env.OSSTACK_SCRATCH_ROOT}/city-atlas` : null
@@ -39,10 +39,10 @@ async function press(page: Page, name: string, within = '.atlas'): Promise<void>
 }
 
 describe('全网漫游：线路、站名和资料一致', { concurrency: 3 }, () => {
-  test('19 条地铁轻轨和磁浮、46 条交路逐条点过：站名表与资料逐站相同，合计 525 站次', async (t) => {
+  test('19 条地铁轻轨、磁浮和市域机场线、48 条交路逐条点过：站名表与资料逐站相同，合计 532 站次', async (t) => {
     const { context, page, problems } = await openHome(browser)
     await enterAtlas(page)
-    assert.equal(await page.locator('.atlas-lines button').count(), 20)
+    assert.equal(await page.locator('.atlas-lines button').count(), 21)
     let routesSeen = 0, stationsSeen = 0
     for (const line of network.lines) {
       const own = network.routes.filter((route) => route.line === line.id), seen = new Set<string>()
@@ -72,7 +72,7 @@ describe('全网漫游：线路、站名和资料一致', { concurrency: 3 }, ()
       stationsSeen += seen.size
     }
     t.diagnostic(`点过 ${routesSeen} 条交路，${stationsSeen} 站次`)
-    assert.deepEqual([routesSeen, stationsSeen], [46, 525])
+    assert.deepEqual([routesSeen, stationsSeen], [48, 532])
     assert.deepEqual(problems, [])
     await context.close()
   })
@@ -122,7 +122,7 @@ describe('全网漫游：线路、站名和资料一致', { concurrency: 3 }, ()
 
   for (const size of [{ width: 1920, height: 1080 }, { width: 1024, height: 640 }]) test(`${size.width}x${size.height}：磁浮和别的线一样点得开，两座站、两个方向都能坐，换到地铁再换回来`, async () => {
     const { context, page, problems } = await openHome(browser, size)
-    assert.match(await page.getByRole('button', { name: /上海全网/ }).innerText(), /19 条地铁和轻轨，另有磁浮/)
+    assert.match(await page.getByRole('button', { name: /上海全网/ }).innerText(), /21 条线，能看也能开/)
     await enterAtlas(page)
     const maglev = network.lines.find(({ id }) => id === 'maglev') ?? assert.fail()
     await chip(page, maglev).click()

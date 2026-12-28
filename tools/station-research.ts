@@ -48,7 +48,7 @@ function sourceOf(fact: Record<string, unknown>, sources: Readonly<Record<string
 
 // ---- 一行一站的写法：值是原文的一句话，等级和来源写在整行上 ----
 
-const LINE_NAMES: Readonly<Record<string, string>> = { 浦江线: 'pujiang' }
+const LINE_NAMES: Readonly<Record<string, string>> = { 浦江线: 'pujiang', 磁浮线: 'maglev' }
 /** 2010年4月10日 → 2010-04-10。只有年、月的也行；搬过的站取现址那一天，接过世博专线的取现在这条线开通那一天 */
 function dayOf(words: string): string | null {
   const [, year, month, day] = /(?:^|[\s；])(\d{4})年(?:(\d{1,2})月(?:(\d{1,2})日)?)?(?:（(?:现址|\d+号线)）)?$/.exec(words) ?? []

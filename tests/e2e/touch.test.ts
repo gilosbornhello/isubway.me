@@ -291,7 +291,7 @@ describe('触屏和手柄控制器', { concurrency: 3 }, () => {
     await end()
   })
 
-  test('手柄控制器：首页到漫游页，关地标名，点开这条线，到选线页已选好', async () => {
+  test('手柄控制器：首页到漫游页，关地标名，点进驾驶室开这条线，直接坐进去', async () => {
     const { page, end } = await visit('', { touch: false, size: { width: 1024, height: 640 } }), focused = () => page.evaluate(() => document.activeElement?.className ?? '')
     const tap = async (button: number) => { for (const held of [{ [button]: 1 }, {}]) { await setPad(page, held); await page.clock.fastForward(40) } }
     const reach = async (name: string, button = 13) => { for (let i = 0; i < 90 && !(await focused()).split(' ').includes(name); i++) await tap(button); assert.ok((await focused()).includes(name), `走不到 ${name}`) }
@@ -309,12 +309,13 @@ describe('触屏和手柄控制器', { concurrency: 3 }, () => {
     await reach('atlas-metro')
     await tap(0)
     await wait('.metro canvas')
-    assert.equal(await page.locator('.metro-panel').isVisible(), true)
+    assert.equal(await page.locator('.metro-panel').isVisible(), false, '不停在选线页')
+    assert.equal(await page.locator('.metro-next').textContent(), '汶水路', '首页 1 号线那一格的同一趟车')
     await end()
   })
 
   for (const [name, size] of [['手机横屏', { width: 844, height: 390 }], ['1024', { width: 1024, height: 640 }]] as const) {
-    test(`触屏 ${name}：首页的设置和资料来源不挤；漫游页点得到隐藏地标名和开这条线`, async () => {
+    test(`触屏 ${name}：首页的设置和资料来源不挤；漫游页点得到隐藏地标名和进驾驶室开这条线`, async () => {
       const { page, end } = await visit('', { size })
       const boxes = await page.locator('.start-foot .menu-link').evaluateAll((nodes) => nodes.map((node) => { const { left, top, right, bottom } = node.getBoundingClientRect(); return { left, top, right, bottom } }))
       assert.equal(boxes.length, 2)
@@ -331,7 +332,8 @@ describe('触屏和手柄控制器', { concurrency: 3 }, () => {
       assert.equal(await page.locator('.sight-names').getAttribute('aria-pressed'), 'true')
       await page.locator('.atlas-metro').tap()
       for (let i = 0; i < 600 && !await page.locator('.metro canvas').count(); i++) { await page.waitForTimeout(15); await page.clock.fastForward(20) }
-      assert.equal(await page.locator('.metro-panel').isVisible(), true)
+      assert.equal(await page.locator('.metro-panel').isVisible(), false, '不停在选线页')
+      assert.equal(await page.locator('.metro-next').textContent(), '汶水路', '首页 1 号线那一格的同一趟车')
       await end()
     })
   }

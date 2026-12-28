@@ -62,6 +62,7 @@ describe('手机横屏走一遍', { concurrency: 1 }, () => {
       await enterMetro(page)
       await settle(page)
       await check('选线', ['.metro-begin', '.duty-begin'])
+      assert.equal(await page.locator('.key-view span').textContent(), '看车外', '还没开车就写对，不露出三站的「看左侧站台」')
       const cycles = page.locator('.metro-trip .metro-cycle')
       for (let i = 0; i < await cycles.count(); i++) for (let n = 0; n < 2; n++) await cycles.nth(i).click() // 字最长的一档：雨、晚高峰一类
       await settle(page)

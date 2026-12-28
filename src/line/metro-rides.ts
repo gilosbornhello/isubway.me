@@ -1,5 +1,5 @@
 import config from '../../data/shanghai/metro-rides.json'
-import { perCity } from './city-facts.ts'
+import { cityCount, isShanghai, perCity } from './city-facts.ts'
 import type { ServiceId } from './metro-fleet.ts'
 
 // 首页上 19 条线各一趟的示范短程。首页要在读线网包之前就显示站名，所以这里只带这份小配置；
@@ -43,8 +43,11 @@ export const rides = perCity('metro-rides', config, (raw) => listOf((raw as RawC
 /** 首页另外列出的可选段，开得比短程久。没有的城是空表 */
 export const optionalRides = perCity('metro-rides', config, (raw) => listOf((raw as RawConfig).options))
 
-/** 每条线各一趟，连不在 19 条里的磁浮。练习、手册、车站介绍照线找 */
+/** 能开的每条线各一趟：上海在 19 条后面接着磁浮、市域机场线。首页、练习、手册、车站介绍都照这个次序 */
 export const lineRides = (): readonly Ride[] => [...rides(), ...optionalRides().filter(({ id, line }) => id === line)]
+
+/** “21 条线”这样的一截：能开的都算上 */
+export const lineCount = (): string => (isShanghai() ? `${lineRides().length} 条线` : cityCount())
 
 /** 只认登记过的编号，一个字都不能差；别的一律 null */
 export const rideOf = (id: string | null): Ride | null => [...rides(), ...optionalRides()].find((ride) => ride.id === id) ?? null

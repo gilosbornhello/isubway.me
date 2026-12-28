@@ -17,7 +17,7 @@ import type { LabelSpot, PlacedLabel } from './city-labels.ts'
 import { createSpots, type SpotView } from './city-spots.ts'
 import { createOutdoors, slotOpenAt, zoomSceneOf, type Outdoors, type OutdoorShot } from './city-view.ts'
 import type { BoardText } from './exterior-boards.ts'
-import { berthOf, besideOf, createRoutePath, elevatedAs, facingHalts, isRoofed, mateBreaks, mateHalts, mouthAt, strayStops, withMate, type ExteriorPath, type StopLook } from './exterior-path.ts'
+import { aheadsOf, berthOf, besideOf, createRoutePath, elevatedAs, facingHalts, isRoofed, mateBreaks, mateHalts, mouthAt, strayStops, withMate, type ExteriorPath, type StopLook } from './exterior-path.ts'
 import type { OtherTrain, Passing } from './exterior-others.ts'
 import type { ExteriorShape } from './exterior-train.ts'
 import { lowBridgesOf } from './low-bridges.ts'
@@ -27,6 +27,7 @@ import { trackLooksOf } from './power-supply.ts'
 import { createPace, createPost, gpuIdle, pixelRatioFor, tierOf, type QualityChoice } from './quality.ts'
 import { createShaderWarm } from './shader-warm.ts'
 import { createBesides } from './rail-beside.ts'
+import { mouthsOf } from './rail-mouths.ts'
 import { designStops } from './station-hall.ts'
 import { createRain } from './weather-rain.ts'
 import { applySky, RAIN_SEEN_M, type SkyKind } from './weather-sky.ts'
@@ -299,8 +300,8 @@ export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle,
       ways = { route, opposite }
       const mated = withMate(createRoutePath(route, along, train && berthOf(train.shape), looks && designStops(route, opposite, along, looks)), route, opposite, outdoors.heights.along(opposite.id, looks?.id)), besides = createBesides(mated, besideTracks(data.network, id, looks?.id), (station) => route.stop(station).m, (x, z) => route.project(x, z).m), piers = data.piers?.near[nearIdOf(id, route.isThrough)]
       const lows = lowBridgesOf(mated.frame, (x, z) => route.project(x, z).m, oversOf(data.rise?.overs))
-      const halts = mateHalts(mated, route, opposite), strays = train && strayStops(mated, route, opposite, halts, train.shape.lengthM)
-      path = { ...mated, ...(strays && { strays, facing: facingHalts(route, opposite, halts, strays) }), ...(besides && { besides }), ...(piers && { piers }), ...(lows.length > 0 && { lows }), carries: bridge.carries, trussPanelM: bridge.size.lengthM / bridge.size.panels, waters: outdoors.heights.waters(id, looks?.id), cuttings: outdoors.heights.cuttings(id, looks?.id), lids: outdoors.heights.lids(id, looks?.id), gates: outdoors.heights.gates(id, looks?.id), ...trackLooksOf(route.info.line), ...(addedLine()?.line === route.info.line && { bends: addedLine()?.switches?.[id] ?? [] }), ...(looks?.isShut && { isShut: true }), ...(looks?.beside && { beside: besideOf(routes.route(looks.beside), outdoors.heights.along(looks.beside), opposite) }), limits: limitMarksOf(id, route) }
+      const mouths = data.rise?.yards && mouthsOf(mated.frame, data.rise.yards, mated.lapM), halts = mateHalts(mated, route, opposite), strays = train && strayStops(mated, route, opposite, halts, train.shape.lengthM)
+      path = { ...mated, ...(strays && { strays, facing: facingHalts(route, opposite, halts, strays) }), ...(besides && { besides }), ...(mouths && { mouths, aheadsM: aheadsOf(mated, mouths) }), ...(piers && { piers }), ...(lows.length > 0 && { lows }), carries: bridge.carries, trussPanelM: bridge.size.lengthM / bridge.size.panels, waters: outdoors.heights.waters(id, looks?.id), cuttings: outdoors.heights.cuttings(id, looks?.id), lids: outdoors.heights.lids(id, looks?.id), gates: outdoors.heights.gates(id, looks?.id), ...trackLooksOf(route.info.line), ...(addedLine()?.line === route.info.line && { bends: addedLine()?.switches?.[id] ?? [] }), ...(looks?.isShut && { isShut: true }), ...(looks?.beside && { beside: besideOf(routes.route(looks.beside), outdoors.heights.along(looks.beside), opposite) }), limits: limitMarksOf(id, route) }
       outdoors.setPath(path, route.info.stops.map(({ station }) => boardOf(route.info, station, looks?.id)), train?.shape, true)
       shaders.offer(renderer, outdoors.scene, camera)
       isNewPath = true

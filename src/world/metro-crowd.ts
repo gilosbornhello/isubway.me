@@ -85,7 +85,7 @@ export function planMetroCrowd(setting: CrowdSetting): MetroCrowd {
   const waiting: Waiting[] = [], standing: Standing[] = [], share = Math.min(1.7, 28 / doors.length), gapM = Math.min(...doors.map((m, i) => Math.abs(m - (doors[i - 1] ?? Infinity))))
   for (const { side, nearM } of hall.sides) {
     let count = 0
-    if (!isTerminus) doors.forEach((doorM, door) => {
+    if (!isTerminus && !isShutSide(hall, side)) doors.forEach((doorM, door) => {
       // 队伍连同停车误差都要在站台上
       const base = hall.stopM - doorM, i = (side + 2) * 1000 + door * 10, isOn = base > hall.fromM + 6 && base < hall.toM - 5
       const people = isOn ? Math.min(QUEUE.most - (gapM < QUEUE.roomyM ? 1 : 0), Math.floor(share * (door < 8 ? 3.2 : 2.6) * random(i, 6) + 0.6)) : 0, first = random(i, 7) < 0.5 ? -1 : 1
@@ -99,6 +99,9 @@ export function planMetroCrowd(setting: CrowdSetting): MetroCrowd {
   return { ...setting, waiting, standing, random }
 }
 
+/** 一岛两侧的站，车在这一侧不开门：站台画着，没有人排在关着的门前 */
+const isShutSide = ({ look }: Hall, side: number): boolean => look.isTwin === true && look.side !== 'both' && look.side !== null && (look.side === 'left' ? -1 : 1) !== side
+
 /** 不上这趟车的人：岛的另一边、对面站台上等车的，还有在长椅、柱子边上歇着的 */
 function idleSpots(hall: Hall, random: MetroCrowd['random'], doors: readonly number[]): Pick<Standing, 'm' | 'lateral' | 'turn'>[] {
   const out: Pick<Standing, 'm' | 'lateral' | 'turn'>[] = [], lengthM = hall.toM - hall.fromM, { across, mate } = hall
@@ -111,13 +114,15 @@ function idleSpots(hall: Hall, random: MetroCrowd['random'], doors: readonly num
     out.push({ m, lateral, turn })
   }
   const along = (i: number, salt: number) => hall.fromM + 3 + (lengthM - 6) * random(i, salt), count = Math.round(Math.min(14, 4 + lengthM / 13))
-  if (across) for (let i = 0; i < count; i++) add(along(i, 20), shiftAt(along(i, 20)) + across.side * (across.nearM + 1.05 + 0.5 * random(i, 21)), toTrack(across.side) + 0.5 * (random(i, 22) - 0.5), [])
+  if (across) for (let i = 0; i < count; i++) if (along(i, 20) < across.toM - 1) add(along(i, 20), shiftAt(along(i, 20)) + across.side * (across.nearM + 1.05 + 0.5 * random(i, 21)), toTrack(across.side) + 0.5 * (random(i, 22) - 0.5), [])
   // 短车停在长站台上，后面开不了门的一段没有人等
   const leastM = hall.look.longest ? hall.stopM - (doors.at(-1) ?? 0) - UNSERVED_M : -Infinity
   for (const own of hall.sides) {
     const { side, farM, isIsland, blocks } = own
     if (isSlimIsland(own)) continue // 只站得下等车的
     if (isIsland) for (let i = 0; i < count; i++) add(along(i, 30), side * (farM - 1.05 - 0.4 * random(i, 31)), -toTrack(side) + 0.5 * (random(i, 32) - 0.5), blocks)
+    // 门不开的一侧没有人朝这一股等车；是岛的，另一边还等着对面的车
+    if (isShutSide(hall, side)) continue
     const depthM = Math.max(0, farM - (isIsland ? 2.6 : 0.6) - 4.85), from = out.length
     // 等下一班的：站在走道外侧，多半面朝轨道，三成带着同伴。侧式站台只有这一边有人，多放一些；两侧都是站台的分着放
     for (let i = 0; i < (isIsland ? 16 : 46) && out.length - from < (isIsland ? 12 : 26 / hall.sides.length ** 2); i++) {

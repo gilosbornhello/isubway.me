@@ -103,3 +103,14 @@ test('场线小角度跨过正线：层号高的从上面过，低的从底下�
   assert.ok(Math.abs(middle(plan(1)) - 11) < 0.5)
   assert.ok(runsOf(false).flat().every((p) => !('layer' in p)))
 })
+
+test('上海：罗山路两股场线从 11 号线上面过去，接到 16 号线的轨面，不断在半空', () => {
+  const links = planOf(true).runs.filter(({ track: { layer, owner } }) => owner === 'metro' && layer === 4), main = open.flat().filter(({ y }) => Math.abs(y - 20.8) < 0.01)
+  assert.equal(links.length, 2)
+  for (const { track: { id, ends }, spots } of links) {
+    assert.equal(ends.filter((node) => node >= 0).length, 1, `${id} 有一头要接着场线`)
+    const end = ends[0] < 0 ? spots[0] : spots.at(-1)
+    assert.ok(end && Math.abs(end.y - 20.8) < 0.02 && main.some(({ x, z }) => Math.hypot(x - end.x, z - end.z) < 6), `${id} 没有接到 16 号线`)
+    assert.ok(spots.every(({ y }) => y > 18), `${id} 压到了 11 号线`)
+  }
+})

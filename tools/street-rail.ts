@@ -22,14 +22,14 @@ const isYes = (value: string | undefined) => value !== undefined && value !== 'n
 const layerOf = (tags: Tags): number => Math.max(-5, Math.min(5, Math.trunc(Number(tags['layer'] ?? 0)) || 0))
 const refOf = (value: string | undefined): string | undefined => { const own = value?.replace(/\//g, ';').replace(/\s/g, ''); return own && /^[\w;-]{1,9}$/.test(own) ? own : undefined }
 
-export function edgeOf({ tags, refs }: OsmWay, withYards = false): Edge | null {
-  const isMetro = withYards && isYard(tags)
+export function edgeOf({ tags, refs }: OsmWay, withYards = false, /** 点名收的联络线，见 metroYards 的 links */ isLink = false): Edge | null {
+  const isMetro = withYards && (isYard(tags) || isLink)
   // 军用专线不收
   if (tags['railway'] !== 'rail' && !isMetro || tags['usage'] === 'military' || refs.length < 2) return null
   const usage = tags['usage'] ?? '', role = tags['service'] ?? '', isBack = tags['oneway'] === '-1'
   return {
     nodes: isBack ? [...refs].reverse() : [...refs], isGone: false,
-    usage: USAGES.has(usage) ? usage as RailUsage : 'unknown', role: role === '' ? 'through' : ROLES.has(role) ? role as RailRole : 'unknown', // 刚查过在不在表里
+    usage: USAGES.has(usage) ? usage as RailUsage : 'unknown', role: isLink ? 'spur' : role === '' ? 'through' : ROLES.has(role) ? role as RailRole : 'unknown', // 刚查过在不在表里
     // 第三轨供电的，头上就没有接触网
     power: isMetro && tags['electrified'] === 'rail' ? 'none' : POWER[tags['electrified'] ?? ''] ?? 'unknown', direction: isBack || isYes(tags['oneway']) ? 'forward' : 'unknown',
     bridge: isYes(tags['bridge']), tunnel: isYes(tags['tunnel']) && tags['tunnel'] !== 'building_passage', layer: layerOf(tags),
@@ -97,7 +97,8 @@ export function readRail(city: City): NationalRail {
   }
   // 直通运转的地方，地铁自己的线有的也标作 rail，线网包里已经有了
   const mine = new Set(city.network?.tracks.map(({ way }) => way)), ownerOf = city.config.railOwners && ownersOf(pack.ways, city.config.railOwners)
-  const whole = pack.ways.flatMap((way) => { const own = mine.has(way.id) ? null : edgeOf(way, city.config.metroYards !== undefined), nodes = own?.nodes.filter((node, i, all) => pack.at(node) && node !== all[i - 1]) ?? []; return own && nodes.length >= 2 && reach.touches(nodes.map(at)) ? [{ ...own, nodes, owner: own.owner ?? ownerOf?.(way.tags) }] : [] })
+  const links = new Set(city.config.metroYards?.links?.ways)
+  const whole = pack.ways.flatMap((way) => { const own = mine.has(way.id) ? null : edgeOf(way, city.config.metroYards !== undefined, links.has(way.id)), nodes = own?.nodes.filter((node, i, all) => pack.at(node) && node !== all[i - 1]) ?? []; return own && nodes.length >= 2 && reach.touches(nodes.map(at)) ? [{ ...own, nodes, owner: own.owner ?? ownerOf?.(way.tags) }] : [] })
   // 直通线上的短渡线也标作 rail，每个点都落在地铁自己的轨道上，那是地铁的
   const isMetro = (p: Step): boolean => openTracks.near(boxOf([p]), SAME_TRACK).some(([a, b]) => gapOf(a, b, p, p) <= SAME_TRACK)
   const edges = linked(whole).flatMap((edge) => trimmed(edge, at, reach.touches)).filter(({ nodes }) => { const line = slimLine(nodes.map(at), TOLERANCE); return line.length >= 2 && !line.every(isMetro) })

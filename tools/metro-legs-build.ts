@@ -13,8 +13,8 @@ import type { ShanghaiNetwork } from '../src/line/shanghai-schema.ts'
 
 const FILE = new URL('../data/shanghai/metro-legs.json', import.meta.url)
 const read = (name: string): unknown => JSON.parse(readFileSync(new URL(`../data/shanghai/${name}.json`, import.meta.url), 'utf8'))
-// 磁浮另有一份资料，照页面上的办法并进来
-const network = openLine(read('network') as ShanghaiNetwork, read('maglev') as AddedLine), routes = createShanghaiRoutes(network)
+// 磁浮和市域机场线各另有一份资料，照页面上的办法并进来
+const network = openLine(openLine(read('network') as ShanghaiNetwork, read('maglev') as AddedLine), read('airport') as AddedLine), routes = createShanghaiRoutes(network)
 const nameOf = (station: string | undefined): string => { const own = network.stations.find(({ id }) => id === station); if (!own) throw new Error(`没有车站 ${station ?? ''}`); return own.name.zh }
 
 const text = readFileSync(FILE, 'utf8'), rows = drillRides().map((ride) => {

@@ -41,7 +41,7 @@ function fineOfAll({ routes, hash }: Pick<Rails, 'routes' | 'hash'>, heights: Tr
  * 站站停的走法排在前面，大站车另走的几股、站里没有车走的几股跟在后面：先占桥墩位置的还是原来那些，次序不变。
  */
 export function openTracks({ hash, routes, tracks, stationTracks = [] }: Rails, heights: TrackHeights, lowM = -0.6, gaugeOf: (line: string) => number | undefined = () => undefined, isLayered = false): Point[][] {
-  const seen = new Set<number>(), kept = fineOfAll({ routes, hash }, heights), laid = laidTracks({ hash, tracks }, 'far')
+  const seen = new Set<number>(), kept = fineOfAll({ routes, hash }, heights), laid = laidTracks({ hash, tracks }, 'far'), eased = heights.isLevelled ? { isEased: true as const } : null
   const lineOf = (index: number, own: string, startOf: () => number, heightAt: (m: number) => number): Point[][] => {
     const track = laid(index)
     if (track.points.length === 0 || seen.has(index)) return []
@@ -53,7 +53,7 @@ export function openTracks({ hash, routes, tracks, stationTracks = [] }: Rails, 
       line = resample(track.points.map(({ x, z }, i) => ({ x, z, m: track.at[i] ?? 0 })), STEP_M, (a, b, t) => ({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, m: a.m + (b.m - a.m) * t })).map(({ x, z, m }): Point => ({ x, z, y: heightAt(startM + m) }))
       kept.set(index, line)
     }
-    return runs(rail ? line.map((p): Point => ({ ...p, ...rail })) : line, ({ y }) => y > lowM)
+    return runs(rail || eased ? line.map((p): Point => ({ ...p, ...rail, ...eased })) : line, ({ y }) => y > lowM)
   }
   const out = routes.flatMap(({ id, line, tracks: own }) => { const heightAt = heights.along(id); return own.flatMap((index) => lineOf(index, line, () => heights.startOf(id, index), heightAt)) })
   for (const { id, line, through } of routes) if (through) {
@@ -61,7 +61,7 @@ export function openTracks({ hash, routes, tracks, stationTracks = [] }: Rails, 
     through.tracks.forEach((index, i) => out.push(...lineOf(index, line, () => through.tracks.slice(0, i).reduce((sum, own) => sum + lengthOf(own), 0), heightAt)))
   }
   // 没有车走的股道不在高度网里，取旁边最近一处的
-  const spots = out.flat(), idle = stationTracks.filter(({ structure, usedBy }) => structure !== 'underground' && usedBy.length === 0)
+  const beam = addedLine()?.line, spots = out.flat(), idle = stationTracks.filter(({ structure, usedBy }) => structure !== 'underground' && usedBy.length === 0)
   const heightBy = (p: Flat, among: readonly Point[], withinM: number): number | null => {
     let awayM = withinM, y: number | null = null
     for (const q of among) {
@@ -72,18 +72,25 @@ export function openTracks({ hash, routes, tracks, stationTracks = [] }: Rails, 
     }
     return y
   }
-  return [...out, ...idle.map(({ points }) => {
+  return [...out, ...idle.map(({ station, points }) => {
     const line = resample(laidBeside({ hash, tracks }, points), STEP_M, (a, b, t) => ({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t }))
     // 圆顺后点密，先挑出这一股四周的，不必每个点都和全网比；离得比 AROUND_M 远才看全网
     let west = Infinity, east = -Infinity, north = Infinity, south = -Infinity
     for (const { x, z } of line) { west = Math.min(west, x - AROUND_M); east = Math.max(east, x + AROUND_M); north = Math.min(north, z - AROUND_M); south = Math.max(south, z + AROUND_M) }
     const by = spots.filter(({ x, z }) => x > west && x < east && z > north && z < south)
-    return line.map((p): Point => ({ ...p, y: heightBy(p, by, AROUND_M) ?? heightBy(p, spots, Infinity) ?? 0 }))
+    return line.map((p): Point => ({ ...p, ...(beam && station.startsWith(`${beam}/`) && { isBeam: true as const }), y: heightBy(p, by, AROUND_M) ?? heightBy(p, spots, Infinity) ?? 0, ...eased }))
   })]
 }
 
 /** 离得比 apartM 近的两条轨道共用一座桥，和近处画的那一份同一个数；高差再大就是上下交叉，各走各的 */
 const SHARED = { apartM: SHARED_M, stepM: 2.5, cellM: 50 } as const
+/** 高的那座往下拉多少。两座桥一高一低越分越开，拉的这点慢慢放掉，到边上正好是 0；一下放手，桥面上就是一道坎 */
+const PULL = { mostM: 0.6, easeM: 2, closeM: 4.4 } as const
+const pullOf = (upM: number, awayM: number): number => {
+  const eased = Math.max(0, upM <= PULL.mostM ? upM : PULL.mostM * (SHARED.stepM - upM) / (SHARED.stepM - PULL.mostM)) * Math.min(1, (SHARED.apartM - awayM) / PULL.easeM)
+  // 近到桥边会压着底下那股的车，照旧拉平
+  return eased + (Math.max(0, upM) - eased) * Math.max(0, Math.min(1, PULL.closeM + 1 - awayM))
+}
 /** 两个方向共用一座桥时，桥面取低的一条。两条的坡起点略有先后，不拉平的话对向桥面会盖住正在开的轨道 */
 export function levelled(lines: readonly (readonly Point[])[]): Point[][] {
   const { apartM, stepM, cellM } = SHARED, cells = new Map<number, { readonly a: Point; readonly b: Point; readonly own: number }[]>()
@@ -102,7 +109,8 @@ export function levelled(lines: readonly (readonly Point[])[]): Point[][] {
     for (const { a, b, own: other } of cells.get(cellKey(cellOf(p.x), cellOf(p.z))) ?? []) {
       if (other === own) continue
       const dx = b.x - a.x, dz = b.z - a.z, square = dx * dx + dz * dz, t = square > 0 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.z) * dz) / square)) : 0, thereY = a.y + (b.y - a.y) * t
-      if (Math.abs(thereY - p.y) < stepM && Math.hypot(p.x - a.x - dx * t, p.z - a.z - dz * t) < apartM) y = Math.min(y, thereY)
+      const awayM = Math.hypot(p.x - a.x - dx * t, p.z - a.z - dz * t)
+      if (Math.abs(thereY - p.y) < stepM && awayM < apartM) y = Math.min(y, p.isEased ? p.y - pullOf(p.y - thereY, awayM) : thereY)
     }
     return { ...p, y }
   }))
@@ -280,4 +288,5 @@ export function bridgeShades(bridges: readonly (readonly Point[])[], halfM: numb
 
 /** 地面轨道的路基和高架下的绿化带。绿色分量 1 表示桥下；蓝色分量是负的钢轨中心离中线多远，0 是普通的 1435 mm */
 export const verges = (lines: readonly (readonly Point[])[]): Ribbon[] =>
-  lines.map((line) => ({ points: line.map(({ x, z }) => ({ x, z })), halfM: 9, color: [0, (line[line.length >> 1]?.y ?? 0) > BRIDGE_FROM_M ? 1 : 0, 0 - (line[line.length >> 1]?.railAtM ?? 0)] }))
+  // 磁浮贴着地走的一段没有道砟，地面就是原来的地面
+  lines.filter((line) => { const middle = line[line.length >> 1]; return !(middle?.isBeam && middle.y <= BRIDGE_FROM_M) }).map((line) => ({ points: line.map(({ x, z }) => ({ x, z })), halfM: 9, color: [0, (line[line.length >> 1]?.y ?? 0) > BRIDGE_FROM_M ? 1 : 0, 0 - (line[line.length >> 1]?.railAtM ?? 0)] }))

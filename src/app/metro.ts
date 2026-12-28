@@ -5,6 +5,7 @@ import { DWELL_S, LEAD_S, planDuty } from '../core/metro-duty.ts'
 import { plannedTurnS, turnSteps } from '../core/turnback.ts'
 import { DEFAULT_BINDINGS, type Bindings } from '../input/actions.ts'
 import { attachKeyboard, type KeySink } from '../input/keyboard.ts'
+import { laidLine } from '../line/added-lines.ts'
 import { cityId, isShanghai, partialOf, rideLineName, viewOnlyOf } from '../line/city-facts.ts'
 import { linesFor, routesFor } from '../line/joined-lines.ts'
 import type { VehicleData } from '../line/load.ts'
@@ -321,7 +322,8 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     dress(next)
     const { fleet } = auto.trainOf(next.route.id), isGlide = fleet.glide !== undefined
     weather.setGlide(isGlide)
-    limits.setGlide(isGlide ? next.route.id : null)
+    if (laidLine()?.added.line === next.route.info.line) limits.setMixed(next.route.id)
+    else limits.setGlide(isGlide ? next.route.id : null)
     view.showChoice(next, assist, choosesSide, fleet)
     auto.show(next.route)
     showBrakes(auto.isUsual)
@@ -547,7 +549,7 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
     const driven = auto.driven(at), met = job ? job.result(events.result()) : events.result()
     // 全程系统开的只说明，不列停准和曲线
     if (driven?.isAllAuto) { if (met) driven.note.append(met); return driven.note }
-    const box = document.createElement('div'), { route, service } = choice, { samples, stops } = own
+    const box = document.createElement('div'), { route, service } = choice, { samples } = own, stops = brakes.first(own.stops)
     const memory = driven || met || weather.weather === 'rain' ? null : store && rememberCurve(store, `${route.id}:${service?.id ?? 'all'}:${plan.stations[0] ?? ''}>${plan.stations.at(-1) ?? ''}`, `${network.hash}+${auto.trainOf(route.id).fleet.id}`), previous = memory?.finish(samples) ?? null, card = driven ? null : limits.card(), { isInferred } = limits
     const against = mates.finish(record, { hash: tape.key, total: card?.total ?? null })
     // 存不下就当面说，不然玩家以为下次还能对照
@@ -629,7 +631,7 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
       const { review: duty, unsaved, ...kept } = trips.finish(run, log, pilot?.driven(now).autoS ?? 0), own = reviewOf(plan, log, now, kept)
       done = kept
       brakes.finish()
-      const { autoS } = kept.record, sheet = shifts.finish(kept.record, limits.card()?.total ?? null, autoS > 0)
+      const { autoS } = kept.record, sheet = shifts.finish(kept.record, limits.card()?.total ?? null, autoS > 0, brakes.offs)
       const isKept = shifts.done === null || backTrip()?.isSaved !== false
       review = document.createElement('div')
       review.className = 'journey-all'
@@ -805,8 +807,8 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
       if (due === 'next') { run.restartTrip(); rewound(true) } else if (due === 'end' && !isEnded) { isEnded = true; run.pause('player') }
       const doors = { side: sides[now.stop.index] ?? null, chooses: choosesSide, gateM: gates.gatesM?.[now.stop.index] ?? null }
       if (notice && (now.tick >= notice.untilTick || (notice.isWrongSide && now.door.state !== 'closed'))) notice = null
-      const pace = replay || system.isAuto ? null : trips.pace(now), desk = deskOf(now, handle, isAssisted, rulesOf(fleet), doors, limited.mostKmh, pace), { lamps, next } = desk, ready = system.guide ? readyFor(desk.ready, told?.isEarly ? null : system.guide.asks) : desk.ready, down = new Set<string>([...view.pressed(), ...keyed.values()])
-      view.update({ now, handle, assist: isAssisted, isOutside, structure: scene.shownAt(choice.route.loop ? m : Math.max(0, Math.min(choice.route.lengthM, m))), notice: event.isFirst && event.line !== null ? event.line : told?.isWhole && !now.emergency ? told.line : notice?.text ?? wet ?? limited.say ?? (system.guide?.asks ? null : event.line ?? told?.line ?? null), plan: limited.plan, saysBrake: brakes.says, pace, mostKmh: limited.mostKmh, doors, teaches: isLesson && (now.stop.index === 0 || (now.stop.index === 1 && now.door.state === 'closed')), auto: system.guide && { ...system.guide, ready } })
+      const pace = replay || system.isAuto ? null : told?.pace ?? trips.pace(now), desk = deskOf(now, handle, isAssisted, rulesOf(fleet), doors, limited.mostKmh, pace), { lamps, next } = desk, ready = system.guide ? readyFor(desk.ready, told?.isEarly ? null : system.guide.asks) : desk.ready, down = new Set<string>([...view.pressed(), ...keyed.values()])
+      view.update({ now, handle, assist: isAssisted, isOutside, structure: scene.shownAt(choice.route.loop ? m : Math.max(0, Math.min(choice.route.lengthM, m))), notice: event.isFirst && event.line !== null ? event.line : told?.isWhole && !now.emergency ? told.line : notice?.text ?? wet ?? limited.say ?? (system.guide?.asks ? null : event.line ?? told?.line ?? null), plan: limited.plan, saysBrake: brakes.says, pace, mostKmh: limited.mostKmh, easyKmh: limited.easyKmh, doors, teaches: isLesson && (now.stop.index === 0 || (now.stop.index === 1 && now.door.state === 'closed')), auto: system.guide && { ...system.guide, ready } })
       if (!isFitted) { isFitted = true; resize() }
       scene.render(m, pose, value, {
         doorProgress: turn?.doorProgress ?? run.motion().doorProgress, doorSide: run.motion().doorSide, gaze, visits: turn?.visits(run.visits, streetS) ?? run.visits, others: traffic?.at(run.motion().timeS, m, run.leaves) ?? [],

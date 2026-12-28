@@ -18,8 +18,8 @@ export const drivable = network.routes.filter(({ line }) => own.has(line))
 export const IDLE: MetroCommand = { handle: 0, emergency: false, creep: false, door: 'none', assist: false }
 
 export interface Trip { readonly sim: MetroSim; readonly watch: LimitWatch; readonly rules: MetroRules; readonly plan: TripPlan; readonly limits: readonly SpeedLimit[]; step(command: Partial<MetroCommand>): readonly MetroEvent[] }
-export function tripOf(route: string, { from, to, only, mode = 'limits' }: { readonly from?: string; readonly to?: string; readonly only?: readonly string[]; readonly mode?: DriveMode } = {}): Trip {
-  const geometry = routes.route(route), fleet = fleetOf(route), rules = rulesOf(fleet), plan = planTrip(geometry, from, to, only)
+export function tripOf(route: string, { from, to, only, mode = 'limits' }: { readonly from?: string; readonly to?: string; readonly only?: readonly string[]; readonly mode?: DriveMode } = {}, on = routes): Trip {
+  const geometry = on.route(route), fleet = fleetOf(route), rules = rulesOf(fleet), plan = planTrip(geometry, from, to, only)
   return tripFrom(plan, tripLimits(limitsOf(route), plan, geometry.loop), fleet.lengthM, rules, mode)
 }
 export function tripFrom(plan: TripPlan, limits: readonly SpeedLimit[], lengthM: number, rules: MetroRules, mode: DriveMode = 'limits'): Trip {

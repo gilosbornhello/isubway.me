@@ -8,7 +8,7 @@ export const brakeText = {
   /** 出站后说这一段：特别长，或中途换了敷设方式 */
   ahead: (station: string, km: number | null, laid: readonly ('underground' | 'elevated' | 'surface')[]) =>
     `到${station}${km === null ? '' : `有 ${km.toFixed(1)} 公里`}${laid.length > 1 ? `${km === null ? '' : '，'}一路${laid.map((own, i) => (i === 0 ? { underground: '先走地下', elevated: '先走高架', surface: '先走地面' } : { underground: '再进地下', elevated: '再上高架', surface: '再到地面' })[own]).join('，')}` : ''}。`,
-  /** offM 正为停过了 */
-  stopped: ({ fromM, pulls, coastM, offM }: { readonly fromM: number; readonly pulls: number; readonly coastM: number; readonly offM: number }) =>
-    `离站 ${metres(fromM)} 米开始刹，${pulls === 1 ? '一把停下' : `分 ${pulls} 把`}，滑行 ${metres(coastM)} 米，${Math.abs(offM) < 0.005 ? '正好停准' : `停${offM > 0 ? '过' : '短'} ${Math.abs(offM * 100).toFixed(0)} 厘米`}。`,
+  /** offM 是第一次停下时差多少，正为停过了。moved 是后来又挪过 */
+  stopped: ({ fromM, pulls, coastM, offM, moved }: { readonly fromM: number; readonly pulls: number; readonly coastM: number; readonly offM: number; readonly moved?: boolean }) =>
+    `离站 ${metres(fromM)} 米开始刹，${pulls === 1 ? '一把停下' : `分 ${pulls} 把`}，滑行 ${metres(coastM)} 米，${Math.abs(offM) < 0.005 ? '正好停准' : `停${offM > 0 ? '过' : '短'} ${Math.abs(offM * 100).toFixed(0)} 厘米`}${moved ? '，再对准' : ''}。`,
 } as const

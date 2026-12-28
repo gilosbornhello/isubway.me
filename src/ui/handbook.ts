@@ -16,6 +16,7 @@ export interface BookTrip {
   /** 能不能回看，不能的说为什么 */
   readonly noReplay: string | null
   readonly samples: readonly CurveSample[]; readonly stops: readonly CurveStop[]; readonly duty: readonly EndStop[] | null
+  readonly isLimitInferred: boolean | 'partly'
 }
 export interface BookTrain { readonly name: string; readonly lines: readonly string[]; readonly cars: number; readonly way: string; readonly times: number }
 export interface StampChip { readonly id: string; readonly name: string; readonly colour: string }
@@ -153,13 +154,13 @@ function tripList(trips: readonly BookTrip[], { onReplay, onAgain }: HandbookAct
   const of = words.trips
   if (trips.length === 0) return status(of.none)
   return el('ol', 'book-trips', ...trips.map((trip) => {
-    const { id, when, line, from, to, facts, timed, isAuto, noReplay, samples, stops, duty } = trip, more = el('div', 'book-more')
+    const { id, when, line, from, to, facts, timed, isAuto, noReplay, samples, stops, duty, isLimitInferred } = trip, more = el('div', 'book-more')
     more.hidden = true
     const open = button(of.open, 'menu-secondary', () => {
       more.hidden = !more.hidden
       open.textContent = more.hidden ? of.open : of.close
       open.setAttribute('aria-expanded', String(!more.hidden))
-      if (!more.hidden && !more.hasChildNodes()) more.append(...(duty ? [describeDuty({ legs: [duty] })] : []), createChart({ samples, stops, previous: null, isLimitInferred: true }))
+      if (!more.hidden && !more.hasChildNodes()) more.append(...(duty ? [describeDuty({ legs: [duty] })] : []), createChart({ samples, stops, previous: null, isLimitInferred }))
     })
     open.setAttribute('aria-expanded', 'false')
     const replay = button(of.replay, 'menu-primary', () => onReplay(id))

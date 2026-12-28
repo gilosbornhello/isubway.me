@@ -3,7 +3,7 @@ import { addedLine } from '../line/added-lines.ts'
 import { isBare } from '../line/gate-gaps.ts'
 import { doorOf } from '../line/metro-doors.ts'
 import type { ServiceId } from '../line/metro-fleet.ts'
-import { gateCounts, type GateKind } from '../line/metro-gates.ts'
+import { gateCounts, isFirstHand, type GateKind } from '../line/metro-gates.ts'
 import { text } from './text.zh.ts'
 
 // 供电要说的话。没有定论的线说方式未知，由资料里并列的说法拼出来；画法里没有逐处资料的部分说是示意。选线页和资料条用同一句。
@@ -34,9 +34,9 @@ export function bareSentence(route: string, stations: readonly string[], service
 }
 /** 选线页上站台门那一句：几站高、几站半高。没有登记的线照实说没有画 */
 export function gateSentence(line: string): string {
-  const { name, counts, basis, drawn, absent } = text.metro.gates, own = gateCounts(line)
+  const { name, counts, basis, firstBasis, drawn, absent } = text.metro.gates, own = gateCounts(line)
   if (line === addedLine()?.line) return `${name}：${counts.unknown(2)}，没有画`
   if (!own) return `${name}${absent}`
   const parts = (['high', 'half', 'none', 'unknown'] as const satisfies readonly GateKind[]).filter((kind) => own[kind] > 0).map((kind) => counts[kind](own[kind]))
-  return `${name}：${parts.join('，')}（${basis}）。${drawn}`
+  return `${name}：${parts.join('，')}（${isFirstHand(line) ? firstBasis : basis}）。${drawn}`
 }

@@ -11,7 +11,7 @@ export class Stalled extends Error {}
 export class NotReached extends Error {}
 
 /** 读不到就画示意的那几份：玩家照样开，界面上不说，但控制台留一条错，浏览器用例见到就不过 */
-export const tellMissing = (what: string, error: unknown): void => { console.error(`${what}没有读到，先画示意的`, error) }
+export const tellMissing = (what: string, error: unknown, instead = '先画示意的'): void => { console.error(`${what}没有读到，${instead}`, error) }
 
 export interface Patience {
   /** 一共最多要几次 */

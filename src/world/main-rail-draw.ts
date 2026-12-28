@@ -48,6 +48,12 @@ const bedMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uniforms, `
     } else if (${is(PART.edge)}) c = mix(vec3(0.58, 0.58, 0.56), vec3(0.93, 0.92, 0.87), smoothstep(0.9, 0.93, x));
     else if (${is(PART.roof)}) c = vec3(0.7, 0.73, 0.75);
     else if (${is(PART.concrete)}) c = vec3(0.7, 0.71, 0.69);
+    else if (${is(PART.girder)}) {
+      ${'' /* 护栏顶一道亮边，护栏每 6 m 一道缝，挑檐下的梁身背光，越往下越亮一点 */}
+      float cap = 1.0 - smoothstep(0.1, 0.1 + pixelM, x), under = smoothstep(0.75 - pixelM * 0.5, 0.75 + pixelM * 0.5, x);
+      c = mix(vec3(0.72, 0.73, 0.71) * (1.0 - 0.4 * bar(y, 6.0, 0.03)), vec3(0.8, 0.81, 0.79), cap);
+      c = mix(c, vec3(0.7, 0.71, 0.69) * (0.5 + 0.16 * clamp(x - 0.75, 0.0, 1.0)), under);
+    }
     else if (${is(PART.steel)}) c = abs(x) < 0.5 ? vec3(0.86, 0.88, 0.89) : vec3(0.4, 0.3, 0.24);
     else if (${is(PART.car)}) {
       ${'' /* 停着的列车：灰白车身、一条深色窗带、门缝；车头只有一块窗。中性样子，不照哪条线 */}

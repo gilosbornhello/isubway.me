@@ -7,6 +7,8 @@ import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { stripOfRoute } from '../../src/line/station-facts-strip.ts'
 import type { TrackRise } from '../../src/line/track-rise.ts'
 import { hillOn, onSpan, railOn, SPAN_HALF_M } from '../../src/line/span-bridges.ts'
+import { pathPoints } from '../../src/line/shanghai-city.ts'
+import { resample } from '../../src/world/city-geometry.ts'
 import { createTrackRoom, lowTracks } from '../../src/world/street-clear.ts'
 import { createTrackHeights, HEIGHT_M } from '../../src/world/city-heights.ts'
 import { createRoutePath, withMate } from '../../src/world/exterior-path.ts'
@@ -78,7 +80,26 @@ function deckAt(city: (typeof CITIES)[number], { x, z, structure }: Pose): { rea
 }
 /** 引桥接上平常高架的地方，坡顶抹圆会比两条坡的交点高这么一点 */
 const FILLET_M = 0.2
-const capAt = (city: (typeof CITIES)[number], pose: Pose): number => Math.max(HEIGHT_M.elevated, deckAt(city, pose)?.y ?? 0) + 1e-9 + (deckAt(city, pose) ? FILLET_M : 0)
+/** 画面前后各 20 m 取平均，坡脚抹圆会多出来这么一点；两头往外 45 m 以内也有（取平均 20 m，加两点之间连直线的一截） */
+const SAG_M = 0.06
+/** 正线从正线上面过的几处也可以高过平常的高架，只到 source/supplements/track-levels.json 里写的数。按位置认，离那股轨道 4 m 以内才算 */
+const levelSpots = new Map(CITIES.map((city) => {
+  const { network, rise } = cityOf(city)
+  return [city, (rise.levels ?? []).flatMap(([track, line]) => {
+    let m = 0
+    return resample(pathPoints(network.tracks[track]?.points ?? []), 1, (a, b, t) => ({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t })).flatMap((p, i, all) => {
+      const q = all[i - 1] ?? p
+      m += Math.hypot(p.x - q.x, p.z - q.z)
+      const k = line.findIndex(([atM]) => atM >= m), b = line[k], a = line[k - 1] ?? b
+      return a && b && m >= (line[0]?.[0] ?? 0) ? [{ x: p.x, z: p.z, y: a[1] + (b[1] - a[1]) * (m - a[0]) / (b[0] - a[0] || 1) }] : []
+    })
+  }).filter(({ y }) => y >= HEIGHT_M.elevated)] as const
+}))
+const levelAt = (city: (typeof CITIES)[number], { x, z }: Pose): number => (levelSpots.get(city) ?? []).reduce((most, p) => {
+  const offM = Math.abs(p.x - x) < 45 ? Math.hypot(p.x - x, p.z - z) : 45
+  return offM < 4 ? Math.max(most, p.y + SAG_M) : offM < 45 ? Math.max(most, HEIGHT_M.elevated + SAG_M) : most
+}, 0)
+const capAt = (city: (typeof CITIES)[number], pose: Pose): number => Math.max(HEIGHT_M.elevated, deckAt(city, pose)?.y ?? 0, levelAt(city, pose)) + 1e-9 + (deckAt(city, pose) ? FILLET_M : 0)
 /** 纽约有几处高过许可，桥上江心有几处比资料低 1 m 或更多 */
 function wrongIn(heightAt: (id: string, m: number, pose: Pose) => number): { readonly high: number; readonly low: number; readonly seen: ReadonlySet<string> } {
   const { network, routes } = cityOf('newyork'), seen = new Set<string>()

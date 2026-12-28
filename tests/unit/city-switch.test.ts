@@ -23,11 +23,11 @@ function memory(room = Infinity): StorageLike & { readonly map: Map<string, stri
   return { map, get length() { return map.size }, key: (i) => [...map.keys()][i] ?? null, getItem: (key) => map.get(key) ?? null, removeItem: (key) => { map.delete(key) }, setItem(key, value) { if (size() - (map.get(key)?.length ?? 0) + value.length > room) throw Object.assign(new Error('满'), { name: 'QuotaExceededError' }); map.set(key, value) } }
 }
 
-test('写到城市和条数的文字：上海和从前一字不差，深圳是深圳的', () => {
+test('写到城市和条数的文字：上海把磁浮和机场线数在内，深圳是深圳的', () => {
   const words = () => [text.home.title, text.home.lead, text.zoom.place(1), text.atlas.title, text.atlas.entry, atlasPart.name, text.atlas.entryNote, text.atlas.legend, text.atlas.loading(0.5), text.metro.loading(0.5), limitText.source, weatherText.basis]
   assert.deepEqual(words(), [
-    '上海轨道交通', '19 条地铁和轻轨，另有磁浮，坐进驾驶室自己开。', '全上海', '上海全网', '上海全网', '上海全网', '19 条地铁和轻轨，另有磁浮，坐车看', '19 条地铁和轻轨，另有磁浮，都能漫游。带黄点的有一段能自己开。', '正在搭上海 50%', '正在搭上海 50%',
-    '限速按弯道推定，不是各线真实限速。超速防护 19 条线用同一套游戏规则，不代表各线真实的信号制式。', '雨天露天段变滑。黏着系数 0.09、防滑装置留住九成都是推定，按公开资料折算，不是上海地铁的实测。洞里不受影响。',
+    '上海轨道交通', '21 条线都能开，磁浮线和市域机场线也在内。', '全上海', '上海全网', '上海全网', '上海全网', '21 条线，能看也能开', '21 条线都能漫游，也都能自己开。带黄点的另有三站挑战。', '正在搭上海 50%', '正在搭上海 50%',
+    '限速按弯道推定，不是各线真实限速。超速防护 21 条线用同一套游戏规则，不代表各线真实的信号制式。', '雨天露天段变滑。黏着系数 0.09、防滑装置留住九成都是推定，按公开资料折算，不是上海地铁的实测。洞里不受影响。',
   ])
   go('shenzhen')
   assert.deepEqual(words(), [

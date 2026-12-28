@@ -74,14 +74,17 @@ test('有资料的楼照资料：位置不动，高度用公开值，外框压�
 })
 
 test('轨道高低：地下低于地面，高架高于路面，过渡平顺，首尾和岔口接得上', () => {
-  const heights = createTrackHeights(network, readRise('shanghai'))
+  const rise = readRise('shanghai'), heights = createTrackHeights(network, rise), SAG_M = 0.06
   for (const info of [...network.routes].filter((r) => r.line !== 'maglev')) {
     const route = routes.route(info.id), at = heights.along(info.id)
+    // 正线从正线上面过的几处可以高过平常的高架，只到 source/supplements/track-levels.json 里写的数；画面前后取平均，两头 45 m 以内坡脚多出几厘米
+    const raised = (rise?.levels ?? []).flatMap(([track, line]) => { const startM = info.tracks.includes(track) ? heights.startOf(info.id, track) : NaN, ys = line.map(([, y]) => y); return startM >= 0 ? [{ fromM: startM + (line[0]?.[0] ?? 0) - 45, toM: startM + (line.at(-1)?.[0] ?? 0) + 45, topM: Math.max(HEIGHT_M.elevated, ...ys) + SAG_M }] : [] })
+    const capAt = (m: number): number => raised.reduce((most, own) => (m >= own.fromM && m <= own.toM ? Math.max(most, own.topM) : most), HEIGHT_M.elevated + 0.01)
     let last = at(0)
     for (let m = 10; m <= route.lengthM; m += 10) {
       const y = at(m)
       assert.ok(Math.abs(y - last) <= 0.55, `${info.id} ${m}：10 m 里差 ${Math.abs(y - last)} m`)
-      assert.ok(y >= HEIGHT_M.underground - 0.01 && y <= HEIGHT_M.elevated + 0.01)
+      assert.ok(y >= HEIGHT_M.underground - 0.01 && y <= capAt(m), `${info.id} ${m}：${y} m`)
       last = y
     }
     // 同一种结构连续够长时，中间就是那种高度

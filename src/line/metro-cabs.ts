@@ -42,6 +42,8 @@ export interface LineCab {
   readonly cab: CabFact<CabKind>
   /** 同一类车头里，这条线自己的差别，见 FrontCut */
   readonly front: CabFact<FrontKind> & FrontCut
+  /** 停站另有算法的线，写怎么算的；没有就写全市那一套 */
+  readonly dwell?: CabFact<string>
   /** 长短车共用站台的线：短车停哪一段。站台和站台门照 route 这条交路的代表列车画，stations 是两种车都停的站 */
   readonly stand?: CabFact<string> & { readonly route: string; readonly stations: readonly string[] }
   /** 平时收着不用的受电弓在第几节，从 1 数，按车分开写 */

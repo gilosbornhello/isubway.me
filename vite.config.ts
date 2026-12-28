@@ -1,9 +1,11 @@
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { defineConfig, type IndexHtmlTransformContext, type Plugin } from 'vite'
+import { openLine, type AddedLine } from './src/line/added-lines.ts'
 import { createShanghaiRoutes } from './src/line/shanghai-route.ts'
 import { slimMarks, type MarkPack } from './src/line/stop-marks.ts'
 import type { ShanghaiNetwork } from './src/line/shanghai-schema.ts'
@@ -11,6 +13,7 @@ import { TILE_M, tileKey } from './src/line/street-tiles-codec.ts'
 import { START_REACH_M, tileFile, type StreetIndex } from './src/line/street-tiles-load.ts'
 import { slimPacks, slimShaders } from './tools/slim-packs.ts'
 import { slimThreePlugin } from './tools/slim-three.ts'
+import { shortNames } from './tools/short-names.ts'
 import { TIGHT_PACKS, tightData, tighten } from './tools/tight.ts'
 import { together } from './tools/together.ts'
 
@@ -136,7 +139,8 @@ function closureOf(bundle: Bundle, file: string, found = new Set<string>()): Set
 function rideTiles(bundle: Bundle): { readonly name: string; readonly content: string }[] {
   const read = (name: string): unknown => JSON.parse(readFileSync(new URL(`data/shanghai/${name}.json`, import.meta.url), 'utf8'))
   const folder = Object.keys(bundle).find((file) => /\/city\/shanghai\/streets\/index-[^/]*\.json$/.test(file))?.replace(/[^/]*$/, 'tiles/') ?? fail('上海的街道目录')
-  const routes = createShanghaiRoutes(read('network') as ShanghaiNetwork), { tiles } = read('streets/index') as StreetIndex, { rides, options } = read('metro-rides') as Record<'rides' | 'options', readonly { readonly id: string; readonly route: string; readonly from: string }[]>
+  // 市域机场线的交路不在线网包里，短程也从它的站出发
+  const routes = createShanghaiRoutes(openLine(read('network') as ShanghaiNetwork, read('airport') as AddedLine)), { tiles } = read('streets/index') as StreetIndex, { rides, options } = read('metro-rides') as Record<'rides' | 'options', readonly { readonly id: string; readonly route: string; readonly from: string }[]>
   return [...rides, ...options].map(({ id, route, from }) => {
     const own = routes.route(route), { x, z } = own.poseAt(own.stop(from).m)
     const awayM = (i: number, j: number) => Math.hypot(Math.max(i * TILE_M - x, 0, x - (i + 1) * TILE_M), Math.max(j * TILE_M - z, 0, z - (j + 1) * TILE_M))
@@ -184,6 +188,10 @@ function warmList(): Plugin {
     },
   }
 }
+/** 桥墩的安排照次序记。存的根数和页面上的线网对不上就不构建，免得墩子套错、立到轨道中间。约 1 秒 */
+function pierCount(): Plugin {
+  return { name: 'itrain-pier-count', apply: 'build', buildStart() { execFileSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('tools/piers.ts', import.meta.url)), '--count'], { stdio: ['ignore', 'ignore', 'inherit'] }) } }
+}
 /** 守着首页载入的那一小段，见 src/app/boot.ts。不是模块，别的脚本没到它也照样跑 */
 function bootWatch(): Plugin {
   let ref = ''
@@ -228,16 +236,16 @@ const fail = (path: string): never => { throw new Error(`构建结果里没有 $
 
 const CAB_COMMON = /\/src\/(?:app\/(?:metro-calls|city-input|city-guard)|ui\/(?:hud|pause|zoom)|world\/(?:zoom|city-frame))\.ts$/
 /** 首页、全网、后台线程都要的几小段，合成一个文件，首页不多下载一次 */
-const BASE = /\/src\/line\/(?:schema|hash|city-facts|again|tight)\.ts$|vite\/preload-helper/
+const BASE = /\/src\/line\/(?:schema|hash|city-facts|again|tight|former-rules|joined-lines|added-lines|opened-city|shanghai-schema)\.ts$|vite\/preload-helper/
 
 const SRC = fileURLToPath(new URL('src', import.meta.url))
-const joined = together({ home: fileURLToPath(new URL('index.html', import.meta.url)), ride: join(SRC, 'app/metro.ts'), city: join(SRC, 'app/city-load.ts'), drive: join(SRC, 'app/drive.ts'), workers: ['city-far', 'green'].map((name) => join(SRC, `world/${name}-worker.ts`)) })
+const joined = together({ home: fileURLToPath(new URL('index.html', import.meta.url)), ride: join(SRC, 'app/metro.ts'), city: join(SRC, 'app/city-load.ts'), outside: join(SRC, 'world/exterior.ts'), drive: join(SRC, 'app/drive.ts'), workers: ['city-far', 'green'].map((name) => join(SRC, `world/${name}-worker.ts`)) })
 
 /** 点了线，warm.ts 等这几块和它们引用的都到齐才往下走。图鉴和三站示范段搭城市时不等，从那里去的照旧列 */
 const WARMED = /\/(?:metro|drive|city-load)-[\w-]+\.js$/
 export default defineConfig({
   // 名字带 slim 的三个只为省脚本，去掉也照样能构建，见各自文件开头
-  plugins: [tightData(fileURLToPath(new URL('.', import.meta.url))), jsonPacks(), lightRides(), slimPacks(SRC), sharedWorkers(), streetTiles(), lightShaders(), slimShaders(), slimThreePlugin(SRC), warmList(), bootWatch(), homeScreen(), joined.plugin],
+  plugins: [pierCount(), tightData(fileURLToPath(new URL('.', import.meta.url))), jsonPacks(), lightRides(), slimPacks(SRC), sharedWorkers(), streetTiles(), lightShaders(), slimShaders(), slimThreePlugin(SRC), warmList(), bootWatch(), homeScreen(), joined.plugin, shortNames(`${SRC}/`, fileURLToPath(new URL('data', import.meta.url)))],
   // 端口被占就报错，不悄悄换端口，免得测到别的服务
   server: { host: '127.0.0.1', port: 5183, strictPort: true },
   preview: { host: '127.0.0.1', port: 4183, strictPort: true },

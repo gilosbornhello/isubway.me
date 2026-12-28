@@ -1,6 +1,7 @@
 import type { MetroRules } from '../core/metro.ts'
 import type { Glide } from '../core/metro-glide.ts'
 import config from '../../data/shanghai/metro-fleets.json'
+import { laidPlatform } from './added-lines.ts'
 import { isFormat, perCity } from './city-facts.ts'
 import { METRO_RULES, TOP_SPEED_KMH } from './metro-drive.ts'
 import type { ShanghaiNetwork } from './shanghai-schema.ts'
@@ -10,7 +11,7 @@ import type { ShanghaiNetwork } from './shanghai-schema.ts'
 export const FLEET_CONFIG: unknown = config
 
 /** L 是直线电机车，D 是市域快车，LRV 是有轨电车 */
-export type FleetType = 'A' | 'B' | 'C' | 'APM' | 'L' | 'D' | 'LRV' | 'maglev'
+export type FleetType = 'A' | 'B' | 'C' | 'APM' | 'L' | 'D' | 'LRV' | 'maglev' | 'CCD'
 export interface Fact<T> { readonly value: T; readonly level: 'public' | 'inferred'; readonly source: string; readonly note?: string }
 const NUMBERS = ['cars', 'lengthM', 'widthM', 'heightM', 'doorsPerCar', 'topKmh', 'startAccelMs2', 'fullForceToKmh', 'serviceBrakeMs2', 'emergencyBrakeMs2'] as const
 type FleetNumber = (typeof NUMBERS)[number]
@@ -29,6 +30,8 @@ export interface Fleet extends Readonly<Record<FleetNumber, number>> {
   readonly remark: string | null
   /** 磁浮车才有 */
   readonly glide?: Glide
+  /** 见 TrainShape */
+  readonly standM?: TrainShape['standM']
   /** 每个数的等级和出处 */
   readonly facts: FleetFacts
 }
@@ -123,16 +126,16 @@ function serviceProblems(line: string, list: unknown, routes: ShanghaiNetwork['r
 // ---- 取用 ----
 
 /** 东京、纽约的车不分大类，type 写的就是型号 */
-const TYPE_NAMES: Readonly<Partial<Record<string, string>>> = { A: ' A 型车', B: ' B 型车', C: ' C 型车', APM: '胶轮小车', L: '直线电机车', D: ' D 型车', LRV: '有轨电车', maglev: '磁浮车' }
+const TYPE_NAMES: Readonly<Partial<Record<string, string>>> = { A: ' A 型车', B: ' B 型车', C: ' C 型车', APM: '胶轮小车', L: '直线电机车', D: ' D 型车', LRV: '有轨电车', maglev: '磁浮车', CCD: '市域 C 型车' }
 
 function resolve(raw: RawConfig, id: string): Fleet {
   const own = raw.fleets[id]
   if (!own) throw new Error(`没有这种车：${id}`)
-  const { line: _line, remark, ...facts } = own, type = facts.type.value
+  const { line, remark, ...facts } = own, type = facts.type.value
   const all = { ...raw.classes[type], ...facts } as FleetFacts // fleetProblems 保证每项都有
   const numbers = Object.fromEntries(NUMBERS.map((key) => [key, all[key].value])) as Record<FleetNumber, number> // 键来自同一张表
-  const { glide } = all
-  return { ...numbers, ...(glide && { glide: { resist: glide.resist.value, eddy: glide.eddy.value, liftS: glide.liftS.value, landS: glide.landS.value } }), id, type, name: `${numbers.cars} 节${TYPE_NAMES[type] ?? ` ${type} 型车`}`, isDriverless: all.automation?.value === 'GoA4', remark: remark ?? null, facts: all }
+  const { glide } = all, standM = laidPlatform(line)
+  return { ...numbers, ...(standM && { standM }), ...(glide && { glide: { resist: glide.resist.value, eddy: glide.eddy.value, liftS: glide.liftS.value, landS: glide.landS.value } }), id, type, name: `${numbers.cars} 节${TYPE_NAMES[type] ?? ` ${type} 型车`}`, isDriverless: all.automation?.value === 'GoA4', remark: remark ?? null, facts: all }
 }
 const createFleets = (raw: RawConfig) => ({ raw, all: new Map(Object.keys(raw.fleets).map((id) => [id, resolve(raw, id)])) })
 
@@ -169,19 +172,23 @@ export interface TrainShape {
   /** 胶轮车，走导向梁 */
   readonly isTyred: boolean
   readonly doorWidthM?: number; readonly doorGapM?: number; readonly carPitchM?: number
+  /** 头尾车靠司机室的那一扇不设 */
+  readonly isCabDoorless?: true
   /** 车厢之间走不通：不画风挡 */
   readonly isSplit?: true
   /** 走 T 形导轨梁的高速磁浮。北京 S1 也叫磁浮，但没有这套资料，仍照原来的画 */
   readonly isBeam?: true
+  /** 站台从停车点往后、往前各多长。查得到站台长的线才有，不给就照车长 */
+  readonly standM?: readonly [behindM: number, aheadM: number]
 }
 /** 前脸伸出车体，两头各留这么长，与三站任务那列车相同 */
 const END_ROOM_M = 1.41
 /** 磁浮的门靠近车端：门外再留这么一点，余下的长度都给流线车头。推定 */
 const PAST_DOOR_M = 0.25
-/** 各节门数不一样的车，资料写的是平均数，画的时候每节取整 */
-export function shapeOf({ type, cars, lengthM, widthM, heightM, doorsPerCar, facts: { doorWidthM, doorGapM, carPitchM, hasGangway }, glide }: Fleet): TrainShape {
+/** 各节门数不一样的车，资料写的是平均数，画的时候每节取整。查到了门距的，少的就是头尾车靠司机室那一扇 */
+export function shapeOf({ type, cars, lengthM, widthM, heightM, doorsPerCar, facts: { doorWidthM, doorGapM, carPitchM, hasGangway }, glide, standM }: Fleet): TrainShape {
   const endM = glide && doorGapM && doorWidthM ? (lengthM - cars * (doorGapM.value + doorWidthM.value + 2 * PAST_DOOR_M)) / 2 : END_ROOM_M
-  return { formation: Array.from({ length: cars }, () => type), carLengthM: { [type]: (lengthM - 2 * endM) / cars }, lengthM, widthM, heightM, doorsPerCar: Math.max(1, Math.round(doorsPerCar)), isTyred: type === 'APM', ...(doorWidthM && { doorWidthM: doorWidthM.value }), ...(doorGapM && { doorGapM: doorGapM.value }), ...(carPitchM && { carPitchM: carPitchM.value }), ...(hasGangway?.value === false && { isSplit: true }), ...(glide && { isBeam: true }) }
+  return { formation: Array.from({ length: cars }, () => type), carLengthM: { [type]: (lengthM - 2 * endM) / cars }, lengthM, widthM, heightM, doorsPerCar: Math.max(1, Math.round(doorsPerCar)), isTyred: type === 'APM', ...(doorWidthM && { doorWidthM: doorWidthM.value }), ...(doorGapM && { doorGapM: doorGapM.value, ...(!Number.isInteger(doorsPerCar) && { isCabDoorless: true }) }), ...(carPitchM && { carPitchM: carPitchM.value }), ...(hasGangway?.value === false && { isSplit: true }), ...(standM && { standM }), ...(glide && { isBeam: true }) }
 }
 /** 这条交路画哪一种车。全网驾驶和漫游都从这里取 */
 export function trainOf(route: string): { readonly id: string; readonly shape: TrainShape } {

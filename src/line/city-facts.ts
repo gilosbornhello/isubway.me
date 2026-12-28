@@ -15,7 +15,7 @@ export function openCity(city: CityData): void {
   now = city
 }
 /** 只给用例用：重新开始，像刚打开页面一样 */
-export function resetCity(city: CityData | null = null): void { now = city; isSettled = false; added = {} }
+export function resetCity(city: CityData | null = null): void { now = city; isSettled = false; added = packs = {} }
 /** 同一种资料各城格式相同，只是格式名不同：上海写 itrain.shanghai-…，别的城写 itrain.city-… */
 export const isFormat = (schema: unknown, kind: string): boolean => schema === `itrain.shanghai-${kind}/1` || schema === `itrain.city-${kind}/1`
 /** 现在这座城的资料，原样交给后台线程用。上海是 null */
@@ -49,15 +49,22 @@ const SHANGHAI_CENTRE: CityCentre = { x: 2500, z: -2900 }
 export const cityCentre = (): CityCentre => (cityId() === 'shanghai' ? SHANGHAI_CENTRE : now?.centre ?? { x: 0, z: 0 })
 
 type Facts = Readonly<Record<string, unknown>>
-/** 上海另外加开的线（磁浮）各份资料里自己的那几行。它不在 19 条里，资料单独一份，读到了才并进来 */
+/** 上海另外加开的线（磁浮、市域机场线）各份资料里自己的那几行。它们不在 19 条里，资料各自一份，读到了才并进来 */
 export type AddedFacts = Readonly<Partial<Record<CityFile, Facts>>>
 let added: AddedFacts = {}
-export function addFacts(files: AddedFacts): void { added = files }
+let packs: Readonly<Record<string, AddedFacts>> = {}
+export function addFacts(line: string, files: AddedFacts): void {
+  packs = { ...packs, [line]: files }
+  const out: Partial<Record<CityFile, Facts>> = {}
+  for (const own of Object.values(packs)) for (const [name, facts] of Object.entries(own) as [CityFile, Facts][]) out[name] = out[name] ? joinFacts(out[name], facts) : facts // 键就是资料名
+  added = out
+}
 /** 只并最外面一层的表和清单。同名的说明已经写过，照原来的；两边都有同一条线就是资料写重了 */
 export function joinFacts(raw: unknown, more: Facts): Facts {
   const base = raw as Facts // 各份资料的最外层都是表，格式由各自的用例查
   return { ...base, ...Object.fromEntries(Object.entries(more).map(([key, own]) => {
     const old = base[key]
+    if (old === undefined) return [key, own]
     if (Array.isArray(old) && Array.isArray(own)) return [key, [...old as unknown[], ...own as unknown[]]]
     if (typeof old !== 'object' || old === null || typeof own !== 'object' || own === null) throw new Error(`${key} 并不进去`)
     const twice = Object.keys(own).find((name) => Object.hasOwn(old, name))

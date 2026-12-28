@@ -3,7 +3,7 @@ import { hillOn, railOn, spanBridges, type SpanBridge, type SpanShape } from '..
 import type { Rgb } from './city-geometry.ts'
 import { WOODS } from './city-sights.ts'
 import { BARE, steps, type Pen } from './city-landmarks-pen.ts'
-import { inkOf } from './city-style.ts'
+import { inkRgb } from './city-style.ts'
 import { brick, mast } from './sight-skin.ts'
 
 // 走地铁的过江悬索桥：塔、桁架、锚碇并进地标的形体，主缆和吊索跟着细索走。尺寸全在城市资料里，这里只有画法。
@@ -12,7 +12,6 @@ import { brick, mast } from './sight-skin.ts'
 /** 石墩和锚碇。不用地标的石头色，那种颜色会画上窗 */
 const GRANITE: Rgb = [0.66, 0.64, 0.59], BRICK: Rgb = [0.5, 0.36, 0.3], PAVED: Rgb = [0.7, 0.69, 0.66]
 const STONE = mast(), BRICKS = brick(), WOOD: Rgb = [0.52, 0.45, 0.37]
-const inkRgb = (hex: string): Rgb => { const v = inkOf(hex); return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255] }
 const on = (pen: Pen, { at: [x, z], axisDeg, centreM }: SpanBridge, draw: () => void): void => { const turn = axisDeg * Math.PI / 180; pen.within(x - Math.sin(turn) * centreM, z + Math.cos(turn) * centreM, turn, draw) }
 
 /** 一座塔：几根柱子往上收，中间一层层横梁和斜撑。轨面上下那一层空着，车从里面过 */

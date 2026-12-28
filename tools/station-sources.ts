@@ -17,11 +17,11 @@ const PACK_NAMES: Readonly<Record<string, string>> = {
   'shanghai/metro-doors.json': '开门侧', 'shanghai/metro-forms.json': '站台形式', 'shanghai/metro-gates.json': '站台门', 'shanghai/metro-power.json': '供电方式', 'shanghai/metro-fleets.json': '全网车辆', 'shanghai/metro-drive.json': '全网开法', 'shanghai/metro-limits.json': '全网限速', 'shanghai/metro-cabs.json': '各线驾驶室和开法', 'shanghai/metro-stations.json': '车站造型',
   'shanghai/track-rise.json': '轨道高低', 'shanghai/metro-sound.json': '声音', 'shanghai/metro-weather.json': '雨天黏着', 'shanghai/metro-traffic.json': '行车间隔', 'shanghai/metro-rides.json': '首页短程', 'shanghai/metro-transfers.json': '站名不同的换乘', 'shanghai/street-scenes.json': '沿线街景', 'shanghai/minpu-bridge.json': '闵浦二桥', 'shanghai/streets/source.json': '沿线街道',
   'shanghai/research/lines-01-09.json': '1–9 号线逐站资料', 'shanghai/research/lines-10-18-pujiang.json': '10–18 号线和浦江线逐站资料',
-  'shanghai/research/maglev.json': '磁浮线逐站资料',
+  'shanghai/research/maglev.json': '磁浮线逐站资料', 'shanghai/research/airport-line.json': '市域机场线资料',
 }
-/** 原始快照的来源已写在线网包里；种子和生成物同源，逐站资料的精简版、由磁浮资料生成的 maglev.json 也是 */
+/** 原始快照的来源已写在线网包里；种子和生成物同源，逐站资料的精简版、由资料生成的 maglev.json、airport.json 也是 */
 // 上海以外的城各有自己的总表，来源页开哪座城就列哪座城的，不混在这里
-const SKIPPED = /^(sources\/|(?!shanghai\/|stations\/|vehicles\/|lines\/)[a-z]+\/|shanghai\/source\/|shanghai\/manifest\.json|shanghai\/maglev\.json|stations\/(sources|research)\.json)|\.seed\.json$/
+const SKIPPED = /^(sources\/|(?!shanghai\/|stations\/|vehicles\/|lines\/)[a-z]+\/|shanghai\/source\/|shanghai\/manifest\.json|shanghai\/(maglev|airport)\.json|stations\/(sources|research)\.json)|\.seed\.json$/
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 const textOf = (value: unknown): string | undefined => (typeof value === 'string' && value.trim() !== '' ? value.trim() : undefined)

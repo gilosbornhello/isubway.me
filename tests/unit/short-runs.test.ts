@@ -20,6 +20,7 @@ import { dutyStart, dutyLines, drillRides } from '../../src/line/metro-practice.
 import { shiftS } from '../../src/line/metro-shift.ts'
 import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import type { MetroNetwork, ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
+import { routes as opened } from './airport.shared.ts'
 
 // 加了小交路以后，以前的手册、章、存到一半的班和录带都不能变；小交路开的照样算进同一份进度。
 
@@ -106,8 +107,8 @@ test('整班能一直用小交路来回，比全程的班短；专项练习和�
     }
   }
   for (const { route, from, service } of [...drillRides(), ...dutyLines().map(({ ride }) => ride)]) {
-    const only = service ? serviceOf(route, service)?.stops : undefined, start = dutyStart(routes.route(route), from, only)
-    assert.ok(planTrip(routes.route(route), start, undefined, only).stations.length >= 2, route)
+    const only = service ? serviceOf(route, service)?.stops : undefined, start = dutyStart(opened.route(route), from, only)
+    assert.ok(planTrip(opened.route(route), start, undefined, only).stations.length >= 2, route)
   }
 })
 

@@ -22,6 +22,8 @@ const ROUNDS = 100
 const PARTS = [0, 1, 2, 3, 4], CELLS = 2 ** 24
 
 export interface TrackHeights {
+  /** 有正线高低的资料，见 TrackRise 的 levels */
+  readonly isLevelled?: boolean
   /** 沿这条交路，里程对轨面高度 */
   /** service 是开法：走法不同的大站车、直达车有自己的里程 */
   along(route: string, service?: string): (m: number) => number
@@ -68,6 +70,8 @@ export function* trackHeights({ tracks, routes }: Network, rise?: TrackRise): Ge
     nodeOf.set(key, node)
     return node
   }
+  /** 资料定好的轨面高，没有定的空着 */
+  const fixed: (number | undefined)[] = []
   /** 每个点在哪里，m。只有认两股并排的道时才用 */
   const spots: (readonly [x: number, z: number])[] = []
   const spotsOf = (line: readonly (readonly [number, number])[], nodes: readonly number[]): void => {
@@ -125,7 +129,7 @@ export function* trackHeights({ tracks, routes }: Network, rise?: TrackRise): Ge
   /** 同一条线并排的两股露天道，资料常常一股写了桥、一股没写。并成一个点，两股才一样高。返回每个点归到哪一个 */
   function paired(): number[] {
     const root = start.map((_, i) => i), rootOf = (i: number): number => { let k = i; while (root[k] !== k) k = root[k] ?? k; return k }
-    const nodesOf = (id: string) => [...new Set((spansOf.get(id) ?? []).flatMap(({ nodes }) => nodes))].filter((i) => !kinds[i]?.includes('underground')), cell = (v: number) => Math.floor(v / RISE.pairM), keyOf = (i: number, j: number) => (i + CELLS / 2) * CELLS + j + CELLS / 2
+    const nodesOf = (id: string) => [...new Set((spansOf.get(id) ?? []).flatMap(({ nodes }) => nodes))].filter((i) => fixed[i] === undefined && !kinds[i]?.includes('underground')), cell = (v: number) => Math.floor(v / RISE.pairM), keyOf = (i: number, j: number) => (i + CELLS / 2) * CELLS + j + CELLS / 2
     for (const { id, opposite } of routes) {
       if (id > opposite) continue
       const grid = new Map<number, number[]>(), isRaised = (i: number) => kinds[i]?.every((kind) => kind === 'elevated') ?? false
@@ -139,7 +143,17 @@ export function* trackHeights({ tracks, routes }: Network, rise?: TrackRise): Ge
     }
     return root.map((_, i) => rootOf(i))
   }
-  function* settled({ platforms, roads, waters, cuts = [], topped = [], grades = {}, spans: decked = [] }: TrackRise): Generator<void, ArrayLike<number>> {
+  function hold(all: NonNullable<TrackRise['spans']>): void {
+    for (const [track, line] of all) {
+      const own = lines[track], first = line[0]?.[0] ?? 0, last = line.at(-1)?.[0] ?? 0
+      own?.nodes.forEach((node, i) => {
+        const m = own.lengthM * i / (own.nodes.length - 1), k = line.findIndex(([atM]) => atM >= m - 0.06), b = line[k], a = line[k - 1] ?? b
+        if (a && b && m > first - 0.06 && m < last + 0.06) fixed[node] = Math.max(fixed[node] ?? -Infinity, a[1] + (b[1] - a[1]) * (m - a[0]) / (b[0] - a[0] || 1))
+      })
+    }
+  }
+  function* settled({ platforms, roads, waters, cuts = [], topped = [], grades = {}, spans: decked = [], levels = [] }: TrackRise): Generator<void, ArrayLike<number>> {
+    hold(levels)
     const flats = lines.map((): (readonly [fromM: number, toM: number])[] => []), over = start.map(() => -Infinity), root = paired(), isStop = start.map(() => false), isCrossed = start.map(() => false), isDeep = start.map(() => false), isRiver = start.map(() => false), isTopped = start.map(() => false)
     yield
     // 几条线共用的一段照最缓的那条，没查到的线按 GRADE 算
@@ -172,14 +186,7 @@ export function* trackHeights({ tracks, routes }: Network, rise?: TrackRise): Ge
       for (const i of [Math.floor(at), Math.ceil(at)]) { const node = own?.nodes[i]; if (node !== undefined) isTopped[node] = true }
     }
     for (const [track, fromM, toM] of waters) if (tracks[track]?.structure === 'elevated' && toM - fromM >= RISE.riverM && (lines[track]?.lengthM ?? 0) >= RISE.riverBridgeM) for (const node of lines[track]?.nodes ?? []) isRiver[node] = true
-    const fixed = start.map((): number | undefined => undefined)
-    for (const [track, line] of decked) {
-      const own = lines[track], first = line[0]?.[0] ?? 0, last = line.at(-1)?.[0] ?? 0
-      own?.nodes.forEach((node, i) => {
-        const m = own.lengthM * i / (own.nodes.length - 1), k = line.findIndex(([atM]) => atM >= m - 0.06), b = line[k], a = line[k - 1] ?? b
-        if (a && b && m > first - 0.06 && m < last + 0.06) fixed[node] = Math.max(fixed[node] ?? -Infinity, a[1] + (b[1] - a[1]) * (m - a[0]) / (b[0] - a[0] || 1))
-      })
-    }
+    hold(decked)
     held.forEach((heightM, track) => { for (const node of lines[track]?.nodes ?? []) over[node] = heightM })
     yield
     const links = lines.flatMap(({ lengthM, nodes }, track) => nodes.slice(1).map((b, i): Link => {
@@ -202,6 +209,7 @@ export function* trackHeights({ tracks, routes }: Network, rise?: TrackRise): Ge
     return { a: spot(fromM), b: spot(toM), via: at.filter((m) => m > fromM + 1 && m < toM - 1).map(spot) }
   }
   return {
+    isLevelled: (rise?.levels?.length ?? 0) > 0,
     startOf(route, track) {
       const span = spans(route).find((s) => s.track === track)
       if (!span) throw new Error(`${route} 不经过轨道 ${track}`)

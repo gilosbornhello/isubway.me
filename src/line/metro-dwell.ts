@@ -1,4 +1,5 @@
 import config from '../../data/dwell/dwell.json'
+import { timedDwells } from './added-lines.ts'
 import { cityId, isShanghai } from './city-facts.ts'
 import type { ShanghaiRoutes } from './shanghai-route.ts'
 
@@ -30,8 +31,9 @@ export function dwellSourceOf({ source }: CityDwell): DwellSource {
 /** 参考时分要不要在短区间少留余量，见 TripSetup。只有上海逐段核过，别的城照旧 */
 export const easesHere = (): { readonly eased?: true } => (isShanghai() ? { eased: true } : {})
 
-/** 依次停的几站各停多久。能坐到几条线照换乘资料数，连自己在内；要出站走过去的不算，那样换车的人不会挤在这个站台上 */
+/** 依次停的几站各停多久。能坐到几条线照换乘资料数，连自己在内；要出站走过去的不算，那样换车的人不会挤在这个站台上。查得到各站时刻的线照时刻排 */
 export function dwellsOf(routes: Pick<ShanghaiRoutes, 'transfersAt'>, stations: readonly string[], city?: string): number[] {
-  const { ordinaryS, transferS, hubS, stations: own } = dwellOfCity(city)
+  const { ordinaryS, transferS, hubS, stations: own } = dwellOfCity(city), timed = timedDwells(stations)
+  if (timed) return [...timed]
   return stations.map((station) => { const lines = new Set(routes.transfersAt(station).filter(({ walk }) => walk !== 'outside').map(({ line }) => line)).size; return own?.[station] ?? (lines >= 3 ? hubS : lines === 2 ? transferS : ordinaryS) })
 }

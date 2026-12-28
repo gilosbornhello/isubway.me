@@ -5,7 +5,7 @@ import type { CityUniforms } from './city-material.ts'
 import { createLampHalos, type HaloTrain } from './exterior-halos.ts'
 import { isMateClear, SIGHT_M, TROUGH, type ExteriorPath } from './exterior-path.ts'
 import { block, drawCabEnd, isBeamTrain, panel, type ExteriorShape, type PlacedCar } from './exterior-train.ts'
-import type { Section } from './frame.ts'
+import { smooth, type Section } from './frame.ts'
 import { railKit } from './rail-kit.ts'
 import { MATE_CELL_M } from './rail-mate.ts'
 import { doorOf, layoutTrain, skirtOf, TRAIN, type Car } from './station.ts'
@@ -156,7 +156,6 @@ function createFleet(shape: ExteriorShape, material: Material): Fleet {
 
 // ---- 摆放 ----
 
-const smooth = (from: number, to: number, value: number): number => { const t = Math.max(0, Math.min(1, (value - from) / (to - from))); return t * t * (3 - 2 * t) }
 
 /** 车身某一点压在哪里 */
 function spotOf(path: ExteriorPath, way: OtherTrain['way'], m: number, nearM: number): Section | null {

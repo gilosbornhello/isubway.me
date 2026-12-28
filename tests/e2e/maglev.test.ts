@@ -92,6 +92,40 @@ describe('磁浮线', { concurrency: 2 }, () => {
     await end()
   })
 
+  // 开头说的和路上说的是一回事，照着做就达到练习的目标
+  const DRILLS = [
+    { name: '按时到站', opens: /推满，再照提示的车速开/, says: /推着保持 \d+，正好准点/, never: /省电|手柄少动/, isGood: (score: number) => score <= 5, unit: /^差 (\d+\.\d) 秒$/ },
+    { name: '最省电', opens: /先开到提示的车速，叫松手时再滑/, says: /推着保持 2[0-7]\d，省电又赶得上[^]*滑得到站了。按 X 收回牵引[^]*让车滑，不用推/, never: /保持 (29|30)\d|准点/, isGood: (score: number) => score < 400, unit: /^(\d+\.\d\d) 度$/ },
+    { name: '最平稳', opens: /轻轻推到约 \+60%，稳住/, says: /推着保持 \d+，手柄少动/, never: /准点|省电|\+(6[5-9]|[7-9]\d|100)%/, isGood: (score: number) => score < 3, unit: /^颠簸 (\d+\.\d\d)$/ },
+  ] as const
+  for (const { name, opens, says, never, isGood, unit } of DRILLS) test(`练习「${name}」：照字开，开头和路上不矛盾，成绩达到目标`, LONG, async (t) => {
+    const { page, end } = await visit()
+    await page.getByRole('button', { name: /^练习和值守/ }).click()
+    await page.getByLabel('在哪条线').selectOption('maglev')
+    await page.getByRole('button', { name: new RegExp(`^${name}`) }).click()
+    await arriveInCab(page)
+    for (let i = 0; i < 40 && (await look(page)).message === ''; i++) await frames(page, 1)
+    const first = (await look(page)).message, said: string[] = [], pushTo = Number(/约 \+(\d+)%/.exec(first)?.[1] ?? 100)
+    assert.match(first, opens)
+    let done = false, was = ''
+    for (let i = 0; i < 6000 && !done; i++) {
+      const { message, kmh, handle, distanceM, dialog } = await look(page), told = /约 ([+−])(\d+)%/.exec(message)
+      done = dialog !== null
+      if (message !== was) { was = message; if (message !== first) said.push(`${kmh} km/h ${handle}% 离站 ${distanceM}「${message}」`) }
+      const to = message === first || /按住 W 起动/.test(message) ? pushTo : message.startsWith('停准了') || /按 X/.test(message) ? 0 : told ? Number(told[2]) * (told[1] === '+' ? 1 : -1) : handle
+      for (let n = Math.round((to - handle) / 5); n !== 0; n -= Math.sign(n)) await page.keyboard.press(n > 0 ? 'KeyW' : 'KeyS')
+      if (/按住 F/.test(message)) { await page.keyboard.down('KeyF'); await frames(page, 60); await page.keyboard.up('KeyF') }
+      await page.clock.fastForward((distanceM ?? 0) > 9000 && kmh > 200 ? 240 : 200)
+    }
+    const words = said.join('\n'), score = await page.locator('.practice-score').innerText()
+    t.diagnostic(`${score}；${await page.locator('.practice-end').innerText()}\n${said.filter((line, i) => line.slice(-12) !== said[i - 1]?.slice(-12) && !/保持 \d+/.test(said[i - 1] ?? '')).join('\n')}`)
+    assert.ok(done, words)
+    assert.match(words, says)
+    assert.doesNotMatch(words, never)
+    assert.ok(isGood(Number(unit.exec(score)?.[1] ?? NaN)), score)
+    await end()
+  })
+
   test('首页点一下就进驾驶室，选线页写明手动开是游戏约定、没有接触网', async () => {
     const { page, end } = await visit('?ride=maglev')
     await arriveInCab(page)

@@ -121,7 +121,8 @@ test('正在开的这一趟：默认 Q、E 都开对；自己选才分左右；�
 test('提示写明站台在哪边、按哪个键；自己选时只亮对的门；没给侧时和原来一样', () => {
   const now = parked('right').snapshot(), say = (side: MetroSide | null, chooses: boolean) => guideOf(now, 0, '', null, METRO_RULES, null, { side, chooses })[1], lit = (side: MetroSide | null, chooses: boolean) => deskOf(now, 0, false, METRO_RULES, { side, chooses }).ready.filter((key) => key.startsWith('open'))
   for (const side of ['left', 'right', 'both', null] as const) for (const chooses of [false, true]) assert.ok(say(side, chooses).startsWith('停准了'))
-  assert.match(say('right', false), /右边.*Q/)
+  assert.match(say('right', false), /右边.*按 E 开门/) // 原来写按 Q；自己选侧时 Q 是左门，同一个键两种意思
+  assert.match(say('left', false), /左边.*按 Q 开门/)
   assert.match(say('right', true), /右边.*E 开右门/)
   assert.match(say('left', true), /左边.*Q 开左门/)
   assert.match(say(null, true), /没有资料.*Q.*E/)

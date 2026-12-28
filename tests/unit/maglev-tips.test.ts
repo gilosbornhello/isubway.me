@@ -1,14 +1,18 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createAutoPilot } from '../../src/app/metro-auto-run.ts'
+import { savingPace, softPace, steadyPace } from '../../src/app/metro-pace.ts'
 import { mostShownKmh } from '../../src/app/metro-limits-run.ts'
+import { createMeter } from '../../src/core/metro-meter.ts'
 import { idealRunS, plannedRunS } from '../../src/core/metro-score.ts'
 import { createMetroSim, startOf } from '../../src/core/metro.ts'
 import { METRO_RULES } from '../../src/line/metro-drive.ts'
 import { AUTO_PLAY, autoLevelOf } from '../../src/line/metro-cabs.ts'
 import { fleetOf, rulesOf } from '../../src/line/metro-fleet.ts'
+import { energyRuleOf, practiceRules } from '../../src/line/metro-practice.ts'
 import { keyWords } from '../../src/ui/key-words.ts'
 import { guideOf } from '../../src/ui/metro-guide.ts'
+import { practiceText } from '../../src/ui/text.practice.zh.ts'
 import { text } from '../../src/ui/text.zh.ts'
 import { EAST, WEST } from './maglev.shared.ts'
 import { IDLE, tripOf } from './metro-limits.shared.ts'
@@ -17,18 +21,18 @@ import { IDLE, tripOf } from './metro-limits.shared.ts'
 
 const REACT_TICKS = 25
 interface Told { readonly atS: number; readonly v: number; readonly distanceM: number; readonly line: string }
-interface Ridden { readonly told: readonly Told[]; readonly seconds: number; readonly errorM: number; readonly fastestKmh: number; readonly interventions: number; readonly score: number | null; readonly late: number; readonly hash: string; /** 离站还有 60 米以上就停下了 */ readonly isStranded: boolean }
+interface Ridden { readonly kwh: number; readonly rough: number; readonly told: readonly Told[]; readonly seconds: number; readonly errorM: number; readonly fastestKmh: number; readonly interventions: number; readonly score: number | null; readonly late: number; readonly hash: string; /** 离站还有 60 米以上就停下了 */ readonly isStranded: boolean }
 
 /** 只照字做：说推到、松到、拉到多少就是多少，别的话都不动手柄。看到字过半秒才动手 */
-function follow(route: string, { mode = 'limits', assist = false, ignoresBrake = false }: { readonly mode?: 'easy' | 'limits'; readonly assist?: boolean; readonly ignoresBrake?: boolean } = {}): Ridden {
-  const { sim, watch, rules, limits, step } = tripOf(route, { mode }), { lengthM } = fleetOf(route), told: Told[] = []
+function follow(route: string, { mode = 'limits', assist = false, ignoresBrake = false, drill = null }: { readonly mode?: 'easy' | 'limits'; readonly assist?: boolean; readonly ignoresBrake?: boolean; /** 做练习时会说开多快 */ readonly drill?: 'ontime' | 'eco' | 'smooth' | null } = {}): Ridden {
+  const { sim, watch, rules, limits, step } = tripOf(route, { mode }), { lengthM } = fleetOf(route), told: Told[] = [], pacing = { rules, limits, lengthM }, plannedS = plannedOf(route), paceAt = drill === 'ontime' ? steadyPace(pacing, plannedS) : drill === 'eco' ? savingPace(pacing, plannedS, plannedS * practiceRules.timeShare) : drill === 'smooth' ? softPace(pacing, plannedS) : null, meter = createMeter(energyRuleOf({ lengthM }))
   let handle = 0, wanted = 0, doTick = 0, fastestKmh = 0, errorM = Infinity, isStranded = false, now = sim.snapshot(), departS = 0, stopS = 0
   for (let i = 0; i < 60_000 && !now.finished; i++) {
     const { v, door, stop, timeS } = now
     if (i % 10 === 0 && door.locked) {
-      const [, line] = guideOf(now, handle, '站', null, rules, null, null, null, true, null, watch.mostKmh(now) ?? mostShownKmh(limits, now, lengthM, rules)), percent = /约 ([+−])(\d+)%/.exec(line)
+      const [, line] = guideOf(now, handle, '站', null, rules, null, null, null, true, v > 0 ? paceAt?.(now, timeS - departS) ?? null : null, watch.mostKmh(now) ?? mostShownKmh(limits, now, lengthM, rules)), percent = /约 ([+−])(\d+)%/.exec(line)
       if (line !== told.at(-1)?.line) told.push({ atS: timeS, v, distanceM: stop.distanceM, line })
-      const next = line === text.metro.say.ready ? 1000 : line === text.metro.say.glide.off ? 0 : percent && !(ignoresBrake && percent[1] === '−') ? (percent[1] === '+' ? 10 : -10) * Number(percent[2]) : wanted
+      const next = line === text.metro.say.ready ? (drill === 'smooth' ? 600 : 1000) : line === text.metro.say.glide.off || line === text.metro.say.glide.coast ? 0 : percent && !(ignoresBrake && percent[1] === '−') ? (percent[1] === '+' ? 10 : -10) * Number(percent[2]) : wanted
       if (next !== wanted) { wanted = next; if (doTick <= i) doTick = i + REACT_TICKS }
     }
     if (i >= doTick) handle = wanted
@@ -38,12 +42,20 @@ function follow(route: string, { mode = 'limits', assist = false, ignoresBrake =
       if (event.type === 'arrived') { errorM = event.errorM; stopS = timeS }
       if (event.type === 'departed') departS = timeS
     }
+    const before = now
     now = sim.snapshot()
+    meter.add(before, now, sim.save().drive)
     fastestKmh = Math.max(fastestKmh, now.v * 3.6)
   }
   assert.ok(now.finished, `没开完：${JSON.stringify(told.slice(-4))}`)
   const card = watch.report().score, reasons = card?.reasons ?? []
-  return { told, seconds: stopS - departS, errorM, fastestKmh, score: card?.total ?? null, isStranded, hash: sim.hash(), interventions: reasons.filter(({ code }) => /Brake|Emergency/.test(code)).length, late: Math.max(0, ...reasons.map((own) => (own.code === 'late' ? own.values.deltaS : 0))) }
+  return { told, kwh: meter.read().kwh, rough: meter.read().rough, seconds: stopS - departS, errorM, fastestKmh, score: card?.total ?? null, isStranded, hash: sim.hash(), interventions: reasons.filter(({ code }) => /Brake|Emergency/.test(code)).length, late: Math.max(0, ...reasons.map((own) => (own.code === 'late' ? own.values.deltaS : 0))) }
+}
+
+/** 练习「按时到站」的参考时分 */
+function plannedOf(route: string): number {
+  const { rules, plan: { stopsM, eased }, limits } = tripOf(route)
+  return plannedRunS(idealRunS(stopsM[0] ?? 0, stopsM[1] ?? 0, { limits, lengthM: fleetOf(route).lengthM }, rules), eased, rules)
 }
 
 /** 系统自己开一趟，从起步到停稳 */
@@ -76,7 +88,7 @@ for (const route of [EAST, WEST]) for (const mode of ['easy', 'limits'] as const
   assert.ok(Math.abs(own.errorM) <= METRO_RULES.alignM && own.fastestKmh > 293 && own.fastestKmh <= 300, `${own.errorM} ${own.fastestKmh}`)
   assert.equal(own.interventions, 0)
   // 练习「按时到站」的参考时分，照字开和系统开都差不多正好
-  const { rules, plan: { stopsM, eased }, limits } = tripOf(route), plannedS = plannedRunS(idealRunS(stopsM[0] ?? 0, stopsM[1] ?? 0, { limits, lengthM: fleetOf(route).lengthM }, rules), eased, rules)
+  const plannedS = plannedOf(route)
   t.diagnostic(`参考时分 ${plannedS} 秒`)
   assert.ok(Math.abs(own.seconds - plannedS) <= 15 && Math.abs(byAutoS - plannedS) <= 15)
   // 叫刹：先有预告；预告的地方差不到 50 米；一开口不是拉到底
@@ -87,6 +99,50 @@ for (const route of [EAST, WEST]) for (const mode of ['easy', 'limits'] as const
   // 离站还远时不叫人滑
   assert.ok(told.slice(0, at).every(({ line }) => !/收回牵引|自己滑/.test(line)))
   assert.deepEqual(follow(route, { mode }), own, '同样输入，结果不一样')
+})
+
+for (const route of [EAST, WEST]) test(`按时到站，${route === EAST ? '往机场' : '往龙阳路'}：照字开差不到 5 秒；说了松到多少、慢到多少，不来回催`, (t) => {
+  const own = follow(route, { drill: 'ontime' }), plannedS = plannedOf(route), { told } = own
+  if (process.env.SHOW) for (const { atS, v, distanceM, line } of told) console.log(atS.toFixed(1), Math.round(v * 3.6), Math.round(distanceM), line)
+  t.diagnostic(`照字开 ${own.seconds.toFixed(1)} 秒，参考 ${plannedS} 秒，差 ${own.errorM.toFixed(2)} m，得分 ${own.score}，一共 ${told.length} 句`)
+  assert.ok(Math.abs(own.seconds - plannedS) <= 4, `${own.seconds} 对 ${plannedS}`)
+  assert.ok(Math.abs(own.errorM) <= METRO_RULES.alignM && !own.isStranded && own.interventions === 0)
+  assert.ok(told.some(({ line }) => /推着保持 \d+，正好准点/.test(line)), '没有说开到多快正好')
+  assert.ok(told.filter(({ line }) => /会早到|够快了|推到约/.test(line)).length <= 12, '催得太多')
+  assert.deepEqual(follow(route, { drill: 'ontime' }), own)
+})
+
+for (const route of [EAST, WEST]) test(`最省电，${route === EAST ? '往机场' : '往龙阳路'}：不叫推到 300，先保持不快的车速，滑得到站了才叫松手；真的省，也赶得上`, (t) => {
+  const own = follow(route, { drill: 'eco' }), usual = follow(route), mostS = plannedOf(route) * practiceRules.timeShare, lines = own.told.map(({ line }) => line), at = lines.indexOf(text.metro.say.glide.coast)
+  if (process.env.SHOW) for (const { atS, v, distanceM, line } of own.told) console.log('省', atS.toFixed(1), Math.round(v * 3.6), Math.round(distanceM), line)
+  t.diagnostic(`${own.kwh.toFixed(0)} 度，照平常开 ${usual.kwh.toFixed(0)} 度；${own.seconds.toFixed(1)} 秒，最多 ${mostS.toFixed(0)}；最高 ${own.fastestKmh.toFixed(0)}，离站 ${own.told[at]?.distanceM.toFixed(0)} m 松手，差 ${own.errorM.toFixed(2)} m`)
+  assert.ok(own.kwh < usual.kwh * 0.75 && own.seconds < mostS, `${own.kwh} 度，${own.seconds} 秒`)
+  assert.ok(Math.abs(own.errorM) <= METRO_RULES.alignM && !own.isStranded && own.interventions === 0)
+  assert.ok(at > 0 && lines.lastIndexOf(text.metro.say.glide.coast) === at, '松手只叫一次')
+  assert.ok(lines.every((line) => !/保持 (29|30)\d|准点/.test(line)), '又叫推到 300 了')
+  assert.ok(lines.slice(at).every((line) => !/推到|推着/.test(line)), '叫了松手又叫推')
+})
+
+for (const route of [EAST, WEST]) test(`最平稳，${route === EAST ? '往机场' : '往龙阳路'}：开头说轻轻推，路上也只叫推到六成；比平常开得稳，赶得上`, (t) => {
+  const own = follow(route, { drill: 'smooth' }), usual = follow(route), mostS = plannedOf(route) * practiceRules.timeShare, lines = own.told.map(({ line }) => line)
+  if (process.env.SHOW) for (const { atS, v, distanceM, line } of own.told) console.log('稳', atS.toFixed(1), Math.round(v * 3.6), Math.round(distanceM), line)
+  t.diagnostic(`颠簸 ${own.rough.toFixed(2)}，照平常开 ${usual.rough.toFixed(2)}；${own.seconds.toFixed(1)} 秒，最多 ${mostS.toFixed(0)}；最高 ${own.fastestKmh.toFixed(0)}，差 ${own.errorM.toFixed(2)} m`)
+  assert.ok(own.rough < usual.rough && own.seconds < mostS, `${own.rough}，${own.seconds} 秒`)
+  assert.ok(Math.abs(own.errorM) <= METRO_RULES.alignM && !own.isStranded && own.interventions === 0)
+  assert.ok(lines.every((line) => !/准点|省电/.test(line) && Number(/约 \+(\d+)%/.exec(line)?.[1] ?? 0) <= 60), '又叫推满了')
+  assert.match(practiceText.say.beginGlide.smooth, /\+60%/)
+})
+
+test('按时到站：开快了，说松到多少、慢到多少；怎么开都晚就照原来的说', () => {
+  const rules = rulesOf(fleetOf(EAST)), stops = [0, 29_000]
+  const say = (v: number, handle: number, kmh: number | null): string => guideOf(createMetroSim(stops, rules, { ...startOf(stops), stop: 1, door: 'closed', lift: 1, x: 5000, v }).snapshot(), handle, '站', null, rules, null, null, null, true, { closeS: 0, departS: 0, kmh }, 300)[1]
+  assert.match(say(290 / 3.6, 250, 270), /^会早到。按住 S，松到约 \+\d+%，慢到 270 就准点。$/)
+  assert.match(say(270 / 3.6, 200, 270), /^推着保持 270，正好准点。照现在的车速/)
+  assert.equal(say(290 / 3.6, 200, null), say(290 / 3.6, 200, 310))
+  assert.match(say(290 / 3.6, 200, null), /^推着保持 300。/)
+  const touch = (line: string): string => keyWords('touch', {} as never).say(line), { glide: words } = text.metro.say // 触屏不看键位
+  assert.equal(touch(words.slower(15, 270)), '会早到。下拉拉杆，松到约 +15%，慢到 270 就准点。')
+  assert.equal(touch(words.coast), '滑得到站了。把拉杆放回中间，让车滑。')
 })
 
 test('开着辅助进站，推着 300 不管提示：它自己接手，停准', (t) => {

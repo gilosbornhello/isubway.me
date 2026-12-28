@@ -1,7 +1,8 @@
 import type { Busy } from '../core/metro-events.ts'
-import { DRILLS, isAligning, type DrillId, type DrillResult, type TryResult } from '../core/metro-drill.ts'
+import { DRILLS, isAligning, type AdviceCode, type DrillId, type DrillResult, type TryResult } from '../core/metro-drill.ts'
 import type { MeterReading } from '../core/metro-meter.ts'
 import { meanCloseS, type DutyScore, type DutyState } from '../core/metro-watch.ts'
+import { isShanghai } from '../line/city-facts.ts'
 import type { DrillLeg, DutyLine } from '../line/metro-practice.ts'
 import type { Sky } from '../line/metro-weather.ts'
 import { createCycle } from './metro-events.ts'
@@ -78,6 +79,9 @@ export function createDrillCard(): { readonly node: HTMLElement; update(lines: r
   }
 }
 
+/** 一条建议。有几条上海另说 */
+export const adviceOf = (code: AdviceCode): string => (isShanghai() ? words.result.advicesHere[code] : undefined) ?? words.result.advices[code]
+
 export interface DrillEnd { readonly id: DrillId; readonly result: DrillResult; readonly tries: readonly TryResult[]; readonly reading: MeterReading; readonly plannedS: number; readonly mostS: number; readonly best: number | null; readonly isBest: boolean; readonly isFirst: boolean; readonly isSaved: boolean }
 export function openDrillEnd(root: HTMLElement, { id, result: { score, miss, advice }, tries, reading, plannedS, mostS, best, isBest, isFirst, isSaved }: DrillEnd, { onAgain, onBack }: { readonly onAgain: () => void; readonly onBack: () => void }): () => void {
   const of = words.result
@@ -86,7 +90,7 @@ export function openDrillEnd(root: HTMLElement, { id, result: { score, miss, adv
     el('p', 'practice-compare', score !== null && isBest ? (isFirst ? of.first : of.newBest) : best !== null ? of.best(words.score[id](best)) : words.noBest, ...(isSaved ? [] : [` ${of.unsaved}`])),
     ...(miss === 'slow' ? [el('p', '', of.late(reading.runS - mostS))] : []),
     ...(tries.length > 1 ? [el('ol', 'practice-tries', ...tries.map(({ errorM }) => el('li', '', of.error(errorM))))] : [el('p', '', of.took(reading.runS, plannedS))]),
-    el('p', 'practice-advice', el('strong', '', of.advice), of.advices[advice]),
+    el('p', 'practice-advice', el('strong', '', of.advice), adviceOf(advice)),
     el('div', 'pause-actions', button(of.again, 'menu-primary', onAgain), button(of.back, 'menu-secondary', onBack)),
     el('p', 'pause-note', of.basis[id]),
   ], onBack)
