@@ -5,8 +5,9 @@ import { laidBeside, laidTracks, type Flat, type LaidTrack, type Rails, type Rou
 import { unpackLine } from '../../src/line/shanghai-geo.ts'
 import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import type { MetroRoute, ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
+import type { TrackRise } from '../../src/line/track-rise.ts'
 import { spotOn } from '../../src/world/street-net.ts'
-import { buildPack, ROUND, writePack } from '../../tools/round-tracks.ts'
+import { buildPack, writePack, type StopSpots } from '../../tools/round-tracks.ts'
 
 const read = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), 'utf8'))
 const net = read('shanghai/network.json') as ShanghaiNetwork, allOf = (from: Rails): LaidTrack[] => from.tracks.map((_, i) => laidTracks(from)(i)), raw = allOf({ tracks: [...net.tracks] }), round = allOf(net)
@@ -59,7 +60,8 @@ test('全网任意 4 米内的转角不超过该处半径定的门槛，折线�
 })
 
 /** 圆顺后离原线最多多远。上限先照 ROUND 收，并排的两股再拉平间距，会多出一点 */
-const OFF = { openM: 3.5, deepM: 5.5, meanM: 0.5 } as const
+// 站台拉直以后，弯只能往站台外挪，最多的都在站台头外 60 到 210 米
+const OFF = { openM: 5, deepM: 9, meanM: 0.6 } as const
 test('离地图原线不超过上限，里程、长度、停车点一样，前后两股接得上', () => {
   let sum = 0, count = 0
   round.forEach((own, index) => {
@@ -86,22 +88,29 @@ test('离地图原线不超过上限，里程、长度、停车点一样，前�
   }
 })
 
-test('原线里站台一段是直的，圆顺后不动', () => {
-  let still = 0
-  for (const route of net.routes) {
-    const legs = legsOf(raw, route), a = createShanghaiRoutes({ ...net, hash: undefined }).route(route.id), b = createShanghaiRoutes(net).route(route.id)
-    for (const { m } of route.stops) {
-      const fromM = m - 265, toM = m + 90, own = legs.filter((leg) => leg.toM > fromM && leg.fromM < toM), rads = own.map(({ rad }) => rad)
-      if (fromM < 0 || toM > route.lengthM || Math.max(...rads) - Math.min(...rads) > 0.01) continue
+test('站台有效长度内是直线或半径 800 米以上的缓弯，不带折角；原来就直的最多挪 3 米', () => {
+  const { platforms } = read('shanghai/track-rise.json') as TrackRise, before = createShanghaiRoutes({ ...net, hash: undefined }), after = createShanghaiRoutes(net), bad: string[] = []
+  let still = 0, all = 0
+  for (const route of net.routes) for (const service of route.through ? [undefined, 'express'] as const : [undefined]) {
+    const was = before.route(route.id, service), now = after.route(route.id, service), legs = service ? [] : legsOf(raw, route), [behindM, aheadM] = platforms[route.line] ?? assert.fail(route.line)
+    for (const { station } of now.info.stops) {
+      const { m, aheadM: movedM } = now.stop(station)
+      // 转角按 20 米量：存的点和取点都有几毫弧度的零头
+      const from = Math.max(0, m - behindM), to = Math.min(now.endM, m + aheadM), name = `${route.id} ${station}`, turnAt = (at: number): number => { const [a, b, c] = [at - 20, at, at + 20].map((own) => now.poseAt(own)); return a && b && c ? Math.abs(wrap(Math.atan2(c.z - b.z, c.x - b.x) - Math.atan2(b.z - a.z, b.x - a.x))) : 0 }
+      for (let at = from + 20; at <= to - 20; at += 4) if (turnAt(at) > 20 / 800 + 0.004) { bad.push(`${name} ${(at - m).toFixed(0)} 米处转 ${(turnAt(at) * DEG).toFixed(2)}°`); break }
+      all++
+      const stopM = m - movedM, rads = legs.filter((leg) => leg.toM > stopM - 265 && leg.fromM < stopM + 90).map(({ rad }) => rad)
+      if (rads.length === 0 || stopM < 265 || stopM + 90 > was.lengthM || Math.max(...rads) - Math.min(...rads) > 0.01) continue
       still++
-      for (let d = -ROUND.behindM; d <= ROUND.aheadM; d += 10) { const p = a.poseAt(m + d), q = b.poseAt(m + d); assert.ok(Math.hypot(p.x - q.x, p.z - q.z) < 0.1, `${route.id} ${m} 米的站台挪了`) }
+      for (let d = -behindM; d <= Math.min(aheadM, 90 - movedM); d += 10) { const p = was.poseAt(m + d), q = now.poseAt(m + d), offM = Math.hypot(p.x - q.x, p.z - q.z); if (offM > 3) bad.push(`${name} 挪了 ${offM.toFixed(1)} 米`) }
     }
   }
-  assert.ok(still > 150, `${still}`)
+  assert.deepEqual(bad, [])
+  assert.ok(still > 150 && all > 1100, `${still} ${all}`)
 })
 
 test('存的弯道和现在推出来的一样，别的城市照旧是地图上的线', () => {
-  assert.equal(readFileSync(new URL('../../data/shanghai/track-round.json', import.meta.url), 'utf8'), writePack(buildPack(net)))
+  assert.equal(readFileSync(new URL('../../data/shanghai/track-round.json', import.meta.url), 'utf8'), writePack(buildPack(net, (read('shanghai/track-rise.json') as TrackRise).platforms, read('shanghai/stop-marks.json') as StopSpots)))
   assert.equal((read('shanghai/track-round.json') as RoundPack).tracks.length, net.tracks.length)
   const other = read('beijing/network.json') as ShanghaiNetwork
   assert.deepEqual(allOf(other), allOf({ tracks: [...other.tracks] }))

@@ -43,5 +43,8 @@ export const rides = perCity('metro-rides', config, (raw) => listOf((raw as RawC
 /** 首页另外列出的可选段，开得比短程久。没有的城是空表 */
 export const optionalRides = perCity('metro-rides', config, (raw) => listOf((raw as RawConfig).options))
 
+/** 每条线各一趟，连不在 19 条里的磁浮。练习、手册、车站介绍照线找 */
+export const lineRides = (): readonly Ride[] => [...rides(), ...optionalRides().filter(({ id, line }) => id === line)]
+
 /** 只认登记过的编号，一个字都不能差；别的一律 null */
 export const rideOf = (id: string | null): Ride | null => [...rides(), ...optionalRides()].find((ride) => ride.id === id) ?? null

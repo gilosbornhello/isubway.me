@@ -1,4 +1,5 @@
 // 校验 data/ 下全部线路包和车辆包，打印验收要看的数值。任一不通过就抛错，以非零码退出。
+import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { deviation, MAX_DEVIATION_M } from '../src/line/fit.ts'
@@ -13,10 +14,12 @@ import { createStationFacts, writtenStations } from '../src/line/station-facts.t
 import { createStationStyles } from '../src/line/station-styles.ts'
 import { codeDrops } from '../src/line/validate.ts'
 import { splitGroups, transferProblems, type TransferFile } from '../src/line/metro-transfers.ts'
+import { markProblems } from '../src/line/stop-marks.ts'
 import { checkCity, isCityPack } from './city-packs.ts'
 import { riseText } from './city-rise.ts'
 import { GAPS_URL, gapsOf, gapsText, measureGaps } from './gate-gaps.ts'
 import { formatResearch, packResearch, readResearch, researchStations, RESEARCH_FILE } from './station-research.ts'
+import { buildMarks, MARKS_URL, marksText } from './stop-marks.ts'
 import { checkStreets } from './street-check.ts'
 import { citySourcesFile, formatSources, readCityPacks, readPacks, sourceCities, sourceListOf, SOURCES_FILE } from './station-sources.ts'
 
@@ -66,8 +69,14 @@ for (const city of readdirSync(new URL('../data/', import.meta.url)).filter(isCi
 const shanghaiLinks = JSON.parse(readFileSync(new URL('../data/shanghai/metro-transfers.json', import.meta.url), 'utf8')) as TransferFile, shanghaiNetwork = JSON.parse(readFileSync(new URL('../data/shanghai/network.json', import.meta.url), 'utf8')) as ShanghaiNetwork
 const linkGaps = transferProblems(shanghaiLinks, splitGroups(shanghaiNetwork, shanghaiLinks.splits ?? []))
 if (linkGaps.length > 0) throw new Error(`上海的换乘不合格：\n${linkGaps.join('\n')}`)
+const marks = readFileSync(MARKS_URL, 'utf8'), markGaps = markProblems(JSON.parse(marks), (JSON.parse(readFileSync(new URL('../data/shanghai/network.json', import.meta.url), 'utf8')) as ShanghaiNetwork).routes)
+if (markGaps.length > 0) throw new Error(`上海的停车点不合格：\n${markGaps.join('\n')}`)
+if (marks !== marksText(buildMarks().pack)) throw new Error('shanghai/stop-marks.json 与重算结果不同，请运行 node --import tsx tools/stop-marks-build.ts')
 if (readFileSync(GAPS_URL, 'utf8') !== gapsText(gapsOf(measureGaps()))) throw new Error('shanghai/gate-gaps.json 与重算结果不同，请运行 node --import tsx tools/gate-gaps.ts')
 if (readFileSync(new URL('../data/shanghai/track-rise.json', import.meta.url), 'utf8') !== riseText('shanghai')) throw new Error('shanghai/track-rise.json 与重算结果不同，请运行 node --import tsx tools/city-rise.ts shanghai')
+// 这份工具一引入就会重写文件，所以另起一个进程，用它自己的 --check 重算比对，约 5 秒
+execFileSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('./maglev.ts', import.meta.url)), '--check'], { stdio: ['ignore', 'ignore', 'inherit'] })
+execFileSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('./road-decks.ts', import.meta.url)), '--check'], { stdio: ['ignore', 'ignore', 'inherit'] })
 console.log('数据包全部通过')
 
 /** 车站卡：写好的、逐站查来的都要有来源，全部车站都拼得出卡片，来源总表是最新的 */

@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path'
 import type { Plugin } from 'vite'
 import { prune, tighten, type Off } from './slim-glsl.ts'
 import { slimMethods, type Source } from './slim-methods.ts'
+import { cutCore, cutParts } from './slim-parts.ts'
 
 // 三维库里的着色器有一大半我们从来不用：清漆、绒面、骨骼、点光源……构建时去掉，源码和开发时都用原样的库。
 // 没人叫得到的方法也去掉，见 slim-methods.ts。那是每次构建照源码现查的，源码里用到哪个就留哪个，不用另列清单。
@@ -20,6 +21,7 @@ export const UNUSED: readonly { readonly what: string; readonly defines: string;
   { what: '骨骼、形变、成批的物体', names: 'SkinnedMesh SkeletonHelper BatchedMesh morphAttributes morphTargetInfluences setMorphAt morphTexture', defines: 'USE_BATCHING USE_BATCHING_COLOR USE_SKINNING USE_INSTANCING_MORPH USE_MORPHTARGETS USE_MORPHNORMALS USE_MORPHCOLORS USE_MORPHTARGETS_TEXTURE' },
   { what: '凹凸、位移、烘焙和环境遮蔽贴图', names: 'bumpMap displacementMap lightMap aoMap specularMap ObjectSpaceNormalMap computeTangents', defines: 'USE_BUMPMAP USE_DISPLACEMENTMAP USE_LIGHTMAP USE_AOMAP USE_TANGENT USE_PACKED_NORMALMAP USE_NORMALMAP_OBJECTSPACE' },
   { what: '别的雾、阴影、深度和透明的算法', names: 'FogExp2 VSMShadowMap BasicShadowMap reversedDepthBuffer logarithmicDepthBuffer alphaHash alphaToCoverage VideoTexture', defines: 'FOG_EXP2 SHADOWMAP_TYPE_VSM SHADOWMAP_TYPE_BASIC USE_REVERSED_DEPTH_BUFFER USE_LOGARITHMIC_DEPTH_BUFFER USE_ALPHAHASH ALPHA_TO_COVERAGE DECODE_VIDEO_TEXTURE DECODE_VIDEO_TEXTURE_EMISSIVE' },
+  { what: '眼镜设备、成组的统一变量、浮点画布、压缩贴图、全景图反射，见 slim-parts.ts', defines: '', names: 'WebXRManager VRButton XRButton getSession setSession uniformsGroups UniformsGroup outputBufferType setEffects CompressedTexture CompressedArrayTexture CompressedCubeTexture DDSLoader KTX2Loader EquirectangularReflectionMapping CubeReflectionMapping fromEquirectangular fromCubemap CubeCamera Data3DTexture DataArrayTexture WebGL3DRenderTarget WebGLArrayRenderTarget copyTextureToTexture' },
   { what: '点光源、面光源、光照探头', names: 'PointLight RectAreaLight SunLight LightProbe LightProbeGrid', defines: 'USE_LIGHT_PROBES' },
 ]
 const words = (key: 'defines' | 'names' | 'shaders'): string[] => UNUSED.flatMap((own) => (own[key] ?? '').split(' ').filter(Boolean))
@@ -68,7 +70,7 @@ function sourcesFor(files: readonly (readonly [string, string])[], folder: strin
   // 附件再引别的附件，那一份里叫的方法就漏看了
   const deeper = own.slice(files.length).find(({ code }) => /from '\.{1,2}\//.test(code))
   if (deeper) throw new Error(`三维库的附件 ${deeper.name} 还引了别的附件，瘦身没有看那一份`)
-  return [...own, ...LIBRARY.map((name) => ({ name, code: readFileSync(join(folder, name), 'utf8'), isLibrary: true }))]
+  return [...own, ...LIBRARY.map((name) => ({ name, code: (name === 'three.module.js' ? cutParts : cutCore)(readFileSync(join(folder, name), 'utf8')), isLibrary: true }))]
 }
 
 /** 只在正式构建时用。src 是源码目录 */

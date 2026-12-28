@@ -56,7 +56,7 @@ test('下地的坡道：先是两面挡墙的敞开引道，路面在这里让�
   let count = 0, atStops = 0
   for (const [id, path] of paths) for (const { fromM, toM } of troughsOf(id, path)) {
     count++
-    // 有站正好在坡道上，那里要让到站台（中线外 5.6 m）以外
+    // 有站正好在坡道上，那里要让到站台（中线外 5.6 m）以外。上海现在没有这样的站，这半条碰不到，由 trough-walls.test.ts 用纽约的站补上
     const stops = path.stopsM.filter((stop) => stop + 18 > fromM && stop - 190 < toM), spots = slotAlong(path, fromM - 100, toM + 100, 0)
     atStops += stops.length
     for (let m = fromM + 3; m < toM; m += 6) {

@@ -14,9 +14,9 @@ interface GateRow {
   readonly routes?: readonly string[]
 }
 interface Size { readonly value: number; readonly level: string; readonly source: string; readonly note?: string }
-interface RawConfig { readonly sources: Readonly<Record<string, FleetSource>>; readonly play: { readonly toleranceM: Size; readonly highM: Size; readonly halfM: Size }; readonly lines: Readonly<Record<string, readonly GateRow[]>> }
+interface RawConfig { readonly sources: Readonly<Record<string, FleetSource>>; readonly play: { readonly toleranceM: Size; readonly highM: Size; readonly halfM: Size; readonly endDoorM: Size }; readonly lines: Readonly<Record<string, readonly GateRow[]>> }
 /** 画得出来的一座站 */
-export interface PlatformGate { readonly isHigh: boolean; readonly heightM: number; /** 车停偏超过这么多，站台门不开 */ readonly toleranceM: number }
+export interface PlatformGate { readonly isHigh: boolean; readonly heightM: number; /** 车停偏超过这么多，站台门不开 */ readonly toleranceM: number; /** 站台两头给工作人员走的门多宽 */ readonly endDoorM: number }
 
 /** 车停在离停车点 offM 的地方，对不对得上站台门。里程有几万米，两个数相减会差出一点零头，正好停在边上的也算对上 */
 export const isAtGate = (toleranceM: number, offM: number): boolean => Math.abs(offM) <= toleranceM + 1e-6
@@ -26,7 +26,7 @@ const gates = perCity('metro-gates', config, (raw) => {
   const { play, lines } = raw as RawConfig, known = new Map<string, PlatformGate>()
   for (const [line, rows] of Object.entries(lines)) for (const { kind, heightM, stations, routes } of rows) {
     if (kind !== 'high' && kind !== 'half') continue
-    const isHigh = kind === 'high', own: PlatformGate = { isHigh, heightM: heightM ?? (isHigh ? play.highM : play.halfM).value, toleranceM: play.toleranceM.value }
+    const isHigh = kind === 'high', own: PlatformGate = { isHigh, heightM: heightM ?? (isHigh ? play.highM : play.halfM).value, toleranceM: play.toleranceM.value, endDoorM: play.endDoorM.value }
     for (const name of stations) for (const route of routes ?? ['']) known.set(`${route}|${line}/${name}`, own)
   }
   return { lines, known }
@@ -55,7 +55,7 @@ export function gateProblems(data: unknown, lines: readonly { readonly id: strin
   if (!isRecord(data) || !isFormat(data.schema, 'gates') || !isRecord(data.sources) || !isRecord(data.play) || !isRecord(data.lines)) return ['格式不对']
   const { sources, play } = data, problems: string[] = [], isKnown = (id: unknown): boolean => isText(id) && Object.hasOwn(sources, id)
   for (const [id, source] of Object.entries(sources)) for (const key of ['title', 'publisher', 'url', 'date', 'scope']) if (!isRecord(source) || !isText(source[key])) problems.push(`来源 ${id} 缺 ${key}`)
-  for (const [key, least, most] of [['toleranceM', 0.1, 1], ['highM', 2, 3.2], ['halfM', 1, 1.7]] as const) { const own = play[key]; if (!isRecord(own) || !(Number(own.value) >= least && Number(own.value) <= most) || !LEVELS.includes(own.level) || !isKnown(own.source) || !isText(own.note)) problems.push(`${key} 不对`) }
+  for (const [key, least, most] of [['toleranceM', 0.1, 1], ['highM', 2, 3.2], ['halfM', 1, 1.7], ['endDoorM', 0.9, 1.4]] as const) { const own = play[key]; if (!isRecord(own) || !(Number(own.value) >= least && Number(own.value) <= most) || !LEVELS.includes(own.level) || !isKnown(own.source) || !isText(own.note)) problems.push(`${key} 不对`) }
   for (const [id, rows] of Object.entries(data.lines)) {
     const line = lines.find((own) => own.id === id), seen = new Map<string, number>()
     if (!line) { problems.push(`没有线路 ${id}`); continue }

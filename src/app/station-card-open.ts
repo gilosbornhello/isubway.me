@@ -1,4 +1,4 @@
-import { rides } from '../line/metro-rides.ts'
+import { lineRides } from '../line/metro-rides.ts'
 import { loadNetwork } from '../line/city-network-load.ts'
 import type { MetroNetwork } from '../line/shanghai-schema.ts'
 import { loadStationFacts } from '../line/station-facts-load.ts'
@@ -16,7 +16,7 @@ const loadWhole = (network?: MetroNetwork): Promise<StationFacts> => (whole ??= 
 
 function lineOf(line: string, network?: MetroNetwork): ReturnType<CardBook['lineOf']> {
   // 先只能看的线没有短程，名字到线网里找
-  const own = rides().find(({ id }) => id === line), name = own?.name ?? network?.lines.find(({ id }) => id === line)?.name.zh
+  const own = lineRides().find(({ id }) => id === line), name = own?.name ?? network?.lines.find(({ id }) => id === line)?.name.zh
   return { label: name === undefined ? line : text.atlas.short(line, name), name: name ?? line, colour: own?.colour ?? '#59666c' }
 }
 

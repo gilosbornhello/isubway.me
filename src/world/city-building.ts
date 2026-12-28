@@ -17,18 +17,22 @@ export const blockCode = (kind: BlockKind, tone: number): number => KINDS.indexO
 /** 近处的细楼和远处的粗块在这一圈里此消彼长，连续变化，不会突然换一批 */
 const GROW: Readonly<Record<BoxRole, string>> = {
   far: 'reachM <= 1.0 ? 1.0 : smoothstep(reachM * 0.8, reachM * 0.94, awayM)',
-  pier: 'nearTrain(trackSpot(), awayM)',
+  pier: 'nearTrain(trackSpot(), awayM, at.z + size.y)',
 }
-/** 列车前后的桥墩由车外近景自己画，这里让开，对向和站里其余几股的也一样。剖口的点沿着列车排，高架上半宽为 0 */
+/** 本线的墩顶在轨面下面。墩顶高出轨面这么多的，托的是上面那座桥 */
+const OTHER_UP_M = 1.5
+/** 列车前后的桥墩由车外近景自己画，这里让开，对向和站里其余几股的也一样；头顶上别的桥的墩子照画。剖口的点沿着列车排，高架上半宽为 0 */
 const NEAR_TRAIN = `
-  uniform vec3 slotTracks[${SLOT_POINTS}];
-  float nearTrain(vec2 at, float awayM) {
+  uniform vec3 slotTracks[${SLOT_POINTS}]; uniform float slotRailM[${SLOT_POINTS}];
+  float nearTrain(vec2 at, float awayM, float topM) {
     if (awayM > 700.0) return 1.0;
     for (int i = 1; i < ${SLOT_POINTS}; i++) {
       vec2 a = slot[i - 1].xy, along = slot[i].xy - a, from = at - a;
       if (dot(along, along) < 0.01) continue;
       float t = dot(from, along) / max(dot(along, along), 0.01), aside = dot(from - along * t, vec2(-along.y, along.x)) / max(length(along), 0.1);
-      if (length(from - along * clamp(t, 0.0, 1.0)) < 9.0) return 0.0;
+      float on = clamp(t, 0.0, 1.0);
+      if (topM > mix(slotRailM[i - 1], slotRailM[i], on) + ${OTHER_UP_M.toFixed(1)}) continue;
+      if (length(from - along * on) < 9.0) return 0.0;
       if (t < -0.1 || t > 1.1) continue;
       vec3 off = mix(slotTracks[i - 1], slotTracks[i], t), gap = abs(off - aside);
       if (min(gap.x, min(gap.y, gap.z)) < 5.5) return 0.0;

@@ -10,6 +10,7 @@ import type { ShanghaiNetwork } from '../src/line/shanghai-schema.ts'
 import { besideTracks } from '../src/line/station-tracks.ts'
 import type { Flat } from '../src/line/street-tiles.ts'
 import { createTrackHeights } from '../src/world/city-heights.ts'
+import { isOnOwnBridge } from '../src/world/city-sights-data.ts'
 import { bridgeRuns, levelled, openTracks, piersAlong } from '../src/world/city-viaducts.ts'
 import { berthOf, createRoutePath, withMate } from '../src/world/exterior-path.ts'
 import { createBesides } from '../src/world/rail-beside.ts'
@@ -21,6 +22,8 @@ import { decodeAll, readStreetFiles } from './street-check.ts'
 
 /** 三维里能开、又有街道的城。街上自己的高架写进 street-style.json 的几座另有 tools/bents.ts 管 */
 const OPENED = ['shanghai', 'shenzhen', 'guangzhou', 'beijing']
+/** 离开几米的两座桥各立各的墩。别的城还照原来的：只给其中一座立 */
+const EACH: readonly string[] = ['shanghai']
 /** 轨面离地不到这么高的不是桥，见 exterior-way.ts */
 const LEAST_Y = 3
 /** 起终点外面还画多远；环线车会跑过一圈多 */
@@ -42,6 +45,7 @@ export function planPiers(city: string) {
   const place = (tally: Tally, topM: number, wideM: number, at: (alongM: number, asideM: number) => Flat): PierSpot | null | undefined => {
     const isBlocked = underTracks(metro, topM, at), spot = findSpot(wideM, at, ground, isBlocked), half = wideM / 2, foot = at(0, 0)
     tally.piers++
+    if (isOnOwnBridge(foot)) { tally.gone++; return null }
     for (const kind of ['onRoad', 'onCross', 'onRail'] as const) if (only[kind].clearOf(foot, half) < half) tally[kind]++
     if (isBlocked(0, -half, half, false)) tally.onMetro++
     if (!spot) { tally.gone++; return null }
@@ -54,7 +58,7 @@ export function planPiers(city: string) {
   }
 
   const far = new Map<number, PierSpot | null>(), farTally = zero()
-  piersAlong(bridgeRuns(levelled(openTracks(network, heights))), { topM: PIER_TOP_M, wideM: 2.4, thickM: 1.8 }).forEach((pier, i) => {
+  piersAlong(bridgeRuns(levelled(openTracks(network, heights))), { topM: PIER_TOP_M, wideM: 2.4, thickM: 1.8, isEach: EACH.includes(city) }).forEach((pier, i) => {
     const spot = place(farTally, pier.baseM + pier.heightM, pier.northSouthM, (alongM, asideM) => footOf(pier, alongM, asideM))
     if (spot !== undefined) far.set(i, spot)
   })
@@ -85,17 +89,17 @@ export function planPiers(city: string) {
     }
     if (moves.size) near[nearIdOf(id, service !== undefined)] = packMoves(moves)
   }
-  return { pack: { schema: PIER_SCHEMA, attribution: '© OpenStreetMap contributors', license: 'ODbL 1.0', far: packMoves(far), near }, far: farTally, near: nearTally, ground }
+  return { pack: { schema: PIER_SCHEMA, attribution: '© OpenStreetMap contributors', license: 'ODbL 1.0', ...(EACH.includes(city) && { isEach: true as const }), far: packMoves(far), near }, far: farTally, near: nearTally, ground }
 }
 
 const rowOf = (name: string, { piers, onRoad, onCross, onRail, onMetro, still, moved, slim, one, pair, gone }: Tally): string => `| ${[name, piers, onRoad, onCross, onRail, onMetro, still, moved, slim, one, pair, gone].join(' | ')} |`
-function docOf(far: Tally, near: Tally): string {
+function docOf(far: Tally, near: Tally, isEach: boolean): string {
   return `# 桥墩让开街道、国铁和底下的地铁
 
 © OpenStreetMap contributors，ODbL 1.0。由 \`tools/piers.ts\` 生成，街道、线网或规则改了就重跑它。
 
 - **位置全是推定**：桥墩实际立在哪里没有公开资料。先按 ${PIER_EVERY_M} m 一根排，再照下面的规则让开，规则在 \`src/world/street-piers.ts\`。
-- **让开什么**：地面上的车行道、路口中心 9 m 以内，和国铁股道中线两侧各 2.44 m（直线建筑限界半宽，公开标准）；桥从另一条地铁上面过的，底下那条也照这么宽让（推定）。桥上和地下的不算。
+${isEach ? `- **并排的两座桥**：两股道离开 7.5 m 以上就是两座桥，各立各的墩。\n` : ''}- **让开什么**：地面上的车行道、路口中心 9 m 以内，和国铁股道中线两侧各 2.44 m（直线建筑限界半宽，公开标准）；桥从另一条地铁上面过的，底下那条也照这么宽让（推定）。桥上和地下的不算。
 - **怎么让**：先在原处找，再顺着桥前后挪，最多 12 m。每一处依次试：正中一根、正中一根细的、桥面底下偏一点立一根、两边各一根加横梁、紧挨着桥立一根。都放不下就不画，这一跨加长。轨道、桥面、车站都不动。
 - **远的**是全城那一层，每根一次；**近的**是列车前后那一段，按交路分开算，同一座桥上下行会各算一次；大站车走的股道不同，另算一份。站里没有车走的几股也算在内。
 
@@ -115,7 +119,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { pack, far, near } = planPiers(city), text = `${JSON.stringify(pack).replaceAll('],"', '],\n"')}\n`
     console.log(rowOf(`${city} 远的`, far), '\n' + rowOf(`${city} 近的`, near), `\n${(text.length / 1024).toFixed(0)} KB`)
     if (!OPENED.includes(city)) continue
-    for (const [name, own] of [['piers.json', text], ['piers.md', docOf(far, near)]] as const) {
+    for (const [name, own] of [['piers.json', text], ['piers.md', docOf(far, near, EACH.includes(city))]] as const) {
       const file = new URL(`../data/${city}/${name}`, import.meta.url)
       if (!isCheck) writeFileSync(file, own)
       else if (!existsSync(file) || readFileSync(file, 'utf8') !== own) throw new Error(`${city} 的 ${name} 和重算的不一样，重跑 tools/piers.ts`)

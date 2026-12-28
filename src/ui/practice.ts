@@ -78,12 +78,12 @@ export function createDrillCard(): { readonly node: HTMLElement; update(lines: r
   }
 }
 
-export interface DrillEnd { readonly id: DrillId; readonly result: DrillResult; readonly tries: readonly TryResult[]; readonly reading: MeterReading; readonly plannedS: number; readonly mostS: number; readonly best: number | null; readonly isBest: boolean; readonly isSaved: boolean }
-export function openDrillEnd(root: HTMLElement, { id, result: { score, miss, advice }, tries, reading, plannedS, mostS, best, isBest, isSaved }: DrillEnd, { onAgain, onBack }: { readonly onAgain: () => void; readonly onBack: () => void }): () => void {
+export interface DrillEnd { readonly id: DrillId; readonly result: DrillResult; readonly tries: readonly TryResult[]; readonly reading: MeterReading; readonly plannedS: number; readonly mostS: number; readonly best: number | null; readonly isBest: boolean; readonly isFirst: boolean; readonly isSaved: boolean }
+export function openDrillEnd(root: HTMLElement, { id, result: { score, miss, advice }, tries, reading, plannedS, mostS, best, isBest, isFirst, isSaved }: DrillEnd, { onAgain, onBack }: { readonly onAgain: () => void; readonly onBack: () => void }): () => void {
   const of = words.result
   return openDialog(root, 'pause practice-end', words.names[id], [
     el('p', 'practice-score', score === null ? (miss ? of.miss[miss] : '') : words.score[id](score)),
-    el('p', 'practice-compare', score !== null && isBest ? of.newBest : best !== null ? of.best(words.score[id](best)) : words.noBest, ...(isSaved ? [] : [` ${of.unsaved}`])),
+    el('p', 'practice-compare', score !== null && isBest ? (isFirst ? of.first : of.newBest) : best !== null ? of.best(words.score[id](best)) : words.noBest, ...(isSaved ? [] : [` ${of.unsaved}`])),
     ...(miss === 'slow' ? [el('p', '', of.late(reading.runS - mostS))] : []),
     ...(tries.length > 1 ? [el('ol', 'practice-tries', ...tries.map(({ errorM }) => el('li', '', of.error(errorM))))] : [el('p', '', of.took(reading.runS, plannedS))]),
     el('p', 'practice-advice', el('strong', '', of.advice), of.advices[advice]),

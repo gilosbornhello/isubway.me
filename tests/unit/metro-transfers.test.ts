@@ -182,7 +182,10 @@ test('旧存档：四座站拆开以后，到过的站数、点亮的区间和�
     const lit = Object.fromEntries(sections.filter((section) => section.line === line).map(({ id }) => [id, 1])), stations = Object.fromEntries(split.filter((id) => id.startsWith(`${line}/`)).map((id) => [id, 2]))
     const saved = JSON.stringify({ ...EMPTY_JOURNAL, lit, stations, lines: { [line]: { stop: { errorM: 0.1, station: '1' }, gap: null, trip: null } } }), loaded = parseJournal(JSON.parse(saved))
     assert.deepEqual([loaded.lit, loaded.stations], [lit, stations])
-    assert.deepEqual(progressOf(loaded, own), progressOf(loaded, raw))
+    // 磁浮是后来加开的，只在新的线网里有，旧存档里一段都没点亮
+    const now = progressOf(loaded, own)
+    assert.deepEqual(now.filter((one) => one.line !== 'maglev'), progressOf(loaded, raw))
+    assert.deepEqual(now.filter((one) => one.line === 'maglev').map(({ left, sections }) => [left, sections]), [[1, 1]])
     assert.equal(progressOf(loaded, own).find((one) => one.line === line)?.kind, 'own')
   }
 })

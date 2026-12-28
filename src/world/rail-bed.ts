@@ -27,33 +27,38 @@ const TIE_TOP_M = FOOT_M - 0.012
 /** 画细到多远：扣件弹条、扣件底板和轨枕、钢轨断面 */
 const FINE = [{ behindM: 6, aheadM: 48 }, { behindM: 4, aheadM: 40 }] as const, MIDDLE = [{ behindM: 14, aheadM: 60 }, { behindM: 6, aheadM: 58 }] as const, WIDE = [{ behindM: 30, aheadM: 90 }, { behindM: 0, aheadM: 70 }] as const
 
+/** 轨枕、扣件画这么多根停一下 */
+const REST_EVERY = 12
 export interface BedPart { readonly part: Range; readonly zone: 'cut' | 'trough' | 'bridge' | 'level'; readonly isRoom: boolean; readonly view: RailView | undefined }
 
-export function drawRailBed(pen: Pen, path: ExteriorPath, own: BedPart): void {
+/** 一截一停，下一格要分到几十帧里先填 */
+export function* drawRailBed(pen: Pen, path: ExteriorPath, own: BedPart): Generator<void> {
   const pieces = own.zone === 'bridge' ? partsOf(path.frame.at, own.part) : null
-  if (pieces) for (const { range, kind } of pieces) drawBed(pen, path, { ...own, part: range }, kind.deck)
-  else drawBed(pen, path, own, own.zone === 'level' ? 'ballast' : 'slab')
+  if (pieces) for (const { range, kind } of pieces) yield* drawBed(pen, path, { ...own, part: range }, kind.deck)
+  else yield* drawBed(pen, path, own, own.zone === 'level' ? 'ballast' : 'slab')
 }
-function drawBed(pen: Pen, path: ExteriorPath, { part, zone, isRoom, view }: BedPart, deck: 'ties' | 'ballast' | 'slab'): void {
+function* drawBed(pen: Pen, path: ExteriorPath, { part, zone, isRoom, view }: BedPart, deck: 'ties' | 'ballast' | 'slab'): Generator<void> {
   const { frame } = path, railAtM = railAtOf(path), { loose, ties, raised: slab, sunken, raisedFar, sunkenFar } = shapesOf(drawnInOf(path)), look = isRoom ? PALETTES.room : PALETTES.plain, isTies = deck === 'ties', isLoose = deck === 'ballast'
   const wide = banded(part, view, ...WIDE), pull = (range: Range, stepM: number, outline: Shape, finishes: readonly Finish[]): void => lay(pen, frame, range, [], { outline, finishes, stepM, tileM: 1 })
   if (isTies) for (const range of banded(part, view, ...MIDDLE).far) pull(range, 12, ties, [TIMBER])
   else if (wide.near) pull(wide.near, 6, isLoose ? loose : zone === 'cut' && !isRoom ? sunken : slab, isLoose ? [look.ballast] : slabFaces(look, zone === 'cut' && !isRoom))
   if (!isTies) for (const range of wide.far) pull(range, 12, isLoose ? loose : zone === 'cut' && !isRoom ? sunkenFar : raisedFar, [isLoose ? look.ballast : look.slab])
-
+  yield
   const middle = banded(part, view, ...MIDDLE)
   for (const side of [-1, 1]) {
     const c = side * railAtM
     if (middle.near) pull(middle.near, 6, railOf(c), [look.foot, look.foot, look.rust, look.side, look.side, look.dull, look.head, look.dull, look.side, look.side, look.rust, look.foot, look.foot])
+    yield
     // 远处：两个侧面和轨顶。轨顶略宽一点，看着才不断
     for (const range of middle.far) for (const own of banded(range, view, ...WIDE).far) pull(own, 12, [[c - 0.045, FOOT_M], [c - 0.045, 0], [c + 0.045, 0], [c + 0.045, FOOT_M]], [look.rust, look.head, look.rust])
     for (const range of middle.far) { const own = banded(range, view, ...WIDE).near; if (own) pull(own, 6, [[c - 0.05, FOOT_M], [c - 0.036, -0.035], [c - 0.036, 0], [c + 0.036, 0], [c + 0.036, -0.035], [c + 0.05, FOOT_M]], [look.rust, look.side, look.head, look.side, look.rust]) }
+    yield
   }
   const fine = banded(part, view, ...FINE).near
   // 整体道床的支承块只高出一两厘米，远一点就交给着色器；木枕、混凝土枕要露出道砟，多画一段
   const raised = isLoose || isTies ? middle.near : fine
-  if (raised) drawSleepers(pen, path, raised, look, isLoose, isTies)
-  if (fine) drawFasteners(pen, path, fine, look)
+  if (raised) yield* drawSleepers(pen, path, raised, look, isLoose, isTies)
+  if (fine) yield* drawFasteners(pen, path, fine, look)
   if (middle.near) { drawJoints(pen, path, middle.near, look); drawWelds(pen, path, middle.near, look); drawBalises(pen, path, middle.near, look) }
 }
 
@@ -88,9 +93,10 @@ function slabFaces(look: Palette, isSunken: boolean): Finish[] {
 const railOf = (c: number): Shape => [[c - 0.075, FOOT_M], [c - 0.075, FOOT_M + 0.012], [c - 0.009, FOOT_M + 0.03], [c - 0.009, -0.05], [c - 0.036, -0.04], [c - 0.034, -0.002], [c - 0.022, 0], [c + 0.022, 0], [c + 0.034, -0.002], [c + 0.036, -0.04], [c + 0.009, -0.05], [c + 0.009, FOOT_M + 0.03], [c + 0.075, FOOT_M + 0.012], [c + 0.075, FOOT_M]]
 
 const SLEEPER: Shape = [[-1.25, -0.23], [-1.22, TIE_TOP_M], [1.22, TIE_TOP_M], [1.25, -0.23]]
-function drawSleepers(pen: Pen, path: ExteriorPath, range: Range, look: Palette, isLoose: boolean, isTies: boolean): void {
+function* drawSleepers(pen: Pen, path: ExteriorPath, range: Range, look: Palette, isLoose: boolean, isTies: boolean): Generator<void> {
   const { frame } = path, railAtM = railAtOf(path), byM = drawnInOf(path), { ties } = shapesOf(byM), sleeper = drawnIn(SLEEPER, byM)
-  for (const m of ticks({ fromM: range.fromM + 0.12, toM: range.toM - 0.12 }, SLEEPER_M)) {
+  for (const [i, m] of ticks({ fromM: range.fromM + 0.12, toM: range.toM - 0.12 }, SLEEPER_M).entries()) {
+    if (i % REST_EVERY === 0) yield
     const half = isLoose ? 0.12 : 0.145, own = { fromM: m - half, toM: m + half }
     if (isTies) { lay(pen, frame, own, [], { outline: ties, finishes: [TIMBER], stepM: 6 }); continue }
     if (isLoose) { lay(pen, frame, own, [], { outline: sleeper, finishes: [look.sleeper], stepM: 6 }); continue }
@@ -99,9 +105,10 @@ function drawSleepers(pen: Pen, path: ExteriorPath, range: Range, look: Palette,
 }
 
 /** 扣件：一块底板，钢轨两边各一根弹条和一颗螺栓 */
-function drawFasteners(pen: Pen, path: ExteriorPath, range: Range, look: Palette): void {
+function* drawFasteners(pen: Pen, path: ExteriorPath, range: Range, look: Palette): Generator<void> {
   const { frame } = path, railAtM = railAtOf(path)
-  for (const m of ticks({ fromM: range.fromM + 0.1, toM: range.toM - 0.1 }, SLEEPER_M)) for (const side of [-1, 1]) {
+  for (const [i, m] of ticks({ fromM: range.fromM + 0.1, toM: range.toM - 0.1 }, SLEEPER_M).entries()) for (const side of [-1, 1]) {
+    if (i % REST_EVERY === 0) yield
     const c = side * railAtM
     lay(pen, frame, { fromM: m - 0.08, toM: m + 0.08 }, [], { outline: [[c - 0.18, FOOT_M + 0.004], [c + 0.18, FOOT_M + 0.004]], finishes: [look.plate], stepM: 6 })
     // 弹条压着轨底，往外斜下去

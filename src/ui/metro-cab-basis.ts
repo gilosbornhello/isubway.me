@@ -20,7 +20,7 @@ export function openCabBasis(root: HTMLElement, lineName: string, line: string, 
   const rows = [
     row('way', own.way, wayTitle(own.way.value)), ...(own.later ? [plain('later', own.later)] : []), plain('signal', own.signal), plain('topKmh', own.topKmh),
     row('cab', own.cab, cab.name, cab.note), row('cab', cab.look, cab.look.value), row('front', own.front, front.name), row('front', front.look, front.look.value),
-    row('steps', way.steps, autoText.steps(way.steps.value)), ...(way.manual ? [plain('manual', way.manual)] : []), ...(own.byHand ? [plain('byHand', own.byHand)] : []),
+    row('steps', way.steps, autoText.steps(way.steps.value)), ...(way.manual ? [plain('manual', way.manual)] : []), ...(own.byHand ? [plain('byHand', own.byHand)] : []), ...(own.stand ? [plain('stand', own.stand)] : []),
     row('dwell', { value: null, level: dwell.level === 'public' ? 'secondary' : 'inferred', sources: [DWELL], note: dwellNote }, autoText.dwell(dwell.ordinaryS, dwell.transferS, dwell.hubS)),
   ]
   const others = trains.flatMap(({ fleet, facts }) => (facts ? [el('h2', '', autoText.others(fleet.name)), el('ul', 'metro-facts', ...(['model', 'cars', 'lengthM', 'doorsPerCar'] as const).flatMap((name) => { const fact = facts[name]; return fact ? [plain(name, fact)] : [] }))] : []))

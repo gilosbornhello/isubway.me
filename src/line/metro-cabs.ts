@@ -1,6 +1,7 @@
 import config from '../../data/shanghai/metro-cabs.json'
-import type { AutoLevel } from '../core/metro-auto.ts'
-import { cityHas, perCity } from './city-facts.ts'
+import type { AutoLevel, AutoPlan } from '../core/metro-auto.ts'
+import type { MetroRules } from '../core/metro.ts'
+import { cityHas, isShanghai, perCity } from './city-facts.ts'
 import { isFormer } from './former-rules.ts'
 import { fleetOf, shapeOf, type Fact, type Fleet, type TrainShape } from './metro-fleet.ts'
 
@@ -13,6 +14,8 @@ export type WayId = 'GoA1' | 'GoA2' | 'GoA3' | 'GoA4' | 'unknown'
 /** dial 双针表，screen 屏幕，lid 盖板操作台，open 不设司机室，view 观景车头 */
 export type CabKind = 'dial' | 'screen' | 'lid' | 'open' | 'view'
 export type FrontKind = 'upright' | 'slant' | 'blunt' | 'glass' | 'fast' | 'view'
+/** leanM 是前窗上沿比这一类再往后收多少，负的是更直；hasDoor 是前窗中间有应急门 */
+export interface FrontCut { readonly leanM?: number; readonly hasDoor?: boolean }
 export type CabLevel = 'official' | 'secondary' | 'inferred' | 'unknown'
 export interface CabFact<T> { readonly value: T; readonly level: CabLevel; readonly sources: readonly string[]; readonly note?: string }
 export interface CabSource { readonly title: string; readonly publisher: string; readonly url: string; readonly date: string; readonly accessed: string; readonly scope: string }
@@ -37,7 +40,12 @@ export interface LineCab {
   /** claims 是几份资料的不同说法，资料条里并列写出来 */
   readonly topKmh: CabFact<number> & { readonly claims?: readonly number[] }
   readonly cab: CabFact<CabKind>
-  readonly front: CabFact<FrontKind>
+  /** 同一类车头里，这条线自己的差别，见 FrontCut */
+  readonly front: CabFact<FrontKind> & FrontCut
+  /** 长短车共用站台的线：短车停哪一段。站台和站台门照 route 这条交路的代表列车画，stations 是两种车都停的站 */
+  readonly stand?: CabFact<string> & { readonly route: string; readonly stations: readonly string[] }
+  /** 平时收着不用的受电弓在第几节，从 1 数，按车分开写 */
+  readonly foldedBows?: CabFact<Readonly<Record<string, readonly number[]>>>
 }
 interface Look { readonly name: string; readonly note?: string; readonly look: CabFact<string> }
 interface RawTrain { readonly line: string; readonly of: string; readonly name: string; /** 几列连着开 */ readonly units: number; readonly model: CabFact<string>; readonly cars: CabFact<number>; readonly lengthM?: CabFact<number>; readonly doorsPerCar?: CabFact<number> }
@@ -92,6 +100,8 @@ export const AUTO_PLAY = {
   dwellS: play.dwellS.value, departS: play.departS.value, recoverS: play.recoverS.value,
   brakeMs2: play.brakeMs2.value, underMs: play.underKmh.value / 3.6, handlePerStep: play.handlePerStep.value,
 } as const
+/** 只有上海另给：为限速降过速以后，离站还远就先松开，不一路轻刹进站，不然会晚到二十来秒。0.8 是推定，游戏约定。磁浮全程只有一段，照旧 */
+export const keepsHere = ({ glide }: Pick<MetroRules, 'glide'> = {}): Pick<AutoPlan, 'keepStopping'> => (isShanghai() && !glide ? { keepStopping: 0.8 } : {})
 
 // ---- 可选的列车 ----
 
@@ -119,8 +129,13 @@ export function trainOf(route: string, id: string | null): Train {
 }
 
 /** 画这列车要用的：大小、连着开几列、车头哪一类、车头上写几号线 */
-export function shapeOfTrain({ fleet, units }: Pick<Train, 'fleet' | 'units'>, line: string): TrainShape & { readonly units: number; readonly front: FrontKind; readonly mark?: string } {
+export function shapeOfTrain({ fleet, units }: Pick<Train, 'fleet' | 'units'>, line: string): TrainShape & { readonly units: number; readonly front: FrontKind; readonly cut: FrontCut; readonly folded?: readonly number[]; readonly mark?: string } {
   // 每多连一列，中间就多让出两个前脸的地方
-  const shape = shapeOf(fleet), carM = shape.carLengthM[fleet.type] ?? 0, endsM = fleet.lengthM - carM * fleet.cars
-  return { ...shape, carLengthM: { [fleet.type]: (fleet.lengthM - endsM * units) / fleet.cars }, units, front: lineCabOf(line).front.value, ...(/^\d+$/.test(line) ? { mark: line } : {}) }
+  const shape = shapeOf(fleet), carM = shape.carLengthM[fleet.type] ?? 0, endsM = fleet.lengthM - carM * fleet.cars, { front, foldedBows } = lineCabOf(line), folded = foldedBows?.value[fleet.id]
+  return { ...shape, carLengthM: { [fleet.type]: (fleet.lengthM - endsM * units) / fleet.cars }, units, front: front.value, cut: front, ...(folded && { folded }), ...(/^\d+$/.test(line) ? { mark: line } : {}) }
+}
+/** 不止一种长度的车都停的站台，照最长的那种画，不跟着玩家选的车变。只有一种车停的是 null */
+export function longestAt(line: string, station: string): ReturnType<typeof shapeOfTrain> | null {
+  const stand = cityHas('metro-cabs') ? cabs().lines[line]?.stand : undefined
+  return stand?.stations.includes(station) ? shapeOfTrain(trainOf(stand.route, null), line) : null
 }

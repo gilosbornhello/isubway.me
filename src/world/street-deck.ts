@@ -1,4 +1,5 @@
 import { BufferAttribute, BufferGeometry, type ShaderMaterial } from 'three'
+import { isShanghai } from '../line/city-facts.ts'
 import type { RoadDeckPoint } from '../line/road-decks.ts'
 import type { Block } from './city-blocks.ts'
 import { chance } from './city-districts.ts'
@@ -19,6 +20,21 @@ const SHOULDER_M = 0.65, WALL_M = 0.42, WALL_HIGH_M = 0.92
 /** 街道抬起来的桥，梁薄一点，下面才过得了车；路面由街道那一层画，见 street-over.ts */
 export const isStreetDeck = ({ points }: Pick<DeckLine, 'points'>): boolean => points[0]?.lanes === 0
 const depthOf = (halfM: number, isStreet: boolean): number => (isStreet ? 0.95 : 1.15 + halfM * 0.1)
+/** 桥底平的一截占半幅的这么多，往外斜着收上去；外沿还有护栏垂下来 */
+const FOOT = 0.56, SKIRT_M = 0.55
+/** (x, z) 正上方的桥底多高，不在这幅桥底下是 null */
+export function undersideAt(points: readonly RoadDeckPoint[], { x, z }: Flat): number | null {
+  let low = Infinity
+  points.forEach((b, i) => {
+    const a = points[i - 1]
+    if (!a) return
+    const dx = b.x - a.x, dz = b.z - a.z, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz || 1))), awayM = Math.hypot(a.x + dx * t - x, a.z + dz * t - z), halfM = a.halfM + (b.halfM - a.halfM) * t
+    if (awayM > halfM + 0.03) return
+    const y = a.y + (b.y - a.y) * t, deepM = depthOf(halfM, a.lanes === 0), slopeM = y - deepM * Math.min(1, (halfM - awayM) / (halfM * (1 - FOOT)))
+    low = Math.min(low, awayM > halfM - WALL_M ? Math.min(slopeM, y - SKIRT_M) : slopeM)
+  })
+  return low === Infinity ? null : low
+}
 
 // ---- 找旁边的线 ----
 
@@ -34,7 +50,7 @@ export function passes(pieces: readonly Piece[], { x, z }: Flat, reachM: number,
   return false
 }
 /** 一批线，按格子找得到一点旁边有哪几条 */
-export function createLineMap(lines: readonly (readonly Point[])[]) {
+export function createLineMap<P extends Point>(lines: readonly (readonly P[])[]) {
   const CELL_M = 48, cells = new Map<number, number[]>(), keyOf = (i: number, j: number) => i * 100_003 + j, cellOf = (v: number) => Math.floor(v / CELL_M), miles: number[][] = []
   lines.forEach((line, k) => {
     const at = [0]
@@ -48,8 +64,8 @@ export function createLineMap(lines: readonly (readonly Point[])[]) {
   })
   return {
     /** 离 (x, z) 不到 reachM、高低又够得着 lowM 到 highM 的几截。先收好再挨处问 passes，不必每处都翻格子 */
-    around({ x, z }: Flat, reachM: number, lowM: number, highM: number, except = -1): Piece[] {
-      const out: Piece[] = [], seen = new Set<number>()
+    around({ x, z }: Flat, reachM: number, lowM: number, highM: number, except = -1): { readonly a: P; readonly b: P }[] {
+      const out: { readonly a: P; readonly b: P }[] = [], seen = new Set<number>()
       for (let i = cellOf(x - reachM); i <= cellOf(x + reachM); i++) for (let j = cellOf(z - reachM); j <= cellOf(z + reachM); j++) {
         const own = cells.get(keyOf(i, j))
         if (own) for (let n = 0; n < own.length; n += 2) {
@@ -81,6 +97,15 @@ export function createLineMap(lines: readonly (readonly Point[])[]) {
       return [...best.values()]
     },
   }
+}
+
+/** 一点离最近的桥面外沿多远，最多答到 mostM，在桥面底下是 0 */
+export function awayFromDecks(decks: readonly DeckLine[]): (at: Flat, mostM: number) => number {
+  const map = createLineMap(decks.map(({ points }) => points)), wideM = decks.reduce((most, { points }) => points.reduce((m, { halfM }) => Math.max(m, halfM), most), 0)
+  return ({ x, z }, mostM) => map.around({ x, z }, wideM + mostM, -Infinity, Infinity).reduce((least, { a, b }) => {
+    const dx = b.x - a.x, dz = b.z - a.z, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz || 1)))
+    return Math.max(0, Math.min(least, Math.hypot(a.x + dx * t - x, a.z + dz * t - z) - Math.max(a.halfM, b.halfM)))
+  }, mostM)
 }
 
 // ---- 每一处的断面 ----
@@ -172,7 +197,7 @@ export function deckBodies(decks: readonly Pick<DeckLine, 'points' | 'at'>[]): B
   for (const { points, at } of decks) {
     let last: number[] | null = null
     points.forEach((p, i) => {
-      const [sx, sz] = acrossAt(points, i), m = at[i] ?? 0, isLow = p.y < GROUNDED_M, low = isLow ? -0.3 : p.y - depthOf(p.halfM, p.lanes === 0), footM = isLow ? p.halfM : p.halfM * 0.56, long = Math.hypot(sx, sz) || 1
+      const [sx, sz] = acrossAt(points, i), m = at[i] ?? 0, isLow = p.y < GROUNDED_M, low = isLow ? -0.3 : p.y - depthOf(p.halfM, p.lanes === 0), footM = isLow ? p.halfM : p.halfM * FOOT, long = Math.hypot(sx, sz) || 1
       const put = (offM: number, y: number, normal: readonly [number, number, number], kind: number) => body.add(p.x + sx * offM, y, p.z + sz * offM, normal, p.y, offM, m, p.halfM, kind), out = (sign: number): readonly [number, number, number] => (isLow ? [sx / long * sign, 0, sz / long * sign] : [sx / long * sign * 0.45, -0.89, sz / long * sign * 0.45])
       const row = [
         put(-p.halfM, p.y, [0, 1, 0], SKIN.top), put(p.halfM, p.y, [0, 1, 0], SKIN.top), put(p.halfM, p.y, out(1), SKIN.slab), put(footM, low, out(1), SKIN.slab),
@@ -232,7 +257,7 @@ export function* deckDetail(lines: readonly DeckLine[], decks: Decks, at: Flat, 
       // 从右往左看过去里外相反，换一下先后
       for (const { m, p, shape, sx, sz } of sign === 1 ? spots : [...spots].reverse()) {
         const put = (inM: number, y: number, normal: readonly [number, number, number]) => body.add(p.x + sx * sign * (shape.halfM - inM), p.y + y, p.z + sz * sign * (shape.halfM - inM), normal, p.y, sign * (shape.halfM - inM), m, shape.halfM, SKIN.wall), nx = sx * sign, nz = sz * sign
-        const row = [put(WALL_M, 0, [-nx * 0.95, 0.3, -nz * 0.95]), put(0.24, WALL_HIGH_M, [-nx * 0.95, 0.3, -nz * 0.95]), put(0.24, WALL_HIGH_M, [0, 1, 0]), put(-0.03, WALL_HIGH_M, [0, 1, 0]), put(-0.03, WALL_HIGH_M, [nx, 0, nz]), put(-0.03, -0.55, [nx, 0, nz])]
+        const row = [put(WALL_M, 0, [-nx * 0.95, 0.3, -nz * 0.95]), put(0.24, WALL_HIGH_M, [-nx * 0.95, 0.3, -nz * 0.95]), put(0.24, WALL_HIGH_M, [0, 1, 0]), put(-0.03, WALL_HIGH_M, [0, 1, 0]), put(-0.03, WALL_HIGH_M, [nx, 0, nz]), put(-0.03, -SKIRT_M, [nx, 0, nz])]
         strip(body, last, row)
         last = row
       }
@@ -268,8 +293,8 @@ export const deckMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uni
       own = c * vec3(1.0, 0.8, 0.5) * night * 0.42;
     } else {
       c = vec3(${rgb(PALETTE.deck).map((v) => v.toFixed(3)).join(', ')}) * (kind > 1.5 ? 1.05 : 0.95);
-      // 一跨一跨的接缝，护栏上沿一道积灰
-      c *= 1.0 - 0.3 * smoothstep(0.1 + foot, 0.04, abs(fract(vSkin.y / 30.0) - 0.5) * 30.0) * fine;
+      // 一跨一跨的接缝，护栏上沿一道积灰。上海只画在护栏上：桥底的从车里看是一截截断开的黑杠
+      c *= 1.0 - 0.3 * smoothstep(0.1 + foot, 0.04, abs(fract(vSkin.y / 30.0) - 0.5) * 30.0) * fine${isShanghai() ? ' * step(1.5, kind)' : ''};
       if (kind > 1.5) c *= 1.0 - 0.12 * step(0.975, fract(vSkin.y / 5.0)) * fine;
       c = lit(c, n);
       own = kind > 1.5 ? c * vec3(1.0, 0.8, 0.5) * night * 0.16 : own;

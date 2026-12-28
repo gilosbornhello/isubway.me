@@ -15,7 +15,10 @@ interface Fact { readonly value: string | number; readonly level: string }
 type LimitRow = readonly [toM: number, kmh: number, radiusM: number | null, source?: string]
 const read = (name: string): unknown => JSON.parse(readFileSync(new URL(`../../data/shanghai/${name}.json`, import.meta.url), 'utf8'))
 // 原始文件的形状由各自的单元用例核对，这里只取要比的几项
-const network = read('network') as { readonly lines: readonly Named[]; readonly stations: readonly Named[]; readonly routes: readonly Route[] }
+const map = read('network') as { readonly lines: readonly Named[]; readonly stations: readonly Named[]; readonly routes: readonly Route[] }
+const marks = read('stop-marks') as { readonly routes: Readonly<Record<string, Readonly<Record<string, { readonly aheadM: number }>>>> }
+// 车停的地方 = 地图停靠点 + 停车点资料里往前挪的米数，照资料写的办法自己加；限速表的里程原点不动
+const network = { ...map, routes: map.routes.map((route) => ({ ...route, stops: route.stops.map((stop) => ({ ...stop, m: stop.m + (marks.routes[route.id]?.[stop.station]?.aheadM ?? 0) })) })) }
 const doors = read('metro-doors') as { readonly lines: Readonly<Record<string, readonly Rule[]>> }
 const fleets = read('metro-fleets') as { readonly classes: Readonly<Record<string, Readonly<Record<string, Fact>>>>; readonly fleets: Readonly<Record<string, Readonly<Record<string, Fact>> & { readonly line: string }>>; readonly routes: Readonly<Record<string, string>>; readonly services: Readonly<Record<string, readonly { readonly id: string; readonly name: string; readonly stops: Readonly<Record<string, readonly string[]>> }[]>> }
 const cabs = read('metro-cabs') as { readonly levels: Readonly<Record<string, string>>; readonly ways: Readonly<Record<string, { readonly name: string }>>; readonly lines: Readonly<Record<string, Readonly<Record<string, { readonly value: string | number; readonly level: string }>>>> }

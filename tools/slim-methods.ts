@@ -168,8 +168,8 @@ export function slimMethods(sources: readonly Source[]): { readonly files: Reado
       if (ts.isPropertyAccessExpression(node) && FLAG.test(node.name.text) && !reach.flags.has(node.name.text) && isPlainChain(node.expression) && isAsked(node)) { cuts.push({ from: node.getStart(file), to: node.end, text: 'false' }); flags.add(node.name.text); return }
       ts.forEachChild(node, walk)
     }
-    // 整个没人提到的类和函数，打包工具自己会去
-    for (const one of file.statements) if (ts.isVariableStatement(one)) one.declarationList.declarations.filter((own) => reach.isLive(own)).forEach(walk); else if (reach.isLive(one)) walk(one)
+    // 整个没人提到的类和函数，打包工具自己会去。可是跟在后面的「类.prototype.名字 = 值」它不敢去，类就一起留下了，所以那一句由这里去
+    for (const one of file.statements) if (ts.isExpressionStatement(one) && !reach.isLive(one)) { cuts.push({ from: one.getStart(file), to: one.end, text: '' }); gone.push(`${name}:${file.getLineAndCharacterOfPosition(one.getStart(file)).line + 1} ${one.getText(file).split(/\s*=/)[0]}`) } else if (ts.isVariableStatement(one)) one.declarationList.declarations.filter((own) => reach.isLive(own)).forEach(walk); else if (reach.isLive(one)) walk(one)
     files.set(name, cuts.sort((a, b) => b.from - a.from).reduce((out, { from, to, text }) => out.slice(0, from) + text + out.slice(to), code))
   }
   return { files, gone, flags: [...flags].sort(), odd: reach.odd }

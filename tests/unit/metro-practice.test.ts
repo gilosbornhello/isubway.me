@@ -13,10 +13,12 @@ import { idealRunS, plannedRunS } from '../../src/core/metro-score.ts'
 import { createMetroSim, startOf, type MetroCommand, type MetroSim } from '../../src/core/metro.ts'
 import { lineCabOf } from '../../src/line/metro-cabs.ts'
 import { METRO_RULES, planTrip } from '../../src/line/metro-drive.ts'
+import { easesHere } from '../../src/line/metro-dwell.ts'
 import { fleetOf, rulesOf } from '../../src/line/metro-fleet.ts'
 import { limitsOf, tripLimits } from '../../src/line/metro-limits.ts'
 import { drillLeg, drillRides, dutyLines, dutyStart, DUTY_STOPS, energyRuleOf, PRACTICE_CONFIG } from '../../src/line/metro-practice.ts'
 import { IDLE, network, pilotOf, routes } from './metro-limits.shared.ts'
+import './maglev.shared.ts'
 
 const RULE = { massT: 200, rotaryFactor: 0.08, efficiency: 0.95 }
 const near = (own: number, wanted: number, share = 0.01): void => assert.ok(Math.abs(own - wanted) <= Math.abs(wanted) * share, `${own} 应该约为 ${wanted}`)
@@ -175,15 +177,15 @@ test('自动运行退出：车自己停下，停稳再接手不扣分，拖过�
   assert.equal(scoreDuty(DUTY_START, 0).total, 100)
 })
 
-test('专项练习：上海 19 条线都有，写的起讫、公里数和参考时分跟线网算出来的一样', () => {
+test('专项练习：上海 19 条线和磁浮都有，写的起讫、公里数和参考时分跟线网算出来的一样', () => {
   const lines = drillRides().map(({ line }) => line)
-  assert.deepEqual([lines.length, new Set(lines).size], [19, 19])
+  assert.deepEqual([lines.length, new Set(lines).size, lines.at(-1)], [20, 20, 'maglev'])
   for (const ride of drillRides()) {
     const route = routes.route(ride.route), plan = planTrip(route, ride.from), [fromM = 0, toM = 0] = plan.stopsM, fleet = fleetOf(ride.route), leg = drillLeg(ride)
     assert.equal(leg?.from, ride.stations[0], ride.line)
     // 首页短程开大站车的，练习照各站停，到的是头一站
     assert.equal(leg?.to, network.stations.find(({ id }) => id === plan.stations[1])?.name.zh, ride.line)
     assert.equal(leg?.km, Number(((toM - fromM) / 1000).toFixed(1)), ride.line)
-    assert.equal(leg?.runS, plannedRunS(idealRunS(fromM, toM, { limits: tripLimits(limitsOf(ride.route), plan, route.loop), lengthM: fleet.lengthM }, rulesOf(fleet))), ride.line)
+    assert.equal(leg?.runS, plannedRunS(idealRunS(fromM, toM, { limits: tripLimits(limitsOf(ride.route), plan, route.loop), lengthM: fleet.lengthM }, rulesOf(fleet)), easesHere().eased, rulesOf(fleet)), ride.line)
   }
 })

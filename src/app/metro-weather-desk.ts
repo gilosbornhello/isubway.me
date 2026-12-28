@@ -24,6 +24,8 @@ export interface WeatherDesk {
   begin(route: RouteGeometry, plan: TripPlan, fleet: Fleet): Grip | undefined
   /** 每画一次叫一次。isAuto：系统在开就不教人动手柄 */
   update(now: MetroSnapshot, isAuto: boolean): string | null
+  /** 选的是不是磁浮：没有轮子，雨天的说明不一样 */
+  setGlide(isGlide: boolean): void
   /** 换成指定的天气，给练习和值守用 */
   set(sky: Sky): void
 }
@@ -40,6 +42,7 @@ export function createWeatherDesk(onSky: (sky: Sky) => void): WeatherDesk {
   show()
   return {
     nodes: [weathers.node, hours.node, basis], set,
+    setGlide(isGlide) { basis.textContent = weathers.node.title = isGlide ? words.glideBasis : words.basis },
     get weather() { return sky.weather },
     get sky() { return sky },
     begin(route, plan, fleet) {

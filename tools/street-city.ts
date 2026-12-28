@@ -7,18 +7,19 @@ import type { StreetStyle } from '../src/line/street-style.ts'
 import { RANK } from '../src/world/street-net.ts'
 import { COVER_M, pointId, STEP_M, STEPS, TILE_M, tileKey } from '../src/line/street-tiles-codec.ts'
 import { SAME, type StreetCredit, type StreetIndex, type TileRow } from '../src/line/street-tiles-load.ts'
+import { isField, readBelts } from './street-belt.ts'
 import { buildSpots, crossingNodes, cutAreas, GROUND, readAirfields, readIslands, readAreas, readSeenAreas, signalNodes } from './street-areas.ts'
 import { buildBuildings, fitWidths, type Fix, type SeenCount } from './street-buildings.ts'
 import { coarsen } from './street-coarse.ts'
 import { coverageOf, type Coverage } from './street-coverage.ts'
 import { encodeTile, type DraftTile, type Step } from './street-encode.ts'
-import { clearRail, readRail, readStrips, type NationalRail, type RailFix, type Strip } from './street-rail.ts'
+import { clearRail, housed, readRail, readStrips, type NationalRail, type RailFix, type Strip } from './street-rail.ts'
 import { alignmentText, isAligned } from './street-align.ts'
 import { OPEN_FILE } from './street-open.ts'
 import { buildRoads, lengthOf } from './street-roads.ts'
-import { boxOf, centreOf, isInRing } from './street-shape.ts'
+import { boxOf, centreOf, isInRing, type Shape } from './street-shape.ts'
 import { MOST_WILD, wildIn, wildShare, type WildAt } from './street-wild.ts'
-import { besideSights, metres, readCity, steps, type City, type CityConfig } from './street-source.ts'
+import { besideSights, metres, readCity, steps, type City, type CityConfig, type Reach } from './street-source.ts'
 
 const ATTRIBUTION = '© OpenStreetMap contributors', LICENSE = 'Open Data Commons Open Database License (ODbL 1.0)'
 const LICENSE_URL = 'https://opendatacommons.org/licenses/odbl/1-0/', COPYRIGHT_URL = 'https://www.openstreetmap.org/copyright', OSM = 'OpenStreetMap'
@@ -46,8 +47,9 @@ export async function buildFrom(city: City): Promise<Built> {
   const areas = readAreas(city, broken), lands = areas.map(({ kind, ring, m2 }) => ({ kind, ring, m2 }))
   const crossings = crossingNodes(city)
   const crossingSteps = [...crossings].flatMap((id): Step[] => { const geo = pack.at(id); return geo ? [city.place(geo)] : [] }).filter(([x, z]) => reach.has(x, z))
-  const net = buildRoads(city, crossingSteps, signalNodes(city)), built = buildBuildings(city, lands, net.roads), rail = config.overture ? null : readRail(city), railFixes = rail ? clearRail(rail.tracks, built) : [], narrowed = fitWidths(net.roads, built.buildings), spots = buildSpots(city, net.roads, built.buildings, crossings, net.headingAt)
+  const net = buildRoads(city, crossingSteps, signalNodes(city)), built = buildBuildings(city, lands, net.roads), rail = config.overture ? null : readRail(city), railFixes = rail ? clearRail(rail.tracks.filter(({ owner }) => owner !== 'metro'), built) : [], yards = rail && config.metroYards ? housed(rail, built.buildings, areas.filter(({ kind }) => kind === 'railway').map(({ shape }) => shape)) : null, narrowed = fitWidths(net.roads, built.buildings), spots = buildSpots(city, net.roads, built.buildings, crossings, net.headingAt)
 
+  if (rail && yards) { rail.tracks = yards.tracks; rail.points = yards.points }
   const coarse = config.coarse ? coarsen(built.buildings, city.openTracks, steps(config.coarse.keepM), net.roads, walkWidths(dir)) : 0
 
   /** 一格里取了的地方有一成以上，并且这片水盖到了取了的地方 */
@@ -117,13 +119,23 @@ export async function buildFrom(city: City): Promise<Built> {
     }
   }
 
-  const list = [...tiles.values()].sort((a, b) => a.i - b.i || a.j - b.j), airfields = readAirfields(city), islands = readIslands(city, areas), before = coverageOf(city, list, airfields, islands)
+  const list = [...tiles.values()].sort((a, b) => a.i - b.i || a.j - b.j), airfields = readAirfields(city), islands = readIslands(city, areas), before = coverageOf(city, list, airfields, islands), first = city.along && coverageOf({ ...city, reach: city.along }, alongOnly(list, city.along), airfields, islands)
   // 补地表时先不管哪里是水和树林，不然该补的树林反而不补了
   // 有人画过、已经算有数据的地方不用影像分的地表，省体积，也免得和人画的打架
+  // 为补全停车场多取的库房和路，会让旁边的小格变成有数据。那里的农田按多取以前的算：地还是那块地，一格算不算田不因为多收了几栋楼就变
+  const isBlank = (ring: readonly Step[]): boolean => before.isBlank(ring) || (first?.isBlank(ring) ?? false)
   let seenAreas = 0
-  for (const [key, own] of cutAreas(readSeenAreas(city), (i, j) => tiles.has(tileKey(i, j)), [], before.isBlank)) {
+  const sown: { shape: Shape }[] = []
+  for (const [key, own] of cutAreas(readSeenAreas(city), (i, j) => tiles.has(tileKey(i, j)), [], isBlank)) {
     const [i = 0, j = 0] = key.split(',').map(Number), tile = tiles.get(tileKey(i, j))
-    if (tile) { tile.areas = [...own, ...tile.areas]; seenAreas += own.length }
+    if (tile) { tile.areas = [...own, ...tile.areas]; seenAreas += own.length; for (const { kind, ring } of own) if (kind !== 'grass') sown.push({ shape: { outer: ring, holes: [] } }) }
+  }
+  // 影像从来不分“花园”，推的花园就是绿带。排在影像后面：分出来的农田和树林照旧，绿带只占剩下的。
+  // 大半是田的格子，画面把没画的地都当田画，那里不补：线从田里过，旁边就是田
+  const belts = config.belts ? readBelts(city, city.openLines, config.belts, { roads: net.roads, buildings: built.buildings, areas: [...areas, ...strips?.areas ?? [], ...sown], tracks: rail?.tracks ?? [] }) : []
+  for (const [key, own] of cutAreas(belts, (i, j) => tiles.has(tileKey(i, j)), droppedAreas)) {
+    const [i = 0, j = 0] = key.split(',').map(Number), tile = tiles.get(tileKey(i, j))
+    if (tile && !isField(tile)) tile.areas = [...own, ...tile.areas]
   }
   const coverage = coverageOf(city, list, airfields, islands, wildAt), files = new Map<string, string | Uint8Array>()
   const rows = list.map((tile): TileRow => {
@@ -152,6 +164,7 @@ export async function buildFrom(city: City): Promise<Built> {
     ...(config.coarse ? [`外框改用 0.5 m 一格的楼 ${coarse}，离露天轨道 ${config.coarse.keepM} m 以内和连着的 ${built.buildings.length - coarse} 栋照旧`] : []),
     `清理：站房留 ${kinds('station')}，裁开 ${kinds('cut')}，压轨去掉 ${kinds('rail-dropped')}，自交修好 ${kinds('crossed-fixed')}、去掉 ${kinds('crossed-dropped')}，重复 ${kinds('duplicate')}；面丢掉的小块 ${droppedAreas.length}，拼不起来的轮廓 ${broken.length + built.broken.length}`,
     ...(rail && strips ? [`国铁：${railLine(rail)}；由股道外扩的用地 ${strips.strips.length} 处，压着股道去掉的外框 ${railFixes.filter(({ what }) => what === 'national-rail-dropped').length} 个，抬高的雨棚 ${railFixes.filter(({ what }) => what === 'canopy-raised').length} 个`] : []),
+    ...(belts.length ? [`沿线绿带 ${belts.length} 段，${(belts.reduce((sum, { m2 }) => sum + m2, 0) / 10_000).toFixed(0)} 公顷，推定`] : []),
     ...(rails ? [] : [city.alignment ? alignmentText(city.alignment) : '']),
     `机器认出来的外框：${JSON.stringify(built.seen)}`,
     `${before.summary}，没补地表时`,
@@ -159,6 +172,9 @@ export async function buildFrom(city: City): Promise<Built> {
   ].join('\n')
   return { dir, files, report, city, tiles: list, coverage }
 }
+
+/** 只留沿线一带里的，和没有多取停车场时一样 */
+const alongOnly = (tiles: readonly DraftTile[], along: Reach): DraftTile[] => tiles.map((tile) => ({ ...tile, buildings: tile.buildings.filter(({ ring }) => along.touches(ring)), roads: tile.roads.filter(({ points }) => along.touches(points)), areas: tile.areas.filter(({ ring }) => along.touches(ring) || along.meets(boxOf(ring))) }))
 
 /** 这座城街道样子里各级路的人行道多宽，和 src/world/street-net.ts 画的一致。没有这份资料的当没有人行道 */
 function walkWidths(dir: string): (road: { readonly class: RoadClass }) => number {

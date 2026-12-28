@@ -11,6 +11,7 @@ import { createCityUniforms } from '../../src/world/city-material.ts'
 import { createSpots } from '../../src/world/city-spots.ts'
 import { WHOLE } from '../../src/world/city-view.ts'
 import { readRise } from '../../tools/city-rise.ts'
+import { open } from './maglev.shared.ts'
 
 const network = JSON.parse(readFileSync(new URL('../../data/shanghai/network.json', import.meta.url), 'utf8')) as ShanghaiNetwork
 const routes = createShanghaiRoutes(network), heights = createTrackHeights(network, readRise('shanghai'))
@@ -69,15 +70,13 @@ test('看全城时只标主要的几处：正在跑的、换乘多的、各头�
   lines.dispose()
 })
 
-test('磁浮画在图上就标明单列，位置在它自己的线上；只看某条线时不标，也不混进站名', () => {
-  const lines = createNetworkLines({ network, routes, heights, uniforms: createCityUniforms() }), spots = createSpots({ stations: lines.spots, places: [], asides: lines.asides })
-  const view = { distanceM: 92_000, focus: WHOLE, train: { x: 0, y: -10, z: 0, text: '你的列车' }, own: ['1/changshu-road'], line: null, asideText: (name: string) => `${name}（单列）` }
-  const shown = chooseLabels(spots.pick(view), wholeCamera(), 1920, 980, 13, lines.samples)
-  assert.equal(shown.filter(({ kind, text }) => kind === 'aside' && text === '磁浮线（单列）').length, 1, shown.map(({ text }) => text).join())
-  const [spot] = lines.asides
-  assert.ok(spot && lines.asides.length === 1 && routes.route('maglev-longyang-road-to-pudong-airport-terminal-1-and-2').project(spot.x, spot.z).offsetM < 1)
-  assert.ok(lines.spots.every(({ line }) => line !== 'maglev'))
-  assert.ok(!spots.pick({ ...view, line: '2' }).some(({ kind }) => kind === 'aside'))
+test('加开磁浮以后，两座站照别的线一样标；只看磁浮时只标它自己的站', () => {
+  const lines = createNetworkLines({ network: open, routes, heights, uniforms: createCityUniforms() }), spots = createSpots({ stations: lines.spots, places: [] })
+  const own = lines.spots.filter(({ line }) => line === 'maglev')
+  assert.deepEqual(own.map(({ name }) => name).sort(), ['浦东1号2号航站楼', '龙阳路'])
+  const view = { distanceM: 20_000, focus: { x: own[0]?.x ?? 0, z: own[0]?.z ?? 0 }, train: null, own: [], line: 'maglev' }
+  const picked = spots.pick(view)
+  assert.ok(picked.length > 0 && picked.every(({ text }) => own.some(({ name }) => name === text)), picked.map(({ text }) => text).join())
   lines.dispose()
 })
 

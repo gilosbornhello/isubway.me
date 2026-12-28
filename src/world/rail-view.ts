@@ -6,7 +6,7 @@ import { loft, type Corner, type Loft, type Pen } from './track-mesh.ts'
 // 铁路近景的共用工具：哪一段画细、哪一段化简，任意两点之间的杆和线，以及着色器认的几种面。
 
 /** 车头大概在哪、从哪里看。线路每 30 m 重画一次，细的一段跟着挪 */
-export interface RailView { readonly atM: number; readonly isCab: boolean }
+export interface RailView { readonly atM: number; readonly isCab: boolean; /** 车头真在哪里。一律化简着画的，atM 放得极远，线画多粗要照这个；null 是不知道 */ readonly eyeM?: number | null }
 
 /** 直道上并段的放样。8 mm 以内的出入，凑近看也看不出 */
 export const SLACK_M = 0.008

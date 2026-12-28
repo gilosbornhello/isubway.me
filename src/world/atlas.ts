@@ -1,8 +1,9 @@
 import { Euler, Matrix4, PerspectiveCamera, Texture, WebGLRenderer, type BufferGeometry, type Mesh, type Scene, type ShaderMaterial } from 'three'
+import { addedLine } from '../line/added-lines.ts'
 import type { VehicleData } from '../line/load.ts'
 import type { DoorSide } from '../line/metro-doors.ts'
 import { isFormer } from '../line/former-rules.ts'
-import { limitPack, limitsOf } from '../line/metro-limits.ts'
+import { limitPack, limitsOf, rowsOf } from '../line/metro-limits.ts'
 import { nearIdOf } from '../line/pier-plan.ts'
 import type { RouteGeometry } from '../line/shanghai-route.ts'
 import type { MetroRoute, Structure } from '../line/shanghai-schema.ts'
@@ -16,9 +17,11 @@ import type { LabelSpot, PlacedLabel } from './city-labels.ts'
 import { createSpots, type SpotView } from './city-spots.ts'
 import { createOutdoors, slotOpenAt, zoomSceneOf, type Outdoors, type OutdoorShot } from './city-view.ts'
 import type { BoardText } from './exterior-boards.ts'
-import { berthOf, besideOf, createRoutePath, facingHalts, isRoofed, mateBreaks, mateHalts, mouthAt, strayStops, withMate, type ExteriorPath, type StopLook } from './exterior-path.ts'
+import { berthOf, besideOf, createRoutePath, elevatedAs, facingHalts, isRoofed, mateBreaks, mateHalts, mouthAt, strayStops, withMate, type ExteriorPath, type StopLook } from './exterior-path.ts'
 import type { OtherTrain, Passing } from './exterior-others.ts'
 import type { ExteriorShape } from './exterior-train.ts'
+import { lowBridgesOf } from './low-bridges.ts'
+import { oversOf } from './street-over.ts'
 import type { MetroVisit } from './metro-crowd.ts'
 import { trackLooksOf } from './power-supply.ts'
 import { createPace, createPost, gpuIdle, pixelRatioFor, tierOf, type QualityChoice } from './quality.ts'
@@ -36,7 +39,7 @@ export interface DriveShot { readonly doorProgress: number; readonly doorSide: D
 
 export interface RouteTrain { readonly id: string; readonly shape: ExteriorShape & { readonly isTyred: boolean } }
 /** 各站的样子。id 相同就当作没变：同一条交路开法不同，站台的侧也可能不同 */
-export interface RouteLooks { readonly id: string; lookOf(station: string): StopLook; /** 给了才有站厅、站棚和站楼 */ styleOf?(station: string, level: StationLevel): StationStyle; /** 从不开门，右侧活动车门就不单独画。漫游给 */ readonly isShut?: boolean; /** 各站的站台门都不画 */ readonly isGateless?: boolean; /** 和对向轨道共用的另一条线走哪条交路 */ readonly beside?: string }
+export interface RouteLooks { readonly id: string; lookOf(station: string): StopLook; /** 给了才有站厅、站棚和站楼 */ styleOf?(station: string, level: StationLevel): StationStyle; /** 从不开门，右侧活动车门就不单独画。漫游给 */ readonly isShut?: boolean; /** 各站的站台门都不画 */ readonly isGateless?: boolean; /** 和对向轨道共用的另一条线走哪条交路 */ readonly beside?: string; /** 停车点照地图上的停靠点。放旧录带时给 */ readonly isDrawn?: boolean }
 
 export interface AtlasScene {
   readonly canvas: HTMLCanvasElement
@@ -75,14 +78,14 @@ export interface AtlasScene {
   highlight(line: string | null): void
   /** 给镜头用的：车在哪里、朝哪边。whole 是看全网时的取景 */
   whereAt(m: number, whole?: ZoomScene['whole'], gaze?: HeadAngles): ZoomScene
-  /** 界面上写的线路高低：资料写地下、头上却没有洞顶的一截，要进洞是 mouth，刚出来是 exit，见 mouthAt */
-  shownAt(m: number): Structure | 'mouth' | 'exit'
+  /** 界面上写的线路高低：资料写地下、头上却没有洞顶的一截，要进洞是 mouth，刚出来是 exit，见 mouthAt；资料写高架、画在槽里的是 cutting，见 elevatedAs */
+  shownAt(m: number): Structure | 'mouth' | 'exit' | 'cutting'
   /** timeS 是游戏时间，街上的车跟着它走，不动就停着。isStill：和上一次画的一样，只是隔一阵重画，「自动」不拿它来量快慢 */
   render(m: number, pose: CameraPose, value: number, drive?: DriveShot, timeS?: number, isStill?: boolean): void
   /** 最近一次画出来的驾驶台上，各个可点的地方在画面哪里。没画驾驶台时是空的 */
   cabControls(): ReadonlyMap<CabKey, CabBox>
   /** render 之后调用。own 是当前站和下一站 */
-  label(view: Pick<SpotView, 'own' | 'line' | 'places' | 'asideText'> & { readonly trainText: string }, most: number, blocked: readonly ScreenBox[]): PlacedLabel[]
+  label(view: Pick<SpotView, 'own' | 'line' | 'places'> & { readonly trainText: string }, most: number, blocked: readonly ScreenBox[]): PlacedLabel[]
   dispose(): void
 }
 
@@ -114,7 +117,7 @@ const FORESEE_MS = 6
 /** 开车时原点隔这么远才挪一次，近景不必每帧重填 */
 const ORIGIN_EVERY_M = 200
 /** 每次变限速的地方。没有限速资料的交路不立牌子 */
-const limitMarksOf = (id: string, isThrough: boolean) => { const own = limitPack().routes[id] && limitsOf(id); return ((isThrough ? own?.through : own)?.rows ?? []).flatMap(([, kmh], i, all) => { const before = all[i - 1]; return before && before[1] !== kmh ? [{ m: before[0], kmh }] : [] }) }
+const limitMarksOf = (id: string, { isThrough, isDrawn }: RouteGeometry) => { const all = limitPack().routes[id] && limitsOf(id), own = isThrough ? all?.through : all; return (own ? rowsOf(own, isDrawn) : []).flatMap(([, kmh], i, all) => { const before = all[i - 1]; return before && before[1] !== kmh ? [{ m: before[0], kmh }] : [] }) }
 
 /** 场景里的材质用到的贴图，各一次 */
 function texturesOf(scene: Scene): Set<Texture> {
@@ -213,7 +216,7 @@ export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle,
   /** 第一幅之前：先把着色器全交出去，在等它编的时候一样一样摆好 */
   function* prepared(m: number, pose: CameraPose, value: number): Generator<void> {
     const { origin, shot } = aim(m, pose, value, PARKED, 0, 0)
-    outdoors.foresee(m, origin)
+    yield* outdoors.foresee(m, origin)
     yield
     yield* outdoors.prepare(camera, origin, { ...shot, workMs: SETTLE_MS })
     yield
@@ -276,7 +279,7 @@ export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle,
       shaders.offer(renderer, outdoors.scene, camera)
       swapCab()
       if (!isBuilt) return false
-      spots ??= createSpots({ stations: outdoors.lines?.spots ?? [], asides: outdoors.lines?.asides ?? [], places: outdoors.city.places })
+      spots ??= createSpots({ stations: outdoors.lines?.spots ?? [], places: outdoors.city.places })
       return true
     },
     resize(width, height, devicePixelRatio) {
@@ -288,15 +291,16 @@ export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle,
       isResized = true
     },
     setRoute(id, train, looks) {
-      const key = `${id} ${train?.id ?? ''} ${looks?.id ?? ''} ${looks?.isGateless ? 'gateless' : ''}${isFormer() ? ' former' : ''}`
+      const key = `${id} ${train?.id ?? ''} ${looks?.id ?? ''} ${looks?.isGateless ? 'gateless' : ''}${looks?.isDrawn ? ' drawn' : ''}${isFormer() ? ' former' : ''}`
       if (isDisposed || key === shown) return
       shown = key
       pace.interrupt()
-      const route = outdoors.routes.route(id, looks?.id), opposite = outdoors.routes.route(route.info.opposite, looks?.id), along = outdoors.heights.along(id, looks?.id), { bridge } = outdoors.city
+      const routes = looks?.isDrawn ? outdoors.routes.drawn : outdoors.routes, route = routes.route(id, looks?.id), opposite = routes.route(route.info.opposite, looks?.id), along = outdoors.heights.along(id, looks?.id), { bridge } = outdoors.city
       ways = { route, opposite }
       const mated = withMate(createRoutePath(route, along, train && berthOf(train.shape), looks && designStops(route, opposite, along, looks)), route, opposite, outdoors.heights.along(opposite.id, looks?.id)), besides = createBesides(mated, besideTracks(data.network, id, looks?.id), (station) => route.stop(station).m, (x, z) => route.project(x, z).m), piers = data.piers?.near[nearIdOf(id, route.isThrough)]
+      const lows = lowBridgesOf(mated.frame, (x, z) => route.project(x, z).m, oversOf(data.rise?.overs))
       const halts = mateHalts(mated, route, opposite), strays = train && strayStops(mated, route, opposite, halts, train.shape.lengthM)
-      path = { ...mated, ...(strays && { strays, facing: facingHalts(route, opposite, halts, strays) }), ...(besides && { besides }), ...(piers && { piers }), carries: bridge.carries, trussPanelM: bridge.size.lengthM / bridge.size.panels, waters: outdoors.heights.waters(id, looks?.id), cuttings: outdoors.heights.cuttings(id, looks?.id), lids: outdoors.heights.lids(id, looks?.id), gates: outdoors.heights.gates(id, looks?.id), ...trackLooksOf(route.info.line), ...(looks?.isShut && { isShut: true }), ...(looks?.beside && { beside: besideOf(outdoors.routes.route(looks.beside), outdoors.heights.along(looks.beside), opposite) }), limits: limitMarksOf(id, route.isThrough) }
+      path = { ...mated, ...(strays && { strays, facing: facingHalts(route, opposite, halts, strays) }), ...(besides && { besides }), ...(piers && { piers }), ...(lows.length > 0 && { lows }), carries: bridge.carries, trussPanelM: bridge.size.lengthM / bridge.size.panels, waters: outdoors.heights.waters(id, looks?.id), cuttings: outdoors.heights.cuttings(id, looks?.id), lids: outdoors.heights.lids(id, looks?.id), gates: outdoors.heights.gates(id, looks?.id), ...trackLooksOf(route.info.line), ...(addedLine()?.line === route.info.line && { bends: addedLine()?.switches?.[id] ?? [] }), ...(looks?.isShut && { isShut: true }), ...(looks?.beside && { beside: besideOf(routes.route(looks.beside), outdoors.heights.along(looks.beside), opposite) }), limits: limitMarksOf(id, route) }
       outdoors.setPath(path, route.info.stops.map(({ station }) => boardOf(route.info, station, looks?.id)), train?.shape, true)
       shaders.offer(renderer, outdoors.scene, camera)
       isNewPath = true
@@ -318,7 +322,7 @@ export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle,
         isNewPath = false
         isForeseeing = true
         foreseenM = m
-        outdoors.foresee(m, originAt(m))
+        for (const _ of outdoors.foresee(m, originAt(m)));
       } else if (!isForeseeing && Math.abs(m - foreseenM) > ORIGIN_EVERY_M) {
         // 同一条线换了起点
         isForeseeing = true
@@ -337,6 +341,7 @@ export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle,
     highlight(line) { outdoors.lines?.highlight(line) },
     shownAt(m) {
       const laid = ways?.route.poseAt(m).structure ?? 'unknown'
+      if (laid === 'elevated') return elevatedAs(pathNow(), m)
       return laid === 'underground' && !isRoofed(pathNow(), m) ? mouthAt(pathNow(), m) : laid
     },
     whereAt(m, whole, gaze) {
@@ -345,6 +350,8 @@ export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle,
     },
     render(m, pose, value, drive, timeS = 0, isStill = false) {
       if (isDisposed) return
+      const { dataset } = renderer.domElement, { tilesUsed } = outdoors.city
+      if (dataset.tiles !== tilesUsed) dataset.tiles = tilesUsed
       const { origin, cut, isCab, shot } = aim(m, pose, value, drive, timeS, drive?.reading.speedKmh ?? 0)
       const draw = (): void => {
         post.begin()

@@ -3,10 +3,11 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { after, before, describe, test } from 'node:test'
 import { chromium, type Browser, type Page } from 'playwright'
 import { preview, type PreviewServer } from 'vite'
+import { fleetOf, shapeOf } from '../../src/line/metro-fleet.ts'
 import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { createTrackHeights } from '../../src/world/city-heights.ts'
-import { createRoutePath, isTrough } from '../../src/world/exterior-path.ts'
+import { berthOf, createRoutePath, isTrough } from '../../src/world/exterior-path.ts'
 import { labelFaults, openHome } from './city.app.ts'
 import { begin, enterMetro, frames, look, pick, pilot } from './metro.app.ts'
 import { readRise } from '../../tools/city-rise.ts'
@@ -130,13 +131,18 @@ describe('全网驾驶：各种线路', { concurrency: 3 }, () => {
     await end()
   })
 
-  test('8 号线芦恒路：坡道伸到站台边上，挡墙让到站台外面', async () => {
+  // 地图上林恒路在地面、从隧道顶上过，芦恒路是地下二层，所以坡在站外就下完了。挡墙让到站台外面，上海没有这样的站，由 tests/unit/trough-walls.test.ts 查
+  test('8 号线芦恒路：先下坡进洞，再进站', async () => {
     const id = '8-shendu-highway-to-shiguang-road', route = routes.route(id), path = createRoutePath(route, heights.along(id)), { stops } = route.info
-    const at = stops.findIndex(({ m }) => [-150, -90, -30, 0].some((by) => isTrough(path, m + by))), { page, end } = await open()
+    const at = stops.findIndex(({ station }) => nameOf(station) === '芦恒路'), stopM = stops[at]?.m ?? assert.fail(), lastM = stops[at - 1]?.m ?? assert.fail(), edgeM = stopM - berthOf(shapeOf(fleetOf(id))).behindM
+    const open6M = Array.from({ length: Math.floor((stopM - lastM) / 6) }, (_, i) => lastM + i * 6).filter((m) => isTrough(path, m)), { page, end } = await open()
+    assert.ok(open6M.length > 0, '进站前没有敞口的坡道')
+    assert.ok((open6M.at(-1) ?? Infinity) + 6 < edgeM, `敞口到 ${open6M.at(-1)}，站台从 ${edgeM} 起`)
+    assert.ok(path.groundY - path.frame.at(edgeM).y > 5, '站台起点还没进洞')
     await pick(page, { line: '8 号线', route: '沈杜公路 → 市光路', from: nameOf(stops[at - 1]?.station) })
     await begin(page)
-    await driveTo(page, 230)
-    await shoot(page, '8号线-1进站')
+    await driveTo(page, 350)
+    await shoot(page, '8号线-1下坡')
     const next = await pilot(page, ({ canClose, station }) => canClose && station === nameOf(stops[at]?.station))
     assert.equal(next.kmh, 0)
     await shoot(page, '8号线-2停站')

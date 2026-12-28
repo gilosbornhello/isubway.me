@@ -1,5 +1,5 @@
 import { BufferAttribute, BufferGeometry, CanvasTexture, Mesh, MeshBasicMaterial, SRGBColorSpace } from 'three'
-import { boardHeightOf, platformSides, type ExteriorPath } from './exterior-path.ts'
+import { boardHeightOf, drawnSides, type ExteriorPath } from './exterior-path.ts'
 import { BOARD, boardMarksOf } from './exterior-way.ts'
 import type { Section } from './frame.ts'
 
@@ -50,7 +50,7 @@ export function createStopBoards(path: ExteriorPath, texts: readonly BoardText[]
     texture.needsUpdate = true
     anchor = base
     let at = 0
-    const sides = platformSides(path, i), { bottomM, topM } = boardHeightOf(path, i)
+    const sides = drawnSides(path, i), { bottomM, topM } = boardHeightOf(path, i)
     for (const markM of marksM) for (const side of [-1, 1] as const) {
       if (!sides.includes(side)) { // 没有站台的一侧不挂牌子，缩成一点
         for (let k = 0; k < 4; k++) position.setXYZ(at++, 0, 0, 0)

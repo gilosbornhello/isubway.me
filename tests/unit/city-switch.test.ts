@@ -26,7 +26,7 @@ function memory(room = Infinity): StorageLike & { readonly map: Map<string, stri
 test('写到城市和条数的文字：上海和从前一字不差，深圳是深圳的', () => {
   const words = () => [text.home.title, text.home.lead, text.zoom.place(1), text.atlas.title, text.atlas.entry, atlasPart.name, text.atlas.entryNote, text.atlas.legend, text.atlas.loading(0.5), text.metro.loading(0.5), limitText.source, weatherText.basis]
   assert.deepEqual(words(), [
-    '上海轨道交通', '19 条地铁和轻轨，坐进驾驶室自己开。', '全上海', '上海全网', '上海全网', '上海全网', '19 条地铁和轻轨，坐车看；磁浮单列', '19 条线都能漫游，带黄点的有一段能自己开。虚线框的磁浮只看资料。', '正在搭上海 50%', '正在搭上海 50%',
+    '上海轨道交通', '19 条地铁和轻轨，另有磁浮，坐进驾驶室自己开。', '全上海', '上海全网', '上海全网', '上海全网', '19 条地铁和轻轨，另有磁浮，坐车看', '19 条地铁和轻轨，另有磁浮，都能漫游。带黄点的有一段能自己开。', '正在搭上海 50%', '正在搭上海 50%',
     '限速按弯道推定，不是各线真实限速。超速防护 19 条线用同一套游戏规则，不代表各线真实的信号制式。', '雨天露天段变滑。黏着系数 0.09、防滑装置留住九成都是推定，按公开资料折算，不是上海地铁的实测。洞里不受影响。',
   ])
   go('shenzhen')

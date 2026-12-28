@@ -27,12 +27,16 @@ test('平常的一段不说；三公里起，或换了敷设方式才说', () =>
   assert.deepEqual(aheadOf(line, 4000, 6000), { km: null, laid: ['underground', 'elevated'] })
 })
 
-test('照线网说出来的话：16 号线的长区间，8 号线出洞上高架，12 号线全程没有', () => {
+test('照线网说出来的话：16 号线的长区间，17 号线出洞上高架，12 号线全程没有', () => {
   const told = (id: string): string[] => {
     const route = routes.route(id), { stops } = route.info
     return stops.slice(1).flatMap(({ station }, i) => { const ahead = aheadOf(route, route.stop(stops[i]?.station ?? '').m, route.stop(station).m); return ahead ? [brakeText.ahead(station, ahead.km, ahead.laid)] : [] })
   }
   assert.ok(told('16-longyang-road-to-dishui-lake').some((own) => /有 10\.\d 公里。$/.test(own)))
-  assert.match(told('8-shiguang-road-to-shendu-highway').join(), /一路先走地下，再上高架。$/)
+  assert.match(told('17-xicen-to-hongqiao-railway-station').filter((own) => own.includes('zhaoxiang')).join(), /一路先走地下，再上高架。$/)
+  // 8 号线芦恒路到浦江镇：停车点往前挪以后，出洞前的地下只剩 258 米，不到 300 米不说
+  const line8 = routes.route('8-shiguang-road-to-shendu-highway'), fromM = line8.stop('8/luheng-road').m, mouthM = line8.structures.find(({ structure }) => structure === 'elevated')?.fromM ?? 0
+  assert.equal(Math.round(mouthM - fromM), 258)
+  assert.deepEqual(told(line8.id), [])
   assert.deepEqual(told('12-qixin-road-to-jinhai-road'), [])
 })

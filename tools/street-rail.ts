@@ -9,6 +9,7 @@ import { readOutlines } from './street-rings.ts'
 import { trimmed } from './street-roads.ts'
 import { areaOf, awayFrom, boxOf, centreOf, createGrid, gapOf, isInRing, isSimple, slimLine, withoutHoles, type Ring, type Shape } from './street-shape.ts'
 import { metres, nameOf, steps, type City, type CityConfig } from './street-source.ts'
+import { isYard } from './street-yards.ts'
 
 export interface NationalRail { tracks: DraftTrack[]; points: DraftRailPoint[]; platforms: DraftPlatform[] }
 
@@ -21,16 +22,18 @@ const isYes = (value: string | undefined) => value !== undefined && value !== 'n
 const layerOf = (tags: Tags): number => Math.max(-5, Math.min(5, Math.trunc(Number(tags['layer'] ?? 0)) || 0))
 const refOf = (value: string | undefined): string | undefined => { const own = value?.replace(/\//g, ';').replace(/\s/g, ''); return own && /^[\w;-]{1,9}$/.test(own) ? own : undefined }
 
-export function edgeOf({ tags, refs }: OsmWay): Edge | null {
+export function edgeOf({ tags, refs }: OsmWay, withYards = false): Edge | null {
+  const isMetro = withYards && isYard(tags)
   // 军用专线不收
-  if (tags['railway'] !== 'rail' || tags['usage'] === 'military' || refs.length < 2) return null
+  if (tags['railway'] !== 'rail' && !isMetro || tags['usage'] === 'military' || refs.length < 2) return null
   const usage = tags['usage'] ?? '', role = tags['service'] ?? '', isBack = tags['oneway'] === '-1'
   return {
     nodes: isBack ? [...refs].reverse() : [...refs], isGone: false,
     usage: USAGES.has(usage) ? usage as RailUsage : 'unknown', role: role === '' ? 'through' : ROLES.has(role) ? role as RailRole : 'unknown', // 刚查过在不在表里
-    power: POWER[tags['electrified'] ?? ''] ?? 'unknown', direction: isBack || isYes(tags['oneway']) ? 'forward' : 'unknown',
+    // 第三轨供电的，头上就没有接触网
+    power: isMetro && tags['electrified'] === 'rail' ? 'none' : POWER[tags['electrified'] ?? ''] ?? 'unknown', direction: isBack || isYes(tags['oneway']) ? 'forward' : 'unknown',
     bridge: isYes(tags['bridge']), tunnel: isYes(tags['tunnel']) && tags['tunnel'] !== 'building_passage', layer: layerOf(tags),
-    name: nameOf(tags), ref: refOf(tags['railway:track_ref']),
+    name: nameOf(tags), ref: refOf(tags['railway:track_ref']), ...(isMetro && { owner: 'metro' as const }),
   }
 }
 const looks = ({ usage, role, power, direction, bridge, tunnel, layer, name, ref, owner }: Edge): string => [usage, role, power, direction, bridge, tunnel, layer, name, ref, owner].join('|')
@@ -94,7 +97,7 @@ export function readRail(city: City): NationalRail {
   }
   // 直通运转的地方，地铁自己的线有的也标作 rail，线网包里已经有了
   const mine = new Set(city.network?.tracks.map(({ way }) => way)), ownerOf = city.config.railOwners && ownersOf(pack.ways, city.config.railOwners)
-  const whole = pack.ways.flatMap((way) => { const own = mine.has(way.id) ? null : edgeOf(way), nodes = own?.nodes.filter((node, i, all) => pack.at(node) && node !== all[i - 1]) ?? []; return own && nodes.length >= 2 && reach.touches(nodes.map(at)) ? [{ ...own, nodes, owner: ownerOf?.(way.tags) }] : [] })
+  const whole = pack.ways.flatMap((way) => { const own = mine.has(way.id) ? null : edgeOf(way, city.config.metroYards !== undefined), nodes = own?.nodes.filter((node, i, all) => pack.at(node) && node !== all[i - 1]) ?? []; return own && nodes.length >= 2 && reach.touches(nodes.map(at)) ? [{ ...own, nodes, owner: own.owner ?? ownerOf?.(way.tags) }] : [] })
   // 直通线上的短渡线也标作 rail，每个点都落在地铁自己的轨道上，那是地铁的
   const isMetro = (p: Step): boolean => openTracks.near(boxOf([p]), SAME_TRACK).some(([a, b]) => gapOf(a, b, p, p) <= SAME_TRACK)
   const edges = linked(whole).flatMap((edge) => trimmed(edge, at, reach.touches)).filter(({ nodes }) => { const line = slimLine(nodes.map(at), TOLERANCE); return line.length >= 2 && !line.every(isMetro) })
@@ -103,7 +106,56 @@ export function readRail(city: City): NationalRail {
     const isShared = (node: number | undefined) => node !== undefined && (table.get(node)?.length ?? 0) > 1
     return { ...own, points: slimLine(nodes.map(at), TOLERANCE), ends: [isShared(nodes[0]), isShared(nodes.at(-1))] }
   })
-  return { tracks, points: pointsOf(city, table, at), platforms: platformsOf(city, tracks) }
+  return { tracks, points: pointsOf(city, table, at), platforms: platformsOf(city, tracks.filter(({ owner }) => owner !== 'metro')) }
+}
+
+/** 场线从里面过的楼就是库房。没写层高的推这么高：停车库、检修库常见 9 到 12 m；只有一股穿过的小库是洗车、镟轮的，矮一些 */
+const HALL_M = 10, SMALL_HALL_M = 7, SMALL_HALL_M2 = 1500
+/**
+ * 场线进库：库里看不见，截到墙上，墙上记一个门洞。没写用途的库原来当成住宅、棚子推，改成厂房。站房不动。
+ * 截断的一头记作到此为止，不算和里面接着。
+ */
+export function housed({ tracks, points }: NationalRail, buildings: readonly DraftBuilding[], /** 人画的铁路用地 */ yards: readonly Shape[] = []): { tracks: DraftTrack[]; points: DraftRailPoint[]; halls: number } {
+  const grid = createGrid<DraftBuilding>(steps(200)), halls = new Set<DraftBuilding>(), doors: DraftRailPoint[] = []
+  for (const own of buildings) if (own.use !== 'station') grid.add(own, boxOf(own.ring))
+  const holding = (p: Step): DraftBuilding | undefined => grid.near(boxOf([p])).find(({ ring }) => isInRing(ring, p[0], p[1]))
+  const out = tracks.flatMap((track): DraftTrack[] => {
+    if (track.owner !== 'metro' || !isGround(track)) return [track]
+    let own: Step[] = [], isCut = [false, false], before: Step | undefined, wasIn: DraftBuilding | undefined
+    const done: { points: Step[]; cut: boolean[] }[] = []
+    const close = (at?: Step): void => { if (at) { own.push(at); isCut[1] = true } if (own.length > 1) done.push({ points: own, cut: isCut }); own = []; isCut = [false, false] }
+    for (const p of track.points) {
+      const from = before
+      if (!from) { wasIn = holding(p); if (!wasIn) own = [p]; before = p; continue }
+      // 一格一格找进出的地方，门洞才贴着墙
+      const n = Math.max(1, Math.ceil(Math.hypot(p[0] - from[0], p[1] - from[1])))
+      for (let k = 1; k <= n; k++) {
+        const at: Step = [Math.round(from[0] + (p[0] - from[0]) * k / n), Math.round(from[1] + (p[1] - from[1]) * k / n)], isIn = holding(at)
+        if (isIn && !wasIn) { halls.add(isIn); doors.push({ kind: 'door', level: 'inferred', at }); close(at) }
+        if (!isIn && wasIn) { halls.add(wasIn); doors.push({ kind: 'door', level: 'inferred', at }); own = [at]; isCut = [true, false] }
+        wasIn = isIn
+      }
+      if (!wasIn) { const [x, z] = own.at(-1) ?? []; if (x !== p[0] || z !== p[1]) own.push(p) }
+      before = p
+    }
+    close()
+    return done.map(({ points: line, cut }, i) => ({ ...track, points: line, ends: [track.ends[0] && i === 0 && !cut[0], track.ends[1] && i === done.length - 1 && !cut[1]] }))
+  })
+  for (const own of halls) if (own.useLevel === 'inferred' || own.use === 'shed') {
+    own.use = 'works'; own.useLevel = 'inferred'
+    if (own.heightLevel === 'inferred') own.heightM = metres(metres(Math.abs(areaOf(own.ring)))) < SMALL_HALL_M2 ? SMALL_HALL_M : HALL_M
+  }
+  // 场子里别的楼没写用途的，原来照大小猜成住宅；车场里没有住宅，当成厂房
+  for (const { outer } of yards) {
+    if (!tracks.some(({ owner, points: line }) => owner === 'metro' && line.some(([x, z]) => isInRing(outer, x, z)))) continue
+    for (const own of grid.near(boxOf(outer))) if (own.useLevel === 'inferred' && own.use !== 'works' && own.ring.every(([x, z]) => isInRing(outer, x, z))) {
+      own.use = 'works'
+      if (own.heightLevel === 'inferred') own.heightM = Math.min(own.heightM, HALL_M)
+    }
+  }
+  // 库里的道岔也看不见了
+  const isOut = ({ at }: DraftRailPoint): boolean => { const own = holding(at); return !own || !halls.has(own) }
+  return { tracks: out, points: [...points.filter(isOut), ...doors], halls: halls.size }
 }
 
 const POINT_KIND: Readonly<Record<string, DraftRailPoint['kind']>> = { switch: 'switch', railway_crossing: 'crossing', buffer_stop: 'buffer' }
@@ -212,7 +264,7 @@ export function readStrips(tracks: readonly DraftTrack[], areas: readonly WholeA
 }
 
 /** 小格连成的片描出外圈和洞，点在格角上。两格只碰一个角时拐回自己这边，圈就不会碰到自己 */
-function outlinesOf(cells: ReadonlySet<number>, iOf: (key: number) => number, jOf: (key: number) => number, keyOf: (i: number, j: number) => number): Shape[] {
+export function outlinesOf(cells: ReadonlySet<number>, iOf: (key: number) => number, jOf: (key: number) => number, keyOf: (i: number, j: number) => number): Shape[] {
   const has = (i: number, j: number) => cells.has(keyOf(i, j)), next = new Map<string, [number, number][]>()
   const side = (a: [number, number], b: [number, number]) => { const key = `${a}`, own = next.get(key); if (own) own.push(b); else next.set(key, [b]) }
   for (const key of cells) {

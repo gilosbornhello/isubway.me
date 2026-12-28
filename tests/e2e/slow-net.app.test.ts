@@ -90,12 +90,13 @@ describe('全网驾驶：文件没要到', { concurrency: 3 }, () => {
 })
 
 describe('首页和三站', { concurrency: 3 }, () => {
-  const HOME = /\/assets\/start-[^/]*\.js$/
+  const HOME = /\/assets\/home-[^/]*\.js$/
   test('首页脚本断一次：自己重开，首页照常', async () => {
     let refused = 0
     const { page } = await visit('', { prepare: (own) => { watchFile(own, HOME, (route) => (refused++ === 0 ? route.abort('connectionreset') : route.continue())); return Promise.resolve() } })
     for (let i = 0; i < 300 && !await home(page).count(); i++) { await page.clock.fastForward(200).catch(() => undefined); await page.waitForTimeout(20) }
     await home(page).waitFor()
+    assert.ok(refused > 1, '没断到首页脚本，多半是它改了名')
     assert.equal(await page.locator('.boot-note').count(), 0)
     assert.equal(await page.evaluate(`location.origin`), origin)
     await page.context().close()

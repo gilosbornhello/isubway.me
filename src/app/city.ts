@@ -117,7 +117,7 @@ export function createDriveCity({ root, window: view, scene, linePackage, vehicl
   function build(): void {
     if (state !== 'loading' || !city || !city.outdoors.build(BUILD_MS)) return
     const { outdoors, module } = city
-    spots = module.createSpots({ stations: outdoors.lines?.spots ?? [], asides: outdoors.lines?.asides ?? [], places: outdoors.city.places })
+    spots = module.createSpots({ stations: outdoors.lines?.spots ?? [], places: outdoors.city.places })
     state = 'ready'
     rig.hold(null)
   }
@@ -166,7 +166,7 @@ export function createDriveCity({ root, window: view, scene, linePackage, vehicl
       const { outside: { value, pose }, where: { train, groundY } } = seen
       const picked = spots.pick({
         distanceM: distanceAt(value), focus: pose.focus,
-        train: { x: train.x, y: train.y - groundY, z: train.z, text: text.zoom.yourTrain }, own: OWN_STATIONS, line: null, places: areSightsNamed(), asideText: text.atlas.separateSpot,
+        train: { x: train.x, y: train.y - groundY, z: train.z, text: text.zoom.yourTrain }, own: OWN_STATIONS, line: null, places: areSightsNamed(),
       })
       ui.labels(city.outdoors.label(picked, scene.camera, view.clientWidth, view.clientHeight, MOST_LABELS, guard.blocked))
     },

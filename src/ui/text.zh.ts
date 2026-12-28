@@ -6,7 +6,7 @@ import type { Structure } from '../line/shanghai-schema.ts'
 // 界面上的全部中文。用普通短句，不夸大。
 
 /** 界面上写的线路高低。mouth：资料写地下，画面里头上还敞着 */
-export type ShownStructure = Structure | 'mouth' | 'exit'
+export type ShownStructure = Structure | 'mouth' | 'exit' | 'cutting'
 type Difficulty = SimOptions['difficulty']
 /** 与本机存储报告的问题同形 */
 export interface Problem { readonly area: 'settings' | 'runs' | 'best' | 'reports' | 'hints' | 'curves'; readonly reason: 'damaged' | 'full' | 'unavailable' }
@@ -93,7 +93,7 @@ function cabWith(keyOf: (action: DeskKey) => string | null) {
 }
 
 /** 上海有轻轨；北京连磁浮和有轨电车一起数 */
-const linesOf = (): string => `${cityCount(cityLineWord())}${isShanghai() ? '和轻轨' : ''}`
+const linesOf = (): string => `${cityCount(cityLineWord())}${isShanghai() ? '和轻轨，另有磁浮' : ''}`
 
 export const text = {
   difficulty: {
@@ -224,7 +224,7 @@ export const text = {
     speed: (kmh: number) => `${kmh} km/h`,
     handle: (percent: string) => `手柄 ${percent}`,
     schematic: '沿途街景、埋深、桥墩、多数楼高和绿化为示意，地面是揭开给你看的。',
-    mouth: '顶上写“进洞口”“出洞口”的一截，资料写地下，画面里头上还敞着。洞口在哪里、有多深没有查到，是推定。',
+    get mouth() { return `顶上写“进洞口”“出洞口”的一截，资料写地下，画面里头上还敞着。洞口在哪里、有多深没有查到，是推定。${isShanghai() ? '写“路堑”的一截，资料写高架，画面里轨道在槽里，也是推定。' : ''}` },
     sources: '资料来源',
   },
 
@@ -232,25 +232,14 @@ export const text = {
     pictureStuck: '画面没能恢复。请重新载入，再进来就好，这里没有要保存的东西。', reload: '重新载入',
     get title() { return `${cityName()}全网` },
     get entry() { return `${cityName()}全网` },
-    get entryNote() { return `${linesOf()}，坐车看${isShanghai() ? '；磁浮单列' : ''}` },
+    get entryNote() { return `${linesOf()}，坐车看` },
     exit: '回开始页',
     choose: '选线和站',
     /** 小屏上收起来的两块 */
     openLines: '选线', openMore: '更多',
-    get legend() { return isShanghai() ? '19 条线都能漫游，带黄点的有一段能自己开。虚线框的磁浮只看资料。' : `${cityCount()}都能漫游。` },
-    separateLine: (name: string) => `${name}，单列，只看资料`,
-    /** 全网图上的标注 */
-    separateSpot: (name: string) => `${name} · 单列`,
-    separate: {
-      close: '回到漫游',
-      why: '单独列出，不在 19 条地铁和轻轨里，也不能坐车漫游。它是磁浮，不走钢轨，更不是八节编组的地铁。',
-      end: (i: number) => (i === 0 ? '一端' : '另一端'),
-      change: (station: string, lines: readonly string[]) => (lines.length ? `${station}，可换 ${lines.join('、')}` : station),
-      length: '两端相距',
-      structure: '线路高低',
-      note: '数据提示',
-      unknown: '列车、站台、车速和开行时间，这份资料里都没有，所以不画也不猜。全网图上的灰线是它的实际走向。',
-    },
+    get legend() { return isShanghai() ? `${linesOf()}，都能漫游。带黄点的有一段能自己开。` : `${cityCount()}都能漫游。` },
+    /** 磁浮的画法选了才下载 */
+    kitFailed: '磁浮线的画面没有读到，请再选一次。',
     /** 小方块上的字：几号线只写数字 */
     /** 有自己名字的支线只写支线名：14 号线知识城支线是“知识城支线” */
     short: (id: string, name: string) => shortOf(id) ?? (/^\d+$/.test(id) ? id : /^\d+ 号线(.{2,}支线)$/.exec(name)?.[1] ?? name.replace('线', '')),
@@ -273,7 +262,7 @@ export const text = {
     metres: (m: number) => `${m} m`,
     kilometres: (km: number) => `${km.toFixed(1)} km`,
     speed: (kmh: number) => `漫游车速 ${kmh} km/h`,
-    structure: { underground: '地下', elevated: '高架', surface: '地面', unknown: '高低不明', mouth: '进洞口', exit: '出洞口' } satisfies Record<ShownStructure, string>,
+    structure: { underground: '地下', elevated: '高架', surface: '地面', unknown: '高低不明', mouth: '进洞口', exit: '出洞口', cutting: '路堑' } satisfies Record<ShownStructure, string>,
     transfer: '可换 ',
     transferTo: (name: string) => `换到${name}`,
     /** 站名不同的换乘，把那边叫什么、要不要出站说清楚 */
@@ -315,6 +304,8 @@ export const text = {
     assist: '辅助进站', assistNote: '快到站时帮你刹车。开着车也能按 G 开关',
     begin: '开这趟车',
     note: '每条线配一种代表列车，停准和开关门的规则各线相同。车速上限不是哪一段的限速；各线真实的限速、坡度和信号没有资料。',
+    /** 磁浮：现在的最高速有公开资料 */
+    glideNote: '按公开资料配一种代表列车，停准和开关门的规则和别的线相同。车的设计最高速不是限速；现在的最高速是公开的，弯道限速是推定，坡度和信号没有资料。',
     /** 供电方式几份资料对不上时，选线页和资料条都写这一句 */
     power: {
       doubt: ({ papers, areAssessments, drawn }: { readonly papers: number; readonly areAssessments: boolean; readonly drawn: 'catenary' | 'third-rail' | 'guide-rail' }) => `供电方式未知：${['零', '一', '两', '三', '四', '五'][papers] ?? papers}份${areAssessments ? '环评' : '资料'}说法不一，画面按${{ catenary: '架空接触网', 'third-rail': '接触轨', 'guide-rail': '导向梁供电轨' }[drawn]}示意`,
@@ -322,11 +313,13 @@ export const text = {
       parts: { catenary: { name: '接触网', says: '支柱间距和悬挂都是示意' }, 'third-rail': { name: '第三轨', says: '在哪一侧、在哪里断开都是示意' } },
       /** 有供电轨，但不是走行轨旁边那一种 */
       undrawn: { name: '供电轨', says: '在这条线上还没有画' },
+      /** 磁浮 */
+      inBeam: '没有接触网，也没有第三轨：推着车走的线圈在导轨梁两边，由地面供电',
     },
     /** 站台门，选线页上的一句 */
     gates: {
       name: '站台门', counts: { high: (n: number) => `${n} 站是高的`, half: (n: number) => `${n} 站是半高的`, none: (n: number) => `${n} 站没有装`, unknown: (n: number) => `${n} 站没有查到` },
-      basis: '公开，二手', drawn: '样子是示意，车停得够准才会开', absent: '还没有登记资料，没有画',
+      basis: '公开，二手', drawn: '样子是示意，车停得够准才会开；比列车长的一段是固定玻璃，推定', absent: '还没有登记资料，没有画',
       bare: '站台门：这一侧的门还没画', bareCount: (n: number) => `这一趟有 ${n} 站，这一侧的门还没画：站台在弯道上，照现在的样子摆会碰到车。这几站按没有站台门的规则开，哪几站见“开门依据”。`,
     },
     doors: {
@@ -355,12 +348,12 @@ export const text = {
       sources: '来源', scope: (scope: string) => `适用范围：${scope}`,
     },
     fleet: {
-      size: ({ lengthM, widthM, doorsPerCar, topKmh }: { readonly lengthM: number; readonly widthM: number; readonly doorsPerCar: number; readonly topKmh: number }) => `全长 ${lengthM} m，宽 ${widthM} m，每节每侧${Number.isInteger(doorsPerCar) ? '' : '平均'} ${doorsPerCar} 个门，上限 ${topKmh} km/h`,
+      size: ({ lengthM, widthM, doorsPerCar, topKmh }: { readonly lengthM: number; readonly widthM: number; readonly doorsPerCar: number; readonly topKmh: number }, nowKmh?: number) => `全长 ${lengthM} m，宽 ${widthM} m，每节每侧${Number.isInteger(doorsPerCar) ? '' : '平均'} ${doorsPerCar} 个门，${nowKmh ? `现在最高 ${nowKmh} km/h，车的设计最高 ${topKmh}` : `上限 ${topKmh} km/h`}`,
       driverless: '平时全自动运行，这里让你手动开',
       inferred: (names: string) => `推定：${names}`, allPublic: '这几项都有公开资料',
       basis: '车辆依据', basisTitle: (line: string, fleet: string) => `${line}：${fleet}`,
       caveat: '这是从某个工程或某批车里挑的一个代表，不表示这条线现在只有这种车。车速上限是车型或工程指标，不是哪一段的限速。',
-      facts: { type: '车型', cars: '节数', lengthM: '全长', widthM: '车宽', doorsPerCar: '车门', topKmh: '车速上限', heightM: '车高', startAccelMs2: '起步加速', fullForceToKmh: '满力到', serviceBrakeMs2: '常用制动', emergencyBrakeMs2: '紧急制动', automation: '自动运行' },
+      facts: { type: '车型', cars: '节数', lengthM: '全长', widthM: '车宽', doorsPerCar: '车门', topKmh: '车速上限', nowKmh: '现在最高', heightM: '车高', startAccelMs2: '起步加速', fullForceToKmh: '满力到', serviceBrakeMs2: '常用制动', emergencyBrakeMs2: '紧急制动', automation: '自动运行' },
       value: (name: string, value: string | number): string => {
         if (name === 'type') return ({ APM: '胶轮导向小车', L: '直线电机车', LRV: '有轨电车', maglev: '磁浮车' } as Readonly<Record<string, string>>)[value] ?? `${value} 型`
         if (name === 'automation') return `${value === 'GoA3' ? '全自动但有人值守' : '全自动'}（${value}），手动开是游戏设定`
@@ -369,8 +362,10 @@ export const text = {
         return `${value} ${name.endsWith('Kmh') ? 'km/h' : name.endsWith('Ms2') ? 'm/s²' : 'm'}`
       },
       levels: { public: '公开', inferred: '推定' },
-      cite: (note: string, source: number) => `${note}${note && !/[。；]$/.test(note) ? '。' : ''}来源 ${source}`,
+      cite: (note: string, source: string) => `${note}${note && !/[。；]$/.test(note) ? '。' : ''}来源 ${source}`,
       stops: (count: number) => `停 ${count} 站`, service: '开法', sources: '来源', scope: (scope: string) => `适用范围：${scope}`,
+      whole: '全程', run: ({ name, when }: { readonly name: string; readonly when: string }) => `${name}（${when}）`,
+      runNote: ({ when, note }: { readonly when: string; readonly note: string }) => `小交路，平时${when}开，别的时候也能选。${note}`,
       pass: '通过', manual: '手动体验 · 虚拟驾驶台',
       passing: (station: string, distance: string, more: number) => `前方通过 ${station}（不停），还有 ${distance}${more > 0 ? `；之后还通过 ${more} 站` : ''}`,
       passedAll: '前面没有要通过的站了，下一站就停',
@@ -384,7 +379,7 @@ export const text = {
     count: (done: number, all: number) => `第 ${done} / ${all} 站`,
     progress: '这一趟走了多少',
     /** 看得见街的地方写明街是示意 */
-    structure: { underground: '地下', elevated: '高架 · 沿途街景示意', surface: '地面 · 沿途街景示意', unknown: '高低不明', mouth: '进洞口', exit: '出洞口' } satisfies Record<ShownStructure, string>,
+    structure: { underground: '地下', elevated: '高架 · 沿途街景示意', surface: '地面 · 沿途街景示意', unknown: '高低不明', mouth: '进洞口', exit: '出洞口', cutting: '路堑' } satisfies Record<ShownStructure, string>,
     speed: (kmh: number) => `${kmh} km/h`,
     handle: (percent: string) => `手柄 ${percent}`,
     keys: { openLeft: '开门', openRight: '开门', close: '关门', requestOverride: '辅助进站', creep: '慢速对位', releaseEmergency: '暂停', traction: '牵引', neutral: '惰行', brake: '制动', emergency: '紧急制动' },
@@ -430,7 +425,20 @@ export const text = {
       ease: '刹得有点多。点几下 W 松一点。',
       passed: '过了停车点。停下后按住 F 能退回来，也可以接着开下一站。',
       push: '按住 W 加速。',
-      plan: (m: number) => `照现在的车速，离站约 ${m} m 开始刹车。`,
+      /** leftM 是还要走多远才到那里，跟着变，路上才看得出在往前 */
+      plan: (m: number, leftM: number) => `照现在的车速，离站约 ${m} m 开始刹车${leftM >= 100 ? `，再走 ${leftM >= 1000 ? `${(Math.floor(leftM / 500) / 2).toFixed(1)} km` : `${Math.floor(leftM / 100) * 100} m`}` : ''}。`,
+      /** 推着的时候车速一直在变，不说从哪里开始刹 */
+      gaining: '正在加速。车速够了按 X 收回牵引，让车自己滑。',
+      /** 磁浮松了手柄慢得快，离站还远要推着走。百分比照读数写，照做就行 */
+      glide: {
+        push: (percent: number) => `按住 W，推到约 +${percent}%。`,
+        enough: (percent: number, kmh: number) => `够快了。按住 S，松到约 +${percent}%，保持 ${kmh}。`,
+        ease: (percent: number) => `刹得有点多。按住 W，松到约 −${percent}%。`,
+        gaining: '正在加速，推着别松。',
+        off: '快到站了。按 X 收回牵引。',
+        keep: (kmh: number) => `推着保持 ${kmh}。`,
+        soon: (m: number) => `准备刹车，再走 ${m} m。`,
+      },
       passing: (station: string) => `前方${station}不停，直接开过去。`,
       noCall: (station: string) => `这趟车不停${station}，不能开门。`,
       skipped: (station: string) => `${station}没有停，接着开下一站。`,

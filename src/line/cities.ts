@@ -12,12 +12,12 @@ export interface CityChoice {
 }
 export const CITIES: readonly [CityChoice, ...CityChoice[]] = [
   { id: 'shanghai', name: '上海', region: '中国', isOpen: true, open: null },
-  { id: 'shenzhen', name: '深圳', region: '中国', isOpen: true, open: async () => { await (await import('./cities/shenzhen.ts')).open() } },
-  { id: 'guangzhou', name: '广州', region: '中国', isOpen: true, open: async () => { await (await import('./cities/guangzhou.ts')).open() } },
-  { id: 'beijing', name: '北京', region: '中国', isOpen: true, open: async () => { await (await import('./cities/beijing.ts')).open() } },
-  { id: 'tokyo', name: '东京', region: '亚洲', isOpen: true, open: async () => { await (await import('./cities/tokyo.ts')).open() } },
-  { id: 'moscow', name: '莫斯科', region: '欧洲', isOpen: false, open: async () => { await (await import('./cities/moscow.ts')).open() } },
-  { id: 'newyork', name: '纽约', region: '美洲', isOpen: true, open: async () => { await (await import('./cities/newyork.ts')).open() } },
+  { id: 'shenzhen', name: '深圳', region: '中国', isOpen: true, open: async () => { await (await import('./city-tables.ts')).shenzhen() } },
+  { id: 'guangzhou', name: '广州', region: '中国', isOpen: true, open: async () => { await (await import('./city-tables.ts')).guangzhou() } },
+  { id: 'beijing', name: '北京', region: '中国', isOpen: true, open: async () => { await (await import('./city-tables.ts')).beijing() } },
+  { id: 'tokyo', name: '东京', region: '亚洲', isOpen: true, open: async () => { await (await import('./city-tables.ts')).tokyo() } },
+  { id: 'moscow', name: '莫斯科', region: '欧洲', isOpen: false, open: async () => { await (await import('./city-tables.ts')).moscow() } },
+  { id: 'newyork', name: '纽约', region: '美洲', isOpen: true, open: async () => { await (await import('./city-tables.ts')).newyork() } },
 ]
 
 /** 可以选的城。只有一座时，界面上不提城市 */

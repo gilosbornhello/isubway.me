@@ -1,7 +1,7 @@
 {
   "schema": "itrain.shanghai-rides/1",
   "version": "1.0.0",
-  "note": "首页上 19 条线各一趟的示范短程。选哪一段、标题怎么写是本项目定的，不是运营交路，也不是官方推荐。站名、方向、停站、里程取自 network.json 和 metro-fleets.json，sights 里每一种特色都由 tests/unit/metro-rides.test.ts 从资料核对。stations 只列要停的站，passes 是开过去不停的站，km 是起讫停车点沿轨道的距离。没有放规划站、磁浮和火车。rides 里每一趟照提示开都在 2 到 6 分钟之间，只有 16 号线例外：大站车连过三站是这条线的特色。options 是首页另外列出的一段。开得久的用 minutes 写明照提示开约几分钟。",
+  "note": "首页上 19 条线各一趟的示范短程。选哪一段、标题怎么写是本项目定的，不是运营交路，也不是官方推荐。站名、方向、停站、里程取自 network.json 和 metro-fleets.json，sights 里每一种特色都由 tests/unit/metro-rides.test.ts 从资料核对。stations 只列要停的站，passes 是开过去不停的站，km 是起讫停车点沿轨道的距离。没有放规划站和火车。rides 里每一趟照提示开都在 2 到 6 分钟之间，只有 16 号线例外：大站车连过三站是这条线的特色。options 是首页另外列出的几段；磁浮不算在 19 条里，也放在这里。开得久的用 minutes 写明照提示开约几分钟。",
   "sources": {
     "network": { "title": "本项目线网包：站序、方向、轨道、分层、换线点", "url": "data/shanghai/network.json" },
     "city": { "title": "本项目城市包：黄浦江位置", "url": "data/shanghai/city.json" },
@@ -30,6 +30,7 @@
     { "id": "pujiang", "name": "浦江线", "colour": "#7c6f8e", "route": "pujiang-shendu-highway-to-huizhen-road", "from": "pujiang/shendu-highway", "to": "pujiang/minrui-road", "stations": ["沈杜公路", "三鲁公路", "闵瑞路"], "passes": [], "km": 3.0, "title": "开胶轮小车，走高架", "sights": ["elevated", "driverless", "origin"], "source": "fleets", "basis": "浦江线是 4 节胶轮小车，平时无人驾驶" }
   ],
   "options": [
-    { "id": "5-bridge", "line": "5", "name": "5 号线", "colour": "#7a9a35", "route": "5-xinzhuang-to-fengxian-xincheng", "from": "5/jiangchuan-road", "to": "5/xidu", "stations": ["江川路", "西渡"], "passes": [], "km": 2.0, "title": "从桥上过黄浦江，这段限速 20 km/h", "minutes": 8, "sights": ["overRiver"], "source": "city", "basis": "江川路到西渡从高架跨过黄浦江。限速见 metro-limits.json，分钟数由 tests/unit/metro-rides-time.test.ts 照限速开一遍算出" }
+    { "id": "5-bridge", "line": "5", "name": "5 号线", "colour": "#7a9a35", "route": "5-xinzhuang-to-fengxian-xincheng", "from": "5/jiangchuan-road", "to": "5/xidu", "stations": ["江川路", "西渡"], "passes": [], "km": 2.0, "title": "从桥上过黄浦江，这段限速 20 km/h", "minutes": 8, "sights": ["overRiver"], "source": "city", "basis": "江川路到西渡从高架跨过黄浦江。限速见 metro-limits.json，分钟数由 tests/unit/metro-rides-time.test.ts 照限速开一遍算出" },
+    { "id": "maglev", "line": "maglev", "name": "磁浮线", "colour": "#59666c", "route": "maglev-longyang-road-to-pudong-airport-terminal-1-and-2", "from": "maglev/longyang-road", "to": "maglev/pudong-airport-terminal-1-and-2", "stations": ["龙阳路", "浦东1号2号航站楼"], "passes": [], "km": 29.1, "title": "浮在梁上走，限速 300 km/h", "minutes": 9, "sights": ["elevated", "origin", "terminus"], "source": "network", "basis": "全线只有两座站。限速和车见 maglev.json，分钟数由 tests/unit/metro-rides-time.test.ts 照限速开一遍算出" }
   ]
 }

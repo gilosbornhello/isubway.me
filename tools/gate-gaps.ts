@@ -5,6 +5,7 @@ import { MeshBasicMaterial, Vector3 } from 'three'
 import { looksFor } from '../src/app/metro-stations.ts'
 import { rowIdOf, type GateGaps, type GateRowId } from '../src/line/gate-gaps.ts'
 import { shapeOfTrain, trainsOf } from '../src/line/metro-cabs.ts'
+import { doorOf } from '../src/line/metro-doors.ts'
 import { servicesOf, type ServiceId } from '../src/line/metro-fleet.ts'
 import { gateCounts } from '../src/line/metro-gates.ts'
 import { createShanghaiRoutes } from '../src/line/shanghai-route.ts'
@@ -31,7 +32,6 @@ const LEAF_M = { open: 0.05, shut: 0.012 } as const
 const SWEEP = { stepM: 3, points: 8, endM: 0.25 } as const
 /** 轨道在站台前后这么长里转得不到这么多，就是直的，不用扫 */
 const STRAIGHT = { reachM: 30, rad: 0.002 } as const
-const PAD_M = 1.6
 /** 两条交路自己这一侧的门，隔不到这么远、走向一样，就是同一排 */
 const SAME = { nearM: 1.5, rad: 0.1 } as const
 
@@ -64,15 +64,17 @@ export function measureGaps(only?: readonly string[]): Gap[] {
   }
   for (const { id, line, opposite } of network.routes) if (gateCounts(line) && (!only || only.includes(id))) {
     const shapes = new Map(trainsOf(id).map((train) => { const shape = shapeOfTrain(train, line); return [JSON.stringify([shape.lengthM, shape.widthM, shape.units, shape.formation, shape.doorsPerCar]), shape] as const }))
-    for (const service of [undefined, ...servicesOf(id).map((own) => own.id)]) for (const shape of shapes.values()) {
+    // 几种开法走同一条中线、开同样几侧门的，量一种就够
+    const ways = new Map([undefined, ...servicesOf(id).map((own) => own.id)].map((service) => { const { isThrough, info } = routes.route(id, service); return [`${isThrough} ${info.stops.map(({ station, m }) => `${station} ${m} ${doorOf(id, station, service).side}`).join()}`, service] as const }))
+    for (const service of ways.values()) for (const shape of shapes.values()) {
       const path = pathOf(id, service, shape), half = shape.widthM / 2, { cars, doors } = layoutTrain(shape), lengthM = shape.lengthM, stops = routes.route(id, service).info.stops
       const trains = new Map<TrackFrame, ReturnType<typeof createTrain>>(), trainOn = (frame: TrackFrame) => { const own = trains.get(frame) ?? createTrain({ frame, vehicle: shape, material }); trains.set(frame, own); return own }
       stops.forEach(({ station, m }, index) => {
         const hall = hallOf(path, index, m)
         for (const row of gateRows(path, hall, doors)) {
-          const first = row.centresM[0], last = row.centresM.at(-1)
-          if (first === undefined || last === undefined) continue
-          const fromM = first - 1.3 - PAD_M, toM = last + 1.3 + PAD_M, faceM = Math.abs(row.lateral) - GATE_HALF_M - BEAM_M, sign = Math.sign(row.lateral), train = trainOn(row.frame), p = new Vector3()
+          const last = row.centresM.at(-1)
+          if (last === undefined) continue
+          const { fromM, toM } = hall, faceM = Math.abs(row.lateral) - GATE_HALF_M - BEAM_M, sign = Math.sign(row.lateral), train = trainOn(row.frame), p = new Vector3()
           let gapM = Infinity, atM = 0, isStopped = false
           const look = (frontM: number, own: readonly number[], points: number, stopped: boolean) => train.eachCar(frontM, ORIGIN, (i, matrix) => {
             const car = cars[i]

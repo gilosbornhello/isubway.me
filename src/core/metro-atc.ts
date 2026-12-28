@@ -1,4 +1,5 @@
 import type { MetroCommand, MetroRules } from './metro.ts'
+import { helpOf } from './metro-glide.ts'
 import { msToKmh } from './units.ts'
 
 // 全网「按限速开」的超速防护。规则沿用 1 号线三站任务（atc.ts，docs/02 第 6 节）：
@@ -93,7 +94,7 @@ export interface MetroLimitView {
 }
 
 /** 只看，不影响防护。照 shouldBrake 和 isNear 开，不会触发自动制动 */
-export function readLimits(limits: readonly SpeedLimit[], { x, v, a }: Pick<MetroAtcInput, 'x' | 'v' | 'a'>, lengthM: number, { adviseMs2 }: Pick<MetroRules, 'adviseMs2'>): MetroLimitView {
+export function readLimits(limits: readonly SpeedLimit[], { x, v, a }: Pick<MetroAtcInput, 'x' | 'v' | 'a'>, lengthM: number, rules: Pick<MetroRules, 'adviseMs2' | 'glide'>, endM = Infinity): MetroLimitView {
   const limitKmh = limitAt(limits, x, lengthM)
   let drop: MetroLimitView['drop'] = null, needMs2 = 0, soonKmh = limitKmh
   for (const { fromM, kmh } of limits) {
@@ -101,15 +102,26 @@ export function readLimits(limits: readonly SpeedLimit[], { x, v, a }: Pick<Metr
     if (aheadM > LOOK_AHEAD_M) break
     if (aheadM > 0 && aheadM <= v * SOON_S) soonKmh = Math.min(soonKmh, kmh)
     if (aheadM <= 0 || v <= target) continue
-    const need = (v * v - target * target) / (2 * Math.max(1, aheadM - v * REACT_S))
+    const need = (v * v - target * target) / (2 * Math.max(1, aheadM - v * REACT_S)) - helpOf(rules, v)
     if (need > needMs2) { needMs2 = need; drop = { aheadM, kmh } }
   }
-  return { limitKmh, next: nextChange(limits, x, lengthM, limitKmh), needMs2, drop, shouldBrake: needMs2 >= adviseMs2, isNear: v > 0 && a > 0 && isOver(v + a * NEAR_S, soonKmh), soonKmh, isOver: isOver(v, limitKmh) }
+  return { limitKmh, next: nextChange(limits, x, lengthM, limitKmh, endM), needMs2, drop, shouldBrake: needMs2 >= rules.adviseMs2, isNear: v > 0 && a > 0 && isOver(v + a * NEAR_S, soonKmh), soonKmh, isOver: isOver(v, limitKmh) }
+}
+
+/** 给人看的限速只到 endM，这一趟在那里结束：后面的都去掉，车头冲过一点也仍写那里的。防护照完整的算，不用这一份 */
+export function untilEnd(limits: readonly SpeedLimit[], endM: number): readonly SpeedLimit[] {
+  const own = limits.filter(({ fromM }) => fromM < endM), last = own.at(-1)
+  return last && last.toM > endM ? [...own.slice(0, -1), { ...last, toM: Infinity }] : own
+}
+/** 限速牌怎么说终点：开进 2 公里以内是 ahead，停准了或冲过了是 here */
+export function endOf({ x, v, stop: { isLast, alignment } }: { readonly x: number; readonly v: number; readonly stop: { readonly isLast: boolean; readonly alignment: string } }, endM: number): 'ahead' | 'here' | null {
+  if (x > endM || isLast && v === 0 && alignment === 'ok') return 'here'
+  return endM - x <= LOOK_AHEAD_M ? 'ahead' : null
 }
 
 /** 限速降，从车头越过分界算起；升，要等车尾离开低限速区 */
-function nextChange(limits: readonly SpeedLimit[], x: number, lengthM: number, limitKmh: number): MetroLimitView['next'] {
-  const places = limits.flatMap(({ fromM, toM }) => [fromM, toM + lengthM + EDGE_M]).filter((m) => m > x && m - x <= LOOK_AHEAD_M).sort((a, b) => a - b)
+function nextChange(limits: readonly SpeedLimit[], x: number, lengthM: number, limitKmh: number, endM: number): MetroLimitView['next'] {
+  const places = limits.flatMap(({ fromM, toM }) => [fromM, toM + lengthM + EDGE_M]).filter((m) => m > x && m < endM && m - x <= LOOK_AHEAD_M).sort((a, b) => a - b)
   for (const m of places) {
     const kmh = limitAt(limits, m, lengthM)
     if (kmh > 0 && kmh !== limitKmh) return { aheadM: m - x, kmh, isTail: kmh > limitKmh }

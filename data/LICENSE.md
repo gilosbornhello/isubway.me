@@ -15,6 +15,7 @@
 | `shanghai/network.json` | 线网、站位、交路 |
 | `shanghai/city.json` | 江河、海岸、快速路、高架、公园、地标 |
 | `shanghai/corridor.json` | 三站沿线的道路、公园、水面、建筑外框 |
+| `shanghai/stop-marks.json` | 停车点往前挪多少，和终点站前方的尾轨 |
 | `shanghai/gate-gaps.json` | 哪些站台门先不画，由中线和站台算出 |
 | `shanghai/city-sights.json` | 地标和街区的位置、外框 |
 | `shanghai/streets/` | 沿线的楼、路、用地、水面、街具和国铁股道。部分楼房外框另取自 Qian Shi 等的[东亚楼房数据](https://doi.org/10.5281/zenodo.8174931)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，经 Overture Maps Foundation 取得并化简过；部分农田、树林和草地另取自 [ESA WorldCover 2020](https://esa-worldcover.org/)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，同样经 Overture 取得并化简过；用到时几家都要署名，写法见 `shanghai/streets/index.json` 的 `credits` 和 `attribution` |

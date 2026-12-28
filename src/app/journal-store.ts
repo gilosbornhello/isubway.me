@@ -26,6 +26,9 @@ const mateKey = (trip: string): string => cityKey(`mate:${trip}`)
 
 export interface JournalStore {
   load(): Journal
+  /** 上次开过或选过哪条线。没有记过的看最近一趟 */
+  lastLine(): string | null
+  saveLine(line: string): void
   /** 改一改再存。返回存没存下；没存下时这次打开页面仍用新的 */
   update(change: (journal: Journal) => Journal): boolean
   loadDuty(): DutySave | null
@@ -90,7 +93,7 @@ export function createJournalStore(open: () => StorageLike): JournalStore {
     return kept.journal
   }
   return {
-    load,
+    load, lastLine: () => read(cityKey('line')) ?? load().recent.at(-1)?.line ?? null, saveLine(line) { put(cityKey('line'), line) },
     update(change) {
       const journal = change(load()), isSaved = write(journalKey(), journal)
       kept = { raw: read(journalKey()), journal }
@@ -123,7 +126,7 @@ export function createJournalStore(open: () => StorageLike): JournalStore {
     loadStamps: (city) => parsed(read(keyIn(city, 'stamps')), parseStamps),
     saveStamps: (stamps) => write(stampsKey(), stamps),
     clear() {
-      for (const key of [journalKey(), dutyKey(), stampsKey(), ...tapeKeys(), ...ownMates()]) remove(key)
+      for (const key of [journalKey(), dutyKey(), stampsKey(), cityKey('line'), ...tapeKeys(), ...ownMates()]) remove(key)
       kept = null
       return read(journalKey()) === null && read(dutyKey()) === null
     },
@@ -146,8 +149,8 @@ const counts = (value: unknown): Record<string, number> => Object.fromEntries(Ob
 
 const SERVICES: readonly ServiceId[] = ['all', 'express', 'direct', 'turnback']
 function parseSetup(value: unknown): TripSetup {
-  const { route, service, from, to, train, mode, isUsual, choosesSide, busy, seed, sky, clock, gatesM } = record(value), { weather, hour } = record(sky), own = clock === undefined ? null : record(clock)
-  return { route: words(route), service: orNull(service, (own) => oneOf(own, SERVICES)), from: words(from), to: words(to), train: words(train), mode: oneOf(mode, ['easy', 'limits']), isUsual: flag(isUsual), choosesSide: flag(choosesSide), busy: oneOf(busy, ['calm', 'some', 'peak']), seed: least0(seed), sky: { weather: oneOf(weather, ['clear', 'cloudy', 'rain']), hour: oneOf(hour, ['day', 'night']) }, ...(own && { clock: { startS: num(own.startS), departS: num(own.departS) } }), ...(gatesM !== undefined && { gatesM: list(gatesM, (item) => orNull(item, least0)) }) }
+  const { route, service, from, to, train, mode, isUsual, choosesSide, busy, seed, sky, clock, gatesM, isMoved, eased } = record(value), { weather, hour } = record(sky), own = clock === undefined ? null : record(clock)
+  return { route: words(route), service: orNull(service, (own) => oneOf(own, SERVICES)), from: words(from), to: words(to), train: words(train), mode: oneOf(mode, ['easy', 'limits']), isUsual: flag(isUsual), choosesSide: flag(choosesSide), busy: oneOf(busy, ['calm', 'some', 'peak']), seed: least0(seed), sky: { weather: oneOf(weather, ['clear', 'cloudy', 'rain']), hour: oneOf(hour, ['day', 'night']) }, ...(own && { clock: { startS: num(own.startS), departS: num(own.departS) } }), ...(gatesM !== undefined && { gatesM: list(gatesM, (item) => orNull(item, least0)) }), ...(isMoved !== undefined && flag(isMoved) && { isMoved: true as const }), ...(eased === true && { eased }) }
 }
 function parseStop(value: unknown): StopRecord {
   const { station, m, errorM, plan, fact } = record(value)
@@ -205,10 +208,10 @@ function parseShift(value: unknown): ShiftMark {
   return {
     of: least0(of), isUsual: flag(isUsual), ...(count && { watch: { slow: least0(count.slow), needless: least0(count.needless) } }),
     legs: list(legs, (own) => {
-      const { from, to, score, called, onTime, meanM, best, turn } = record(own)
+      const { from, to, score, called, onTime, meanM, best, turn, isAuto } = record(own)
       return {
         from: words(from), to: words(to), score: orNull(score, least0), called: least0(called), onTime: least0(onTime), meanM: orNull(meanM, least0),
-        best: orNull(best, (one) => { const { station, errorM } = record(one); return { station: words(station), errorM: num(errorM) } }), turn: orNull(turn, (one) => { const { tookS, planS } = record(one); return { tookS: least0(tookS), planS: least0(planS) } }),
+        best: orNull(best, (one) => { const { station, errorM } = record(one); return { station: words(station), errorM: num(errorM) } }), turn: orNull(turn, (one) => { const { tookS, planS } = record(one); return { tookS: least0(tookS), planS: least0(planS) } }), ...(isAuto === true && { isAuto }),
       }
     }),
   }

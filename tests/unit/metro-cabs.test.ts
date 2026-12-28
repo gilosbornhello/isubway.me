@@ -34,7 +34,8 @@ test('分组：司机值守、有人值守、无人值守各是哪几条线；2 
   assert.match(lineCabOf('2').later?.value ?? '', /试用 GoA3/)
   for (const line of ['3', '4']) assert.match(lineCabOf(line).later?.value ?? '', /打算升到 GoA3/)
   assert.match(wayOf('GoA4').manual?.value ?? '', /游戏设定/)
-  assert.deepEqual(['1', '6', '10', '14', '15', '17', 'pujiang'].map((line) => lineCabOf(line).cab.value), ['dial', 'screen', 'lid', 'lid', 'open', 'screen', 'view'])
+  assert.deepEqual(['1', '6', '10', '14', '15', '17', '18', 'pujiang'].map((line) => lineCabOf(line).cab.value), ['dial', 'screen', 'open', 'open', 'open', 'screen', 'open', 'view'])
+  assert.match(lineCabOf('10').cab.note ?? '', /10A02 没有查到.*推定/)
   assert.match(cabSourceOf('atc-line1').scope, /双指针速度表/)
 })
 

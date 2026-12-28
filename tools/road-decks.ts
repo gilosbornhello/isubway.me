@@ -3,6 +3,7 @@
 // 平面、车道数和「谁在上面」来自 OpenStreetMap 的 layer、bridge；高度没有公开数值，是照净空和坡度推的。
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRiverBridge } from '../src/line/river-bridge.ts'
+import { isFlyover } from '../src/line/road-decks.ts'
 import { pathPoints } from '../src/line/shanghai-city.ts'
 import { createProjection } from '../src/line/shanghai-geo.ts'
 import { laidTracks } from '../src/line/round-tracks.ts'
@@ -22,7 +23,7 @@ interface Node { readonly x: number; readonly z: number; readonly turnRad: numbe
 interface Rail { readonly x: number; readonly z: number; readonly turnRad: number; readonly baseY: number; readonly layer: number; readonly track: number; readonly m: number; readonly line: string; readonly next: [number, number][] }
 
 /** 净空和坡度，全是推定。净空从下面的路面或轨面量到上面的路面或轨面，含梁高 */
-export const RULE = { usualY: 9, landY: 0.15, rampM: 170, overRoadM: 6.9, overRailM: 9.2, underRailM: 6.8, roadSlope: 0.045, dipSlope: 0.06, steepest: 0.12, stepM: 12.5, railHalfM: 2.9, besideM: 25, mostY: 34, exactM: 700, agreeM: 150, stationM: 130, besideStationM: 6.5 } as const
+export const RULE = { usualY: 9, landY: 0.15, rampM: 170, overRoadM: 6.9, overRailM: 9.2, underRailM: 6.8, roadSlope: 0.045, dipSlope: 0.06, steepest: 0.12, stepM: 12.5, railHalfM: 2.9, besideM: 25, mostY: 34, exactM: 700, agreeM: 150, stationM: 130, besideStationM: 6.5, besideMaglev: { /** 桥面边离磁浮中线：半个车宽 1.85 m，再空 0.5 m */ clearM: 2.35, /** 高低差得比这多的不用让 */ nearM: 5 } } as const
 const data = new URL('../data/shanghai/', import.meta.url), json = (name: string): unknown => JSON.parse(readFileSync(new URL(name, data), 'utf8'))
 const hypot = (a: Flat, b: Flat): number => Math.hypot(a.x - b.x, a.z - b.z)
 /** 按格子找附近的点 */
@@ -39,6 +40,7 @@ class Joints {
   at(p: Flat): number { const own = this.near.around(p).find((q) => hypot(p, q) < 0.8); if (own) return own.id; this.near.add({ ...p, id: this.count }); return this.count++ }
 }
 const RANK: Readonly<Record<string, number>> = { motorway: 7, trunk: 6 }
+const isDeck = (road: RealRoad): boolean => road.bridge && (RANK[road.class] !== undefined || isFlyover(road))
 
 async function realRoads(): Promise<RealRoad[]> {
   const index = json('streets/index.json') as { readonly tiles: readonly (readonly [number, number, ...unknown[]])[] }
@@ -102,12 +104,13 @@ function eased(nodes: readonly { readonly next: readonly [number, number][] }[],
 }
 
 const network = json('network.json') as ShanghaiNetwork, routes = createShanghaiRoutes(network), bridge = createRiverBridge(routes)
-const real = await realRoads(), joints = new Joints(), landed = new Set<number>()
-const near: Omit<Way, 'from' | 'to'>[] = real.filter((road) => road.bridge && !road.tunnel && RANK[road.class]).map(({ points, lanes, lanesLevel, widthM, layer, name = '', class: own }) => ({ points, lanes: Math.max(1, lanes), halfM: widthM / 2 + 0.5, layer: Math.max(1, layer), name, rank: RANK[own] ?? 6, isPublic: lanesLevel === 'public' }))
+const real = await realRoads(), joints = new Joints(), landed = new Set<number>(), onBridge = new Set<number>()
+const near: Omit<Way, 'from' | 'to'>[] = real.filter((road) => isDeck(road) && !road.tunnel).map(({ points, lanes, lanesLevel, widthM, layer, name = '', class: own }) => ({ points, lanes: Math.max(1, lanes), halfM: widthM / 2 + 0.5, layer: Math.max(1, layer), name, rank: RANK[own] ?? 6, isPublic: lanesLevel === 'public' }))
 const { ways: more, grounds } = farWays(real)
 const ways = [...near, ...more].filter(({ points }) => !points.some(bridge.takes)).map((way): Way => ({ ...way, from: joints.at(way.points[0] ?? { x: 0, z: 0 }), to: joints.at(way.points.at(-1) ?? { x: 0, z: 0 }) }))
-for (const { points, bridge: isBridge, tunnel, class: own } of real) if (!tunnel && !(isBridge && RANK[own]) && !['footway', 'cycleway', 'pedestrian'].includes(own)) for (const p of [points[0], points.at(-1)]) if (p) landed.add(joints.at(p))
+for (const road of real) if (!road.tunnel && !isDeck(road) && !['footway', 'cycleway', 'pedestrian'].includes(road.class)) for (const p of [road.points[0], road.points.at(-1)]) if (p) landed.add(joints.at(p))
 for (const p of grounds) landed.add(joints.at(p))
+for (const road of real) if (road.bridge && !road.tunnel && !isDeck(road)) for (const p of [road.points[0], road.points.at(-1)]) if (p) onBridge.add(joints.at(p))
 
 // ---- 沿每条长线隔几米一个点 ----
 const nodes: Node[] = [], atJoint = new Map<number, number[]>(), chains = chainsOf(ways), spans: { from: number; to: number }[] = []
@@ -125,11 +128,6 @@ chains.forEach((chain, c) => {
   })
   spans.push({ from, to: nodes.length - 1 })
 })
-const lands: number[] = []
-for (const [joint, own] of atJoint) { own.slice(1).forEach((j) => { link(nodes, own[0] ?? 0, j, 0.01) }); if (landed.has(joint) || own.length === 1 && (nodes[own[0] ?? 0]?.next.length ?? 0) < 2 && (nodes[own[0] ?? 0]?.layer ?? 0) < 2) lands.push(...own) }
-const toLand = spread(nodes, lands, 4000)
-nodes.forEach((node, i) => { const m = toLand.get(i) ?? 4000, t = Math.min(1, m / RULE.rampM); node.y = RULE.landY + (RULE.usualY - RULE.landY) * t * t * (3 - 2 * t); node.capY = Math.min(RULE.landY + m * RULE.steepest, RULE.mostY) })
-
 // ---- 地上的轨道 ----
 const heights = createTrackHeights(network, readRise('shanghai')), rails: Rail[] = [], railEnds = new Map<string, number>(), seen = new Set<number>(), courses = laidTracks(network)
 for (const route of network.routes) { const heightAt = heights.along(route.id); for (const index of route.tracks) {
@@ -152,6 +150,15 @@ for (const route of network.routes) { const heightAt = heights.along(route.id); 
     }
   })
 } }
+
+const lands: number[] = [], groundRails = rails.filter(({ baseY }) => baseY > -0.6)
+for (const [joint, own] of atJoint) {
+  // 这一头接的是主干路的桥，又紧挨着轨道：从这里起坡就横在轨道上了，不当它落了地
+  const tip = nodes[own[0] ?? 0]
+  if (onBridge.has(joint) && tip && groundRails.some((rail) => hypot(rail, tip) < RULE.besideM)) landed.delete(joint)
+  own.slice(1).forEach((j) => { link(nodes, own[0] ?? 0, j, 0.01) }); if (landed.has(joint) || own.length === 1 && (nodes[own[0] ?? 0]?.next.length ?? 0) < 2 && (nodes[own[0] ?? 0]?.layer ?? 0) < 2) lands.push(...own) }
+const toLand = spread(nodes, lands, 4000)
+nodes.forEach((node, i) => { const m = toLand.get(i) ?? 4000, t = Math.min(1, m / RULE.rampM); node.y = RULE.landY + (RULE.usualY - RULE.landY) * t * t * (3 - 2 * t); node.capY = Math.min(RULE.landY + m * RULE.steepest, RULE.mostY) })
 
 // ---- 哪里上下叠着，谁在上面 ----
 interface Pair { readonly upper: number; readonly lower: number; readonly kind: 'road' | 'overRail'; readonly needM: number }
@@ -219,9 +226,19 @@ nodes.forEach((node, i) => {
   const near = beside[i]
   if (!near || near.isCross) return
   const { rail } = near, sideM = Math.abs((node.x - rail.x) * Math.sin(rail.turnRad) - (node.z - rail.z) * Math.cos(rail.turnRad))
-  if (sideM < RULE.besideStationM + 4) return
+  if (sideM < RULE.besideStationM + 3.5) return
   const awayM = stationNear.around(node).reduce((least, spot) => Math.min(least, hypot(spot, node)), Infinity), k = Math.max(0, Math.min(1, (RULE.stationM + 60 - awayM) / 60)) * Math.max(0, Math.min(1, (RULE.overRailM - 0.3 - (smoothY[i] ?? 0) + rail.baseY) / 1.5)), overM = node.halfM - (sideM - RULE.besideStationM)
   if (k > 0 && overM > 0) node.halfM -= Math.min(overM, Math.max(0, node.halfM - 4)) * k
+})
+
+// ---- 和磁浮并排的桥面，内沿让到车体外 ----
+// 磁浮车比梁宽，抱在梁两边；海天三路往东有一公里多，照车道数推的宽度会伸到裙边底下
+nodes.forEach((node, i) => {
+  for (const rail of beside[i]?.all ?? []) {
+    if (rail.line !== 'maglev' || cross(node, rail) || Math.abs((smoothY[i] ?? 0) - rail.baseY) > RULE.besideMaglev.nearM) continue
+    const sideM = Math.abs((node.x - rail.x) * Math.sin(rail.turnRad) - (node.z - rail.z) * Math.cos(rail.turnRad)), overM = node.halfM - (sideM - RULE.besideMaglev.clearM)
+    if (overM > 0) node.halfM -= Math.min(overM, Math.max(0, node.halfM - 4))
+  }
 })
 
 /** 离地上轨道远的地方只从远处看，点放稀一些 */
@@ -271,7 +288,7 @@ const doc = `# 高架路和轨道谁在上面
 
 © OpenStreetMap contributors，ODbL 1.0。由 \`tools/road-decks.ts\` 生成，改了规则重跑它。
 
-- **来源**：沿线用 \`streets/\` 的格子，400 m 以外用 \`source/arteries.json\`、\`source/supplements/elevated.json\`。取 \`highway=motorway、trunk\`（含匝道）里带 \`bridge\` 的，共 ${ways.length} 段，接成 ${lines.length} 条。
+- **来源**：沿线用 \`streets/\` 的格子，400 m 以外用 \`source/arteries.json\`、\`source/supplements/elevated.json\`。取 \`highway=motorway、trunk\`（含匝道）里带 \`bridge\` 的，加上共和新路跨铁路的两幅（\`primary\`，匝道接在上面），共 ${ways.length} 段，接成 ${lines.length} 条。
 - **谁在上面**：比两边的 \`layer\`，写明的算 public。两边一样、平面又压着的，只能上下分开，推路在上，算 inferred。
 - **旁证**：1 号线汶水路至通河新村一段，[上海市土木工程学会的工程介绍](https://www.cnssce.org/51/201105/1173.html)写「由上而下为高架道路、高架地铁、地面道路」；[维基百科「南北高架路」](https://zh.wikipedia.org/wiki/南北高架路)写「三层为高架路，二层为轨道交通，地面为辅道」。与 \`layer\` 一致。
 - **高度全是推定**，没有公开数值：平常 ${RULE.usualY} m；路压在轨上面，路面比轨面高 ${RULE.overRailM} m（梁约 2 m；站棚最高到轨面上 7 m，梁底要更高）；轨在路上面，轨道高低不动，路往下让到轨面以下 ${RULE.underRailM} m（轨面 11 m 时路面 4.2 m，比真的低）；路压路 ${RULE.overRoadM} m。两头按 4.5% 放下来，最陡 12%（只在资料里匝道本来就短的地方）。
@@ -288,7 +305,7 @@ ${rows.join('\n')}
 `
 for (const [name, own] of [['road-decks.json', text], ['road-decks.md', doc]] as const) {
   const file = new URL(name, data)
-  if (process.argv.includes('--check')) { if (readFileSync(file, 'utf8') !== own) throw new Error(`${name} 和重算的不一样`) } else writeFileSync(file, own)
+  if (process.argv.includes('--check')) { if (readFileSync(file, 'utf8') !== own) throw new Error(`shanghai/${name} 与重算结果不同，请运行 node --import tsx tools/road-decks.ts`) } else writeFileSync(file, own)
 }
 console.log(`桥 ${ways.length} 段 → ${lines.length} 条，点 ${lines.reduce((sum, own) => sum + own.length / 5, 0)}，${(text.length / 1024).toFixed(0)} KB；叠放 ${pairs.length} 对，${rounds} 轮，让不开 ${tight.length}；30 m 以上 ${smoothY.filter((y) => y > 30).length} 点；最高路面 ${smoothY.reduce((a, b) => Math.max(a, b), 0).toFixed(1)} m；${rows.length} 处`)
 if (process.argv.includes('--tight')) {

@@ -63,6 +63,10 @@ export interface TripPlan {
   readonly passes: readonly { readonly station: string; readonly m: number }[]
   /** 里程照大站车、直达车自己的中线算。取限速时要用同一条 */
   readonly isThrough?: true
+  /** 停车点照地图上的停靠点，没有往前挪。只有旧录带这样 */
+  readonly isDrawn?: true
+  /** 见 TripSetup */
+  readonly eased?: boolean | undefined
 }
 
 type Stops = Pick<RouteGeometry, 'info' | 'loop'>
@@ -93,7 +97,7 @@ export function planTrip(route: RouteGeometry, from?: string, to?: string, only?
   const run = [...called.slice(at), ...(route.loop ? called.slice(0, at + 1).map(({ station, m }) => ({ station, m: m + route.lengthM })) : [])].slice(0, last + 2)
   const stations = run.map(({ station }) => station), stopsM = run.map(({ m }) => m), startM = stopsM[0] ?? 0, endM = stopsM.at(-1) ?? startM
   const passes = only ? route.info.stops.filter(({ station, m }) => !only.includes(station) && m > startM && m < endM).map(({ station, m }) => ({ station, m })) : []
-  return { stations, stopsM, passes, ...(route.isThrough && { isThrough: true }) }
+  return { stations, stopsM, passes, ...(route.isThrough && { isThrough: true }), ...(route.isDrawn && { isDrawn: true }) }
 }
 
 /** 掉头：换到反方向的交路，仍在这一站。反方向从这里开不了时，退到能开的最近一站。only 是反方向要停的站 */

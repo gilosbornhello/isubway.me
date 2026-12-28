@@ -20,6 +20,8 @@ const PRESSED = 0.96
 const CLEAR_S = 40
 /** 折返没有资料：车从站外这么远开进来，收车时开出去停在那里，不在站台上凭空出现、消失。画面上的线路在两头各延长 400 m。示意 */
 const YARD = { longM: 380, speedMs: 10, rateMs2: 0.8 } as const
+/** 前车停在终点站外时，车尾离后车的停车点至少这么远。推定 */
+const PARK_GAP_M = 64
 const YARD_S = YARD.longM / YARD.speedMs + YARD.speedMs / YARD.rateMs2
 /** 出现和撤掉各用这么久，不一下子跳出来 */
 const FADE_S = 2
@@ -44,10 +46,10 @@ export interface LineRun {
 export interface Cut { readonly inM: number; readonly outM: number; readonly toStop?: number }
 export type Breaks = ReadonlyMap<number, Cut>
 /** lapS 只给环线：一圈要凑成它的整数倍，圈上的车才首尾相接。差的几秒摊到每站的停站里。dwells 是每站停多久，不给就都是 DWELL_S */
-export function planLine(trip: Pick<MetroTrip, 'stopsM' | 'limits' | 'lengthM'>, rules: MetroRules, lapS?: number, breaks?: Breaks, dwells?: readonly number[]): LineRun {
+export function planLine(trip: Pick<MetroTrip, 'stopsM' | 'limits' | 'lengthM' | 'eased'>, rules: MetroRules, lapS?: number, breaks?: Breaks, dwells?: readonly number[]): LineRun {
   const { stopsM } = trip, outs = new Map([...breaks ?? []].map(([stop, cut]) => [cut.toStop ?? stop, cut] as const)), legs = stopsM.slice(1).map((toM, i) => {
     const fromM = stopsM[i] ?? 0, whole = idealRun(fromM, toM, trip, rules), out = outs.get(i), into = breaks?.get(i + 1)
-    return { ideal: out || into ? idealRun(out?.outM ?? fromM, into?.inM ?? toM, trip, rules) : whole, runS: plannedRunS(whole.atS.at(-1) ?? 0) }
+    return { ideal: out || into ? idealRun(out?.outM ?? fromM, into?.inM ?? toM, trip, rules) : whole, runS: plannedRunS(whole.atS.at(-1) ?? 0, trip.eased, rules) }
   })
   const runS = legs.reduce((sum, leg) => sum + leg.runS, 0), wantS = legs.map((_, i) => dwells?.[i + 1] ?? DWELL_S), wantedS = wantS.reduce((sum, own) => sum + own, 0), usualS = runS + wantedS
   const leastS = runS + legs.length * LEAST_DWELL_S, laps = lapS === undefined ? 0 : Math.max(Math.round(usualS / lapS), Math.ceil(leastS / lapS))
@@ -102,8 +104,9 @@ function running({ fromM, stepM, atS }: IdealRun, runS: number, sinceS: number, 
 const speedAt = (atS: readonly number[], i: number, stepM: number): number => 2 * stepM / Math.max(1e-9, (atS[i + 1] ?? 0) - (atS[i - 1] ?? 0))
 
 /** 站外那一段：开出 sinceS 秒时离停车点多远、多快。两头各是匀加速、匀减速 */
-export function yardAt(sinceS: number): { readonly awayM: number; readonly v: number } {
-  const { longM, speedMs, rateMs2 } = YARD, rampS = speedMs / rateMs2, leftS = YARD_S - sinceS
+export function yardAt(sinceS: number, longM: number = YARD.longM): { readonly awayM: number; readonly v: number } {
+  // 尾轨太短，加速到一半就得减速
+  const { rateMs2 } = YARD, speedMs = Math.min(YARD.speedMs, Math.sqrt(rateMs2 * longM)), rampS = speedMs / rateMs2, leftS = longM / speedMs + rampS - sinceS
   if (sinceS <= 0) return { awayM: 0, v: 0 }
   if (leftS <= 0) return { awayM: longM, v: 0 }
   if (sinceS < rampS) return { awayM: rateMs2 * sinceS * sinceS / 2, v: rateMs2 * sinceS }
@@ -243,6 +246,13 @@ export interface AheadOptions {
   readonly departS: number
   readonly headwayS: number
   readonly lengthM: number
+  /** 终点停车点往前，图上还有多长的轨道。不给就照 YARD */
+  readonly tailM?: number
+}
+/** 前车到了终点停在停车点前多远。尾轨放不下整列车，再让出 PARK_GAP_M，就是 null：到站以后不再画 */
+export function parkOf({ tailM = YARD.longM, lengthM }: Pick<AheadOptions, 'tailM' | 'lengthM'>): number | null {
+  const longM = Math.min(YARD.longM, tailM)
+  return tailM === YARD.longM || longM - lengthM >= PARK_GAP_M ? longM : null
 }
 /** 自己在每一站几点开始关门，还没关的不写 */
 export type LeftAt = readonly number[]
@@ -272,8 +282,8 @@ function leadsOf(run: LineRun, lengthM: number): readonly number[] {
  * 前车比自己早一个间隔。平时照它自己的时刻走；自己开得太快，从后一站开出来时它还在前一站，它就提早走，
  * 所以前面总空着一个区间。有「前车未走」时停在信号说的地方，开走也照信号的算法，两边对得上。
  */
-export function aheadAt({ run, departS, headwayS, lengthM }: AheadOptions, clockS: number, left: LeftAt, hold?: { readonly event: Extract<PlannedEvent, { kind: 'ahead' }>; readonly startS: number | null }): Place {
-  const { stopsM, legs, rules } = run, planned = (i: number): number => departS - headwayS + (run.departS[i] ?? 0)
+export function aheadAt({ run, departS, headwayS, lengthM, tailM }: AheadOptions, clockS: number, left: LeftAt, hold?: { readonly event: Extract<PlannedEvent, { kind: 'ahead' }>; readonly startS: number | null }): Place {
+  const { stopsM, legs, rules } = run, endM = stopsM.at(-1) ?? 0, parkM = parkOf({ lengthM, ...(tailM !== undefined && { tailM }) }), planned = (i: number): number => departS - headwayS + (run.departS[i] ?? 0)
   const place = (): Place => {
     let leaveS = planned(0)
     if (clockS < leaveS) return standing(stopsM[0] ?? 0, 0, clockS - leaveS + run.dwellS, leaveS - clockS, rules)
@@ -287,16 +297,17 @@ export function aheadAt({ run, departS, headwayS, lengthM }: AheadOptions, clock
       leaveS = Math.max(arriveS + LEAST_DWELL_S, Math.min(planned(stop), chasedS, soonS))
       // 终点站停够 25 秒就让开，后面的车才不会贴上来
       if (stop === legs.length) leaveS = arriveS + Math.min(DWELL_S, (run.departS[stop] ?? 0) - (run.arriveS[stop] ?? 0))
-      if (clockS < leaveS) return standing(stopsM[stop] ?? 0, stop, clockS - arriveS, leaveS - clockS, rules)
+      const shown = stop === legs.length && parkM === null ? clamp01((leaveS - clockS) / FADE_S) : 1
+      if (clockS < leaveS) return { ...standing(stopsM[stop] ?? 0, stop, clockS - arriveS, leaveS - clockS, rules), ...(shown < 1 && { shown }) }
     }
-    // 到了终点就开到站外停着，自己进站时它还在前面，不会忽然没了
-    const { awayM, v } = yardAt(clockS - leaveS), stop = legs.length
-    return { x: (stopsM[stop] ?? 0) + awayM, v, stop, isStopped: v === 0, door: 0 }
+    // 到了终点就开到尾轨上停着，自己进站时它还在前面，不会忽然没了。尾轨放不下的，在站台上就撤掉，不开到图外面去
+    const { awayM, v } = yardAt(clockS - leaveS, parkM ?? YARD.longM), stop = legs.length
+    return { x: endM + awayM, v, stop, isStopped: v === 0, door: 0, ...(parkM === null && { shown: 0 }) }
   }
   const own = place()
   if (!hold) return own
   const { event, startS } = hold, x = tailAt(event, startS === null ? 0 : Math.round((clockS - startS) * 50)) + lengthM
   if (own.x <= x) return own
-  const movingS = startS === null ? 0 : Math.max(0, clockS - startS - event.clearTicks / 50)
-  return { x, v: Math.min(16, movingS), stop: event.stop + 1, isStopped: movingS === 0, door: 0 }
+  const movingS = startS === null ? 0 : Math.max(0, clockS - startS - event.clearTicks / 50), v = Math.min(16, movingS), beyondM = parkM === null ? x - endM : 0
+  return { x, v, stop: event.stop + 1, isStopped: movingS === 0, door: 0, ...(beyondM > 0 && { shown: clamp01(1 - beyondM / 16 / FADE_S) }) }
 }

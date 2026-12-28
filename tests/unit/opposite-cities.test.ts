@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { afterEach, test } from 'node:test'
-import { MeshBasicMaterial } from 'three'
+import { InstancedMesh, MeshBasicMaterial } from 'three'
 import { looksFor } from '../../src/app/metro-stations.ts'
 import { watchTraffic } from '../../src/app/metro-traffic-run.ts'
 import { resetCity, type CityFile } from '../../src/line/city-facts.ts'
@@ -106,4 +106,23 @@ for (const city of CITIES) test(`${city}：对向的车开过来、开走都不�
     t.diagnostic(`${route.id}：来过 ${count} 趟`)
     others.dispose()
   }
+})
+
+/** 路上别的车的形体里，摆成头尾两节时最多挪多少，m */
+function mostShiftM(city: string): number {
+  const { ids, rideOf } = visit(city), { path } = rideOf(ids[0] ?? assert.fail()), others = createOtherTrains(path, new MeshBasicMaterial(), createCityUniforms()), fleets = new Map(ids.map((id) => [trainOf(id, null).fleet.id, id]))
+  let mostM = 0, count = 0
+  for (const [fleet, id] of fleets) others.update({ trains: [{ fleet, shape: shapeOf(fleetOf(id)), way: 'ahead', frontM: 700, speedMs: 0, door: 0, doorSide: null, shown: 1 }], frontM: 500, origin: path.frame.at(500), toM: 5000, glare: 0, isDark: false })
+  for (const mesh of others.group.children) {
+    if (!(mesh instanceof InstancedMesh) || mesh.name !== 'other-trains') continue
+    count++
+    const uv = mesh.geometry.getAttribute('uv'), rear = mesh.geometry.getAttribute('chainM'), used = mesh.geometry.drawRange.count / 6 * 4
+    for (let i = 0; i < used; i++) mostM = Math.max(mostM, Math.abs(uv.getY(i)), Math.abs(rear.getX(i)))
+  }
+  assert.equal(count, fleets.size, `${city} 有几种车没画出来`)
+  others.dispose()
+  return mostM
+}
+test('头尾两节的门只在上海挪：别的城市挪门量是 0，画出来和以前一样', () => {
+  for (const city of CITIES) { const mostM = mostShiftM(city); resetCity(); if (city === 'shanghai') assert.ok(mostM > 1, `${mostM}`); else assert.equal(mostM, 0, city) }
 })

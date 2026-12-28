@@ -12,7 +12,7 @@ const STAGGER_M = 0.2, MOST_M = 0.32
 /** 弯急的地方 30 m 一跨会偏出受电弓的滑板：一跨里最远处超过这么多，就在正中加一个支点，还不够再对半分。推定，做法照弯道上缩短跨距的常规 */
 const REACH_M = 0.4, SPLITS = [1, 2, 4] as const
 /** 承力索在支点高出接触线多少、跨中垂下多少。站台上方压低一些，让开天桥 */
-const CARRIER = { riseM: 1.15, sagM: 0.7, underRoofM: 0.85, underRoofSagM: 0.45 } as const
+const CARRIER = { riseM: 1.15, sagM: 0.7, underRoofM: 0.85, underRoofSagM: 0.45, lowM: 0.6, lowSagM: 0.35 } as const
 
 export interface Overhead {
   /** 这一段里的支点，从小到大；直道上每 30 m 一个，急弯上更密 */
@@ -24,7 +24,7 @@ export interface Overhead {
   lateralAt(m: number): number
 }
 /** sunkAt：0 露天，1 洞里。洞里是刚性悬挂，每 8 m 一个吊点，跟着轨道走。isByPlatform 是挨着站台没有 */
-export function createOverhead(path: Pick<ExteriorPath, 'frame'>, { heightAt, sunkAt, isByPlatform }: { heightAt(m: number): number; sunkAt(m: number): number; isByPlatform(m: number): boolean }): Overhead {
+export function createOverhead(path: Pick<ExteriorPath, 'frame' | 'wireOn'>, { heightAt, sunkAt, isByPlatform, isByLow = () => false }: { heightAt(m: number): number; sunkAt(m: number): number; isByPlatform(m: number): boolean; /** 前后一跨里有矮桥，承力索要压得更低 */ isByLow?(m: number): boolean }): Overhead {
   interface Support { readonly m: number; readonly at: Vec3; readonly isSunk: boolean; readonly riseM: number; readonly sagM: number }
   const { frame } = path, spans = new Map<number, readonly Support[]>()
   /** 一跨长 spanM 时，里程 m 的支点。只有 30 m 的整数倍才左右交替，中间加出来的只管往外拉 */
@@ -32,8 +32,8 @@ export function createOverhead(path: Pick<ExteriorPath, 'frame'>, { heightAt, su
     const sunk = sunkAt(m), half = spanM / 2, turn = frame.at(m + half).heading - frame.at(m - half).heading, bend = turn - 2 * Math.PI * Math.round(turn / (2 * Math.PI))
     // 弯道上一跨的弦比轨道偏里 sagitta。支点往外拉一半，跨中正好偏里一半，滑板两边都磨得到
     const sagittaM = bend * spanM / 8, curved = Math.min(1, Math.abs(sagittaM) / 0.2), k = m / SPAN_M, straight = Number.isInteger(k) ? (k % 2 === 0 ? 1 : -1) * STAGGER_M : 0
-    const lateral = Math.max(-MOST_M, Math.min(MOST_M, straight * (1 - curved) - sagittaM / 2)) * (1 - sunk), isBy = isByPlatform(m)
-    return { m, at: frame.at(m).place(lateral, heightAt(m)), isSunk: sunk > 0.98, riseM: isBy ? CARRIER.underRoofM : CARRIER.riseM, sagM: isBy ? CARRIER.underRoofSagM : CARRIER.sagM }
+    const lateral = Math.max(-MOST_M, Math.min(MOST_M, straight * (1 - curved) - sagittaM / 2)) * (1 - sunk), isBy = isByPlatform(m), isLow = isByLow(m)
+    return { m, at: path.wireOn?.(m) ?? frame.at(m).place(lateral, heightAt(m)), isSunk: sunk > 0.98, riseM: isLow ? CARRIER.lowM : isBy ? CARRIER.underRoofM : CARRIER.riseM, sagM: isLow ? CARRIER.lowSagM : isBy ? CARRIER.underRoofSagM : CARRIER.sagM }
   }
   const offAt = (m: number, [atX, , atZ]: Vec3): number => { const { x, z, heading } = frame.at(m); return (atX - x) * Math.cos(heading) + (atZ - z) * Math.sin(heading) }
   /** 第 k 跨分成几小段：头尾两个支点总在，和相邻的跨共用 */

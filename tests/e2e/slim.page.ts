@@ -25,7 +25,7 @@ export interface SlimShot {
   /** 0 是驾驶室，其余是镜头离车多远 */ readonly distanceM: number
   readonly sky?: 'clear' | 'cloudy' | 'rain'; readonly isNight?: boolean; readonly door?: 'left' | 'right'
 }
-export interface SlimSeen { readonly png: string; readonly isSteady: boolean; readonly m: number }
+export interface SlimSeen { readonly png: string; readonly isSteady: boolean; readonly m: number; /** 画面上摆出来的真实街道是哪几格 */ readonly tiles: string; /** 这一处本来就不画街：人在地下，或者拉远看全网 */ readonly isBare: boolean }
 const CLOCK_S = 40, SEARCH_M = 50, CLEAR_M = 150, /** 洞里拍的离车站这么远，站厅另有一处 */ AWAY_M = 350, AROUND_M = 1400, MAP_M = 5000
 /** 城市这一帧围着哪里摆。跟车时是镜头盯着的地方，不是停车那一点 */
 let focus: { readonly x: number; readonly z: number } = { x: 0, z: 0 }
@@ -79,5 +79,5 @@ export async function look({ route: id, station, isUnder = false, distanceM, sky
   paint() // 等的时候让出去过，画布可能已经清空，拍之前当场再画一帧
   const png = own.canvas.toDataURL('image/png')
   paint()
-  return { png, isSteady: own.canvas.toDataURL('image/png') === png, m }
+  return { png, isSteady: own.canvas.toDataURL('image/png') === png, m, tiles: own.canvas.dataset.tiles ?? '', isBare: isIdle }
 }

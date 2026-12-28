@@ -1,14 +1,14 @@
 import '../styles/metro-limits.css'
-import { limitAt, type SpeedLimit } from '../core/metro-atc.ts'
+import { endOf, limitAt, untilEnd, type SpeedLimit } from '../core/metro-atc.ts'
 import type { MetroRules, MetroSnapshot } from '../core/metro.ts'
 import type { ScoreCard } from '../core/score.ts'
 import type { TripPlan } from '../line/metro-drive.ts'
-import { isCitedAt, limitSourceAt, limitsOf, tripLimits, type RouteLimits } from '../line/metro-limits.ts'
+import { limitsOf, tripLimits, type RouteLimits } from '../line/metro-limits.ts'
 import type { RouteGeometry } from '../line/shanghai-route.ts'
 import { createLimitSign, createModePicker } from '../ui/metro-limits.ts'
 import type { Evidence } from '../ui/report.ts'
 import { limitText } from '../ui/text.metro-limits.zh.ts'
-import { createLimitWatch, createWhy, dropFirst, limitEvidence, mostShownKmh, type DriveMode, type LimitSight, type LimitWatch } from './metro-limits-run.ts'
+import { createLimitWatch, createWhy, dropFirst, limitEvidence, mostShownKmh, ruledBy, type DriveMode, type LimitSight, type LimitWatch } from './metro-limits-run.ts'
 
 // 全网驾驶页上和限速有关的一切：选开法、挂限速牌、说哪句提示、到终点给成绩单。metro.ts 只接线。
 
@@ -34,6 +34,8 @@ export interface LimitedTrain { readonly rules: MetroRules; readonly lengthM: nu
 export interface LimitDesk {
   /** 照平时的方式开：总是守限速，「轻松开、按限速开」不能选 */
   setAuto(isAuto: boolean): void
+  /** 选的是磁浮就给交路号：它的限速有公开的，说明另写。别的线给 null */
+  setGlide(route: string | null): void
   readonly mode: DriveMode
   setMode(mode: DriveMode): void
   /** 准备一趟，返回交给 metro-run.ts 的看守。lengthM 是选中的那种车整列多长；有 pilot 就是照平时的方式开 */
@@ -55,13 +57,19 @@ export interface LimitDesk {
 }
 
 export function createLimitDesk(page: HTMLElement, window: HTMLElement): LimitDesk {
-  let mode: DriveMode = 'easy', isAuto = false, trip: { readonly watch: LimitWatch; readonly limits: RouteLimits; readonly spans: () => readonly SpeedLimit[]; readonly lengthM: number; readonly rules: MetroRules; readonly pilot: LimitedTrain['pilot']; readonly hasZero: boolean } | null = null
+  let mode: DriveMode = 'easy', isAuto = false, trip: { readonly watch: LimitWatch; readonly limits: RouteLimits; readonly spans: () => readonly SpeedLimit[]; /** 这一趟在哪里结束 */ readonly endM: number; readonly lengthM: number; readonly rules: MetroRules; readonly pilot: LimitedTrain['pilot']; readonly hasZero: boolean } | null = null
   let held: { readonly say: string; readonly untilTick: number } | null = null
   let whyOf: (now: MetroSnapshot) => string | null = () => null
   const sign = createLimitSign(), picker = createModePicker((next) => { mode = next; picker.show(mode, isAuto) })
   picker.show(mode, isAuto)
   page.querySelector('.metro-go')?.append(picker.node)
   window.append(sign.node)
+
+  /** 正拉着刹车为前方降速减速。进站的提示只看停车点，会嫌这一把刹多了，两种开法都要拦 */
+  const slowing = (now: MetroSnapshot, handle: number, { drop, needMs2, isOver, limitKmh: nowKmh }: LimitSight): string | null => {
+    if (handle >= 0 || now.v <= 0 || (now.shouldBrake && now.needMs2 >= needMs2)) return null
+    return drop && needMs2 > SLOWING_MS2 ? limitText.say.hold(drop.kmh) : isOver ? limitText.say.over(nowKmh) : null
+  }
 
   /** 只有按限速开才催。进站要刹得更急时让给进站的提示 */
   function sayOf(now: MetroSnapshot, handle: number, sight: LimitSight, { serviceBrakeMs2 }: MetroRules): string | null {
@@ -70,9 +78,7 @@ export function createLimitDesk(page: HTMLElement, window: HTMLElement): LimitDe
     if (sight.needHandleNeutral && handle > 0) return say.neutral
     if (now.v <= 0 || now.assisting || (now.shouldBrake && now.needMs2 >= needMs2)) return null
     if (sight.shouldBrake && drop && -handle / 1000 * serviceBrakeMs2 < needMs2 * ENOUGH) return say.brake(drop.aheadM, drop.kmh, Math.min(100, Math.max(20, Math.ceil(needMs2 / serviceBrakeMs2 * 20) * 5)))
-    // 进站的提示只看停车点，会嫌这一把刹多了
-    if (drop && handle < 0 && needMs2 > SLOWING_MS2) return say.hold(drop.kmh)
-    return sight.isNear && handle > 0 ? say.near(sight.soonKmh) : null
+    return slowing(now, handle, sight) ?? (sight.isNear && handle > 0 ? say.near(sight.soonKmh) : null)
   }
 
   const limitKmh = ({ x }: MetroSnapshot): number | null => { const kmh = trip && limitAt(trip.spans(), x, trip.lengthM); return trip?.hasZero ? kmh : kmh || null }
@@ -81,28 +87,29 @@ export function createLimitDesk(page: HTMLElement, window: HTMLElement): LimitDe
     get mode() { return mode },
     setMode(next) { mode = next; picker.show(mode, isAuto) },
     setAuto(next) { isAuto = next; picker.show(mode, isAuto) },
+    setGlide(route) { const kmh = route === null ? [] : limitsOf(route).rows.map((row) => row[1]); picker.setSource(route === null ? undefined : limitText.glideSource(Math.max(...kmh), Math.min(...kmh))) },
     begin(route, plan, { rules, lengthM, pilot, events, mode: fixed }) {
-      const limits = limitsOf(route.id), spans = tripLimits(limits, plan, route.loop), watch = events ?? createLimitWatch({ mode: pilot ? 'limits' : fixed ?? mode, plan, limits: spans, lengthM, rules })
+      const limits = limitsOf(route.id), spans = tripLimits(limits, plan, route.loop), watch = events ?? createLimitWatch({ mode: pilot ? 'limits' : fixed ?? mode, plan, limits: spans, lengthM, rules }), endM = plan.stopsM.at(-1) ?? Infinity
       held = null
       whyOf = createWhy(limits)
-      trip = { watch, limits, spans: events ? events.spans : () => spans, lengthM, rules, pilot, hasZero: events !== undefined }
+      trip = { watch, limits, spans: () => untilEnd(events ? events.spans() : spans, endM), endM, lengthM, rules, pilot, hasZero: events !== undefined }
       return watch
     },
     update(now, handle) {
       if (!trip) throw new Error('还没有发车')
-      const { watch, limits, rules, pilot, hasZero } = trip, isDriven = pilot?.isOn ?? false, sight = watch.sight(now), first = dropFirst(now, sight, rules), isGuarded = watch.mode === 'limits', fresh = isGuarded && !isDriven ? sayOf(now, handle, sight, rules) : null
+      const { watch, limits, rules, pilot, hasZero } = trip, isDriven = pilot?.isOn ?? false, sight = watch.sight(now), first = dropFirst(now, sight, rules), isGuarded = watch.mode === 'limits', fresh = isDriven ? null : isGuarded ? sayOf(now, handle, sight, rules) : slowing(now, handle, sight)
       // 系统在开时由自动运行那边说话，这些「按 X、按 S」不是给它听的
       if (isDriven) held = null
       else if (fresh) held = { say: fresh, untilTick: now.tick + HOLD_TICKS }
       // 已经照做了、停下了就不必留着；重开后步数倒回去，也不留
       else if (held && (now.tick >= held.untilTick || now.tick < held.untilTick - HOLD_TICKS || now.v <= 0 || handle <= 0)) held = null
-      const why = whyOf(now), isOver = isGuarded && (sight.isOver || sight.intervention !== 'none'), isSoon = isGuarded && !isDriven && (sight.shouldBrake || sight.isNear)
-      sign.update({ limitKmh: sight.limitKmh, isZero: hasZero, next: sight.next, mode: pilot ? (isDriven ? 'auto' : 'taken') : watch.mode, isCited: isCitedAt(limits, now.x), isSecondary: limitSourceAt(limits, now.x)?.level === 'secondary', tone: isOver ? 'over' : isSoon ? 'soon' : 'plain' })
-      return { needleKmh: hasZero ? sight.limitKmh : sight.limitKmh || limits.topKmh, isOver, say: held?.say ?? why, plan: isGuarded && !isDriven && first ? limitText.say.ahead(first.aheadM, first.kmh) : null, mostKmh: isDriven ? null : watch.mostKmh(now) ?? mostShownKmh(trip.spans(), now, trip.lengthM, rules) }
+      const why = whyOf(now), isOver = isGuarded && (sight.isOver || sight.intervention !== 'none'), isSoon = isGuarded && !isDriven && (sight.shouldBrake || sight.isNear), source = ruledBy(limits, trip.spans(), now.x, trip.lengthM)
+      sign.update({ limitKmh: sight.limitKmh, isZero: hasZero, next: sight.next, end: endOf(now, trip.endM), mode: pilot ? (isDriven ? 'auto' : 'taken') : watch.mode, isCited: source !== null, isSecondary: source?.level === 'secondary', tone: isOver ? 'over' : isSoon ? 'soon' : 'plain' })
+      return { needleKmh: hasZero ? sight.limitKmh : sight.limitKmh || limits.topKmh, isOver, say: held?.say ?? why, plan: !isDriven && first ? limitText.say.ahead(first.aheadM, first.kmh) : null, mostKmh: isDriven ? null : watch.mostKmh(now) ?? mostShownKmh(trip.spans(), now, trip.lengthM, rules) }
     },
     limitKmh,
     get isInferred() { return trip?.limits.rows.some(([, , , source]) => source === undefined) ?? true },
-    evidence: (now) => limitEvidence(limitKmh(now), trip !== null && isCitedAt(trip.limits, now.x)),
+    evidence: (now) => limitEvidence(limitKmh(now), trip !== null && ruledBy(trip.limits, trip.spans(), now.x, trip.lengthM) !== null),
     card: () => trip?.watch.report().score ?? null,
     get note() { return trip?.watch.mode === 'limits' ? limitText.scoredNote : undefined },
     leave() {

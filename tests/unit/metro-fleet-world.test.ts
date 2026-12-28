@@ -10,7 +10,8 @@ import { createOutdoors, zoomSceneOf } from '../../src/world/city-view.ts'
 import { berthOf, createExterior, createRoutePath, type ExteriorPath } from '../../src/world/exterior.ts'
 import { createSpeedGauge, dialMaxKmh, needleAngle, scaleOf } from '../../src/world/gauges.ts'
 import { layoutLabels } from '../../src/world/materials.ts'
-import { layoutTrain } from '../../src/world/station.ts'
+import { createExteriorTrain } from '../../src/world/exterior-train.ts'
+import { doorOf, layoutTrain } from '../../src/world/station.ts'
 
 // 各线的车在三维画面里：几节、多长多宽、几扇门、站台对不对得上；浦江线走导向梁；速度表够得着 120。
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../../data/shanghai/${path}`, import.meta.url), 'utf8')) as T
@@ -145,4 +146,36 @@ test('台面小窗能写三位数的「最快」；无人驾驶线的铭牌换�
   set({ limitKmh: 60, next: { aheadM: 188, codeKmh: 55 }, isVirtual: true })
   assert.equal(digits(idsOf(console.object, 'next-readout')), '18855')
   assert.ok(idsOf(console.object, 'labels').includes('plate-virtual'))
+})
+
+test('浦江线车门照资料：净宽 1.98 米，同一节两扇相距 4.572 米，对着车体正中；别的车照旧', () => {
+  const shape = shapeOf(fleetOf(PUJIANG)), { cars, doors } = layoutTrain(shape), door = doorOf(shape)
+  assert.equal(door.widthM, 1.98)
+  assert.ok(Math.abs(door.slideM * 2 - door.widthM) < 1e-9 && door.leafM * 2 > door.widthM, '全开让不出整个门洞，或关着有缝')
+  cars.forEach(({ frontM, rearM }, i) => {
+    const [a = 0, b = 0] = doors.slice(i * 2, i * 2 + 2)
+    assert.ok(Math.abs(b - a - 4.572) < 1e-9 && Math.abs(a + b - frontM - rearM) < 1e-9)
+    assert.ok(a - door.widthM > frontM && b + door.widthM < rearM, '全开的门扇伸出了车体')
+  })
+  const seen = parked(PUJIANG, 'pujiang/puhang-road')
+  assert.equal(seen.leaves, 16)
+  for (const id of [FENGXIAN, MINHANG, NORTH]) assert.equal(doorOf(shapeOf(fleetOf(id))).widthM, 1.4)
+})
+
+test('5 号线 4 节的车，车厢之间没有风挡，只剩车钩；6 节的照旧有', () => {
+  /** 两节之间那条缝正中，画了几个点 */
+  const between = (id: string): number => {
+    const shape = shapeOf(fleetOf(id)), path = pathOf(id), train = createExteriorTrain(path.frame, shape, new MeshBasicMaterial(), true, path), middle = train.cars()[1], end = (middle?.lengthM ?? NaN) / 2
+    const count = train.objects.filter((item): item is InstancedMesh => item instanceof InstancedMesh && !item.name.startsWith('doors') && item.name !== 'pantographs').reduce((sum, { geometry }) => {
+      const position = geometry.getAttribute('position'), used = geometry.drawRange.count / 6 * 4
+      for (let i = 0; i < used; i++) if (end - Math.abs(position.getZ(i)) < 0.01 && position.getY(i) > 1.2) sum++
+      return sum
+    }, 0)
+    train.dispose()
+    return count
+  }
+  assert.equal(shapeOf(fleetOf(MINHANG)).isSplit, true)
+  assert.equal(shapeOf(fleetOf(FENGXIAN)).isSplit, undefined)
+  const split = between(MINHANG), joined = between(FENGXIAN)
+  assert.ok(split < joined, `${split} 和 ${joined}`)
 })

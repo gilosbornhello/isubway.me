@@ -18,6 +18,8 @@ export interface ShiftLeg {
   readonly best: { readonly station: string; readonly errorM: number } | null
   /** 到站以后折返用了几秒，和计划几秒。没有折返、从存档接着开的是 null */
   readonly turn: { readonly tookS: number; readonly planS: number } | null
+  /** 系统开过：得分是值守的，早到晚到不算玩家的 */
+  readonly isAuto?: true
 }
 /** 各趟按站数加权占八成，折返占两成。没开完、有一趟没有得分的不算总分；没有折返的全看各趟 */
 export function scoreShift(legs: readonly ShiftLeg[], of: number): number | null {

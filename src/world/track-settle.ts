@@ -22,7 +22,7 @@ export const OVER_M = { car: 6.9, walk: 4.9 } as const
 
 /** 路堑在线网里记作地面，铺坡时单独算一样 */
 export type Laid = Structure | 'cutting'
-export interface Node { readonly structures: readonly Laid[]; /** 底下的路要轨面多高。没有路是 -Infinity */ readonly overM: number; /** 在一座露天站的站台里 */ readonly isStop?: boolean; /** 路堑上面有横路，坡要让到它外面 */ readonly isCrossed?: boolean; /** 在一座地下站的站台里 */ readonly isDeep?: boolean; /** 在一座过河的长桥上 */ readonly isRiver?: boolean; /** 过江大桥上，资料定好的轨面高 */ readonly fixedM?: number | undefined }
+export interface Node { readonly structures: readonly Laid[]; /** 底下的路要轨面多高。没有路是 -Infinity */ readonly overM: number; /** 在一座露天站的站台里 */ readonly isStop?: boolean; /** 路堑上面有横路，坡要让到它外面 */ readonly isCrossed?: boolean; /** 在一座地下站的站台里 */ readonly isDeep?: boolean; /** 顶上有横路过，照洞里那么深，洞口外几十米也算 */ readonly isTopped?: boolean; /** 在一座过河的长桥上 */ readonly isRiver?: boolean; /** 过江大桥上，资料定好的轨面高 */ readonly fixedM?: number | undefined }
 /** longM 是这一小段里站台以外的长度，站台上不许有坡 */
 export interface Link { readonly a: number; readonly b: number; readonly longM: number; /** 这条线自己的坡度上限，m/m。不给是 GRADE */ readonly grade?: number }
 
@@ -72,27 +72,38 @@ function spread(from: readonly number[], { links, a, b, first, touching }: Ends,
   return Array.from(out)
 }
 
-export function settle(nodes: readonly Node[], links: readonly Link[], level: Readonly<Record<Structure, number>>): number[] {
+/** 一口气铺完 */
+export function settle(...given: Parameters<typeof settleSteps>): number[] {
+  const work = settleSteps(...given)
+  for (;;) { const step = work.next(); if (step.done) return step.value }
+}
+/** 每铺两三次坡歇一下，进场时等待页才动得起来 */
+export function* settleSteps(nodes: readonly Node[], links: readonly Link[], level: Readonly<Record<Structure, number>>): Generator<void, number[]> {
   const usual: Readonly<Record<Laid, number>> = { ...level, cutting: CUTTING_M }
   const has = (kind: Laid) => nodes.map(({ structures }) => structures.includes(kind)), under = has('underground'), raised = has('elevated'), ground = has('surface')
   const ends = endsOf(links, nodes.length)
   const slope = ({ longM, grade = GRADE }: Link) => longM * grade, eased = (from: readonly number[]) => spread(from, ends, ({ longM }) => longM * EASY), highest = (from: readonly number[]) => spread(from, ends, slope), lowest = (from: readonly number[]) => highest(from.map((v) => -v)).map((v) => -v)
   // 夹在两条隧道当中、短得爬不上来的一截不勉强：真实是地形低下去，这里的地面是平的。里面有露天站的例外，站不进槽，坡挪到洞里那一头
   const free = lowest(under.map((is) => (is ? PORTAL_M : usual.elevated))), run = spread(free, ends, ({ a, b }) => (under[a] && under[b] ? Infinity : 0))
+  yield
   // 过河的长桥从两头洞口爬到最高处还够不到地面：真实是桥在河谷里、洞口在两岸高处，这里的地面是平的。坡也挪到洞里，不然轨道在水面以下
   const top = spread(free.map((y, i) => (nodes[i]?.isRiver ? y : -Infinity)), ends, ({ a, b }) => (nodes[a]?.isRiver && nodes[b]?.isRiver ? 0 : Infinity)), isLow = top.map((y, i) => raised[i] && nodes[i]?.isRiver && y < usual.surface)
   const over = eased(nodes.map(({ overM }) => overM)), bank = eased(raised.map((is) => (is ? BANK_M : -Infinity)))
+  yield
   const byGround = lowest(ground.map((is, i) => (is && !raised[i] ? Math.max(usual.surface, over[i] ?? 0, bank[i] ?? 0) : Infinity)))
   // 地下站照洞里那么深，坡放在洞外。除非外面紧挨着就是一座露天站
-  const deep = lowest(nodes.map(({ isDeep }, i) => (isDeep && under[i] ? PORTAL_M : Infinity)))
+  const deep = lowest(nodes.map(({ isDeep, isTopped }, i) => (isTopped || (isDeep && under[i]) ? PORTAL_M : Infinity)))
+  yield
   // 只在路堑里的点。两头接着地面、高架的那一点跟着外面走
   const cut = nodes.map(({ structures }) => structures.length > 0 && structures.every((kind) => kind === 'cutting'))
   // 横路要路堑低下去，但不能把旁边没写路堑的露天站拖进槽里：坡从站台外面才开始
   const beside = highest(nodes.map(({ isStop }, i) => (isStop && !cut[i] ? BRIDGE_FOOT_M : -Infinity))), byRoad = lowest(nodes.map(({ isCrossed }, i) => (isCrossed && cut[i] ? Math.max(usual.cutting, beside[i] ?? -Infinity) : Infinity)))
+  yield
   // 高架站尽量抬到底下过得了车，但两头的隧道不许因此露出地面，也不高过两边地面段许可的高
   const most = lowest(under.map((is) => (is ? BRIDGE_FOOT_M : Infinity)))
   const foot = highest(raised.map((is, i) => nodes[i]?.fixedM ?? (is && nodes[i]?.isStop ? Math.max(BRIDGE_FOOT_M, Math.min(OVER_M.car, most[i] ?? 0, byGround[i] ?? 0)) : isLow[i] ? Math.min(OVER_M.car, most[i] ?? 0, byGround[i] ?? 0, deep[i] ?? 0) : cut[i] ? (nodes[i]?.isStop ? usual.cutting : -Infinity) : nodes[i]?.isStop || (is && (run[i] ?? 0) >= usual.surface) ? Math.min(BRIDGE_FOOT_M, nodes[i]?.isStop ? Infinity : deep[i] ?? 0) : -Infinity)))
-  const byTunnel = lowest(under.map((is, i) => (is ? Math.max(PORTAL_M, foot[i] ?? 0) : Infinity)))
+  yield
+  const byTunnel = lowest(under.map((is, i) => (is || nodes[i]?.isTopped ? Math.max(PORTAL_M, foot[i] ?? 0) : Infinity)))
   // 大桥定好的高低不许被桥头外面几米没定的点抬上去，不然引桥比资料陡
   const beyond = lowest(nodes.map(({ fixedM }) => fixedM ?? Infinity))
   const wish = highest(nodes.map(({ structures, fixedM }, i) => fixedM ?? Math.min(beyond[i] ?? Infinity, Math.max(over[i] ?? 0, ...structures.map((kind) => usual[kind])))))

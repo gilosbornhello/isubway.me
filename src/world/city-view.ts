@@ -38,7 +38,7 @@ export function sectionPoints({ frame, groundY, berth }: ExteriorPath, frontM: n
   const [ahead, middle, tail] = coverAtM(berth?.lengthM ?? TRAIN_M), points = [frame.at(frontM + ahead), frame.at(frontM + middle), frame.at(frontM + tail)] as const
   return { points, aboveM: Math.max(...points.map(({ y }) => y)) - groundY + TRAIN_CLEAR_M }
 }
-/** 看全城时最多标几处，含单列的磁浮线 */
+/** 看全城时最多标几处，含磁浮线 */
 const MOST_MAIN = 13
 
 /** 地面揭开多少，0 至 1 */
@@ -95,7 +95,7 @@ export interface Outdoors {
   /** 换一条线路或一列车。旧的近景释放掉。不给 train 就用原来那列。keepsOld：旧的先摘下，等新的画过一次再放。两份用同样的着色器，先放掉就得重编 */
   setPath(path: ExteriorPath, boards?: readonly BoardText[], train?: ExteriorShape, keepsOld?: boolean): void
   /** 镜头还远，近景没在画的时候，先照坐在驾驶室里的样子摆好 frontM 处的线路、站牌和车。已经在画就不动它 */
-  foresee(frontM: number, origin: Section): void
+  foresee(frontM: number, origin: Section): Generator<void>
   /** 和 render 一样，只是不画，分成几步。到了要画的那一帧就没有多少要做 */
   prepare(camera: PerspectiveCamera, origin: Section, shot: OutdoorShot): Generator<void>
   /** camera 已按 shot.pose 摆好，坐标相对 origin */
@@ -179,8 +179,8 @@ export function createOutdoors({ data, vehicle }: { readonly data: CityData; rea
       scene.add(near.exterior.group)
       showEnds(path)
     },
-    foresee(frontM, origin) {
-      if (near && !near.exterior.group.visible) near.exterior.update({ frontM, doorProgress: 0, origin, grown: 1, lidM: tunnelLidAt(0), isAlone: true, isCab: true })
+    * foresee(frontM, origin) {
+      if (near && !near.exterior.group.visible) yield* near.exterior.prepare({ frontM, doorProgress: 0, origin, grown: 1, lidM: tunnelLidAt(0), isAlone: true, isCab: true })
     },
     prepare: parts,
     render(renderer, camera, origin, shot) {

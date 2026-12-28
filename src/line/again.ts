@@ -1,6 +1,7 @@
 // 网络断一下、丢几个包很平常。没要到的隔一会儿再要，有次数上限；间隔带随机，断过的人不会挤在同一刻回来。
 
 import { sha256 } from './hash.ts'
+import { loosen } from './tight.ts'
 
 /** 服务器明说没有这个文件，再要也没有 */
 export class NotThere extends Error {}
@@ -8,6 +9,9 @@ export class NotThere extends Error {}
 export class Stalled extends Error {}
 /** 根本没连上，一个字节也没来 */
 export class NotReached extends Error {}
+
+/** 读不到就画示意的那几份：玩家照样开，界面上不说，但控制台留一条错，浏览器用例见到就不过 */
+export const tellMissing = (what: string, error: unknown): void => { console.error(`${what}没有读到，先画示意的`, error) }
 
 export interface Patience {
   /** 一共最多要几次 */
@@ -103,7 +107,7 @@ async function take(url: string): Promise<Response | null> {
 export async function takeData(url: string, missing: string, isRight: (schema: string, data: Record<string, unknown>) => boolean): Promise<unknown> {
   const answer = await take(url) ?? await take(url)
   if (!answer) throw new Error(missing)
-  const data: Record<string, unknown> | null = await answer.json().catch(() => null)
+  const data = await answer.json().then(loosen).catch(() => null) as Record<string, unknown> | null // 下一行核对
   if (!data || !isRight(String(data.schema), data)) throw new Error(missing.replace('没有读到', '内容不对'))
   return data
 }

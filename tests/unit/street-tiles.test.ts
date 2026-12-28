@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { NotReached } from '../../src/line/again.ts'
 import { decodeTile, pointId, STEPS } from '../../src/line/street-tiles-codec.ts'
 import { createStreetTiles, fileHash, loadStreetTiles, unpackTile, type StreetIndex, type StreetSource } from '../../src/line/street-tiles-load.ts'
 import type { StreetTile } from '../../src/line/street-tiles.ts'
@@ -123,4 +124,27 @@ test('街道载入：内容被改过的不用；内存里只留附近的', async
   assert.deepEqual(tiles.near(3500, 500, 100), [])
   for (const x of [500, 1500, 2500]) await tiles.want(x, 500, 100)
   assert.deepEqual(tiles.near(1500, 500, 5000).map(({ key }) => key), ['t1_0', 't2_0'])
+})
+
+test('街道载入：文件或地址不对当场在控制台说一声，只说一次；没连上的先重读，再不行才说', async (t) => {
+  const said = t.mock.method(console, 'error', () => undefined), { index, files } = await smallCity()
+  const wrong = createStreetTiles(index, { tile: () => Promise.reject(new TypeError('Invalid URL')) }, { nextFrame: atOnce })
+  await wrong.want(500, 500, 100)
+  await wrong.want(1500, 500, 100)
+  assert.equal(said.mock.callCount(), 1)
+  let time = 0, isBroken = true
+  const good: Pick<StreetSource, 'tile'> = sourceOf(files), weak = { tile: (key: string, hash: string) => (isBroken ? Promise.reject(new NotReached('断了')) : good.tile(key, hash)) }
+  const once = createStreetTiles(index, weak, { nextFrame: atOnce, now: () => time })
+  await once.want(500, 500, 100)
+  isBroken = false; time += 11_000
+  await once.want(500, 500, 100)
+  assert.equal(once.near(500, 500, 100).length, 1)
+  assert.equal(said.mock.callCount(), 1, '重读读到了，不算失败')
+  isBroken = true
+  const never = createStreetTiles(index, weak, { nextFrame: atOnce, now: () => time })
+  await never.want(500, 500, 100)
+  assert.equal(said.mock.callCount(), 1)
+  time += 11_000
+  await never.want(500, 500, 100)
+  assert.equal(said.mock.callCount(), 2)
 })

@@ -49,6 +49,12 @@ const bedMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uniforms, `
     else if (${is(PART.roof)}) c = vec3(0.7, 0.73, 0.75);
     else if (${is(PART.concrete)}) c = vec3(0.7, 0.71, 0.69);
     else if (${is(PART.steel)}) c = abs(x) < 0.5 ? vec3(0.86, 0.88, 0.89) : vec3(0.4, 0.3, 0.24);
+    else if (${is(PART.car)}) {
+      ${'' /* 停着的列车：灰白车身、一条深色窗带、门缝；车头只有一块窗。中性样子，不照哪条线 */}
+      float glass = smoothstep(1.7, 1.7 + pixelM, x) * (1.0 - smoothstep(2.7, 2.7 + pixelM, x));
+      if (y > 0.0) glass *= 1.0 - bar(y - 1.1, 4.4, 0.75) * 0.7;
+      c = mix(vec3(0.76, 0.78, 0.79), vec3(0.14, 0.17, 0.2), glass) * (x > 0.0 && x < 0.75 ? 0.5 : 1.0);
+    }
     else c = ${is(PART.post)} ? vec3(0.6) : ${is(PART.red)} ? vec3(0.72, 0.2, 0.16) : vec3(0.22);
     if (n.y > 0.8) c *= vAt.y > eyeAt.y ? 0.72 : 1.0 - 0.28 * wet; ${'' /* 梁底、棚底背光，也淋不着 */}
     gl_FragColor = vec4(haze(lit(c, n)), 1.0);
@@ -65,7 +71,7 @@ function fillBed(geometry: BufferGeometry, quads: readonly Quad[]): void {
   geometry.setIndex(new BufferAttribute(index, 1))
 }
 
-const INK = { red: PART.red, pale: PART.concrete } as const, ROUND = [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const
+const INK = { red: PART.red, pale: PART.concrete, dark: PART.wire } as const, ROUND = [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const
 /** 一只方块的四面和顶。底面看不见，不画 */
 function facesOf({ x, y, z, wide, high, long, heading, ink }: Box): Quad[] {
   const sin = Math.sin(heading), cos = Math.cos(heading), part = ink ? INK[ink] : PART.post, at = [[0, 0], [0, 0], [0, 0], [0, 0]] as const

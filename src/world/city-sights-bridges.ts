@@ -2,7 +2,9 @@ import { spanBridges } from '../line/span-bridges.ts'
 import type { Rgb } from './city-geometry.ts'
 import type { LandmarkPlace } from './city-landmarks.ts'
 import { steps, type Pen } from './city-landmarks-pen.ts'
-import { SIGHT_DATA, bridgeFeet, radOf, spotOf, type SightBridge } from './city-sights-data.ts'
+import { SIGHT_DATA, bridgeFeet, radOf, sightShapes, spotOf, type SightBridge } from './city-sights-data.ts'
+import { layItems } from './sight-kit.ts'
+import type { Parts } from './sight-parts.ts'
 
 // 黄浦江上四座大桥和外白渡桥。跨度、塔高照公开资料；桥面沿用已有的示意高架，塔形、索和颜色是示意。
 // 塔和拱并进地标的形体，细索单独一份，走远了不画。
@@ -108,13 +110,20 @@ export function drawBridges(pen: Pen): LandmarkPlace[] {
   return SIGHT_DATA.bridges.map((bridge): LandmarkPlace => {
     const { id, name, kind, topM: { value: topM, level }, mainSpanM, tower = 'H', lengthM, wideM } = bridge, halfM = (mainSpanM?.value ?? 0) / 2
     if (!isSpan(bridge)) on(pen, bridge, () => {
-      if (bridge.towersAt) drawOpen(pen, bridge)
+      if (kind === 'kit') layItems({ pen }, sightShapes().spans?.[id]?.items ?? [], sightShapes().colors, [])
+      else if (bridge.towersAt) drawOpen(pen, bridge)
       else if (kind === 'truss') drawTruss(pen, topM, lengthM?.value ?? 0, wideM?.value ?? 0)
       else if (kind === 'arch') drawArch(pen, topM, halfM)
       else for (const side of [-1, 1]) pen.within(side * halfM, 0, 0, () => drawTower(pen, tower, topM))
     })
     return { id, name, ...spotOf(bridge.at), topM, isHeightKnown: level === 'public' }
   })
+}
+
+/** 轨道穿过去的那几处，近处才摆的小件 */
+export function spanParts(parts: Parts): void {
+  const { spans = {}, colors } = sightShapes()
+  for (const { id, at, axisDeg } of SIGHT_DATA.bridges) { const { x, z } = spotOf(at); parts.within(x, z, radOf(axisDeg), () => { layItems({ parts }, spans[id]?.items ?? [], colors, []) }) }
 }
 
 /** 斜拉索和吊杆 */

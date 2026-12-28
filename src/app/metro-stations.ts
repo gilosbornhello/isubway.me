@@ -1,6 +1,8 @@
 import { doorOf, platformOf, stationFormOf } from '../line/metro-doors.ts'
-import { berthKindOf } from '../line/metro-forms.ts'
+import { addedLine } from '../line/added-lines.ts'
+import { berthKindOf, platformFormOf } from '../line/metro-forms.ts'
 import { bareRows } from '../line/gate-gaps.ts'
+import { longestAt } from '../line/metro-cabs.ts'
 import { gateOf } from '../line/metro-gates.ts'
 import { servicesOf, terminiOf, type ServiceId } from '../line/metro-fleet.ts'
 import type { Transfer } from '../line/shanghai-route.ts'
@@ -18,13 +20,14 @@ const colourOf = (line: string): number => LINE_COLOURS[line] ?? FALLBACK
 /** 画布和样式用的写法 */
 export const inkOf = (line: string): string => `#${colourOf(line).toString(16).padStart(6, '0')}`
 
-/** 给了 styles，各站才有自己的造型。beside 见 RouteLooks。hasGates 是 false 时不画站台门：回看站台门画出来以前的记录 */
-export function looksFor(route: MetroRoute, service: ServiceId | undefined, styles?: StationStyles, beside?: string, hasGates = true): RouteLooks {
+/** 给了 styles，各站才有自己的造型。beside 见 RouteLooks。hasGates 是 false 时不画站台门：回看站台门画出来以前的记录。isDrawn 见 RouteLooks */
+export function looksFor(route: MetroRoute, service: ServiceId | undefined, styles?: StationStyles, beside?: string, hasGates = true, isDrawn = false): RouteLooks {
   return {
-    id: service ?? 'all', ...(!hasGates && { isGateless: true }), ...(beside !== undefined && { beside }), ...(styles && { styleOf: styles.styleOf }),
+    id: service ?? 'all', ...(!hasGates && { isGateless: true }), ...(isDrawn && { isDrawn }), ...(beside !== undefined && { beside }), ...(styles && { styleOf: styles.styleOf }),
     lookOf(station) {
-      const form = stationFormOf(station), { side } = doorOf(route.id, station, service), berth = styles && berthKindOf(route.id, station, side), gate = styles && hasGates && gateOf(station, route.id)
-      return { side, colour: colourOf(route.line), ...(berth && { berth }), ...(gate && { gate }), ...(form && { form: form.form }), ...(form?.with !== undefined && { mateColour: colourOf(form.with) }) }
+      // 磁浮的“又有岛又有侧”就是一岛两侧，两边都画。地铁的各有各的摆法，照旧只画停靠的那座
+      const form = stationFormOf(station), { side } = doorOf(route.id, station, service), berth = styles && berthKindOf(route.id, station, side), gate = styles && hasGates && gateOf(station, route.id), longest = longestAt(route.line, station)
+      return { side, colour: colourOf(route.line), ...(berth && { berth }), ...(berth && addedLine()?.line === route.line && platformFormOf(station).form === 'mixed' && { isTwin: true as const }), ...(gate && { gate }), ...(longest && { longest }), ...(form && { form: form.form }), ...(form?.with !== undefined && { mateColour: colourOf(form.with) }) }
     },
   }
 }

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { createMetroSim, type MetroCommand, type MetroRules } from '../../src/core/metro.ts'
 import { endsOf, METRO_RULES, opposite, planTrip, startsOf, type TripPlan } from '../../src/line/metro-drive.ts'
-import { FLEET_CONFIG, fleetOf, fleetProblems, rulesOf, serviceOf, servicesOf, shapeOf, terminiOf } from '../../src/line/metro-fleet.ts'
+import { FLEET_CONFIG, fleetOf, fleetProblems, rulesOf, runOf, runsOf, serviceOf, servicesOf, shapeOf, terminiOf } from '../../src/line/metro-fleet.ts'
 import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 
@@ -147,4 +147,44 @@ test('10 号线航中路支线：默认是开到新江湾城的常态交路，�
   const spoil = (change: (stops: Record<string, string[]>) => void): string => { const raw = structuredClone(FLEET_CONFIG) as Raw, stops = raw.services['10']?.[0]?.stops ?? assert.fail(); change(stops); return fleetProblems(raw, network).join() }
   assert.match(spoil((stops) => { stops[OUT]?.splice(5, 1) }), /连着的一段/)
   assert.match(spoil((stops) => { delete stops[BACK] }), /连着的一段/)
+})
+
+test('小交路：选线页写明时段，两个方向都是全程上连着的一段；能逐站开到底，再从终点站开回来', (t) => {
+  // 期望值照核对表用中文另抄一遍，和资料里的编号互相核对
+  const wanted = ['1 莘庄 上海火车站 工作日平峰', '3 上海南站 长江南路 早高峰以外', '6 港城路 高青路 工作日早高峰', '6 巨峰路 高青路 早高峰以外', '7 祁华路 花木路 工作日高峰和双休日', '8 延吉中路 东方体育中心 工作日平峰和双休日',
+    '12 虹梅路 巨峰路 工作日早晚高峰', '13 金运路 华鹏路 工作日早晚高峰', '14 真新新村 蓝天路 工作日早晚高峰', '17 虹桥火车站 淀山湖大道 工作日早晚高峰', '18 沈梅路 长江南路 工作日早高峰', '18 沈梅路 康文路 工作日早晚高峰', '18 航头 长江南路 工作日晚高峰']
+  /** 折返停哪一侧没有查到的 */
+  const unsure = '巨峰路 高青路 祁华路 延吉中路 东方体育中心 华鹏路 真新新村 蓝天路 沈梅路'.split(' '), told = new Set<string>()
+  const names = new Map(network.stations.map(({ id, name }) => [id, name.zh])), found = new Map<string, number>()
+  for (const info of network.routes) for (const run of runsOf(info)) {
+    const route = routes.route(info.id), [from = '', to = ''] = [run.stops[0], run.stops.at(-1)], ends = [names.get(from), names.get(to)], key = wanted.find((own) => { const [line, a = '', b = '', when] = own.split(' '); return line === info.line && ends.includes(a) && ends.includes(b) && when === run.when }) ?? assert.fail(`${info.id} ${ends.join('—')}`)
+    found.set(key, (found.get(key) ?? 0) + 1)
+    assert.ok(ends.every((name) => name && run.name.split('—').includes(name)), run.name)
+    // 到终点站的不算折返在半路：东方体育中心在 8 号线是半路
+    const said = /([^。]*)折返停哪一侧是推定。$/.exec(run.note)?.[1]?.split('、') ?? [], halfway = ends.filter((name, i) => name && unsure.includes(name) && ![info.stops[0]?.station, info.stops.at(-1)?.station].includes([from, to][i]))
+    assert.deepEqual([...said].sort(), [...halfway].sort(), run.name)
+    said.forEach((name) => told.add(name))
+    const plan = planTrip(route, from, to), { stopped, skipped, worstM } = driveAll(plan, rulesOf(fleetOf(info.id)))
+    assert.deepEqual([plan.stations, plan.passes, stopped.length, skipped], [run.stops, [], run.stops.length - 1, 0], run.name)
+    assert.ok(worstM <= METRO_RULES.alignM)
+    // 整班折返：从终点站原路开回，还是同一种小交路
+    const back = opposite(routes, info.id, to)
+    assert.deepEqual([back.from, runOf(back.route.info, back.from, from)?.name], [to, run.name])
+    t.diagnostic(`${info.id} ${run.name}：${run.stops.length} 站`)
+  }
+  assert.deepEqual([...found].sort(), wanted.map((own) => [own, 2]).sort())
+  assert.deepEqual([...told].sort(), [...unsure].sort())
+})
+
+test('小交路不是另一种开法：默认还是全程，自己截的一段不算；资料写错了要报', () => {
+  const info = routes.route('1-xinzhuang-to-fujin-road').info
+  assert.deepEqual([servicesOf(info.id), serviceOf(info.id)], [[], null])
+  assert.equal(runOf(info, '1/xinzhuang', '1/shanghai-railway-station')?.when, '工作日平峰')
+  assert.deepEqual([runOf(info, '1/xinzhuang', '1/fujin-road'), runOf(info, '1/xujiahui', '1/shanghai-railway-station'), runOf(info, '1/shanghai-railway-station', '1/xinzhuang')], [undefined, undefined, undefined])
+  assert.deepEqual([...new Set(network.routes.filter((own) => runsOf(own).length === 0).map(({ line }) => line))], ['2', '4', '5', '9', '10', '11', '15', '16', 'pujiang', 'maglev'], '说法打架、只有一个来源的不加；2 号线广兰路的折返股道地图上没有')
+  type Raw = { runs: Record<string, Record<string, unknown>[]> }
+  const spoil = (change: (run: Record<string, unknown>) => void): string => { const raw = structuredClone(FLEET_CONFIG) as Raw; change(raw.runs['1']?.[0] ?? assert.fail()); return fleetProblems(raw, network).join() }
+  for (const ends of [['1/xinzhuang', '1/fujin-road'], ['1/xinzhuang', '2/guanglan-road'], ['1/xinzhuang', '1/xinzhuang'], null]) assert.match(spoil((run) => { run.ends = ends }), /1 小交路的起讫不对/)
+  assert.match(spoil((run) => { run.also = '没有这份' }), /1 有一种小交路没写全/)
+  for (const key of ['name', 'when', 'note', 'source']) assert.match(spoil((run) => { delete run[key] }), /1 有一种小交路没写全/)
 })

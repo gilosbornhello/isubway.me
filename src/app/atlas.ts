@@ -11,11 +11,12 @@ import { text } from '../ui/text.zh.ts'
 import type { AtlasScene } from '../world/atlas.ts'
 import type { CityData } from '../world/city.ts'
 import { CHASE_AT, createZoomRig, zoomFor, ZOOM, type CameraPose, type ZoomScene } from '../world/zoom.ts'
-import { roamingOf, separateInfoOf } from './atlas-lines.ts'
+import { roamingOf } from './atlas-lines.ts'
 import { roamBoards, roamLooks } from './atlas-stops.ts'
 import { createRide, RATES, type AtlasRide } from './atlas-ride.ts'
 import { createGuard } from './city-guard.ts'
 import { STEP, wheelStep, zoomKeyOf, zoomTo } from './city-input.ts'
+import { createKitGate } from './maglev-part.ts'
 import { createPadMenu } from './pad-menu.ts'
 import type { Settings } from './store.ts'
 import { watchInterruptions } from './interruptions.ts'
@@ -132,29 +133,35 @@ function openTour(root: HTMLElement, { module, data: { network }, scene, onExit,
     isAlone = next
     scene.highlight(isAlone ? ride.route.info.line : null)
   }
+  const kit = createKitGate(() => { notice.replaceChildren(text.atlas.kitFailed); view.window.append(notice) })
+  function chooseLine(line: string): void {
+    if (!kit.has(line, () => chooseLine(line))) return
+    const [route] = routesFor(roaming, line)
+    if (route && route.line !== ride.route.info.line) move(() => ride.choose(route.id))
+    showAlone(true)
+  }
+  function chooseStation(station: string): void {
+    // 换线过来时，默认那条分支不一定停这里
+    const route = [ride.route.info, ...roaming.routes].find(({ stops }) => stops.some((stop) => stop.station === station))
+    if (route && !kit.has(route.line, () => chooseStation(station))) return
+    if (route) move(() => { if (route.id === ride.route.id) ride.goTo(station); else ride.choose(route.id, station) })
+    showAlone(isAlone)
+  }
   const zoom = (by: number): void => rig.goTo(zoomTo(rig.target, by))
 
   let closeSources = (): void => undefined
   const view: AtlasView = openAtlas(root, {
-    network: { ...network, routes: roaming.routes }, separate: separateInfoOf(network, routes), rates: RATES, credit: module.dataCredit(),
+    network: { ...network, routes: roaming.routes }, rates: RATES, credit: module.dataCredit(),
     colourOf: (line) => `#${(module.LINE_COLOURS[line] ?? 0x59666c).toString(16).padStart(6, '0')}`,
   }, {
     onStep: (direction) => zoom(direction * STEP), onGoTo: (value) => rig.goTo(value),
-    onLine(line) {
-      const [route] = routesFor(roaming, line)
-      if (route && route.line !== ride.route.info.line) move(() => ride.choose(route.id))
-      showAlone(true)
-    },
+    onLine: chooseLine,
     onRoute(id) {
+      kit.close() // 还在等磁浮的画法就不等了
       move(() => ride.choose(id))
       showAlone(true)
     },
-    onStation(station) {
-      // 换线过来时，默认那条分支不一定停这里
-      const route = [ride.route.info, ...roaming.routes].find(({ stops }) => stops.some((stop) => stop.station === station))
-      if (route) move(() => { if (route.id === ride.route.id) ride.goTo(station); else ride.choose(route.id, station) })
-      showAlone(isAlone)
-    },
+    onStation: chooseStation,
     onPlay: () => ride.play(!ride.isPlaying && !picture.isDark),
     onHop: (direction) => move(() => { ride.hop(direction) }),
     onRate(next) { const rate = RATES.find((own) => own === next); if (rate) ride.setRate(rate) },
@@ -251,10 +258,11 @@ function openTour(root: HTMLElement, { module, data: { network }, scene, onExit,
       drawnMs = nowMs
       scene.render(ride.m, pose, value, undefined, streetS, isStill)
       const stations = [ride.at?.station, ride.next?.station].flatMap((station) => station ?? [])
-      const labels = value < ZOOM.outside ? [] : scene.label({ own: stations, line: isAlone ? ride.route.info.line : null, places: areSightsNamed(), asideText: text.atlas.separateSpot, trainText: text.atlas.train }, MOST_LABELS, guard.blocked)
+      const labels = value < ZOOM.outside ? [] : scene.label({ own: stations, line: isAlone ? ride.route.info.line : null, places: areSightsNamed(), trainText: text.atlas.train }, MOST_LABELS, guard.blocked)
       view.labels(labels)
     },
     close() {
+      kit.close()
       observer.disconnect()
       window.removeEventListener('keydown', onKeyDown)
       unwatch()

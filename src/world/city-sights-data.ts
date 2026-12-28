@@ -18,6 +18,7 @@ export interface SightBridge {
   readonly id: string; readonly name: string; readonly osm: string; readonly kind: string; readonly look: string
   readonly at: readonly number[]; readonly axisDeg: number; readonly topM: Fact
   readonly mainSpanM?: Fact; readonly cablesPerSide?: Fact; readonly tower?: string; readonly lengthM?: Fact; readonly wideM?: Fact
+  /** 轨道桥自己托着的一段有多长，底下不立示意的桥墩 */ readonly selfHeldM?: Fact
   /** 每座塔的位置。写了的，桥面也由这里画：别的城的真街道只到轨道两边，大桥多半不在里面 */ readonly towersAt?: readonly (readonly number[])[]
 }
 export interface Hill { readonly id: string; readonly name: string; readonly osm: string; readonly at: readonly number[]; readonly topM: Fact; /** 比坡脚高多少。别的城山脚不在海平面，按这个画 */ readonly riseM?: number; readonly radiusM: Fact }
@@ -122,6 +123,14 @@ export function bridgeFeet({ at, axisDeg, mainSpanM, towersAt }: Pick<SightBridg
   if (towersAt) return towersAt.map(spotOf)
   const { x, z } = spotOf(at), halfM = (mainSpanM?.value ?? 0) / 2
   return [-1, 1].map((side) => ({ x: x + side * halfM * Math.cos(radOf(axisDeg)), z: z + side * halfM * Math.sin(radOf(axisDeg)) }))
+}
+/** 在自己有桥身的轨道桥上：桥墩桥自己画，示意的不立 */
+export function isOnOwnBridge({ x, z }: Flat): boolean {
+  return SIGHT_DATA.bridges.some(({ at, axisDeg, selfHeldM }) => {
+    if (!selfHeldM) return false
+    const own = spotOf(at), c = Math.cos(radOf(axisDeg)), s = Math.sin(radOf(axisDeg)), dx = x - own.x, dz = z - own.z
+    return Math.abs(dx * c + dz * s) < selfHeldM.value / 2 && Math.abs(dz * c - dx * s) < 8
+  })
 }
 /** 大桥主跨下面不立普通桥墩 */
 export function isUnderSpan({ x, z }: Flat): boolean {

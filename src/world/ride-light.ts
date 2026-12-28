@@ -1,7 +1,7 @@
 import { Vector2, Vector3, Vector4, type IUniform, type Matrix4 } from 'three'
 import type { Roof, StationStyle } from '../line/station-styles.ts'
 import { EYE_BEHIND_FRONT_M } from './camera.ts'
-import { isTrough, reachOf, type ExteriorPath } from './exterior-path.ts'
+import { isCarried, isTrough, reachOf, type ExteriorPath } from './exterior-path.ts'
 import type { Range, Section } from './frame.ts'
 import { createLampUniforms, STEADY, turnLamps, type LampCount, type LampUniforms } from './lights.ts'
 import { hallOf } from './station-hall.ts'
@@ -75,11 +75,12 @@ function spansWhere(range: Range, isIn: (m: number) => boolean, beyondM = 0): Ra
 
 /** 这一段里有哪些洞、站厅、站棚和桁架 */
 export function lightsAlong(path: ExteriorPath, { fromM, toM }: Range): RideLights {
-  const { frame, groundY, carries, trussPanelM, stopsM, lapM, looks } = path, range = { fromM: fromM - PAD_M, toM: toM + PAD_M }, { behindM, aheadM } = reachOf(path)
+  const { frame, groundY, carries, trussPanelM, stopsM, lapM, looks } = path, range = { fromM: fromM - PAD_M, toM: toM + PAD_M }
   const covered = spansWhere(range, (m) => groundY - frame.at(m).y > 1.2 && !isTrough(path, m)), isUnder = (m: number) => covered.some((own) => m > own.fromM && m < own.toM)
-  const trusses = carries && trussPanelM ? spansWhere({ fromM: range.fromM - TRUSS_PAD_M, toM: range.toM + TRUSS_PAD_M },(m) => carries(frame.at(m)), TRUSS_PAD_M).map((span) => ({ ...span, panelM: trussPanelM })) : []
+  const trusses = carries && trussPanelM ? spansWhere({ fromM: range.fromM - TRUSS_PAD_M, toM: range.toM + TRUSS_PAD_M }, (m) => isCarried(path, m), TRUSS_PAD_M).map((span) => ({ ...span, panelM: trussPanelM })) : []
   const rooms: LitRoom[] = path.halls.map(({ fromM: from, toM: to }) => ({ fromM: from, toM: to, tint: NEUTRAL, laterals: [-4.35, -8.45] })), roofs: LitRoof[] = [], berths: Range[] = []
   stopsM.forEach((own, index) => {
+    const { behindM, aheadM } = reachOf(path, index)
     // 环线上每圈各有一个停车点
     for (let lap = lapM ? Math.ceil((range.fromM - aheadM - own) / lapM) : 0; ; lap++) {
       const stopM = own + lap * (lapM ?? 0), span = { fromM: stopM - behindM, toM: stopM + aheadM }

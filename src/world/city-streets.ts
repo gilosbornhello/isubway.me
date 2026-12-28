@@ -1,4 +1,5 @@
 import { DynamicDrawUsage, Group, Mesh, Vector4, type BufferGeometry, type Material } from 'three'
+import { isShanghai } from '../line/city-facts.ts'
 import { STREET, type StreetKind } from '../line/street-scenes.ts'
 import type { StreetTile, StreetTiles } from '../line/street-tiles.ts'
 import type { Block } from './city-blocks.ts'
@@ -132,6 +133,11 @@ interface Scene { readonly net: Net; readonly runs: readonly Run[]; readonly sto
 /** 看得见的范围，边上多留一圈：转头时不必每一度都重摆 */
 const inSight = (sight: Sight | null, x: number, y: number, z: number, spareM: number): boolean => !sight || sight.exact.every(([a, b, c, d]) => a * x + b * y + c * z + d > -spareM)
 
+/** 示意候车亭旁边没有画出来的示意街道。只管上海，别的城照原来的摆 */
+export function strayStops(drawn: readonly Way[]): (prop: Pick<Prop, 'kind' | 'x' | 'z'>) => boolean {
+  const map = isShanghai() ? createRoadMap(drawn) : null
+  return ({ kind, x, z }) => map !== null && kind === 'busStop' && !map.touches(x, z, 3)
+}
 export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBlocks, isInLake, tiles = null, decks = [], rails = [], roofs = [], gates = [], overs = [] }: StreetLayerOptions): StreetLayer {
   /** 和路一样在翻过来的一面算 */
   const turnedRoof = ({ a, b, via = [] }: Roof): Roof => ({ a: turned(a), b: turned(b), via: via.map(turned) })
@@ -215,7 +221,7 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
     const there = turned(at), kindThere = (p: Flat) => kindAt(turned(p)), flipped = own.map(turnedTile)
     const isBuilt = footprints(own), cleared = yield* clearWays(raiseWays(waysOfTiles(flipped, kindThere), lifted).filter((way) => isWithin(way, there, roadsM + 120)), room, (p) => isBuilt(turned(p)), new Set(flipped.flatMap(({ roads: list }) => list.filter(({ bridge, layer }) => bridge || layer > 0).map(({ id }) => id)))), { ways } = cleared
     yield
-    const map = createRoadMap(turnedLines(ways)), bare = plan.near(at.x, at.z, roadsM + 200).flatMap(waysOfStreet).filter((way) => isWithin(way, at, roadsM + 200) && isBare(way, map)), sketches = turnedLines(bare)
+    const map = createRoadMap(turnedLines(ways)), bare = plan.near(at.x, at.z, roadsM + 200).flatMap(waysOfStreet).filter((way) => isWithin(way, at, roadsM + 200) && isBare(way, map)), sketches = turnedLines(bare), isStray = strayStops(bare)
     yield
     const wet = createWater(own, isInLake), isWet = (p: Flat) => wet(turned(p)), spots = flipped.flatMap((tile) => tile.spots).filter((spot) => isIn(turned(spot.at), thingsM)), { gates, aprons } = entrancesOf(spots, ways, (p) => { const { x, z } = turned(p); return tiles?.covers(x, z) ?? false }, isWet)
     const isYard = yardsOf(own), isFree = (p: Flat, spareM: number) => { const q = turned(p); return !room.touches(p, spareM) && !room.isGate?.(p) && !isYard(q) && !map.touches(q.x, q.z, spareM) && !wet(q) && !isBuilt(q) && !isStood(q, 2.4) }
@@ -240,6 +246,7 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
     // 资料画全的地方归真实的楼和树；再远一点真的还没摆，先留着示意的
     const isTaken = (p: Flat) => (tiles?.covers(p.x, p.z) ?? false) && isIn(p, roadsM)
     if (cells.size > MOST_CELLS) cells.clear()
+    // 候车亭只跟着画出来的示意街道：街没画，亭子就不留在田里
     for (const street of plan.near(at.x, at.z, blocksM)) for (let m = 50; m < street.lengthM + 50; m += 100) {
       if (!isIn(pointOn(street, Math.min(m, street.lengthM)), blocksM)) continue
       const cell = frontsOf(street, m - 50, Math.min(street.lengthM, m + 49), plan, cells)
@@ -247,7 +254,7 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
       // 楼身让了路，压在它上面的机房和塔楼也不留在半空
       for (const block of cell.blocks) if (isFit(block) && !(block.baseM > 0 && lost.some((low) => low.baseM < block.baseM && Math.hypot(low.x - block.x, low.z - block.z) < Math.max(low.eastWestM, low.northSouthM) / 2))) blocks.push(block)
       for (const tree of cell.trees) if (isIn(tree, TREES_M) && !isTaken(tree) && !map.touches(tree.x, tree.z, 1.5) && !isOnTrack(tree)) trees.push(tree)
-      for (const prop of cell.props) if (isIn(prop, PROPS_M) && prop.kind !== 'lamp' && !tiles?.covers(prop.x, prop.z) && !map.touches(prop.x, prop.z, Math.max(prop.alongM, prop.acrossM) / 2 + 3) && !isOnTrack(prop)) props.push(prop)
+      for (const prop of cell.props) if (isIn(prop, PROPS_M) && prop.kind !== 'lamp' && !isStray(prop) && !tiles?.covers(prop.x, prop.z) && !map.touches(prop.x, prop.z, Math.max(prop.alongM, prop.acrossM) / 2 + 3) && !isOnTrack(prop)) props.push(prop)
       yield
     }
     // 相邻两次取格子会重复一格，同一份只摆一次

@@ -86,9 +86,10 @@ export function reachedFrom(files: readonly string[]): Set<string> {
   return seen
 }
 
-const AGAIN = fileURLToPath(new URL('../src/line/again.ts', import.meta.url))
+const AGAIN = fileURLToPath(new URL('../src/line/again.ts', import.meta.url)), [KIND, VERSION] = SCHEMA.split('/')
+/** 名号和版本分开给：脚本里出现整串，就说明资料混进来了 */
 const reader = (ref: string, file: string, label: string): string => `import { takeData } from ${JSON.stringify(AGAIN)}
-const data = await takeData(import.meta.ROLLUP_FILE_URL_${ref}, '${label}没有读到（${file}.json）', (schema, own) => schema === '${SCHEMA}' && own.name === '${file}')
+const data = await takeData(import.meta.ROLLUP_FILE_URL_${ref}, '${label}没有读到（${file}.json）', (schema, own) => { const [kind, version, more] = schema.split('/'); return kind === '${KIND}' && version === '${VERSION}' && more === undefined && own.name === '${file}' })
 export default data.own`
 const WORLD = /\/src\/world\/([\w-]+)\.ts$/, TEXT = /\/src\/ui\/text\.([\w-]+)\.zh\.ts$/
 

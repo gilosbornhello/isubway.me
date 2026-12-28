@@ -13,7 +13,8 @@ test('全网每条交路每一站都按资料画对侧，通过不停的站也�
     // 用驾驶时真正的站台样子，立柱、雨棚、长椅都算进面数
     const route = routes.route(id), { lookOf } = looksFor(route.info, undefined), path = createRoutePath(route, heights.along(id), berthAt(id), stops.map(({ station }) => lookOf(station)))
     const exterior = createExterior({ path, vehicle: shapeOf(fleetOf(id)), uniforms: createCityUniforms() })
-    for (const { station, m } of stops) {
+    for (const [i, { station }] of stops.entries()) {
+      const m = path.stopsM[i] ?? assert.fail() // 画面照这份立站台
       exterior.update({ frontM: m, doorProgress: 0, origin: path.frame.at(m), ...IN })
       const drawn = sidesIn(yellowOf(pointsOf(exterior.way, path, m))), wanted = wantedAt(id, station)
       if (drawn !== wanted) wrong.push(`${id} ${station} 要 ${wanted} 画了 ${drawn}`)

@@ -47,7 +47,7 @@ export function pilotOf(rules: MetroRules, assist = false): (now: MetroSnapshot,
     }
     if (tick % DECIDE_TICKS === 0) {
       // 自己进站：快停时松到三成，停得不冲
-      if (!assist && needMs2 >= (v > 3 ? 0.65 : 0.3)) isBraking = true
+      if (!assist && needMs2 >= (v > 3 ? rules.assistMs2 : 0.3)) isBraking = true
       const station = isBraking ? needMs2 : 0, slow = sight.shouldBrake ? sight.needMs2 : 0, ms2 = Math.max(station, slow)
       if (ms2 > 0) handle = -Math.min(1000, Math.round(ms2 / rules.serviceBrakeMs2 * 1000))
       else if (sight.isNear || v * 3.6 > sight.limitKmh - 3) handle = 0

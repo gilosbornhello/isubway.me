@@ -114,6 +114,50 @@ const lowOf = (network: Pick<CityNetwork, 'tracks' | 'routes'>, rise: TrackRise)
   const heights = createTrackHeights(network, rise), own = new Map(network.routes.flatMap(({ id, tracks }) => { const at = heights.along(id); return tracks.map((track) => [track, (m: number) => at(heights.startOf(id, track) + m)] as const) }))
   return (track, m) => own.get(track)?.(m)
 }
+/** 横路压在隧道顶上、坡又爬得早的地方，先只给这几座城算。别的城照旧 */
+const TOPPED: readonly string[] = ['shanghai']
+/** 轨面在路面下这么深才算在洞里，见 track-settle.ts 的 PORTAL_M */
+const TOPPED_M = -5.39
+/** 从路边再往外多远也要在洞里：人行道、轨道的地盘，加上 street-clear.ts 每 30 m 才量一次高低。不够远的话路仍会被断开 */
+const BESIDE_M = 40
+/** 地面上走汽车的路从隧道顶上过，轨面却已经爬得很浅：真实的坡在洞外。桥上、隧道里的路和只走人的不算 */
+export function toppedOf({ tracks, routes }: Pick<CityNetwork, 'tracks' | 'routes'>, roads: readonly RealRoad[], lowAt: LowAt): [number, number][] {
+  const sides = roads.flatMap((road): Side[] => (road.tunnel || road.bridge || WALKED.has(road.class) ? [] : road.points.flatMap((b, i): Side[] => { const a = road.points[i - 1]; return a ? [[a, b, road]] : [] })))
+  const longOf = tracks.map(({ points }) => { const path = pathPoints(points); return path.reduce((m, b, i) => { const a = path[i - 1]; return a ? m + Math.hypot(b.x - a.x, b.z - a.z) : m }, 0) })
+  /** 出了这一段的头尾，就落到前后接着的那几段上 */
+  const placed = (track: number, m: number): [number, number][] => {
+    const by = m < 0 ? -1 : m > (longOf[track] ?? 0) ? 1 : 0
+    if (by === 0) return [[track, Math.round(m)]]
+    const next = new Set(routes.flatMap(({ tracks: own }) => own.flatMap((each, i) => (each === track ? own.slice(Math.max(0, i + by), i + by + 1) : []))))
+    return [[track, by < 0 ? 0 : Math.round(longOf[track] ?? 0)], ...[...next].map((own): [number, number] => { const longM = longOf[own] ?? 0; return [own, Math.round(Math.max(0, Math.min(longM, by < 0 ? longM + m : m - (longOf[track] ?? 0))))] })]
+  }
+  const found = tracks.flatMap(({ structure, points }, track) => {
+    const out: [number, number][] = []
+    if (structure !== 'underground') return out
+    let fromM = 0
+    pathPoints(points).forEach((b, i, all) => {
+      const a = all[i - 1]
+      if (!a) return
+      const longM = Math.hypot(b.x - a.x, b.z - a.z)
+      for (const [c, d, road] of sides) {
+        if (Math.max(c.x, d.x) < Math.min(a.x, b.x) || Math.min(c.x, d.x) > Math.max(a.x, b.x) || Math.max(c.z, d.z) < Math.min(a.z, b.z) || Math.min(c.z, d.z) > Math.max(a.z, b.z)) continue
+        const t = crossing(a, b, c, d), m = t === null ? 0 : fromM + longM * t
+        if (t === null) continue
+        const own = [-1, 0, 1].flatMap((k) => placed(track, m + k * (road.widthM / 2 + BESIDE_M)))
+        if (own.some(([on, at]) => (lowAt(on, at) ?? -Infinity) > TOPPED_M)) out.push(...own)
+      }
+      fromM += longM
+    })
+    return out
+  })
+  return [...new Map(found.map((own) => [own.join(), own] as const)).values()].sort((p, q) => p[0] - q[0] || p[1] - q[1])
+}
+/** 伸到洞外的那几点要是把哪座站压低了，那几条交路就不往洞外伸：站台高低先定，路断着也不动站 */
+function keepStops(network: Pick<CityNetwork, 'tracks' | 'routes'>, rise: TrackRise, topped: readonly (readonly [number, number])[]): (readonly [number, number])[] {
+  const was = createTrackHeights(network, rise), now = createTrackHeights(network, { ...rise, topped })
+  const moved = new Set(network.routes.filter(({ id, stops }) => stops.some(({ m }) => Math.abs(now.along(id)(m) - was.along(id)(m)) > 0.005)).flatMap(({ tracks }) => tracks))
+  return topped.filter(([track]) => network.tracks[track]?.structure === 'underground' || !moved.has(track))
+}
 /** 路堑中间写着隧道的短短一段，轨面和路堑一样浅，不盖顶就画成了敞口的槽，上面的街也断了。整段盖上 */
 export function shortTunnels({ tracks, routes }: Pick<CityNetwork, 'tracks' | 'routes'>, lowAt: LowAt): [number, number, number][] {
   const between = new Set(routes.flatMap(({ tracks: own }) => own.filter((track, i) => tracks[track]?.structure === 'underground' && [own[i - 1], own[i + 1]].every((next) => next !== undefined && tracks[next]?.isCutting))))
@@ -159,6 +203,24 @@ function heldOf(city: string, { tracks }: CityNetwork): { readonly sources: Held
   return { sources, held: held.flatMap(({ ways, heightM }) => ways.map((way): [number, number] => { const track = tracks.findIndex((own) => own.way === way); if (track < 0) throw new Error(`${city} 线网里没有路径 ${way}`); return [track, heightM] })) }
 }
 
+interface Dip { readonly name: string; readonly ways: readonly number[]; readonly at: readonly [x: number, z: number]; readonly lowM: number; readonly usualM: number; readonly speedKmh: number; readonly sagMs2: number; readonly crestMs2: number }
+/** 压低的一截：离最低处 awayM 的地方轨面多高。先凹后凸两段抛物线接起来，中间没有折角；toM 以外就是平常的高度 */
+export function dipOf({ lowM, usualM, speedKmh, sagMs2, crestMs2 }: Pick<Dip, 'lowM' | 'usualM' | 'speedKmh' | 'sagMs2' | 'crestMs2'>): { readonly toM: number; readonly most: number; readonly at: (awayM: number) => number } {
+  const speedMs = speedKmh / 3.6, sag = sagMs2 / speedMs ** 2, crest = crestMs2 / speedMs ** 2, sagM = Math.sqrt(2 * (usualM - lowM) / (sag + sag * sag / crest)), toM = sagM * (1 + sag / crest)
+  return { toM, most: sag * sagM, at: (awayM) => { const m = Math.abs(awayM); return m >= toM ? usualM : m <= sagM ? lowM + sag * m * m / 2 : usualM - crest * (toM - m) ** 2 / 2 } }
+}
+/** 从公路桥底下过、要压低轨面的地方，手写在 source/supplements/track-dips.json。目前只有上海有 */
+export function dipsOf(city: string, { tracks }: Pick<CityNetwork, 'tracks'>): { readonly sources: Held['sources']; readonly spans: [track: number, line: [atM: number, heightM: number][]][] } {
+  const file = cityUrl(city, 'source/supplements/track-dips.json'), EVERY_M = 12.5
+  if (!existsSync(file)) return { sources: {}, spans: [] }
+  const { sources, dips } = JSON.parse(readFileSync(file, 'utf8')) as { readonly sources: Held['sources']; readonly dips: readonly Dip[] } // 数和来源由 track-dips.test.ts 查
+  return { sources, spans: dips.flatMap((dip) => dip.ways.map((way): [number, [number, number][]] => {
+    const track = tracks.findIndex((own) => own.way === way), { m, awayM } = footOn(pathPoints(tracks[track]?.points ?? []), { x: dip.at[0], z: dip.at[1] }), own = dipOf(dip), count = Math.ceil(own.toM / EVERY_M)
+    if (track < 0 || awayM > 20) throw new Error(`${city} ${dip.name}：线网里没有路径 ${way}，或者离得太远`)
+    return [track, Array.from({ length: count * 2 + 1 }, (_, i): [number, number] => { const by = own.toM * (i / count - 1); return [Math.round((m + by) * 10) / 10, Math.round(own.at(by) * 1000) / 1000] })]
+  })) }
+}
+
 /** 有轨电车和路平交的地方。轨面离路面不到 LEVEL_M、横着过、路不是桥才算。现场什么样子没有查到，全部推定 */
 const LEVEL_M = 1.5
 /** 上海那一份配车写法不同，没有这一项 */
@@ -193,7 +255,8 @@ export function riseText(city: string): string {
   const json = (name: string): unknown => JSON.parse(readFileSync(cityUrl(city, `${name}.json`), 'utf8')), problems: string[] = []
   const tiles = decodeAll(readStreetFiles(fileURLToPath(cityUrl(city, 'streets'))), problems)
   if (problems.length > 0) throw new Error(problems.join('\n'))
-  const network = json('network') as CityNetwork, spanned = spanSourceOf(city), spans = spanned ? spansOf(spanned.bridges, network.tracks) : [], { sources, held } = heldOf(city, network), graded = gradesOf(city), { schema, ...rise } = riseOf(network, json('metro-fleets'), [...new Map(tiles.flatMap(({ roads }) => roads.map((road) => [road.id, road] as const))).values()], tiles.flatMap(({ areas }) => areas.flatMap(({ kind, ring }) => (kind === 'water' ? [ring] : []))), Object.fromEntries(Object.entries(graded.lines).map(([line, { value }]) => [line, value])))
+  const network = json('network') as CityNetwork, spanned = spanSourceOf(city), dipped = dipsOf(city, network), spans = [...(spanned ? spansOf(spanned.bridges, network.tracks) : []), ...dipped.spans], { sources, held } = heldOf(city, network), graded = gradesOf(city), allRoads = [...new Map(tiles.flatMap(({ roads }) => roads.map((road) => [road.id, road] as const))).values()], { schema, ...plain } = riseOf(network, json('metro-fleets'), allRoads, tiles.flatMap(({ areas }) => areas.flatMap(({ kind, ring }) => (kind === 'water' ? [ring] : []))), Object.fromEntries(Object.entries(graded.lines).map(([line, { value }]) => [line, value])))
+  const before = { schema, ...plain, held, spans }, topped = TOPPED.includes(city) ? keepStops(network, before, toppedOf(network, allRoads, lowOf(network, before))) : [], rise = { ...plain, ...(topped.length > 0 && { topped }) }
   const fleets = json('metro-fleets'), hasTram = network.routes.some(({ id }) => isTram(fleets, id)), wanted = overSource(city), isDressed = rise.cuts !== undefined || hasTram || wanted !== null, style = cityUrl(city, 'street-style.json')
   // 路画多宽跟着这座城的街道样子走
   if (isDressed) dressCity(existsSync(style) ? JSON.parse(readFileSync(style, 'utf8')) as StreetStyle : null) // 格式由 street-style.test.ts 查
@@ -208,11 +271,11 @@ export function riseText(city: string): string {
   if (isDressed) dressCity(null)
   const head = {
     schema, version: '1.0.0',
-    note: `轨道画多高用的两样，全部是推定，不是实测。platforms 是每条线的站台从停车点往后、往前多少米，这一段轨道放平。roads 是轨道桥底下真有路的地方：[线网包 tracks 的下标, 离这段轨道起点多少米, car 走汽车或 walk 只走人和自行车]，那里抬到够净高。waters 是露天轨道跨过的水面：[tracks 的下标, 从多少米, 到多少米]，贴着地的一段画成小桥。${rise.cuts ? 'cuts 是路堑上面有横路的地方：[tracks 的下标, 离这段轨道起点多少米]。lids 是那里的平桥盖住的一截：[tracks 的下标, 从多少米, 到多少米]，宽窄照画出来的路和人行道；路堑中间的短隧道整段盖上。' : ''}${gates.length > 0 ? 'gates 是有轨电车的平交道口：[tracks 的下标, 离这段轨道起点多少米, 车行道半宽, 人行道宽, 路往右走 1 m 沿轨道往前几米]。' : ''}${overs.length > 0 ? 'overs 是贴地的轨道上面抬起来过去的路：[由哪几条路连成, 桥面中线]，中线每五个数一点，都是和上一点的差：x、z、桥面高、半宽（0.1 m）、车道数（总是 0，路面另画）。哪条路在上面过照资料，高度和坡是推定。' : ''}${rise.grades ? 'grades 是查到的各线最大坡度，‰，画面最陡 40‰；没列的线照推定的 30‰。逐条依据见 source/supplements/track-grades.json。' : ''}${held.length > 0 ? 'held 是地图写高架、另一份公开资料写地面线的短桥：[tracks 的下标, 轨面高 m]，先不抬，依据见 source/supplements/track-held.json。' : ''}${spans.length > 0 ? 'spans 是过江大桥上的股道：[tracks 的下标, [[离起点多少米, 轨面高 m], …]]，由 source/supplements/river-bridges.json 按位置算出。' : ''}`,
+    note: `轨道画多高用的两样，全部是推定，不是实测。platforms 是每条线的站台从停车点往后、往前多少米，这一段轨道放平。roads 是轨道桥底下真有路的地方：[线网包 tracks 的下标, 离这段轨道起点多少米, car 走汽车或 walk 只走人和自行车]，那里抬到够净高。waters 是露天轨道跨过的水面：[tracks 的下标, 从多少米, 到多少米]，贴着地的一段画成小桥。${rise.cuts ? 'cuts 是路堑上面有横路的地方：[tracks 的下标, 离这段轨道起点多少米]。lids 是那里的平桥盖住的一截：[tracks 的下标, 从多少米, 到多少米]，宽窄照画出来的路和人行道；路堑中间的短隧道整段盖上。' : ''}${topped.length > 0 ? 'topped 是横路压在隧道顶上、离洞口又近的地方：[tracks 的下标, 离这段轨道起点多少米]。横路在地面、轨道在隧道里照地图；那里轨面低 5.4 m、坡脚挪到洞外多远都是推定。' : ''}${gates.length > 0 ? 'gates 是有轨电车的平交道口：[tracks 的下标, 离这段轨道起点多少米, 车行道半宽, 人行道宽, 路往右走 1 m 沿轨道往前几米]。' : ''}${overs.length > 0 ? 'overs 是贴地的轨道上面抬起来过去的路：[由哪几条路连成, 桥面中线]，中线每五个数一点，都是和上一点的差：x、z、桥面高、半宽（0.1 m）、车道数（总是 0，路面另画）。哪条路在上面过照资料，高度和坡是推定。' : ''}${rise.grades ? 'grades 是查到的各线最大坡度，‰，画面最陡 40‰；没列的线照推定的 30‰。逐条依据见 source/supplements/track-grades.json。' : ''}${held.length > 0 ? 'held 是地图写高架、另一份公开资料写地面线的短桥：[tracks 的下标, 轨面高 m]，先不抬，依据见 source/supplements/track-held.json。' : ''}${dipped.spans.length > 0 ? 'spans 是从公路桥底下过、轨面压低的一截：[tracks 的下标, [[离起点多少米, 轨面高 m], …]]，由 source/supplements/track-dips.json 按位置算出。' : spans.length > 0 ? 'spans 是过江大桥上的股道：[tracks 的下标, [[离起点多少米, 轨面高 m], …]]，由 source/supplements/river-bridges.json 按位置算出。' : ''}`,
     // 两份资料都有 design 这一条，留本工具自己的
-    sources: { ...spanned?.sources, design: { title: '本项目推定', publisher: '本项目', url: 'tools/city-rise.ts', date: '2026-12-25', accessed: '2026-12-25', scope: '由 metro-fleets.json 的车长、network.json 的轨道和 streets/ 的道路算出', licence: 'ODbL 1.0，© OpenStreetMap contributors', level: 'inferred' }, ...sources, ...graded.sources, ...wanted?.sources },
+    sources: { ...spanned?.sources, design: { title: '本项目推定', publisher: '本项目', url: 'tools/city-rise.ts', date: '2026-12-25', accessed: '2026-12-25', scope: '由 metro-fleets.json 的车长、network.json 的轨道和 streets/ 的道路算出', licence: 'ODbL 1.0，© OpenStreetMap contributors', level: 'inferred' }, ...sources, ...dipped.sources, ...graded.sources, ...wanted?.sources },
   }
-  return `{\n${Object.entries({ ...head, ...rise, ...(lids.length > 0 && { lids }), ...(gates.length > 0 && { gates }), ...(overs.length > 0 && { overs }), ...(held.length > 0 && { held }), ...(spans.length > 0 && { spans }) }).map(([key, value]) => `${JSON.stringify(key)}:${key === 'roads' || key === 'waters' || key === 'cuts' || key === 'lids' || key === 'gates' || key === 'overs' || key === 'spans' ? `[\n${(value as readonly unknown[]).map((own) => JSON.stringify(own)).join(',\n')}\n]` : JSON.stringify(value)}`).join(',\n')}\n}\n`
+  return `{\n${Object.entries({ ...head, ...rise, ...(lids.length > 0 && { lids }), ...(gates.length > 0 && { gates }), ...(overs.length > 0 && { overs }), ...(held.length > 0 && { held }), ...(spans.length > 0 && { spans }) }).map(([key, value]) => `${JSON.stringify(key)}:${key === 'roads' || key === 'waters' || key === 'cuts' || key === 'topped' || key === 'lids' || key === 'gates' || key === 'overs' || key === 'spans' ? `[\n${(value as readonly unknown[]).map((own) => JSON.stringify(own)).join(',\n')}\n]` : JSON.stringify(value)}`).join(',\n')}\n}\n`
 }
 /** 还没做的城没有这一份，照原来的画法 */
 export const readRise = (city: string): TrackRise | undefined => (hasRise(city) ? JSON.parse(readFileSync(cityUrl(city, 'track-rise.json'), 'utf8')) as TrackRise : undefined) // 格式由 track-rise.test.ts 查

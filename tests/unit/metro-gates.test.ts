@@ -189,6 +189,19 @@ test('门立在停准时的车门前面；停准才跟着车门开，停偏 2 �
   }
 })
 
+test('浦江线车门宽 1.98 米：站台门跟着放宽，对着新门位，上下的人从门洞里走', () => {
+  const { path, m, hall, doors, exterior, show, side, halfM } = sceneOf('pujiang-shendu-highway-to-huizhen-road', 'pujiang/puhang-road'), [own] = gateRows(path, hall, doors), shut = show(m, 0), open = show(m, 1)
+  assert.ok(own && own.centresM.length === 8)
+  assert.deepEqual(own.centresM, doors.map((back) => m - back).sort((a, b) => a - b))
+  const slid = shut.slice(0, 16).map((at, i) => at.distanceTo(open[i] ?? at))
+  assert.ok(slid.every((by) => Math.abs(by - (1.98 / 2 + 0.3)) < 0.02), slid.join())
+  const crowd = planMetroCrowd({ hall, doors, halfM, isTerminus: false }), nearM = hall.sides[0]?.nearM ?? 0
+  let through = 0
+  for (let nowS = 100; nowS < 130; nowS += 0.1) for (const { m: at, lateral } of metroPeopleAt(crowd, { frontM: hall.stopM, side, alignS: 100, openS: 102.5, closeS: 125 }, nowS)) if (Math.abs(lateral) < nearM + 0.4 && Math.abs(lateral) > halfM) { through++; assert.ok(Math.min(...doors.map((back) => Math.abs(hall.stopM - back - at))) < 0.99) }
+  assert.ok(through > 10, `${through}`)
+  exterior.dispose()
+})
+
 test('有对面站台的站，对面也有一整排门：两条线每座站都是', () => {
   for (const id of [NORTH, WEST]) {
     const path = styledPath(id), { doors } = layoutTrain(shapeOf(fleetOf(id)))

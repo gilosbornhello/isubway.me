@@ -88,10 +88,10 @@ function blockedStops(city: string, without: Without = {}): { readonly count: nu
   dressCity(style)
   layBridges(style?.bridges, network, plan)
   const heights = createTrackHeights(network, readRise(city)), open = openTracks(network, heights), sunk = openTracks(network, heights, METRO_LOW_M), tracks = levelled(open), bridges = bridgeRuns(tracks), own = drain(ownBridges(tracks, thinned, sunk))
-  const piers = own?.piers ?? piersAlong(bridges, { topM: 2, wideM: 2.4, thickM: 1.8 }).flatMap((pier, i) => { const spot = plan?.far.get(i); return spot ? standPier(pier, spot) : spot === null ? [] : [pier] })
+  const piers = own?.piers ?? piersAlong(bridges, { topM: 2, wideM: 2.4, thickM: 1.8, isEach: pack.isEach ?? false }).flatMap((pier, i) => { const spot = plan?.far.get(i); return spot ? standPier(pier, spot) : spot === null ? [] : [pier] })
   const metro = gridOf([...(own?.decks ?? metroDecks(bridges.map((line) => thinned(line)), [0, 0, 0])).flatMap(deckFaces), ...piers.flatMap(pierFaces)])
 
-  const tiles = new Map<string, StreetTile | null>(), cover = metroCover(open), beside = metroBeside(open), room = metroRoom(sunk), plans = new Map<string, { readonly plan: MainRailPlan; readonly near: ReturnType<typeof gridOf> }>()
+  const tiles = new Map<string, StreetTile | null>(), cover = metroCover(open), beside = metroBeside(open), room = metroRoom(city === 'shanghai' ? openTracks(network, heights, METRO_LOW_M, undefined, true) : sunk), plans = new Map<string, { readonly plan: MainRailPlan; readonly near: ReturnType<typeof gridOf> }>()
   const tileAt = (i: number, j: number): StreetTile | null => {
     const key = `${i}_${j}`, file = new URL(`${city}/streets/tiles/t${key}.bin`, DATA)
     if (!tiles.has(key)) tiles.set(key, existsSync(file) ? drain(decodeTile(inflateRawSync(readFileSync(file)), i, j)) : null)

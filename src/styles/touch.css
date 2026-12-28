@@ -73,6 +73,9 @@
   &:has(.hud-caption:not(:empty)) .zoom-hint { display: none; }
   & .metro-limit { right: var(--in-r); top: var(--y); box-sizing: border-box; width: var(--sign); min-width: 0; background: var(--glass); }
   & .metro-limit[data-tone='over'] { background: rgb(96 20 14 / 0.86); }
+  /* 三位数的限速：牌子放宽，一行放得下。两位数的不动 */
+  &:has(.metro-limit.is-wide) { --sign: 216px; }
+  & .is-wide :is(span, strong) { white-space: nowrap; }
   & .metro-pilot { left: var(--in-l); top: calc(var(--y) + 60px); background: var(--glass); }
   &:has(.metro-pilot:not([hidden])):has(.hud-message:is([data-tone='hint'], [data-tone='caution'], [data-tone='alarm'])) .hud-caption { left: calc(var(--in-l) + 250px); }
   & .duty-strip { right: var(--in-r); top: calc(var(--y) + 92px); background: var(--glass); }
@@ -175,6 +178,8 @@
     & .metro-limit-now span { font-size: 12px; }
     & .metro-limit-next { font-size: 12px; line-height: 1.3; }
     & .metro-limit-mode { display: none; }
+    &:has(.metro-limit.is-wide) { --sign: 164px; }
+    & .is-wide .metro-limit-level { padding: 0 3px; }
     & .metro-event { margin: 3px -8px -4px; padding: 3px 8px; }
     & .metro-event-now, & .metro-event-basis { max-width: none; font-size: 12px; }
     & .metro-pilot { top: calc(var(--y) + 49px); grid-template-columns: auto auto auto; gap: 6px; max-width: none; padding: 3px 6px; }

@@ -5,11 +5,13 @@ import type { Glyph, Glyphs } from './materials.ts'
 // 坐标：表心为原点，y 朝上，z 朝司机，单位 m。角度直接由读数算出，不缓动。
 
 export const GAUGE = { maxKmh: 90, sweepDeg: 240, faceM: 0.112, outerM: 0.124 } as const
+/** 每隔多少一条刻度、一条长刻度、一个数。磁浮的表到 450，照地铁那样每 5 一条就糊成一片 */
+export const stepsOf = (maxKmh: number): { readonly tick: number; readonly long: number; readonly number: number } => (maxKmh > 180 ? { tick: 10, long: 50, number: 50 } : { tick: 5, long: 10, number: maxKmh < 100 ? 10 : 20 })
 /** 刻度，0 在左下，顺时针到右下 */
-export const scaleOf = (maxKmh: number): number[] => Array.from({ length: maxKmh / 5 + 1 }, (_, i) => i * 5)
+export const scaleOf = (maxKmh: number): number[] => { const { tick } = stepsOf(maxKmh); return Array.from({ length: maxKmh / tick + 1 }, (_, i) => i * tick) }
 export const SCALE_KMH = scaleOf(GAUGE.maxKmh)
-/** 上限到 80 的车用原来的表，更快的换大刻度，红针不会顶到头。最大一档给 160 的市域车 */
-export const dialMaxKmh = (limitKmh: number): number => (limitKmh <= 80 ? GAUGE.maxKmh : limitKmh <= 100 ? 120 : limitKmh < 140 ? 140 : 180)
+/** 上限到 80 的车用原来的表，更快的换大刻度，红针不会顶到头。180 给 160 的市域车，450 给磁浮 */
+export const dialMaxKmh = (limitKmh: number): number => (limitKmh <= 80 ? GAUGE.maxKmh : limitKmh <= 100 ? 120 : limitKmh < 140 ? 140 : limitKmh < 180 ? 180 : 450)
 /** 会出现的速度码，见 docs/01 第 4.1 节 */
 export const CODES_KMH = [0, 20, 30, 45, 55, 65, 80] as const
 
@@ -179,14 +181,14 @@ function readoutOf(glyphs: Glyphs, maxKmh: number): TextQuad[] {
 
 /** 盘面上不动的东西。刻度排在最前面 */
 function printOf(glyphs: Glyphs, maxKmh: number): TextQuad[] {
-  const solid = glyphs.of('solid'), print = new Color(GAUGE_COLORS.print), quiet = new Color(GAUGE_COLORS.quiet), numberEvery = maxKmh < 100 ? 10 : 20
+  const solid = glyphs.of('solid'), print = new Color(GAUGE_COLORS.print), quiet = new Color(GAUGE_COLORS.quiet), steps = stepsOf(maxKmh)
   const needleAt = (kmh: number) => needleAngle(kmh, maxKmh)
   const at = (kmh: number, radius: number) => ({ x: radius * Math.sin(needleAt(kmh)), y: radius * Math.cos(needleAt(kmh)), z: Z.print })
   const ticks = scaleOf(maxKmh).map((kmh): TextQuad => {
-    const lengthM = kmh % 10 ? TICK.shortM : TICK.longM
-    return { glyph: solid, ...at(kmh, TICK.outerM - lengthM / 2), widthM: kmh % 10 ? 0.0014 : 0.0024, heightM: lengthM, turn: needleAt(kmh), color: print }
+    const lengthM = kmh % steps.long ? TICK.shortM : TICK.longM
+    return { glyph: solid, ...at(kmh, TICK.outerM - lengthM / 2), widthM: kmh % steps.long ? 0.0014 : 0.0024, heightM: lengthM, turn: needleAt(kmh), color: print }
   })
-  const numbers = scaleOf(maxKmh).filter((kmh) => kmh % numberEvery === 0).flatMap((kmh) => {
+  const numbers = scaleOf(maxKmh).filter((kmh) => kmh % steps.number === 0).flatMap((kmh) => {
     const centre = at(kmh, maxKmh > 140 ? NUMBER.fastRadiusM : NUMBER.radiusM), letters = [...String(kmh)]
     return digitRow(glyphs, letters.length, centre.x, centre.y, NUMBER.heightM, print, Z.print).map((quad, i): TextQuad => ({ ...quad, glyph: glyphs.of(`digit-${letters[i] ?? '0'}`) }))
   })

@@ -6,7 +6,7 @@ import { createShanghaiRoutes } from '../../src/line/shanghai-route.ts'
 import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { text } from '../../src/ui/text.zh.ts'
 import { createTrackHeights } from '../../src/world/city-heights.ts'
-import { createRoutePath, isRoofed, mouthAt, type ExteriorPath } from '../../src/world/exterior-path.ts'
+import { createRoutePath, elevatedAs, isRoofed, mouthAt, type ExteriorPath } from '../../src/world/exterior-path.ts'
 import { readRise } from '../../tools/city-rise.ts'
 
 // 资料写地下、画面里头上却敞着的一截，顶上写“进洞口”。由画面有没有洞顶来定，不认哪座城。
@@ -68,6 +68,36 @@ test('上海每个洞口，进、出两个方向都写对', (t) => {
   t.diagnostic([...counts].filter(([, { mouth, exit }]) => mouth + exit > 0).map(([line, { mouth, exit }]) => `${line} 号线进 ${mouth} 出 ${exit}`).join('；'))
   if (odd.length > 0) t.diagnostic(`两头一样的：${odd.join('；')}`)
   assert.deepEqual(wrong, [])
-  assert.ok([...counts.values()].reduce((sum, { mouth }) => sum + mouth, 0) > 5)
-  assert.ok([...counts.values()].reduce((sum, { exit }) => sum + exit, 0) > 5)
+  // 原来各 7 处。少掉的两处：3 号线铁力路边上富锦路、同济高架路底下，17 号线汇金路东边约 400 米崧泉路底下。路从隧道顶上过，坡挪到了洞外，洞里不再敞着
+  assert.equal([...counts.values()].reduce((sum, { mouth }) => sum + mouth, 0), 5)
+  assert.equal([...counts.values()].reduce((sum, { exit }) => sum + exit, 0), 5)
+})
+test('地图写高架、画面在槽里的写“路堑”，埋进洞的写“地下”，桥上照旧写“高架”', () => {
+  assert.deepEqual([text.atlas.structure.cutting, text.metro.structure.cutting], ['路堑', '路堑'])
+  assert.match(text.zoom.mouth, /“路堑”.*资料写高架.*推定/)
+  assert.deepEqual([-40, -10, 20, 50, 90, 140].map((m) => elevatedAs(slope(), m)), ['elevated', 'elevated', 'cutting', 'cutting', 'cutting', 'underground'])
+})
+test('别的城市照地图写“高架”，说明里也不提路堑，和第一批一样', () => {
+  resetCity({ id: 'newyork', files: {} })
+  try {
+    assert.deepEqual([-40, 20, 90, 140].map((m) => elevatedAs(slope(), m)), Array.from({ length: 4 }, () => 'elevated'))
+    assert.doesNotMatch(text.zoom.mouth, /路堑/)
+  } finally { resetCity() }
+})
+test('上海地图写高架的地方，轨面低过地面的都不写“高架”，高出地面的都写“高架”', (t) => {
+  const network = read('shanghai/network.json') as ShanghaiNetwork, heights = createTrackHeights(network, readRise('shanghai')), routes = createShanghaiRoutes(network), wrong: string[] = [], cuts: string[] = []
+  for (const { id, lengthM } of network.routes) {
+    const route = routes.route(id), path = createRoutePath(route, heights.along(id))
+    let fromM: number | null = null
+    for (let m = 0; m <= lengthM + 2; m += 2) {
+      const isElevated = m <= lengthM && route.poseAt(m).structure === 'elevated', said = isElevated ? elevatedAs(path, m) : null, depthM = path.groundY - path.frame.at(m).y
+      // 画槽按 6 m 一格，刚过路面的那一格里两种写法都说得通，差不到 0.3 m
+      if (isElevated && Math.abs(depthM) > 0.3 && (said !== 'elevated') !== (depthM > 0)) wrong.push(`${id} ${m} m 低 ${depthM.toFixed(1)} m 写 ${said}`)
+      if (said !== null && said !== 'elevated') fromM ??= m
+      else if (fromM !== null) { cuts.push(`${id} ${fromM}–${m - 2} m`); fromM = null }
+    }
+  }
+  t.diagnostic(cuts.join('；'))
+  assert.deepEqual(wrong, [])
+  assert.ok(cuts.length > 0, '上海该有几处挪进槽里的坡')
 })

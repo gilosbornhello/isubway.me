@@ -1,5 +1,5 @@
 import config from '../../data/dwell/dwell.json'
-import { cityId } from './city-facts.ts'
+import { cityId, isShanghai } from './city-facts.ts'
 import type { ShanghaiRoutes } from './shanghai-route.ts'
 
 // 每站停多久。各城的数很少，放在一份 data/dwell/dwell.json 里，没有另写的城用 default。
@@ -26,6 +26,9 @@ export function dwellSourceOf({ source }: CityDwell): DwellSource {
   if (!own) throw new Error(`没有来源 ${source}`)
   return own
 }
+
+/** 参考时分要不要在短区间少留余量，见 TripSetup。只有上海逐段核过，别的城照旧 */
+export const easesHere = (): { readonly eased?: true } => (isShanghai() ? { eased: true } : {})
 
 /** 依次停的几站各停多久。能坐到几条线照换乘资料数，连自己在内；要出站走过去的不算，那样换车的人不会挤在这个站台上 */
 export function dwellsOf(routes: Pick<ShanghaiRoutes, 'transfersAt'>, stations: readonly string[], city?: string): number[] {

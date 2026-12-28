@@ -1,6 +1,6 @@
 import { Color, Group, Mesh, PlaneGeometry, type BufferGeometry, type Material } from 'three'
 import { createSolids, roundedRect, slab } from './cab.ts'
-import { createTextQuads, dialMaxKmh, digitRow, GAUGE_COLORS, needleAngle, scaleOf, setDigits, type GaugeMaterials, type GaugeReading, type SpeedGauge, type TextQuad } from './gauges.ts'
+import { createTextQuads, dialMaxKmh, digitRow, GAUGE_COLORS, needleAngle, scaleOf, setDigits, stepsOf, type GaugeMaterials, type GaugeReading, type SpeedGauge, type TextQuad } from './gauges.ts'
 import type { Glyphs } from './materials.ts'
 
 // 屏幕式速度表：车速、允许速度、目标速度和到目标点的距离。版面是自己排的示意，不照任何一种车载屏。
@@ -21,12 +21,12 @@ const Z = { print: 0.0004, limit: 0.0008, target: 0.0011, speed: 0.0014 } as con
 const AMBER = 0xffb02e
 
 function printOf(glyphs: Glyphs, maxKmh: number): TextQuad[] {
-  const solid = glyphs.of('solid'), print = new Color(GAUGE_COLORS.print), quiet = new Color(GAUGE_COLORS.quiet), z = Z.print
+  const solid = glyphs.of('solid'), print = new Color(GAUGE_COLORS.print), quiet = new Color(GAUGE_COLORS.quiet), z = Z.print, steps = stepsOf(maxKmh), numberKmh = Math.max(20, steps.number)
   const at = (kmh: number, radiusM: number) => { const angle = needleAngle(kmh, maxKmh); return { x: RING.x + radiusM * Math.sin(angle), y: RING.y + radiusM * Math.cos(angle), z } }
   // 圆弧由一小段一小段拼成，刻度朝里
   const arc = Array.from({ length: 48 }, (_, i): TextQuad => { const kmh = (i + 0.5) / 48 * maxKmh; return { glyph: solid, ...at(kmh, RING.outerM), widthM: 0.0084, heightM: 0.0016, turn: needleAngle(kmh, maxKmh), color: quiet } })
-  const ticks = scaleOf(maxKmh).filter((kmh) => kmh % 10 === 0).map((kmh): TextQuad => ({ glyph: solid, ...at(kmh, RING.outerM - RING.tickM / 2), widthM: 0.0018, heightM: RING.tickM, turn: needleAngle(kmh, maxKmh), color: print }))
-  const numbers = scaleOf(maxKmh).filter((kmh) => kmh % 20 === 0).flatMap((kmh) => {
+  const ticks = scaleOf(maxKmh).filter((kmh) => kmh % steps.long === 0).map((kmh): TextQuad => ({ glyph: solid, ...at(kmh, RING.outerM - RING.tickM / 2), widthM: 0.0018, heightM: RING.tickM, turn: needleAngle(kmh, maxKmh), color: print }))
+  const numbers = scaleOf(maxKmh).filter((kmh) => kmh % numberKmh === 0).flatMap((kmh) => {
     const { x, y } = at(kmh, RING.outerM - 0.022), letters = [...String(kmh)]
     return digitRow(glyphs, letters.length, x, y, 0.0125, print, z).map((quad, i): TextQuad => ({ ...quad, glyph: glyphs.of(`digit-${letters[i] ?? '0'}`) }))
   })
@@ -63,6 +63,8 @@ export function createScreenGauge(materials: GaugeMaterials, glyphs: Glyphs): Sp
   const amber = new Color(AMBER), white = new Color(0xf6f8f4)
   const readout = add('readout', createTextQuads([
     ...digitRow(glyphs, 3, RING.x, RING.y + 0.001, 0.042, white, Z.print), ...digitRow(glyphs, 3, 0.069, -0.098, 0.02, amber, Z.print), ...digitRow(glyphs, 4, -0.127, 0.064, 0.0205, amber, Z.print),
+    // 一万米以上的第五位，排在那四位左边。磁浮一站三十公里，停在 9999 会让人以为快到了
+    ...digitRow(glyphs, 1, -0.1581, 0.064, 0.0205, amber, Z.print),
   ]), materials.text)
   /** 绕圆心转的一条，朝正上方画 */
   const hand = (name: string, fromM: number, toM: number, widthM: number, hex: number, z: number): Mesh => {
@@ -97,7 +99,9 @@ export function createScreenGauge(materials: GaugeMaterials, glyphs: Glyphs): Sp
       if (ahead) bar.scale.y = Math.max(1e-4, barY(ahead.aheadM))
       setDigits(readout.geometry, glyphs, 0, 3, String(Math.round(speedKmh)))
       setDigits(readout.geometry, glyphs, 3, 3, ahead ? String(Math.round(ahead.kmh)) : '')
-      setDigits(readout.geometry, glyphs, 6, 4, ahead ? String(Math.min(9999, Math.max(0, Math.round(ahead.aheadM)))) : '')
+      const metres = ahead ? String(Math.max(0, Math.round(ahead.aheadM))) : ''
+      setDigits(readout.geometry, glyphs, 6, 4, metres)
+      setDigits(readout.geometry, glyphs, 10, 1, metres.slice(0, -4))
     },
     dispose() { for (const geometry of geometries) geometry.dispose() },
   }

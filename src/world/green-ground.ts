@@ -4,6 +4,7 @@ import { areaGeometry, type Flat, type Ribbon, type Rgb } from './city-geometry.
 import { BANK_M, GROUND, HALF_STREET_M } from './city-ground.ts'
 import { FLAT, make, type CityUniforms } from './city-material.ts'
 import { HERE, SHANGHAI } from './green-species.ts'
+import { isShanghai } from '../line/city-facts.ts'
 import { LAID, laid } from './ground-style.ts'
 import { pale, patchy, snowOn } from './snow.ts'
 
@@ -24,6 +25,7 @@ const soil = (): string => `
   uniform sampler2D grain; uniform float greenS; uniform vec3 zenith;
   ${CHILL()}
   vec4 grit(vec2 at, float sizeM) { return texture2D(grain, at / sizeM); }
+  float keen = 1.0; ${'' /* 缝和色差画几成：大广场调淡 */}
   float rim(float awayM, float halfM, float foot) { return (1.0 - smoothstep(halfM, halfM + foot * 0.8 + 0.01, abs(awayM))) * min(1.0, halfM * 2.6 / foot); }
   float inside(float awayM, float foot) { return smoothstep(-foot * 0.5 - 0.01, foot * 0.5 + 0.01, awayM); }
   vec3 turf(vec2 at, float foot) {
@@ -40,15 +42,15 @@ const soil = (): string => `
   ${'' /* 水泥地：一块块浇的，缝里发黑，角上有裂纹和水渍 */}
   vec3 slabs(vec2 at, float sizeM, float foot) {
     vec2 q = at / sizeM, f = abs(fract(q) - 0.5) * sizeM; vec4 near = grit(at, 1.1), broad = grit(at, 11.0);
-    vec3 c = vec3(0.725, 0.72, 0.695) * (0.92 + 0.13 * hash(floor(q))) * (0.93 + 0.14 * near.r) * (0.9 + 0.2 * broad.b);
-    c *= 1.0 - 0.3 * rim(sizeM * 0.5 - max(f.x, f.y), 0.02, foot);
-    return c * (1.0 - 0.18 * (1.0 - smoothstep(0.0, 0.035, broad.a)) * step(0.62, hash(floor(q) + 3.0)) * clear(0.2, foot));
+    vec3 c = vec3(0.725, 0.72, 0.695) * (0.985 + 0.13 * keen * (hash(floor(q)) - 0.5)) * (0.93 + 0.14 * near.r) * (1.0 + 0.2 * keen * (broad.b - 0.5));
+    c *= 1.0 - 0.3 * keen * rim(sizeM * 0.5 - max(f.x, f.y), 0.02, foot);
+    return c * (1.0 - 0.18 * keen * (1.0 - smoothstep(0.0, 0.035, broad.a)) * step(0.62, hash(floor(q) + 3.0)) * clear(0.2, foot));
   }
   ${'' /* 错缝铺的砖 */}
   vec3 paver(vec2 at, vec2 size, vec3 base, float foot) {
     vec2 q = at / size; q.x += 0.5 * mod(floor(q.y), 2.0); vec2 f = (0.5 - abs(fract(q) - 0.5)) * size; float near = grit(at, 0.7).r;
     float each = mix(0.5, hash(floor(q)), clear(size.y * 1.6, foot));
-    return base * (0.88 + 0.22 * each) * (0.95 + 0.1 * near) * (1.0 - 0.3 * max(rim(f.x, 0.011, foot), rim(f.y, 0.011, foot))) * (0.95 + 0.1 * grit(at, 7.0).b);
+    return base * (0.99 + 0.22 * keen * (each - 0.5)) * (0.95 + 0.1 * near) * (1.0 - 0.3 * keen * max(rim(f.x, 0.011, foot), rim(f.y, 0.011, foot))) * (0.95 + 0.1 * grit(at, 7.0).b);
   }
   ${'' /* 大片硬地：六米一道分仓缝，二十四米一道宽缝；一块块深浅不同，有补过的、压出车辙的、滴了油的 */}
   vec3 aged(vec3 c, vec2 p, float foot) {
@@ -59,6 +61,11 @@ const soil = (): string => `
     c = mix(c, c * mix(0.86, 1.06, step(0.09, pick)), inside(min(patch_.x, patch_.y), foot) * has);
     float rut = abs(abs(fract((p.y + noise(p / 43.0) * 13.0) / 31.0) - 0.5) * 31.0 - 0.95); c *= 1.0 - 0.13 * (1.0 - smoothstep(0.12, 0.5, rut)) * (0.4 + 0.6 * noise(p / 9.0)) * clear(1.6, foot);
     return c * (1.0 - 0.14 * smoothstep(0.62, 0.9, noise(p / 1.7 + 60.0)) * smoothstep(0.5, 0.75, noise(p / 21.0 + 13.0)) * clear(2.0, foot));
+  }
+  ${'' /* 一公顷以上的大广场：整片一个颜色，按自己的长宽均分成十二米上下的大格，格线和深浅都很淡 */}
+  vec3 calm(vec3 c, vec2 p, vec2 halfM, float foot) {
+    vec2 each = halfM * 2.0 / max(vec2(1.0), floor(halfM / 6.0 + 0.5)), q = (p + halfM) / each, in_ = (0.5 - abs(fract(q) - 0.5)) * each;
+    return c * (1.0 + 0.03 * (hash(floor(q)) - 0.5) * clear(12.0, foot) + 0.03 * (noise(p / 60.0) - 0.5)) * (1.0 - 0.14 * max(rim(in_.x, 0.15, foot), rim(in_.y, 0.15, foot)));
   }
   vec3 earth(vec2 at) { vec4 near = grit(at, 1.6); vec3 c = mix(vec3(0.53, 0.45, 0.335), vec3(0.67, 0.6, 0.465), near.b * 0.6 + near.r * 0.4) * (0.86 + 0.28 * grit(at, 17.0).b); return ${snowOver('c')}; }
   vec3 pebbles(vec2 at, float foot) { vec4 near = grit(at, 0.8); return mix(vec3(0.4, 0.385, 0.365), vec3(0.72, 0.7, 0.665), near.a * 0.55 + near.r * 0.45); }
@@ -241,6 +248,8 @@ const PAVED = OPEN + 1
 const SKINS = ['drive', 'dirt', 'dock', 'lawn', 'pad', 'apron'] as const
 export type Skin = (typeof SKINS)[number]
 const skinCode = (skin: Skin): number => PAVED + 1 + SKINS.indexOf(skin)
+/** 大广场，见 Plot 的 frame */
+const CALM = PAVED + 1 + SKINS.length
 /** 一格里哪些没有地块的地方算城里：横竖每 stepM 米一个数，1 是，0 露出底下的地面。many 是一排几个数 */
 export interface Paving { readonly west: number; readonly north: number; readonly stepM: number; readonly many: number; readonly shares: readonly number[]; /** 楼挨得多密，硬地跟着它铺；不给就照 shares */ readonly dense?: readonly number[]; /** 离水边和高速路多少米，GRASS_M 以内留着草 */ readonly grassy: readonly number[] }
 export const GRASS_M = 40
@@ -260,7 +269,7 @@ export function pavingGeometry({ west, north, stepM, many, shares: town, dense =
 }
 /** 边上镶一道：水边是石砌的驳岸，朝外；铁路用地的道砟也朝外铺出去一点，盖住轨道边的草；别处是路缘，朝里 */
 const RIM_M: Readonly<Partial<Record<AreaKind, number>>> = { water: 2.6, railway: 5, park: -0.24, garden: -0.24, pitch: -0.3, parking: -0.24, plaza: -0.35, grass: -0.18 }
-export interface Plot { readonly kind: AreaKind; /** 用地里面的场地，画法照它，不照 kind */ readonly skin?: Skin; /** 地大楼少的：多数是草地，只有几片停车场和小院 */ readonly isOpen?: boolean; /** 空着的大广场，里面什么也不排 */ readonly isBare?: boolean; /** 和铁路用地叠着的，要跟它一起后画 */ readonly isLate?: boolean; readonly ring: readonly Flat[]; readonly holes?: readonly (readonly Flat[])[]; /** 外圈每条边镶不镶边，不给就全镶 */ readonly rims?: readonly boolean[] }
+export interface Plot { readonly kind: AreaKind; /** 用地里面的场地，画法照它，不照 kind */ readonly skin?: Skin; /** 地大楼少的：多数是草地，只有几片停车场和小院 */ readonly isOpen?: boolean; /** 空着的大广场，里面什么也不排 */ readonly isBare?: boolean; /** 大广场：整片调淡，按这个外框分格。切成几块的共用一个，格线才接得上 */ readonly frame?: Frame; /** 和铁路用地叠着的，要跟它一起后画 */ readonly isLate?: boolean; readonly ring: readonly Flat[]; readonly holes?: readonly (readonly Flat[])[]; /** 外圈每条边镶不镶边，不给就全镶 */ readonly rims?: readonly boolean[] }
 export interface Frame extends Flat { readonly turnRad: number; readonly halfX: number; readonly halfZ: number }
 
 /** 顺着最长一条边摆正的外框：球场、车位和田垄都顺着它画 */
@@ -280,9 +289,9 @@ export function plotGeometry(plots: readonly Plot[], only?: 'banks' | 'rest'): B
   const parts = plots.flatMap((plot) => (plot.kind === 'water' || only === 'banks' ? [] : [{ ...plot, hasBody: true, hasRim: true }])), wet = plots.filter(({ kind }) => kind === 'water')
   if (only !== 'rest') parts.push(...wet.map((plot) => ({ ...plot, hasBody: false, hasRim: true })))
   if (only !== 'banks') parts.push(...wet.map((plot) => ({ ...plot, hasBody: true, hasRim: false })))
-  for (const { kind, skin, isOpen = false, ring, holes = [], rims, hasBody, hasRim } of parts) {
+  for (const { kind, skin, isOpen = false, frame: own, ring, holes = [], rims, hasBody, hasRim } of parts) {
     if (ring.length < 3) continue
-    const frame = frameOf(ring), c = Math.cos(frame.turnRad), s = Math.sin(frame.turnRad), code = skin ? skinCode(skin) : isOpen ? OPEN : KINDS.indexOf(kind), wide = skin ? undefined : RIM_M[kind]
+    const frame = own ?? frameOf(ring), c = Math.cos(frame.turnRad), s = Math.sin(frame.turnRad), code = skin ? skinCode(skin) : own ? CALM : isOpen ? OPEN : KINDS.indexOf(kind), wide = skin ? undefined : RIM_M[kind]
     const put = ({ x, z }: Flat, rimM: number): number => { const dx = x - frame.x, dz = z - frame.z; plan.push(dx * c + dz * s, dz * c - dx * s, frame.halfX, frame.halfZ); mark.push(code, rimM); return position.push(x, 0, z) / 3 - 1 }
     if (hasBody && skin && ring.length === 4) {
       // 场地都是顺着用地摆正的长方形，不必再三角化
@@ -347,8 +356,10 @@ export const plotMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uni
     return mix(mix(c, own, inside(edge, foot)), vec3(0.85, 0.84, 0.8), rim(edge, 0.11, foot));
   }
   ${'' /* 商场、写字楼门前：分格的铺装，两种颜色掺着 */}
-  vec3 forecourt(vec2 p, float foot) {
+  vec3 forecourt(vec2 p, vec2 halfM, float foot) {
     vec2 band = (0.5 - abs(fract(p / 7.2) - 0.5)) * 7.2; vec3 stone = mix(vec3(0.77, 0.745, 0.695), vec3(0.715, 0.715, 0.7), step(0.5, hash(floor(p / 14.4) + 2.0)));
+    ${'' /* 一公顷以上的照大广场调淡。照外框量。只对上海，下面的铺地也是 */}
+    ${isShanghai() ? `if (halfM.x * halfM.y > 2500.0) { keen = 0.3; return calm(${laid('shops', 'paver(p, vec2(0.9, 0.45), vec3(0.75, 0.735, 0.695), foot)', 'p', false)}, p, halfM, foot); }` : ''}
     return aged(${laid('shops', 'mix(paver(p, vec2(0.9, 0.45), stone, foot), paver(p, vec2(0.45, 0.45), vec3(0.62, 0.575, 0.535), foot), inside(0.3 - min(band.x, band.y), foot))', 'p')}, p, foot);
   }
   ${'' /* 大块用地里没有楼的地方：草地打底，隔很远一片停车场或铺了砖的小院，小路连着 */}
@@ -393,6 +404,8 @@ export const plotMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uni
     else if (vKind == 7) c = carPark(tar(at, foot), p, halfM, foot);
     else if (vKind == 8) {
       vec2 band = (0.5 - abs(fract(p / 9.6) - 0.5)) * 9.6; c = ${laid('plaza', 'mix(paver(p, vec2(0.8, 0.4), vec3(0.795, 0.765, 0.71), foot), paver(p, vec2(0.4, 0.4), vec3(0.64, 0.57, 0.525), foot), inside(0.4 - min(band.x, band.y), foot))', 'p')}; c = aged(c, p, foot);
+    } else if (vKind == ${CALM}) {
+      keen = 0.3; c = calm(${laid('plaza', 'paver(p, vec2(0.8, 0.4), vec3(0.78, 0.75, 0.7), foot)', 'p', false)}, p, halfM, foot);
     } else if (vKind == 9) {
       ${'' /* 工地：压实的泥、车辙、积水和碎石 */}
       float rut = abs(abs(fract((p.y + noise(p / 30.0) * 9.0) / 14.0) - 0.5) * 14.0 - 1.0), pool = grit(at, 26.0).b; c = earth(at); c = mix(c, pebbles(at, foot) * 0.96, smoothstep(0.5, 0.58, grit(at, 33.0).b));
@@ -427,8 +440,8 @@ export const plotMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uni
       ${'' /* 儿童活动角：塑胶地面，几个圆 */}
       float edge = min(halfM.x - abs(p.x), halfM.y - abs(p.y)); c = mix(vec3(0.69, 0.42, 0.34), vec3(0.42, 0.56, 0.62), inside(3.6 - length(p - vec2(-3.6, 0.4)), foot)); c = mix(c, vec3(0.8, 0.68, 0.38), inside(2.4 - length(p - vec2(4.4, -2.4)), foot));
       c *= 0.92 + 0.16 * grit(p, 0.6).r; c = mix(c, vec3(0.82, 0.81, 0.77), rim(edge - 0.12, 0.13, foot));
-    } else if (vKind == ${skinCode('apron')}) { c = aged(${laid('edge', EDGE, 'at')}, at, foot); }
-    else if (vKind == 13) c = forecourt(p, foot);
+    } else if (vKind == ${skinCode('apron')}) { ${isShanghai() ? `if (halfM.x * halfM.y > 2500.0) { keen = 0.3; c = calm(${laid('edge', EDGE, 'at', false)}, p, halfM, foot); } else` : ''} c = aged(${laid('edge', EDGE, 'at')}, at, foot); }
+    else if (vKind == 13) c = forecourt(p, halfM, foot);
     else if (vKind == 14) c = mix(${laid('school', 'paver(p, vec2(0.6, 0.3), vec3(0.75, 0.7, 0.64), foot)', 'p')}, meadow(at, foot), inside((noise(at / 41.0) * 0.8 + noise(at / 15.0) * 0.2 - 0.42) * 28.0, foot));
     else { float field = (noise(at / 41.0) * 0.8 + noise(at / 15.0) * 0.2 - 0.36) * 28.0; c = mix(${laid('homes', 'slabs(p, 3.6, foot)', 'p')}, meadow(at, foot), inside(field, foot)); c = mix(c, vec3(0.83, 0.82, 0.78), rim(field, 0.09, foot)); }
     ${snowOn(`vKind == 6 ? 0.88 + 0.1 * ${patchy('at')} : 0.62 * ${patchy('at')}`)}

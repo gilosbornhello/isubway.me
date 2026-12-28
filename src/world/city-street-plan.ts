@@ -249,32 +249,36 @@ const FADE_M = 16, LEAST_GAP_M = 26
 
 /** at 附近的车。位置只由时间决定，同一时刻总是同一批，时间停了车就停 */
 export function carsNear(streets: readonly Street[], { x, z }: Flat, reachM: number, timeS: number): Car[] {
-  return streets.flatMap((street) => LANES.slice(0, street.lanes).flatMap(({ offM, pace }, lane): Car[] => {
-    const { kind: { carsPerKm, busShare, truckShare }, lengthM, id } = street, nearM = closestOn(street, x, z)
+  return streets.flatMap((street) => {
+    const { kind: { carsPerKm, busShare, truckShare }, lengthM, id } = street
     if (carsPerKm <= 0) return []
-    const slots = Math.max(1, Math.floor(lengthM / Math.max(LEAST_GAP_M, 1000 / carsPerKm))), gapM = lengthM / slots, movedM = (street.speedKmh ?? STREET.speedKmh) / 3.6 * pace * timeS % lengthM, out: Car[] = []
-    const from = Math.max(Math.ceil((nearM - reachM - movedM) / gapM) - 1, -slots), to = Math.min(Math.floor((nearM + reachM - movedM) / gapM) + 1, slots - 1)
-    for (let k = from; k <= to; k++) {
-      const slot = (k % slots + slots) % slots, seed = id * 4 + lane
-      if (chance(seed, slot, 40) > 0.88) continue // 车距有疏有密
-      const m = ((slot * gapM + (chance(seed, slot, 41) - 0.5) * Math.max(0, gapM - LEAST_GAP_M) + movedM) % lengthM + lengthM) % lengthM, p = pointOn(street, m)
-      const px = p.x - Math.sin(p.turnRad) * offM, pz = p.z + Math.cos(p.turnRad) * offM
-      if (Math.hypot(px - x, pz - z) > reachM || out.some((car) => car.id === `${id}:${lane}:${slot}`)) continue
-      const pick = chance(seed, slot, 42), kind: CarKind = lane === 0 && pick < busShare * 2 ? 'bus' : lane === 0 && pick < (busShare + truckShare) * 2 ? 'truck' : pick > 0.86 ? 'van' : 'car'
-      out.push({ ...p, x: px, z: pz, id: `${id}:${lane}:${slot}`, kind, lane, lengthM: CAR_LENGTH_M[kind], pace, shown: Math.max(0, Math.min(1, Math.min(m, lengthM - m) / FADE_M)), tone: chance(seed, slot, 43) })
-    }
-    return out
-  }))
+    const nearM = closestOn(street, x, z) // 几条车道共用，每条街只找一次
+    return LANES.slice(0, street.lanes).flatMap(({ offM, pace }, lane): Car[] => {
+      const slots = Math.max(1, Math.floor(lengthM / Math.max(LEAST_GAP_M, 1000 / carsPerKm))), gapM = lengthM / slots, movedM = (street.speedKmh ?? STREET.speedKmh) / 3.6 * pace * timeS % lengthM, out: Car[] = []
+      const from = Math.max(Math.ceil((nearM - reachM - movedM) / gapM) - 1, -slots), to = Math.min(Math.floor((nearM + reachM - movedM) / gapM) + 1, slots - 1)
+      for (let k = from; k <= to; k++) {
+        const slot = (k % slots + slots) % slots, seed = id * 4 + lane
+        if (chance(seed, slot, 40) > 0.88) continue // 车距有疏有密
+        const m = ((slot * gapM + (chance(seed, slot, 41) - 0.5) * Math.max(0, gapM - LEAST_GAP_M) + movedM) % lengthM + lengthM) % lengthM, p = pointOn(street, m)
+        const px = p.x - Math.sin(p.turnRad) * offM, pz = p.z + Math.cos(p.turnRad) * offM
+        if (Math.hypot(px - x, pz - z) > reachM || out.some((car) => car.id === `${id}:${lane}:${slot}`)) continue
+        const pick = chance(seed, slot, 42), kind: CarKind = lane === 0 && pick < busShare * 2 ? 'bus' : lane === 0 && pick < (busShare + truckShare) * 2 ? 'truck' : pick > 0.86 ? 'van' : 'car'
+        out.push({ ...p, x: px, z: pz, id: `${id}:${lane}:${slot}`, kind, lane, lengthM: CAR_LENGTH_M[kind], pace, shown: Math.max(0, Math.min(1, Math.min(m, lengthM - m) / FADE_M)), tone: chance(seed, slot, 43) })
+      }
+      return out
+    })
+  })
 }
 /** 离这一点最近的里程 */
 export function closestOn({ points, at }: Pick<Street, 'points' | 'at'>, x: number, z: number): number {
   let best = Infinity, m = 0
-  points.forEach((b, i) => {
-    const a = points[i - 1]
-    if (!a) return
+  // 车流每帧要问几百次，写成直白的循环
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1], b = points[i]
+    if (!a || !b) continue
     const dx = b.x - a.x, dz = b.z - a.z, square = dx * dx + dz * dz, t = square > 0 ? Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / square)) : 0
     const px = x - a.x - dx * t, pz = z - a.z - dz * t, awayM = px * px + pz * pz
     if (awayM < best) { best = awayM; m = (at[i - 1] ?? 0) + Math.sqrt(square) * t }
-  })
+  }
   return m
 }

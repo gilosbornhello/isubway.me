@@ -35,10 +35,10 @@ describe('直达地址', { concurrency: 3 }, () => {
   })
 
   test('写错的地址回正常首页，不把写的东西显示出来，也不去读全网资料；?debug=1 照旧', async () => {
-    for (const query of ['?ride=99', '?ride=maglev', '?ride=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E']) {
+    for (const query of ['?ride=99', '?ride=MAGLEV', '?ride=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E']) {
       const { page, asked, end } = await visit(query)
       await home(page).waitFor()
-      assert.doesNotMatch(await page.locator('body').innerHTML(), /onerror|maglev|ride=/)
+      assert.doesNotMatch(await page.locator('body').innerHTML(), /onerror|MAGLEV|ride=/)
       const heavy = asked.filter((url) => /\/(network|city|corridor|metro)-/.test(url))
       assert.deepEqual(heavy, [])
       assert.equal(page.url(), `${origin}/`)

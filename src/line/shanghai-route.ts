@@ -1,12 +1,14 @@
 // 全网交路的位置查询。纯函数，只依赖已载入的数据包；没有高度，因为资料里没有埋深和桥高。
 import type { Provenance } from './schema.ts'
-import { laidTracks } from './round-tracks.ts'
+import { laidTail, laidTracks } from './round-tracks.ts'
 import type { MetroRoute, RouteStop, ShanghaiNetwork, Structure } from './shanghai-schema.ts'
+import { pathKey, stopMarks, type Marks } from './stop-marks.ts'
 
 /** 与驾驶画面同一坐标系：x 东、z 南（m）。朝向从正北顺时针，连续展开；环线每多走一圈差 2π */
 export interface RoutePose { m: number; x: number; z: number; headingRad: number; structure: Structure }
 export interface StructureSpan { fromM: number; toM: number; structure: Structure; level: Provenance['level'] }
-export interface StopRef extends RouteStop { index: number }
+/** m 是车头停的地方；aheadM 是它在地图停靠点前方多远，没有挪的是 0 */
+export interface StopRef extends RouteStop { index: number; aheadM: number }
 /** distanceM 沿线量，站在前方为正 */
 export interface StopDistance extends StopRef { distanceM: number }
 /** 怎么走过去：站内连通、要出站，null 是资料没有写 */
@@ -16,11 +18,16 @@ export interface Transfer { line: string; station: string; route: string; m: num
 export interface Interchange { readonly stations: readonly string[]; readonly walk: Walk }
 
 export interface RouteGeometry {
+  /** info.stops 的里程已经是停车点。原来的停靠点从 routes.drawn 取 */
   id: string; info: MetroRoute; lengthM: number; loop: boolean
+  /** 中线走到哪里为止。终点站前面照地图接了尾轨的比 lengthM 长，车头可以停在 lengthM 以外 */
+  endM: number
+  /** 停车点照地图上的停靠点，没有往前挪 */
+  isDrawn: boolean
   /** 大站车、直达车另有一条中线时，这就是那一条 */
   isThrough: boolean
   structures: readonly StructureSpan[]
-  /** 开放线路只收 0 至 lengthM；环线可用任意里程，返回的 m 归到一圈内 */
+  /** 开放线路只收 0 至 endM；环线可用任意里程，返回的 m 归到一圈内 */
   poseAt(m: number): RoutePose
   /** 开放线路到头停住；环线不截断，也不归零，朝向才能连续 */
   advance(m: number, deltaM: number): { m: number; ended: 'start' | 'end' | null }
@@ -36,6 +43,8 @@ export interface RouteGeometry {
 export interface ShanghaiRoutes {
   /** service 是开法。不给就是站站停的车；大站车、直达车在几座站走的股道不同，里程也就不同 */
   route(id: string, service?: string): RouteGeometry
+  /** 同一张线网，停车点照地图上的停靠点。只给停车点还没往前挪时的旧录带，和按位置算的工具用 */
+  readonly drawn: ShanghaiRoutes
   /** 在这座站能换到的全部交路，含本线其他方向和分支。同名的在前，站名不同的在后，要出站的最后 */
   transfersAt(station: string): Transfer[]
 }
@@ -69,10 +78,18 @@ function readVertices(network: RouteData, route: MetroRoute): { vertices: Vertex
   return { vertices, structures }
 }
 
-function createRoute(network: RouteData, info: MetroRoute, isThrough: boolean): RouteGeometry {
-  const { vertices, structures } = readVertices(network, info)
-  const lengthM = get(vertices, vertices.length - 1).m, loop = info.loop !== null
-  const stops = info.stops.map((stop, index): StopRef => ({ ...stop, index }))
+/** marks 是 null 时停车点就是地图上的停靠点 */
+function createRoute(network: RouteData, given: MetroRoute, isThrough: boolean, marks: Marks | null): RouteGeometry {
+  const { vertices, structures } = readVertices(network, given), loop = given.loop !== null
+  const lengthM = get(vertices, vertices.length - 1).m, ahead = marks?.routes[pathKey(given.id, isThrough)] ?? {}, tail = marks?.tails[given.id]
+  const stops = given.stops.map((stop, index): StopRef => { const aheadM = ahead[stop.station]?.aheadM ?? 0; return { ...stop, m: stop.m + aheadM, index, aheadM } })
+  const info: MetroRoute = marks ? { ...given, stops } : given
+  if (tail) {
+    const { points, at } = laidTail(network, given.id, tail.points)
+    points.forEach(({ x, z }, i) => { if (i > 0) vertices.push({ x, z, m: lengthM + (at[i] ?? 0) }) })
+    structures.push({ fromM: lengthM, toM: get(vertices, vertices.length - 1).m, structure: tail.structure, level: 'public' })
+  }
+  const endM = get(vertices, vertices.length - 1).m
   const segments = vertices.slice(1).map((b, i) => {
     const a = get(vertices, i)
     return Math.atan2(b.x - a.x, a.z - b.z)
@@ -98,20 +115,20 @@ function createRoute(network: RouteData, info: MetroRoute, isThrough: boolean): 
   }
   // 数据里的里程取两位小数，末端允许多出这点舍入
   const check = (m: number) => {
-    if (!Number.isFinite(m) || (!loop && (m < 0 || m > lengthM + ROUNDING_M))) throw new RangeError(`里程 ${m} 不在 ${info.id} 的 0 至 ${lengthM} 内`)
-    return loop ? m : Math.min(m, lengthM)
+    if (!Number.isFinite(m) || (!loop && (m < 0 || m > endM + ROUNDING_M))) throw new RangeError(`里程 ${m} 不在 ${info.id} 的 0 至 ${endM} 内`)
+    return loop ? m : Math.min(m, endM)
   }
   const advance = (m: number, deltaM: number): ReturnType<RouteGeometry['advance']> => {
     const next = check(m) + deltaM
     if (loop) return { m: next, ended: null }
-    return next < 0 ? { m: 0, ended: 'start' } : next > lengthM ? { m: lengthM, ended: 'end' } : { m: next, ended: null }
+    return next < 0 ? { m: 0, ended: 'start' } : next > endM ? { m: endM, ended: 'end' } : { m: next, ended: null }
   }
 
   const geometry: RouteGeometry = {
-    id: info.id, info, lengthM, loop, isThrough, structures, advance,
+    id: info.id, info, lengthM, endM, loop, isDrawn: marks === null, isThrough, structures, advance,
     poseAt(raw) {
       const m = check(raw), { x, z, segment } = pointAt(m), lap = lapOf(m)
-      const [back, front] = [-HEADING_REACH_M, HEADING_REACH_M].map((d) => pointAt(loop ? m + d : Math.min(lengthM, Math.max(0, m + d))))
+      const [back, front] = [-HEADING_REACH_M, HEADING_REACH_M].map((d) => pointAt(loop ? m + d : Math.min(endM, Math.max(0, m + d))))
       if (!back || !front) throw new Error('缺少朝向取样点')
       const base = get(segments, segment)
       const headingRad = base + wrapAngle(Math.atan2(front.x - back.x, back.z - front.z) - base) + lap * lapTurn
@@ -164,17 +181,22 @@ function wrapTo(value: number, lap: number): number {
 
 /** interchanges 是站名不同的换乘，不给就只认同名站 */
 export function createShanghaiRoutes(network: RouteData, interchanges: readonly Interchange[] = []): ShanghaiRoutes {
+  return routesWith(network, interchanges, true)
+}
+function routesWith(network: RouteData, interchanges: readonly Interchange[], isMarked: boolean): ShanghaiRoutes {
   const infos = new Map(network.routes.map((r) => [r.id, r]))
   const stations = new Map(network.stations.map((s) => [s.id, s]))
+  let drawn: ShanghaiRoutes | null = null
   const built = new Map<string, RouteGeometry>(), linked = [...interchanges].sort((a, b) => Number(a.walk === 'outside') - Number(b.walk === 'outside'))
-  return {
+  const routes: ShanghaiRoutes = {
+    get drawn() { return isMarked ? drawn ??= routesWith(network, interchanges, false) : routes },
     // 用到哪条才展开哪条，首屏不必算全网
     route(id, service) {
       const info = infos.get(id)
       if (!info) throw new Error(`没有交路 ${id}`)
       const through = info.through?.services.find((own) => own === service) && info.through, key = through ? `${id} through` : id, known = built.get(key)
       if (known) return known
-      const geometry = createRoute(network, through ? { ...info, tracks: through.tracks, stops: through.stops, lengthM: through.lengthM } : info, through !== undefined)
+      const geometry = createRoute(network, through ? { ...info, tracks: through.tracks, stops: through.stops, lengthM: through.lengthM } : info, through !== undefined, isMarked ? stopMarks() : null)
       built.set(key, geometry)
       return geometry
     },
@@ -185,8 +207,9 @@ export function createShanghaiRoutes(network: RouteData, interchanges: readonly 
       for (const { stations: group, walk } of linked) if (group.includes(station)) for (const id of group) if (!walks.has(id)) walks.set(id, walk)
       return [...walks].flatMap(([id, walk]) => network.routes.flatMap((route): Transfer[] => {
         const stop = route.stops.find((s) => s.station === id)
-        return stop ? [{ line: route.line, station: id, route: route.id, m: stop.m, sameStation: id === station, ...(walk !== undefined && { walk }) }] : []
+        return stop ? [{ line: route.line, station: id, route: route.id, m: stop.m + (isMarked ? stopMarks().routes[route.id]?.[id]?.aheadM ?? 0 : 0), sameStation: id === station, ...(walk !== undefined && { walk }) }] : []
       }))
     },
   }
+  return routes
 }

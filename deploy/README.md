@@ -7,12 +7,12 @@
 ```
 /srv/isubway.me/
   acme/                  证书验证文件
-  releases/rel-<哈希>/   每次发布一份：site/ 是网页，SHA256SUMS 用来核对
+  releases/rel-<哈希>/   每次发布一份：site/ 是网页，br/ 是同名的 brotli，SHA256SUMS 用来核对
   current  → releases/rel-…   现在对外的
   previous → releases/rel-…   上一版
 ```
 
-网站根目录是 `current/site`。`previous` 有两个用处：旧网页还开着的人，点开没载入过的部分时，从这里拿文件；要退回时换回来。
+网站根目录是 `current/site`。浏览器写明要 brotli 时先看 `current/br`，没有再回到 `site/`；nginx 不用装 brotli 模块。`previous` 有两个用处：旧网页还开着的人，点开没载入过的部分时，从这里拿文件；要退回时换回来。
 
 ## 第一次
 
@@ -70,11 +70,31 @@ ln -sfn "$NOW" previous
 
 再做一次就又换回来。
 
+## 改了站点配置，先试再换
+
+发错压缩方式会让整站打不开，所以先单独跑一份只听本机的，不碰线上：
+
+```sh
+node deploy/trial.mjs /srv/isubway.me 18099 /tmp/isubway-trial   # 照 isubway.me.conf 改出一份
+nginx -t -p /tmp/isubway-trial -c /tmp/isubway-trial/nginx.conf && nginx -p /tmp/isubway-trial -c /tmp/isubway-trial/nginx.conf
+node deploy/check-site.mjs http://127.0.0.1:18099 /srv/isubway.me  # 八种写法各要一遍，全对才以 0 结束
+nginx -s quit -p /tmp/isubway-trial -c /tmp/isubway-trial/nginx.conf
+```
+
+试的时候 `current` 最好指着有 `br/` 的那一版，`previous` 指着线上那一版。服务器上没有 Node，就把发布目录和这份 nginx.conf 拿到有的机器上试。
+
 ## 发完看一眼
+
+```sh
+node deploy/check-site.mjs https://isubway.me dist-release/rel-<哈希>
+```
+
+或者挑几个看：
 
 ```sh
 curl -sI https://isubway.me/                          # 200，Cache-Control: no-cache，有 ETag 和安全头
 curl -sI -H 'Accept-Encoding: gzip' https://isubway.me/assets/<任一脚本>   # immutable，Content-Encoding: gzip
+curl -sI -H 'Accept-Encoding: gzip, br' https://isubway.me/assets/<任一脚本>   # 同上，Content-Encoding: br
 curl -sI https://isubway.me/assets/none-00000000.js   # 404，no-store
 ```
 

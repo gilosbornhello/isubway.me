@@ -5,7 +5,7 @@ import { createMetroTape } from '../../src/core/metro-tape.ts'
 import { idealRunS } from '../../src/core/metro-score.ts'
 import { limitAt } from '../../src/core/metro-atc.ts'
 import { watchEvents } from '../../src/app/metro-events-world.ts'
-import { createLimitWatch, createWhy } from '../../src/app/metro-limits-run.ts'
+import { createLimitWatch, createWhy, ruledBy } from '../../src/app/metro-limits-run.ts'
 import { filmTrip } from '../../src/app/metro-replay.ts'
 import { createMetroRun } from '../../src/app/metro-run.ts'
 import { ageOf, tapeKeyOf } from '../../src/app/tape-key.ts'
@@ -23,6 +23,15 @@ const routes = createShanghaiRoutes(JSON.parse(readFileSync('data/shanghai/netwo
 const DOWN = '5-xinzhuang-to-fengxian-xincheng', UP = '5-fengxian-xincheng-to-xinzhuang', BRANCH = '5-xinzhuang-to-minhang-development-zone', NORTH = '3-shanghai-south-railway-station-to-north-jiangyang-road'
 const BRIDGE = [[DOWN, '5/dongchuan-road', '5/jiangchuan-road', '5/xidu'], [UP, '5/xidu', '5/jiangchuan-road', '5/dongchuan-road']] as const
 const limitsNow = (id: string, plan = planTrip(routes.route(id))) => tripLimits(limitsOf(id), plan, false)
+
+test('限速牌上的等级跟着那个数走：车头出了限 20 的桥、车尾还在桥上，照旧写二手资料', () => {
+  for (const [id] of BRIDGE) {
+    const { lengthM } = fleetOf(id), limits = limitsNow(id), endM = limits.find(({ kmh }) => kmh === 20)?.toM ?? NaN, levelAt = (x: number) => ruledBy(limitsOf(id), limits, x, lengthM)?.level
+    assert.equal(isCitedAt(limitsOf(id), endM + 1), false)
+    for (const x of [endM - 1, endM + 1, endM + lengthM - 10]) { assert.equal(limitAt(limits, x, lengthM), 20); assert.equal(levelAt(x), 'secondary', `${id} ${x}`) }
+    assert.equal(levelAt(endM + lengthM + 10), undefined)
+  }
+})
 
 test('5 号线东川路—西渡两个方向整段限 20，标二手资料；两头外面、另一支和以前的限速不变', () => {
   for (const [id, from, , to] of BRIDGE) {

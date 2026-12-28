@@ -44,6 +44,8 @@ export interface Shapes {
   readonly colors: Readonly<Record<string, Rgb>>
   /** 每处地标，一块外框一组 */
   readonly sights: Readonly<Record<string, { /** 四周不铺地，比如停在水边的 */ readonly isBare?: true; /** 楼脚下铺地往外伸多宽，不写就是窄窄一圈。地图上没画、按描述推的写在 why */ readonly yardM?: number; /** 从第一块的中心起，这么大一圈里不长树、不摆示意的楼：石台、停机坪 */ readonly clearM?: number; /** 有意没画到登记的高度，比如顶上是机构标志。原因写在 why */ readonly drawnTopM?: number; readonly level: string; readonly why: string; readonly parts: readonly (readonly Item[])[] }>>
+  /** 轨道从中间穿过去的：拱桥、盖在股道上的站棚。没有外框，坐标顺着桥，编号和 city-sights.json 的 bridges 对上 */
+  readonly spans?: Readonly<Record<string, { readonly level: string; readonly why: string; readonly items: readonly Item[] }>>
 }
 
 const rad = (deg: number): number => deg * Math.PI / 180

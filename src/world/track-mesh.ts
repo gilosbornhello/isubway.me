@@ -165,16 +165,17 @@ function normalsAt(points: Shape, i: number, isRound: boolean): readonly [Flat, 
   return [[x / length, y / length], [x / length, y / length]]
 }
 
-export interface CapOptions { readonly isHall?: boolean; readonly isAway?: boolean; readonly onTrack?: boolean }
+/** skinM：打光和花纹按哪处的里程算，不写就是 m */
+export interface CapOptions { readonly isHall?: boolean; readonly isAway?: boolean; readonly onTrack?: boolean; readonly skinM?: number }
 
 /** m 处一面横着的墙，在两条折线之间：lower 在下、upper 在上时朝来车，isAway 则背向来车。封构件端头，也画站口端墙 */
-export function drawCap(pen: Pen, frame: TrackFrame, m: number, lower: Outline, upper: Outline, face: Finish, { isHall = false, isAway = false, onTrack = false }: CapOptions = {}): void {
+export function drawCap(pen: Pen, frame: TrackFrame, m: number, lower: Outline, upper: Outline, face: Finish, { isHall = false, isAway = false, onTrack = false, skinM = m }: CapOptions = {}): void {
   const section = frame.at(m), place = onTrack ? section.placeOnTrack : section.place
   const sign = isAway ? 1 : -1
   const normal: Vec3 = [sign * Math.sin(section.heading), 0, -sign * Math.cos(section.heading)]
   const corner = ([lateral, height]: Flat): Corner => ({
-    m, at: place(lateral, height), normal, uv:[lateral / GRAIN_TILE_M, height / GRAIN_TILE_M],
-    light: [phaseOf(m, m) / LAMP.everyM, lightRow(lateral, height, isHall)],
+    m: skinM, at: place(lateral, height), normal, uv:[lateral / GRAIN_TILE_M, height / GRAIN_TILE_M],
+    light: [phaseOf(skinM, skinM) / LAMP.everyM, lightRow(lateral, height, isHall)],
   })
   for (let i = 0; i + 1 < lower.length; i++) {
     const p = lower[i], q = lower[i + 1], r = upper[i + 1], s = upper[i]

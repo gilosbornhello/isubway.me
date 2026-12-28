@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { gatesFor, worldOf } from '../../src/app/metro-events-world.ts'
 import { AUTO_OFF, autoAsk, stepAuto, switchOff, switchOn, type AutoPlan } from '../../src/core/metro-auto.ts'
 import { createShiftWatch, missesOf, scoreShift, scoreWatch, type ShiftLeg } from '../../src/core/metro-shift.ts'
+import { cruiseShares, LEAST_TIMED_CRUISE } from '../../src/core/metro-score.ts'
 import { createMetroSim } from '../../src/core/metro.ts'
 import { planDuty } from '../../src/core/metro-duty.ts'
 import { AUTO_PLAY } from '../../src/line/metro-cabs.ts'
@@ -73,6 +75,41 @@ test('自动停车一趟短一次，不在两头；停下等人对位，对准�
   assert.ok(Math.abs(trip.shortM - Math.max(...given)) < 0.5, `${trip.shortM}`)
   assert.equal(ride(given).hash, trip.hash)
   assert.equal(ride(stopsM.map(() => 0)).hash, ride().hash, '不给就和从前一样')
+})
+
+test('2 号线中间 29 站，每一站都当一遍停短的站：停短后对位、交还、开门、开走，全程不过站', (t) => {
+  // 一趟只短一次，浏览器用例只看得到一站。各站停短互不影响，这里合在一趟里开；短得最少和最多各开一趟
+  for (const id of ['2-panxiang-road-shanghai-national-accounting-institute-to-pudong-airport-terminal-1-and-2', '2-pudong-airport-terminal-1-and-2-to-panxiang-road-shanghai-national-accounting-institute']) for (const wantM of [3.6, 5.6]) {
+    const trip = planTrip(routes.route(id)), { stopsM } = trip, fleet = fleetOf(id), rules = rulesOf(fleet), limits = tripLimits(limitsOf(id), trip, false), { gatesM } = gatesFor(trip.stations)
+    const misses = stopsM.map(() => 0)
+    // 种子的高位定短多少，低位换着抽站：一档 256 个，每一站都抽得到
+    for (let seed = Math.round((wantM - 3.6) * 10) * 256, i = 0; i < 256; i++) missesOf(seed + i, stopsM.length).forEach((shortM, at) => { if (shortM > 0) misses[at] = shortM })
+    assert.deepEqual(misses.flatMap((m, at) => (m > 0 ? [at] : [])), Array.from({ length: 29 }, (_, i) => i + 1), '种子抽得到中间每一站，抽不到两头')
+    const plan: AutoPlan = { level: 'GoA2', rules, play: AUTO_PLAY, stops: stopsM.length, misses, limits, lengthM: fleet.lengthM, cruise: cruiseShares({ stopsM, limits, lengthM: fleet.lengthM }, rules, LEAST_TIMED_CRUISE), ...(gatesM && { gatesM }) }
+    const sim = createMetroSim(stopsM, rules, undefined, undefined, worldOf(undefined, undefined, { ...(gatesM && { gatesM }) }).world), aligned: number[] = [], opened: number[] = []
+    let state = switchOn(AUTO_OFF, sim.snapshot(), 0), worstM = 0
+    for (let i = 0; i < 1_500_000 && !sim.snapshot().finished; i++) {
+      const now = sim.snapshot(), { stop } = now
+      if (!state.isOn) {
+        if (stop.alignment === 'ok' && now.v === 0 && !now.creeping) state = switchOn(state, now, 0)
+        else sim.step({ handle: 0, emergency: false, creep: stop.alignment !== 'ok', door: 'none', assist: false })
+        continue
+      }
+      const ask = autoAsk(state, now, plan)
+      if (ask === 'align') { aligned.push(stop.index); worstM = Math.max(worstM, Math.abs(stop.distanceM - wantM)); state = switchOff(state); continue }
+      const next = stepAuto(state, now, sim.save().drive, ask !== null, plan)
+      state = next.state
+      for (const { type } of sim.step(next.command)) {
+        assert.ok(!['doorRefused', 'skipped', 'endBrake'].includes(type), `第 ${stop.index} 站 ${type}`)
+        if (type === 'doorOpened') opened.push(stop.index)
+      }
+    }
+    assert.ok(sim.snapshot().finished, `${id} 没有开完`)
+    assert.deepEqual(aligned, Array.from({ length: 29 }, (_, i) => i + 1), '每一站正好停短一次')
+    assert.deepEqual(aligned.filter((at) => !opened.includes(at)), [], '对好以后都开了门')
+    assert.ok(worstM < 0.5, `停短的米数差 ${worstM}`)
+    t.diagnostic(`${id} 短 ${wantM} 米：${aligned.length} 站，停短的米数最多差 ${worstM.toFixed(2)} 米`)
+  }
 })
 
 test('排班：对上行车间隔，一个来回歇一次；末班车以后不排；同样的选择排出来一样', () => {

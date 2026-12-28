@@ -1,12 +1,13 @@
 import type { AreaKind, BuildingUse, RealArea, RealRoad, StreetTile } from '../line/street-tiles.ts'
 import { chance } from './city-districts.ts'
+import { isShanghai } from '../line/city-facts.ts'
 import type { Flat } from './city-geometry.ts'
 import { realBody, type FrontWall } from './building-body.ts'
 import { frontsOf } from './building-fronts.ts'
 import { frameOf, GRASS_M, type Frame, type Paving, type Plot } from './green-ground.ts'
-import type { Placement, Tree } from './green-layer.ts'
+import { crownOf, type Placement, type Tree } from './green-layer.ts'
 import { fillTile, type Parked } from './green-fill.ts'
-import { isInRing, type Room } from './green-room.ts'
+import { insideOf, isInRing, type Room } from './green-room.ts'
 import { THINGS } from './green-shapes.ts'
 import { LAID } from './ground-style.ts'
 import { drawn, DYE, HERE, SHANGHAI } from './green-species.ts'
@@ -25,23 +26,24 @@ const isBy = (a: readonly Flat[], b: readonly Flat[]): boolean => a.some((p) => 
   const from = b.at(i - 1) ?? to, dx = to.x - from.x, dz = to.z - from.z, t = Math.max(0, Math.min(1, ((p.x - from.x) * dx + (p.z - from.z) * dz) / (dx * dx + dz * dz || 1)))
   return Math.hypot(p.x - from.x - dx * t, p.z - from.z - dz * t) < VAST.gapM
 }))
-function* vastOf(areas: readonly RealArea[]): Generator<void, ReadonlySet<RealArea>> {
-  const plazas = areas.filter(({ kind }) => kind === 'plaza').map((area) => ({ area, ring: area.ring, m2: areaOf(area.ring), frame: frameOf(area.ring) })), parts = plazas.filter(({ m2 }) => m2 >= VAST.partM2), vast = new Set<RealArea>()
+/** 每块后面的外框是和它连着的最大一块的 */
+function* vastOf(areas: readonly RealArea[]): Generator<void, ReadonlyMap<RealArea, Frame>> {
+  const plazas = areas.filter(({ kind }) => kind === 'plaza').map((area) => ({ area, ring: area.ring, m2: areaOf(area.ring), frame: frameOf(area.ring) })), parts = plazas.filter(({ m2 }) => m2 >= VAST.partM2), vast = new Map<RealArea, Frame>()
   const meets = (a: (typeof plazas)[number], b: (typeof plazas)[number], gapM: number): boolean => Math.hypot(a.frame.x - b.frame.x, a.frame.z - b.frame.z) < Math.hypot(a.frame.halfX, a.frame.halfZ) + Math.hypot(b.frame.halfX, b.frame.halfZ) + gapM && (isOver(a.ring, b.ring) || gapM > 0 && (isBy(a.ring, b.ring) || isBy(b.ring, a.ring)))
   for (const own of parts) {
-    let sum = own.m2
-    for (const other of parts) if (other !== own && sum < VAST.leastM2 && meets(own, other, VAST.gapM)) sum += other.m2
-    if (sum >= VAST.leastM2) vast.add(own.area)
+    let sum = own.m2, main = own
+    for (const other of parts) if (other !== own && (sum < VAST.leastM2 || other.m2 > main.m2) && meets(own, other, VAST.gapM)) { sum += other.m2; if (other.m2 > main.m2) main = other }
+    if (sum >= VAST.leastM2) vast.set(own.area, main.frame)
     yield
   }
   const whole = parts.filter(({ area }) => vast.has(area))
-  for (const own of plazas) if (own.m2 < VAST.partM2 && whole.some((other) => meets(own, other, 0))) vast.add(own.area)
+  for (const own of plazas) { const main = own.m2 < VAST.partM2 && whole.find((other) => meets(own, other, 0)); if (main) vast.set(own.area, main.frame) }
   yield
   return vast
 }
 const GREENS: readonly AreaKind[] = ['park', 'garden', 'grass', 'wood']
 /** 大广场的外圈在资料里常把里面登记的绿地也盖住：这些绿地挪到它上面，照常铺草。比广场还大的不算在里面 */
-function greensOver(areas: readonly RealArea[], vast: ReadonlySet<RealArea>): readonly RealArea[] {
+function greensOver(areas: readonly RealArea[], vast: ReadonlyMap<RealArea, Frame>): readonly RealArea[] {
   const squares = areas.flatMap((area, i) => (vast.has(area) ? [{ i, ring: area.ring, m2: areaOf(area.ring) }] : []))
   if (squares.length === 0) return areas
   const level = (area: RealArea, i: number): number => { if (!GREENS.includes(area.kind)) return i; const { x, z } = frameOf(area.ring), m2 = areaOf(area.ring); return Math.max(i, ...squares.filter((own) => own.m2 > m2 && isInRing(own.ring, x, z)).map((own) => own.i + 0.5)) }
@@ -294,8 +296,11 @@ export function* growTile(raw: StreetTile, room: Room): Generator<void, Grown> {
     const isVast = vast.has(area), edges = realEdges(area, tile.areas.filter(({ kind }) => kind === area.kind), tile.box), site: Site = { area, above: tile.areas.slice(i + 1), yards, frame: frameOf(area.ring), m2: areaOf(area.ring), isVast, edges, room, trees, things }, perM2 = isVast ? undefined : TREE_M2[area.kind]
     const homes = PAVED.includes(area.kind) && site.m2 > OPEN.leastM2 ? tile.buildings.filter(({ ring: [first] }) => first && isInRing(area.ring, first.x, first.z)) : null
     const isOpen = homes !== null && homes.reduce((sum, { ring }) => sum + areaOf(ring), 0) < site.m2 * OPEN.built
+    // 人民广场在资料里是公园里的几块小铺装，每块不到一公顷，上海的这种也调淡
+    // 只有上海这样画，别的城市的大广场照第一批
+    const calm = isShanghai() ? vast.get(area) ?? (area.kind === 'plaza' && site.m2 >= VAST.partM2 ? site.frame : undefined) : undefined
     const isLate = yards.some((yard) => isOver(area.ring, yard))
-    plots.push({ kind: area.kind, isOpen, isBare: isVast, isLate, ring: area.ring, rims: edges })
+    plots.push({ kind: area.kind, isOpen, isBare: isVast, isLate, ring: area.ring, rims: edges, ...(calm && { frame: calm }) })
     // 地块边上的楼，铺装会伸出去一点，盖不住路和水：它们画在后面
     if (isOpen) for (const { ring } of homes) plots.push({ kind: area.kind, isLate, ring: apronOf(ring), rims: [false, false, false, false] })
     DRESS[area.kind]?.(site)
@@ -303,6 +308,8 @@ export function* growTile(raw: StreetTile, room: Room): Generator<void, Grown> {
     if (perM2) scatter(site, perM2)
     if (i % 3 === 0) yield
   }
+  // 行道树离轨道和高架多远：量得出桥边的城照桥边，树冠够不着就种，不然桥两边的树一段有一段没有
+  const isClearOf = (x: number, z: number, reachM: number): boolean => (room.spareM ? room.spareM(x, z, TRIM.leastM + 0.01) > TRIM.leastM : room.isClear(x, z, reachM))
   for (const [i, house] of tile.buildings.entries()) { dressHouse(house, room, things); if (i % 6 === 0) yield }
   for (const road of tile.roads) {
     if (!STREET_CLASSES.includes(road.class) || road.bridge || road.tunnel) continue
@@ -312,23 +319,23 @@ export function* growTile(raw: StreetTile, room: Room): Generator<void, Grown> {
       if (a) for (const { x, z, side } of along(a, b, everyM)) for (const s of [-1, 1]) {
         const p = { x: x + side.x * offM * s, z: z + side.z * offM * s }, key = [Math.floor(p.x * 4), Math.floor(p.z * 4)] as const
         // 自己这条路的人行道上可以种，别的路、楼、水和轨道都要让开
-        if (chance(...key, 104) < 0.08 || room.isOnLane(p.x, p.z, 0.6) || room.isInHouse(p.x, p.z, 2.2) || room.isInWater(p.x, p.z) || !room.isClear(p.x, p.z, 4.5)) continue
+        if (chance(...key, 104) < 0.08 || room.isOnLane(p.x, p.z, 0.6) || room.isInHouse(p.x, p.z, 2.2) || room.isInWater(p.x, p.z) || !isClearOf(p.x, p.z, 4.5)) continue
         trees.push(treeAt(p.x, p.z, (isShady ? 8.4 : road.class === 'residential' ? 5.6 : 6.6) + 1.6 * chance(...key, 105), species, chance(...key, 106)))
       }
     })
     yield
   }
   for (const { kind, at, headingRad } of tile.spots) {
-    if (kind === 'tree' && !room.isInHouse(at.x, at.z, 1.5) && !room.isOnLane(at.x, at.z, 0.4) && !room.isInWater(at.x, at.z) && room.isClear(at.x, at.z, 3)) trees.push(treeAt(at.x, at.z, 7, drawn(HERE.mixes.park, 0), chance(Math.floor(at.x), Math.floor(at.z), 107)))
+    if (kind === 'tree' && !room.isInHouse(at.x, at.z, 1.5) && !room.isOnLane(at.x, at.z, 0.4) && !room.isInWater(at.x, at.z) && isClearOf(at.x, at.z, 3)) trees.push(treeAt(at.x, at.z, 7, drawn(HERE.mixes.park, 0), chance(Math.floor(at.x), Math.floor(at.z), 107)))
     if (kind === 'gate' && !room.isInHouse(at.x, at.z, 0)) put({ things }, 'gate', at, headingRad)
   }
   const paving = yield* pavingOf(tile, room)
   // 没有地块的楼只有脚下一圈铺砖，车站门前宽一些
   const isTown = ({ x, z }: Flat): boolean => (paving.shares[Math.round((z - paving.north) / paving.stepM) * paving.many + Math.round((x - paving.west) / paving.stepM)] ?? 0) > 0.5
-  const aprons: Plot[] = [], greens: Plot[] = []
+  const aprons: Plot[] = [], greens: Plot[] = [], within = tile.areas.map((area) => ({ area, has: insideOf(area.ring) })), areasAt = ({ x, z }: Flat): readonly RealArea[] => within.flatMap(({ area, has }) => (has(x, z) ? [area] : []))
   for (const [i, { ring, use, heightM }] of tile.buildings.entries()) {
     const [at] = ring
-    if (at && isTown(at) && areaOf(ring) > 40 && !tile.areas.some(({ ring: own }) => isInRing(own, at.x, at.z))) {
+    if (at && isTown(at) && areaOf(ring) > 40 && !within.some(({ has }) => has(at.x, at.z))) {
       const isTall = LAID !== null && use !== 'station' && heightM >= FOOT.tallM
       if (isTall) greens.push({ kind: 'grass', skin: 'lawn', ring: apronOf(ring, FOOT.wideM + FOOT.greenM) })
       aprons.push(use === 'station' ? { kind: 'plaza', skin: 'apron', ring: apronOf(ring, STATION_APRON_M) } : { kind: 'grass', skin: 'apron', ring: apronOf(ring, isTall ? FOOT.wideM : APRON_M) })
@@ -338,14 +345,14 @@ export function* growTile(raw: StreetTile, room: Room): Generator<void, Grown> {
   const filled = yield* fillTile(tile, plots, aprons, paving, room)
   const shops = yield* shopsOf(tile)
   // 学校、小区的树按整块地撒，里面的球场、工地和停车场是空的，围墙也不从中间穿过去
-  const bare = tile.areas.filter(({ kind }) => kind === 'pitch' || kind === 'construction' || kind === 'parking').map(({ ring }) => ring)
+  const bare = tile.areas.filter(({ kind }) => kind === 'pitch' || kind === 'construction' || kind === 'parking').map(({ ring }) => insideOf(ring))
   // 铁路用地里不长草木，也没有花坛和长椅；它自己的围墙正好压在边上，留着
-  const isInBare = ({ x, z }: Flat) => bare.some((ring) => isInRing(ring, x, z)), isInYard = ({ x, z }: Flat) => yards.length > 0 && tile.areas.filter(({ ring }) => isInRing(ring, x, z)).at(-1)?.kind === 'railway'
+  const isInBare = ({ x, z }: Flat) => bare.some((has) => has(x, z)), isInYard = (at: Flat) => yards.length > 0 && areasAt(at).at(-1)?.kind === 'railway'
   // 路边成排的树也不进大广场
   /** 大广场的铺面上没有树。广场里零散登记的草地也只铺草，在登记的公园、花园、树林里的才种 */
-  const isInVast = ({ x, z }: Flat): boolean => {
+  const isInVast = (at: Flat): boolean => {
     if (vast.size === 0) return false
-    const under = tile.areas.filter(({ ring }) => isInRing(ring, x, z)), top = under.at(-1)
+    const under = areasAt(at), top = under.at(-1)
     return top !== undefined && (vast.has(top) || top.kind === 'grass' && under.some((area) => vast.has(area)) && under.every(({ kind }) => kind === 'grass' || !GREENS.includes(kind)))
   }
   yield* bushesOf(paving, tile, room, things)
@@ -356,9 +363,23 @@ export function* growTile(raw: StreetTile, room: Room): Generator<void, Grown> {
   const isRight = (thing: Placement): boolean => !(NOT_AT_SHOP.includes(thing.kind) && isAtShop(shops, thing.x, thing.z)) && !((thing.kind === 'wall' || thing.kind === 'fence' || thing.kind === 'hedge') && isInBare(thing)) && !isAcrossRail(thing, room)
   return {
     plots: [...greens, ...aprons, ...plots, ...filled.plots], paving, cars: filled.cars.filter((car) => !isInYard(car) && isDry(car)),
-    trees: [...yield* sifted(trees, (tree) => !filled.isLaid(tree) && !isInBare(tree) && !isInYard(tree) && !isInVast(tree) && isDry(tree)), ...yield* sifted(filled.trees, (tree) => room.isClear(tree.x, tree.z, 0) && !isInBare(tree) && !isInYard(tree) && !isInVast(tree) && isDry(tree))],
+    trees: yield* trimmed([...yield* sifted(trees, (tree) => !filled.isLaid(tree) && !isInBare(tree) && !isInYard(tree) && !isInVast(tree) && isDry(tree)), ...yield* sifted(filled.trees, (tree) => room.isClear(tree.x, tree.z, 0) && !isInBare(tree) && !isInYard(tree) && !isInVast(tree) && isDry(tree))], room),
     things: [...yield* sifted(things, (thing) => stays(thing) && isRight(thing) && isDry(thing)), ...yield* sifted(filled.things, (thing) => isRight(thing) && isDry(thing))],
   }
+}
+/** 树冠伸不进楼、桥、站房和轨道：旁边窄就换小一号的，再小也放不下的不种。leastM 是最窄一种缩到头连枝叶的半径，mostM 比最大的一棵还宽。wider 是枝叶伸出标称冠幅多少。都照 green-shapes.ts 画的树量 */
+const TRIM = { leastM: 1.6, mostM: 7.5, wider: 1.2 } as const
+function* trimmed(trees: readonly Tree[], { spareM }: Room): Generator<void, readonly Tree[]> {
+  if (!spareM) return trees
+  const kept: Tree[] = []
+  for (const [i, tree] of trees.entries()) {
+    const farOf = (own: Tree): number => crownOf(own).crownM / 2 * TRIM.wider, farM = farOf(tree), freeM = spareM(tree.x, tree.z, farM), size = tree.eastWestM * (freeM / farM)
+    // 每种树缩到头是多大不一样，缩完再量一次。原来就放得下的不动
+    const own = freeM >= farM ? tree : { ...tree, eastWestM: size, northSouthM: size, heightM: size * 1.25 }
+    if (own === tree || freeM >= farOf(own) - 0.01) kept.push(own)
+    if (i % 40 === 39) yield
+  }
+  return kept
 }
 /** 上万样东西分批挑，一批不到一毫秒 */
 function* sifted<T>(list: readonly T[], isKept: (item: T) => boolean): Generator<void, T[]> {

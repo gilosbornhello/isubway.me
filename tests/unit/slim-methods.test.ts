@@ -50,3 +50,10 @@ test('真的三维库：没有查不准的地方，去掉的够多，我们叫�
   assert.ok(gone.length > 200, `只去掉 ${gone.length} 个`)
   for (const kept of ['render', 'setSize', 'applyMatrix4', 'computeBoundingSphere', 'dispose', 'lookAt', 'setMatrixAt']) assert.ok(!names.has(kept), kept)
 })
+test('没人提到的类，后面往它身上添东西的那几句也去；有人用的类，添的都留着', () => {
+  const library = 'class Idle {}\nIdle.prototype.kind = 1\nIdle.extra = [Idle.prototype.kind]\nclass Used {}\nUsed.prototype.kind = 2\nclass Below extends Used {}\nBelow.prototype.deep = 3\nexport { Idle, Used, Below }'
+  const own = slim(`import { Used } from 'three'\nnew Used()`, library)
+  assert.doesNotMatch(own.code, /Idle\.prototype\.kind =|Idle\.extra|Below\.prototype/)
+  assert.match(own.code, /Used\.prototype\.kind = 2/)
+  assert.match(slim(`import { Below } from 'three'\nnew Below()`, library).code, /Used\.prototype\.kind = 2[\s\S]*Below\.prototype\.deep = 3/)
+})

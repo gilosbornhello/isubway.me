@@ -7,6 +7,7 @@ import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
 import { stripOfRoute } from '../../src/line/station-facts-strip.ts'
 import type { TrackRise } from '../../src/line/track-rise.ts'
 import { hillOn, onSpan, railOn, SPAN_HALF_M } from '../../src/line/span-bridges.ts'
+import { createTrackRoom, lowTracks } from '../../src/world/street-clear.ts'
 import { createTrackHeights, HEIGHT_M } from '../../src/world/city-heights.ts'
 import { createRoutePath, withMate } from '../../src/world/exterior-path.ts'
 import { GRADE, MOST_GRADE, OVER_M, settle, type Link, type Node } from '../../src/world/track-settle.ts'
@@ -183,6 +184,34 @@ test('上海：两份资料说法相反的短桥不抬，莲花路、外环路�
   const { network, rise, heights } = cityOf('shanghai')
   assert.equal(rise.held?.length, 18)
   for (const own of network.routes.filter(({ line }) => line === '1')) for (const { station, m } of own.stops) if (/\/(lianhua-road|waihuanlu|xinzhuang)$/.test(station)) assert.ok(heights.along(own.id)(m) < 3, `${station} ${heights.along(own.id)(m)}`)
+})
+test('上海洞口边的横路从隧道顶上过，路不再断开；坡在洞外才爬，站台不动，坡不变陡', (t) => {
+  const { network, rise, heights } = cityOf('shanghai'), topped = rise.topped ?? assert.fail(), { topped: _, ...before } = rise, old = createTrackHeights(network, before)
+  const lines = new Set<string>()
+  let mostM = 0
+  for (const { id, line, stops, tracks, lengthM } of network.routes) {
+    const now = heights.along(id), was = old.along(id)
+    for (const [track, atM] of topped) if (tracks.includes(track)) {
+      const m = heights.startOf(id, track) + atM
+      lines.add(line)
+      assert.ok(now(m) < -5.2, `${id} ${m} 高 ${now(m)}`)
+      mostM = Math.max(mostM, was(m) - now(m))
+    }
+    for (const { m } of stops) assert.ok(Math.abs(now(m) - was(m)) < 0.01, `${id} 的站动了`)
+    for (let m = 0; m + 25 < lengthM; m += 25) if (Math.abs(now(m) - was(m)) > 0.05) assert.ok(Math.abs(now(m + 25) - now(m)) <= 25 * GRADE + 0.01, `${id} ${m}`)
+  }
+  for (const line of ['3', '8', '9', '16', '17']) assert.ok(lines.has(line), `${line} 号线没有`)
+  // 9 号线松江新城北边的文翔路，两幅车行道从左到右都不碰轨道的地盘。原来是断的
+  const across = [-7, 8].flatMap((z) => [-6, 0, 6].map((off) => ({ x: -20450.5, z: 17957.5 + z + off }))), cutBy = (own: typeof heights) => { const room = createTrackRoom(lowTracks(network, own)); return across.filter((at) => room.touches(at)).length }
+  assert.ok(cutBy(old) > 0, '原来就没断，量错了地方')
+  assert.equal(cutBy(heights), 0)
+  t.diagnostic(`横路底下最多低了 ${mostM.toFixed(1)} 米`)
+  assert.ok(mostM > 3, '原来就够深，量错了地方')
+  // 桥底下原来过得了车的路，现在照样过得了
+  for (const { id, tracks } of network.routes) for (const [track, atM, road] of rise.roads) if (tracks.includes(track)) {
+    const m = heights.startOf(id, track) + atM, now = heights.along(id)(m), was = old.along(id)(m)
+    if (was >= OVER_M[road] - 0.35) assert.ok(now >= OVER_M[road] - 0.35, `${id} ${m} 只有 ${now}`)
+  }
 })
 test('没有这一份资料的城照原来的画法', () => {
   assert.deepEqual(createTrackHeights(cityOf('shanghai').network).waters('1-xinzhuang-to-fujin-road'), [])

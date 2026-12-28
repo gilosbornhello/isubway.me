@@ -131,7 +131,7 @@ function chooseRide(onRide: (ride: Ride) => void, stamped: Shown['stamped']): HT
     }
     const key = button('', 'home-key', () => onRide(ride))
     const short = text.atlas.short(line, name), to = stations.at(-1) ?? '', isOption = ride.id !== line
-    key.append(el('strong', '', isOption ? home.option(short) : short), el('span', '', isOption && minutes !== null ? home.minutes(minutes) : home.toward(to, minutes)))
+    key.append(el('strong', '', isOption ? home.option(short) : short), el('span', '', optionalRides().includes(ride) && minutes !== null ? home.minutes(minutes) : home.toward(to, minutes)))
     key.style.setProperty('--line', colour)
     key.setAttribute('aria-label', home.rideLabel(name, stations, title) + (minutes === null ? '' : `，${home.minutes(minutes)}`))
     key.addEventListener('pointerenter', show)

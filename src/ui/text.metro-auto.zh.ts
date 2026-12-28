@@ -12,7 +12,7 @@ export const autoText = {
   trains: '开哪种车', basis: '开法和驾驶室依据',
   cab: (cab: string, front: string) => `驾驶室：${cab}。车头：${front}`,
   tagged: (value: string, level: string) => `${value}（${level}）`,
-  top: (kmh: number) => `最高 ${kmh} km/h`,
+  top: (kmh: number) => `最高 ${kmh} km/h`, topNow: (kmh: number) => `现在最高 ${kmh} km/h`,
   way: (name: string, id: string) => `平时${name} ${id}`,
   /** 车辆资料里只分公开和推定 */
   fleetLevels: { public: '公开', inferred: '推定' },
@@ -29,6 +29,14 @@ export const autoText = {
     check: '有一扇门提示再看一眼。没事就按“确认”，列车接着走。', resume: '紧急制动停下来了。看清没事，按“继续开”。',
   } satisfies Record<AutoAsk, string>,
   going: (station: string) => `列车自己在开，下一站${station}。想自己开，按“接手”或推一下手柄。`,
+  /** 磁浮离站还远时，一步一步说 */
+  glide: {
+    gaining: (kmh: number) => `列车自己加速，最高开到 ${kmh}。`,
+    bend: (kmh: number) => `正在过弯道，这里限速 ${kmh}。`,
+    keep: (kmh: number, km: number) => `到 ${kmh} 了，约 ${km} 公里后开始减速。`,
+    meeting: '对面来车，走另一条梁。',
+    slowing: (station: string, km: number) => `开始减速了，离${station}还有 ${km.toFixed(1)} 公里。`,
+  },
   braking: (station: string) => `快到${station}了，列车自己刹车、对准。`,
   opening: '正在开门。', closing: '正在关门。', boarding: '乘客上下车。',
   closesIn: (seconds: number) => `乘客上下车，还停 ${seconds} 秒。`,
@@ -51,7 +59,7 @@ export const autoText = {
 
   basisTitle: (line: string) => `${line}：怎么开，驾驶室什么样`,
   caveat: '驾驶室和车头都是示意：只照资料分大类，没有描任何一种真车，也没有用标志和涂装。查不到的写推定或未知。',
-  rows: { way: '平时', later: '变化', signal: '信号', topKmh: '最高速度', cab: '驾驶室', front: '车头', steps: '你要做的', manual: '手动开', byHand: '真线路上', dwell: '停站', model: '代表车', cars: '节数', lengthM: '全长', doorsPerCar: '车门' },
+  rows: { way: '平时', later: '变化', signal: '信号', topKmh: '最高速度', cab: '驾驶室', front: '车头', steps: '你要做的', manual: '手动开', byHand: '真线路上', stand: '短车停靠', dwell: '停站', model: '代表车', cars: '节数', lengthM: '全长', doorsPerCar: '车门' },
   dwell: (ordinary: number, transfer: number, hub: number) => (ordinary === hub ? `每站 ${ordinary} 秒` : transfer === hub ? `普通站 ${ordinary} 秒，换乘站 ${transfer} 秒` : `普通站 ${ordinary} 秒，两条线的换乘站 ${transfer} 秒，更大的站 ${hub} 秒`),
   steps: (steps: readonly string[]) => steps.join('；'),
   value: (key: string, value: string | number): string => (key === 'topKmh' ? `${value} km/h` : key === 'lengthM' ? `${value} m` : key === 'cars' ? `${value} 节` : key === 'doorsPerCar' ? `每节每侧 ${value} 个` : String(value)),

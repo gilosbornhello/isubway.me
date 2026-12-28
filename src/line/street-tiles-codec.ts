@@ -30,8 +30,8 @@ export const USAGES: readonly RealTrack['usage'][] = ['unknown', 'main', 'branch
 export const ROLES: readonly RealTrack['role'][] = ['unknown', 'through', 'siding', 'yard', 'spur', 'crossover']
 export const POWERS: readonly RealTrack['power'][] = ['unknown', 'overhead', 'none']
 /** 0 是没写。以前的格子这几位都是 0，读出来不变 */
-export const OWNERS: readonly (RealTrack['owner'] | null)[] = [null, 'national', 'private', 'regional']
-export const RAIL_POINTS: readonly RailPoint['kind'][] = ['switch', 'crossing', 'buffer']
+export const OWNERS: readonly (RealTrack['owner'] | null)[] = [null, 'national', 'private', 'regional', 'metro']
+export const RAIL_POINTS: readonly RailPoint['kind'][] = ['switch', 'crossing', 'buffer', 'door']
 export const TURN_STEPS = 256
 /** 路口表之前的两个特别编号：断头；接在一个普通的点上 */
 export const END_NONE = 0, END_POINT = 1, END_TABLE = 2
@@ -143,7 +143,7 @@ export function* decodeTile(bytes: Uint8Array, i: number, j: number): Generator<
   const areas: RealArea[] = [], areaCount = uint()
   for (let n = 0; n < areaCount; n++) {
     const head = uint(), later = head - AREAS.length * 2, isSeen = later >= 0 ? later % 2 === 1 : head >= AREAS.length, kind = later >= 0 ? pick(LATER_AREAS, later >> 1) : pick(AREAS, isSeen ? head - AREAS.length : head), name = named(uint())
-    areas.push({ id: ownId(i, j, n), kind, ring: path(uint()), ...(isSeen ? { outlineLevel: 'inferred' as const, outlineReason: kind === 'railway' ? 'tracks' as const : 'imagery' as const } : {}), ...name })
+    areas.push({ id: ownId(i, j, n), kind, ring: path(uint()), ...(isSeen ? { outlineLevel: 'inferred' as const, outlineReason: kind === 'railway' ? 'tracks' as const : kind === 'garden' ? 'belt' as const : 'imagery' as const } : {}), ...name })
     if (n % PAUSE_EVERY === 0) yield
   }
   yield

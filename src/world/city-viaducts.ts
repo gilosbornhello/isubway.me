@@ -1,4 +1,5 @@
 import { BufferAttribute, type BufferGeometry } from 'three'
+import { addedLine } from '../line/added-lines.ts'
 import { laidBeside, laidTracks } from '../line/round-tracks.ts'
 import type { ShanghaiNetwork } from '../line/shanghai-schema.ts'
 import type { Block } from './city-blocks.ts'
@@ -17,6 +18,9 @@ export const PIER_EVERY_M = 30
 /** 两个方向的轨道离得近，合用一排桥墩 */
 const PIER_APART_M = 15
 const METRO_DECK = { sunkM: 0.72, halfM: 2.7, depthM: 1.35 } as const
+/** 磁浮远看就是一根细梁，比近处那一根略小，也包得住 */
+const BEAM_DECK = { sunkM: 0.3, halfM: 1.2, depthM: 1.8 } as const
+const deckOf = (points: readonly Point[]) => (points[0]?.isBeam ? BEAM_DECK : METRO_DECK)
 
 /** 没有车走的一股，标高先在多近的地方找 */
 const AROUND_M = 100
@@ -33,15 +37,16 @@ function fineOfAll({ routes, hash }: Pick<Rails, 'routes' | 'hash'>, heights: Tr
 /**
  * 每段地上轨道一条线，y 是轨面高度。几条交路共用的只出一次。
  * lowM 是低到哪里就不算地上了。gaugeOf 给不是 1435 mm 的线的轨距，米。
+ * isLayered：带上地图的上下层号，好认出和场线是立交还是并排。
  * 站站停的走法排在前面，大站车另走的几股、站里没有车走的几股跟在后面：先占桥墩位置的还是原来那些，次序不变。
  */
-export function openTracks({ hash, routes, tracks, stationTracks = [] }: Rails, heights: TrackHeights, lowM = -0.6, gaugeOf: (line: string) => number | undefined = () => undefined): Point[][] {
+export function openTracks({ hash, routes, tracks, stationTracks = [] }: Rails, heights: TrackHeights, lowM = -0.6, gaugeOf: (line: string) => number | undefined = () => undefined, isLayered = false): Point[][] {
   const seen = new Set<number>(), kept = fineOfAll({ routes, hash }, heights), laid = laidTracks({ hash, tracks }, 'far')
   const lineOf = (index: number, own: string, startOf: () => number, heightAt: (m: number) => number): Point[][] => {
     const track = laid(index)
     if (track.points.length === 0 || seen.has(index)) return []
     seen.add(index)
-    const gaugeM = gaugeOf(own), rail = gaugeM !== undefined && { railAtM: railAtOf({ gaugeM }) }
+    const gaugeM = gaugeOf(own), tag = isLayered && tracks[index]?.layerTag, rail = own === addedLine()?.line ? { isBeam: true as const } : gaugeM !== undefined ? { railAtM: railAtOf({ gaugeM }) } : tag ? { layer: Number(tag) } : null
     let line = kept.get(index)
     if (!line) {
       const startM = startOf()
@@ -173,10 +178,42 @@ export const coarse = (decks: readonly Deck[], { offM, isVaultKept }: typeof HIG
 })
 
 export const metroDecks = (bridges: readonly (readonly Point[])[], color: Rgb): Deck[] =>
-  bridges.map((points) => ({ points: points.map((p) => ({ ...p, y: p.y - METRO_DECK.sunkM })), halfM: METRO_DECK.halfM, depthM: METRO_DECK.depthM, color }))
+  bridges.map((points) => { const { sunkM, halfM, depthM } = deckOf(points); return { points: points.map((p) => ({ ...p, y: p.y - sunkM })), halfM, depthM, color } })
+
+/** 引道：轨面比 lowM 还低就贴着地了；墙脚埋进地里，深 depthM；离水面不到 wetM 的一截照桥画，底下空着。推定 */
+const RAMP = { lowM: 0.9, depthM: 4, wetM: 20 } as const
+/** 高架到头以后接着往下走的引道，两边是挡墙。没有这一截，桥面会在离地三米多的地方齐头断掉。wet 是轨道过水的地方 */
+export function metroRamps(lines: readonly (readonly Point[])[], color: Rgb, wet: readonly Flat[] = []): Deck[] {
+  const depthOf = (a: Point, b: Point): number => {
+    if (Math.min(a.y, b.y) > BRIDGE_FROM_M || Math.max(a.y, b.y) <= RAMP.lowM) return 0
+    const x = (a.x + b.x) / 2, z = (a.z + b.z) / 2
+    return wet.some((p) => Math.hypot(p.x - x, p.z - z) < RAMP.wetM) ? METRO_DECK.depthM : RAMP.depthM
+  }
+  return lines.flatMap((line) => {
+    const out: { points: Point[]; depthM: number }[] = []
+    let last: (typeof out)[number] | null = null
+    line.forEach((b, i) => {
+      const a = line[i - 1], depthM = a ? depthOf(a, b) : 0
+      if (!a || depthM === 0) { last = null; return }
+      if (last?.depthM === depthM) last.points.push(b)
+      else out.push(last = { points: [a, b], depthM })
+    })
+    return out.map(({ points, depthM }): Deck => ({ points: thinned(points).map((p) => ({ ...p, y: p.y - deckOf(points).sunkM })), halfM: deckOf(points).halfM, depthM, color }))
+  })
+}
+/** 轨道过水的地方，隔几米一个点 */
+export function wetSpots(rails: Rails, waters: readonly (readonly [track: number, fromM: number, toM: number])[]): Flat[] {
+  const laid = laidTracks(rails, 'far')
+  return waters.flatMap(([index, fromM, toM]) => {
+    const { points, at } = laid(index)
+    return resample(points.map(({ x, z }, i) => ({ x, z, m: at[i] ?? 0 })), 5, (a, b, t) => ({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, m: a.m + (b.m - a.m) * t })).filter(({ m }) => m >= fromM && m <= toM)
+  })
+}
 
 /** 侧面和底面只记下这是轨道桥，不画道床 */
 const SIDE_LANE = Array.from({ length: 6 }, () => [9, 1]).flat()
+/** 磁浮的梁顶也没有道床和栏板 */
+const BARE_LANE = [9, 1, 9, 1, ...SIDE_LANE]
 /** 桥面一排八个点，前两个是顶面的左右边，次序见 deckGeometry */
 const DECK_ROW = 8
 /**
@@ -186,19 +223,33 @@ const DECK_ROW = 8
 export function withLanes(geometry: BufferGeometry, decks: readonly Deck[], railCount: number): BufferGeometry {
   const lane = new Float32Array((geometry.getAttribute('position').count) * 2)
   let at = 0
-  for (const { points, halfM } of decks.slice(0, railCount)) for (let i = 0; i < points.length; i++, at += DECK_ROW) lane.set([-halfM, 1, halfM, 1, ...SIDE_LANE], at * 2)
+  for (const { points, halfM } of decks.slice(0, railCount)) for (let i = 0; i < points.length; i++, at += DECK_ROW) lane.set(points[0]?.isBeam ? BARE_LANE : [-halfM, 1, halfM, 1, ...SIDE_LANE], at * 2)
   return geometry.setAttribute('lane', new BufferAttribute(lane, 2))
 }
 
-/** 沿桥每隔一段一个墩。topM 是墩顶比给的高度低多少 */
-export function piersAlong(bridges: readonly (readonly Point[])[], { topM, wideM, thickM }: { readonly topM: number; readonly wideM: number; readonly thickM: number }): Block[] {
+/** 墩子横着离桥中线这么近，才算托着这座桥；高低差到这么多就是上下两座。推定 */
+const BEARS = { asideM: 7.5, stepM: 2.5, apartM: 3 } as const
+/**
+ * 沿桥每隔一段一个墩。topM 是墩顶比给的高度低多少。
+ * isEach 是再查一遍：两股道离开几米、各有各的桥，上面那一遍只给其中一座立了墩，另一座补上。补的都排在后面，前面的次序不变。
+ */
+export function piersAlong(bridges: readonly (readonly Point[])[], { topM, wideM, thickM, isEach = false }: { readonly topM: number; readonly wideM: number; readonly thickM: number; readonly isEach?: boolean }): Block[] {
   const taken = new Map<number, Flat[]>(), out: Block[] = []
   const isTaken = ({ x, z }: Flat) => {
     const i = Math.floor(x / PIER_APART_M), j = Math.floor(z / PIER_APART_M)
     for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) if (taken.get(cellKey(a, b))?.some((p) => Math.hypot(p.x - x, p.z - z) < PIER_APART_M)) return true
     return false
   }
-  for (const line of bridges) {
+  /** 这座桥在这一处前后半跨里，已经有墩子托着，或者落脚的地方已经有别的墩子 */
+  const isBorne = ({ x, z }: Flat, highM: number, turnRad: number): boolean => {
+    const i = Math.floor(x / PIER_APART_M), j = Math.floor(z / PIER_APART_M), ux = Math.cos(turnRad), uz = Math.sin(turnRad)
+    return [-1, 0, 1].some((a) => [-1, 0, 1].some((b) => (stood.get(cellKey(i + a, j + b)) ?? []).some((p) => {
+      const dx = p.x - x, dz = p.z - z, awayM = Math.hypot(dx, dz)
+      return awayM < BEARS.apartM || (Math.abs(p.heightM - highM) < BEARS.stepM && Math.abs(dx * ux + dz * uz) <= PIER_EVERY_M / 2 && Math.abs(dz * ux - dx * uz) < BEARS.asideM)
+    })))
+  }
+  const stood = new Map<number, Block[]>()
+  for (const isAgain of isEach ? [false, true] : [false]) for (const line of bridges) {
     let nextM = PIER_EVERY_M / 2, m = 0
     line.forEach((b, k) => {
       const a = line[k - 1]
@@ -206,10 +257,12 @@ export function piersAlong(bridges: readonly (readonly Point[])[], { topM, wideM
       const lengthM = Math.hypot(b.x - a.x, b.z - a.z), turnRad = Math.atan2(b.z - a.z, b.x - a.x)
       for (; nextM <= m + lengthM; nextM += PIER_EVERY_M) {
         const t = (nextM - m) / lengthM, at = { x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t }
-        if (isTaken(at)) continue
-        const key = cellKey(Math.floor(at.x / PIER_APART_M), Math.floor(at.z / PIER_APART_M))
+        const heightM = a.y + (b.y - a.y) * t - topM
+        if (isAgain ? isBorne(at, heightM, turnRad) : isTaken(at)) continue
+        const key = cellKey(Math.floor(at.x / PIER_APART_M), Math.floor(at.z / PIER_APART_M)), pier: Block = { ...at, eastWestM: thickM, northSouthM: wideM, heightM, baseM: 0, turnRad, kind: 'mapped', tone: 0 }
         taken.set(key, [...(taken.get(key) ?? []), at])
-        out.push({ ...at, eastWestM: thickM, northSouthM: wideM, heightM: a.y + (b.y - a.y) * t - topM, baseM: 0, turnRad, kind: 'mapped', tone: 0 })
+        stood.set(key, [...(stood.get(key) ?? []), pier])
+        out.push(pier)
       }
       m += lengthM
     })

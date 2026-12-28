@@ -90,7 +90,7 @@ describe('上海全网漫游', { concurrency: 3 }, () => {
       assert.ok(await entry.isVisible())
       await shoot(page, `${name}-0-开始页`)
       await enter(page)
-      assert.equal(await page.locator('.atlas-lines button').count(), 20, '19 条线，另加单列的磁浮线')
+      assert.equal(await page.locator('.atlas-lines button').count(), 20, '19 条地铁和轻轨，另有磁浮')
       assert.ok(await page.locator('.zoom-label:visible').count() >= 5)
       assert.ok(await page.getByRole('link', { name: /OpenStreetMap/ }).isVisible())
       assert.deepEqual(await layoutFaults(page), [])

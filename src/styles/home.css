@@ -29,6 +29,8 @@
 .home-preview b { padding: 0 8px; border-radius: 3px; background: var(--line); color: #fff; font-weight: 600; }
 .home-keys { display: contents; }
 .home-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+/* 另列两项时一共 21 个键，一排 11 个才不多占第三排。:where 不加权重，窄屏的列数照旧管用。1024 宽时七个字的站名那一列自己撑宽一点 */
+:where(.home-grid:has(> :nth-child(3))).home-grid { grid-template-columns: repeat(11, minmax(max-content, 1fr)); }
 /* 压暗一层，浅色的线上白字也看得清 */
 .menu .home-key { display: grid; align-content: center; justify-items: center; min-width: 0; min-height: 62px; padding: 4px 2px; border: 0; border-radius: 4px; background: linear-gradient(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.14)), var(--line); color: #fff; line-height: 1.25; }
 .home-key strong { font-size: 24px; font-weight: 700; line-height: 1.15; }

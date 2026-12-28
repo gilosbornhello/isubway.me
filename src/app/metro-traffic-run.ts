@@ -27,6 +27,7 @@ export interface TrafficOptions {
   readonly breaks?: Breaks
   /** 见 TrafficTrip */
   readonly halts?: readonly number[] | undefined
+  readonly eased?: boolean | undefined
   /** 这一趟路上的事，里面有没有「前车未走」 */
   readonly events?: readonly PlannedEvent[]
 }
@@ -49,8 +50,8 @@ export function leftAt(leaves: readonly LeaveNote[], timeS: number, startS: numb
   return left
 }
 
-export function watchTraffic({ routes, route, stations, only, clock: { startS, departS }, seed, breaks, halts, events = [] }: TrafficOptions): TrafficWatch {
-  const plan = planTraffic({ routes, route, plan: { stations }, only, clockS: startS, departS, seed, breaks, halts }), { flows, ahead, headwayS } = plan, event = events.find((own) => own.kind === 'ahead')
+export function watchTraffic({ routes, route, stations, only, clock: { startS, departS }, seed, breaks, halts, eased, events = [] }: TrafficOptions): TrafficWatch {
+  const plan = planTraffic({ routes, route, plan: { stations }, only, clockS: startS, departS, seed, breaks, halts, eased }), { flows, ahead, headwayS } = plan, event = events.find((own) => own.kind === 'ahead')
   const looks = new Map<string, Pick<OtherTrain, 'fleet' | 'shape'>>()
   /** 车头上写着线号，所以线不同就算另一种车 */
   function lookOf(own: RouteGeometry, line: string): Pick<OtherTrain, 'fleet' | 'shape'> {

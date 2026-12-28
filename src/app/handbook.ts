@@ -3,7 +3,7 @@ import '../styles/handbook.css'
 import { isOnTime } from '../core/metro-duty.ts'
 import { lineCabOf, trainOf, trainsOf } from '../line/metro-cabs.ts'
 import { rulesOf } from '../line/metro-fleet.ts'
-import { rides } from '../line/metro-rides.ts'
+import { lineRides } from '../line/metro-rides.ts'
 import { createShanghaiRoutes } from '../line/shanghai-route.ts'
 import { dataCredit, loadNetwork } from '../line/city-network-load.ts'
 import type { MetroNetwork, MetroRoute } from '../line/shanghai-schema.ts'
@@ -81,7 +81,7 @@ function describePassport(store: JournalStore, network: MetroNetwork, lines: rea
 function describeLine({ id, name, colour }: MetroNetwork['lines'][number], { lit, watched, lines }: Journal, sections: readonly Section[], nameOf: (id: string) => string): BookLine {
   const { stop, gap, trip } = lines[id] ?? EMPTY_BEST
   return {
-    id, name: name.zh, colour: rides().find((ride) => ride.id === id)?.colour ?? colour.value, // 和首页同一套颜色
+    id, name: name.zh, colour: lineRides().find((ride) => ride.id === id)?.colour ?? colour.value, // 和首页同一套颜色
     sections: sections.filter(({ line }) => line === id).map((section) => {
       const { id: key, unsureId } = section, of = (counts: Journal['lit']): number => (counts[key] ?? 0) + (unsureId === null ? 0 : counts[unsureId] ?? 0), times = of(lit)
       return { ...section, times, isUnsure: unsureId !== null && Boolean(lit[unsureId]), state: times > 0 ? 'lit' : of(watched) > 0 ? 'watched' : 'dark' }

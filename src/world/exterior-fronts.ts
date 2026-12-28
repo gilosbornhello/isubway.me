@@ -1,3 +1,4 @@
+import { isShanghai } from '../line/city-facts.ts'
 import type { Vec3 } from './frame.ts'
 import type { Finish } from './materials.ts'
 
@@ -6,6 +7,7 @@ import type { Finish } from './materials.ts'
 
 /** 与 metro-cabs.json 的 fronts 一一对应 */
 export type FrontKind = 'upright' | 'slant' | 'blunt' | 'glass' | 'fast' | 'view'
+export interface FrontCut { readonly leanM?: number; readonly hasDoor?: boolean }
 type Quad = readonly [Vec3, Vec3, Vec3, Vec3]
 type Draw = (corners: Quad, face: Finish) => void
 export type FrontLook = Readonly<Record<'body' | 'teal' | 'under' | 'roof' | 'screen' | 'mask' | 'lamp', Finish>>
@@ -56,8 +58,10 @@ export function lampOf(kind: FrontKind): LampSpot {
   return { lateralM: (x0 + x1) / 2, heightM: (y0 + y1) / 2, outM: (outOf(rows, y0) + outOf(rows, y1)) / 2 + LAMP_PROUD_M }
 }
 
-export function drawFront(draw: Draw, kind: FrontKind, { halfM, topM, mark }: { readonly halfM: number; readonly topM: number; readonly mark?: string | undefined }, look: FrontLook): void {
-  const { lamp, markY, seam, wiper, ...front } = FRONTS[kind], rows = front.rows.map((own) => (own.y === TOP ? { ...own, y: topM } : own)), first = rows[0]
+export function drawFront(draw: Draw, kind: FrontKind, { halfM, topM, mark, cut: { leanM = 0, hasDoor = false } = {} }: { readonly halfM: number; readonly topM: number; readonly mark?: string | undefined; readonly cut?: FrontCut | undefined }, look: FrontLook): void {
+  const { lamp, markY, seam, wiper, ...front } = FRONTS[kind], glassAt = front.rows.findIndex(({ face }) => face === 'screen'), first = front.rows[0]
+  // 前窗下沿不动，上沿和再往上的往后收，收不过车体端面
+  const rows = front.rows.map((own, i) => (own.y === TOP ? { ...own, y: topM } : i > glassAt ? { ...own, outM: Math.max(0.03, own.outM - leanM) } : own))
   if (!first) return
   const outAt = (y: number): number => outOf(rows, y)
   /** 贴在前脸上的一块，proud 是离面多少 */
@@ -77,7 +81,12 @@ export function drawFront(draw: Draw, kind: FrontKind, { halfM, topM, mark }: { 
     patch(x0 - 0.05, x1 + 0.05, lamp.y0 - 0.05, lamp.y1 + 0.05, look.mask)
     patch(x0, x1, lamp.y0, lamp.y1, look.lamp, LAMP_PROUD_M)
   }
-  if (seam) patch(-0.05, 0.05, seam[0], seam[1], look.body, 0.018)
+  /** 上下跨几层的一条，每层折一下，不然会埋进折角里 */
+  const stripe = (x0: number, x1: number, y0: number, y1: number): void => { const at = [y0, ...rows.map(({ y }) => y).filter((y) => y > y0 && y < y1), y1]; at.slice(1).forEach((y, i) => patch(x0, x1, at[i] ?? y0, y, look.body, 0.018)) }
+  if (hasDoor) for (const x of [-0.4, 0.36]) stripe(x, x + 0.04, 1.3, 3.1)
+  // 折着贴只给上海；别的城市照原来一整条贴，车头不变
+  if (seam && isShanghai()) stripe(-0.05, 0.05, seam[0], seam[1])
+  else if (seam) patch(-0.05, 0.05, seam[0], seam[1], look.body, 0.018)
   // 车钩：一段钩身，前面一块方的钩头。样子是示意。鼻子长的车头收在罩里，不露出来；胶轮小车没有资料，也不画
   if (kind !== 'view' && outAt(0.72) + 0.42 < REACH_M) for (const [half, y0, y1, fromM, toM, face] of [[0.09, 0.62, 0.8, 0, 0.3, look.under], [0.19, 0.52, 0.9, 0.3, 0.42, look.mask]] as const) {
     const back = -outAt(0.72) - fromM, front = -outAt(0.72) - toM

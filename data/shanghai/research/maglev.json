@@ -1,0 +1,2988 @@
+{
+ "schema": "itrain.shanghai-research/1",
+ "version": "1.0.0",
+ "accessed": "2026-12-27",
+ "scope": "上海磁浮线龙阳路到浦东1号2号航站楼，以 2026-12-27 能查到的公开资料为准。八项都查过",
+ "levels": {
+  "公开一手": "政府、运营方、设计施工、车辆厂家的文件，已打开读到",
+  "公开二手": "百科、新闻、论文摘要、转载课件，已打开读到",
+  "推定": "由公开资料推算、量地图或数照片，写明理由",
+  "未知": "没有查到，值为 null"
+ },
+ "notes": [
+  "给程序读的数在 lines.maglev.model：每个叶子都有 value、unit、level、sources、how。说法不一的多带 disputed 和 options；没有哪份更可信时 value 是 null，由用的人在 options 里挑并写明。",
+  "同一项有几条，就是几份资料说法不一，都列着，没有替谁选。",
+  "period 写明这是现在的、过去的，还是不分。431 和 430 都是过去的常态，现在公布的是全天 300。",
+  "转载的课件和书没有查到作者或原版，尺寸当公开二手用。"
+ ],
+ "sources": {
+  "op-timetable": {
+   "title": "票价与时刻表",
+   "publisher": "运营方网站（只登了一张图）",
+   "url": "http://www.smtdc.com/cn/jszl1_2.html",
+   "date": "2025-08-07",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "现行首末班、间隔、最高速度；日期是图片文件在服务器上的修改日"
+  },
+  "op-2011": {
+   "title": "运行时刻调整通知",
+   "publisher": "运营方网站",
+   "url": "http://www.smtdc.com/cn/xwzx_xq.html?id=2",
+   "date": "2011-03",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "2011-03-05 起的分时段速度，已过去"
+  },
+  "airport-group": {
+   "title": "磁浮列车",
+   "publisher": "上海机场集团",
+   "url": "https://www.shanghaiairport.com/cxf/index.html",
+   "date": "2025-08-13",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "现行首末班、间隔、最高速度"
+  },
+  "ndrc-2006": {
+   "title": "上海磁浮示范运营线通过国家竣工验收",
+   "publisher": "国家发展改革委",
+   "url": "https://www.ndrc.gov.cn/xwdt/dt/dfdt/200604/t20060429_971472_ext.html",
+   "date": "2006-04-29",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "验收时的长度、速度、单程时间"
+  },
+  "siemens-2004": {
+   "title": "Hoffmann，Maglev 2004 会议论文",
+   "publisher": "西门子",
+   "url": "https://www.maglev.ir/eng/documents/papers/conferences/maglev2004/topic1/IMT_CP_M2004_T1_15.pdf",
+   "date": "2004",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "供电、牵引分区、运行方式、道岔组数"
+  },
+  "baugrund": {
+   "title": "Shanghai Transrapid 介绍",
+   "publisher": "Baugrund 岩土公司",
+   "url": "https://irp-cdn.multiscreensite.com/bfea7d84/files/uploaded/004_Shanghai_Transrapid%20%281%29.pdf",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "参与地基设计一方写的介绍"
+  },
+  "wiki-line": {
+   "title": "上海磁浮示范运营线",
+   "publisher": "中文维基百科，CC BY-SA 4.0",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E7%A3%81%E6%B5%AE%E7%A4%BA%E8%8C%83%E8%BF%90%E8%90%A5%E7%BA%BF&oldid=94996577",
+   "date": "2026-10-13",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "线路概况、速度沿革、配线图、车辆"
+  },
+  "wiki-en": {
+   "title": "Shanghai maglev train",
+   "publisher": "英文维基百科，CC BY-SA 4.0",
+   "url": "https://en.wikipedia.org/w/index.php?title=Shanghai_maglev_train&oldid=1379445589",
+   "date": "2026-10-10",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "线路概况、单程时间、降速日期"
+  },
+  "wiki-de": {
+   "title": "Transrapid Shanghai",
+   "publisher": "德文维基百科，CC BY-SA 4.0",
+   "url": "https://de.wikipedia.org/w/index.php?title=Transrapid_Shanghai&oldid=270940108",
+   "date": "2026-10-01",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "加减速路程、单程时间、站台说明"
+  },
+  "wiki-ly": {
+   "title": "龙阳路站",
+   "publisher": "中文维基百科，CC BY-SA 4.0",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E9%BE%99%E9%98%B3%E8%B7%AF%E7%AB%99&oldid=95341422",
+   "date": "2026-10-30",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "各线站台楼层和相对位置"
+  },
+  "wiki-pd": {
+   "title": "浦东1号2号航站楼站",
+   "publisher": "中文维基百科，CC BY-SA 4.0",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B5%A6%E4%B8%9C1%E5%8F%B72%E5%8F%B7%E8%88%AA%E7%AB%99%E6%A5%BC%E7%AB%99&oldid=95407528",
+   "date": "2026-11-04",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "机场站楼层图、站台、开门侧"
+  },
+  "op-68": {
+   "title": "公告（2020-02-04）",
+   "publisher": "运营方网站",
+   "url": "http://www.smtdc.com/cn/xwzx_xq.html?id=68",
+   "date": "2020-02-04",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "2020-02-05 至 02-09 全天最高 300、间隔 20 分钟"
+  },
+  "op-69": {
+   "title": "公告（2020-02-17）",
+   "publisher": "运营方网站",
+   "url": "http://www.smtdc.com/cn/xwzx_xq.html?id=69",
+   "date": "2020-02-17",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "2020-02-18 起至另行通知，全天最高 300、间隔 20 分钟"
+  },
+  "op-90": {
+   "title": "公告（2022-12-15）",
+   "publisher": "运营方网站",
+   "url": "http://www.smtdc.com/cn/xwzx_xq.html?id=90",
+   "date": "2022-12-15",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "供电设备故障临时停运；同日 id=91 公告恢复单轨双向运行"
+  },
+  "sina-2002car": {
+   "title": "首批磁浮车厢报道",
+   "publisher": "新浪网",
+   "url": "https://news.sina.cn/sa/2002-08-10/detail-ikknscsi0206312.d.html",
+   "date": "2002-08-10",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "单节长、宽、重"
+  },
+  "sina-driver": {
+   "title": "磁浮女司机报道",
+   "publisher": "新浪网",
+   "url": "https://news.sina.cn/sa/2005-03-09/detail-ikknscsi6020842.d.html",
+   "date": "2005-03-09",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "司机做什么"
+  },
+  "wiki-tr": {
+   "title": "Transrapid",
+   "publisher": "德文维基百科，CC BY-SA 4.0",
+   "url": "https://de.wikipedia.org/w/index.php?title=Transrapid&oldid=272637160",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "整个系统的说法，不专指上海"
+  },
+  "book-switch": {
+   "title": "《常导高速磁浮轨道结构》道岔一节",
+   "publisher": "掌阅转载",
+   "url": "https://m.zhangyue.com/readbook/13052814/14.html",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "两种道岔的长度和跨数"
+  },
+  "patent-brake": {
+   "title": "一种用于常导高速磁浮列车的磁轨安全制动系统",
+   "publisher": "专利，X技术网转载",
+   "url": "https://www.xjishu.com/zhuanli/30/202610117064.html",
+   "date": "2026-04-14",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "背景技术里写了上海列车的安全制动步骤"
+  },
+  "patent-control": {
+   "title": "一种高速磁浮列车紧急制动安全控制方法",
+   "publisher": "专利，X技术网转载",
+   "url": "https://www.xjishu.com/zhuanli/29/202610025490.html",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "紧急制动步骤，和上一条一致"
+  },
+  "book-load": {
+   "title": "《常导高速磁浮轨道结构》第 2 章技术要求",
+   "publisher": "掌阅转载",
+   "url": "https://m.zhangyue.com/readbook/13052814/10.html",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "每节车制动力设计荷载；滑橇和滑行板材料"
+  },
+  "tongji-2019": {
+   "title": "基于防护速度的高速磁浮辅助停车区设置",
+   "publisher": "同济大学学报",
+   "url": "https://tjxb.ijournals.cn/html/2019/09/18449.htm",
+   "date": "2019-09",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "阻力公式、车上供电、停车区"
+  },
+  "docin-drive": {
+   "title": "TR08 磁浮列车驱动控制系统的研究",
+   "publisher": "电力电子技术，豆丁网转载",
+   "url": "https://www.docin.com/p-607836321.html",
+   "date": "2007-01",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "阻力公式，和同济的一致；单节 54.2 t"
+  },
+  "swjtu-2024": {
+   "title": "基于多种群遗传算法的磁浮列车自抗扰速度控制",
+   "publisher": "西南交通大学学报",
+   "url": "https://xnjdxb.swjtu.edu.cn/cn/article/doi/10.3969/j.issn.0258-2724.20240113?viewType=HTML",
+   "date": "2024",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "另一种涡流阻力公式"
+  },
+  "xinhua-open": {
+   "title": "上海磁浮示范运营线通车",
+   "publisher": "新华网，新浪转载",
+   "url": "https://news.sina.cn/sa/2002-12-31/detail-ikkntiak7167894.d.html",
+   "date": "2002-12-31",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "20 秒到 100 km/h、每列 16 个滑橇、电池"
+  },
+  "wenhui-2004": {
+   "title": "上海磁浮技术成熟安全可靠",
+   "publisher": "文汇报，新浪转载",
+   "url": "https://news.sina.cn/sa/2004-05-21/detail-ikknscsi3132304.d.html",
+   "date": "2004-05-21",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "总指挥谈停电时怎么停车"
+  },
+  "op-home": {
+   "title": "首页公告摘要",
+   "publisher": "运营方网站",
+   "url": "http://www.smtdc.com/",
+   "date": "2025-08-04",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "维护施工提前结束，2025-08-08 起恢复常态；全文没有取到，读的是搜索摘录"
+  },
+  "bendibao-2025": {
+   "title": "磁浮线票价及运营最新消息",
+   "publisher": "上海本地宝，腾讯网",
+   "url": "http://news.qq.com/rain/a/20250618A049H700",
+   "date": "2025-06-18",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "2025-06-16 起双轨改单轨"
+  },
+  "toursliner": {
+   "title": "上海磁浮列车时速重回431km",
+   "publisher": "旅游网站",
+   "url": "https://www.toursliner.net/zh/blog/shanghai-maglev-respeed",
+   "date": "2025-07-07",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "称单轨期间跑回 431"
+  },
+  "bidding-2026": {
+   "title": "2026 年装饰装修改造项目招标",
+   "publisher": "轨道交通网转载",
+   "url": "http://www.rail-transit.com/zhaobiao/show.php?itemid=167080",
+   "date": "2026-10-08",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "卫生间、会议室等装修"
+  },
+  "toutiao-2026": {
+   "title": "花89亿元修建的上海浦东磁浮线",
+   "publisher": "今日头条",
+   "url": "https://www.toutiao.com/w/1885079718508568/",
+   "date": "2026-12-20",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "到 2026 年底仍是 300、没有延伸、票价 50 元"
+  },
+  "baike": {
+   "title": "上海磁浮列车",
+   "publisher": "抖音百科",
+   "url": "https://m.baike.com/wiki/%E4%B8%8A%E6%B5%B7%E7%A3%81%E6%B5%AE%E5%88%97%E8%BD%A6/19768608",
+   "date": "2026-06-22",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "机场站首次上下客日期、2024 年改站名"
+  },
+  "ctrip": {
+   "title": "上海磁浮景点页点评",
+   "publisher": "携程",
+   "url": "https://you.ctrip.com/sight/dongtou506/20786-dianping94218313.html",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "游客点评里转述的半径，多个旅游站同一句话，分量轻"
+  },
+  "course": {
+   "title": "上海磁浮线课件",
+   "publisher": "豆丁网转载，作者不明",
+   "url": "https://www.docin.com/touch_new/preview_new.do?id=4892500321",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "线路、车站、导轨梁尺寸"
+  },
+  "course-station": {
+   "title": "磁浮车站课件",
+   "publisher": "人人文库转载，作者不明",
+   "url": "https://m.renrendoc.com/paper/302527040.html",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "龙阳路站和机场站的站台、楼层尺寸"
+  },
+  "book-pier": {
+   "title": "《常导高速磁浮轨道结构》8.2.1 墩柱",
+   "publisher": "导文网转载",
+   "url": "https://www.daowen.com/book/content/245252298/12717314.html",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "墩柱样式、数量"
+  },
+  "book-steel": {
+   "title": "《常导高速磁浮轨道结构》9.2.2",
+   "publisher": "导文网转载",
+   "url": "https://www.daowen.com/book/content/245252298/12717556.html",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "钢梁跨度"
+  },
+  "book-line": {
+   "title": "6.4.3 上海磁浮示范线",
+   "publisher": "导文网转载",
+   "url": "https://www.daowen.com/book/content/232538264/12637780.html",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "线路长度、站数、最小半径"
+  },
+  "switch": {
+   "title": "高速磁浮道岔科普",
+   "publisher": "科普中国（国家磁浮交通工程技术研究中心供稿）",
+   "url": "https://www.kepuchina.cn/article/articleinfo?ar_id=748013&business_type=100&classify=0",
+   "date": "2026-10-19",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "道岔长度、侧向速度、动作时间"
+  },
+  "kepu-open": {
+   "title": "磁浮线通车科普",
+   "publisher": "科普中国",
+   "url": "https://www.kepuchina.cn/kpcs/lcb/lcb5/201712/t20171230_432100.shtml",
+   "date": "2017-12-30",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "悬浮、导轨梁、高度"
+  },
+  "xinhua-2002": {
+   "title": "新华社英文报道",
+   "publisher": "新华社，中国网转载",
+   "url": "http://english.china.org.cn/english/China/52523.htm",
+   "date": "2002-12",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "试运行时的加速时间"
+  },
+  "paper-pass": {
+   "title": "磁浮列车会车实车测试",
+   "publisher": "维普摘要",
+   "url": "http://lib.cqvip.com/Qikan/Article/Detail?id=22315922",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "线间距 5.1 m"
+  },
+  "paper-gap": {
+   "title": "高速磁浮线间距气动论文",
+   "publisher": "空气动力学学报",
+   "url": "http://kqdlxxb.xml-journal.net/article/doi/10.7638/kqdlxxb-2021.0122",
+   "date": "2021",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "线间距 5.1 m"
+  },
+  "paper-beam": {
+   "title": "磁浮轨道梁论文",
+   "publisher": "中国科技论文在线",
+   "url": "https://www.paper.edu.cn/download/downpdf/paper/NUDGQF4QNRjVIIzeQNweQeQ",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "导轨梁跨度和截面"
+  },
+  "magnetbahn": {
+   "title": "SMT 车辆页",
+   "publisher": "magnetbahn.de（爱好者网站）",
+   "url": "https://magnetbahn.de/fahrzeuguebersicht/smt/",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "编组、长度、重量"
+  },
+  "emu-535": {
+   "title": "M-535-T",
+   "publisher": "china-emu.cn（爱好者网站）",
+   "url": "https://www.china-emu.cn/Trains/UrbanRails/Model/M-535-T.html",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "5 节列车"
+  },
+  "emu-531": {
+   "title": "M-531-T",
+   "publisher": "china-emu.cn（爱好者网站）",
+   "url": "https://www.china-emu.cn/Trains/UrbanRails/Model/M-531-T.html",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "4 节国产列车"
+  },
+  "book118": {
+   "title": "高速磁浮车辆资料",
+   "publisher": "原创力文档转载，作者不明",
+   "url": "https://m.book118.com/html/2023/1204/5220030343011020.shtm",
+   "date": "2023-12-04",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "另一套座位数"
+  },
+  "paper-ac": {
+   "title": "高速磁浮车辆空调系统若干关键问题分析",
+   "publisher": "道客巴巴转载",
+   "url": "https://m.doc88.com/p-2847730034245.html",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "车门在车厢两端"
+  },
+  "sina-hall": {
+   "title": "机场站报道",
+   "publisher": "新浪网",
+   "url": "https://news.sina.cn/sa/2002-09-03/detail-ikkntiak7066564.d.html",
+   "date": "2002-09-03",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "机场站房"
+  },
+  "photos": {
+   "title": "上海磁浮照片 16 张",
+   "publisher": "维基共享资源，自由授权，各图作者见图页",
+   "url": "https://commons.wikimedia.org/wiki/Category:Shanghai_Maglev_Train",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "只看样子和数门，没有存进仓库；不照搬涂装和标志"
+  },
+  "cctv": {
+   "title": "无人驾驶报道",
+   "publisher": "央视网",
+   "url": "https://www.cntv.cn/lm/522/41/79747.html",
+   "date": null,
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "控制中心发车停车"
+  },
+  "osm": {
+   "title": "OpenStreetMap，ODbL",
+   "publisher": "OpenStreetMap 贡献者",
+   "url": "https://www.openstreetmap.org/relation/443258",
+   "date": "2026-12-27",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "2026-12-27T12:51:50Z 的地图几何；距离是我量的"
+  }
+ },
+ "defects": [],
+ "unknownDoors": [],
+ "lines": {
+  "maglev": {
+   "name": "磁浮线",
+   "facts": [
+    {
+     "topic": "线路",
+     "item": "线路全长",
+     "value": 29.863,
+     "unit": "km",
+     "level": "公开二手",
+     "sources": [
+      "wiki-line",
+      "book-line"
+     ],
+     "scope": "中文维基站表把它写成两站间距，其实是全长",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "线路全长",
+     "value": 29.873,
+     "unit": "km",
+     "level": "公开一手",
+     "sources": [
+      "ndrc-2006"
+     ],
+     "scope": "国家验收时的说法",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "线路全长",
+     "value": 30.035,
+     "unit": "km",
+     "level": "公开一手",
+     "sources": [
+      "baugrund"
+     ],
+     "scope": "地基设计一方的说法",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "线路全长",
+     "value": 30,
+     "unit": "km",
+     "level": "公开一手",
+     "sources": [
+      "siemens-2004"
+     ],
+     "scope": "约数，双线",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "线路全长",
+     "value": 29.86,
+     "unit": "km",
+     "level": "公开二手",
+     "sources": [
+      "wiki-en"
+     ],
+     "scope": "同一词条正文另写 30.5 km",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "轨道从头到尾长",
+     "value": {
+      "往机场": 29863.8,
+      "往龙阳路": 29878.7
+     },
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "network.json 的 lengthM，含两头站外的尾轨。和 29.863 km 几乎相等，所以它是全长，不是站间距",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "两个停车点之间",
+     "value": {
+      "往机场": 29061.3,
+      "往龙阳路": 29292.7
+     },
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "network.json 的 spacing。相差 231.4 m：地图把龙阳路两个方向的停车点画在站的两端，往机场的在距西端 228 m 处，往龙阳路的在约 12 m 处；机场两点只差约 14 m。都不是站中心到站中心",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "站中心到站中心",
+     "value": 29185,
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "我从地图站房中点（约 120 m）和机场站台中点（约 29305 m）量的，误差几十米。没有公开的站间里程",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "正线数",
+     "value": "双线",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "siemens-2004"
+     ],
+     "scope": "全线",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "敷设方式",
+     "value": "高架为主，快到机场站的一段落到地面",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "course",
+      "kepu-open"
+     ],
+     "scope": "全线",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "折返方式",
+     "value": "两端都能折返，可以各线来回跑，也可以转圈跑",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "siemens-2004"
+     ],
+     "scope": "设计能力",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "机场站折返",
+     "value": "站后折返：车过站，经站南的渡线换到另一条线",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-line",
+      "osm"
+     ],
+     "scope": "地图上渡线约在往机场方向 29545–29626 m。中文维基写“双折返”，两个站台都能开往龙阳路，所以也有不过站直接折返的走法",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "龙阳路站折返",
+     "value": "站前折返：站外有渡线，车能进不同股道，原地换向开出",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-line",
+      "photos"
+     ],
+     "scope": "配线图和站外照片一致；平日固定停哪一边没有查到",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "道岔组数",
+     "value": 8,
+     "unit": "组",
+     "level": "公开一手",
+     "sources": [
+      "siemens-2004"
+     ],
+     "scope": "含渡线和进维修基地的线",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "道岔样式",
+     "value": "整根连续钢梁侧向弯过去，没有尖轨。动的是整段导轨梁",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "switch"
+     ],
+     "scope": "正线和车辆段",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "低速道岔",
+     "value": {
+      "长m": 78.432,
+      "跨数": 5,
+      "侧向限速kmh": 98
+     },
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "switch",
+      "book-switch"
+     ],
+     "scope": "文中说上海示范线的道岔就是 78.432 m",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "高速道岔",
+     "value": {
+      "长m": 148.608,
+      "跨数": 8,
+      "侧向限速kmh": 196
+     },
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "switch",
+      "book-switch"
+     ],
+     "scope": "系统资料；上海是否装了没有查到",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "道岔动作",
+     "value": {
+      "时间s": 30,
+      "活动端横移m": 3.65
+     },
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "switch"
+     ],
+     "scope": "低速型",
+     "period": "不分"
+    },
+    {
+     "topic": "线路",
+     "item": "维修基地位置",
+     "value": "靠机场一侧，地图上岔出点约在往机场方向 26040 m",
+     "unit": null,
+     "level": "推定",
+     "sources": [
+      "osm",
+      "wiki-line"
+     ],
+     "scope": "不载客",
+     "period": "不分"
+    },
+    {
+     "topic": "速度",
+     "item": "最高运行速度",
+     "value": 300,
+     "unit": "km/h",
+     "level": "公开一手",
+     "sources": [
+      "op-timetable",
+      "airport-group"
+     ],
+     "scope": "两处都写全天 300，没有高速时段。车内显示常见 301",
+     "period": "现在"
+    },
+    {
+     "topic": "速度",
+     "item": "首末班",
+     "value": {
+      "龙阳路": "6:45–21:40",
+      "机场": "7:02–21:42"
+     },
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-timetable"
+     ],
+     "scope": "发车前 1 分钟关门",
+     "period": "现在"
+    },
+    {
+     "topic": "速度",
+     "item": "间隔",
+     "value": "6:45–7:00 为 15 分钟，其余 20 分钟",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-timetable"
+     ],
+     "scope": "每天",
+     "period": "现在"
+    },
+    {
+     "topic": "速度",
+     "item": "全天 300 从哪天起",
+     "value": "2020-02-18",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-69"
+     ],
+     "scope": "运营方公告，写明到另行通知为止；此前 02-05 至 02-09 也临时这样跑过 [op-68]",
+     "period": "现在"
+    },
+    {
+     "topic": "速度",
+     "item": "全天 300 从哪天起",
+     "value": "2020-05-01",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-line"
+     ],
+     "scope": "词条引运营方 2020-04-24 的通知（id=75），原通知我没有取到",
+     "period": "现在"
+    },
+    {
+     "topic": "速度",
+     "item": "全天 300 从哪天起",
+     "value": "2021-05",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-en"
+     ],
+     "scope": "和上一条矛盾，并列",
+     "period": "现在"
+    },
+    {
+     "topic": "速度",
+     "item": "少数班次恢复 430",
+     "value": "中文维基称 2024 年起有极少数班次",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-line"
+     ],
+     "scope": "运营方和机场集团 2025-08 的现行表都没有这种班次；只并列，不能写成现在常态",
+     "period": "现在"
+    },
+    {
+     "topic": "速度",
+     "item": "单程时间",
+     "value": "8 分 10 秒",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-en"
+     ],
+     "scope": "最高 300 时",
+     "period": "现在"
+    },
+    {
+     "topic": "速度",
+     "item": "单程时间",
+     "value": "约 8 分钟",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-de"
+     ],
+     "scope": "最高 300 时",
+     "period": "现在"
+    },
+    {
+     "topic": "速度",
+     "item": "设计最高运行速度",
+     "value": 430,
+     "unit": "km/h",
+     "level": "公开一手",
+     "sources": [
+      "ndrc-2006",
+      "siemens-2004"
+     ],
+     "scope": "车内显示 431",
+     "period": "过去"
+    },
+    {
+     "topic": "速度",
+     "item": "试验最高速度",
+     "value": 501,
+     "unit": "km/h",
+     "level": "公开二手",
+     "sources": [
+      "wiki-line"
+     ],
+     "scope": "2003-11-12，空车试验，没有载客",
+     "period": "过去"
+    },
+    {
+     "topic": "速度",
+     "item": "单轨期间跑回 431",
+     "value": "2025-06-16 至 2025-08-07",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "toursliner",
+      "bendibao-2025"
+     ],
+     "scope": "维修期间单轨运行。431 这一点只有旅游网站说，运营方没有写",
+     "period": "过去"
+    },
+    {
+     "topic": "速度",
+     "item": "分时段",
+     "value": "2011-03-05 起 6:40–17:51 最高 430，其余 300",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-2011"
+     ],
+     "scope": "同年 5 月又改回分段；更早更晚的几次改动见中文维基",
+     "period": "过去"
+    },
+    {
+     "topic": "速度",
+     "item": "单程时间",
+     "value": "7 分 20 秒",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "ndrc-2006"
+     ],
+     "scope": "最高 430 时",
+     "period": "过去"
+    },
+    {
+     "topic": "速度",
+     "item": "单程时间",
+     "value": "7.5 分钟",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "siemens-2004"
+     ],
+     "scope": "最高 430 时，设计值",
+     "period": "过去"
+    },
+    {
+     "topic": "速度",
+     "item": "单程时间",
+     "value": "7 分 18 秒",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-de"
+     ],
+     "scope": "最高 430 时",
+     "period": "过去"
+    },
+    {
+     "topic": "速度",
+     "item": "保持最高速的时间",
+     "value": "50 秒",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-de"
+     ],
+     "scope": "最高 430 时：约 3.5 分钟走 12.5 km 到最高速，再用 12.5 km 减速",
+     "period": "过去"
+    },
+    {
+     "topic": "速度",
+     "item": "保持最高速的时间",
+     "value": "20 多秒",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "xinhua-2002"
+     ],
+     "scope": "最高 430 时，试运行报道，和上一条矛盾",
+     "period": "过去"
+    },
+    {
+     "topic": "速度",
+     "item": "保持最高速的时间",
+     "value": "约 210 秒",
+     "unit": null,
+     "level": "推定",
+     "sources": [
+      "wiki-en",
+      "osm"
+     ],
+     "scope": "最高 300 时。按中点间距 29185 m、单程 490 秒、加减速对称推算：加速 140 秒走 5.8 km，匀速 210 秒，减速 140 秒",
+     "period": "现在"
+    },
+    {
+     "topic": "速度",
+     "item": "起步",
+     "value": "20 秒到 100 km/h",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "xinhua-open"
+     ],
+     "scope": "通车报道，合平均 1.4 m/s²；个人实测约 1.0。起步比后段猛",
+     "period": "不分"
+    },
+    {
+     "topic": "速度",
+     "item": "加速时间",
+     "value": {
+      "到300kmh": "2 分 15 秒",
+      "到430kmh": "3 分 55 秒"
+     },
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "xinhua-2002"
+     ],
+     "scope": "2002 年试运行报道",
+     "period": "过去"
+    },
+    {
+     "topic": "速度",
+     "item": "平均加速度",
+     "value": {
+      "0到300": 0.62,
+      "0到430": 0.51
+     },
+     "unit": "m/s²",
+     "level": "推定",
+     "sources": [
+      "xinhua-2002"
+     ],
+     "scope": "由上一条的时间算出来的平均值，不是控制参数",
+     "period": "不分"
+    },
+    {
+     "topic": "速度",
+     "item": "加减速度",
+     "value": null,
+     "unit": "m/s²",
+     "level": "未知",
+     "sources": [],
+     "scope": "没有查到上海这条线的公开控制值；教科书习题里的数不能当真",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "编组",
+     "value": "5 节：头尾各一节端车，中间三节",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "magnetbahn",
+      "emu-535"
+     ],
+     "scope": "德国造 3 列。原设计也是 3 列 5 节 [siemens-2004]",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "编组",
+     "value": "4 节",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "emu-531"
+     ],
+     "scope": "国产 1 列；中文维基写 3 节，矛盾",
+     "period": "现在"
+    },
+    {
+     "topic": "车辆",
+     "item": "列车长",
+     "value": 128.8,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "magnetbahn"
+     ],
+     "scope": "5 节。按单节加起来 2×27.196＋3×24.768＝128.696",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "端车长",
+     "value": 27.196,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "sina-2002car"
+     ],
+     "scope": "5 节列车",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "中间车长",
+     "value": 24.768,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "sina-2002car"
+     ],
+     "scope": "正好等于一跨标准梁",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "车宽",
+     "value": 3.7,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "magnetbahn",
+      "wiki-en"
+     ],
+     "scope": "各车一样",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "车高",
+     "value": 4.2,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "magnetbahn"
+     ],
+     "scope": "含抱住导轨梁的下半截；另有论文写 4.198、4.1",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "每侧车门",
+     "value": "每节 2 处，都靠车厢两端",
+     "unit": null,
+     "level": "推定",
+     "sources": [
+      "photos",
+      "paper-ac"
+     ],
+     "scope": "我从实车和展馆模型的照片数的；论文也说门在两端。端车靠头一处在头罩后面，另一处在连接处旁",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "车门中心位置",
+     "value": {
+      "端车_距鼻尖m": 5,
+      "端车_距后端m": 1.4,
+      "中间车_距两端m": 1.2
+     },
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "photos"
+     ],
+     "scope": "照片按车长比例量的，误差约 0.5 m",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "车门宽高",
+     "value": null,
+     "unit": "m",
+     "level": "未知",
+     "sources": [],
+     "scope": "没有查到。照片上是一扇窄高的门，带一个竖椭圆窗",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "座位",
+     "value": {
+      "一等端车": 56,
+      "二等端车": 78,
+      "中间车": 110,
+      "5节合计": 464
+     },
+     "unit": "座",
+     "level": "公开二手",
+     "sources": [
+      "wiki-en",
+      "magnetbahn"
+     ],
+     "scope": "各车座位出自英文维基，合计 464 两处一致",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "座位",
+     "value": {
+      "端车": 120,
+      "中间车": 144
+     },
+     "unit": "座",
+     "level": "公开二手",
+     "sources": [
+      "book118"
+     ],
+     "scope": "另一套说法，像是系统能力",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "空重",
+     "value": 256.7,
+     "unit": "t",
+     "level": "公开二手",
+     "sources": [
+      "magnetbahn"
+     ],
+     "scope": "5 节。2002 年报道写端车 35.767 t、中间车 32.746 t，合 169.8 t，差得多，可能是没装齐的运输重量 [sina-2002car]",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "载重",
+     "value": 60.8,
+     "unit": "t",
+     "level": "公开二手",
+     "sources": [
+      "magnetbahn"
+     ],
+     "scope": "5 节",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "悬浮间隙",
+     "value": 10,
+     "unit": "mm",
+     "level": "公开二手",
+     "sources": [
+      "kepu-open",
+      "wiki-line"
+     ],
+     "scope": "各处写 8–10 或 8–12；国产车写 8",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "车底离梁顶",
+     "value": 150,
+     "unit": "mm",
+     "level": "公开二手",
+     "sources": [
+      "kepu-open"
+     ],
+     "scope": "约数，另有写 160",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "牵引",
+     "value": "长定子直线电机：绕组铺在导轨梁两侧下方，磁铁在车上。车上没有受电弓，也没有车轮",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "siemens-2004"
+     ],
+     "scope": "全线",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "车头样子",
+     "value": "长斜弧鼻锥，正面两块竖长深色窗，灯在窗里面，车顶有小凸起；裙边包住导轨梁",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "photos"
+     ],
+     "scope": "只写形状，不照搬涂装和标志",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "制动",
+     "value": "平时靠直线电机反向出力；牵引失效时用涡流制动，最后落到滑橇上停住",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "patent-brake",
+      "wiki-tr"
+     ],
+     "scope": "平时停车不用涡流制动和滑橇",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "安全制动步骤",
+     "value": "先用涡流制动；到 150 km/h 涡流力变小，电磁铁加大电流，贴到侧面导向板上磨着减速；到 10 km/h 关掉，放下滑橇滑到停车点",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "patent-brake",
+      "patent-control"
+     ],
+     "scope": "专利写明说的是上海的车。轨道书把第一个分界写成 130 km/h，并列 [book-load]",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "每节车制动力上限",
+     "value": {
+      "500kmh": 53,
+      "130kmh": 105,
+      "46kmh": 130,
+      "滑橇10kmh以下": 170
+     },
+     "unit": "kN",
+     "level": "公开二手",
+     "sources": [
+      "book-load"
+     ],
+     "scope": "轨道设计用的最大荷载，不是平时出的力；原文还乘一个系数，数值没有查到",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "滑橇",
+     "value": {
+      "每列个数": 16,
+      "材料": "碳纤维，磨在钢滑行板上"
+     },
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "xinhua-open",
+      "book-load"
+     ],
+     "scope": "2002 年 3 节车时的个数",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "空气阻力",
+     "value": "2.8×(0.53×N/2＋0.30)×v²，v 用 m/s，得 N；N 是节数",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "tongji-2019",
+      "docin-drive"
+     ],
+     "scope": "两篇一致，没有侧风",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "磁阻力",
+     "value": "1000×N×(0.1×V^0.5＋0.02×V^0.7)，V 用 km/h，得 N",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "tongji-2019",
+      "docin-drive"
+     ],
+     "scope": "另有写法 500×N×((v/111)^0.5＋1.3×(v/111)^0.7)，v 用 m/s，数值小，并列 [swjtu-2024]",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "直线发电机阻力",
+     "value": "V<20 为 0；20–70 为 7300×N；≥70 为 N×(3.6×146000/V−200)，V 用 km/h，得 N",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "tongji-2019",
+      "docin-drive"
+     ],
+     "scope": "低速段另有写 3300×N（到 150 km/h），并列 [swjtu-2024]",
+     "period": "不分"
+    },
+    {
+     "topic": "车辆",
+     "item": "起浮和落下要几秒",
+     "value": null,
+     "unit": "s",
+     "level": "未知",
+     "sources": [],
+     "scope": "没有查到。网上有文章说停车后靠轮子撑着，那是日本的车，上海的车没有轮子",
+     "period": "不分"
+    },
+    {
+     "topic": "弯道",
+     "item": "一般半径",
+     "value": 8000,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "ctrip"
+     ],
+     "scope": "旅游站互相转抄的说法，没有逐弯的表；地图上有一处约 8000",
+     "period": "不分"
+    },
+    {
+     "topic": "弯道",
+     "item": "最小半径",
+     "value": 1300,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "ctrip",
+      "osm"
+     ],
+     "scope": "旅游站的说法；出龙阳路约 1.0–2.5 km，地图量得吻合",
+     "period": "不分"
+    },
+    {
+     "topic": "弯道",
+     "item": "地图量的半径",
+     "value": {
+      "1.0–2.5km": 1300,
+      "3.3–9.1km": 4500,
+      "12.7–14.5km": 8000,
+      "20.8–21.5km": 4250,
+      "23.1–25.6km": 2300,
+      "28.0–28.3km": 2800
+     },
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "往机场方向，从轨道西端量起，都是约数",
+     "period": "不分"
+    },
+    {
+     "topic": "弯道",
+     "item": "最大横坡",
+     "value": 12,
+     "unit": "°",
+     "level": "公开二手",
+     "sources": [
+      "course"
+     ],
+     "scope": "车站不超过 3°，道岔处为 0",
+     "period": "不分"
+    },
+    {
+     "topic": "弯道",
+     "item": "公开的速度曲线图",
+     "value": null,
+     "unit": null,
+     "level": "未知",
+     "sources": [],
+     "scope": "没有找到。各弯道的运营限速也没有找到",
+     "period": "不分"
+    },
+    {
+     "topic": "弯道",
+     "item": "弯道能跑多快",
+     "value": {
+      "R1300": 226,
+      "R2300": 301,
+      "R4250": 409
+     },
+     "unit": "km/h",
+     "level": "推定",
+     "sources": [
+      "osm",
+      "course"
+     ],
+     "scope": "按横坡 12°、剩余侧向加速度 1.0 m/s² 算（1.0 是我取的）。最高 300 时只有出龙阳路那个弯会压速度，而车在那里本来也只到 124–196",
+     "period": "不分"
+    },
+    {
+     "topic": "弯道",
+     "item": "5757.7 m 没有折点的一段",
+     "value": "就是直线",
+     "unit": null,
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "两头接的线段只转 0.46–0.49°，再往外越转越多，正是缓和曲线的样子；往返两条线一样",
+     "period": "不分"
+    },
+    {
+     "topic": "谁在开",
+     "item": "控制方式",
+     "value": "龙阳路的控制中心指挥；车上有司机，坐在车头接受命令、按启动按钮、看线路，不调速度",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "cctv",
+      "sina-driver"
+     ],
+     "scope": "游戏里能手动开，要写明是游戏约定",
+     "period": "现在"
+    },
+    {
+     "topic": "谁在开",
+     "item": "分区控制",
+     "value": "牵引由地面分区供电，车走到哪段哪段通电；两座变电站，两头供电",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "siemens-2004"
+     ],
+     "scope": "全线",
+     "period": "不分"
+    },
+    {
+     "topic": "谁在开",
+     "item": "自动化等级",
+     "value": "GoA4",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "emu-535"
+     ],
+     "scope": "并列",
+     "period": "现在"
+    },
+    {
+     "topic": "谁在开",
+     "item": "自动化等级",
+     "value": "GoA2，STO",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-en"
+     ],
+     "scope": "并列。车上有人、由人按启动钮，和 GoA2 的说法更合；没有一手资料",
+     "period": "现在"
+    },
+    {
+     "topic": "谁在开",
+     "item": "停电时",
+     "value": "靠车上电池浮着，减速到专设的辅助停车区；那里有供电轨能充电",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wenhui-2004",
+      "tongji-2019"
+     ],
+     "scope": "辅助停车区在上海线的位置没有查到",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "龙阳路站台",
+     "value": "一岛两侧，两条线",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "course-station",
+      "wiki-ly"
+     ],
+     "scope": "高架三层，站台在三层",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "龙阳路开门侧",
+     "value": "两侧都有站台：中间岛式上客，两边侧式下客",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "course-station"
+     ],
+     "scope": "设计用法；现在平日开哪边没有查到",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "龙阳路站台尺寸",
+     "value": {
+      "岛宽": 8.28,
+      "侧宽": 7.0,
+      "两线中心距": 12.0805,
+      "轨面标高": 17.0
+     },
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "course-station"
+     ],
+     "scope": "设计值，标高不是离地高度",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "龙阳路站房",
+     "value": "椭圆筒形大顶，两头敞开并斜切约 45°，中间一条天窗，白色拱肋，里面灰绿板",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "course-station",
+      "photos"
+     ],
+     "scope": "地图外框约长 241 m",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "机场站台",
+     "value": "两座侧式，地面站",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "course-station",
+      "wiki-pd"
+     ],
+     "scope": "站厅在二层",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "机场开门侧",
+     "value": "往龙阳路方向，B 站台开左门，A 站台开右门",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-pd"
+     ],
+     "scope": "两座侧式站台在两条线外侧。车从哪条线开出，决定开哪边",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "机场站台长",
+     "value": 210,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "course-station"
+     ],
+     "scope": "设计值",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "机场站台长",
+     "value": 357,
+     "unit": "m",
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "我在地图上量的，和上一条矛盾；可能把站外平台也画进去了",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "机场站房",
+     "value": "地面方盒子，四面封闭，圆柱，在两座航站楼中间",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "course-station",
+      "sina-hall",
+      "photos"
+     ],
+     "scope": "大致样子",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "龙阳路站台门",
+     "value": "照片上是玻璃栏板，门口留开口，用绳子拦；没有看到整排站台门",
+     "unit": null,
+     "level": "推定",
+     "sources": [
+      "photos"
+     ],
+     "scope": "照片年代不一，今天的情况没有查到",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "机场站台门",
+     "value": "照片上是带门口的玻璃栏板",
+     "unit": null,
+     "level": "推定",
+     "sources": [
+      "photos"
+     ],
+     "scope": "德文维基图注写有站台门，并列 [wiki-de]",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "龙阳路各线相对位置",
+     "value": "自北向南：7 号线、2 号线、磁浮、16 号线、18 号线",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-ly"
+     ],
+     "scope": "同一词条另一处把 18 号线写在 2 号线和磁浮之间。18 号线在地下，大致南北向，和东西向的几条线交叉，所以两种排法都有道理",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "磁浮和 2 号线",
+     "value": 38,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "course-station"
+     ],
+     "scope": "磁浮线路中线到 2 号线站房，磁浮在南",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "磁浮和 16 号线",
+     "value": "16 号线高架站在南侧并排，约 18–68 m",
+     "unit": null,
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "地图量的外框到中线",
+     "period": "不分"
+    },
+    {
+     "topic": "车站",
+     "item": "换乘",
+     "value": "都要出站换乘",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "wiki-ly"
+     ],
+     "scope": "龙阳路站",
+     "period": "现在"
+    },
+    {
+     "topic": "导轨梁",
+     "item": "标准跨",
+     "value": 24.768,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "course",
+      "paper-beam"
+     ],
+     "scope": "支柱间距也按它；另有 12.384、18.576、21.672",
+     "period": "不分"
+    },
+    {
+     "topic": "导轨梁",
+     "item": "梁高",
+     "value": 2.2,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "course",
+      "paper-beam"
+     ],
+     "scope": "混凝土标准梁",
+     "period": "不分"
+    },
+    {
+     "topic": "导轨梁",
+     "item": "梁顶宽",
+     "value": 1.78,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "course",
+      "paper-beam"
+     ],
+     "scope": "混凝土梁身",
+     "period": "不分"
+    },
+    {
+     "topic": "导轨梁",
+     "item": "功能件外缘宽",
+     "value": 2.8,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "course",
+      "paper-beam"
+     ],
+     "scope": "车抱住的就是这一圈。课件另写梁底宽 3，论文写最大宽 2.8，并列",
+     "period": "不分"
+    },
+    {
+     "topic": "导轨梁",
+     "item": "截面",
+     "value": "上窄下宽的单箱混凝土梁，两侧上方挑出钢功能件",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "course",
+      "paper-beam"
+     ],
+     "scope": "有的文字称工字形",
+     "period": "不分"
+    },
+    {
+     "topic": "导轨梁",
+     "item": "梁的数量",
+     "value": 2551,
+     "unit": "根",
+     "level": "公开二手",
+     "sources": [
+      "course"
+     ],
+     "scope": "全线",
+     "period": "不分"
+    },
+    {
+     "topic": "导轨梁",
+     "item": "支柱",
+     "value": "双柱墩为主，盖梁上并排放两根互不相连的单线梁；少数独柱墩和钢门式墩",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "book-pier"
+     ],
+     "scope": "正线 1203 个墩，其中门式 31 个",
+     "period": "不分"
+    },
+    {
+     "topic": "导轨梁",
+     "item": "梁离地",
+     "value": "一般 12–13 m",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "course",
+      "kepu-open"
+     ],
+     "scope": "高架段；轨面范围 2.2–20 m，落地段 1.35–3.5 m",
+     "period": "不分"
+    },
+    {
+     "topic": "导轨梁",
+     "item": "钢梁跨",
+     "value": {
+      "川杨河": [
+       23.22,
+       34.056,
+       23.22
+      ],
+      "浦东运河": [
+       26.832,
+       45.408,
+       26.832
+      ]
+     },
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "book-steel"
+     ],
+     "scope": "两处过河",
+     "period": "不分"
+    },
+    {
+     "topic": "导轨梁",
+     "item": "正线两线中心距",
+     "value": 5.1,
+     "unit": "m",
+     "level": "公开二手",
+     "sources": [
+      "paper-pass",
+      "paper-gap"
+     ],
+     "scope": "地图量得约 5.0，吻合",
+     "period": "不分"
+    },
+    {
+     "topic": "导轨梁",
+     "item": "出龙阳路后收线",
+     "value": "从 12.08 m 收到约 5 m，大约在 1.4–2.5 km",
+     "unit": null,
+     "level": "推定",
+     "sources": [
+      "osm"
+     ],
+     "scope": "地图量的",
+     "period": "不分"
+    },
+    {
+     "topic": "近况",
+     "item": "停运",
+     "value": "没有查到停运",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "toutiao-2026"
+     ],
+     "scope": "2026-12-20 的文章仍写在开；台风天会临时停",
+     "period": "现在"
+    },
+    {
+     "topic": "近况",
+     "item": "单轨维修",
+     "value": "2025-06-16 起单轨运行，2025-08-08 恢复双线",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-home"
+     ],
+     "scope": "开始日期出自本地宝转的公告 [bendibao-2025]，恢复日期出自运营方",
+     "period": "过去"
+    },
+    {
+     "topic": "近况",
+     "item": "改造",
+     "value": "2026 年招标的是卫生间、会议室装修和广播等，没有动线路",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "bidding-2026"
+     ],
+     "scope": "车站样子可能有小变化",
+     "period": "现在"
+    },
+    {
+     "topic": "近况",
+     "item": "延伸",
+     "value": "没有动工。浦东 3 号航站楼计划 2028 年启用，词条说磁浮将延伸过去，没有查到官方批文",
+     "unit": null,
+     "level": "公开二手",
+     "sources": [
+      "toutiao-2026",
+      "wiki-line"
+     ],
+     "scope": "沪杭磁浮仍在论证",
+     "period": "现在"
+    },
+    {
+     "topic": "近况",
+     "item": "供电故障",
+     "value": "2022-12-15 临时停运，当天恢复，先用单轨双向跑",
+     "unit": null,
+     "level": "公开一手",
+     "sources": [
+      "op-90"
+     ],
+     "scope": "运营方公告",
+     "period": "过去"
+    }
+   ],
+   "stations": [
+    {
+     "id": "maglev/longyang-road",
+     "name": "龙阳路",
+     "structure": "高架",
+     "form": "一岛两侧",
+     "doorsInLineTable": null,
+     "opened": "2002年12月31日",
+     "transfer": "2号线 7号线 16号线 18号线",
+     "level": "公开二手",
+     "sources": [
+      "wiki-ly",
+      "course-station"
+     ],
+     "stationPage": {
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E9%BE%99%E9%98%B3%E8%B7%AF%E7%AB%99&oldid=95341422",
+      "date": "2026-10-30",
+      "accessed": "2026-12-27",
+      "publisher": "中文维基百科",
+      "title": "龙阳路站"
+     },
+     "doorsInStationPage": {
+      "往浦东1号2号航站楼": "两侧都有站台"
+     }
+    },
+    {
+     "id": "maglev/pudong-airport-terminal-1-and-2",
+     "name": "浦东1号2号航站楼",
+     "structure": "地面",
+     "form": "侧式",
+     "doorsInLineTable": null,
+     "opened": "2002年12月31日",
+     "transfer": "2号线 机场联络线",
+     "level": "公开二手",
+     "sources": [
+      "wiki-pd",
+      "course-station"
+     ],
+     "stationPage": {
+      "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B5%A6%E4%B8%9C1%E5%8F%B72%E5%8F%B7%E8%88%AA%E7%AB%99%E6%A5%BC%E7%AB%99&oldid=95407528",
+      "date": "2026-11-04",
+      "accessed": "2026-12-27",
+      "publisher": "中文维基百科",
+      "title": "浦东1号2号航站楼站"
+     },
+     "doorsInStationPage": {
+      "往龙阳路，B 站台": "左侧",
+      "往龙阳路，A 站台": "右侧"
+     }
+    }
+   ],
+   "model": {
+    "train": {
+     "cars": {
+      "value": 5,
+      "unit": "节",
+      "level": "公开二手",
+      "sources": [
+       "magnetbahn",
+       "emu-535"
+      ],
+      "how": "德国造 3 列；另有国产 4 节 1 列"
+     },
+     "lengthM": {
+      "value": 128.8,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "magnetbahn"
+      ],
+      "how": null
+     },
+     "endCarLengthM": {
+      "value": 27.196,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "sina-2002car"
+      ],
+      "how": null
+     },
+     "middleCarLengthM": {
+      "value": 24.768,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "sina-2002car"
+      ],
+      "how": null
+     },
+     "widthM": {
+      "value": 3.7,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "magnetbahn",
+       "sina-2002car"
+      ],
+      "how": null
+     },
+     "heightM": {
+      "value": 4.2,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "magnetbahn"
+      ],
+      "how": "含裙边"
+     },
+     "bodyAboveBeamTopM": {
+      "value": 0.15,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "kepu-open",
+       "wiki-tr"
+      ],
+      "how": "悬浮时车底离梁顶；地板离梁顶多高没有查到"
+     },
+     "doorsPerCarSide": {
+      "value": 2,
+      "unit": "处",
+      "level": "推定",
+      "sources": [
+       "photos",
+       "paper-ac"
+      ],
+      "how": "数照片"
+     },
+     "doorWidthM": {
+      "value": null,
+      "unit": "m",
+      "level": "未知",
+      "sources": [],
+      "how": "没有查到"
+     },
+     "doorCentresEndCarM": {
+      "value": [
+       5,
+       25.8
+      ],
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "photos"
+      ],
+      "how": "从鼻尖量，27.196−1.4＝25.8，误差约 0.5"
+     },
+     "doorCentresMiddleCarM": {
+      "value": [
+       1.2,
+       23.6
+      ],
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "photos"
+      ],
+      "how": "从一端量，误差约 0.5"
+     },
+     "emptyMassT": {
+      "value": 256.7,
+      "unit": "t",
+      "level": "公开二手",
+      "sources": [
+       "magnetbahn"
+      ],
+      "how": null
+     },
+     "payloadT": {
+      "value": 60.8,
+      "unit": "t",
+      "level": "公开二手",
+      "sources": [
+       "magnetbahn"
+      ],
+      "how": null
+     },
+     "fullMassT": {
+      "value": 317.5,
+      "unit": "t",
+      "level": "推定",
+      "sources": [
+       "magnetbahn"
+      ],
+      "how": "空重加载重"
+     },
+     "seats": {
+      "value": 464,
+      "unit": "座",
+      "level": "公开二手",
+      "sources": [
+       "wiki-en",
+       "magnetbahn"
+      ],
+      "how": null
+     }
+    },
+    "motion": {
+     "maxSpeedKmh": {
+      "value": 300,
+      "unit": "km/h",
+      "level": "公开一手",
+      "sources": [
+       "op-timetable",
+       "airport-group"
+      ],
+      "how": null
+     },
+     "designSpeedKmh": {
+      "value": 430,
+      "unit": "km/h",
+      "level": "公开一手",
+      "sources": [
+       "ndrc-2006",
+       "siemens-2004"
+      ],
+      "how": null
+     },
+     "accelerationMs2": {
+      "value": [
+       {
+        "fromKmh": 0,
+        "toKmh": 300,
+        "value": 0.62
+       },
+       {
+        "fromKmh": 300,
+        "toKmh": 430,
+        "value": 0.36
+       }
+      ],
+      "unit": "m/s²",
+      "level": "推定",
+      "sources": [
+       "xinhua-2002"
+      ],
+      "how": "300 km/h 用 135 秒，430 用 235 秒：83.33/135；36.11/100"
+     },
+     "startMs2": {
+      "value": 1.0,
+      "unit": "m/s²",
+      "level": "推定",
+      "sources": [
+       "xinhua-open"
+      ],
+      "how": "起步到 100 km/h：报道 20 秒合 1.4，个人实测约 1.0，取 1.0；后段小，平均合到 0.6"
+     },
+     "serviceBrakeMs2": {
+      "value": 0.6,
+      "unit": "m/s²",
+      "level": "推定",
+      "sources": [
+       "wiki-en",
+       "osm"
+      ],
+      "how": "平时减速。由单程 490 秒、29185 m、加减速对称反推；没有公开控制值"
+     },
+     "emergencyBrakeMs2": {
+      "value": [
+       {
+        "atKmh": 500,
+        "value": 0.83
+       },
+       {
+        "atKmh": 130,
+        "value": 1.65
+       },
+       {
+        "atKmh": 46,
+        "value": 2.05
+       }
+      ],
+      "unit": "m/s²",
+      "level": "推定",
+      "sources": [
+       "book-load",
+       "magnetbahn"
+      ],
+      "how": "每节 53、105、130 kN 乘 5，除以满载 317.5 t。是设计上限，不含空气阻力；中间按直线插"
+     },
+     "eddyBrake": {
+      "value": {
+       "contactBelowKmh": 150,
+       "offAtKmh": 10
+      },
+      "unit": "km/h",
+      "level": "公开二手",
+      "sources": [
+       "patent-brake",
+       "patent-control"
+      ],
+      "how": "150 以下电磁铁贴上导向板一起磨；轨道书写 130"
+     },
+     "skidBelowKmh": {
+      "value": 10,
+      "unit": "km/h",
+      "level": "公开二手",
+      "sources": [
+       "patent-brake",
+       "book-load"
+      ],
+      "how": "三处一致"
+     },
+     "skidDecelerationMs2": {
+      "value": 2.7,
+      "unit": "m/s²",
+      "level": "推定",
+      "sources": [
+       "book-load",
+       "magnetbahn"
+      ],
+      "how": "每节 170 kN 乘 5，除以 317.5 t，是设计上限"
+     }
+    },
+    "resistance": {
+     "aerodynamic": {
+      "value": {
+       "k": 2.8,
+       "perCar": 0.265,
+       "fixed": 0.3
+      },
+      "unit": "N，v 用 m/s",
+      "level": "公开二手",
+      "sources": [
+       "tongji-2019",
+       "docin-drive"
+      ],
+      "how": "F＝k×(perCar×节数＋fixed)×v²"
+     },
+     "magnetic": {
+      "value": {
+       "a": 100,
+       "b": 20
+      },
+      "unit": "N，V 用 km/h",
+      "level": "公开二手",
+      "sources": [
+       "tongji-2019",
+       "docin-drive"
+      ],
+      "how": "F＝节数×(a×V^0.5＋b×V^0.7)"
+     },
+     "generator": {
+      "value": [
+       {
+        "fromKmh": 0,
+        "toKmh": 20,
+        "newton": 0
+       },
+       {
+        "fromKmh": 20,
+        "toKmh": 70,
+        "newton": 7300
+       },
+       {
+        "fromKmh": 70,
+        "toKmh": null,
+        "formula": "3.6*146000/V-200"
+       }
+      ],
+      "unit": "N/节，V 用 km/h",
+      "level": "公开二手",
+      "sources": [
+       "tongji-2019",
+       "docin-drive"
+      ],
+      "how": "每节的力，乘节数"
+     }
+    },
+    "levitation": {
+     "gapMm": {
+      "value": 10,
+      "unit": "mm",
+      "level": "公开二手",
+      "sources": [
+       "kepu-open",
+       "wiki-line"
+      ],
+      "how": "各处写 8–10 或 8–12"
+     },
+     "raiseS": {
+      "value": null,
+      "unit": "s",
+      "level": "未知",
+      "sources": [],
+      "how": "没有查到"
+     },
+     "lowerS": {
+      "value": null,
+      "unit": "s",
+      "level": "未知",
+      "sources": [],
+      "how": "没有查到"
+     },
+     "landsAtStation": {
+      "value": null,
+      "unit": null,
+      "level": "未知",
+      "sources": [],
+      "how": "停稳后能落在滑橇上 [wiki-tr]；两趟之间在站里落不落，没有查到。做起落动画要写明是游戏约定"
+     }
+    },
+    "limits": {
+     "sections": {
+      "value": [
+       {
+        "fromM": 1000,
+        "toM": 2500,
+        "radiusM": 1300
+       },
+       {
+        "fromM": 3300,
+        "toM": 9100,
+        "radiusM": 4500
+       },
+       {
+        "fromM": 12700,
+        "toM": 14500,
+        "radiusM": 8000
+       },
+       {
+        "fromM": 20800,
+        "toM": 21500,
+        "radiusM": 4250
+       },
+       {
+        "fromM": 23100,
+        "toM": 25600,
+        "radiusM": 2300
+       },
+       {
+        "fromM": 28000,
+        "toM": 28300,
+        "radiusM": 2800
+       }
+      ],
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "osm"
+      ],
+      "how": "往机场方向，从轨道西端量起；半径是地图量的约数，没写的段当直线"
+     },
+     "maxCantDeg": {
+      "value": 12,
+      "unit": "°",
+      "level": "公开二手",
+      "sources": [
+       "course"
+      ],
+      "how": null
+     },
+     "sectionSpeedKmh": {
+      "value": [
+       {
+        "fromM": 1000,
+        "toM": 2500,
+        "kmh": 225
+       },
+       {
+        "fromM": 0,
+        "toM": 29864,
+        "kmh": 300
+       }
+      ],
+      "unit": "km/h",
+      "level": "推定",
+      "sources": [
+       "osm",
+       "op-timetable"
+      ],
+      "how": "没有公开限速。225 按半径 1300、横坡 12°、剩余侧向 1.0 m/s² 算；其余弯道都容得下 300"
+     },
+     "speedCurve": {
+      "value": [
+       {
+        "m": 0,
+        "kmh": 0,
+        "s": 0
+       },
+       {
+        "m": 5824,
+        "kmh": 300,
+        "s": 140
+       },
+       {
+        "m": 23361,
+        "kmh": 300,
+        "s": 350
+       },
+       {
+        "m": 29185,
+        "kmh": 0,
+        "s": 490
+       }
+      ],
+      "unit": null,
+      "level": "推定",
+      "sources": [
+       "wiki-en",
+       "osm"
+      ],
+      "how": "最高 300 时推算的四个点，从停车点量起；不是公开曲线"
+     },
+     "runTimeS": {
+      "value": 490,
+      "unit": "s",
+      "level": "公开二手",
+      "sources": [
+       "wiki-en"
+      ],
+      "how": "最高 300 时",
+      "disputed": true,
+      "options": [
+       {
+        "value": 490,
+        "level": "公开二手",
+        "sources": [
+         "wiki-en"
+        ]
+       },
+       {
+        "value": 480,
+        "level": "公开二手",
+        "sources": [
+         "wiki-de"
+        ]
+       }
+      ]
+     }
+    },
+    "guideway": {
+     "beamTopWidthM": {
+      "value": 1.78,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "course",
+       "paper-beam"
+      ],
+      "how": null
+     },
+     "beamOuterWidthM": {
+      "value": 2.8,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "paper-beam",
+       "switch"
+      ],
+      "how": "功能件外缘"
+     },
+     "beamBottomWidthM": {
+      "value": null,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "course",
+       "paper-beam"
+      ],
+      "how": "说法不一",
+      "disputed": true,
+      "options": [
+       {
+        "value": 3,
+        "level": "公开二手",
+        "sources": [
+         "course"
+        ]
+       },
+       {
+        "value": 2.8,
+        "level": "公开二手",
+        "sources": [
+         "paper-beam"
+        ]
+       }
+      ]
+     },
+     "beamHeightM": {
+      "value": 2.2,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "course",
+       "paper-beam"
+      ],
+      "how": null
+     },
+     "spanM": {
+      "value": 24.768,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "course",
+       "paper-beam"
+      ],
+      "how": "墩距相同"
+     },
+     "pier": {
+      "value": "双柱墩加盖梁，两根单线梁并排",
+      "unit": "",
+      "level": "公开二手",
+      "sources": [
+       "book-pier"
+      ],
+      "how": null
+     },
+     "trackSpacingM": {
+      "value": 5.1,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "paper-pass",
+       "paper-gap"
+      ],
+      "how": null
+     },
+     "beamTopAboveGroundM": {
+      "value": [
+       12,
+       13
+      ],
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "course",
+       "kepu-open"
+      ],
+      "how": "一般高架段；范围 2.2–20"
+     },
+     "switches": {
+      "value": [
+       {
+        "atM": 29545,
+        "toM": 29626,
+        "use": "机场站后渡线"
+       },
+       {
+        "atM": 26040,
+        "toM": null,
+        "use": "进维修基地"
+       },
+       {
+        "atM": null,
+        "toM": null,
+        "use": "龙阳路站前渡线，位置没有量到"
+       }
+      ],
+      "unit": "m",
+      "level": "推定",
+      "sources": [
+       "osm",
+       "wiki-line"
+      ],
+      "how": "往机场方向，从轨道西端量起"
+     },
+     "switchLengthM": {
+      "value": 78.432,
+      "unit": "m",
+      "level": "公开二手",
+      "sources": [
+       "switch",
+       "book-switch"
+      ],
+      "how": null
+     },
+     "switchMoveS": {
+      "value": 30,
+      "unit": "s",
+      "level": "公开二手",
+      "sources": [
+       "switch"
+      ],
+      "how": null
+     },
+     "switchDivergingKmh": {
+      "value": 98,
+      "unit": "km/h",
+      "level": "公开二手",
+      "sources": [
+       "switch"
+      ],
+      "how": null
+     }
+    },
+    "stations": {
+     "maglev/longyang-road": {
+      "name": {
+       "value": "龙阳路",
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "wiki-ly"
+       ],
+       "how": null
+      },
+      "form": {
+       "value": "一岛两侧",
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "course-station",
+        "wiki-ly"
+       ],
+       "how": null
+      },
+      "tracks": {
+       "value": 2,
+       "unit": "股",
+       "level": "公开二手",
+       "sources": [
+        "course-station"
+       ],
+       "how": null
+      },
+      "doors": {
+       "value": "两侧都有站台，设计是岛式上客、侧式下客",
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "course-station"
+       ],
+       "how": null
+      },
+      "platformLengthM": {
+       "value": null,
+       "unit": "m",
+       "level": "未知",
+       "sources": [],
+       "how": "没有查到；地图上站房外框长约 241 m，不是站台长"
+      },
+      "platformHeightM": {
+       "value": null,
+       "unit": "m",
+       "level": "未知",
+       "sources": [],
+       "how": "没有查到"
+      },
+      "platformDoors": {
+       "value": "玻璃栏板留口，没看到整排站台门",
+       "unit": null,
+       "level": "推定",
+       "sources": [
+        "photos"
+       ],
+       "how": null
+      },
+      "islandWidthM": {
+       "value": 8.28,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "course-station"
+       ],
+       "how": null
+      },
+      "sideWidthM": {
+       "value": 7.0,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "course-station"
+       ],
+       "how": null
+      },
+      "trackSpacingM": {
+       "value": 12.0805,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "course-station"
+       ],
+       "how": null
+      },
+      "opened": {
+       "value": "2002-12-31",
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "wiki-ly"
+       ],
+       "how": null
+      },
+      "transfer": {
+       "value": [
+        "2",
+        "7",
+        "16",
+        "18"
+       ],
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "wiki-ly"
+       ],
+       "how": "都要出站"
+      }
+     },
+     "maglev/pudong-airport-terminal-1-and-2": {
+      "name": {
+       "value": "浦东1号2号航站楼",
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "wiki-pd"
+       ],
+       "how": null
+      },
+      "form": {
+       "value": "两座侧式",
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "course-station",
+        "wiki-pd"
+       ],
+       "how": null
+      },
+      "tracks": {
+       "value": 2,
+       "unit": "股",
+       "level": "公开二手",
+       "sources": [
+        "course-station"
+       ],
+       "how": null
+      },
+      "doors": {
+       "value": "开外侧：往龙阳路时 B 站台左、A 站台右",
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "wiki-pd"
+       ],
+       "how": null
+      },
+      "platformLengthM": {
+       "value": null,
+       "unit": "m",
+       "level": "公开二手",
+       "sources": [
+        "course-station"
+       ],
+       "how": "说法不一",
+       "disputed": true,
+       "options": [
+        {
+         "value": 210,
+         "level": "公开二手",
+         "sources": [
+          "course-station"
+         ]
+        },
+        {
+         "value": 357,
+         "level": "推定",
+         "sources": [
+          "osm"
+         ]
+        }
+       ]
+      },
+      "platformHeightM": {
+       "value": null,
+       "unit": "m",
+       "level": "未知",
+       "sources": [],
+       "how": "没有查到"
+      },
+      "platformDoors": {
+       "value": null,
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "photos"
+       ],
+       "how": "说法不一",
+       "disputed": true,
+       "options": [
+        {
+         "value": "玻璃栏板留门口",
+         "level": "推定",
+         "sources": [
+          "photos"
+         ]
+        },
+        {
+         "value": "有站台门",
+         "level": "公开二手",
+         "sources": [
+          "wiki-de"
+         ]
+        }
+       ]
+      },
+      "trackSpacingM": {
+       "value": 5.1,
+       "unit": "m",
+       "level": "推定",
+       "sources": [
+        "osm"
+       ],
+       "how": null
+      },
+      "opened": {
+       "value": "2002-12-31",
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "wiki-pd"
+       ],
+       "how": "通车典礼。机场站首次上下客是 2003-10-11，全线商业运营是 2006-04-27 [baike]"
+      },
+      "transfer": {
+       "value": [
+        "2",
+        "机场联络线"
+       ],
+       "unit": null,
+       "level": "公开二手",
+       "sources": [
+        "wiki-pd"
+       ],
+       "how": "都要出站"
+      }
+     }
+    },
+    "control": {
+     "stator": {
+      "value": "导轨梁两侧下方的长定子绕组",
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "siemens-2004"
+      ],
+      "how": null
+     },
+     "onboardPower": {
+      "value": "约 80 km/h 以上靠直线发电机，低速靠车上电池，站内有供电轨",
+      "unit": null,
+      "level": "公开二手",
+      "sources": [
+       "tongji-2019",
+       "siemens-2004"
+      ],
+      "how": "德文维基把分界写成 100"
+     },
+     "automation": {
+      "value": null,
+      "unit": null,
+      "level": "公开二手",
+      "sources": [],
+      "how": "说法不一",
+      "disputed": true,
+      "options": [
+       {
+        "value": "GoA4",
+        "level": "公开二手",
+        "sources": [
+         "emu-535"
+        ]
+       },
+       {
+        "value": "GoA2/STO",
+        "level": "公开二手",
+        "sources": [
+         "wiki-en"
+        ]
+       }
+      ]
+     },
+     "driver": {
+      "value": "车上有司机，坐车头，按启动按钮、看线路，不调速度",
+      "unit": null,
+      "level": "公开二手",
+      "sources": [
+       "sina-driver"
+      ],
+      "how": "游戏手动开要写明是游戏约定"
+     }
+    },
+    "service": {
+     "headway": {
+      "value": [
+       {
+        "from": "06:45",
+        "to": "07:00",
+        "min": 15
+       },
+       {
+        "from": "07:00",
+        "to": "21:42",
+        "min": 20
+       }
+      ],
+      "unit": "min",
+      "level": "公开一手",
+      "sources": [
+       "op-timetable",
+       "airport-group"
+      ],
+      "how": null
+     },
+     "firstLast": {
+      "value": {
+       "龙阳路": [
+        "06:45",
+        "21:40"
+       ],
+       "机场": [
+        "07:02",
+        "21:42"
+       ]
+      },
+      "unit": null,
+      "level": "公开一手",
+      "sources": [
+       "op-timetable"
+      ],
+      "how": null
+     }
+    },
+    "alignment": {
+     "straight5757": {
+      "value": "就是直线",
+      "unit": null,
+      "level": "推定",
+      "sources": [
+       "osm"
+      ],
+      "how": "两头只转 0.46–0.49°，外面接缓和曲线"
+     },
+     "surfaceSection": {
+      "value": "快到机场站的一段确实落到地面",
+      "unit": null,
+      "level": "公开二手",
+      "sources": [
+       "course",
+       "kepu-open"
+      ],
+      "how": "机场站在地面，和 network.json 的标记相符。起点没有公开数：地图上往龙阳路那条从约 28960 m 起是地面，往机场那条从 29290 m 才起，两条不一致，前一个更合理（推定）"
+     }
+    }
+   }
+  }
+ }
+}

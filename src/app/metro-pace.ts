@@ -1,5 +1,7 @@
 import type { SpeedLimit } from '../core/metro-atc.ts'
-import { closeAtTicks, dutyNow, plannedElapsedS, type DutyLog, type DutyPlan } from '../core/metro-duty.ts'
+import { closeAtTicks, dutyNow, plannedElapsedS, type DutyLog, type DutyPlan, type DutyTrip } from '../core/metro-duty.ts'
+import { helpOf } from '../core/metro-glide.ts'
+import { cruiseRun, cruiseShares, LEAST_TIMED_CRUISE } from '../core/metro-score.ts'
 import type { MetroRules, MetroSnapshot } from '../core/metro.ts'
 import type { Pace } from '../ui/metro-guide.ts'
 
@@ -22,17 +24,19 @@ const NEAR_MS2 = 0.35
 export interface PacePlan { readonly rules: MetroRules; readonly limits: readonly SpeedLimit[]; readonly lengthM: number }
 
 /** 从现在起一直开 ms 这么快，限速低的地方照限速，到站停稳要多少秒 */
-function tookS({ v, x, stop }: MetroSnapshot, { rules, limits, lengthM }: PacePlan, ms: number): number {
+export function tookS({ v, x, stop }: MetroSnapshot, { rules, limits, lengthM }: PacePlan, ms: number): number {
   const endM = x + stop.distanceM, edges = [...new Set([x, endM, ...limits.flatMap(({ fromM, toM }) => [fromM, toM + lengthM]).filter((m) => m > x && m < endM)])].sort((a, b) => a - b)
   const mostAt = (m: number): number => limits.reduce((least, { fromM, toM, kmh }) => (fromM <= m && toM + lengthM > m ? Math.min(least, kmh / 3.6) : least), rules.topSpeedMs) - UNDER_MS
+  // 磁浮照它自己的力度算
+  const help = helpOf(rules, v), [push, brake] = rules.glide ? [rules.startAccelMs2 - help, rules.adviseMs2 + help] : [PUSH_MS2, STOP_MS2]
   let seconds = 0, at = v
   // 换一个速度，比一下子就变过去多用的时间
-  const change = (to: number): void => { seconds += (to - at) ** 2 / 2 / (to > at ? PUSH_MS2 * to : STOP_MS2 * Math.max(1, at)); at = to }
+  const change = (to: number): void => { seconds += (to - at) ** 2 / 2 / (to > at ? push * to : brake * Math.max(1, at)); at = to }
   edges.forEach((fromM, i) => {
     const toM = edges[i + 1]
     if (toM === undefined) return
     // 限速放开的一截太短就提不上去，离站太近也提不得
-    change(Math.max(1, Math.min(ms, mostAt((fromM + toM) / 2), Math.sqrt(at * at + 2 * PUSH_MS2 * (toM - fromM)), Math.sqrt(2 * STOP_MS2 * (endM - fromM)))))
+    change(Math.max(1, Math.min(ms, mostAt((fromM + toM) / 2), Math.sqrt(at * at + 2 * push * (toM - fromM)), Math.sqrt(2 * brake * (endM - fromM)))))
     seconds += (toM - fromM) / at
   })
   change(0)
@@ -49,6 +53,13 @@ export function paceAt(duty: DutyPlan, facts: DutyLog['facts'], now: MetroSnapsh
   if (now.needMs2 > NEAR_MS2 || tookS(now, pacing, fast) > leftS + LATE_S) return { closeS: 0, departS: 0, kmh: null }
   for (let n = 0; n < TRIES; n++) { const middle = (slow + fast) / 2; if (tookS(now, pacing, middle) > leftS) slow = middle; else fast = middle }
   return { closeS: 0, departS: 0, kmh: fast * 3.6 }
+}
+/** 一段长过这么多，才照系统的慢巡航算走到哪里该用多久。大站车一段十几公里，照理想驾驶按比例放慢来比，走在快的一截会以为晚了，赶起来就早到。短的一段差不出几秒，照旧。游戏约定 */
+const LONG_M = 10_000
+/** 只给系统看早晚用，各站几点到、几点开不变 */
+export const slowed = (duty: DutyPlan, trip: DutyTrip, rules: MetroRules): DutyPlan => {
+  const { stopsM } = trip, shares = cruiseShares(trip, rules, LEAST_TIMED_CRUISE)
+  return { ...duty, runs: duty.runs.map((run, i) => { const fromM = stopsM[i] ?? 0, toM = stopsM[i + 1] ?? 0; return toM - fromM < LONG_M ? run : { ...run, ideal: cruiseRun(fromM, toM, trip, rules, shares[i + 1] ?? 1) } }) }
 }
 /** 走在路上时比计划晚多少秒，早了是负的 */
 export const lateAt = (duty: DutyPlan) => ({ tick, x, stop }: MetroSnapshot): number => {

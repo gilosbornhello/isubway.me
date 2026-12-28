@@ -99,9 +99,11 @@ test('上海也按真占的地方让：不画的名单锁住，比照遮罩整�
   }
   const lockOf = (hidden: ReadonlySet<string>): string => `${hidden.size} ${createHash('sha256').update([...hidden].sort().join('|')).digest('hex').slice(0, 16)}`, { hidden, before } = laid
   // 照轮廓锁，不照楼号：楼号是 1 km 格里的顺序号，格里添一栋，后面的全要改号。轮廓取到分米，跨格的楼只记一次
-  assert.equal(lockOf(raw.hidden), '248 20cf67f054c7b19b') // 线路、楼的轮廓换版本时名单会变：先用原来的规则在新资料上算一遍，一样了再改这里
-  // 只因轨道圆顺而变，用原线重算仍是 248 和原来的码，就是上面那一句
-  assert.equal(lockOf(hidden), '248 cc4ce0ae711549fc')
+  // 2026-12-27 两批改动合在一起，多的少的都逐栋核过。线路、楼的轮廓换版本时名单会变：先用原来的规则在新资料上算一遍，一样了再改这里
+  // 原线 248 → 252：停车点往前挪少 1 栋、多 4 栋（徐泾北城两栋商铺一换一）；车场里没写用途的楼从住宅改当厂房，多梅陇车场旁一栋（34192359610），外框没动，离露天正线 5.7 米，墙上的东西伸进 5 米以内
+  assert.equal(lockOf(raw.hidden), '252 9139515a36a353ed')
+  // 圆顺后 248 → 263，原来的一栋没少：停车点 4 栋，站台拉直 10 栋，梅陇车场旁同一栋
+  assert.equal(lockOf(hidden), '263 8a6201b95dd37baf')
   assert.ok(hidden.size < before.size / 2, `${before.size} → ${hidden.size}`)
 })
 

@@ -1,5 +1,5 @@
 import { createMetroLog, type CurveSample, type CurveStop, type LogMark, type MetroLog } from '../core/metro-score.ts'
-import { fastestAt, guardCommand, limitAt, METRO_ATC_START, readLimits, stepMetroAtc, type MetroAtcState, type MetroLimitView, type SpeedLimit } from '../core/metro-atc.ts'
+import { fastestAt, guardCommand, limitAt, METRO_ATC_START, readLimits, stepMetroAtc, untilEnd, type MetroAtcState, type MetroLimitView, type SpeedLimit } from '../core/metro-atc.ts'
 import type { DutyState } from '../core/metro-watch.ts'
 import type { EventState } from '../core/metro-events.ts'
 import type { MetroCommand, MetroEvent, MetroRules, MetroSnapshot } from '../core/metro.ts'
@@ -36,6 +36,14 @@ export interface LimitWatch {
 /** 挑错时附上的限速。没有资料就只写未知，不带数值 */
 export const limitEvidence = (kmh: number | null, isCited: boolean): Evidence => (kmh === null ? { field: 'speedLimit', level: 'unknown' } : { field: 'speedLimit', level: isCited ? 'public' : 'inferred', value: `${kmh} km/h` })
 
+/** 限速牌上的数出自哪份公开资料，推定的是 null。车尾还在慢的那段里，依据也看那段，不看车头 */
+export function ruledBy(limits: RouteLimits, spans: readonly SpeedLimit[], x: number, lengthM: number): LimitSource | null {
+  const kmh = limitAt(spans, x, lengthM)
+  let m = x
+  while (m > x - lengthM && limitAt(spans, m, 0) > kmh) m -= 5
+  return limitSourceAt(limits, m)
+}
+
 /** 为什么慢那一句留这么久 */
 const WHY_TICKS = 750
 /** 车头开过去这么远才算开进：停站压过停车点一点不算 */
@@ -63,9 +71,9 @@ export const mostShownKmh = (limits: readonly SpeedLimit[], { x }: Pick<MetroSna
 
 export interface LimitMark { readonly state: MetroAtcState; readonly log: LogMark; /** 运行事件走到哪一步，见 metro-events-run.ts */ readonly events?: EventState; /** 值守做得怎样，见 metro-watch-run.ts */ readonly duty?: DutyState }
 
-export interface LimitWatchOptions { readonly mode: DriveMode; readonly plan: Pick<TripPlan, 'stations' | 'stopsM'>; readonly limits: readonly SpeedLimit[]; /** 整列车长 */ readonly lengthM: number; readonly rules: MetroRules; /** 会变的限速，每次现取。不给就一直是 limits */ readonly live?: () => readonly SpeedLimit[]; /** 见 MetroTrip */ readonly isExcused?: (station: number) => boolean }
-export function createLimitWatch({ mode, plan: { stations, stopsM }, limits, lengthM, rules, live = () => limits, isExcused }: LimitWatchOptions): LimitWatch {
-  const log: MetroLog = createMetroLog({ stations, stopsM, limits, lengthM, live, ...(isExcused && { isExcused }) }), start = log.mark()
+export interface LimitWatchOptions { readonly mode: DriveMode; readonly plan: Pick<TripPlan, 'stations' | 'stopsM' | 'eased'>; readonly limits: readonly SpeedLimit[]; /** 整列车长 */ readonly lengthM: number; readonly rules: MetroRules; /** 会变的限速，每次现取。不给就一直是 limits */ readonly live?: () => readonly SpeedLimit[]; /** 见 MetroTrip */ readonly isExcused?: (station: number) => boolean }
+export function createLimitWatch({ mode, plan: { stations, stopsM, eased }, limits, lengthM, rules, live = () => limits, isExcused }: LimitWatchOptions): LimitWatch {
+  const log: MetroLog = createMetroLog({ stations, stopsM, limits, lengthM, eased, live, ...(isExcused && { isExcused }) }), start = log.mark(), endM = stopsM.at(-1) ?? Infinity
   let state = METRO_ATC_START
   return {
     mode,
@@ -78,8 +86,8 @@ export function createLimitWatch({ mode, plan: { stations, stopsM }, limits, len
     },
     after: log.add,
     get intervention() { return state.intervention },
-    sight: ({ x, v }) => ({ ...readLimits(live(), { x, v, a: log.a }, lengthM, rules), intervention: state.intervention, needHandleNeutral: state.needHandleNeutral }),
-    mostKmh: ({ x }) => (mode === 'limits' ? fastestAt(live(), x, lengthM, rules.assistMs2) : null),
+    sight: ({ x, v }) => ({ ...readLimits(untilEnd(live(), endM), { x, v, a: log.a }, lengthM, rules, endM), intervention: state.intervention, needHandleNeutral: state.needHandleNeutral }),
+    mostKmh: ({ x }) => (mode === 'limits' ? fastestAt(untilEnd(live(), endM), x, lengthM, rules.assistMs2) : null),
     report: () => ({ samples: log.curve(), stops: log.stops(), score: mode === 'limits' ? log.score(rules) : null }),
     mark: () => ({ state, log: log.mark() }),
     rewind(mark) {

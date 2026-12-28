@@ -8,7 +8,7 @@ import type { TripPlan } from './metro-drive.ts'
 
 /** 到哪里为止 m；限速；这一段最小半径，null 是没有弯道限制；公开资料才有的来源编号 */
 export type LimitRow = readonly [toM: number, kmh: number, radiusM: number | null, source?: string]
-export interface PathLimits { readonly lengthM: number; readonly rows: readonly LimitRow[] }
+export interface PathLimits { readonly lengthM: number; readonly rows: readonly LimitRow[]; /** 停车点往前挪以前的一份，和现在不同才有。旧录带照它放 */ readonly drawnRows?: readonly LimitRow[] }
 /** through 是大站车、直达车自己的中线，里程和限速都另算 */
 export interface RouteLimits extends PathLimits { readonly topKmh: number; readonly through?: PathLimits; /** 套上公开限速以前的，只给那时的录像用 */ readonly former?: PathLimits }
 export interface LimitSource { readonly title: string; readonly publisher: string; readonly url: string; readonly date: string; readonly accessed: string; readonly scope: string; /** 不写就是公开一手 */ readonly level?: 'secondary'; /** 为什么慢。写了的，开进这一段时说一句 */ readonly why?: string }
@@ -58,11 +58,13 @@ export function limitProblems(pack: LimitPack, routes: readonly { readonly id: s
   return problems
 }
 
+export const rowsOf = ({ rows, drawnRows }: PathLimits, isDrawn = false): readonly LimitRow[] => (isDrawn ? drawnRows ?? rows : rows)
+
 /** 站停在线路尽头时，车头会冲过去一点，两头接着用最边上的限速 */
 const BEYOND_M = 200
 /** 一趟车用的限速，里程与 TripPlan 相同。环线过了接头接着往上加 */
-export function tripLimits(limits: RouteLimits, { stopsM, isThrough }: Pick<TripPlan, 'stopsM' | 'isThrough'>, loop: boolean): SpeedLimit[] {
-  const { rows, lengthM } = isThrough && limits.through ? limits.through : limits
+export function tripLimits(limits: RouteLimits, { stopsM, isThrough, isDrawn }: Pick<TripPlan, 'stopsM' | 'isThrough' | 'isDrawn'>, loop: boolean): SpeedLimit[] {
+  const own = isThrough && limits.through ? limits.through : limits, { lengthM } = own, rows = rowsOf(own, isDrawn)
   const lap = (from: number): SpeedLimit[] => rows.map(([toM, kmh], i) => ({ fromM: from + (rows[i - 1]?.[0] ?? 0), toM: from + toM, kmh }))
   if (loop) {
     const laps = Math.floor((stopsM.at(-1) ?? 0) / lengthM) + 1

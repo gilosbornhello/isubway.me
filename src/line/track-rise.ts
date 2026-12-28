@@ -1,5 +1,7 @@
 // 外城轨道画多高要用的一份小资料：站台多长、哪座桥底下真有路。由 tools/city-rise.ts 从车辆、线网和街道资料算出，全部是推定。
 
+import { loosen } from './tight.ts'
+
 /** 桥底下的路要多高：car 走汽车，walk 只走人和自行车 */
 export type RoadUnder = 'car' | 'walk'
 export interface TrackRise {
@@ -14,6 +16,8 @@ export interface TrackRise {
   readonly waters: readonly (readonly [track: number, fromM: number, toM: number])[]
   /** 路堑上面有横路的地方：tracks 的下标、离这段轨道起点多少米 */
   readonly cuts?: readonly (readonly [track: number, atM: number])[]
+  /** 隧道顶上有横路、离洞口又近的地方：tracks 的下标、离这段轨道起点多少米。路的整个宽度都照洞里那么深，坡放到洞外；路紧挨着洞口的，洞外几十米也算 */
+  readonly topped?: readonly (readonly [track: number, atM: number])[]
   /** 路堑上面的平桥盖住轨道的哪一截：tracks 的下标，从多少米到多少米。只有路和人行道那么宽，两头仍露天 */
   readonly lids?: readonly (readonly [track: number, fromM: number, toM: number])[]
   /** 有轨电车的平交道口：tracks 的下标、离这段轨道起点多少米、车行道半宽、人行道宽（没有是 0） */
@@ -29,5 +33,5 @@ export interface TrackRise {
 }
 /** 上海的一份，独立的数据文件。别的城跟着城的入口来 */
 export async function loadTrackRise(): Promise<TrackRise> {
-  return (await fetch(new URL('../../data/shanghai/track-rise.json', import.meta.url).href)).json() as Promise<TrackRise> // 格式由 track-rise.test.ts 查
+  return loosen(await (await fetch(new URL('../../data/shanghai/track-rise.json', import.meta.url).href)).json()) as TrackRise // 格式由 track-rise.test.ts 查
 }

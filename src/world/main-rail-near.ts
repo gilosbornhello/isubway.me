@@ -111,7 +111,7 @@ export function createNearRail({ tiles, uniforms, coverAt, besideAt, metro, isSh
       layer.show(plan, focus)
     },
     noteAt(focus) {
-      const close = plan?.runs.filter(({ spots }) => spots.some((p) => Math.hypot(p.x - focus.x, p.z - focus.z) < SEEN_M)) ?? []
+      const close = plan?.runs.filter(({ track, spots }) => track.owner !== 'metro' && spots.some((p) => Math.hypot(p.x - focus.x, p.z - focus.z) < SEEN_M)) ?? []
       return close.length === 0 ? null : close.some(({ track }) => track.power === 'unknown') ? 'unwritten' : 'written'
     },
     dispose: () => layer.dispose(),

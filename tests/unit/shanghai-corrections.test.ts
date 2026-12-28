@@ -18,7 +18,7 @@ const metro: SourceFile = read('shanghai/source/metro.json')
 const { origin } = read('lines/cn-shanghai-1/alignment.seed.json')
 const HEAD = { version: 'test', attribution: 'x', license: 'x', licenseUrl: 'x', dataUrl: 'x' }
 const untouched = buildNetwork(metro, origin, HEAD)
-const routes = createShanghaiRoutes({ ...net, hash: undefined }) // 核停靠位置和公开轨道对不对得上，拿地图上的原线比；圆顺后的线由 round-tracks.test.ts 核
+const routes = createShanghaiRoutes({ ...net, hash: undefined }).drawn // 核停靠位置和公开轨道对不对得上，拿地图上的原线比；圆顺后的线由 round-tracks.test.ts 核
 
 const CENTRE = 5308162425, CONSTRUCTION = 12140828498
 const LINE9 = [214629, 7451834], LINE14 = [10557250, 10557251]

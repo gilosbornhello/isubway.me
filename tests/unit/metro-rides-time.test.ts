@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { serviceOf } from '../../src/line/metro-fleet.ts'
 import { optionalRides, rides, type Ride } from '../../src/line/metro-rides.ts'
+import './maglev.shared.ts'
 import { driveTrip, tripOf } from './metro-limits.shared.ts'
 
 // 首页短程要短得正好：照限速牌和刹车提示开完，2 到 6 分钟。限速改了、换了区间，这里会报。
@@ -27,6 +28,6 @@ test('首页短程照提示开完都在 2 到 6 分钟之间，开不开辅助�
 })
 
 test('开得久的几段，首页写的分钟数和照限速开一遍相差不到半分钟', () => {
-  assert.deepEqual(optionalRides().map(({ id, stations }) => [id, stations.join('→')]), [['5-bridge', '江川路→西渡']])
+  assert.deepEqual(optionalRides().map(({ id, stations }) => [id, stations.join('→')]), [['5-bridge', '江川路→西渡'], ['maglev', '龙阳路→浦东1号2号航站楼']])
   for (const ride of [...rides(), ...optionalRides()].filter(({ minutes }) => minutes !== null)) assert.ok(Math.abs(secondsOf(ride, true) / 60 - (ride.minutes ?? 0)) <= 0.5, ride.id)
 })

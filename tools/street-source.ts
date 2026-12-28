@@ -14,12 +14,14 @@ import type { Flat, RailOwner, RoadClass } from '../src/line/street-tiles.ts'
 import type { StreetCredit } from '../src/line/street-tiles-load.ts'
 import type { Step } from './street-encode.ts'
 import { readPbf, type OsmPack, type GeoBox, type OsmWay, type Tags } from './street-pbf.ts'
+import type { BeltConfig } from './street-belt.ts'
 import { railMapOf, readOverture, readRails, type GeoArea, type OverturePaths, type RailMap } from './street-overture.ts'
 import type { HeightArea, KnownHeight } from './street-heights.ts'
 import { joinStrip } from './street-seam.ts'
 import { SUPPLEMENT_PICK, supplementOf, type OwnLines } from './street-supplement.ts'
 import { seaOf } from './city-sights-sea.ts'
 import { awayFrom, boxOf, centreOf, createGrid, isInRing, type Box, type Grid, type Shape } from './street-shape.ts'
+import { yardLines } from './street-yards.ts'
 
 /** 以米写的数换成步 */
 export const steps = (m: number): number => Math.round(m / STEP_M)
@@ -61,6 +63,10 @@ export interface CityConfig {
   later?: readonly string[]
   /** 国铁和私铁并行的城市：经营者里有哪几个字算哪一边。不写就不分 */
   railOwners?: Readonly<Partial<Record<RailOwner, readonly string[]>>>
+  /** 地铁停车场、车辆段里的股道也收，和国铁股道放在一起。basis 写来源和推定。不写就不收 */
+  metroYards?: { readonly basis: string }
+  /** 露天正线两旁地图没画的空地补一条防护绿带，见 street-belt.ts。不写就不补 */
+  belts?: BeltConfig
   /** 各类在这座城怎么称呼，写进 rail.md。不写就照日本 */
   ownerNames?: Readonly<Partial<Record<RailOwner, string>>>
   /** 线网里没写地下还是地上的轨道，照地图认，结果写在 open-tracks.json。不写就当露天 */
@@ -97,11 +103,15 @@ export interface City {
   alignment: Alignment | null; /** 露天的股道和地图错开的各段 */ offRuns: readonly OffRun[]
   /** 地面和高架轨道的中线段 */
   openTracks: Grid<readonly [Step, Step]>
+  /** 同样这些轨道，一条条的 */
+  openLines: readonly (readonly Step[])[]
   /** 其中走在路堑里的 */
   cutTracks: Grid<readonly [Step, Step]>
   /** 站名和停车点。lineName 是给人看的线名 */
   stops: { name: string; line: string; lineName: string; at: Step; isOpen: boolean }[]
   reach: Reach
+  /** 顺着停车场的股道多取的不算，只有沿线一带。没多取就是 null */
+  along: Reach | null
   /** 要管的范围连边上一圈 */
   wideBox: Box
   /** 大片空地取到这么远。没配 open 是 null */
@@ -232,7 +242,8 @@ const toStep = ({ x, z }: { x: number; z: number }): Step => [steps(x), steps(z)
 const STOP_OPEN_M = 60
 function laidNetwork(network: ShanghaiNetwork, opened: OpenTracks | null): Laid {
   const laid = laidLines(network, opened), open = laid.filter(({ isOpen }) => isOpen).flatMap(({ points }) => points)
-  const routes = createShanghaiRoutes({ ...network, hash: undefined }) /* 取多大一片照地图原线，名单才不变 */, names = new Map(network.stations.map(({ id, name }) => [id, name.zh])), lines = new Map(network.lines.map(({ id, name }) => [id, name.zh]))
+  // 街道和楼照站的位置收，不照车头停在哪；取多大一片照地图原线，名单才不变
+  const { drawn: routes } = createShanghaiRoutes({ ...network, hash: undefined }), names = new Map(network.stations.map(({ id, name }) => [id, name.zh])), lines = new Map(network.lines.map(({ id, name }) => [id, name.zh]))
   return {
     origin: network.origin, tracks: laid.map((own) => ({ ...own, isMain: true })),
     stops: network.routes.flatMap((info) => info.stops.map((stop) => {
@@ -247,13 +258,16 @@ const laidRails = ({ origin, tracks, stops }: RailMap): Laid => ({
 })
 
 const least = (list: readonly number[]) => list.reduce((a, b) => Math.min(a, b)), most = (list: readonly number[]) => list.reduce((a, b) => Math.max(a, b))
-function reachOf({ origin, tracks, stops }: Laid, { reachM, open, around, more = [], bare = [] }: CityConfig): Pick<City, 'reach' | 'far' | 'bare' | 'leastSeenM2' | 'isExtra'> {
+/** 停车场的股道两旁收这么宽，够得着它进的库房 */
+const YARD_REACH_M = 40
+function reachOf({ origin, tracks, stops }: Laid, { reachM, open, around, more = [], bare = [] }: CityConfig, yards: readonly (readonly [Step, Step])[] = []): Pick<City, 'reach' | 'far' | 'bare' | 'leastSeenM2' | 'isExtra'> {
   const reaches: ReachPart[] = []
   for (const { points, isOpen, isMain } of tracks) {
     const path = points.map(toStep), reach = steps(isOpen ? reachM.open : reachM.underground)
     if (isMain && reach > 0) path.forEach((b, i) => { const a = path[i - 1]; if (a) reaches.push({ a, b, reach }) })
   }
   for (const { at, isOpen } of stops) reaches.push({ a: at, b: at, reach: steps(isOpen ? reachM.station : reachM.undergroundStation ?? reachM.station) })
+  for (const [a, b] of yards) reaches.push({ a, b, reach: steps(YARD_REACH_M) })
   const { toLocal } = cityProjection(origin)
   for (const { at: [lat, lon], reachM: own } of around?.places ?? []) { const { x, y } = toLocal({ lat, lon }), at: Step = [steps(x), steps(-y)]; reaches.push({ a: at, b: at, reach: steps(own) }) }
   const corners = tracks.flatMap(({ points }) => points), xs = corners.map(({ x }) => x), zs = corners.map(({ z }) => z)
@@ -292,9 +306,9 @@ export function readCity(configPath: string, cache: string, /** 普查时临时�
   for (const { points, isCutting } of network?.tracks ?? []) if (isCutting) pathPoints(points).map(toStep).forEach((b, i, all) => { const a = all[i - 1]; if (a) cutTracks.add([a, b], boxOf([a, b])) })
   for (const { points, isOpen } of tracks) if (isOpen) points.map(toStep).forEach((b, i, all) => { const a = all[i - 1]; if (a) openTracks.add([a, b], boxOf([a, b])) })
   const wideBox = grown(boxOf(corners.map(toStep)), steps(config.open?.reachM ?? 0) + steps(500)), sea = extracted && config.open ? seaOf(extracted, place, wideBox) : []
-  const { reach, far, bare, leastSeenM2, isExtra } = reachOf(laid, config), pack = extracted ? nearby(extracted, place, reach, far) : (paths ? readOverture(paths, (geos) => geos.length > 0 && reach.meets(boxOf(geos.map(place))), extra, false, far ? (geos, tags) => geos.length > 0 && isGround(tags) && far.meets(boxOf(geos.map(place))) : undefined) : null)
+  const along = reachOf(laid, config), yards = config.metroYards && extracted ? yardLines(extracted, place, along.reach, along.far ?? along.reach) : [], { reach, far, bare, leastSeenM2, isExtra } = yards.length ? reachOf(laid, config, yards) : along, pack = extracted ? nearby(extracted, place, reach, far) : (paths ? readOverture(paths, (geos) => geos.length > 0 && reach.meets(boxOf(geos.map(place))), extra, false, far ? (geos, tags) => geos.length > 0 && isGround(tags) && far.meets(boxOf(geos.map(place))) : undefined) : null)
   if (!pack) throw new Error('没有原始包')
-  return { config, dir, network, opened, alignment, offRuns: offRuns(alignment ? tracks.filter(({ isOpen }) => isOpen).map(({ points }) => points) : [], mapped), rails, origin, pack, place, openTracks, cutTracks, stops, reach, far, bare, leastSeenM2, isExtra, widthOf: config.widths ? readWidths(checked(cache, config.widths), config.widths.streets, place) : null, footprints: readFootprints(config, cache, place, reach), sea, wideBox, landCover: readLandCover(config, cache, place) }
+  return { config, dir, network, opened, alignment, offRuns: offRuns(alignment ? tracks.filter(({ isOpen }) => isOpen).map(({ points }) => points) : [], mapped), rails, origin, pack, place, openTracks, openLines: tracks.filter(({ isOpen }) => isOpen).map(({ points }) => points.map(toStep)), cutTracks, stops, reach, along: yards.length ? along.reach : null, far, bare, leastSeenM2, isExtra, widthOf: config.widths ? readWidths(checked(cache, config.widths), config.widths.streets, place) : null, footprints: readFootprints(config, cache, place, reach), sea, wideBox, landCover: readLandCover(config, cache, place) }
 }
 const grown = (box: Box, by: number): Box => ({ x0: box.x0 - by, z0: box.z0 - by, x1: box.x1 + by, z1: box.z1 + by })
 

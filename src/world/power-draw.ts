@@ -1,6 +1,6 @@
 import type { PowerKind } from '../line/metro-power.ts'
 import { drawnInOf } from './rail-gauge.ts'
-import { platformSides, reachOf, TROUGH, type ExteriorPath } from './exterior-path.ts'
+import { isCarried, platformSides, reachOf, TROUGH, type ExteriorPath } from './exterior-path.ts'
 import { ticks, type Range, type Section, type Vec3 } from './frame.ts'
 import { finish, type Finish } from './materials.ts'
 import { banded, between, lay, tube, type RailView } from './rail-view.ts'
@@ -51,19 +51,30 @@ const WIRE = { contactM: 0.008, carrierM: 0.007, dropperM: 0.004, earthM: 0.006 
 const DETAIL = [{ behindM: 10, aheadM: 110 }, { behindM: 95, aheadM: 65 }] as const, RIGID = [{ behindM: 6, aheadM: 58 }, { behindM: 0, aheadM: 0 }] as const
 /** 跟车的镜头离线路大约多远：看过去的线至少有这么远 */
 const OUTSIDE_M = 32
+/** 从 fromM 到 toM 有没有矮桥。环线上每圈都算 */
+function isByLow({ lows, lapM }: ExteriorPath, fromM: number, toM: number): boolean {
+  return lows?.some((low) => { const by = lapM === undefined ? 0 : Math.round(((fromM + toM) / 2 - low.fromM) / lapM) * lapM; return low.toM + by > fromM && low.fromM + by < toM }) ?? false
+}
+/** 里程 m、离中线 lateral 处头上的矮桥，桥底离轨面多高。没有是 null */
+function lowOver({ frame, lows }: ExteriorPath, m: number, lateral: number): number | null {
+  if (!lows) return null
+  const own = frame.at(m), [x, , z] = own.place(lateral, 0)
+  for (const low of lows) { const y = low.undersideAt({ x, z }); if (y !== null) return y - own.y }
+  return null
+}
 const known = new WeakMap<ExteriorPath, Overhead>()
 /** 这条线的架空线走向，画线和受电弓共用 */
 export function overheadOf(path: ExteriorPath): Overhead {
-  const own = known.get(path) ?? createOverhead(path, { heightAt: (m) => contactHeightAt(path, m), sunkAt: (m) => sunkAt(path, m), isByPlatform: (m) => platformAt(path, m, 1) !== null })
+  const own = known.get(path) ?? createOverhead(path, { heightAt: (m) => contactHeightAt(path, m), sunkAt: (m) => sunkAt(path, m), isByPlatform: (m) => platformAt(path, m, 1) !== null, isByLow: (m) => isByLow(path, m - SPAN_M, m + SPAN_M) })
   known.set(path, own)
   return own
 }
 
 /** 里程 m 挨着哪座站台，不挨着是 null。marginM 是两头多让多少 */
 export function platformAt(path: ExteriorPath, m: number, marginM = 0): number | null {
-  const { behindM, aheadM } = reachOf(path), { lapM } = path
-  const index = path.stopsM.findIndex((own) => {
-    const stopM = lapM === undefined ? own : own + Math.round((m - own) / lapM) * lapM
+  const { lapM } = path
+  const index = path.stopsM.findIndex((own, i) => {
+    const { behindM, aheadM } = reachOf(path, i), stopM = lapM === undefined ? own : own + Math.round((m - own) / lapM) * lapM
     return m > stopM - behindM - marginM && m < stopM + aheadM + marginM
   })
   return index < 0 ? null : index
@@ -95,8 +106,8 @@ function turnedOf(path: ExteriorPath, line: Overhead): { readonly path: Exterior
 export type SupplyZone = 'cut' | 'trough' | 'bridge' | 'level'
 export interface SupplyPart { readonly part: Range; readonly zone: SupplyZone; /** 隧道从多高切开，切掉的吊架不画 */ readonly lidM: number; /** 不给就全画细 */ readonly view?: RailView }
 
-function drawOverhead(pen: Pen, path: ExteriorPath, own: SupplyPart): void {
-  const { part, zone, lidM, view } = own, { frame } = path, line = overheadOf(path), away = (m: number) => { const alongM = m - (view?.atM ?? m); return view && !view.isCab ? Math.hypot(alongM, OUTSIDE_M) : alongM }, { near, far } = banded(part, view, ...DETAIL)
+function* drawOverhead(pen: Pen, path: ExteriorPath, own: SupplyPart): Generator<void> {
+  const { part, zone, lidM, view } = own, { frame } = path, line = overheadOf(path), eyeM = view?.eyeM === undefined ? view?.atM : view.eyeM, away = (m: number) => { const alongM = m - (eyeM ?? m); return view && !view.isCab ? Math.hypot(alongM, OUTSIDE_M) : alongM }, { near, far } = banded(part, view, ...DETAIL)
   const run = (range: Range, everyM: number, at: (m: number) => Vec3, halfM: number, face: Finish, count: number): void => {
     // 三棱的线从侧面看只有四分之三宽，补回来
     const marks = wireMarks(range, everyM), slim = count === 3 ? 1.35 : 1
@@ -105,29 +116,45 @@ function drawOverhead(pen: Pen, path: ExteriorPath, own: SupplyPart): void {
   // 磨损面在下，中心抬高半根线，滑板正好贴着
   const contactAt = (m: number): Vec3 => { const [x, y, z] = line.wireAt(m); return [x, y + WIRE.contactM, z] }
   run(part, zone === 'cut' ? 12 : MAST.everyM / 2, contactAt, WIRE.contactM, LOOK.wire, zone === 'cut' ? 3 : 4)
+  yield
   if (zone === 'cut') { drawRigid(pen, path, own, line); return }
   if (near) run(near, MAST.everyM / 6, line.carrierAt, WIRE.carrierM, LOOK.carrier, 3)
   for (const range of far) run(range, MAST.everyM / 4, line.carrierAt, WIRE.carrierM, LOOK.carrier, 3)
+  yield
   // 多取一跨，两头不满一跨的也挂得上吊弦
   if (near) for (const [from, to] of pairs(line.supportsIn({ fromM: near.fromM - MAST.everyM, toM: near.toM + MAST.everyM }))) for (const t of to - from < MAST.everyM ? SHORT_DROPPERS : DROPPERS) {
     const m = from + (to - from) * t
     if (m > near.fromM && m < near.toM) tube(pen, contactAt(m), line.carrierAt(m), wireHalfM(WIRE.dropperM, away(m) * 0.9), LOOK.carrier, [m, m], 3)
   }
   for (const m of line.supportsIn(part)) {
-    if (m + 0.22 > part.toM || !hasMast(path, m)) continue
+    if (m + 0.22 > part.toM) continue
+    yield
+    if (isUnderLow(path, m)) { drawHanger(pen, path, m, line, away(m)); continue }
+    if (!hasMast(path, m)) continue
     // 引道上的柱子立在挡墙里
     const lateral = zone === 'trough' ? (platformAt(path, m, TROUGH.cellM) === null ? TROUGH.wallM : TROUGH.stationWallM) + TROUGH.thickM / 2 : MAST.lateralM
     const isNear = near !== null && m >= near.fromM && m < near.toM
     const side = mastSideAt(path, m), one = side > 0 ? { path, line } : turnedOf(path, line), at = side > 0 ? m : -m - 2 * MAST.halfM
     drawMast(pen, one.path, at, lateral, isNear, one.line, away(m))
-    if (isNear && zone !== 'trough' && Math.abs(m % TENSION.everyM) < 1e-6) drawWeights(pen, one.path, at, lateral, one.line)
+    if (isNear && zone !== 'trough' && Math.abs(m % TENSION.everyM) < 1e-6 && !isByLow(path, m - MAST.everyM, m + 1)) drawWeights(pen, one.path, at, lateral, one.line)
     // 柱顶一根架空地线，连着相邻两根柱子
-    if (zone === 'trough' || m % MAST.everyM !== 0 || !hasMast(path, m + MAST.everyM) || m + MAST.everyM > part.toM) continue
+    if (zone === 'trough' || m % MAST.everyM !== 0 || !hasMast(path, m + MAST.everyM) || m + MAST.everyM > part.toM || isByLow(path, m, m + MAST.everyM)) continue
     const top = (at: number): Vec3 => frame.at(at).place(side * (lateral + 0.28), contactHeightAt(path, at) + MAST.topM - CONTACT.openM - 0.12), a = top(m), b = top(m + MAST.everyM), hang = (at: number): Vec3 => { const t = (at - m) / MAST.everyM, [x, y, z] = between(a, b, t); return [x, y - 0.35 * 4 * t * (1 - t), z] }
     run({ fromM: m, toM: m + MAST.everyM }, isNear ? MAST.everyM / 4 : MAST.everyM / 2, hang, WIRE.earthM, LOOK.carrier, 3)
   }
 }
-const hasMast = (path: ExteriorPath, m: number): boolean => mastAt(path, m) && !path.carries?.(path.frame.at(m))
+const hasMast = (path: ExteriorPath, m: number): boolean => mastAt(path, m) && !isCarried(path, m) && !isUnderLow(path, m)
+/** 柱子连腕臂有没有一处伸到矮桥底下 */
+const isUnderLow = (path: ExteriorPath, m: number): boolean => isByLow(path, m - 1, m + 1) && [m - 0.2, m + 0.5].some((at) => [0, 1.5, 3, 4.5].some((by) => lowOver(path, at, by * mastSideAt(path, m)) !== null))
+/** 矮桥底下不立柱子：桥底垂一根绝缘的短吊柱托住承力索，旁边一根吊柱伸出定位器。样子是推定，照低净空处的常见做法 */
+function drawHanger(pen: Pen, path: ExteriorPath, m: number, line: Overhead, awayM: number): void {
+  const x = line.lateralAt(m), topM = lowOver(path, m, x), own = path.frame.at(m), side = mastSideAt(path, m), wire = line.wireAt(m)[1] - own.y, carrier = line.carrierAt(m)[1] - own.y, aside = x + side * 0.75, asideTopM = lowOver(path, m, aside)
+  if (topM === null || asideTopM === null) return
+  const pole = (a: readonly [number, number], b: readonly [number, number], r: number, face: Finish): void => tube(pen, own.place(...a), own.place(...b), wireHalfM(r, awayM), face, [m, m], 4)
+  pole([x, topM], [x, carrier], 0.03, LOOK.insulator)
+  pole([aside, asideTopM], [aside, wire + 0.26], 0.026, LOOK.hanger)
+  pole([aside, wire + 0.28], [x, wire + 0.03], 0.011, LOOK.bar)
+}
 
 /** 洞里：接触线夹在铝排底下，吊架吊在洞顶 */
 function drawRigid(pen: Pen, path: ExteriorPath, { part, lidM, view }: SupplyPart, line: Overhead): void {
@@ -292,8 +319,9 @@ function drawBeamRails(pen: Pen, path: ExteriorPath, { part }: SupplyPart): void
   }
 }
 
-const DRAW: Readonly<Record<PowerKind, (pen: Pen, path: ExteriorPath, own: SupplyPart) => void>> = { catenary: drawOverhead, 'third-rail': drawThirdRail, 'guide-rail': drawBeamRails }
+const DRAW: Readonly<Record<PowerKind, (pen: Pen, path: ExteriorPath, own: SupplyPart) => Generator<void> | void>> = { catenary: drawOverhead, 'third-rail': drawThirdRail, 'guide-rail': drawBeamRails }
 /** 没有指定供电方式的线路什么都不画：三站任务自己画了隧道里的接触网 */
-export function drawSupply(pen: Pen, path: ExteriorPath, own: SupplyPart): void {
-  if (path.supply) DRAW[path.supply](pen, path, own)
+export function* supplySteps(pen: Pen, path: ExteriorPath, own: SupplyPart): Generator<void> {
+  if (path.supply) yield* DRAW[path.supply](pen, path, own) ?? []
 }
+export const drawSupply = (pen: Pen, path: ExteriorPath, own: SupplyPart): void => { for (const _ of supplySteps(pen, path, own)); }

@@ -5,22 +5,27 @@ import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { defineConfig, type IndexHtmlTransformContext, type Plugin } from 'vite'
 import { createShanghaiRoutes } from './src/line/shanghai-route.ts'
+import { slimMarks, type MarkPack } from './src/line/stop-marks.ts'
 import type { ShanghaiNetwork } from './src/line/shanghai-schema.ts'
 import { TILE_M, tileKey } from './src/line/street-tiles-codec.ts'
 import { START_REACH_M, tileFile, type StreetIndex } from './src/line/street-tiles-load.ts'
 import { slimPacks, slimShaders } from './tools/slim-packs.ts'
 import { slimThreePlugin } from './tools/slim-three.ts'
+import { TIGHT_PACKS, tightData, tighten } from './tools/tight.ts'
+import { together } from './tools/together.ts'
 
 type Bundle = NonNullable<IndexHtmlTransformContext['bundle']>
 
-/** 只有全网驾驶和车外城市用的纯资料：开门侧、车辆、开法、声音、街景、大桥、供电、站台形式、天气、地标，和署名、版本、来源哈希的清单。连同出处有几万字，不该算在脚本里 */
-const PACKS: Readonly<Record<string, string>> = { 'metro-doors': '开门资料', 'metro-gates': '站台门资料', 'gate-gaps': '先不画的站台门', 'metro-fleets': '车辆资料', 'metro-cabs': '驾驶方式资料', 'metro-drive': '开法资料', 'track-round': '弯道资料', 'metro-limits': '限速资料', 'metro-sound': '声音资料', 'metro-traffic': '行车间隔资料', 'street-scenes': '街景资料', 'minpu-bridge': '大桥资料', 'metro-power': '供电资料', 'metro-forms': '站台形式资料', 'metro-weather': '天气资料', 'city-sights': '地标资料', 'sight-shapes': '地标外形资料', manifest: '数据清单' }
+/** 只有全网驾驶和车外城市用的纯资料：开门侧、车辆、开法、声音、街景、大桥、供电、站台形式、天气、地标、停站、换乘、练习，和署名、版本、来源哈希的清单。连同出处有几万字，不该算在脚本里 */
+const PACKS: Readonly<Record<string, string>> = { 'metro-doors': '开门资料', 'metro-gates': '站台门资料', 'gate-gaps': '先不画的站台门', 'metro-fleets': '车辆资料', 'metro-cabs': '驾驶方式资料', 'metro-drive': '开法资料', 'track-round': '弯道资料', 'metro-limits': '限速资料', 'metro-sound': '声音资料', 'metro-traffic': '行车间隔资料', 'street-scenes': '街景资料', 'stop-marks': '停车点资料', 'minpu-bridge': '大桥资料', 'metro-power': '供电资料', 'metro-forms': '站台形式资料', 'metro-weather': '天气资料', 'city-sights': '地标资料', 'sight-shapes': '地标外形资料', dwell: '停站资料', 'metro-transfers': '换乘资料', 'metro-practice': '练习资料', 'metro-legs': '练习路段资料', manifest: '数据清单' }
 /** 其中各城自己都有一份的。开别的城时用那座城的，上海这几份就不下载 */
-const BY_CITY: readonly string[] = ['track-round', 'metro-doors', 'metro-gates', 'gate-gaps', 'metro-fleets', 'metro-cabs', 'metro-limits', 'metro-sound', 'metro-traffic', 'street-scenes', 'metro-power', 'metro-forms', 'city-sights', 'sight-shapes']
+const BY_CITY: readonly string[] = ['stop-marks', 'track-round', 'metro-doors', 'metro-gates', 'gate-gaps', 'metro-fleets', 'metro-cabs', 'metro-limits', 'metro-sound', 'metro-traffic', 'street-scenes', 'metro-power', 'metro-forms', 'city-sights', 'sight-shapes', 'metro-transfers']
 /** 各城共用、只写在上海那份里的几个数：自动驾驶的开法、示意的行车间隔、街道的尺寸。模块一载入就要用，所以开别的城时直接编进脚本，上海那份仍不下载 */
 const SHARED: Readonly<Record<string, string>> = { 'metro-cabs': 'play', 'metro-traffic': 'usual', 'street-scenes': 'street' }
 /** 输出时另起名的：city- 开头的留给线网那份 city.json */
 const OUT_NAMES: Readonly<Record<string, string>> = { 'city-sights': 'sights' }
+/** 依据和说明只在仓库里留着，网页只带用得到的 */
+const SLIMMED: Readonly<Record<string, (raw: Record<string, unknown>) => unknown>> = { 'stop-marks': (raw) => slimMarks(raw as unknown as MarkPack) } // 格式由 data:check 核对
 const CITY_FACTS = fileURLToPath(new URL('src/line/city-facts.ts', import.meta.url))
 const AGAIN = fileURLToPath(new URL('src/line/again.ts', import.meta.url))
 const PREFIX = '\0json-pack:'
@@ -31,7 +36,7 @@ function jsonPacks(): Plugin {
   return {
     name: 'itrain-json-packs', apply: 'build', enforce: 'pre',
     async resolveId(source, importer) {
-      const name = /\/data\/shanghai\/([\w-]+)\.json$/.exec(source)?.[1]
+      const name = /\/data\/(?:shanghai|dwell)\/([\w-]+)\.json$/.exec(source)?.[1]
       if (name === undefined || !Object.hasOwn(PACKS, name)) return null
       const found = await this.resolve(source, importer, { skipSelf: true })
       if (!found) return null
@@ -41,12 +46,13 @@ function jsonPacks(): Plugin {
     load(id) {
       const name = id.startsWith(PREFIX) ? id.slice(PREFIX.length, -3) : '', file = files.get(name)
       if (file === undefined) return null
-      const ref = this.emitFile({ type: 'asset', name: `${OUT_NAMES[name] ?? name}.json`, source: readFileSync(file) })
-      const raw = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>, [kind, version] = String(raw.schema).split('/')
+      // 断一下网不至于开不了，多试一次；还不行就说清楚缺哪一份。读回来的不是这一份，也当场说，不拿来画
+      const raw = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>, [kind, version] = String(raw.schema).split('/'), slim = SLIMMED[name]
+      const ref = this.emitFile({ type: 'asset', name: `${OUT_NAMES[name] ?? name}.json`, source: slim ? JSON.stringify(slim(raw)) : TIGHT_PACKS.includes(name) ? tighten(raw) : readFileSync(file) })
       const key = SHARED[name], shared = key === undefined ? 'null' : JSON.stringify({ [key]: raw[key] })
       const isNeeded = BY_CITY.includes(name) ? `cityId() === 'shanghai'` : ''
       return `${isNeeded && `import { cityId } from ${JSON.stringify(CITY_FACTS)}\n`}import { takeData } from ${JSON.stringify(AGAIN)}
-const pack = () => takeData(import.meta.ROLLUP_FILE_URL_${ref}, '${PACKS[name] ?? name}没有读到（${name}.json）', (schema) => schema === '${kind}/${version}' || schema.startsWith('${kind}/${version}/'))
+const pack = () => takeData(import.meta.ROLLUP_FILE_URL_${ref}, '${PACKS[name] ?? name}没有读到（${name}.json）', (schema) => { const [kind, version] = schema.split('/'); return kind === '${kind}' && version === '${version}' })
 export default ${isNeeded && `!(${isNeeded}) ? ${shared} : `}await pack()`
     },
   }
@@ -75,6 +81,18 @@ export function streetTiles(): Plugin {
         for (const [i, j, , hash] of tiles) this.emitFile({ type: 'asset', fileName: posix.join(posix.dirname(own.fileName), tileFile(tileKey(i, j), hash)), source: readFileSync(join(dirname(index), 'tiles', `${tileKey(i, j)}.bin`)) })
       }
     },
+  }
+}
+
+/** 首页的短程表要编进脚本，马上就画。选段的依据和来源只在仓库里核对时用，网页不读，不带 */
+export const ridesForPage = ({ rides, options }: { readonly rides: readonly object[]; readonly options: readonly object[] }): object => {
+  const kept = (list: readonly object[]): object[] => list.map((own) => Object.fromEntries(Object.entries(own).filter(([key]) => key !== 'source' && key !== 'basis')))
+  return { rides: kept(rides), options: kept(options) }
+}
+function lightRides(): Plugin {
+  return {
+    name: 'itrain-light-rides', apply: 'build', enforce: 'pre',
+    transform: (code, id) => (id.endsWith('/data/shanghai/metro-rides.json') ? { code: JSON.stringify(ridesForPage(JSON.parse(code))), map: null } : null),
   }
 }
 
@@ -209,14 +227,17 @@ function homeScreen(): Plugin {
 const fail = (path: string): never => { throw new Error(`构建结果里没有 ${path}`) }
 
 const CAB_COMMON = /\/src\/(?:app\/(?:metro-calls|city-input|city-guard)|ui\/(?:hud|pause|zoom)|world\/(?:zoom|city-frame))\.ts$/
-/** 首页和全网都要的几小段，合成一个文件，首页不多下载一次 */
-const BASE = /\/src\/line\/(?:schema|hash|city-facts)\.ts$/
+/** 首页、全网、后台线程都要的几小段，合成一个文件，首页不多下载一次 */
+const BASE = /\/src\/line\/(?:schema|hash|city-facts|again|tight)\.ts$|vite\/preload-helper/
 
 const SRC = fileURLToPath(new URL('src', import.meta.url))
+const joined = together({ home: fileURLToPath(new URL('index.html', import.meta.url)), ride: join(SRC, 'app/metro.ts'), city: join(SRC, 'app/city-load.ts'), drive: join(SRC, 'app/drive.ts'), workers: ['city-far', 'green'].map((name) => join(SRC, `world/${name}-worker.ts`)) })
 
+/** 点了线，warm.ts 等这几块和它们引用的都到齐才往下走。图鉴和三站示范段搭城市时不等，从那里去的照旧列 */
+const WARMED = /\/(?:metro|drive|city-load)-[\w-]+\.js$/
 export default defineConfig({
   // 名字带 slim 的三个只为省脚本，去掉也照样能构建，见各自文件开头
-  plugins: [jsonPacks(), slimPacks(SRC), sharedWorkers(), streetTiles(), lightShaders(), slimShaders(), slimThreePlugin(SRC), warmList(), bootWatch(), homeScreen()],
+  plugins: [tightData(fileURLToPath(new URL('.', import.meta.url))), jsonPacks(), lightRides(), slimPacks(SRC), sharedWorkers(), streetTiles(), lightShaders(), slimShaders(), slimThreePlugin(SRC), warmList(), bootWatch(), homeScreen(), joined.plugin],
   // 端口被占就报错，不悄悄换端口，免得测到别的服务
   server: { host: '127.0.0.1', port: 5183, strictPort: true },
   preview: { host: '127.0.0.1', port: 4183, strictPort: true },
@@ -224,9 +245,9 @@ export default defineConfig({
   // 构建清单写明哪些脚本点开才载入，tools/budget.ts 靠它分开计
   build: {
     assetsInlineLimit: 0, manifest: true,
-    // 预先载入要用到 document，后台线程里没有
-    modulePreload: { resolveDependencies: (_file, needed, { hostId }) => (/-worker-/.test(hostId) ? [] : needed) },
+    // 预先载入要用到 document，后台线程里没有。warm.ts 照清单先全部要来的几块，再列一遍只是白占脚本，样式仍要列：它靠这份单子挂上
+    modulePreload: { resolveDependencies: (file, needed, { hostId }) => (/-worker-/.test(hostId) ? [] : WARMED.test(file) && !/\/(?:atlas|drive)-/.test(hostId) ? needed.filter((own) => own.endsWith('.css')) : needed) },
     // 三站、全网、漫游都要用的操作界面合成一块，不然会碎成好几个小文件，名字还像是全网的
-    rolldownOptions: { output: { assetFileNames: ({ originalFileNames: [from = ''] }) => `assets/${cityFolder(from)}[name]-[hash][extname]`, codeSplitting: { includeDependenciesRecursively: false, groups: [{ name: 'cab-common', test: CAB_COMMON }, { name: 'schema', test: BASE }] } } },
+    rolldownOptions: { output: { assetFileNames: ({ originalFileNames: [from = ''] }) => `assets/${cityFolder(from)}[name]-[hash][extname]`, codeSplitting: { includeDependenciesRecursively: false, groups: [{ name: 'cab-common', test: CAB_COMMON }, { name: 'schema', test: BASE }, { name: joined.groupOf }] } } },
   },
 })

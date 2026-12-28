@@ -5,7 +5,7 @@ import { isShanghai, perCity } from './city-facts.ts'
 import { levelName, lineCabOf, type WayId } from './metro-cabs.ts'
 import { startsOf } from './metro-drive.ts'
 import type { Fleet } from './metro-fleet.ts'
-import { rides, type Ride } from './metro-rides.ts'
+import { lineRides, rides, type Ride } from './metro-rides.ts'
 import type { RouteGeometry } from './shanghai-route.ts'
 
 // 练习和值守在哪条线、哪一段，还有算用电的数。数和出处在 metro-practice.json。
@@ -26,7 +26,7 @@ const rideOfLine = (line: string): Ride => {
   return ride
 }
 /** 上海每条线都能练，开首页短程的头一段 */
-export const drillRides = (): readonly Ride[] => (isShanghai() ? rides() : ownDrills().map(rideOfLine))
+export const drillRides = (): readonly Ride[] => (isShanghai() ? lineRides() : ownDrills().map(rideOfLine))
 export interface DrillLeg { readonly from: string; readonly to: string; readonly km: number; /** 参考时分，推定 */ readonly runS: number }
 const LEGS = legs.of as unknown as Readonly<Record<string, readonly [to: string, km: number, runS: number]>> // JSON 推不出定长的数组，内容由 metro-practice.test.ts 核对
 /** 练的是哪一段。只有上海写了 */

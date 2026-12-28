@@ -136,6 +136,9 @@ test('前车早一个间隔；照计划开，它始终早这么多', () => {
   assert.equal(aheadAt(ahead, departS + 400 - headwayS, []).x, placeAt(run, 400)?.x)
 })
 
+/** 终点站外的尾轨短，前车停在里面时车尾离停车点不到 150 米的交路：美兰湖 85、顾村公园 66、1 号线莘庄 129、5 号线莘庄 86 和 125、浦江线汇臻路 131 米。尾轨外面图上没有轨道，不能停得更远 */
+const SHORT_TAILS: ReadonlySet<string> = new Set(['7-huamu-road-to-meilan-lake', 'pujiang-shendu-highway-to-huizhen-road', '15-zizhu-hi-tech-park-to-gucun-park', '1-fujin-road-to-xinzhuang', '5-fengxian-xincheng-to-xinzhuang', '5-minhang-development-zone-to-xinzhuang'])
+
 test('自己开得再快，前面也总空着一段：高峰里每条交路都追不上', () => {
   for (const { id } of drivable) {
     const { ahead } = trafficOf(id, 7.5 * 3600), { run, departS, lengthM } = ahead, left: number[] = []
@@ -144,7 +147,8 @@ test('自己开得再快，前面也总空着一段：高峰里每条交路都�
     for (const { ideal } of run.legs) {
       left.push(clockS - 3)
       const tookS = (ideal.atS.at(-1) ?? 0) * 0.97, whole = ideal.atS.length - 1
-      for (let n = 0; n <= whole; n += 8) {
+      // 每 8 格（约 40 米）看一次，停车点本身一定要看：前车停着时那里离得最近
+      for (const n of [...Array.from({ length: Math.ceil(whole / 8) }, (_, i) => i * 8), whole]) {
         const nowS = clockS + (ideal.atS[n] ?? 0) * 0.97, front = aheadAt(ahead, nowS, left), x = ideal.fromM + n * ideal.stepM
         // 前车到了终点就停在站外，自己进站时离它近一些
         if (front.x <= (run.stopsM.at(-1) ?? 0)) nearestM = Math.min(nearestM, front.x - lengthM - x)
@@ -153,7 +157,8 @@ test('自己开得再快，前面也总空着一段：高峰里每条交路都�
       clockS += tookS + 12
     }
     assert.ok(nearestM > 300, `${id}：前车尾巴只差 ${nearestM.toFixed(0)} 米`)
-    assert.ok(parkedM > 150, `${id}：停在站外的前车只差 ${parkedM.toFixed(0)} 米`)
+    // 停在终点站外尾轨里的，尾轨短的几座按 64 米；名单以外仍是 150 米
+    assert.ok(parkedM > (SHORT_TAILS.has(id) ? 64 : 150), `${id}：停在站外的前车只差 ${parkedM.toFixed(0)} 米`)
   }
 })
 

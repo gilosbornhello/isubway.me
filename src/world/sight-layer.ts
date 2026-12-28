@@ -10,6 +10,7 @@ import { airportParts, centralParts, hubAirParts, hubStationParts, indoorParts, 
 import { bowlParts, eightyThousand, hongkou } from './sight-hongkou.ts'
 import { cathedralParts, circusParts, exhibitionParts, gatewayParts, globeParts, longemontParts, pagodaParts, templeParts } from './sight-street.ts'
 import type { LandmarkPlace } from './city-landmarks.ts'
+import { spanParts } from './city-sights-bridges.ts'
 import { plotOf, type Plot } from './city-sights.ts'
 import { layItems } from './sight-kit.ts'
 import { createPartField, Parts, shadowHull } from './sight-parts.ts'
@@ -50,6 +51,7 @@ export function sightParts(places: readonly LandmarkPlace[]): Parts {
     parts.within(x, z, radOf(own.turnDeg), () => { SIGHTS[id]?.(parts, plotOf(own), index); layItems({ parts }, sights[id]?.parts[index] ?? [], colors, plotOf(own).outline) })
   })
   parts.baseM = 0
+  spanParts(parts)
   return parts
 }
 

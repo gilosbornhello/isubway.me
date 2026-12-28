@@ -6,7 +6,7 @@ import { decodeTile, pointId, STEP_M, TILE_FORMAT, TILE_FORMAT_RAIL, TILE_M } fr
 import type { StreetTile } from '../../src/line/street-tiles.ts'
 import type { WholeArea } from '../../tools/street-areas.ts'
 import { encodeTile, type DraftBuilding, type DraftTile, type DraftTrack, type Step } from '../../tools/street-encode.ts'
-import { clearRail, edgeOf, ownersOf, readStrips } from '../../tools/street-rail.ts'
+import { clearRail, edgeOf, housed, ownersOf, readStrips } from '../../tools/street-rail.ts'
 import { areaOf, isInRing, isSimple } from '../../tools/street-shape.ts'
 
 const steps = (m: number) => Math.round(m / STEP_M)
@@ -89,4 +89,36 @@ test('上海：上海火车站、上海南站、中潭路外面有股道，底�
     assert.ok(strip.some(({ ring }) => isInRing(ring.map((p): Step => [p.x, p.z]), x, z)), `${name}底下不是铁路用地`)
   }
   assert.ok([tileAt(700, -5100), tileAt(900, -4900)].flatMap(({ rail }) => rail?.platforms ?? []).filter(({ ref }) => ref?.includes(';')).length >= 6, '上海站的站台')
+})
+
+test('车辆段：写了 metroYards 才收场线，正线、渡线和隧道里的不收，第三轨的写明头上没有接触网', () => {
+  const own = (tags: Record<string, string>, withYards = true) => edgeOf({ id: 1, refs: [1, 2], tags: { railway: 'subway', service: 'yard', ...tags } }, withYards)
+  assert.equal(own({}, false), null)
+  assert.deepEqual([own({})?.owner, own({})?.role, own({})?.power], ['metro', 'yard', 'unknown'])
+  assert.equal(own({ electrified: 'rail' })?.power, 'none')
+  assert.equal(own({ electrified: 'contact_line' })?.power, 'overhead')
+  assert.deepEqual([own({ tunnel: 'yes' }), own({ service: 'crossover' }), own({ service: '' }), own({ railway: 'monorail' })], [null, null, null, null])
+  assert.equal(edgeOf({ id: 1, refs: [1, 2], tags: { railway: 'rail', service: 'yard' } }, true)?.owner, undefined, '国铁的还是国铁')
+})
+
+test('车辆段：场线进库就截到墙上，墙上一个门洞；库改成厂房，写明的用途和站房不动', () => {
+  const ring: Step[] = [[steps(100), steps(-30)], [steps(100), steps(30)], [steps(300), steps(30)], [steps(300), steps(-30)]]
+  const hall = (own: Partial<DraftBuilding> = {}): DraftBuilding => ({ ring, heightM: 17.5, heightLevel: 'inferred', use: 'slab', useLevel: 'inferred', ...own })
+  const yard = track(across(0), { owner: 'metro', role: 'yard', ends: [true, true] }), inside: DraftTrack = track([[steps(150), 0], [steps(200), 0]], { owner: 'metro', role: 'yard' })
+  const points = [{ kind: 'switch', level: 'public', at: [steps(150), 0] }, { kind: 'switch', level: 'public', at: [0, 0] }] as const, rail = { tracks: [yard, inside, track(across(5))], points: points.map((own) => ({ ...own, at: [own.at[0], own.at[1]] as Step })), platforms: [] }
+  const own = hall(), out = housed(rail, [own])
+  assert.deepEqual([out.halls, own.use, own.useLevel, own.heightM], [1, 'works', 'inferred', 10])
+  const [west, east, national] = out.tracks
+  assert.equal(out.tracks.length, 3, '全在库里的一股不收，国铁的照旧')
+  assert.deepEqual([west?.ends, east?.ends, national?.points], [[true, false], [false, true], across(5)])
+  const near = (at: number | undefined, m: number) => assert.ok(at !== undefined && Math.abs(at - steps(m)) <= 1, `${at} 应在 ${m} 米`)
+  near(west?.points.at(-1)?.[0], 100); near(east?.points[0]?.[0], 300)
+  assert.deepEqual(out.points.map(({ kind, level }) => [kind, level]).sort(), [['door', 'inferred'], ['door', 'inferred'], ['switch', 'public']])
+  const block = hall({ ring: [[steps(20), steps(20)], [steps(20), steps(40)], [steps(60), steps(40)], [steps(60), steps(20)]] }), land = { outer: [[steps(-10), steps(-90)], [steps(-10), steps(90)], [steps(410), steps(90)], [steps(410), steps(-90)]] as Step[], holes: [] }
+  housed(rail, [block], [land]); assert.deepEqual([block.use, block.heightM], ['works', 10], '场子里没写用途的楼不当住宅')
+  const outside = hall({ ring: block.ring }); housed(rail, [outside]); assert.equal(outside.use, 'slab', '场子外面的不动')
+  const station = hall({ use: 'station', useLevel: 'public' }), told = hall({ use: 'office', useLevel: 'public', heightM: 30, heightLevel: 'public' })
+  assert.equal(housed(rail, [station]).tracks[0]?.points.length, 2)
+  housed(rail, [told])
+  assert.deepEqual([told.use, told.heightM], ['office', 30])
 })

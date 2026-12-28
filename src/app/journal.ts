@@ -24,6 +24,10 @@ export interface TripSetup {
   readonly clock?: { readonly startS: number; readonly departS: number }
   /** 有站台门的一趟：当时依次各站停偏多少米以内门才开，没有站台门的站是 null。没有这一项就照没有站台门的老规则放，所以旧记录不变样，资料以后改了也不变样 */
   readonly gatesM?: readonly (number | null)[]
+  /** 停车点已经从地图停靠点往前挪到站台前端。没有这一项的旧记录照原来的停靠点放。没有挪过站的交路不写，新旧一样 */
+  readonly isMoved?: true
+  /** 参考时分里短区间少留余量，见 plannedRunS。以前的记录没有，接着开、回看时照旧算，时刻和路上别的车不变样 */
+  readonly eased?: true
 }
 /** 录带和对得上它的东西：key 是当时的资料，hash 是走完以后的样子 */
 export interface Tape { readonly key: string; readonly text: string; readonly hash: string }

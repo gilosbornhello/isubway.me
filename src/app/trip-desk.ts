@@ -17,7 +17,7 @@ import { shiftText } from '../ui/text.shift.zh.ts'
 import { addArrival, addTrip, litKey, sectionsBetween, settleShared, type DutySave, type LegRecord, type Shared, type ShiftMark, type StopRecord, type Tape, type TripRecord, type TripSetup } from './journal.ts'
 import type { JournalStore } from './journal-store.ts'
 import type { AutoPilot } from './metro-auto-run.ts'
-import { lateAt, paceAt, type PacePlan } from './metro-pace.ts'
+import { lateAt, paceAt, slowed, type PacePlan } from './metro-pace.ts'
 import type { MetroRun } from './metro-run.ts'
 import { minuteNow } from './reporter.ts'
 import { tapeKeyOf } from './tape-key.ts'
@@ -107,12 +107,12 @@ export function createTripDesk({ window: view, store: journalStore, networkHash,
     get isCatchingUp() { return isCatchingUp },
     begin(start) {
       store = start.isKept ? journalStore : null
-      const { route, plan, rules, lengthM, timing, tape, dwellS } = start, spans = tripLimits(limitsOf(route.id), plan, route.loop)
-      const duty = timing && planDuty({ stopsM: plan.stopsM, limits: spans, lengthM }, rules, timing.startS, timing.departS, timing.isOldDwell ? dwellS.map(() => DWELL_S) : dwellS), recorder = tapeFrom(tape)
+      const { route, plan, rules, lengthM, timing, tape, dwellS } = start, spans = tripLimits(limitsOf(route.id), plan, route.loop), whole = { ...plan, limits: spans, lengthM }
+      const duty = timing && planDuty(whole, rules, timing.startS, timing.departS, timing.isOldDwell ? dwellS.map(() => DWELL_S) : dwellS), recorder = tapeFrom(tape)
       trip = { ...start, recorder, duty, log: createDutyLog(plan.stations.length, timing?.startS ?? 0), pacing: duty && { rules, limits: spans, lengthM }, record: null, endS: 0 }
       reset(plan.stopsM[0] ?? 0, 0)
       if (timing) dutyEndPart.prefetch()
-      return { tape: recorder, ...(duty && { lateS: lateAt(duty), closeAtTick: closeAtTicks(duty, autoLevelOf(route.info.line)) }) }
+      return { tape: recorder, ...(duty && { lateS: lateAt(plan.eased ? slowed(duty, whole, rules) : duty), closeAtTick: closeAtTicks(duty, autoLevelOf(route.info.line)) }) }
     },
     catchUp(run, saved) {
       const { setup, rules } = own()

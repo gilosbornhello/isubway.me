@@ -53,6 +53,8 @@ const SQUEEZE_S = 1.4
 /** 进了楼梯：地下往上走，露天往下走。走这么远就看不见了 */
 const STAIR = { up: { riseM: 4.2, shareM: 0.62 }, down: { sink: 0.55, lengthM: 3.4 } } as const
 const APART_M = 0.75
+/** 最后一扇车门往后这么远还算在门边上 */
+const UNSERVED_M = 3
 
 const hash = (text: string): number => { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193); return h >>> 0 }
 /** 同一座站每次都是同一串数 */
@@ -93,12 +95,12 @@ export function planMetroCrowd(setting: CrowdSetting): MetroCrowd {
       }
     })
   }
-  for (const place of idleSpots(hall, random)) standing.push({ ...looks(`s${standing.length}`, 9000 + standing.length), ...place })
+  for (const place of idleSpots(hall, random, doors)) standing.push({ ...looks(`s${standing.length}`, 9000 + standing.length), ...place })
   return { ...setting, waiting, standing, random }
 }
 
 /** 不上这趟车的人：岛的另一边、对面站台上等车的，还有在长椅、柱子边上歇着的 */
-function idleSpots(hall: Hall, random: MetroCrowd['random']): Pick<Standing, 'm' | 'lateral' | 'turn'>[] {
+function idleSpots(hall: Hall, random: MetroCrowd['random'], doors: readonly number[]): Pick<Standing, 'm' | 'lateral' | 'turn'>[] {
   const out: Pick<Standing, 'm' | 'lateral' | 'turn'>[] = [], lengthM = hall.toM - hall.fromM, { across, mate } = hall
   /** 对面的站台跟着对向轨道弯，人也跟着挪 */
   const shiftAt = (m: number): number => (mate && hall.trackM !== null ? (mate.offsetAt(m) ?? hall.trackM) - hall.trackM : 0)
@@ -110,6 +112,8 @@ function idleSpots(hall: Hall, random: MetroCrowd['random']): Pick<Standing, 'm'
   }
   const along = (i: number, salt: number) => hall.fromM + 3 + (lengthM - 6) * random(i, salt), count = Math.round(Math.min(14, 4 + lengthM / 13))
   if (across) for (let i = 0; i < count; i++) add(along(i, 20), shiftAt(along(i, 20)) + across.side * (across.nearM + 1.05 + 0.5 * random(i, 21)), toTrack(across.side) + 0.5 * (random(i, 22) - 0.5), [])
+  // 短车停在长站台上，后面开不了门的一段没有人等
+  const leastM = hall.look.longest ? hall.stopM - (doors.at(-1) ?? 0) - UNSERVED_M : -Infinity
   for (const own of hall.sides) {
     const { side, farM, isIsland, blocks } = own
     if (isSlimIsland(own)) continue // 只站得下等车的
@@ -118,6 +122,7 @@ function idleSpots(hall: Hall, random: MetroCrowd['random']): Pick<Standing, 'm'
     // 等下一班的：站在走道外侧，多半面朝轨道，三成带着同伴。侧式站台只有这一边有人，多放一些；两侧都是站台的分着放
     for (let i = 0; i < (isIsland ? 16 : 46) && out.length - from < (isIsland ? 12 : 26 / hall.sides.length ** 2); i++) {
       const m = along(i, 40 + side), u = 4.85 + depthM * random(i, 43 + side), turn = random(i, 47) < 0.7 ? toTrack(side) + 0.7 * (random(i, 46) - 0.5) : 2 * Math.PI * random(i, 46)
+      if (m < leastM) continue
       add(m, side * u, turn, blocks)
       if (random(i, 48) < 0.3 && m + 0.8 < hall.toM - 3) add(m + 0.8, side * u, turn + (random(i, 49) - 0.5), blocks)
     }

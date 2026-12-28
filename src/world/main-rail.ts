@@ -1,14 +1,15 @@
 import { resample, type Flat } from './city-geometry.ts'
+import { parkedOn, type Parked } from './main-rail-cars.ts'
 import { METRO_HALF_M, type MetroCrossing, type MetroRoom } from './main-rail-metro.ts'
 import { RAIL_AT_M, railAtOf } from './rail-gauge.ts'
 import { createLineMap, passes } from './street-deck.ts'
 
-// 国铁股道的形状：道砟床、钢轨、接触网、站台和雨棚。只画线路，不画列车，不写任何标志。
+// 国铁股道的形状：道砟床、钢轨、接触网、站台和雨棚。国铁不画列车；地铁停车场里停几列不动的，见 main-rail-cars.ts。不写任何标志。
 // 走向和站台外框照资料；其余是推定或示意，每个数旁边写明。画的部分在 main-rail-draw.ts。
 
 /** 和 street-tiles.ts 的 TileRail 同一种写法，只列用得到的几项 */
-export interface MainTrack { readonly id: number; readonly points: readonly Flat[]; readonly power: 'overhead' | 'none' | 'unknown'; readonly bridge: boolean; readonly tunnel: boolean; readonly layer: number; readonly ends: readonly [number, number]; /** 地图上的线名 */ readonly name?: string; /** 米。不给就是 1.435 */ readonly gaugeM?: number }
-export interface MainPoint { readonly id: number; readonly kind: 'switch' | 'crossing' | 'buffer'; readonly at: Flat }
+export interface MainTrack { readonly id: number; readonly points: readonly Flat[]; readonly power: 'overhead' | 'none' | 'unknown'; readonly bridge: boolean; readonly tunnel: boolean; readonly layer: number; readonly ends: readonly [number, number]; /** 地图上的线名 */ readonly name?: string; /** 米。不给就是 1.435 */ readonly gaugeM?: number; /** metro：地铁自己的场线 */ readonly owner?: string }
+export interface MainPoint { readonly id: number; readonly kind: 'switch' | 'crossing' | 'buffer' | 'door'; readonly at: Flat }
 export interface MainPlatform { readonly id: number; readonly shape: 'area' | 'line'; readonly points: readonly Flat[] }
 export interface MainRailData {
   readonly tracks: readonly MainTrack[]; readonly points: readonly MainPoint[]; readonly platforms: readonly MainPlatform[]
@@ -50,11 +51,11 @@ const EDGE_M = 200
 /** 三角形上限，床面和支柱合计不过 2 万 */
 export const MOST = { quads: 6800, boxes: 600 } as const
 
-export const PART = { ballast: 0, bank: 1, tile: 2, edge: 3, roof: 4, wire: 5, steel: 6, concrete: 7, level: 8, post: 9, red: 10, wall: 11 } as const
+export const PART = { ballast: 0, bank: 1, tile: 2, edge: 3, roof: 4, wire: 5, steel: 6, concrete: 7, level: 8, post: 9, red: 10, wall: 11, /** 停着的列车 */ car: 12 } as const
 export interface Vertex { readonly x: number; readonly y: number; readonly z: number }
 export interface Quad { readonly corners: readonly [Vertex, Vertex, Vertex, Vertex]; readonly normal: readonly [number, number, number]; /** 每个角的横向、里程 */ readonly at: readonly (readonly [number, number])[]; readonly part: number }
 /** 一只方块：中心底面、宽（横向）、高、长（纵向）、朝向 */
-export interface Box extends Vertex { readonly wide: number; readonly high: number; readonly long: number; readonly heading: number; /** 不写是灰的 */ readonly ink?: 'red' | 'pale' }
+export interface Box extends Vertex { readonly wide: number; readonly high: number; readonly long: number; readonly heading: number; /** 不写是灰的 */ readonly ink?: 'red' | 'pale' | 'dark' }
 
 interface Spot extends Vertex { readonly m: number; readonly heading: number; /** 路堤往两边最多放多宽，从中线量 */ readonly roomM?: readonly [number, number] }
 const lengthOf = (points: readonly Flat[]): number => points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p.x - (points[i]?.x ?? p.x), p.z - (points[i]?.z ?? p.z)), 0)
@@ -91,16 +92,22 @@ export function joined(tracks: readonly MainTrack[], joinAt: MetroRoom['joinAt']
   })
 }
 
+/** 隔 10 米问一次，断得比这长就是离开过正线 */
+const PIN_GAP_M = 15
+/** 场线跟着正线走的几处 */
+type Pins = readonly { readonly m: number; readonly y: number; /** 只有立交处有：离开这么远，按坡度才够得着正线 */ readonly farM?: number }[]
+/** 地铁出入段线比国铁陡：地铁设计规范 GB 50157 里车场出入线最大 35‰。真的多陡没有逐处资料，推定 */
+const slopeOf = ({ owner }: MainTrack): number => (owner === 'metro' ? 0.035 : SLOPE)
 /** 每个端点的轨面高。桥先定高，再顺着相接的股道按坡度降到地面，不出现台阶。
  *  joinAt 是和地铁接着走的那几头：同一股道，高低照地铁的，旁边的桥离它多远就只能差出多少坡，不许各高各的 */
-export function endHeights(tracks: readonly MainTrack[], deckAt: (track: MainTrack) => number, joinAt?: MetroRoom['joinAt'], overAt: (track: MainTrack) => readonly Over[] = () => []): ReadonlyMap<string | number, number> {
+export function endHeights(tracks: readonly MainTrack[], deckAt: (track: MainTrack) => number, joinAt?: MetroRoom['joinAt'], overAt: (track: MainTrack) => readonly Over[] = () => [], pinAt: (track: MainTrack) => Pins = () => []): ReadonlyMap<string | number, number> {
   type Heights = Map<string | number, number>
-  const out: Heights = new Map(), most: Heights = new Map(), links = tracks.map((track) => ({ ends: endsOf(track), dropM: lengthOf(track.points) * SLOPE }))
+  const out: Heights = new Map(), most: Heights = new Map(), links = tracks.map((track) => ({ ends: endsOf(track), dropM: lengthOf(track.points) * slopeOf(track) }))
   const raise = (at: string | number, y: number): boolean => { const isUp = y > (out.get(at) ?? RAIL_M) + 0.01; if (isUp) out.set(at, y); return isUp }
   const lower = (at: string | number, y: number): boolean => { const isDown = y < (most.get(at) ?? Infinity) - 0.01; if (isDown) most.set(at, y); return isDown }
   tracks.forEach((track) => {
     const longM = lengthOf(track.points)
-    endsOf(track).forEach((at, i) => { raise(at, deckAt(track)); for (const own of overAt(track)) raise(at, own.y - Math.max(0, Math.abs(own.m - (i ? longM : 0)) - own.halfM) * SLOPE) })
+    endsOf(track).forEach((at, i) => { raise(at, deckAt(track)); for (const own of overAt(track)) raise(at, own.y - Math.max(0, Math.abs(own.m - (i ? longM : 0)) - own.halfM) * SLOPE); for (const own of pinAt(track)) { const dropM = Math.abs(own.m - (i ? longM : 0)) * slopeOf(track); raise(at, own.y - dropM); lower(at, own.y + dropM) } })
     const { points } = track, [a, b] = points, y = points.at(-2), z = points.at(-1)
     if (joinAt && a && b && y && z) endsOf(track).forEach((at, i) => { const own = i ? joinAt(z, y) : joinAt(a, b); if (own) { raise(at, own.y); lower(at, own.y) } })
   })
@@ -146,8 +153,8 @@ function stretchesOf(spots: readonly Spot[], crossed: readonly MetroCrossing[], 
 }
 
 /** 沿一股道取点，弯处原来的点都留着。平交道口旁边取密，好让轨面落平 */
-export function spotsOf(track: MainTrack, heights: ReadonlyMap<string | number, number>, deckM: number, levels: readonly Flat[], overs: readonly Over[] = []): Spot[] {
-  const { points } = track, longM = lengthOf(points), [a, b] = endsOf(track)
+export function spotsOf(track: MainTrack, heights: ReadonlyMap<string | number, number>, deckM: number, levels: readonly Flat[], overs: readonly Over[] = [], pins: Pins = []): Spot[] {
+  const { points } = track, longM = lengthOf(points), [a, b] = endsOf(track), slope = slopeOf(track)
   const from = heights.get(a) ?? RAIL_M, to = heights.get(b) ?? RAIL_M, take = (stepM: number) => finer(points, stepM), rough = take(STEP_M)
   const close = track.bridge ? [] : levels.filter((c) => rough.some((p) => Math.hypot(c.x - p.x, c.z - p.z) < LEVEL_REACH_M)), flat = close.length || overs.length ? take(LEVEL_STEP_M) : rough
   let m = 0
@@ -155,7 +162,9 @@ export function spotsOf(track: MainTrack, heights: ReadonlyMap<string | number, 
     const q = flat[i - 1] ?? p, n = flat[i + 1] ?? p
     m += Math.hypot(p.x - q.x, p.z - q.z)
     // 两头各按坡度往下走，取高的一条：长股道中间落在地面上，短的直接连过去
-    const y = Math.max(Math.min(deckM, from + m * SLOPE, to + (longM - m) * SLOPE), from - m * SLOPE, to - (longM - m) * SLOPE, ...overs.map((own) => own.y - Math.max(0, Math.abs(own.m - m) - own.halfM) * SLOPE))
+    const free = Math.max(Math.min(deckM, from + m * slope, to + (longM - m) * slope), from - m * slope, to - (longM - m) * slope, ...overs.map((own) => own.y - Math.max(0, Math.abs(own.m - m) - own.halfM) * SLOPE)), k = pins.findIndex((own) => own.m >= m), b0 = pins[k - 1], b1 = pins[k]
+    // 并排的一段连着正线走，中间不往下塌
+    const y = b0 && b1 && b1.m - b0.m < PIN_GAP_M ? b0.y + (b1.y - b0.y) * (m - b0.m) / (b1.m - b0.m || 1) : Math.max(Math.min(free, ...pins.map((own) => own.y + Math.abs(own.m - m) * slope)), ...pins.map((own) => own.y - Math.abs(own.m - m) * slope))
     return { x: p.x, z: p.z, y, m, heading: Math.atan2(n.x - q.x, q.z - n.z) }
   })
   // 到了道口落到和路面齐平。还在引道半坡上的不是平交：硬落下去，桥头就是几米高的台阶
@@ -178,6 +187,8 @@ function sweep(a: Spot, b: Spot, cut: (s: Spot) => readonly [number, number, num
 }
 /** 道床截面：横向、离轨面多高。相邻股道的坡脚互相穿过去，看着是连成一片的 */
 const CROWN_M = 1.75, TOP_M = -0.2
+/** 车场里股道一股挨一股，出入段线放不开坡，两边都立挡墙。推定 */
+const YARD_ROOM_M = [2.1, 2.1] as const
 /** 坡脚离地铁中线至少这么远：车体、第三轨和道床都在里面。再近就不放坡，改立挡墙。推定 */
 const BESIDE_M = 3.2, ROOM_STEP_M = 5
 /** 每一点往两边能放多宽。一点管到前后两点为止，中间拉直了也不会伸过去 */
@@ -206,8 +217,10 @@ function bedOf(a: Spot, b: Spot, lift: number, isBridge: boolean, share: number)
   }
   // 桥上：道砟两边是挡砟墙和梁的侧面，底下封住，不浮在半空
   const edge = (s: Spot, sign: number) => sign * Math.min(DECK_HALF_M, Math.max(LEAST_DECK_M, s.roomM?.[sign < 0 ? 0 : 1] ?? Infinity))
-  return [inked(sweep(a, b, (s) => [edge(s, -1), TOP_M + lift, edge(s, 1), TOP_M + lift], 0, PART.ballast)), ...[-1, 1].map((sign) => sweep(a, b, (s) => [edge(s, sign), TOP_M + 0.35, edge(s, sign), low(s)], sign, PART.concrete)), ...(a.y > 2 ? [sweep(a, b, (s) => [edge(s, -1), low(s), edge(s, 1), low(s)], 0, PART.concrete)] : [])]
+  return [inked(sweep(a, b, (s) => [edge(s, -1), TOP_M + lift, edge(s, 1), TOP_M + lift], 0, PART.ballast)), ...[-1, 1].filter((sign) => ![a, b].some((s) => s.roomM?.[sign < 0 ? 0 : 1] === -Infinity)).map((sign) => sweep(a, b, (s) => [edge(s, sign), TOP_M + 0.35, edge(s, sign), low(s)], sign, PART.concrete)), ...(a.y > 2 ? [sweep(a, b, (s) => [edge(s, -1), low(s), edge(s, 1), low(s)], 0, PART.concrete)] : [])]
 }
+/** 场线刚从正线分出去，桥面连着正线的，这一侧没有护栏 */
+const openSide = (roomM: number): number => (roomM < LEAST_DECK_M ? -Infinity : roomM)
 const HEAD_M = 0.036
 function railsOf(a: Spot, b: Spot, railAtM: number): Quad[] {
   const low = Math.max(TOP_M, -Math.min(a.y, b.y))
@@ -335,6 +348,8 @@ function pointBoxes({ kind, at }: MainPoint, runs: readonly Run[]): Box[] {
   for (const { track, spots } of runs) spots.forEach((p, i) => { const awayM = Math.hypot(p.x - at.x, p.z - at.z); if (awayM < bestM) { best = p; bestM = awayM; share = railAtOf(track) / RAIL_AT_M; end = i === 0 ? -1 : 1 } })
   if (!best || kind === 'crossing') return []
   const here: Spot = { ...best, x: at.x, z: at.z }
+  // 库门：墙上一个黑洞，宽高是常见的单股库门，示意
+  if (kind === 'door') return [{ ...here, y: 0, wide: 4.2, high: 5.4, long: 1, heading: here.heading, ink: 'dark' }]
   if (kind === 'switch') return [{ ...beside(here, 2 * share, TOP_M - 0.05), wide: 0.5, high: 0.4, long: 1.1, heading: here.heading }]
   const back = (m: number): Spot => ({ ...here, x: here.x - Math.sin(here.heading) * m * end, z: here.z + Math.cos(here.heading) * m * end })
   return [
@@ -343,21 +358,42 @@ function pointBoxes({ kind, at }: MainPoint, runs: readonly Run[]): Box[] {
   ]
 }
 
+/** 场线的桥和正线层号不同又相交，就是立交。从上面过要让出正线的接触网、承力索和自己的梁厚，从底下过要让出正线的梁厚和车高。前一个数是比正线高多少，后一个是按 35‰ 离开多远才够得着正线，米。推定 */
+const OVER = [7.7, 220] as const, UNDER = [-6.9, 197] as const
+/** 立交处中间和车体加桥面的两边；比这还平的是道岔 */
+const SPLIT_AT_M = [-4.4, 0, 4.4], SPLIT_SIN = 0.15
+/** 够不着的那段比这么多股短轨接起来还短 */
+const SPLIT_ROUNDS = 20
+/** 场线该多高。和正线立交的，交叉处定死；旁边按坡度够不着正线的那一段不再跟正线并排，顺着接头让到邻股 */
+function pinsOf(tracks: readonly MainTrack[], crossed: ReadonlyMap<MainTrack, readonly MetroCrossing[]>, metro: MetroRoom | undefined): ReadonlyMap<MainTrack, Pins> {
+  /** 从每个接头往外，还有多远够不着；一圈圈往邻股传 */
+  const left = new Map<string | number, number>(), leftAt = (at: string | number) => left.get(at) ?? -1, keep = (at: string | number, m: number) => left.set(at, Math.max(leftAt(at), m))
+  const own = tracks.filter(({ owner }) => owner === 'metro').map((track) => ({ track, ends: endsOf(track), longM: lengthOf(track.points), split: (track.bridge && crossed.get(track) || []).flatMap(({ m, y, sin, layer = track.layer }) => {
+    const [riseM, farM] = track.layer > layer ? OVER : UNDER
+    return layer === track.layer || sin < SPLIT_SIN ? [] : SPLIT_AT_M.map((c) => ({ m: m + c / sin, y: y + riseM, farM }))
+  }) }))
+  for (let i = 0; i < SPLIT_ROUNDS; i++) for (const { ends: [a, b], longM, split } of own) {
+    for (const { m, farM } of split) { keep(a, farM - m); keep(b, farM - longM + m) }
+    keep(a, leftAt(b) - longM); keep(b, leftAt(a) - longM)
+  }
+  return new Map(own.map(({ track, ends: [a, b], longM, split }) => [track, split.length ? split : metro?.alongside(finer(track.points, 10)).filter(({ m }) => m >= leftAt(a) && longM - m >= leftAt(b)) ?? []]))
+}
+
 /** 和镜头在哪无关的部分，一批数据只算一次 */
-export interface MainRailPlan { readonly data: MainRailData; readonly runs: readonly Run[]; readonly stands: readonly { readonly ring: readonly Flat[]; readonly quads: readonly Quad[]; readonly boxes: readonly Box[] }[] }
+export interface MainRailPlan { readonly data: MainRailData; readonly runs: readonly Run[]; readonly stands: readonly { readonly ring: readonly Flat[]; readonly quads: readonly Quad[]; readonly boxes: readonly Box[] }[]; readonly parked: readonly Parked[] }
 export function planMainRail(data: MainRailData): MainRailPlan {
   const { metro } = data, above = data.tracks.filter(({ tunnel }) => !tunnel), open = metro ? joined(above, metro.joinAt) : above, met = new Map(open.map((track, i) => [track, data.roadsOn(above[i] ?? track)])), crossed = new Map(open.map((track) => [track, metro?.crossed(track.points) ?? []]))
   // 桥跨过贴着地的地铁，和跨过路一样要让出净空
-  const deckAt = (track: MainTrack) => Math.max(deckOf(track, (met.get(track) ?? []).length > 0), ...(track.bridge ? (crossed.get(track) ?? []).filter(({ y }) => y < LOW_METRO_M).map(({ y }) => y + OVER_ROAD_M) : []))
-  const overAt = (track: MainTrack) => (track.bridge ? [] : overOf(crossed.get(track) ?? [])), levels = open.flatMap((track) => (track.bridge ? [] : met.get(track) ?? [])), heights = endHeights(open, deckAt, metro?.joinAt, overAt)
+  const deckAt = (track: MainTrack) => pinAt(track).find(({ farM }) => farM)?.y ?? Math.max(deckOf(track, (met.get(track) ?? []).length > 0), ...(track.bridge ? (crossed.get(track) ?? []).filter(({ y }) => y < LOW_METRO_M).map(({ y }) => y + OVER_ROAD_M) : []))
+  const overAt = (track: MainTrack) => (track.bridge ? [] : overOf(crossed.get(track) ?? [])), pins = pinsOf(open, crossed, metro), pinAt = (track: MainTrack) => pins.get(track) ?? [], levels = open.flatMap((track) => (track.bridge ? [] : met.get(track) ?? [])), heights = endHeights(open, deckAt, metro?.joinAt, overAt, pinAt)
   const runs = open.flatMap((track): Run[] => {
-    const spots = spotsOf(track, heights, deckAt(track), levels, overAt(track))
+    const spots = spotsOf(track, heights, deckAt(track), levels, overAt(track), pinAt(track))
     return (track.bridge ? [{ spots, isBridge: true }] : stretchesOf(spots, crossed.get(track) ?? [], met.get(track) ?? [])).map((own) => (own.isBridge
-      ? { track: track.bridge ? track : { ...track, bridge: true }, spots: roomed(own.spots, metro && (({ x, y, z }, heading) => metro.sides({ x, z }, heading, y + TOP_M - DECK_THICK_M, y + TOP_M + 0.35)), METRO_HALF_M) }
-      : { track, spots: roomed(own.spots, data.besideAt, BESIDE_M) }))
+      ? { track: track.bridge ? track : { ...track, bridge: true }, spots: roomed(own.spots, metro && (({ x, y, z }, heading) => metro.sides({ x, z }, heading, y + TOP_M - DECK_THICK_M, y + TOP_M + 0.35)), METRO_HALF_M).map((s) => (track.owner === 'metro' && s.roomM ? { ...s, roomM: [openSide(s.roomM[0]), openSide(s.roomM[1])] as const } : s)) }
+      : { track, spots: track.owner === 'metro' ? own.spots.map((s) => ({ ...s, roomM: YARD_ROOM_M })) : roomed(own.spots, data.besideAt, BESIDE_M) }))
   })
-  const map = createLineMap(runs.map(({ spots }) => spots))
-  return { data, runs, stands: data.platforms.map((one) => { const ring = standOf(one, map); return { ring, ...platformOf(ring, data) } }) }
+  const lines = runs.map(({ spots }) => spots), map = createLineMap(lines)
+  return { data, runs, parked: parkedOn(runs.filter(({ track }) => track.owner === 'metro' && !track.bridge).map(({ track, spots }) => ({ spots, roads: data.roadsOn(track) })), lines, metro, RAIL_M), stands: data.platforms.map((one) => { const ring = standOf(one, map); return { ring, ...platformOf(ring, data) } }) }
 }
 
 /** 这一处四周该画的东西：近的先画，到上限为止，所以一大片编组场也不会超。远处只留道床，轨线由着色器画 */
@@ -367,7 +403,7 @@ export function mainRailAround(plan: MainRailPlan, focus: Flat): MainRailParts {
   for (;;) { const step = steps.next(); if (step.done) return step.value }
 }
 /** 分成小步，开车时每帧只做一点 */
-export function* mainRailSteps({ data, runs, stands }: MainRailPlan, focus: Flat): Generator<void, MainRailParts> {
+export function* mainRailSteps({ data, runs, stands, parked }: MainRailPlan, focus: Flat): Generator<void, MainRailParts> {
   const away = (p: Flat): number => Math.hypot(p.x - focus.x, p.z - focus.z), pieces: { readonly awayM: number; readonly quads: readonly Quad[] }[] = [], piers: Box[] = []
   let count = 0
   for (const { track, spots } of runs) { if (count++ % 24 === 23) yield; spots.forEach((a, i) => {
@@ -381,7 +417,7 @@ export function* mainRailSteps({ data, runs, stands }: MainRailPlan, focus: Flat
   }) }
   yield
   const near = stands.map((one) => ({ awayM: Math.min(...one.ring.map(away)), ...one })).filter(({ awayM }) => awayM < REACH.bed), quads: Quad[] = []
-  pieces.push(...near)
+  pieces.push(...near, ...parked.map(({ at, quads }) => ({ awayM: away(at), quads })).filter(({ awayM }) => awayM < REACH.bed))
   for (const piece of pieces.sort((a, b) => a.awayM - b.awayM)) { if (quads.length + piece.quads.length > MOST.quads) break; quads.push(...piece.quads) }
   yield
   const nearRuns = runs.map(({ track, spots }) => ({ track, spots: spots.filter((p) => away(p) < REACH.post + EDGE_M) })).filter(({ spots }) => spots.length > 1)

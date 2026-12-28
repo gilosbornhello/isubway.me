@@ -24,13 +24,13 @@ export interface DutyPlan {
   readonly runs: readonly { readonly ideal: IdealRun; readonly runS: number }[]
 }
 
-export type DutyTrip = Pick<MetroTrip, 'stopsM' | 'limits' | 'lengthM'>
+export type DutyTrip = Pick<MetroTrip, 'stopsM' | 'limits' | 'lengthM' | 'eased'>
 /** departS 是第一站几点开；dwellS 是每站停多久，不给就都是 DWELL_S */
 export function planDuty(trip: DutyTrip, rules: MetroRules, startS: number, departS = startS + LEAD_S, dwellS?: readonly number[]): DutyPlan {
   const { stopsM } = trip, last = stopsM.length - 1
   const runs = stopsM.slice(1).map((toM, i) => {
     const ideal = idealRun(stopsM[i] ?? 0, toM, trip, rules)
-    return { ideal, runS: plannedRunS(ideal.atS.at(-1) ?? 0) }
+    return { ideal, runS: plannedRunS(ideal.atS.at(-1) ?? 0, trip.eased, rules) }
   })
   let clockS = departS
   const stops = stopsM.map((_, i): DutyTimes => {

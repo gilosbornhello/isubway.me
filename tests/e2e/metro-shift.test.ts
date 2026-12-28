@@ -8,6 +8,12 @@ import { saved, turnRound } from './metro-shift.app.ts'
 // G4：一个班。从「练习和值守」进，短班开满一个来回，中途走开能接着开，最后一张总成绩单。生产构建、真 Chrome、只看页面。
 
 const { visit, shoot } = useSite(4234, 'itrain/evidence/G4/shots')
+/**
+ * 停短在哪一站由种子定，平时每趟随机抽。2 号线中间 29 站都可能抽到，下面最多看 20,000 次、每次 240 毫秒，
+ * 抽到最后几站就还没开到，用例时过时不过。所以固定成 2，停短的是第 4 站；其余各站由 metro-shift.test.ts 的单元用例逐站开过
+ */
+const SHORT_SEED = 2
+const fixSeed = (page: Page) => page.addInitScript((seed) => { crypto.getRandomValues = (into) => { if (into instanceof Uint32Array) into.fill(seed); return into } }, SHORT_SEED)
 const read = async (page: Page, selector: string): Promise<string> => await page.locator(selector).first().innerText()
 
 describe('一个班', () => {
@@ -70,7 +76,7 @@ describe('一个班', () => {
   })
 
   test('自动线：有一站停短了，按接手对位再交还；有旧存档时先问一次', { timeout: 180_000 }, async () => {
-    const { page, end } = await visit()
+    const { page, end } = await visit('', { prepare: fixSeed })
     await click(page, /^练习和值守/)
     await click(page, '上一个班')
     await arriveInCab(page)

@@ -1,7 +1,9 @@
 // 街道数据按格子边开边读。读文件和解压都不占画面的时间，解码切成小段，一帧里最多用 4 毫秒。
+import { NotReached, tellMissing } from './again.ts'
 import { COVER_M, decodeTile, STEP_M, TILE_M, tileKey } from './street-tiles-codec.ts'
 import type { CityOrigin } from './shanghai-geo.ts'
 import type { StreetTile, StreetTiles } from './street-tiles.ts'
+import { loosen } from './tight.ts'
 
 /**
  * 一格一行：列、行、压缩后字节数、文件 SHA-256 的前 16 位、覆盖标记（十六进制，每个数字管东西相邻四个小格，由北往南、由西往东）。
@@ -56,8 +58,10 @@ const frame = (): Promise<void> => new Promise((done) => {
   requestAnimationFrame(once)
   setTimeout(once, 200)
 })
+/** 没连上、收到一半断了，和文件不对分开：前一种过一会儿再要多半就有 */
+const notReached = (cause: unknown): never => { throw new NotReached(String(cause)) }
 const readFile = async (url: string): Promise<Response> => {
-  const answer = await fetch(url)
+  const answer = await fetch(url).catch(notReached)
   if (!answer.ok) throw new Error(`HTTP ${answer.status}`)
   return answer
 }
@@ -68,8 +72,8 @@ export const tileFile = (key: string, hash: string): string => `tiles/${key}-${h
  * 目录的地址要写成 new URL('字面量', import.meta.url)，Vite 才会把它和格子一起输出。
  */
 export const streetSourceAt = (indexUrl: string): StreetSource => ({
-  index: async () => (await readFile(indexUrl)).json(),
-  tile: async (key, hash) => (await readFile(new URL(import.meta.env.PROD ? tileFile(key, hash) : `tiles/${key}.bin`, indexUrl).href)).arrayBuffer(),
+  index: async () => loosen(await (await readFile(indexUrl)).json()),
+  tile: async (key, hash) => (await readFile(new URL(import.meta.env.PROD ? tileFile(key, hash) : `tiles/${key}.bin`, indexUrl).href)).arrayBuffer().catch(notReached),
 })
 export const SHANGHAI_STREETS = streetSourceAt(new URL('../../data/shanghai/streets/index.json', import.meta.url).href)
 
@@ -109,13 +113,13 @@ function isMarked([i, j]: TileRow, marks: string, x: number, z: number): boolean
   return (parseInt(marks[n >> 2] ?? '0', 16) >> (n & 3) & 1) === 1
 }
 
-interface Slot { readonly row: TileRow; tile: StreetTile | null; reading: Promise<void> | null; failedAt: number }
+interface Slot { readonly row: TileRow; tile: StreetTile | null; reading: Promise<void> | null; failedAt: number; /** 接连几回没读到 */ misses: number }
 
 export function createStreetTiles(index: StreetIndex, source: Pick<StreetSource, 'tile'>, options: StreetOptions = {}): StreetTiles {
   const { budgetMs = BUDGET_MS, keep = KEEP, nextFrame = frame, now = () => performance.now() } = options
-  const slots = new Map<string, Slot>(index.tiles.map((row) => [tileKey(row[0], row[1]), { row, tile: null, reading: null, failedAt: -Infinity }]))
+  const slots = new Map<string, Slot>(index.tiles.map((row) => [tileKey(row[0], row[1]), { row, tile: null, reading: null, failedAt: -Infinity, misses: 0 }]))
   const loaded = new Set<Slot>(), waiting: (() => void)[] = []
-  let isHurried = false, reads = 0, isDisposed = false, centre = { x: 0, z: 0 }, reachNow = 0
+  let isHurried = false, reads = 0, isDisposed = false, isTold = false, centre = { x: 0, z: 0 }, reachNow = 0
 
   const awayM = ([i, j]: TileRow, x: number, z: number): number => Math.hypot(Math.max(i * TILE_M - x, 0, x - (i + 1) * TILE_M), Math.max(j * TILE_M - z, 0, z - (j + 1) * TILE_M))
   function* around(x: number, z: number, reachM: number): Generator<Slot> {
@@ -161,11 +165,17 @@ export function createStreetTiles(index: StreetIndex, source: Pick<StreetSource,
       const tile = await decode(await unpackTile(file), slot.row)
       if (isDisposed) return
       slot.tile = tile
+      slot.misses = 0
       loaded.add(slot)
       trim()
-    } catch {
+    } catch (error) {
       // 读不到就当这里没有数据，covers 改答否，画面退回示意；过一会儿再要会重读
       slot.failedAt = now()
+      slot.misses++
+      // 头一回没连上不算，过一会儿重读；重读还不行，或者文件、地址不对，就说一声。一座城只说一次
+      if (isDisposed || isTold || (error instanceof NotReached && slot.misses < 2)) return
+      isTold = true
+      tellMissing(`街道的一格 ${tileKey(slot.row[0], slot.row[1])} `, error)
     } finally {
       reads--
       waiting.shift()?.()

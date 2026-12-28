@@ -1,7 +1,7 @@
 import { createDice } from '../core/metro-events.ts'
 import { evenAt, planLine, reachOf, shareSlots, type AheadOptions, type Breaks, type FlowOptions, type LineRun, type Share, type Zone } from '../core/metro-traffic.ts'
 import config from '../../data/shanghai/metro-traffic.json'
-import { cityHas, cityRaw, isShanghai } from './city-facts.ts'
+import { cityHas, isShanghai, perCity } from './city-facts.ts'
 import { lineCabOf } from './metro-cabs.ts'
 import { dwellsOf } from './metro-dwell.ts'
 import { fleetOf, rulesOf, shapeOf } from './metro-fleet.ts'
@@ -31,9 +31,9 @@ interface RawLine { readonly hours: readonly number[]; readonly zones: readonly 
   readonly merged?: readonly string[]
 }
 type Lines = Readonly<Record<string, RawLine>>
-const LINES: Lines = config.lines
+const own = perCity('metro-traffic', config, (raw) => (raw as { readonly lines: Lines }).lines)
 /** 别的城市的班次放在 data/<城市>/metro-traffic.json，格式见 docs/07 第 6 节，由 data:check 核对过。没有这份文件，整座城用示意 */
-const linesNow = (): Lines => (isShanghai() ? LINES : (cityRaw('metro-traffic') as { readonly lines: Lines } | undefined)?.lines ?? {})
+const linesNow = (): Lines => (cityHas('metro-traffic') ? own() : {})
 
 export function periodAt(hours: readonly number[], clockS: number): Period {
   const hour = clockS / 3600 % 24, [amFrom = 0, amTo = 0, pmFrom = 0, pmTo = 0] = hours
@@ -209,6 +209,8 @@ export interface TrafficTrip {
   readonly breaks?: Breaks | undefined
   /** 对向的车头在各站停在哪，由画面按画出来的站台算好。和站数对不上、不给，就照资料里的停车点 */
   readonly halts?: readonly number[] | undefined
+  /** 见 TripSetup：和自己的时刻表用同一种算法 */
+  readonly eased?: boolean | undefined
 }
 
 /** 和别的线共用一段轨道时，两条线的车怎么一格一格穿插 */
@@ -224,14 +226,14 @@ function sharedStop({ info }: Info): number {
   return Math.min(a ?? 0, b ?? 0)
 }
 
-function lineAlong(route: RouteGeometry, stopsM: readonly number[], dwells: readonly number[], lapS?: number, breaks?: Breaks): LineRun {
+function lineAlong(route: RouteGeometry, stopsM: readonly number[], dwells: readonly number[], eased?: boolean, lapS?: number, breaks?: Breaks): LineRun {
   const fleet = fleetOf(route.id)
-  return planLine({ stopsM, limits: tripLimits(limitsOf(route.id), { stopsM, ...(route.isThrough && { isThrough: true }) }, route.loop), lengthM: fleet.lengthM }, rulesOf(fleet), lapS, breaks, dwells)
+  return planLine({ stopsM, limits: tripLimits(limitsOf(route.id), { stopsM, ...(route.isThrough && { isThrough: true }), ...(route.isDrawn && { isDrawn: true }) }, route.loop), lengthM: fleet.lengthM, eased }, rulesOf(fleet), lapS, breaks, dwells)
 }
 /** 从 route 的第一站到最后一站；环线走一圈，回到第一站 */
-function wholeRun(routes: ShanghaiRoutes, route: RouteGeometry, lapS?: number, breaks?: Breaks, halts?: readonly number[]): LineRun {
+function wholeRun(routes: ShanghaiRoutes, route: RouteGeometry, eased?: boolean, lapS?: number, breaks?: Breaks, halts?: readonly number[]): LineRun {
   const { info: { stops }, loop, lengthM: lapM } = route, ms = halts?.length === stops.length ? halts : stops.map(({ m }) => m), dwells = dwellsOf(routes, stops.map(({ station }) => station))
-  return lineAlong(route, loop ? [...ms, (ms[0] ?? 0) + lapM] : ms, loop ? [...dwells, ...dwells.slice(0, 1)] : dwells, loop ? lapS : undefined, breaks)
+  return lineAlong(route, loop ? [...ms, (ms[0] ?? 0) + lapM] : ms, loop ? [...dwells, ...dwells.slice(0, 1)] : dwells, eased, loop ? lapS : undefined, breaks)
 }
 
 /** 共用对向轨道的另一条线，同名的站跟着挪一样多；只有它停的站照前一座挪，免得两条线的车忽近忽远 */
@@ -242,19 +244,19 @@ function haltsBeside({ info: { stops } }: Info, back: Info, halts: readonly numb
 }
 
 /** 开一趟之前算好，之后每一刻都从它问。同样的钟和种子，给出的完全相同 */
-export function planTraffic({ routes, route, plan, only, clockS, departS, seed, breaks, halts }: TrafficTrip): Traffic {
+export function planTraffic({ routes, route, plan, only, clockS, departS, seed, breaks, halts, eased }: TrafficTrip): Traffic {
   // 大站车、直达车另有一条中线，画出来的对向轨道也是那一条，里程才对得上
   const back = routes.route(route.info.opposite, route.isThrough ? route.info.through?.services[0] : undefined), shift = createDice(seed ^ 0x5eed)(), start = plan.stations[0] ?? '', startIndex = route.info.stops.findIndex(({ station }) => station === start)
   const flowsOf = (own: RouteGeometry, all: readonly Zone[]): Flow[] => streamsOf(all).flatMap((zones) => {
     const headwayS = Math.min(...zones.map((zone) => zone.headwayS)), shared = shareOf(routes, own, clockS, headwayS), service = serviceOf(own)
-    const met = own === back ? others : [], fills = fillsOf(zones, met), options: FlowOptions = { run: wholeRun(routes, own, shared?.cycleS ?? headwayS, own === back ? breaks : undefined, halts && (own === back ? halts : haltsBeside(own, back, halts))), zones, isLoop: own.loop, shift, ...(shared && { shared: shared.share }), ...(service && { service }), ...(fills.length > 0 && { isBrief: true }) }
+    const met = own === back ? others : [], fills = fillsOf(zones, met), options: FlowOptions = { run: wholeRun(routes, own, eased, shared?.cycleS ?? headwayS, own === back ? breaks : undefined, halts && (own === back ? halts : haltsBeside(own, back, halts))), zones, isLoop: own.loop, shift, ...(shared && { shared: shared.share }), ...(service && { service }), ...(fills.length > 0 && { isBrief: true }) }
     return [{ route: own, lineOf: (id) => lineOfTrain(own, zones, met, id), options }, ...fills.map(({ line, zones: part, low, high }): Flow => ({ route: own, lineOf: () => line, options: { ...options, zones: part, fill: { zones, low, high } } }))]
   })
   const beside = besideRoute(routes, route), { zones, period, basis: known, guessed, least } = zonesOf(route, clockS), theirs = zonesOf(back, clockS), { zones: facing, others } = joinLines(routes, back, theirs.zones, clockS)
   const here = zones.find(({ from, to }) => startIndex >= from && startIndex < to), headwayS = here?.headwayS ?? 0, basis = here && guessed.includes(here.from) ? 'unknown' : known
   const ends = [start, plan.stations.at(-1)].map((station) => back.info.stops.findIndex((own) => own.station === station)), met = others.filter(({ at }) => at >= Math.min(...ends) && at < Math.max(...ends)), linesOf = (isDrawn: boolean) => [...new Set(met.filter((own) => own.isDrawn === isDrawn).map(({ line }) => line))]
   return {
-    flows: [...flowsOf(back, facing), ...(beside ? flowsOf(beside, zonesOf(beside, clockS).zones) : [])], ahead: { run: aheadRun(routes, route, start, only), departS, headwayS: headwayS || config.usual[period], lengthM: fleetOf(route.id).lengthM },
+    flows: [...flowsOf(back, facing), ...(beside ? flowsOf(beside, zonesOf(beside, clockS).zones) : [])], ahead: { run: aheadRun(routes, route, start, eased, only), departS, headwayS: headwayS || config.usual[period], lengthM: fleetOf(route.id).lengthM, ...tailOf(route, only) },
     basis, headwayS, isPatched: known !== 'unknown' && guessed.length + theirs.guessed.length > 0, leastS: least.get(here?.from ?? -1) ?? null, joined: linesOf(true), undrawn: linesOf(false),
   }
 }
@@ -266,8 +268,13 @@ function partnerOf(routes: ShanghaiRoutes, own: RouteGeometry): RouteGeometry | 
 }
 /** 对向轨道上还跑着哪条线的哪条交路 */
 export const besideRoute = (routes: ShanghaiRoutes, route: RouteGeometry): RouteGeometry | undefined => partnerOf(routes, routes.route(route.info.opposite))
+/** 终点停车点往前，图上还有多长的轨道，前车不开到外面去。别的城还没有逐站量过，照旧 */
+function tailOf(route: RouteGeometry, only?: readonly string[]): { readonly tailM?: number } {
+  const last = route.info.stops.filter(({ station }) => !only || only.includes(station)).at(-1)
+  return isShanghai() && !route.loop && last ? { tailM: Math.max(0, route.endM - last.m) } : {}
+}
 /** 前车：从自己出发的那一站往前，一直到终点；环线多排一圈，自己绕完之前它都在前面 */
-function aheadRun(routes: ShanghaiRoutes, route: RouteGeometry, start: string, only?: readonly string[]): LineRun {
+function aheadRun(routes: ShanghaiRoutes, route: RouteGeometry, start: string, eased?: boolean, only?: readonly string[]): LineRun {
   const { stopsM: once, stations } = planTrip(route, start, undefined, only), dwells = dwellsOf(routes, stations)
-  return lineAlong(route, route.loop ? [...once, ...once.slice(1).map((m) => m + route.lengthM)] : once, route.loop ? [...dwells, ...dwells.slice(1)] : dwells)
+  return lineAlong(route, route.loop ? [...once, ...once.slice(1).map((m) => m + route.lengthM)] : once, route.loop ? [...dwells, ...dwells.slice(1)] : dwells, eased)
 }

@@ -28,6 +28,8 @@ export interface BuildingHerd {
   warm(budgetMs: number, lot?: Lot, eye?: Point): boolean
   drop(lot: Lot): void
   crop(view: BuildingView): void
+  /** 把店招的字写好。搭城时单占一步，没叫过的头一次画以前自己补上 */
+  paintSigns(): void
   /** 这一帧一栋也不画，也不花工夫去挑 */
   hide(): void
   /** 离这里 reachM 以内各有多少，给测试和核对用 */
@@ -180,7 +182,7 @@ export function createBuildings(uniforms: CityUniforms, sun: Point, order: { rea
   const { texels, perRow, rows } = FORM, capacity = perRow * rows, table = new Float32Array(capacity * texels * 4), forms = new DataTexture(table, perRow * texels, rows, RGBAFormat, FloatType)
   forms.minFilter = forms.magFilter = NearestFilter
   forms.needsUpdate = true
-  const own: BuildingUniforms = { forms: { value: forms }, signs: { value: signTexture() }, partScale: { value: 1 }, realM: { value: 0 } }
+  const signs = signTexture(), own: BuildingUniforms = { forms: { value: forms }, signs: { value: signs.texture }, partScale: { value: 1 }, realM: { value: 0 } }
   const batches = {
     near: createBatch(wallGeometry(true), [{ material: wallMaterial(uniforms, own), order: 0 }], ['at', 'size'], '楼：近处的墙'),
     far: createBatch(wallGeometry(false), [{ material: wallMaterial(uniforms, own), order: 0 }], ['at', 'size'], '楼：远处的墙'),
@@ -444,7 +446,9 @@ export function createBuildings(uniforms: CityUniforms, sun: Point, order: { rea
       for (const batch of all) { batch.begin(); batch.end() }
       isStale = true
     },
+    paintSigns: signs.paint,
     crop(view) {
+      signs.paint()
       if (isDisposed) return
       const { focus, eye, reachM, realM } = view
       own.realM.value = realM

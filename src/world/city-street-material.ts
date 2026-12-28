@@ -1,4 +1,5 @@
 import type { ShaderMaterial } from 'three'
+import { isShanghai } from '../line/city-facts.ts'
 import { GROUND } from './city-ground.ts'
 import type { Hole } from './street-paint.ts'
 import { pale, patchy, snowOn } from './snow.ts'
@@ -16,7 +17,7 @@ const RIBBON = `
   }`
 const RIBBON_IN = 'varying float vOffM; varying float vAlongM; varying float vWidePx; varying float vHalfM; varying vec3 vColor;'
 
-/** 街边的地：color.r 是草地占几成，加 2 的是资料已画全的地方，走近了让给真实的地面；g 是硬地偏冷还是偏暖，b 是田 */
+/** 街边的地：color.r 是草地占几成，加 2 的是资料已画全的地方，走近了让给真实的地面；g 是硬地偏冷还是偏暖，b 是田。上海走近了整条让给底下的草地，两样绿放在一起接不上；让的远近和 green-ground.ts 的地面换画法一致 */
 export const yardMaterial = (uniforms: CityUniforms, hole: Hole): ShaderMaterial => make(uniforms, RIBBON, `
   ${RIBBON_IN}
   uniform vec4 hole;
@@ -31,5 +32,5 @@ export const yardMaterial = (uniforms: CityUniforms, hole: Hole): ShaderMaterial
     vec3 c = mix(stone, ${pale('lawn(vAt.xz, foot)')}, mix(green, grass, clear(14.0, foot)));
     c = mix(c, mix(soil, ${pale('lawn(vAt.xz, foot)')}, 0.45), vColor.b);
     ${snowOn(`0.35 + 0.58 * ${patchy('vAt.xz')}`)}
-    gl_FragColor = vec4(haze(c), smoothstep(3.0, 14.0, vWidePx) * smoothstep(vHalfM, vHalfM - 5.0, vOffM) * open);
+    gl_FragColor = vec4(haze(c), smoothstep(3.0, 14.0, vWidePx) * smoothstep(vHalfM, vHalfM - 5.0, vOffM) * open${isShanghai() ? ' * smoothstep(0.35, 2.2, foot)' : ''});
   }`, FLAT, { hole })

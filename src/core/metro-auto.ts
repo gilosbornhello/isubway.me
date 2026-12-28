@@ -1,3 +1,4 @@
+import { powerOf, resistOf } from './metro-glide.ts'
 import type { MetroCommand, MetroRules, MetroSnapshot } from './metro.ts'
 
 // 全网驾驶的自动运行：看着快照，替司机给出手柄、开关门和发车。仿真本身不知道是谁在开。
@@ -57,6 +58,8 @@ export interface AutoPlan {
   readonly misses?: readonly number[]
   /** 每一站的站台门，停偏多少米以内才开。null 和没给都是没有站台门 */
   readonly gatesM?: readonly (number | null)[]
+  /** 已经在刹了，为进站要的减速度掉到计划的这么多以下就先松开，到了该刹的地方再刹。不给就和为限速减速一样，是 KEEP_BRAKING */
+  readonly keepStopping?: number
 }
 export interface AutoState {
   readonly isOn: boolean
@@ -163,7 +166,7 @@ function dropsOf(now: MetroSnapshot, plan: AutoPlan): Drop[] {
   for (const { fromM, kmh } of limits) if (fromM > x && fromM - x <= LOOK_AHEAD_M) drops.push({ aheadM: fromM - x, toMs: cruiseMs(kmh / 3.6, share, plan) })
   return drops
 }
-const brakeOf = ({ rules, play }: AutoPlan): number => Math.min(play.brakeMs2, rules.serviceBrakeMs2 * 0.8)
+export const brakeOf = ({ rules, play }: Pick<AutoPlan, 'rules' | 'play'>): number => Math.min(play.brakeMs2, rules.serviceBrakeMs2 * 0.8)
 const curveMs = ({ aheadM, toMs }: Drop, brakeMs2: number): number => Math.sqrt(toMs * toMs + 2 * brakeMs2 * Math.max(0, aheadM))
 
 /** 晚这么多秒以内不赶；再晚这么多，就开到上限 */
@@ -194,28 +197,31 @@ export interface AutoAim {
 export function aimOf(now: MetroSnapshot, given: AutoPlan, isAuto = true): AutoAim {
   const plan = isAuto || !given.cruise ? given : { ...given, cruise: [] }
   // 已经在停车点上了就没有目标，屏幕不写 0
-  const drops = dropsOf(now, plan).filter(({ aheadM }) => aheadM > 0), brakeMs2 = brakeOf(plan), ceiling = ceilingMs(now, plan)
+  const { stop: { isLast, distanceM } } = now
+  // 到了终点就该停着，不去指后面的限速
+  if (isLast && distanceM <= 0) return { kmh: 0, target: null }
+  const drops = dropsOf(now, plan).filter(({ aheadM }) => aheadM > 0 && !(isLast && aheadM > distanceM)), brakeMs2 = brakeOf(plan), ceiling = ceilingMs(now, plan)
   const first = drops.filter(({ toMs }) => toMs < ceiling).sort((a, b) => curveMs(a, brakeMs2) - curveMs(b, brakeMs2))[0]
   return { kmh: Math.min(ceiling, ...drops.map((drop) => curveMs(drop, brakeMs2))) * 3.6, target: first ? { kmh: first.toMs * 3.6, aheadM: first.aheadM } : null }
 }
 
 function aimHandle(state: AutoState, now: MetroSnapshot, drive: number, plan: AutoPlan): { readonly handle: number; readonly isBraking: boolean } {
-  const { v } = now, { rules } = plan, brakeMs2 = brakeOf(plan), speed = v / rules.topSpeedMs, resist = rules.rollingMs2 + rules.dragAtTopMs2 * speed * speed
+  const { v } = now, { rules, keepStopping = KEEP_BRAKING } = plan, brakeMs2 = brakeOf(plan), resist = resistOf(rules, v)
   const drops = dropsOf(now, plan)
   let needMs2 = 0
-  for (const { aheadM, toMs } of drops) {
+  for (const [i, { aheadM, toMs }] of drops.entries()) {
     if (v <= toMs) continue
     // 已经滑过停车点了，车再慢也要真的刹停
     if (aheadM <= 0) { needMs2 = Math.max(needMs2, brakeMs2); continue }
     const need = (v * v - toMs * toMs) / (2 * Math.max(0.01, aheadM))
-    if (aheadM <= brakeFromM(state.handle, v, drive - resist, toMs, brakeMs2, plan) || (state.isBraking && need >= brakeMs2 * KEEP_BRAKING)) needMs2 = Math.max(needMs2, need)
+    if (aheadM <= brakeFromM(state.handle, v, drive - resist, toMs, brakeMs2, plan) || (state.isBraking && need >= brakeMs2 * (i === 0 ? keepStopping : KEEP_BRAKING))) needMs2 = Math.max(needMs2, need)
   }
   if (needMs2 > 0) return { handle: brakeHandle(resist - needMs2, rules), isBraking: true }
   // 前面有低限速时，提前一秒照曲线走，不会刚降下来又加上去
   const allowed = Math.min(ceilingMs(now, plan), ...drops.map(({ aheadM, toMs }) => curveMs({ aheadM: aheadM - v, toMs }, brakeMs2)))
   const wanted = clamp((allowed - v) * FOLLOW, -TRIM_MS2, rules.startAccelMs2) + resist
   if (wanted <= 0) return { handle: brakeHandle(wanted, rules), isBraking: false }
-  const power = rules.startAccelMs2 * (v > rules.fullForceToMs ? rules.fullForceToMs / v : 1)
+  const power = rules.startAccelMs2 * powerOf(rules, v)
   return { handle: Math.min(HANDLE_FULL, Math.round(wanted / power * HANDLE_FULL)), isBraking: false }
 }
 const brakeHandle = (driveMs2: number, { serviceBrakeMs2 }: MetroRules): number => Math.round(clamp(driveMs2 / serviceBrakeMs2, -MOST_BRAKE, 0) * HANDLE_FULL)

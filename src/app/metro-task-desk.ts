@@ -9,12 +9,13 @@ import type { TripPlan } from '../line/metro-drive.ts'
 import type { Fleet } from '../line/metro-fleet.ts'
 import { limitsOf, tripLimits } from '../line/metro-limits.ts'
 import { dutyStart, DUTY_STOPS, energyRuleOf, practiceRules } from '../line/metro-practice.ts'
-import { rides } from '../line/metro-rides.ts'
+import { lineRides } from '../line/metro-rides.ts'
 import type { RouteGeometry } from '../line/shanghai-route.ts'
 import { createDrillCard, describeDuty, openDrillEnd } from '../ui/practice.ts'
 import { practiceText as words } from '../ui/text.practice.zh.ts'
 import { createDrillStore } from './drill-store.ts'
 import { createDutyWatch, type DutyWatch } from './metro-watch-run.ts'
+import { tookS, type PacePlan } from './metro-pace.ts'
 import type { EventWatch } from './metro-events-run.ts'
 import { bestName, type MetroTask } from './metro-task.ts'
 
@@ -22,8 +23,11 @@ import { bestName, type MetroTask } from './metro-task.ts'
 
 /** 停稳以后让人看清差多少，再开始下一次，步 */
 const SHOW_TICKS = 90
+/** 还在提速、开得很慢时，按现在的车速算到站时间没有意思。一步快这么多算提速，m/s */
+const GAIN_MS = 0.002
+const MOVING_MS = 8
 
-export interface TaskSay { /** 该说的话 */ readonly line: string | null; /** 连「该刹车了」也换掉 */ readonly isWhole: boolean }
+export interface TaskSay { /** 该说的话 */ readonly line: string | null; /** 连「该刹车了」也换掉 */ readonly isWhole: boolean; /** 还不该关门，键先不亮 */ readonly isEarly?: boolean }
 export interface TaskDesk {
   readonly task: MetroTask
   /** 在哪条交路、从哪站附近、往前停几站 */
@@ -52,11 +56,11 @@ const freshSeed = (): number => crypto.getRandomValues(new Uint32Array(1))[0] ??
 const SILENT: TaskSay = { line: null, isWhole: false }
 
 export function createTaskDesk(page: HTMLElement, window: HTMLElement, task: MetroTask): TaskDesk {
-  const ride = rides().find(({ line }) => line === task.line), store = createDrillStore(), card = createDrillCard()
+  const ride = lineRides().find(({ line }) => line === task.line), store = createDrillStore(), card = createDrillCard()
   if (!ride) throw new Error(`${task.line} 没有短程`)
   const id: DrillId | null = task.kind === 'drill' ? task.id : null, isBlind = id === 'blind', name = bestName(id ?? 'duty', task.line, task.sky.weather)
   let plan: TripPlan | null = null, meter: Meter | null = null, last: MetroSnapshot | null = null, plannedS = 0, makeMeter = (): Meter | null => null
-  let seed = freshSeed(), tries: TryResult[] = [], stoppedTick: number | null = null, hasMoved = false, duty: DutyWatch | null = null
+  let seed = freshSeed(), tries: TryResult[] = [], stoppedTick: number | null = null, hasMoved = false, duty: DutyWatch | null = null, pacing: PacePlan | null = null, isGaining = false
   page.classList.toggle('is-blind', isBlind)
   if (id) window.querySelector('.metro-limit')?.append(card.node)
 
@@ -70,11 +74,11 @@ export function createTaskDesk(page: HTMLElement, window: HTMLElement, task: Met
     return { ...start, x: Math.max(start.x, (stopsM[1] ?? 0) - aheadM), v: speedMs }
   }
 
-  function cardOf(drill: DrillId, { stop }: MetroSnapshot): readonly [string, string, string] {
+  function cardOf(drill: DrillId, now: MetroSnapshot): readonly [string, string, string] {
     const { card: of } = words, reading = meter?.read(), runS = reading?.runS ?? 0
     if (isAligning(drill)) { const done = tries.at(-1); return [words.names[drill], of.tries(Math.min(TRIES[drill], tries.length + (stoppedTick === null ? 1 : 0)), TRIES[drill]), done ? of.last(done.errorM) : of.first] }
-    if (drill === 'ontime') return [words.names.ontime, of.ontime(plannedS - runS), of.plan(plannedS)]
-    return [words.names[drill], drill === 'eco' ? of.eco(reading?.kwh ?? 0) : of.smooth(reading?.rough ?? 0), stop.isLast ? of.limit(runS, mostS()) : '']
+    if (drill === 'ontime') return [words.names.ontime, of.ontime(plannedS - runS) + (pacing && !isGaining && now.v > MOVING_MS ? of.ahead(Math.round(plannedS - runS - tookS(now, pacing, now.v))) : ''), of.plan(plannedS)]
+    return [words.names[drill], drill === 'eco' ? of.eco(reading?.kwh ?? 0) : of.smooth(reading?.rough ?? 0), now.stop.isLast ? of.limit(runS, mostS()) : '']
   }
 
   return {
@@ -83,7 +87,8 @@ export function createTaskDesk(page: HTMLElement, window: HTMLElement, task: Met
     begin(route, next, rules, fleet) {
       plan = next
       const { stopsM } = next, limits = tripLimits(limitsOf(route.id), next, route.loop)
-      plannedS = plannedRunS(idealRunS(stopsM[0] ?? 0, stopsM[1] ?? 0, { limits, lengthM: fleet.lengthM }, rules))
+      plannedS = plannedRunS(idealRunS(stopsM[0] ?? 0, stopsM[1] ?? 0, { limits, lengthM: fleet.lengthM }, rules), next.eased, rules)
+      pacing = { rules, limits, lengthM: fleet.lengthM }
       makeMeter = () => createMeter(energyRuleOf(fleet))
       tries = []
       newTry()
@@ -92,6 +97,7 @@ export function createTaskDesk(page: HTMLElement, window: HTMLElement, task: Met
     step(now, driveMs2) {
       if (!id) return
       if (last && stoppedTick === null) meter?.add(last, now, driveMs2)
+      isGaining = now.v > (last?.v ?? 0) + GAIN_MS
       last = now
       if (now.v > 0) hasMoved = true
       if (!hasMoved || now.v !== 0 || now.creeping || stoppedTick !== null) return
@@ -112,9 +118,10 @@ export function createTaskDesk(page: HTMLElement, window: HTMLElement, task: Met
       }
       if (!duty) return SILENT
       const at = duty.platform(now), moment = duty.moment(now, isAuto)
+      page.classList.toggle('is-boarding', isAuto && !moment && at !== null && at !== 'clear')
       if (moment) return SILENT
       if (!isAuto) return now.v > 0 ? { line: words.watch.needless, isWhole: false } : SILENT
-      return at && (asks === 'close' || at !== 'clear') ? { line: words.watch.platform[at], isWhole: true } : SILENT
+      return at && (asks === 'close' || at !== 'clear') ? { line: words.watch.platform[at], isWhole: true, isEarly: at !== 'clear' } : SILENT
     },
     due(now) {
       if (!id || stoppedTick === null || now.tick - stoppedTick < SHOW_TICKS) return null
@@ -132,7 +139,7 @@ export function createTaskDesk(page: HTMLElement, window: HTMLElement, task: Met
       if (!id || !meter) throw new Error('没有在做练习')
       const reading = meter.read(), result = judgeDrill(id, { tries, reading, plannedS, mostS: mostS() }), score = result.score === null ? null : rounded(id, result.score), old = store.best(name)
       const { isBest, isSaved } = score === null ? { isBest: false, isSaved: true } : store.offer(name, score)
-      return openDrillEnd(root, { id, result: { ...result, score }, tries, reading, plannedS, mostS: mostS(), best: isBest ? score : old, isBest, isSaved }, actions)
+      return openDrillEnd(root, { id, result: { ...result, score }, tries, reading, plannedS, mostS: mostS(), best: isBest ? score : old, isBest, isFirst: old === null, isSaved }, actions)
     },
     result(met) {
       if (!duty) return met

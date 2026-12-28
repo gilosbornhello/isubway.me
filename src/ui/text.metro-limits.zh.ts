@@ -16,11 +16,13 @@ export const limitText = {
     limits: { name: '按限速开', note: '超速会自动制动，到终点有成绩。' },
   },
   get source() { return `限速按弯道推定，不是各线真实限速。超速防护 ${cityCount()}用同一套游戏规则，不代表各线真实的信号制式。` },
+  /** 磁浮的限速有公开的，不能说全是推定 */
+  glideSource: (openKmh: number, bendKmh: number) => `限速 ${openKmh} 是公开的，出自运营方时刻表；弯道 ${bendKmh} 按半径推定。超速防护是各线同一套游戏规则，不代表真实的信号制式。`,
   label: '限速', inferred: '推定', cited: '公开资料', secondary: '二手资料', unknown: '未知',
   sign: (kmh: string, level: string) => `当前限速 ${kmh}，${level}`,
   drop: (m: number, kmh: number) => `前方 ${metres(m)} 降到 ${kmh}`,
   rise: (m: number, kmh: number) => `再走 ${metres(m)} 升到 ${kmh}`,
-  steady: '前方 2 km 内不变', stopHere: '前面还不能走',
+  steady: '前方 2 km 内不变', stopHere: '前面还不能走', toEnd: '到这趟终点不变', arrived: '已到终点',
   /** 开进一段比别处慢的路，说明为什么 */
   why: (kmh: number, reason: string, isSecondary: boolean) => `这一段限速 ${kmh}：${reason}。${isSecondary ? '速度是二手资料，两头位置是推定。' : ''}`,
   say: {
@@ -30,8 +32,9 @@ export const limitText = {
     brake: (m: number, kmh: number, percent: number) => `前方 ${metres(m)} 限速 ${kmh}。按住 S，拉到约 −${percent}%。`,
     ahead: (m: number, kmh: number) => `前方 ${metres(m)} 限速 ${kmh}，到之前先减速。`,
     hold: (kmh: number) => `正在为前方限速 ${kmh} 减速，稳住。`,
+    over: (kmh: number) => `超过限速 ${kmh} 了，接着减速。`,
     near: (kmh: number) => `快到限速 ${kmh} 了。按 X 收回牵引。`,
-  } satisfies Record<Exclude<MetroAtcState['intervention'], 'none'> | 'neutral' | 'brake' | 'ahead' | 'hold' | 'near', unknown>,
+  } satisfies Record<Exclude<MetroAtcState['intervention'], 'none'> | 'neutral' | 'brake' | 'ahead' | 'hold' | 'over' | 'near', unknown>,
   /** 暂停页和到站页最下面那一行。轻松开仍说不计成绩 */
   scoredNote: '「按限速开」的成绩只留最好的一遍，和自己比用，不动三站任务的记录。准点按理想驾驶推算的参考时分算，是推定，不是时刻表。',
 } as const

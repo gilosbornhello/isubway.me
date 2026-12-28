@@ -7,6 +7,7 @@ import { test } from 'node:test'
 import { build, type Plugin, type Rolldown } from 'vite'
 import { prune, simplify, tighten, tightenTemplates, type Off } from '../../tools/slim-glsl.ts'
 import { reachedFrom, slimPacks, tablesIn, TEXTS, textsIn, waitingWorkers } from '../../tools/slim-packs.ts'
+import { cutCore, cutParts } from '../../tools/slim-parts.ts'
 import { slimThree, slimThreePlugin, THREE_VERSION, usedNames } from '../../tools/slim-three.ts'
 
 // 构建时的瘦身：只去掉用不到的，留下的一个意思不变；用到了去掉的东西、三维库换了版本，都要构建失败。
@@ -52,6 +53,19 @@ test('三维库里该留的段都在：我们引入的、留下的材质一层�
   assert.ok(kept.size > 40, `只剩 ${kept.size} 段`)
   assert.deepEqual([...wanted].filter((key) => !kept.has(key)), [])
   assert.throws(() => slimThree('const ShaderChunk = {\n};', []), /没找到/)
+})
+
+test('整块没用上的几样都断开了；原文对不上就报错，不悄悄放过', () => {
+  const whole = readFileSync(join(three, 'build/three.module.js'), 'utf8'), out = cutParts(whole)
+  for (const gone of ['new WebXRManager(', 'new WebGLOutput(', 'new WebGLUniformsGroups(', 'new WebGLMorphtargets(', 'COMPRESSED_', 'xr.isPresenting', '.isData3DTexture', '.isDataArrayTexture']) {
+    assert.ok(whole.includes(gone), `原文里本来就没有 ${gone}`)
+    assert.ok(!out.includes(gone), `还留着 ${gone}`)
+  }
+  assert.throws(() => cutParts(whole.replace('this.xr = xr;', '')), /该正好有一处/)
+  assert.throws(() => cutParts(out), /该正好有一处/)
+  const core = readFileSync(join(three, 'build/three.core.js'), 'utf8')
+  assert.equal(cutCore(core).split('_colorKeywords').length, 2)
+  assert.throws(() => cutCore(''), /该正好有一处/)
 })
 
 /** 用一个小小的工程走一遍真的构建 */

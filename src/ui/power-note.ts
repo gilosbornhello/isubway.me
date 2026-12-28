@@ -1,4 +1,5 @@
 import { powerDoubt, powerOf, railOf, type PowerDoubt } from '../line/metro-power.ts'
+import { addedLine } from '../line/added-lines.ts'
 import { isBare } from '../line/gate-gaps.ts'
 import { doorOf } from '../line/metro-doors.ts'
 import type { ServiceId } from '../line/metro-fleet.ts'
@@ -22,6 +23,7 @@ export function powerParts(line: string): { readonly name: string; readonly says
 }
 /** 选线页上那一句 */
 export function powerSentence(line: string): string {
+  if (line === addedLine()?.line) return words.inBeam
   const parts = powerParts(line)
   return [powerNote(line), parts && `${parts.name}${parts.says}`].filter(Boolean).join('；')
 }
@@ -33,6 +35,7 @@ export function bareSentence(route: string, stations: readonly string[], service
 /** 选线页上站台门那一句：几站高、几站半高。没有登记的线照实说没有画 */
 export function gateSentence(line: string): string {
   const { name, counts, basis, drawn, absent } = text.metro.gates, own = gateCounts(line)
+  if (line === addedLine()?.line) return `${name}：${counts.unknown(2)}，没有画`
   if (!own) return `${name}${absent}`
   const parts = (['high', 'half', 'none', 'unknown'] as const satisfies readonly GateKind[]).filter((kind) => own[kind] > 0).map((kind) => counts[kind](own[kind]))
   return `${name}：${parts.join('，')}（${basis}）。${drawn}`

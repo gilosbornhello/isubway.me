@@ -6,6 +6,7 @@ import { doorOf, type DoorSide } from '../line/metro-doors.ts'
 import type { TrackRise } from '../line/track-rise.ts'
 import { resample, type Flat, type Ribbon, type Rgb } from './city-geometry.ts'
 import type { TrackHeights } from './city-heights.ts'
+import { berthsOf } from '../line/stop-marks.ts'
 
 // 全城的露天路堑，列车不在也敞着：一张「洞」告诉贴地的各层哪里不画，一张槽壁、道床和轨道的网格填在里面。
 // 列车附近那一段由 exterior-way.ts 画得更细，这里的在着色器里让开，见 city-cut-paint.ts。槽宽、墙厚和那边用同一组数，都是示意。
@@ -73,7 +74,7 @@ function linesOf(network: Network, heights: TrackHeights, { platforms, lids = []
         own.set(track, made)
       }
       startM += made.lengthM
-      if (service === undefined) for (const stop of stops) if (stop.m + aheadM > fromM && stop.m - behindM < startM) made.stations.push({ fromM: stop.m - behindM - fromM, toM: stop.m + aheadM - fromM, side: doorOf(id, stop.station).side })
+      if (service === undefined) for (const stop of berthsOf({ id, stops }, behindM, aheadM)) if (stop.toM > fromM && stop.fromM < startM) made.stations.push({ fromM: stop.fromM - fromM, toM: stop.toM - fromM, side: doorOf(id, stop.station).side })
     }
   }
   return [...own].map(([track, { spots, stations }]) => ({ track, spots, stations }))

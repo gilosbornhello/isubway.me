@@ -1,5 +1,5 @@
 import { BufferAttribute, BufferGeometry, DataTexture, LinearFilter, Mesh, NearestFilter, RGFormat, type Material } from 'three'
-import type { AreaKind, StreetTile, StreetTiles } from '../line/street-tiles.ts'
+import type { AreaKind, RealArea, StreetTile, StreetTiles } from '../line/street-tiles.ts'
 import type { Cell } from './city-blocks.ts'
 import { chance } from './city-districts.ts'
 import type { Flat } from './city-geometry.ts'
@@ -51,7 +51,7 @@ const WORK_MS = 1.6, MOST_YARDS = 160
 
 /** 一格里真农田至少多少平方米、又比楼和建成的用地加起来多，没画全的地方才补成田。推定：上海远郊有成片田的格子多在 10 公顷以上，建成区几乎没有 */
 const FARM = { leastM2: 100_000, built: ['residential', 'industrial', 'commercial', 'school', 'construction'] as readonly string[] } as const
-export function isFarmland({ areas, buildings }: Pick<StreetTile, 'areas' | 'buildings'>): boolean {
+export function isFarmland({ areas, buildings }: { readonly areas: readonly Pick<RealArea, 'kind' | 'ring'>[]; readonly buildings: readonly { readonly ring: readonly Flat[] }[] }): boolean {
   const sum = (own: readonly { readonly ring: readonly Flat[] }[]): number => own.reduce((all, { ring }) => all + areaM2(ring), 0), farmM2 = sum(areas.filter(({ kind }) => kind === 'farmland'))
   return farmM2 >= FARM.leastM2 && farmM2 > sum(areas.filter(({ kind }) => FARM.built.includes(kind))) + sum(buildings)
 }

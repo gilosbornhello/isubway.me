@@ -14,8 +14,8 @@ export function mayWarm({ connection }: { readonly connection?: Connection } = n
 }
 
 const wordsOf = (name: string): string[] => document.querySelector<HTMLMetaElement>(`meta[name="warm-${name}"]`)?.content.split(' ').filter(Boolean) ?? []
-/** 首页自己就下了这么久，网一定慢 */
-const SLOW_HOME_MS = 6000
+/** 首页自己就下了这么久，网一定慢。300 kbps 上约 4 秒 */
+const SLOW_HOME_MS = 3000
 export const isSlowHome = (): boolean => ((performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.domContentLoadedEventEnd ?? 0) > SLOW_HOME_MS // 这一类里只有这一种
 /** 清单是照上海列的。开别的城时脚本和样式一样，资料用那座城自己的，由它的入口去读 */
 const isWanted = (url: string): boolean => cityId() === 'shanghai' || !url.endsWith('.json')

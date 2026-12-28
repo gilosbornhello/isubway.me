@@ -25,8 +25,8 @@ export function openTrack({ structures, lengthM, loop }: Pick<RouteGeometry, 'st
   return spans
 }
 /** 不下雨、全程在洞里，就没有黏着这回事 */
-export function gripOf(weather: Weather, route: Pick<RouteGeometry, 'structures' | 'lengthM' | 'loop'>, plan: Pick<TripPlan, 'stopsM'>, { type, lengthM }: Pick<Fleet, 'type' | 'lengthM'>): Grip | undefined {
-  if (weather !== 'rain') return undefined
+export function gripOf(weather: Weather, route: Pick<RouteGeometry, 'structures' | 'lengthM' | 'loop'>, plan: Pick<TripPlan, 'stopsM'>, { type, lengthM, glide }: Pick<Fleet, 'type' | 'lengthM' | 'glide'>): Grip | undefined {
+  if (weather !== 'rain' || glide) return undefined // 高速磁浮没有轮子，不靠黏着
   const wet = openTrack(route, plan), { wetMu, driveShare, brakeShare, keep } = type === 'APM' ? config.tyre : config.steel
   return wet.length === 0 ? undefined : { wet, lengthM, wetMu: wetMu.value, driveShare: driveShare.value, brakeShare: brakeShare.value, keep: keep.value }
 }

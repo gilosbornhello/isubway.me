@@ -1,4 +1,4 @@
-import { sourceOf, type Fact, type Fleet, type FleetFacts, type Service, type ServiceId } from '../line/metro-fleet.ts'
+import { sourceOf, type Fact, type Fleet, type FleetFacts, type Service } from '../line/metro-fleet.ts'
 import { button, el, openDialog } from './start.ts'
 import { text } from './text.zh.ts'
 
@@ -21,7 +21,7 @@ export function createFleetCard(onBasis: () => void): FleetCard {
     node: el('section', 'metro-fleet', name, size, auto, inferred, button(words.basis, 'menu-link', onBasis)),
     show(fleet) {
       name.textContent = fleet.name
-      size.textContent = words.size(fleet)
+      size.textContent = words.size(fleet, fleet.facts.nowKmh?.value)
       auto.hidden = !fleet.isDriverless
       const guessed = SHOWN.filter((key) => fleet.facts[key]?.level === 'inferred').map((key) => words.facts[key])
       inferred.textContent = guessed.length ? words.inferred(guessed.join('、')) : words.allPublic
@@ -29,32 +29,33 @@ export function createFleetCard(onBasis: () => void): FleetCard {
   }
 }
 
-export interface ServicePicker { readonly node: HTMLElement; show(services: readonly Service[], chosen: ServiceId | undefined): void }
-export function createServicePicker(onService: (id: ServiceId) => void): ServicePicker {
+export interface ServiceOption { readonly name: string; readonly note: string; readonly isOn: boolean; readonly onPick: () => void }
+export interface ServicePicker { readonly node: HTMLElement; show(options: readonly ServiceOption[]): void }
+export function createServicePicker(): ServicePicker {
   const list = el('div', 'metro-services'), note = el('p', 'metro-service-note'), node = el('div', 'metro-service', list, note)
   list.setAttribute('role', 'group')
   list.setAttribute('aria-label', words.service)
   return {
     node,
-    show(services, chosen) {
-      node.hidden = services.length === 0
-      list.replaceChildren(...services.map(({ id, name }) => {
-        const pick = button(name, 'atlas-route', () => onService(id))
-        pick.setAttribute('aria-pressed', String(id === chosen))
+    show(options) {
+      node.hidden = options.length === 0
+      list.replaceChildren(...options.map(({ name, isOn, onPick }) => {
+        const pick = button(name, 'atlas-route', onPick)
+        pick.setAttribute('aria-pressed', String(isOn))
         return pick
       }))
-      note.textContent = services.find(({ id }) => id === chosen)?.note ?? ''
+      note.textContent = options.find(({ isOn }) => isOn)?.note ?? ''
     },
   }
 }
 
 /** 返回值用来关掉 */
-export function openFleetBasis(root: HTMLElement, lineName: string, { name, remark, facts }: Fleet, services: readonly Service[]): () => void {
+export function openFleetBasis(root: HTMLElement, lineName: string, { name, remark, facts }: Fleet, services: readonly (Omit<Service, 'id'> & { readonly also?: string })[]): () => void {
   const cited: string[] = []
   /** 同一个来源只编一个号 */
   const numberOf = (source: string): number => { if (!cited.includes(source)) cited.push(source); return cited.indexOf(source) + 1 }
-  const row = (label: string, value: string, { level, source, note }: Pick<Fact<unknown>, 'level' | 'source' | 'note'>): HTMLElement =>
-    el('li', '', el('strong', '', label), el('span', 'metro-fact', value), el('span', `metro-level is-${level}`, words.levels[level]), el('span', 'metro-fact-note', words.cite(note ?? '', numberOf(source))))
+  const row = (label: string, value: string, { level, source, also, note }: Pick<Fact<unknown>, 'level' | 'source' | 'note'> & { readonly also?: string }): HTMLElement =>
+    el('li', '', el('strong', '', label), el('span', 'metro-fact', value), el('span', `metro-level is-${level}`, words.levels[level]), el('span', 'metro-fact-note', words.cite(note ?? '', [source, ...(also ? [also] : [])].map(numberOf).join('、'))))
   const rows = ALL.flatMap((key) => {
     const fact = factOf(facts, key)
     return fact ? [row(words.facts[key], words.value(key, fact.value), fact)] : []

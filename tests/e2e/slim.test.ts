@@ -10,6 +10,8 @@ import type { SlimSeen, SlimShot } from './slim.page.ts'
 
 // 构建时去掉了三维库里我们不用的着色器、压紧了留下的，还把画面用的表挪出了脚本。
 // 开发时用的是原样的库，坏了看不出来，所以同一份测试页瘦着、不瘦各构建一次，同一处各拍一张，一个像素都不许差。
+// 上海的大份资料构建时也重新编码过。以前两边都用编码过的，编码那一步坏了两边一起坏，图照样一样，所以不瘦的那边改读原样的，
+// 另外查真实街道确实摆出来了，免得两张一样的示意街区也算过。
 // 设 SLIM_OUT 时把两边的图都存下来。
 
 const at1 = { route: '1-xinzhuang-to-fujin-road' }, at3 = { route: '3-shanghai-south-railway-station-to-north-jiangyang-road', station: '3/hongkou-football-stadium' }
@@ -31,12 +33,14 @@ const root = fileURLToPath(new URL('../../', import.meta.url)), folder = mkdtemp
 const PORTS = { 不瘦: 4171, 瘦: 4172 } as const
 type Side = keyof typeof PORTS
 const SIDES = ['不瘦', '瘦'] as const
-/** 两边只差名字里带 slim 的几个插件。正式构建怎么分块是照首页排的，测试页的入口不同，照搬会互相等，所以不用；画面和分块无关 */
+const TIGHT = 'itrain-tight-data'
+/** 两边只差名字里带 slim 的几个插件，和重新编码资料的那一个。正式构建怎么分块是照首页排的，测试页的入口不同，照搬会互相等，所以不用；画面和分块无关 */
 async function make(side: Side) {
   const { config } = await loadConfigFromFile({ command: 'build', mode: 'production' }, join(root, 'vite.config.ts')) ?? assert.fail('没有构建配置')
   const plugins = (config.plugins as Plugin[]).filter(({ name }) => side === '瘦' || !name.includes('slim')), outDir = join(folder, side === '瘦' ? 'slim' : 'plain') // 配置里只写了单个的插件
   assert.equal((config.plugins as Plugin[]).length - plugins.length, side === '瘦' ? 0 : 3)
-  await build({ ...config, root, configFile: false, logLevel: 'error', plugins, build: { ...config.build, outDir, emptyOutDir: true, manifest: false, rolldownOptions: { ...config.build?.rolldownOptions, input: { slim: join(root, 'tests/e2e/slim.entry.ts') }, output: { ...config.build?.rolldownOptions?.output as object, codeSplitting: true, entryFileNames: '[name].js' } } } })
+  assert.ok(plugins.some(({ name }) => name === TIGHT), '没有重新编码的插件，改名了？')
+  await build({ ...config, root, configFile: false, logLevel: 'error', plugins: side === '瘦' ? plugins : plugins.filter(({ name }) => name !== TIGHT), build: { ...config.build, outDir, emptyOutDir: true, manifest: false, rolldownOptions: { ...config.build?.rolldownOptions, input: { slim: join(root, 'tests/e2e/slim.entry.ts') }, output: { ...config.build?.rolldownOptions?.output as object, codeSplitting: true, entryFileNames: '[name].js' } } } })
   writeFileSync(join(outDir, 'index.html'), '<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><script type="module" src="/slim.js"></script>')
   return preview({ root, configFile: false, logLevel: 'error', build: { outDir }, preview: { host: '127.0.0.1', port: PORTS[side], strictPort: true } })
 }
@@ -104,6 +108,10 @@ describe('瘦和不瘦，画面一个像素都不差', { concurrency: 3 }, () =>
       const seen = await Promise.all(opened.map(({ call }) => call<SlimSeen>('look', shot))), page = opened[0]?.page ?? assert.fail()
       own.diagnostic(`里程 ${seen.map(({ m }) => Math.round(m)).join('、')}`)
       assert.ok(seen.every(({ isSteady }) => isSteady), '停着画面在变，没法比')
+      const [tiles = '', others] = seen.map((one) => one.tiles)
+      own.diagnostic(`真实街道 ${tiles.split(' ').filter(Boolean).length} 格`)
+      assert.equal(tiles, others, '两边摆出来的真实街道不是同几格')
+      if (!seen.some(({ isBare }) => isBare)) assert.notEqual(tiles, '', '真实街道一格也没有摆出来，比的是示意街区')
       await same(page, `${city}-${name}`, seen.map(({ png }) => png))
     })
     for (const { page, problems } of opened) { assert.deepEqual(problems, []); await page.close() }

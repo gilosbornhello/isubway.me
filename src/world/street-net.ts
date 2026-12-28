@@ -1,5 +1,6 @@
+import { isFlyover } from '../line/road-decks.ts'
 import { isOnSpanRoad } from '../line/span-bridges.ts'
-import { HERE } from './city-style.ts'
+import { BUILT, HERE } from './city-style.ts'
 import type { RealRoad, RoadClass, StreetTile } from '../line/street-tiles.ts'
 import { STREET, type StreetKind } from '../line/street-scenes.ts'
 import { chance } from './city-districts.ts'
@@ -27,6 +28,8 @@ export interface Way {
   readonly walkL: number; readonly walkR: number
   /** 左边没有人行道、到对面那条路之间的一半，种绿化 */
   readonly gapL: number
+  /** 大路两幅车道当中的开口，见 openingsOf：两头的路口几乎接上，当中不再像一截街 */
+  readonly isOpening?: boolean
   readonly kind: StreetKind
   /** 名字相同的路，车流的样子接得上 */
   readonly salt: number
@@ -118,11 +121,11 @@ const isCarsOnly = ({ name }: RealRoad): boolean => name !== undefined && name !
 export function waysOfTiles(tiles: readonly StreetTile[], kindAt: (at: Flat) => StreetKind): Way[] {
   const seen = new Set<number>(), kept: RealRoad[] = []
   for (const { roads } of tiles) for (const road of roads) {
-    if (seen.has(road.id) || road.tunnel || isOnSpanRoad(road.id) || road.points.length < 2 || (road.bridge && RANK[road.class] >= 6) || (road.ends[0] === road.ends[1] && road.ends[0] >= 0)) continue
+    if (seen.has(road.id) || road.tunnel || isOnSpanRoad(road.id) || road.points.length < 2 || (road.bridge && RANK[road.class] >= 6) || isFlyover(road) || (road.ends[0] === road.ends[1] && road.ends[0] >= 0)) continue
     seen.add(road.id)
     kept.push(road)
   }
-  const partner = pairsOf(kept), own = HERE?.roads, park = own?.parking, always = new Set(HERE?.bridges?.streets?.rows.map(({ street, parks }) => parks && street))
+  const partner = pairsOf(kept), between = BUILT ? null : openingsOf(kept), own = HERE?.roads, park = own?.parking, always = new Set(HERE?.bridges?.streets?.rows.map(({ street, parks }) => parks && street))
   return clearGaps(kept.map((road): Way => {
     const rank = RANK[road.class], paint: Paint = rank === 0 ? 'path' : rank === 1 ? 'alley' : 'street', middle = road.points[road.points.length >> 1] ?? { x: 0, z: 0 }, kind = kindAt(middle), side = (isCarsOnly(road) ? null : (own?.sides ?? SIDE)[rank]) ?? { bikeM: 0, walkM: 0 }
     const lanes = Math.max(1, road.lanes), fwd = road.oneway ? lanes : Math.max(1, Math.ceil(lanes / 2)), back = road.oneway ? 0 : Math.max(1, lanes >> 1), count = fwd + back, apartM = partner.get(road.id) ?? null
@@ -133,9 +136,10 @@ export function waysOfTiles(tiles: readonly StreetTile[], kindAt: (at: Flat) => 
     // 有自己资料的城，路宽里含着两边的停车带，单行路也是两边停
     const parks = park ? 2 : sides, laneM = Math.max(2.7, Math.min(park?.laneMostM ?? 3.6, (road.widthM - (park ? parkM * 2 : 0)) / count))
     const medianM = !road.oneway && fwd >= 3 ? 1.6 : 0, gutterM = 0.35, halfM = (count * laneM + sides * side.bikeM + parkM * parks + medianM) / 2 + gutterM * (road.oneway ? 1 : 0)
+    const isOpening = between?.has(road.id) ?? false, walkM = isOpening ? 0 : side.walkM
     // 单行路的非机动车道只加在右边，中线跟着往右挪，左边不挤到对面去
     const line = { points: road.points, at: milesOf(road.points) }, points = road.oneway && side.bikeM > 0 ? line.at.map((m) => { const { x, z } = spotOn(line, m, side.bikeM / 2); return { x, z } }) : road.points
-    return { ...base, points, fwd, back, halfM, laneM, bikeM: side.bikeM, parkM, medianM, walkL: apartM === null ? side.walkM : 0, walkR: side.walkM, gapL: apartM === null ? 0 : Math.max(0, apartM / 2 - count * laneM / 2 - gutterM) }
+    return { ...base, ...(isOpening && { isOpening }), points, fwd, back, halfM, laneM, bikeM: side.bikeM, parkM, medianM, walkL: apartM === null ? walkM : 0, walkR: walkM, gapL: apartM === null ? 0 : Math.max(0, apartM / 2 - count * laneM / 2 - gutterM) }
   }), HERE ? tiles.flatMap(({ areas }) => areas).filter(({ kind }) => kind === 'parking') : [])
 }
 export const isInside = (ring: readonly Flat[], { x, z }: Flat): boolean => {
@@ -163,6 +167,16 @@ function clearGaps(ways: readonly Way[], lots: readonly { readonly ring: readonl
     if (least < way.gapL) room.set(way.id, Math.max(0, least))
   }
   return ways.map((way) => { const gapL = room.get(way.id); return gapL === undefined ? way : { ...way, gapL } })
+}
+/** 横路穿过双向分开的大路，夹在两幅车道当中的一小段：是中间的开口，没有人行道。长过 mostM 就当成两个路口之间的街。推定 */
+function openingsOf(roads: readonly RealRoad[], mostM = 60): ReadonlySet<number> {
+  const heads = new Map<number, { readonly road: RealRoad; readonly turnRad: number }[]>()
+  for (const road of roads) if (road.oneway && road.name) for (const end of [0, 1] as const) {
+    const [a, b] = (end === 0 ? road.points.slice(0, 2) : road.points.slice(-2)), id = road.ends[end]
+    if (a && b && id >= 0) heads.set(id, [...(heads.get(id) ?? []), { road, turnRad: Math.atan2(b.z - a.z, b.x - a.x) }])
+  }
+  return new Set(roads.filter(({ name, points, ends }) => (milesOf(points).at(-1) ?? 0) <= mostM && (heads.get(ends[0]) ?? []).some((a) => a.road.name !== name
+    && (heads.get(ends[1]) ?? []).some((b) => a.road !== b.road && a.road.name === b.road.name && Math.cos(a.turnRad - b.turnRad) < -0.85))).map(({ id }) => id))
 }
 /** 双向分开的两条：左手边不远处有一条反向的单行路。返回两条中线离多远 */
 function pairsOf(roads: readonly RealRoad[]): Map<number, number> {
@@ -217,7 +231,7 @@ function joined(ways: readonly Way[], isNode: (id: number) => boolean): Way[] {
   ways.forEach(put)
   for (const end of [...byEnd.keys()]) {
     const [a, b, more] = byEnd.get(end) ?? []
-    if (!a || !b || more || isNode(end) || a.isShut !== undefined || b.isShut !== undefined || a.fwd !== b.fwd || a.back !== b.back || a.rank !== b.rank || a.name !== b.name || a.lift !== b.lift || a.walkL !== b.walkL) continue
+    if (!a || !b || more || isNode(end) || a.isShut !== undefined || b.isShut !== undefined || a.fwd !== b.fwd || a.back !== b.back || a.rank !== b.rank || a.name !== b.name || a.lift !== b.lift || a.walkL !== b.walkL || a.isOpening !== b.isOpening) continue
     // 双向的可以倒过来接，单行的要头接尾
     const first = a.ends[1] === end ? a : b.ends[1] === end ? b : flipped(a), other = first === b ? a : b, second = other.ends[0] === end ? other : flipped(other)
     if ((first.fwd !== first.back || first.parkM > 0) && (first !== a && first !== b || second !== a && second !== b)) continue
@@ -297,7 +311,7 @@ function cutBack({ legs }: Node): void {
     need[i] = Math.max(need[i] ?? 0, corner.aM + radiusM)
     need[k] = Math.max(need[k] ?? 0, corner.bM + radiusM)
   })
-  legs.forEach(({ road, end }, i) => { road.cut[end] = Math.max(0, Math.min(need[i] ?? 0, road.lengthM * 0.42, 42)) })
+  legs.forEach(({ road, end }, i) => { road.cut[end] = Math.max(0, Math.min(need[i] ?? 0, road.lengthM * (road.isOpening ? 0.48 : 0.42), 42)) })
 }
 
 /** 不停车的相接处：最直的两臂接着走，其他到头 */

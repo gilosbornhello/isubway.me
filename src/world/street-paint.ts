@@ -1,11 +1,12 @@
 import { BufferAttribute, BufferGeometry, type ShaderMaterial, type Vector4 } from 'three'
 import type { Flat } from './city-geometry.ts'
 import { GROUND } from './city-ground.ts'
+import { isShanghai } from '../line/city-facts.ts'
 import { FLAT, make, OPEN_COVER, type CityUniforms } from './city-material.ts'
 import { HERE, inkIn } from './city-style.ts'
 import { curve } from './street-flow.ts'
 import { chance } from './city-districts.ts'
-import { cornerOf, isEntering, laneOffM, lanesOf, spotOn, STOP_M, turnTo, ZEBRA_M, type Leg, type Net, type Road, LAMP_IN_M, lampRow } from './street-net.ts'
+import { cornerOf, isEntering, isInside, laneKey, laneOffM, lanesOf, nearestOn, milesOf, spotOn, STOP_M, turnTo, ZEBRA_M, type Leg, type Net, type Node, type Road, LAMP_IN_M, lampRow } from './street-net.ts'
 import { patchy, snowOn } from './snow.ts'
 
 // 路面：沥青、标线、路缘、人行道、路口。标线全在着色器里按米数算，边缘不糊、远看不闪，也不占三角形。
@@ -50,7 +51,7 @@ class Sheet {
 
 /** 一条路的几条带子。from、to 是横向从哪到哪（右为正），high 是两边各多高；span 是只铺两头各让出多少之间的一段 */
 interface Band { readonly span?: readonly [number, number]; readonly from: number; readonly to: number; readonly high: readonly [number, number]; readonly paint: number }
-const codeOf = (road: Road): number => (road.zebra[0] ? 1 : 0) + (road.zebra[1] ? 2 : 0) + (road.stop[0] ? 4 : 0) + (road.stop[1] ? 8 : 0) + road.turns[0] * 16 + road.turns[1] * 64
+const codeOf = (road: Road): number => (road.isOpening ? 0 : (road.zebra[0] ? 1 : 0) + (road.zebra[1] ? 2 : 0) + (road.stop[0] ? 4 : 0) + (road.stop[1] ? 8 : 0) + road.turns[0] * 16 + road.turns[1] * 64)
 
 /** 路口之间的一段中线，折点处横向取角平分 */
 function spine(road: Road, [startM, endM]: readonly [number, number] = [0, road.lengthM - road.cut[0] - road.cut[1]]): { readonly m: number; readonly x: number; readonly z: number; readonly sx: number; readonly sz: number }[] {
@@ -100,6 +101,8 @@ function bandsOf(road: Road, isNear: boolean): { readonly under: Band[]; readonl
 const mouth = ({ road, end }: Leg, offM: number, sign: 1 | -1): Flat => { const p = spotOn(road, end === 0 ? road.cut[0] : road.lengthM - road.cut[1] - 0.001, (end === 0 ? 1 : -1) * sign * offM); return { x: p.x, z: p.z } }
 export interface Corner { readonly inner: readonly Flat[]; readonly outer: readonly Flat[]; readonly a: Leg; readonly b: Leg }
 const ARC = 7
+/** 待转区多长 */
+const WAIT_M = 9
 /** 相邻两条路之间的转角：路缘弧和人行道外沿 */
 export function cornersOf(legs: readonly Leg[]): Corner[] {
   return legs.flatMap((a, i): Corner[] => {
@@ -113,6 +116,49 @@ export function cornersOf(legs: readonly Leg[]): Corner[] {
     return [{ a, b, inner: arc(0, 0), outer: walkA > 0 && walkB > 0 ? arc(walkA, walkB) : [] }]
   })
 }
+/** 路口多大才画左转导向线，一虚一实多长；相对的两条至少隔多远，差不多同向的两臂算一臂，出铺面多少算绕出去。样子照国标里路口导向线，哪个路口真有没有逐处资料。都是推定 */
+const GUIDE = { leastM: 25, halfM: 0.09, beatM: 4, apartM: 2, sameRad: 0.9, strayM: 1 } as const
+/** 待转区的中线：从停止线外的路口边往前，略往左弯 */
+function waitLine(road: Road, way: 1 | -1, longM: number, count = 4): { readonly turnRad: number; readonly points: readonly Flat[] } {
+  const p = spotOn(road, (way === 1 ? road.lengthM - road.cut[1] : road.cut[0]) - way * 0.01, laneOffM(road, way, 0)), turnRad = way === 1 ? p.turnRad : p.turnRad + Math.PI
+  return { turnRad, points: curve(p, turnRad, { x: p.x + Math.cos(turnRad - 0.25) * longM, z: p.z + Math.sin(turnRad - 0.25) * longM }, turnRad - 0.5, count) }
+}
+/** 待转区碰不碰得到这个路口哪一臂的斑马线。只管上海，别的城照原来的画 */
+export function isWaitOnZebra(legs: readonly Leg[], road: Road, way: 1 | -1, longM: number): boolean {
+  if (!isShanghai()) return false
+  const { turnRad, points } = waitLine(road, way, longM, 12), spots = points.flatMap((q, i) => { const a = turnRad - 0.5 * i / 12; return [-0.5, -0.25, 0, 0.25, 0.5].map((k) => ({ x: q.x - Math.sin(a) * k * road.laneM, z: q.z + Math.cos(a) * k * road.laneM })) })
+  return legs.some(({ road: own, end }) => own.zebra[end] && spots.some((p) => {
+    const m = nearestOn(own, p), nearM = end === 0 ? m - own.cut[0] : own.lengthM - own.cut[1] - m, q = spotOn(own, m)
+    return nearM >= ZEBRA_M[0] && nearM <= ZEBRA_M[1] && Math.hypot(q.x - p.x, q.z - p.z) <= own.halfM - 0.4
+  }))
+}
+/** 大路口的左转导向线：每臂一条，从待转区左前角接着画到对面路的最里一条车道。相对的两条会碰上、两臂分不清、线绕出路口铺面压到别人斑马线的，整个路口不画；待转区压着斑马线没画的那一臂，线没处接，也不画。只在上海画，别的城照原来的 */
+export function guidesOf({ kind, arms, legs, moves }: Pick<Node, 'kind' | 'arms' | 'legs' | 'moves'>): Flat[][] {
+  if (!isShanghai() || kind !== 'cross') return []
+  const all = arms.flatMap(({ enter }) => {
+    const way = enter && isEntering(enter), to = enter && way && moves.get(laneKey({ road: enter.road, way, lane: 0 }))
+    if (!enter || !way || !to || lanesOf(enter.road, way) < 2 || (enter.road.turns[enter.end] & 2) === 0) return []
+    const { road } = enter, on = (own: Road, m: number, ahead: 1 | -1, offM: number) => { const p = spotOn(own, m, offM); return { x: p.x, z: p.z, turnRad: ahead === 1 ? p.turnRad : p.turnRad + Math.PI } }
+    const p = on(road, way === 1 ? road.lengthM - road.cut[1] : road.cut[0], way, laneOffM(road, way, 0)), q = on(to.road, to.way === 1 ? to.road.cut[0] : to.road.lengthM - to.road.cut[1], to.way, laneOffM(to.road, to.way, 0) - to.way * to.road.laneM / 2)
+    const turn = Math.sin(q.turnRad - p.turnRad)
+    if (turn > -0.7 || Math.hypot(q.x - p.x, q.z - p.z) < GUIDE.leastM) return []
+    // 待转区的左前角，和 paveNode 里画的框一致
+    const aRad = p.turnRad - 0.5, left = road.laneM / 2, from = { x: p.x + Math.cos(p.turnRad - 0.25) * WAIT_M + Math.sin(aRad) * left, z: p.z + Math.sin(p.turnRad - 0.25) * WAIT_M - Math.cos(aRad) * left }
+    return [{ headRad: p.turnRad, points: curve(from, aRad, q, q.turnRad, 12), isLoose: isWaitOnZebra(legs, road, way, WAIT_M) }]
+  })
+  if (all.length === 0) return []
+  // 单幅路的线尾正贴着铺面边，差一点不算出界
+  const ring = cornersOf(legs).flatMap(({ inner }) => inner), edge = { points: [...ring, ...ring.slice(0, 1)], at: milesOf([...ring, ...ring.slice(0, 1)]) }
+  const isAstray = all.some(({ points }) => points.some((p) => { if (isInside(ring, p)) return false; const q = spotOn(edge, nearestOn(edge, p)); return Math.hypot(q.x - p.x, q.z - p.z) > GUIDE.strayM }))
+  const isTangled = isAstray || all.some((a, i) => all.slice(i + 1).some((b) => {
+    const along = Math.cos(a.headRad - b.headRad)
+    if (along > Math.cos(GUIDE.sameRad)) return true
+    if (along > -0.5) return false
+    const line = { points: b.points, at: milesOf(b.points) }, dense = { points: a.points, at: milesOf(a.points) }, longM = dense.at.at(-1) ?? 0
+    return Array.from({ length: Math.ceil(longM) + 1 }, (_, m) => spotOn(dense, Math.min(m, longM))).some((p) => { const q = spotOn(line, nearestOn(line, p)); return Math.hypot(q.x - p.x, q.z - p.z) < GUIDE.apartM })
+  }))
+  return isTangled ? [] : all.flatMap(({ points, isLoose }) => (isLoose ? [] : [points]))
+}
 function paveNode(sheet: Sheet, over: Sheet, net: Net, id: number): void {
   const node = net.nodes.get(id)
   if (!node || node.kind === 'mid' || node.legs.length < 2) return
@@ -124,12 +170,23 @@ function paveNode(sheet: Sheet, over: Sheet, net: Net, id: number): void {
   first.forEach((a, i) => { sheet.index.push(middle, a, first[(i + 1) % first.length] ?? a) })
   // 待转区：左转车道在路口里再往前一截
   for (const { enter, phase } of arms) if (enter && phase >= 0 && (enter.road.turns[enter.end] & 2) !== 0 && node.kind === 'cross' && (HERE?.roads.hasWaits ?? true)) {
-    const way = isEntering(enter), { road } = enter, off = laneOffM(road, way, 0), endM = way === 1 ? road.lengthM - road.cut[1] : road.cut[0], p = spotOn(road, endM - way * 0.01, off), turnRad = way === 1 ? p.turnRad : p.turnRad + Math.PI, longM = Math.min(9, boxM > 0 ? 6 : 9)
-    if (lanesOf(road, way) < 2) continue
-    const line = curve(p, turnRad, { x: p.x + Math.cos(turnRad - 0.25) * longM, z: p.z + Math.sin(turnRad - 0.25) * longM }, turnRad - 0.5, 4)
+    const way = isEntering(enter), { road } = enter, longM = boxM > 0 ? 6 : WAIT_M
+    if (lanesOf(road, way) < 2 || isWaitOnZebra(legs, road, way, longM)) continue
+    const { turnRad, points } = waitLine(road, way, longM)
     let last = -1
-    line.forEach((q, i) => {
+    points.forEach((q, i) => {
       const a = turnRad - 0.5 * i / 4, own = [-1, 1].map((k) => over.add(q.x - Math.sin(a) * k * road.laneM / 2, 0, q.z + Math.cos(a) * k * road.laneM / 2, [k * road.laneM / 2, longM * i / 4, longM * (1 - i / 4), road.laneM / 2], [0, 0, 0, 0], [0, 0, 0, 0], [0.5, PAINT.wait])), [k = 0] = own
+      if (last >= 0) over.index.push(last, k, last + 1, last + 1, k, k + 1)
+      last = k
+    })
+  }
+  // 画了黄网格的不再画，叠在一起看不清
+  if (boxM === 0) for (const line of guidesOf(node)) {
+    let last = -1
+    milesOf(line).forEach((m, i) => {
+      const p = line[i], a = line[i - 1] ?? p, b = line[i + 1] ?? p
+      if (!p || !a || !b) return
+      const turnRad = Math.atan2(b.z - a.z, b.x - a.x), [k = 0] = [-1, 1].map((side) => over.add(p.x - Math.sin(turnRad) * side * GUIDE.halfM, 0, p.z + Math.cos(turnRad) * side * GUIDE.halfM, [side * GUIDE.halfM, m / GUIDE.beatM, 99, GUIDE.halfM], [0, 0, 0, 0], [0, 0, 0, 0], [0.5, PAINT.wait]))
       if (last >= 0) over.index.push(last, k, last + 1, last + 1, k, k + 1)
       last = k
     })

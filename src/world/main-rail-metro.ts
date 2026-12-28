@@ -9,15 +9,21 @@ export const METRO_HALF_M = 1.75
 const LOW_M = 0.25, HIGH_M = 4
 /** 轨面比地面低这么多以内的路堑也算：车顶还在地面以上 */
 export const METRO_LOW_M = -3.9
+/** 场线离正线中线不到这么远又同向，就是同一座桥、同一片路基上的。推定 */
+const PARALLEL_M = 7
 /** 尽头离得这么近、朝向也一样，就是同一股道 */
 const JOIN_M = 1, JOIN_COS = 0.97, REACH_M = 12
 
-export interface MetroCrossing extends Point { /** 沿国铁股道走了多远 */ readonly m: number; /** 交角的正弦，平着擦过去的接近零 */ readonly sin: number }
+/** 带着地图层号的轨道 */
+interface Layered extends Point { readonly layer?: number }
+export interface MetroCrossing extends Point { readonly layer?: number | undefined; /** 沿国铁股道走了多远 */ readonly m: number; /** 交角的正弦，平着擦过去的接近零 */ readonly sin: number }
 export interface MetroRoom {
   /** 国铁股道在 at 到头，next 是它往里的一点。接着一条地铁的尽头，就给那个尽头，y 是地铁轨面高 */
   joinAt(at: Flat, next: Flat): Point | null
   /** 和这条国铁股道相交的几处，y 是那里的地铁轨面高 */
   crossed(points: readonly Flat[]): readonly MetroCrossing[]
+  /** 沿一股地铁场线走，挨着正线并排的几处：沿场线走了多远、正线轨面多高。正线在路堑里的不算 */
+  alongside(points: readonly Flat[]): readonly { readonly m: number; readonly y: number }[]
   /** 从 at 朝 heading 站着，lowM 到 highM 这一截高度里，两边最近的地铁中线离多远：左、右 */
   sides(at: Flat, heading: number, lowM: number, highM: number): readonly [number, number]
   /** 离地铁中线不到 reachM，高低又碰得着车 */
@@ -25,7 +31,7 @@ export interface MetroRoom {
 }
 
 /** runs 是一段段露天的地铁轨道，y 是轨面 */
-export function metroRoom(runs: readonly (readonly Point[])[]): MetroRoom {
+export function metroRoom(runs: readonly (readonly Layered[])[]): MetroRoom {
   const map = createLineMap(runs), ends = runs.flatMap((run) => { const [a, b] = run, y = run.at(-2), z = run.at(-1); return a && b && y && z ? [{ at: a, from: b }, { at: z, from: y }] : [] })
   /** 尽头按 1 m 的格子记，一处一处问时不必翻遍全网 */
   const endAt = new Map<string, number[]>(), cellOf = (v: number) => Math.floor(v / JOIN_M)
@@ -59,11 +65,29 @@ export function metroRoom(runs: readonly (readonly Point[])[]): MetroRoom {
         const ux = q.x - p.x, uz = q.z - p.z, longM = Math.hypot(ux, uz)
         for (const { a, b } of map.around({ x: (p.x + q.x) / 2, z: (p.z + q.z) / 2 }, longM / 2 + 1, -99, 99)) {
           const vx = b.x - a.x, vz = b.z - a.z, turn = ux * vz - uz * vx, t = ((a.x - p.x) * vz - (a.z - p.z) * vx) / turn, k = ((a.x - p.x) * uz - (a.z - p.z) * ux) / turn
-          if (t >= 0 && t < 1 && k >= 0 && k < 1) out.push({ x: p.x + ux * t, z: p.z + uz * t, y: a.y + (b.y - a.y) * k, m: m + longM * t, sin: Math.abs(turn) / (longM * Math.hypot(vx, vz)) })
+          if (t >= 0 && t < 1 && k >= 0 && k < 1) out.push({ x: p.x + ux * t, z: p.z + uz * t, y: a.y + (b.y - a.y) * k, m: m + longM * t, sin: Math.abs(turn) / (longM * Math.hypot(vx, vz)), layer: a.layer })
         }
         m += longM
       })
       return out.sort((a, b) => a.m - b.m)
+    },
+    alongside(points) {
+      const xs = points.map(({ x }) => x), zs = points.map(({ z }) => z), low = { x: Math.min(...xs), z: Math.min(...zs) }, high = { x: Math.max(...xs), z: Math.max(...zs) }
+      // 场子里多半的股道离正线很远，先整股问一次
+      if (!map.around({ x: (low.x + high.x) / 2, z: (low.z + high.z) / 2 }, Math.max(high.x - low.x, high.z - low.z) / 2 + PARALLEL_M, 0, 99).length) return []
+      const out: { m: number; y: number }[] = []
+      let m = 0
+      points.forEach((p, i) => {
+        const q = points[i - 1] ?? p, n = points[i + 1] ?? p, ux = n.x - q.x, uz = n.z - q.z, longM = Math.hypot(ux, uz) || 1
+        m += Math.hypot(p.x - q.x, p.z - q.z)
+        let best = PARALLEL_M, y = -1
+        for (const { a, b } of map.around(p, PARALLEL_M, 0, 99)) {
+          const vx = b.x - a.x, vz = b.z - a.z, square = vx * vx + vz * vz || 1, t = Math.max(0, Math.min(1, ((p.x - a.x) * vx + (p.z - a.z) * vz) / square)), awayM = Math.hypot(a.x + vx * t - p.x, a.z + vz * t - p.z)
+          if (awayM < best && Math.abs(ux * vx + uz * vz) / (longM * Math.sqrt(square)) > JOIN_COS) { best = awayM; y = a.y + (b.y - a.y) * t }
+        }
+        if (y >= 0) out.push({ m, y })
+      })
+      return out
     },
     sides(at, heading, lowM, highM) {
       const sin = Math.sin(heading), cos = Math.cos(heading), out: [number, number] = [Infinity, Infinity]

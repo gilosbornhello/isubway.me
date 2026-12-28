@@ -4,10 +4,10 @@ import { linesFor } from '../line/joined-lines.ts'
 import { isBare } from '../line/gate-gaps.ts'
 import { doorOf, type DoorFact } from '../line/metro-doors.ts'
 import { endsOf, lineNote, planTrip, startsOf, type TripPlan } from '../line/metro-drive.ts'
-import { fleetOf, rulesOf, serviceOf, servicesOf, terminiOf, type Fleet, type Service, type ServiceId } from '../line/metro-fleet.ts'
+import { fleetOf, rulesOf, runOf, runsOf, serviceOf, servicesOf, terminiOf, type Fleet, type Service, type ServiceId } from '../line/metro-fleet.ts'
 import { levelName, routeNoteOf } from '../line/metro-cabs.ts'
 import type { RouteGeometry } from '../line/shanghai-route.ts'
-import type { MetroLine, ShanghaiNetwork } from '../line/shanghai-schema.ts'
+import type { MetroLine, MetroRoute, ShanghaiNetwork } from '../line/shanghai-schema.ts'
 import type { StyleFact } from '../line/station-styles.ts'
 import { createCaption, createKeys, createOverlay, type DeskAction, type DeskBox, type HudAction } from './hud.ts'
 import { createDoorCard, doorLine, doorMark, openDoorBasis, type DoorTrip } from './metro-doors.ts'
@@ -33,6 +33,8 @@ export interface MetroActions extends ZoomActions {
   readonly onLine: (line: string) => void
   readonly onRoute: (route: string) => void
   readonly onService: (service: ServiceId) => void
+  /** 选全程或一种小交路：起讫一起换。不给就是全程 */
+  readonly onRun: (from?: string, to?: string) => void
   readonly onFrom: (station: string) => void
   readonly onTo: (station: string) => void
   /** 看正在选的这一端的车站介绍 */
@@ -72,6 +74,8 @@ export interface MetroMoment {
   readonly saysBrake?: boolean
   /** 按时刻表自己开时才有 */
   readonly pace?: Pace | null
+  /** 这里最快能开多少，不高于限速牌 */
+  readonly mostKmh?: number | null
   /** 现在这一站，或前面这一站 */
   readonly doors: DoorPlan
   /** 短程的第一段，把常用的几个键摆出来 */
@@ -108,7 +112,7 @@ export function openMetro(root: HTMLElement, { network, colourOf, factOf, credit
   const names = new Map(network.stations.map(({ id, name }) => [id, name.zh])), nameOf = (id: string) => names.get(id) ?? id
   basisPart.prefetch()
   let closeBasis: (() => void) | null = null, driving: Fleet | null = null, keyed: KeyWords | null = null, keyNames: Partial<Record<HudAction, string>> = words.keys
-  const showBasis = (lineName: string, route: string): void => { closeBasis?.(); closeBasis = openFleetBasis(root, lineName, fleetOf(route), servicesOf(route)) }
+  const showBasis = (lineName: string, route: MetroRoute): void => { closeBasis?.(); closeBasis = openFleetBasis(root, lineName, fleetOf(route.id), [...servicesOf(route.id), ...runsOf(route).map((run) => ({ ...run, name: words.fleet.run(run) }))]) }
   const showDoors = (lineName: string, trip: DoorTrip): void => { closeBasis?.(); closeBasis = openDoorBasis(root, lineName, trip, nameOf) }
   const showStations = (lineName: string, trip: DoorTrip): void => { closeBasis?.(); closeBasis = openPart(root, basisPart, ({ openStationBasis }) => openStationBasis(root, lineName, trip, factOf, nameOf), { onBack: () => { closeBasis?.(); closeBasis = null } }) }
   const chooser = createChooser(network, colourOf, nameOf, actions, showBasis, showDoors, showStations), keys = createKeys(codes, actions), overlay = createOverlay(keys.of), top = createTop(network.lines, nameOf)
@@ -166,10 +170,10 @@ export function openMetro(root: HTMLElement, { network, colourOf, factOf, credit
       top.set(route, plan, driving, service, choosesSide)
       setDriving(true)
     },
-    update({ now, handle, assist, isOutside, structure, notice, plan, saysBrake, pace, doors, teaches, auto }) {
+    update({ now, handle, assist, isOutside, structure, notice, plan, saysBrake, pace, mostKmh, doors, teaches, auto }) {
       if (!driving) return
       if (top.lesson.hidden === teaches) top.lesson.hidden = !teaches
-      const rules = rulesOf(driving), [tone, line]: readonly [Tone, string] = auto && !notice && !now.emergency && !now.finished ? [auto.isAsking ? 'hint' : 'plain', auto.line] : guideOf(now, handle, top.nameAt(now.stop.index), notice, rules, top.passAhead(now.x), doors, plan, saysBrake, pace), kmh = Math.round(Math.abs(now.v) * 3.6), percent = Math.round(handle / 10)
+      const rules = rulesOf(driving), [tone, line]: readonly [Tone, string] = auto && !notice && !now.emergency && !now.finished ? [auto.isAsking ? 'hint' : 'plain', auto.line] : guideOf(now, handle, top.nameAt(now.stop.index), notice, rules, top.passAhead(now.x), doors, plan, saysBrake, pace, mostKmh), kmh = Math.round(Math.abs(now.v) * 3.6), percent = Math.round(handle / 10)
       top.update(now, structure)
       write(message, keyed?.say(line, keyNames) ?? line)
       if (message.dataset.tone !== tone) message.dataset.tone = tone
@@ -207,7 +211,7 @@ export function openMetro(root: HTMLElement, { network, colourOf, factOf, credit
 
 // ---- 选车 ----
 
-function createChooser(network: MetroOptions['network'], colourOf: MetroOptions['colourOf'], nameOf: (id: string) => string, actions: MetroActions, onBasis: (lineName: string, route: string) => void, onDoorBasis: (lineName: string, trip: DoorTrip) => void, onStations: (lineName: string, trip: DoorTrip) => void) {
+function createChooser(network: MetroOptions['network'], colourOf: MetroOptions['colourOf'], nameOf: (id: string) => string, actions: MetroActions, onBasis: (lineName: string, route: MetroRoute) => void, onDoorBasis: (lineName: string, trip: DoorTrip) => void, onStations: (lineName: string, trip: DoorTrip) => void) {
   const { lines } = network, lineNameOf = (line: string) => lines.find(({ id }) => id === line)?.name.zh ?? line
   const ask = (open: typeof onDoorBasis) => () => {
     if (!shown) return
@@ -215,7 +219,7 @@ function createChooser(network: MetroOptions['network'], colourOf: MetroOptions[
     open(lineNameOf(route.info.line), { route: route.id, stations: service?.stops ?? route.info.stops.map(({ station }) => station), service: service?.id })
   }
   const doors = createDoorCard(ask(onDoorBasis), ask(onStations))
-  const fleet = createFleetCard(() => { if (shown) onBasis(lineNameOf(shown.route.info.line), shown.route.id) }), services = createServicePicker(actions.onService)
+  const fleet = createFleetCard(() => { if (shown) onBasis(lineNameOf(shown.route.info.line), shown.route.info) }), services = createServicePicker()
   const chips = new Map(lines.map(({ id, name }) => {
     const chip = button(text.atlas.short(id, name.zh), 'atlas-chip', () => actions.onLine(id))
     chip.style.setProperty('--line', colourOf(id))
@@ -242,9 +246,10 @@ function createChooser(network: MetroOptions['network'], colourOf: MetroOptions[
   const ends = el('div', 'metro-ends', ...tabs.map(({ node }) => node))
   ends.setAttribute('role', 'group')
   ends.setAttribute('aria-label', words.fromTo)
+  const basisNote = el('p', 'metro-note')
   const node = el('aside', 'metro-panel',
     el('header', 'atlas-head', el('h1', '', words.title), button(words.exit, 'menu-secondary atlas-exit', actions.onExit)),
-    el('div', 'metro-pick', el('div', 'atlas-lines', ...chips.values()), title, routes, services.node, doors.node, fleet.node, lineSays, powerSays, gateSays, el('p', 'metro-note', words.note)),
+    el('div', 'metro-pick', el('div', 'atlas-lines', ...chips.values()), title, routes, services.node, doors.node, fleet.node, lineSays, powerSays, gateSays, basisNote),
     el('div', 'metro-stations', ends, el('div', 'metro-picking-row', hint, ...stationLink(() => { if (shown) actions.onStationCard(shown[picking]) })), stops),
     el('footer', 'metro-go', el('label', 'metro-assist', assist, el('strong', '', words.assist), assistNote),
       el('label', 'metro-assist', side, el('strong', '', words.doors.choose), sideNote), summary, begin),
@@ -288,8 +293,11 @@ function createChooser(network: MetroOptions['network'], colourOf: MetroOptions[
     show(choice: MetroChoice, isAssisted: boolean, choosesSide: boolean, own: Fleet = fleetOf(choice.route.id)): void {
       const { route, service, from, to } = choice, { line } = route.info, plan = planTrip(route, from, to, service?.stops), note = lineNote(line) ?? own.remark
       fleet.show(own)
+      write(basisNote, own.glide ? words.glideNote : words.note)
       doors.show({ route: route.id, stations: plan.stations, service: service?.id })
-      services.show(servicesOf(route.id), service?.id)
+      const runs = runsOf(route.info), isWhole = from === route.info.stops[0]?.station && to === route.info.stops.at(-1)?.station
+      services.show(runs.length === 0 ? servicesOf(route.id).map(({ id, name, note }) => ({ name, note, isOn: id === service?.id, onPick: () => actions.onService(id) }))
+        : [{ name: words.fleet.whole, note: '', isOn: isWhole, onPick: () => actions.onRun() }, ...runs.map((run) => ({ name: words.fleet.run(run), note: words.fleet.runNote(run), isOn: run.stops[0] === from && run.stops.at(-1) === to, onPick: () => actions.onRun(run.stops[0], run.stops.at(-1)) }))])
       if (shown?.route.id !== route.id) picking = 'from'
       shown = choice
       const joined = linesFor(network, route.info)
@@ -355,7 +363,7 @@ function createTop(lines: readonly MetroLine[], nameOf: (id: string) => string) 
       manual.hidden = !fleet.isDriverless
       passing.hidden = plan.passes.length === 0
       write(chip, rideLineName(lines.find(({ id }) => id === info.line)?.name.zh ?? info.line))
-      write(toward, info.loop ? words.loop[info.loop] : words.toward(nameOf(terminiOf(info, service?.id)[1])))
+      write(toward, info.loop ? words.loop[info.loop] : words.toward(nameOf(runOf(info, plan.stations[0], plan.stations.at(-1))?.stops.at(-1) ?? terminiOf(info, service?.id)[1])))
       const firstM = plan.stopsM[0] ?? 0, lengthM = (plan.stopsM.at(-1) ?? 1) - firstM
       const tickAt = (m: number, className: string) => { const tick = el('i', className); tick.style.left = `${(m - firstM) / lengthM * 100}%`; return tick }
       ticks.replaceChildren(...plan.stopsM.map((m) => tickAt(m, '')), ...plan.passes.map(({ m }) => tickAt(m, 'is-pass')))
@@ -433,12 +441,14 @@ export interface EndFacts {
   readonly km: number
   readonly time: string
   readonly skipped: readonly string[]
+  /** 按钮上面那句：几个按钮有什么不同，下一趟谁来开 */
+  readonly hint?: string
   /** 排在最前面的一两个按钮：折返、回看。不给就照旧 */
   readonly lead?: readonly { readonly label: string; readonly isMain: boolean; readonly onClick: () => void }[]
   readonly transfers: readonly { readonly line: string; readonly label: string; readonly name: string; readonly colour: string }[]
 }
 /** onOnward 只在前面还有路时给 */
-export function openMetroEnd(root: HTMLElement, { station, isLap, stops, km, time, skipped, transfers, review, note, problem, lead = [] }: EndFacts, actions: LeaveMetro & { readonly onOnward: (() => void) | null; readonly onReverse: (() => void) | null; readonly onLine: (line: string) => void; readonly onStationCard?: () => void }): () => void {
+export function openMetroEnd(root: HTMLElement, { station, isLap, stops, km, time, skipped, transfers, review, note, problem, hint, lead = [] }: EndFacts, actions: LeaveMetro & { readonly onOnward: (() => void) | null; readonly onReverse: (() => void) | null; readonly onLine: (line: string) => void; readonly onStationCard?: () => void }): () => void {
   const of = words.end, { onOnward, onReverse } = actions, hasMain = lead.some(({ isMain }) => isMain), kind = (isMain: boolean): string => (isMain && !hasMain ? 'menu-primary' : 'menu-secondary')
   const chips = transfers.map(({ line, label, name, colour }) => {
     const chip = button(label, 'atlas-chip is-small', () => actions.onLine(line))
@@ -451,6 +461,7 @@ export function openMetroEnd(root: HTMLElement, { station, isLap, stops, km, tim
     ...(problem ? [el('p', 'pause-why', problem)] : []),
     ...(review ? [review] : []),
     ...(chips.length ? [el('p', 'atlas-transfers', of.transfer, ...chips)] : []),
+    ...(hint ? [el('p', '', hint)] : []),
     el('div', 'pause-actions', ...lead.map(({ label, isMain, onClick }) => button(label, isMain ? 'menu-primary' : 'menu-secondary', onClick)),
       ...(onOnward ? [button(of.onward, kind(true), onOnward)] : []), ...(onReverse ? [button(of.reverse, kind(!onOnward), onReverse)] : []),
       ...(actions.isTask ? [button(of.again, 'menu-primary', actions.onTrip), button(of.back, 'menu-secondary', actions.onExit)] : [button(of.again, 'menu-secondary', actions.onTrip), button(of.choose, 'menu-secondary', actions.onChoose), button(words.paused.exit, 'menu-secondary', actions.onExit)])),

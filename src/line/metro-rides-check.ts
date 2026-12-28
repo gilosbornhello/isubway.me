@@ -19,9 +19,11 @@ const isText = (value: unknown): value is string => typeof value === 'string' &&
 const KM_ROUNDING = 0.051
 
 /** 逐项检查，返回问题。没有问题是空表 */
-export function rideProblems(data: unknown, { lines, routes: infos, stations }: Pick<ShanghaiNetwork, 'lines' | 'routes' | 'stations'>, routes: ShanghaiRoutes): string[] {
+export function rideProblems(data: unknown, { lines, separateLines = [], routes: infos, stations }: Pick<ShanghaiNetwork, 'lines' | 'routes' | 'stations'> & Partial<Pick<ShanghaiNetwork, 'separateLines'>>, routes: ShanghaiRoutes): string[] {
   if (!isRecord(data) || !isFormat(data.schema, 'rides') || !isRecord(data.sources) || !Array.isArray(data.rides) || !Array.isArray(data.options ?? [])) return ['格式不对']
   const { sources } = data, problems: string[] = [], rides: unknown[] = data.rides, options: unknown[] = Array.isArray(data.options) ? data.options : [], names = new Map(stations.map(({ id, name }) => [id, name.zh]))
+  /** 可选段里还能有单列的磁浮 */
+  const all = [...lines, ...separateLines]
   const ids = rides.map((ride) => (isRecord(ride) ? ride.id : null))
   // 先只能看的线没有短程
   const drivable = lines.filter(({ id }) => viewOnlyOf(id) === null)
@@ -30,11 +32,11 @@ export function rideProblems(data: unknown, { lines, routes: infos, stations }: 
   for (const ride of [...rides, ...options]) {
     if (!isRecord(ride)) { problems.push('有一趟没写全'); continue }
     const { id, name, colour, route, service, from, to, title, basis, source, km } = ride, say = (words: string) => problems.push(`${String(id)}：${words}`)
-    const lineId = ride.line ?? id, line = lines.find((own) => own.id === lineId), info = infos.find((own) => own.id === route)
+    const lineId = ride.line ?? id, line = all.find((own) => own.id === lineId), info = infos.find((own) => own.id === route)
     if (name !== line?.name.zh) say('线名不对')
     if (!isText(colour) || !/^#[0-9a-f]{6}$/.test(colour)) say('颜色不对')
     if (!isText(title) || !isText(basis) || !isText(source) || !Object.hasOwn(sources, source)) say('没有标题、依据或来源')
-    if (!info || !routesFor({ lines, routes: infos }, String(lineId)).includes(info) || !isText(from) || !isText(to)) { say('交路或起讫不对'); continue }
+    if (!info || !routesFor({ lines: all, routes: infos }, String(lineId)).includes(info) || !isText(from) || !isText(to)) { say('交路或起讫不对'); continue }
     const called = servicesOf(info.id).find((own) => own.id === service)
     if (service !== undefined && !called) { say('没有这种开法'); continue }
     try {

@@ -8,7 +8,7 @@ import { mappedBlocks } from '../../src/world/city-blocks.ts'
 import { deckGeometry } from '../../src/world/city-geometry.ts'
 import { createTrackHeights } from '../../src/world/city-heights.ts'
 import { plantTrees } from '../../src/world/city-trees.ts'
-import { bridgeRuns, bridgeShades, coarse, HIGH_DECKS, metroDecks, openTracks, piersAlong, simplified, thinned } from '../../src/world/city-viaducts.ts'
+import { bridgeRuns, bridgeShades, coarse, HIGH_DECKS, levelled, metroDecks, metroRamps, openTracks, piersAlong, simplified, thinned, wetSpots } from '../../src/world/city-viaducts.ts'
 import { readRise } from '../../tools/city-rise.ts'
 
 // 高架的桥面、桥墩、影子，和固定种下的树。
@@ -36,6 +36,45 @@ test('桥墩落在地上、顶在桥底，上下行合用一排，不挤在一�
   const cells = new Map<string, typeof piers>()
   for (const p of piers) { const key = `${Math.floor(p.x / 100)},${Math.floor(p.z / 100)}`; cells.set(key, [...(cells.get(key) ?? []), p]) }
   for (const own of cells.values()) own.forEach((a, i) => own.slice(i + 1).forEach((b) => assert.ok(Math.hypot(a.x - b.x, a.z - b.z) >= 14.9)))
+})
+
+test('上海离开几米的两座桥，各有各的墩：补上的不挤着原来的，前面的次序不变', (t) => {
+  const own = bridgeRuns(levelled(tracks)), shape = { topM: 2, wideM: 2.4, thickM: 1.8 }, before = piersAlong(own, shape), after = piersAlong(own, { ...shape, isEach: true })
+  assert.deepEqual(after.slice(0, before.length), before)
+  const cellOf = (v: number) => Math.floor(v / 40)
+  /** 横着 7.5 米以内、顺着半跨多一点以内没有墩子托着的，连着多长 */
+  const bare = (piers: typeof before): number => {
+    const cells = new Map<string, typeof before>()
+    for (const p of piers) { const key = `${cellOf(p.x)},${cellOf(p.z)}`, list = cells.get(key); if (list) list.push(p); else cells.set(key, [p]) }
+    let longest = 0
+    for (const line of own) {
+      let aloneM = 0
+      for (const [i, b] of line.entries()) {
+        const a = line[i - 1]
+        if (!a) continue
+        const longM = Math.hypot(b.x - a.x, b.z - a.z), ux = (b.x - a.x) / longM, uz = (b.z - a.z) / longM, near = [-1, 0, 1].flatMap((k) => [-1, 0, 1].flatMap((n) => cells.get(`${cellOf(b.x) + k},${cellOf(b.z) + n}`) ?? []))
+        const isBorne = near.some((p) => Math.abs((p.x - b.x) * ux + (p.z - b.z) * uz) < 18 && Math.abs((p.z - b.z) * ux - (p.x - b.x) * uz) < 8 && Math.abs(p.heightM + 2 - b.y) < 3)
+        aloneM = isBorne ? 0 : aloneM + longM
+        longest = Math.max(longest, aloneM)
+      }
+    }
+    return longest
+  }
+  t.diagnostic(`多立 ${after.length - before.length} 根；没有墩子的最长一截 ${bare(before).toFixed(0)} 米，补过以后 ${bare(after).toFixed(0)} 米`)
+  assert.ok(bare(before) > 500, '量错了地方')
+  assert.ok(bare(after) < 45)
+})
+
+test('高架到头的地方接着往下走的引道：和桥面接上，墙脚埋进地里，过水的一截照桥画', (t) => {
+  const own = levelled(tracks), ends = bridgeRuns(own).flatMap((line) => [line[0], line.at(-1)]).flatMap((p) => p ?? []), wet = wetSpots(network, readRise('shanghai')?.waters ?? [])
+  const ramps = metroRamps(own, [1, 1, 1], wet), tips = ramps.flatMap(({ points }) => [points[0], points.at(-1)]).flatMap((p) => p ?? [])
+  const lines = own.flatMap((line) => [line[0], line.at(-1)]).flatMap((p) => p ?? [])
+  // 桥头要么接着引道，要么就是这一段轨道的尽头（下一段接着走）
+  const loose = ends.filter((p) => ![...tips, ...lines].some((q) => Math.hypot(p.x - q.x, p.z - q.z) < 0.5))
+  t.diagnostic(`引道 ${ramps.length} 段，过水的 ${ramps.filter(({ depthM }) => depthM < 2).length} 段`)
+  assert.deepEqual(loose, [])
+  assert.ok(ramps.length > 60 && ramps.some(({ depthM }) => depthM < 2))
+  for (const { points, depthM } of ramps) if (depthM > 2) for (const { y } of points) assert.ok(y - depthM < 0, '墙脚悬着')
 })
 
 test('桥影在桥的正下方和背阳一侧，离桥越高偏得越远', () => {

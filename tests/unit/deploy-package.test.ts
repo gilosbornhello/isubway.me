@@ -24,7 +24,7 @@ test('发布目录：文本都有 .gz，不带构建清单和 source map，校�
   assert.deepEqual(names, ['LICENSES.txt', 'LICENSES.txt.gz', 'assets', 'assets/index-AbCd_-12.js', 'assets/index-AbCd_-12.js.gz', 'index.html', 'index.html.gz'])
   assert.equal(gunzipSync(readFileSync(join(release, 'site/index.html.gz'))).toString(), GOOD['index.html'])
   const sums = readFileSync(join(release, 'SHA256SUMS'), 'utf8').trim().split('\n')
-  assert.equal(sums.length, 6)
+  assert.equal(sums.length, 9)
   for (const line of sums) {
     const [sum = '', name = ''] = line.split('  ')
     assert.equal(createHash('sha256').update(readFileSync(join(release, name))).digest('hex'), sum, name)

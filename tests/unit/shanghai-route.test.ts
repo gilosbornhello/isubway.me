@@ -14,7 +14,7 @@ const read = (path: string) => JSON.parse(readFileSync(new URL(`../../data/${pat
 const net: ShanghaiNetwork = read('shanghai/network.json')
 const metro: SourceFile = read('shanghai/source/metro.json')
 // 这个文件核的是里程、站点和公开资料对不对得上，所以用地图上的原线；画面上圆顺以后的线由 round-tracks.test.ts 核
-const routes = createShanghaiRoutes({ ...net, hash: undefined })
+const routes = createShanghaiRoutes({ ...net, hash: undefined }).drawn
 const NORTH = '1-xinzhuang-to-fujin-road'
 const near = (actual: number, expected: number, tolerance: number, message = '') =>
   assert.ok(Math.abs(actual - expected) <= tolerance, `${message} ${actual} 应为 ${expected} ±${tolerance}`)

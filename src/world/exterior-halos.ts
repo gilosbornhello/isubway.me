@@ -1,6 +1,6 @@
 import { BufferAttribute, BufferGeometry, Mesh, ShaderMaterial, Vector3 } from 'three'
 import type { CityUniforms } from './city-material.ts'
-import { lampSpotOf, type ExteriorShape, type PlacedCar } from './exterior-train.ts'
+import { lampSpotOf, type LampShape, type PlacedCar } from './exterior-train.ts'
 
 // 车头两盏白灯、车尾两盏红灯的光晕：四块始终朝着镜头的软边圆斑，拉远了也认得出车往哪边开。不照亮别的东西。
 
@@ -9,7 +9,7 @@ const HALO = { radiusM: 0.62, leastPx: 8, nearerM: 0.5 } as const
 const WHITE = [1, 0.97, 0.86] as const, RED = [0.95, 0.13, 0.08] as const
 
 /** 一列车的头尾两节和它的灯在哪里 */
-export interface HaloTrain { readonly front: PlacedCar; readonly rear: PlacedCar; readonly vehicle: Pick<ExteriorShape, 'front' | 'widthM'> }
+export interface HaloTrain { readonly front: PlacedCar; readonly rear: PlacedCar; readonly vehicle: LampShape }
 export interface LampHalos {
   readonly mesh: Mesh
   /** 空的就是不画 */
@@ -19,7 +19,7 @@ export interface LampHalos {
   dispose(): void
 }
 
-export function createLampHalos(uniforms: CityUniforms, vehicle: Pick<ExteriorShape, 'front' | 'widthM'>, most = 1): LampHalos {
+export function createLampHalos(uniforms: CityUniforms, vehicle: LampShape, most = 1): LampHalos {
   const count = most * 4, geometry = new BufferGeometry(), at = new BufferAttribute(new Float32Array(count * 4 * 3), 3), facing = new BufferAttribute(new Float32Array(count * 4 * 3), 3), corner = new Float32Array(count * 4 * 2), tint = new Float32Array(count * 4 * 3)
   for (let i = 0; i < count; i++) for (let k = 0; k < 4; k++) {
     corner.set([k === 1 || k === 2 ? 1 : -1, k > 1 ? 1 : -1], (i * 4 + k) * 2)

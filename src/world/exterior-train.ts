@@ -1,23 +1,24 @@
 import { InstancedMesh, Matrix4, Sphere, Vector3, type BufferGeometry, type Material, type Object3D } from 'three'
-import { drawFront, lampOf, type FrontKind, type LampSpot } from './exterior-fronts.ts'
+import { drawFront, lampOf, type FrontCut, type FrontKind, type LampSpot } from './exterior-fronts.ts'
 import type { ExteriorPath } from './exterior-path.ts'
 import type { Section, TrackFrame, Vec3 } from './frame.ts'
 import { finish, type Finish } from './materials.ts'
 import { createPantographs, drawShoes } from './power-train.ts'
 import { drawnInOf } from './rail-gauge.ts'
+import { railKit } from './rail-kit.ts'
 import { drawBogie, drawCooler, drawCoupling, drawDoorTrim, drawSideDisplay, drawSideLines, drawUnderfloor, type Panel } from './rail-car.ts'
-import { createTrain, DOOR, skirtOf, TRAIN, type Car, type TrainLayout, type VehicleShape } from './station.ts'
+import { createTrain, doorOf, skirtOf, TRAIN, type Car, type Door, type TrainLayout, type VehicleShape } from './station.ts'
 import { createSurfaceMesh, type Corner, type Pen } from './track-mesh.ts'
 
 // 车外看的整列车。车体、车门就是站台边看到的那一列，这里补上那时看不见的：前脸、车灯、右侧门窗、转向架和车顶设备。
 // 前脸造型和设备位置都是中性推定，不仿任何真实涂装。
 
 /** isTyred：胶轮车，走混凝土带和导向梁 */
-export type ExteriorShape = VehicleShape & { readonly isTyred?: boolean; /** 车头是哪一类，不给就是三站任务那一种 */ readonly front?: FrontKind; /** 车头上的小号线号，只认数字 */ readonly mark?: string }
+export type ExteriorShape = VehicleShape & { readonly isTyred?: boolean; /** 车头是哪一类，不给就是三站任务那一种 */ readonly front?: FrontKind; readonly cut?: FrontCut; /** 收着不用的受电弓在第几节，从 1 数 */ readonly folded?: readonly number[]; /** 车头上的小号线号，只认数字 */ readonly mark?: string }
 export interface PlacedCar { readonly matrix: Matrix4; readonly lengthM: number }
 export interface ExteriorTrain {
   readonly objects: readonly Object3D[]
-  /** 接触网供电的线才有。也在 objects 里 */
+  /** 接触网供电的线才有，和车顶上收着不用的。也在 objects 里 */
   readonly pantographs: Object3D | null
   /** 左右各开多少，0 至 1。右侧只有 hasRightDoors 时才会动 */
   place(frontM: number, leftOpen: number, origin: Section, rightOpen?: number): void
@@ -45,10 +46,15 @@ const TYRE = { radiusM: 0.5, widthM: 0.32, lateralM: 1.07, endM: 2.4, guideM: 0.
 /** 前脸按 3 m 宽的车画，窄车照比例收 */
 const NOSE_HALF_M = 1.5
 
+/** 磁浮车，车体由 rail-kit.ts 画 */
+export const isBeamTrain = ({ isBeam }: { readonly isBeam?: true }): boolean => isBeam === true
+export type LampShape = Pick<ExteriorShape, 'front' | 'widthM'> & Partial<ExteriorShape>
 /** 三站任务那种前脸上的灯：内外沿、上下沿和各自伸出多少 */
 const NOSE_LAMP = { x0: 0.68, x1: 1.14, y0: 1.27, y1: 1.45, out0M: 1.33, out1M: 1.34 } as const
 /** 这种车的灯在哪里，已照车宽收好。光斑照这个放，不另写一份 */
-export function lampSpotOf({ front, widthM }: Pick<ExteriorShape, 'front' | 'widthM'>): LampSpot {
+export function lampSpotOf(shape: LampShape): LampSpot {
+  const { front, widthM } = shape
+  if (isBeamTrain(shape)) return railKit().lampOf(shape as ExteriorShape) // 有编组的就是整列车的形体
   const { x0, x1, y0, y1, out0M, out1M } = NOSE_LAMP, spot = front ? lampOf(front) : { lateralM: (x0 + x1) / 2, heightM: (y0 + y1) / 2, outM: (out0M + out1M) / 2 }
   return { ...spot, lateralM: spot.lateralM * widthM / 2 / NOSE_HALF_M }
 }
@@ -115,7 +121,8 @@ function drawTyres(pen: Pen, lengthM: number): void {
 }
 
 /** 一节车的附件，坐标与 drawCar 相同：x 向右，y 离轨面，z 往后 */
-function drawDetails(pen: Pen, car: Car, doorsM: readonly number[], { widthM, heightM: topM, isTyred = false, front, mark }: ExteriorShape, hasRightDoors: boolean, path?: ExteriorPath): void {
+function drawDetails(pen: Pen, car: Car, doorsM: readonly number[], shape: ExteriorShape, hasRightDoors: boolean, path?: ExteriorPath): void {
+  const { widthM, heightM: topM, isTyred = false } = shape, door = doorOf(shape)
   const lengthM = car.rearM - car.frontM, middleM = (car.frontM + car.rearM) / 2, halfM = widthM / 2, bogieM = Math.min(BOGIE.centreM, lengthM / 2 - BOGIE.endM)
   const put: Panel = (corners, face) => panel(pen, corners, face), doors = doorsM.map((m) => m - middleM)
   if (isTyred) drawTyres(pen, lengthM)
@@ -126,9 +133,9 @@ function drawDetails(pen: Pen, car: Car, doorsM: readonly number[], { widthM, he
     }
     drawUnderfloor(put, 2 * (bogieM - 2), halfM, skirtOf({ isTyred }))
   }
-  for (const end of [-1, 1] as const) if (car.cab !== (end < 0 ? 'front' : 'rear')) drawCoupling(put, end, lengthM, halfM)
-  for (const z of doors) drawDoorTrim(put, z, halfM, DOOR)
-  drawSideLines(put, doors, lengthM, halfM, DOOR)
+  for (const end of [-1, 1] as const) if (car.cab !== (end < 0 ? 'front' : 'rear')) drawCoupling(put, end, lengthM, halfM, shape.isSplit)
+  for (const z of doors) drawDoorTrim(put, z, halfM, door)
+  drawSideLines(put, doors, lengthM, halfM, door)
   const [first = 0, second = 0] = doors
   drawSideDisplay(put, (first + second) / 2, halfM)
   // 车端檐口以上原来是空的，站台上看不见；从上面看会漏出车里的灯
@@ -144,46 +151,46 @@ function drawDetails(pen: Pen, car: Car, doorsM: readonly number[], { widthM, he
   const x = halfM + 0.012, strip = (from: number, to: number, y0: number, y1: number, face: Finish, proudM = 0): void =>
     panel(pen, [[x + proudM, y0, to], [x + proudM, y0, from], [x + proudM, y1, from], [x + proudM, y1, to]], face)
   doors.forEach((z, i) => {
-    strip(z - DOOR.widthM / 2 - 0.55, z + DOOR.widthM / 2 + 0.55, 1.93, 2.84, LOOK.body)
+    strip(z - door.widthM / 2 - 0.55, z + door.widthM / 2 + 0.55, 1.93, 2.84, LOOK.body)
     if (hasRightDoors) {
       // 右侧车体是整面的，门洞画成亮着灯的一块，门扇在它外面滑开
-      const from = z - DOOR.widthM / 2, to = z + DOOR.widthM / 2
-      strip(from, to, DOOR.bottomM, DOOR.bottomM + 0.16, LOOK.floor, 0.008)
-      strip(from, to, DOOR.bottomM + 0.16, DOOR.topM - 0.14, LOOK.inside, 0.008)
-      strip(from, to, DOOR.topM - 0.14, DOOR.topM, LOOK.light, 0.008)
+      const from = z - door.widthM / 2, to = z + door.widthM / 2
+      strip(from, to, door.bottomM, door.bottomM + 0.16, LOOK.floor, 0.008)
+      strip(from, to, door.bottomM + 0.16, door.topM - 0.14, LOOK.inside, 0.008)
+      strip(from, to, door.topM - 0.14, door.topM, LOOK.light, 0.008)
       // 透过门洞看见对面那扇门：两块玻璃、门缝，跟前一根立杆
-      for (const by of [-1, 1]) strip(z + by * 0.33 - 0.2, z + by * 0.33 + 0.2, DOOR.bottomM + 0.85, DOOR.topM - 0.32, LOOK.beyond, 0.01)
-      strip(z - 0.02, z + 0.02, DOOR.bottomM + 0.16, DOOR.topM - 0.14, LOOK.pole, 0.012)
+      for (const by of [-1, 1]) strip(z + by * 0.33 - 0.2, z + by * 0.33 + 0.2, door.bottomM + 0.85, door.topM - 0.32, LOOK.beyond, 0.01)
+      strip(z - 0.02, z + 0.02, door.bottomM + 0.16, door.topM - 0.14, LOOK.pole, 0.012)
     } else for (const side of [-1, 1]) {
-      const from = Math.min(z, z + side * DOOR.leafM), to = from + DOOR.leafM
-      strip(from + 0.015, to - 0.015, DOOR.bottomM - 0.04, DOOR.topM + 0.04, LOOK.leaf, 0.02)
+      const from = Math.min(z, z + side * door.leafM), to = from + door.leafM
+      strip(from + 0.015, to - 0.015, door.bottomM - 0.04, door.topM + 0.04, LOOK.leaf, 0.02)
       strip(from + 0.11, to - 0.11, 1.72, 2.84, LOOK.glass, 0.026)
       strip(from + 0.015, to - 0.015, 1.5, 1.555, LOOK.teal, 0.026)
     }
     if (i > 0) return
     // 车端到第一扇门之间没有窗
-    strip(-lengthM / 2 + 0.3, z - DOOR.widthM / 2, 1.93, 2.84, LOOK.body)
+    strip(-lengthM / 2 + 0.3, z - door.widthM / 2, 1.93, 2.84, LOOK.body)
     const last = doors.at(-1) ?? z
-    strip(last + DOOR.widthM / 2, lengthM / 2 - 0.3, 1.93, 2.84, LOOK.body)
+    strip(last + door.widthM / 2, lengthM / 2 - 0.3, 1.93, 2.84, LOOK.body)
   })
-  if (car.cab !== null) drawCabEnd(pen, car.cab, lengthM, { widthM, heightM: topM, front, mark })
+  if (car.cab !== null) drawCabEnd(pen, car.cab, lengthM, shape)
 }
 /** 车头或车尾那一头的前脸，车灯照朝向分白、红。z = 0 在车中 */
-export function drawCabEnd(pen: Pen, end: 'front' | 'rear', lengthM: number, { widthM, heightM: topM, front, mark }: Pick<ExteriorShape, 'widthM' | 'heightM'> & { readonly front?: FrontKind | undefined; readonly mark?: string | undefined }): void {
+export function drawCabEnd(pen: Pen, end: 'front' | 'rear', lengthM: number, { widthM, heightM: topM, front, mark, cut }: Pick<ExteriorShape, 'widthM' | 'heightM' | 'front' | 'mark' | 'cut'>): void {
   const halfM = widthM / 2, isFront = end === 'front', narrow = halfM / NOSE_HALF_M, nose: Pen = (a, b, c, d, face) => {
     const turned = ({ at: [ownX, py, pz], normal: [nx, ny, nz], uv, light }: Corner, px = ownX * narrow): Corner =>
       isFront ? { at: [px, py, pz - lengthM / 2], normal: [nx, ny, nz], uv, light } : { at: [-px, py, lengthM / 2 - pz], normal: [-nx, ny, -nz], uv, light }
     pen(turned(a), turned(b), turned(c), turned(d), face)
   }
   const lamp = isFront ? LOOK.lamp : LOOK.tail
-  if (front) drawFront((corners, face) => panel(nose, corners, face), front, { halfM: NOSE_HALF_M, topM, mark }, { ...LOOK, lamp })
+  if (front) drawFront((corners, face) => panel(nose, corners, face), front, { halfM: NOSE_HALF_M, topM, mark, cut }, { ...LOOK, lamp })
   else drawNose(nose, NOSE_HALF_M, topM, lamp)
 }
 
 /** 右侧门扇离车身外皮，要在门洞那一块的外面 */
 const RIGHT_LEAF_M = 0.045
 /** 右侧会动的门：借左侧门扇的形体，转半圈装到右边 */
-function createRightDoors(layout: TrainLayout, widthM: number, leaf: BufferGeometry, material: Material) {
+function createRightDoors(layout: TrainLayout, widthM: number, door: Door, leaf: BufferGeometry, material: Material) {
   const mesh = new InstancedMesh(leaf, material, layout.doors.length * 2), turn = new Matrix4().makeRotationY(Math.PI), shift = new Matrix4()
   mesh.name = 'doors-right'
   mesh.frustumCulled = false
@@ -191,7 +198,7 @@ function createRightDoors(layout: TrainLayout, widthM: number, leaf: BufferGeome
   return {
     mesh,
     place(cars: readonly PlacedCar[], open: number): void {
-      const slideM = DOOR.widthM / 4 + DOOR.slideM * Math.max(0, Math.min(1, open))
+      const slideM = door.widthM / 4 + door.slideM * Math.max(0, Math.min(1, open))
       spots.forEach(({ index, z }, i) => [-1, 1].forEach((by, j) => {
         const car = cars[index]
         if (car) mesh.setMatrixAt(i * 2 + j, shift.makeTranslation(widthM / 2 + RIGHT_LEAF_M, 0, z + by * slideM).multiply(turn).premultiply(car.matrix))
@@ -204,20 +211,20 @@ function createRightDoors(layout: TrainLayout, widthM: number, leaf: BufferGeome
 const DETAIL_QUADS = 640
 /** hasRightDoors：右侧的门也会开。只有全网驾驶用。path 说明怎么供电，不给就不画受电弓和集电靴 */
 export function createExteriorTrain(frame: TrackFrame, vehicle: ExteriorShape, material: Material, hasRightDoors = false, path?: ExteriorPath): ExteriorTrain {
-  const train = createTrain({ frame, vehicle, material }), { layout } = train, here = { x: 0, y: 0, z: 0 } as Section
+  const kit = isBeamTrain(vehicle) ? railKit() : null, train = createTrain({ frame, vehicle, material, ...(kit && { draw: kit.drawCar }) }), { layout } = train, here = { x: 0, y: 0, z: 0 } as Section
   const kindOf = ({ cab }: Car) => cab ?? 'middle', kinds = [...new Set(layout.cars.map(kindOf))]
   const details = kinds.map((kind) => {
     const cars = layout.cars.flatMap((car, index) => (kindOf(car) === kind ? [{ car, index }] : [])), [first] = cars
     if (!first) throw new Error('编组是空的')
     const surface = createSurfaceMesh(DETAIL_QUADS, material), doors = layout.doors.filter((m) => m > first.car.frontM && m < first.car.rearM)
-    surface.refill(here, new Sphere(), (pen) => drawDetails(pen, first.car, doors, vehicle, hasRightDoors, path))
+    surface.refill(here, new Sphere(), (pen) => (kit ? kit.drawDetails(pen, first.car, vehicle) : drawDetails(pen, first.car, doors, vehicle, hasRightDoors, path)))
     const mesh = new InstancedMesh(surface.mesh.geometry, material, cars.length)
     mesh.frustumCulled = false
     return { mesh, cars }
   })
-  const pantographs = path?.supply === 'catenary' ? createPantographs(path, layout, vehicle.heightM, material) : null
+  const pantographs = path?.supply === 'catenary' ? createPantographs(path, layout, vehicle.heightM, material) : path && vehicle.folded ? createPantographs(path, layout, vehicle.heightM, material, vehicle.folded.map((nth) => nth - 1)) : null
   const placed: PlacedCar[] = layout.cars.map(({ frontM, rearM }) => ({ matrix: new Matrix4(), lengthM: rearM - frontM }))
-  const leaf = train.objects.find(({ name }) => name === 'doors'), right = hasRightDoors && leaf instanceof InstancedMesh ? createRightDoors(layout, vehicle.widthM, (leaf as InstancedMesh<BufferGeometry>).geometry, material) : null
+  const leaf = train.objects.find(({ name }) => name === 'doors'), right = hasRightDoors && leaf instanceof InstancedMesh ? createRightDoors(layout, vehicle.widthM, doorOf(vehicle), (leaf as InstancedMesh<BufferGeometry>).geometry, material) : null
   return {
     objects: [...train.objects, ...details.map(({ mesh }) => mesh), ...(right ? [right.mesh] : []), ...(pantographs ? [pantographs.mesh] : [])],
     pantographs: pantographs?.mesh ?? null,

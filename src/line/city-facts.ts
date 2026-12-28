@@ -1,7 +1,7 @@
 // 现在开的是哪座城。十份资料的模块各自默认带着上海的一份；开别的城时，由那座城的入口把它的文件交到这里。
 // 一个页面只开一座城，换城要重新载入页面，所以不会有两座城的资料混在一起。
 
-export type CityFile = 'metro-doors' | 'metro-fleets' | 'metro-limits' | 'metro-power' | 'metro-forms' | 'metro-gates' | 'gate-gaps' | 'metro-drive' | 'metro-rides' | 'metro-cabs' | 'metro-sound' | 'metro-stations' | 'metro-traffic' | 'metro-transfers' | 'street-scenes' | 'city-trees' | 'city-sights' | 'sight-shapes' | 'street-style' | 'track-rise' | 'span-bridges'
+export type CityFile = 'metro-doors' | 'metro-fleets' | 'metro-limits' | 'metro-power' | 'metro-forms' | 'metro-gates' | 'gate-gaps' | 'metro-drive' | 'metro-rides' | 'metro-cabs' | 'metro-sound' | 'metro-stations' | 'metro-traffic' | 'metro-transfers' | 'stop-marks' | 'street-scenes' | 'city-trees' | 'city-sights' | 'sight-shapes' | 'street-style' | 'track-rise' | 'span-bridges'
 /** 城市密度从这里往外降，x 东、z 南，m */
 export interface CityCentre { readonly x: number; readonly z: number }
 export interface CityData { readonly id: string; readonly name?: string; /** 地图的署名 */ readonly credit?: string; /** 能开、能看的线有几条 */ readonly lines?: number; /** 先只能看的线和原因 */ readonly viewOnly?: Readonly<Record<string, string>>; /** 只收了一段的线和说明 */ readonly partial?: Readonly<Record<string, string>>; /** 界面上说“几条”什么。不写是地铁 */ readonly lineWord?: string; /** 列的是车次、不是线的城，线路数后面写这个，如“个车次” */ readonly runWord?: string; /** 线名带括号别名、顶栏放不下的城 */ readonly cutsAlias?: true; /** 选线键上的短名，照线名截不好的才写 */ readonly shorts?: Readonly<Record<string, string>>; readonly centre?: CityCentre; readonly files: Readonly<Partial<Record<CityFile, unknown>>> }
@@ -15,7 +15,7 @@ export function openCity(city: CityData): void {
   now = city
 }
 /** 只给用例用：重新开始，像刚打开页面一样 */
-export function resetCity(city: CityData | null = null): void { now = city; isSettled = false }
+export function resetCity(city: CityData | null = null): void { now = city; isSettled = false; added = {} }
 /** 同一种资料各城格式相同，只是格式名不同：上海写 itrain.shanghai-…，别的城写 itrain.city-… */
 export const isFormat = (schema: unknown, kind: string): boolean => schema === `itrain.shanghai-${kind}/1` || schema === `itrain.city-${kind}/1`
 /** 现在这座城的资料，原样交给后台线程用。上海是 null */
@@ -48,14 +48,32 @@ export const cityHas = (file: CityFile): boolean => isShanghai() || now?.files[f
 const SHANGHAI_CENTRE: CityCentre = { x: 2500, z: -2900 }
 export const cityCentre = (): CityCentre => (cityId() === 'shanghai' ? SHANGHAI_CENTRE : now?.centre ?? { x: 0, z: 0 })
 
+type Facts = Readonly<Record<string, unknown>>
+/** 上海另外加开的线（磁浮）各份资料里自己的那几行。它不在 19 条里，资料单独一份，读到了才并进来 */
+export type AddedFacts = Readonly<Partial<Record<CityFile, Facts>>>
+let added: AddedFacts = {}
+export function addFacts(files: AddedFacts): void { added = files }
+/** 只并最外面一层的表和清单。同名的说明已经写过，照原来的；两边都有同一条线就是资料写重了 */
+export function joinFacts(raw: unknown, more: Facts): Facts {
+  const base = raw as Facts // 各份资料的最外层都是表，格式由各自的用例查
+  return { ...base, ...Object.fromEntries(Object.entries(more).map(([key, own]) => {
+    const old = base[key]
+    if (Array.isArray(old) && Array.isArray(own)) return [key, [...old as unknown[], ...own as unknown[]]]
+    if (typeof old !== 'object' || old === null || typeof own !== 'object' || own === null) throw new Error(`${key} 并不进去`)
+    const twice = Object.keys(own).find((name) => Object.hasOwn(old, name))
+    if (twice !== undefined) throw new Error(`${key} 里的 ${twice} 写重了`)
+    return [key, { ...old, ...own }]
+  })) }
+}
+
 /** 某份资料按现在的城市取。查询用的表只在换了资料以后重建一次 */
 export function perCity<T>(file: CityFile, shanghai: unknown, create: (raw: unknown) => T): () => T {
-  let made: { readonly raw: unknown; readonly value: T } | null = null
+  let made: { readonly raw: unknown; readonly more: unknown; readonly value: T } | null = null
   return () => {
     isSettled = true
-    const raw = now === null ? shanghai : now.files[file]
+    const raw = now === null ? shanghai : now.files[file], more = now === null ? added[file] : undefined
     if (raw === undefined) throw new Error(`${cityId()} 没有 ${file}`)
-    made = made?.raw === raw ? made : { raw, value: create(raw) }
+    made = made?.raw === raw && made.more === more ? made : { raw, more, value: create(more ? joinFacts(raw, more) : raw) }
     return made.value
   }
 }

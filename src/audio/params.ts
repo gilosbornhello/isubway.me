@@ -38,6 +38,8 @@ export interface TrainSound {
   readonly cars: number; readonly carLengthM: number
   /** 胶轮车没有钢轨 */
   readonly isTyred: boolean
+  /** 磁浮车：没有轮子、齿轮和闸瓦，只有电磁声和风声，末了滑橇磨一小段 */
+  readonly isGliding?: true
 }
 /** 三站任务那列车：传动比 6.5、极对数 2、轮径 0.84 m，均为推定 */
 export const STEEL_TRAIN: TrainSound = { motorHzPerMs: 6.5 * 2 / (Math.PI * 0.84), inverterHz: 700, cars: 8, carLengthM: 23.2, isTyred: false }
@@ -71,6 +73,8 @@ const SQUEAL = { overCurvature: 1 / 450, fullCurvature: 1 / 200, overMs: 8 } as 
 const FULL_MS = 22
 /** 快停下时摩擦声跟着车速收掉，停稳正好为 0 */
 const RUB_FADE_MS = 1.5
+/** 磁浮车的风声按这个车速算满，再快也不更响；滑橇从这个车速往下才磨 */
+const GLIDE = { fullMs: 83, skidMs: 3 } as const
 /** 超速音一声多长、一秒几声 */
 const BEEP = { perS: 2.5, share: 0.5 } as const
 
@@ -88,23 +92,24 @@ export function soundOf(now: SoundMoment, train: TrainSound = STEEL_TRAIN): Soun
   /** 长车同时压着轨道的轮子多 */
   const weight = Math.sqrt(train.cars / 8)
   /** 错车时对面的风和轮轨声，越快越响，远看时一起变小 */
+  const { isGliding } = train, rub = isGliding ? (speed < GLIDE.skidMs ? now.brakeRatio * 0.6 : 0) : pressure, rush = isGliding ? 1.7 * Math.min(1, speed / GLIDE.fullMs) ** 1.5 : fast ** 1.5
   const gust = now.passing ? now.passing.share * clamp(now.passing.closingMs / 40) : 0
   return {
     motorLevel: live * force * (isBraking ? 0.16 : 0.2), motorHz, motorCutHz: isBraking ? 420 : 2600,
-    inverterLevel: live * force * (isBraking ? 0.02 : 0.1), inverterHz: inverterHzOf(kmh, motorHz, train) * (isBraking ? 0.5 : 1),
+    inverterLevel: isGliding ? 0 : live * force * (isBraking ? 0.02 : 0.1), inverterHz: inverterHzOf(kmh, motorHz, train) * (isBraking ? 0.5 : 1),
     // 没有洞壁和站台挡回来，露天要轻一些
-    rollLevel: live * weight * mix(0.76, 1, Math.max(cover, room)) * (train.isTyred ? 0.5 : 0.9) * fast ** 1.2 + live * 0.3 * gust, rollHz: (train.isTyred ? 75 : 115) + (train.isTyred ? 6 : 10) * speed,
-    beatHz: speed / train.carLengthM,
-    bridgeLevel: live * weight * now.viaduct * (1 - cover) * 0.55 * fast,
-    squealLevel: train.isTyred || speed <= SQUEAL.overMs || bend <= SQUEAL.overCurvature ? 0 : live * 0.09 * mix(0.25, 1, ramp(SQUEAL.overCurvature, SQUEAL.fullCurvature, bend)) * ramp(SQUEAL.overMs - 2, 16, speed),
+    rollLevel: live * weight * mix(0.76, 1, Math.max(cover, room)) * (isGliding ? 0 : train.isTyred ? 0.5 : 0.9) * fast ** 1.2 + live * 0.3 * gust, rollHz: (train.isTyred ? 75 : 115) + (train.isTyred ? 6 : 10) * speed,
+    beatHz: isGliding ? 0 : speed / train.carLengthM,
+    bridgeLevel: isGliding ? 0 : live * weight * now.viaduct * (1 - cover) * 0.55 * fast,
+    squealLevel: isGliding || train.isTyred || speed <= SQUEAL.overMs || bend <= SQUEAL.overCurvature ? 0 : live * 0.09 * mix(0.25, 1, ramp(SQUEAL.overCurvature, SQUEAL.fullCurvature, bend)) * ramp(SQUEAL.overMs - 2, 16, speed),
     squealHz: 2200 + 800 * clamp(fast),
-    frictionLevel: live * 0.5 * pressure * Math.min(1, speed / RUB_FADE_MS),
+    frictionLevel: live * 0.5 * rub * Math.min(1, speed / RUB_FADE_MS),
     // 站里留一点底噪，停着也不是真空；露天的风更轻、更亮
-    airLevel: live * (mix(0.1, 0.3, cover * (1 - 0.6 * room)) * fast ** 1.5 + 0.012 * room + 0.34 * gust), airHz: mix(850, 380, cover * (1 - room)) + 500 * gust,
+    airLevel: live * (mix(0.1, 0.3, cover * (1 - 0.6 * room)) * rush + 0.012 * room + 0.34 * gust), airHz: mix(850, 380, cover * (1 - room)) + 500 * gust,
     slideLevel: live * (now.door === 'opening' || (now.door === 'closing' && now.doorProgress < 1) ? 0.16 : 0),
     alarmLevel: live * (now.alarm === 'emergency' ? 0.16 : now.alarm === 'overspeed' && now.timeS * BEEP.perS % 1 < BEEP.share ? 0.13 : 0), alarmHz: now.alarm === 'emergency' ? 620 : 880,
     tunnelWet: 0.5 * cover * (1 - room) * dry, stationWet: room * mix(0.18, 0.6, cover) * dry,
     trainLevel: (1 - clamp(away)) ** 2 * 0.95 + 0.05, cabinHz: mix(3400, 9000, ramp(0, 0.15, away)),
-    airPressure: pressure,
+    airPressure: isGliding ? 0 : pressure,
   }
 }

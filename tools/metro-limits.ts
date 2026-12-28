@@ -24,14 +24,15 @@ export const METHOD = {
 const PASS_KMH = 80
 
 export interface Drivable { readonly network: ShanghaiNetwork; readonly routes: readonly DrivablePath[] }
-interface DrivablePath { readonly route: RouteGeometry; readonly topKmh: number; readonly floors: readonly FloorSpan[]; /** 大站车、直达车自己的中线 */ readonly through?: Pick<DrivablePath, 'route' | 'floors'> }
+interface DrivablePath { readonly route: RouteGeometry; readonly topKmh: number; readonly floors: readonly FloorSpan[]; /** 大站车、直达车自己的中线。stopsM 是往前挪过的停车点 */ readonly through?: Pick<DrivablePath, 'route' | 'floors'> & { readonly stopsM: readonly number[] } }
 /** 能开的全部交路，照线网包现有的清单，加了交路重跑就有。车速上限从车辆配置读 */
 export function readDrivable(): Drivable {
-  const network = JSON.parse(readFileSync(url('network.json'), 'utf8')) as ShanghaiNetwork, geometry = createShanghaiRoutes({ ...network, hash: undefined }) /* 限速照地图原线推，不看画面里圆顺后的弯 */, own = new Set(network.lines.map(({ id }) => id)), orders = new Map<string, string[]>()
+  // 半径和侧向过岔都按位置算，用原来的停靠点；只有过站限速跟着新停车点走。限速照地图原线推，不看画面里圆顺后的弯
+  const network = JSON.parse(readFileSync(url('network.json'), 'utf8')) as ShanghaiNetwork, marked = createShanghaiRoutes({ ...network, hash: undefined }), geometry = marked.drawn, own = new Set(network.lines.map(({ id }) => id)), orders = new Map<string, string[]>()
   for (const { line, stops } of network.routes) if (stops.length > (orders.get(line)?.length ?? 0)) orders.set(line, stops.map(({ station }) => station))
   return { network, routes: network.routes.filter(({ line }) => own.has(line)).map(({ id, line, through }) => {
     const pathOf = (service?: string) => { const route = geometry.route(id, service); return { route, floors: floorsOn(route, orders.get(line) ?? []) } }
-    return { ...pathOf(), topKmh: fleetOf(id).topKmh, ...(through && { through: pathOf(through.services[0]) }) }
+    return { ...pathOf(), topKmh: fleetOf(id).topKmh, ...(through && { through: { ...pathOf(through.services[0]), stopsM: marked.route(id, through.services[0]).info.stops.map(({ m }) => m) } }) }
   }) }
 }
 
@@ -138,18 +139,20 @@ const HEAD = {
 export const turnoutSpans = (berths: readonly Berth[] | undefined, route: Pick<RouteGeometry, 'id' | 'isThrough' | 'lengthM'>): CitedLimit[] | undefined =>
   berths?.filter((berth) => berth.route === route.id && (berth.path === 'through') === route.isThrough).flatMap(({ turnouts: { kmh, spans } }) => spans.map(([fromM, toM]): CitedLimit => ({ route: route.id, fromM, toM: Math.min(toCm(route.lengthM), Math.max(toM, toCm(fromM + METHOD.minLowM))), kmh, source: INFERRED_CAP })))
 
+/** 停车点往前挪以前的那一份只有和现在不同才另写，旧录带照它放 */
+const withDrawn = (now: PathLimits, before: PathLimits): PathLimits => (JSON.stringify(now.rows) === JSON.stringify(before.rows) ? now : { ...now, drawnRows: before.rows })
 export function buildLimits({ network, routes }: Drivable = readDrivable()): LimitPack {
   const cited = existsSync(CITED_URL) ? JSON.parse(readFileSync(CITED_URL, 'utf8')) as CitedFile : null
   const citedOn = (id: string): readonly CitedLimit[] => cited?.limits.filter((limit) => limit.route === id) ?? []
-  const pathOf = ({ route, floors }: Pick<DrivablePath, 'route' | 'floors'>, topKmh: number, own = citedOn(route.id)): PathLimits => {
+  const pathOf = ({ route, floors }: Pick<DrivablePath, 'route' | 'floors'>, topKmh: number, own = citedOn(route.id), stopsM: readonly number[] = route.info.stops.map(({ m }) => m)): PathLimits => {
     const rows = applyCited(inferLimits(route, topKmh, floors), own, topKmh)
     const turnouts = turnoutSpans(network.berths, route)
     // 从车头进站台到车尾出站台。站站停的车没有不停的站；停站的快车进出站本来就到不了这么快
     const { lengthM } = fleetOf(route.id), padM = Math.max(0, METHOD.minLowM - lengthM) / 2
-    const passed = route.isThrough ? route.info.stops.slice(1, -1).map(({ m }): CitedLimit => ({ route: route.id, fromM: toCm(m - lengthM - padM), toM: toCm(m + padM), kmh: PASS_KMH, source: INFERRED_CAP })) : []
+    const passed = route.isThrough ? stopsM.slice(1, -1).map((m): CitedLimit => ({ route: route.id, fromM: toCm(m - lengthM - padM), toM: toCm(m + padM), kmh: PASS_KMH, source: INFERRED_CAP })) : []
     return { lengthM: toCm(route.lengthM), rows: capRows(rows, [...(turnouts ?? []), ...passed]) }
   }
-  const built = Object.fromEntries(routes.map(({ topKmh, through, ...main }): [string, RouteLimits] => [main.route.id, { topKmh, ...pathOf(main, topKmh), ...(through && { through: pathOf(through, topKmh) }), ...(citedOn(main.route.id).length > 0 && { former: pathOf(main, topKmh, []) }) }]))
+  const built = Object.fromEntries(routes.map(({ topKmh, through, ...main }): [string, RouteLimits] => [main.route.id, { topKmh, ...pathOf(main, topKmh), ...(through && { through: withDrawn(pathOf(through, topKmh, undefined, through.stopsM), pathOf(through, topKmh)) }), ...(citedOn(main.route.id).length > 0 && { former: pathOf(main, topKmh, []) }) }]))
   return { ...HEAD, sources: { ...HEAD.sources, ...FLOOR_SOURCES, ...cited?.sources }, network: network.hash, routes: built }
 }
 

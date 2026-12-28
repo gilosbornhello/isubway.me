@@ -63,6 +63,11 @@ function smooth(own: DataTexture): DataTexture {
   return own
 }
 
+/** 一棵树种下去的体形和大小 */
+export function crownOf({ x, z, eastWestM, species = speciesAt(x, z) }: Tree): { readonly pick: number; readonly form: number; readonly scale: number; readonly crownM: number } {
+  const pick = chance(Math.floor(x * 8), Math.floor(z * 8), 74), form = formOf(species, pick), { crownM } = kindOf(form), scale = Math.max(SCALE.least, Math.min(SCALE.most, eastWestM * SCALE.wider / crownM))
+  return { pick, form, scale, crownM: crownM * scale }
+}
 export function createGreen(uniforms: CityUniforms, sun: Point, quad: BufferGeometry): Green {
   const own = createGreenUniforms(tintsOf(SEASON)), textures: Texture[] = [], stands: Stand[] = []
   const oven = startGreenBake({ sunRad: Math.asin(sun.y), trees: cityRaw('city-trees') as CityTrees | undefined ?? null, season: SEASON }) // 格式由 city-trees.test.ts 查
@@ -107,10 +112,10 @@ export function createGreen(uniforms: CityUniforms, sun: Point, quad: BufferGeom
     },
     plant(trees, isReal = false, isSpare = false) {
       const at = new Float32Array(trees.length * 4), size = new Float32Array(trees.length * 4)
-      trees.forEach(({ x, z, eastWestM, baseM, tone, species = speciesAt(x, z) }, i) => {
-        const pick = chance(Math.floor(x * 8), Math.floor(z * 8), 74), form = formOf(species, pick), { crownM, heightM } = kindOf(form), scale = Math.max(SCALE.least, Math.min(SCALE.most, eastWestM * SCALE.wider / crownM))
+      trees.forEach((tree, i) => {
+        const { x, z, baseM, tone } = tree, { pick, form, scale, crownM } = crownOf(tree)
         at.set([x, z, baseM + hillAt({ x, z }), pick * 40 + (isSpare ? SPARE_TURN : 0)], i * 4)
-        size.set(!isReal && taken(x, z) ? NONE : [crownM * scale, heightM * scale, crownM * scale, form + Math.min(0.97, tone * 0.97)], i * 4)
+        size.set(!isReal && taken(x, z) ? NONE : [crownM, kindOf(form).heightM * scale, crownM, form + Math.min(0.97, tone * 0.97)], i * 4)
       })
       const beyondM = isSpare ? SPARE_M : undefined, lot = cards.add(at, size, beyondM)
       stands.push({ lot, shade: shades.add(at, size, beyondM), at, size, isReal })

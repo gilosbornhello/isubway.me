@@ -6,6 +6,8 @@ import { serviceOf, zonesOf } from './metro-traffic.ts'
 
 /** 短班、半班、整班各几个来回；环线是几圈。4 个来回、趟间歇十来分钟出自宁波的报道（news.cnnb.com.cn 2015-05-02），别处照用是推定 */
 export const SHIFT_ROUNDS = [1, 2, 4] as const
+/** 第一次上班开哪条线。有人开的线里一个来回最短的就是它的支线，闵行开发区到莘庄，约 55 分，全程高架。资料里没有在东川路折返的车，不编 */
+export const FIRST_SHIFT_LINE = '5'
 const REST_S = 600
 /** 查不到间隔时按几秒一趟。推定 */
 const SOME_S = 300

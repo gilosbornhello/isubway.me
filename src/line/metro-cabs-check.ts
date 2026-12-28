@@ -55,6 +55,12 @@ export function cabProblems(data: unknown, { lines }: Pick<ShanghaiNetwork, 'lin
     check(`${id} 的驾驶室`, line.cab, oneOf(CABS))
     check(`${id} 的车头`, line.front, oneOf(FRONTS))
     if (line.byHand !== undefined) check(`${id} 的手动情形`, line.byHand, isText)
+    if (isRecord(line.front) && line.front.leanM !== undefined && !(Math.abs(Number(line.front.leanM)) <= 0.4)) problems.push(`${id} 的车头收得太多`)
+    if (line.foldedBows !== undefined) check(`${id} 收着的受电弓`, line.foldedBows, (value) => isRecord(value) && Object.values(value).every((cars) => Array.isArray(cars) && cars.length > 0 && cars.every(isPositive)))
+    if (line.stand !== undefined) {
+      check(`${id} 的短车停法`, line.stand, isText)
+      if (!isRecord(line.stand) || !isText(line.stand.route) || !Array.isArray(line.stand.stations) || line.stand.stations.length === 0 || !line.stand.stations.every(isText)) problems.push(`${id} 的短车停法没写全`)
+    }
     if (line.later !== undefined) check(`${id} 的打算`, line.later, isText)
   }
   if (data.routes !== undefined && !isRecord(data.routes)) problems.push('交路说明的格式不对')

@@ -152,7 +152,7 @@ describe('司机手册', () => {
     await openBook(page)
     await click(page, '城市护照')
     assert.equal(await page.locator('.book-stamps .is-driven').count(), 1)
-    assert.match(await read(page, '.book-count'), /上海 1\/19.*一共盖了 2 个章/)
+    assert.match(await read(page, '.book-count'), /上海 1\/20.*一共盖了 2 个章/)
     assert.match(await read(page, '.book-trips'), /深圳 1\/17/)
     await shoot(page, 'l-城市护照')
     for (const size of [{ width: 844, height: 390 }, { width: 1440, height: 900 }]) {
@@ -160,7 +160,7 @@ describe('司机手册', () => {
       assert.equal(await page.locator('.book').evaluate((node) => node.scrollWidth <= node.clientWidth && [...node.querySelectorAll('.book-tab, .book-exit')].every((key) => { const box = key.getBoundingClientRect(); return box.left >= 0 && box.right <= innerWidth })), true, `${size.width}`)
       if (size.width === 844) await shoot(page, 'm-城市护照-手机')
     }
-    await page.locator('.book-stamps li', { hasText: '还差 1 段' }).getByRole('button').click()
+    await page.locator('.book-stamps li', { hasText: '还差 1 段' }).getByRole('button', { name: '1 号线，看差哪几段', exact: true }).click()
     assert.equal(await page.locator('.book-section:not([data-state="lit"])').count(), 1)
     await end()
   })

@@ -1,4 +1,5 @@
 import { limitAt, type MetroAtcEvent, type SpeedLimit } from './metro-atc.ts'
+import { powerOf, resistOf } from './metro-glide.ts'
 import type { MetroEvent, MetroRules, MetroSnapshot } from './metro.ts'
 import type { Sample } from './replay.ts'
 import { score, type ScoreCard, type ScoreReason } from './score.ts'
@@ -23,6 +24,8 @@ export interface MetroTrip {
   readonly limits: readonly SpeedLimit[]
   /** 整列车长 */
   readonly lengthM: number
+  /** 参考时分里，短区间少留余量，见 plannedRunS。不给就每段都留够 15 秒 */
+  readonly eased?: boolean | undefined
   /** 会变的限速，记曲线用。不给就是 limits */
   readonly live?: () => readonly SpeedLimit[]
   /** 这一站前面被耽误了，准点不扣分 */
@@ -123,14 +126,15 @@ export function idealRun(fromM: number, toM: number, { limits, lengthM }: Pick<M
   const caps: number[] = [0]
   for (let i = count - 1; i >= 0; i--) {
     const x = fromM + i * stepM, after = caps.at(-1) ?? 0, here = Math.max(1, Math.min(limitAt(limits, x, lengthM), limitAt(limits, x + stepM, lengthM)) / 3.6 - IDEAL_UNDER_MS)
-    caps.push(Math.min(here, Math.sqrt(after * after + 2 * rules.assistMs2 * stepM)))
+    caps.push(Math.min(here, Math.sqrt(after * after + 2 * (rules.assistMs2 + (rules.glide ? resistOf(rules, after) : 0)) * stepM)))
   }
   caps.reverse()
   let v = 0, seconds = 0
   const atS = [0]
   for (let i = 1; i <= count; i++) {
-    const speed = v / rules.topSpeedMs, power = v > rules.fullForceToMs ? rules.fullForceToMs / v : 1
-    const a = rules.startAccelMs2 * power - rules.rollingMs2 - rules.dragAtTopMs2 * speed * speed
+    const speed = v / rules.topSpeedMs, pull = rules.startAccelMs2 * powerOf(rules, v)
+    // 钢轮的两项分开减，次序不变，旧的参考时分才逐位相同
+    const a = rules.glide ? pull - resistOf(rules, v) : pull - rules.rollingMs2 - rules.dragAtTopMs2 * speed * speed
     const next = Math.min(caps[i] ?? 0, Math.sqrt(v * v + 2 * a * stepM))
     seconds += 2 * stepM / (v + next)
     atS.push(seconds)
@@ -140,22 +144,24 @@ export function idealRun(fromM: number, toM: number, { limits, lengthM }: Pick<M
 }
 /** 照限速理想驾驶要多久，秒。推定，不是时刻表 */
 export const idealRunS = (fromM: number, toM: number, trip: Pick<MetroTrip, 'limits' | 'lengthM'>, rules: MetroRules): number => idealRun(fromM, toM, trip, rules).atS.at(-1) ?? 0
-/** 参考时分，整秒 */
-export const plannedRunS = (idealS: number): number => Math.round(idealS + Math.max(SLACK_S, idealS * SLACK_SHARE))
+/** 参考时分，整秒。短区间大半在提速和刹车，巡航再慢也多用不了 15 秒，系统开就会早到；eased 时照上海各段按最慢巡航实走的用时取一条直线，90 秒以上仍是 15 秒。推定。磁浮一段就是全程，照 8% 会凭空多出四十秒，只留那 15 秒 */
+export const plannedRunS = (idealS: number, eased = false, { glide }: Pick<MetroRules, 'glide'> = {}): number => Math.round(idealS + (glide ? SLACK_S : Math.max(idealS * SLACK_SHARE, eased ? Math.min(SLACK_S, idealS * 0.4 - 21) : SLACK_S)))
 
 /** 系统巡航再慢也不低于限速的这么多，不然看着像在磨蹭。游戏约定 */
 export const LEAST_CRUISE = 0.8
 /** 按时刻表开时，不慢到这个程度就会站站早到。游戏约定 */
 export const LEAST_TIMED_CRUISE = 0.65
 const CRUISE_TRIES = 8
+/** 巡航只开到限速的 share 成，走到每一小段末尾用了多久。理想驾驶自己还要留 3 km/h，先加回去 */
+export const cruiseRun = (fromM: number, toM: number, { limits, lengthM }: Pick<MetroTrip, 'limits' | 'lengthM'>, rules: MetroRules, share: number): IdealRun =>
+  idealRun(fromM, toM, { limits: limits.map((own) => ({ ...own, kmh: own.kmh === 0 ? 0 : Math.min(own.kmh, own.kmh * share + 3) })), lengthM }, rules)
 /** 开往第几站的那一段，巡航开到限速的几成，正好用完参考时分。第一站没有，写 1 */
-export function cruiseShares({ stopsM, limits, lengthM }: Pick<MetroTrip, 'stopsM' | 'limits' | 'lengthM'>, rules: MetroRules, least = LEAST_CRUISE): number[] {
+export function cruiseShares({ stopsM, limits, lengthM, eased }: Pick<MetroTrip, 'stopsM' | 'limits' | 'lengthM' | 'eased'>, rules: MetroRules, least = LEAST_CRUISE): number[] {
   return stopsM.map((toM, i) => {
-    if (i === 0) return 1
+    if (i === 0 || rules.glide) return 1 // 磁浮照限速走满，早到的那几秒不算磨蹭
     const fromM = stopsM[i - 1] ?? 0
-    // 理想驾驶自己还要留 3 km/h，先加回去
-    const took = (share: number): number => idealRunS(fromM, toM, { limits: limits.map((own) => ({ ...own, kmh: own.kmh === 0 ? 0 : Math.min(own.kmh, own.kmh * share + 3) })), lengthM }, rules)
-    const wantS = plannedRunS(idealRunS(fromM, toM, { limits, lengthM }, rules))
+    const took = (share: number): number => cruiseRun(fromM, toM, { limits, lengthM }, rules, share).atS.at(-1) ?? 0
+    const wantS = plannedRunS(idealRunS(fromM, toM, { limits, lengthM }, rules), eased, rules)
     if (took(least) <= wantS) return least
     let slow = least, fast = 1
     for (let n = 0; n < CRUISE_TRIES; n++) { const middle = (slow + fast) / 2; if (took(middle) > wantS) slow = middle; else fast = middle }
@@ -165,7 +171,7 @@ export function cruiseShares({ stopsM, limits, lengthM }: Pick<MetroTrip, 'stops
 
 function scoreTrip(trip: MetroTrip, events: readonly SimEvent[], samples: readonly Sample[], rules: MetroRules): ScoreCard {
   const { stations, stopsM } = trip
-  const planned = stations.slice(1).map((_, i) => plannedRunS(idealRunS(stopsM[i] ?? 0, stopsM[i + 1] ?? 0, trip, rules)))
+  const planned = stations.slice(1).map((_, i) => plannedRunS(idealRunS(stopsM[i] ?? 0, stopsM[i + 1] ?? 0, trip, rules), trip.eased, rules))
   const scales = planned.map((runS) => Math.max(1, runS / USUAL_RUN_S))
   /** 长区间允许差得多一些：把实际相差的秒数按比例缩小，再交给同一套算法 */
   const timetable = planned.map((runS, i) => {

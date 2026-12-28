@@ -120,3 +120,33 @@ test('国铁引道半坡上碰到路，不硬落到路面：桥头没有台阶�
   assert.ok(at(-20).some(({ id, bridge }) => id === 1 && bridge) && at(-300).every(({ id, bridge }) => id !== 1 || !bridge))
   assert.ok(Math.min(...at(-700).map(({ y }) => y)) < 0.15, '落到地面以后的才是平交道口')
 })
+
+test('地铁场线：挨着正线并排的一段照正线的轨面，离开以后按千分之三十五以内往下走；国铁的不跟', () => {
+  // 正线在 x=0，轨面 9 米；场线并排 200 米，再斜着拐出去，落到地面
+  const metro = metroRoom([[{ x: 0, y: 9, z: 400 }, { x: 0, y: 9, z: -400 }]]), points = [{ x: 4, z: 200 }, { x: 4, z: 0 }, { x: 300, z: -600 }]
+  const lead = (owner?: string): MainTrack => ({ ...track(1, 0, 0, 0, { bridge: true, ...(owner && { owner }) }), points }), own = spotsBy({ ...bare, tracks: [lead('metro')], metro })
+  assert.ok(own.filter(({ x }) => x === 4).every(({ y }) => Math.abs(y - 9) < 1e-6), own.map(({ y }) => y.toFixed(1)).join())
+  own.slice(1).forEach((b, i) => { const a = own[i] ?? b; assert.ok(Math.abs(b.y - a.y) <= 0.0351 * Math.abs(b.m - a.m), `${a.m} 到 ${b.m} 米`) })
+  assert.ok(spotsBy({ ...bare, tracks: [lead()], metro }).some(({ x, y }) => x === 4 && Math.abs(y - 9) > 0.5))
+})
+
+test('地铁场线：库门是贴地的黑洞', () => {
+  const { boxes } = mainRailAround(planMainRail({ ...bare, tracks: [track(2, 0, -100, 100)], points: [{ id: 1, kind: 'door', at: { x: 0, z: 100 } }] }), { x: 0, z: 0 }), door = boxes.find(({ ink }) => ink === 'dark')
+  assert.deepEqual([door?.x, door?.y, door?.z], [0, 0, 100])
+})
+
+test('车场里停着的列车：只停在地铁自己的场线上，不擦旁边的股道，不堵路口，不上坡，不挨着正线', () => {
+  const yard = (gapM: number, own: Partial<MainTrack> = {}) => Array.from({ length: 12 }, (_, i) => track(i, i * gapM, -200, 200, { owner: 'metro', power: 'none', ...own })), parked = (data: Partial<MainRailData>) => planMainRail({ ...bare, tracks: yard(5), ...data }).parked
+  const own = parked({}), xs = own.flatMap(({ quads }) => quads.flatMap(({ corners }) => corners.map(({ x }) => x)))
+  assert.equal(own.length, 6)
+  // 每个角都落在某一股的中线两侧 1.5 m
+  assert.ok(xs.every((x) => Math.abs(Math.abs(x - Math.round(x / 5) * 5) - 1.5) < 0.01))
+  assert.ok(own.every(({ quads }) => quads.length === 30 && quads.every(({ corners }) => corners.every(({ y, z }) => y > RAIL_M && y < RAIL_M + 4 && Math.abs(z) < 190))))
+  assert.equal(parked({ tracks: yard(5).map(({ owner: _, ...rest }) => rest) }).length, 0)
+  assert.equal(parked({ tracks: yard(3) }).length, 0)
+  assert.equal(parked({ tracks: yard(5, { bridge: true }) }).length, 0)
+  assert.equal(parked({ roadsOn: ({ points: [a] }) => [-60, 60].map((z) => ({ x: a?.x ?? 0, z })) }).length, 0)
+  assert.ok(parked({ metro: metroRoom([[{ x: 3, y: RAIL_M, z: 400 }, { x: 3, y: RAIL_M, z: -400 }]]) }).every(({ at }) => Math.abs(at.x - 3) > 3.6))
+  const { quads } = mainRailAround(planMainRail({ ...bare, tracks: yard(5) }), { x: 30, z: 0 })
+  assert.equal(quads.filter(({ part }) => part === PART.car).length, 180)
+})

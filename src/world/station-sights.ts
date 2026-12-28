@@ -10,7 +10,7 @@ interface Tree { readonly crown: Finish; readonly tip: Finish; readonly highM: n
 const TRUNK = finish(0x6e5a48, 0.9)
 const TREES = {
   ginkgo: { crown: finish(0xd9a92b, 0.9), tip: finish(0xeac14c, 0.9), highM: 9.5, wideM: 2.1 },
-  cherry: { crown: finish(0xe7b3c2, 0.9), tip: finish(0xf3d2da, 0.9), highM: 6, wideM: 2.9 },
+  cherry: { crown: finish(0xe7b3c2, 0.9), tip: finish(0xf3d2da, 0.9), highM: 6, wideM: 2.2 },
   goldenrain: { crown: finish(0x7f9148, 0.9), tip: finish(0xc3694f, 0.9), highM: 15.6, wideM: 3.6 },
 } as const satisfies Record<string, Tree>
 const GRASS = finish(0x7f9a62, 0.95), LEAF = finish(0x5f8050, 0.95)
@@ -53,12 +53,14 @@ export function drawSights(kit: Kit, hall: Hall, paint: Paint): void {
   const { sights } = hall.design.style, lengthM = hall.toM - hall.fromM, isLeft = (hall.trackM ?? 0) < 0
   /** 站台、轨道往这一边最远伸到哪，再让开一点 */
   const outM = (k: -1 | 1): number => k * (Math.max(5, k * (hall.trackM ?? 0) + 2.9, k * (hall.bypassM ?? 0), k * (hall.across?.side ?? 0) * (hall.across?.farM ?? 0), ...hall.sides.map(({ side, farM }) => k * side * farM)) + 4.6), leftM = outM(-1), rightM = outM(1)
+  // 虹口足球场站的樱花夹在站台边和 7.1 米外的楼墙中间：树冠最宽 3.4 米半径，立在正中，两边都碰不到
+  const slimM = (k: number, i: number): number => (sights.includes('cherry') ? 0.4 * (speckle(i, 5) - 0.5) - 1.05 * k : 0.8 * (speckle(i, 5) - 0.5))
   for (const kind of ['ginkgo', 'cherry', 'goldenrain'] as const) if (sights.includes(kind)) {
     const everyM = kind === 'ginkgo' ? 7 : 8.5, count = Math.floor(lengthM / everyM), limbs = count > MANY_TREES ? 3 : 4
     for (let i = 0; i < count; i++) {
       const m = hall.fromM + (i + 0.5) * everyM, size = 0.86 + 0.28 * speckle(i, 3)
       // 右边靠车头的一段空着，跟车镜头从那里看过来
-      for (const [at, isShown] of [[leftM, isLeft || i % 2 === 0], [rightM, m < hall.stopM - lengthM * 0.5]] as const) if (isShown) drawTree(kit, m, at + 0.8 * (speckle(i, 5) - 0.5), hall.footAt(m), size, TREES[kind], limbs)
+      for (const [at, isShown] of [[leftM, isLeft || i % 2 === 0], [rightM, m < hall.stopM - lengthM * 0.5]] as const) if (isShown) drawTree(kit, m, at + slimM(Math.sign(at), i), hall.footAt(m), size, TREES[kind], limbs)
     }
   }
   if (sights.includes('arcade')) drawArcade(kit, hall, leftM - 1, paint)

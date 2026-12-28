@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { Box3, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, Vector3, type BufferGeometry, type Object3D } from 'three'
+import { resetCity } from '../../src/line/city-facts.ts'
 import { loadLine } from '../../src/line/load.ts'
 import { shapeOfTrain, lineCabOf, trainsOf } from '../../src/line/metro-cabs.ts'
 import type { ShanghaiNetwork } from '../../src/line/shanghai-schema.ts'
@@ -49,6 +51,14 @@ test('屏幕表：车速、目标速度、目标距离都写出来，距离条�
   assert.ok(Math.abs(find(gauge.object, 'needle-limit').rotation.z + needleAngle(40, 140)) < 1e-9, '量程跟着车，不跟着限速')
 })
 
+test('屏幕表：目标超过一万米也照实写，不停在 9999；第五位不出屏幕、不压着别的字', () => {
+  const gauge = createScreenGauge(materials, glyphs), far = (aheadM: number) => { gauge.update({ speedKmh: 297, limitKmh: 300, topKmh: 430, aim: { kmh: 300, target: { kmh: 0, aheadM } } } as unknown as CabReading); return digits(gauge.object, 10, 1) + digits(gauge.object, 6, 4) } // 只给屏幕用到的几样
+  assert.deepEqual([29061.4, 14850, 10000, 9999.6, 9999, 318, 0].map(far), ['29061', '14850', '10000', '10000', '9999', '318', '0'])
+  const { position } = (find(gauge.object, 'readout') as Mesh<BufferGeometry>).geometry.attributes, x = (quad: number) => [0, 1, 2, 3].map((k) => position?.getX(quad * 4 + k) ?? NaN)
+  assert.ok(Math.min(...x(10)) > -0.166, '出了屏幕')
+  assert.ok(Math.max(...x(10)) <= Math.min(...x(6)) + 1e-4, '第五位压着第四位')
+})
+
 test('屏幕装得进原来放表的地方，网格数不比双针表多', () => {
   const dial = createConsole(materials, glyphs), screen = createConsole(materials, glyphs, createScreenGauge), box = new Box3()
   for (const name of ['bezel', 'face']) box.union(new Box3().setFromObject(find(screen.object, name), true))
@@ -93,6 +103,57 @@ test('六种车头：都不超出让给前脸的地方，块数不多，伸出�
   }
   const outs = (['view', 'blunt', 'upright', 'glass', 'slant', 'fast'] as const).map(outOf)
   assert.ok(outs.every((out, i) => out < 1.38 && (i === 0 || out > (outs[i - 1] ?? 0))), outs.join())
+})
+
+test('车头的小差别：只动前窗上沿往上，不动车灯和下半截；应急门多两道缝；收得再多也不缩进车体', () => {
+  const plainFace = finish(0, 1), look = Object.fromEntries(['body', 'teal', 'under', 'roof', 'screen', 'mask', 'lamp'].map((key) => [key, plainFace])) as unknown as FrontLook
+  const drawn = (kind: FrontKind, cut?: { readonly leanM?: number; readonly hasDoor?: boolean }) => { const out: string[] = [], points: (readonly [number, number, number])[] = []; drawFront((corners) => { out.push(JSON.stringify(corners)); points.push(...corners) }, kind, { halfM: 1.5, topM: 3.8, cut }, look); return { out, points } }
+  /** 前脸在前窗上沿伸出多少 */
+  const topOut = (kind: FrontKind, y: number, leanM?: number) => Math.max(...drawn(kind, leanM === undefined ? undefined : { leanM }).points.filter((at) => at[1] === y).map((at) => -at[2]))
+  assert.ok(Math.abs(topOut('blunt', 3) - topOut('blunt', 3, 0.22) - 0.22) < 1e-9)
+  assert.ok(Math.abs(topOut('fast', 2.86, -0.25) - topOut('fast', 2.86) - 0.25) < 1e-9)
+  const low = (leanM: number) => drawn('blunt', { leanM }).out.filter((quad) => (JSON.parse(quad) as number[][]).every(([, y = 9]) => y <= 1.86))
+  assert.deepEqual(low(0.22), low(0))
+  assert.ok(drawn('blunt', { leanM: 0.4 }).points.every(([, , z]) => z <= 1e-9))
+  const plain = new Set(drawn('glass').out), door = drawn('glass', { hasDoor: true }).out.filter((quad) => !plain.has(quad)).map((quad) => JSON.parse(quad) as [number, number, number][])
+  const doorXs = door.flat().map(([x]) => x)
+  assert.ok(Math.abs(Math.min(...doorXs) + 0.4) < 1e-9 && Math.abs(Math.max(...doorXs) - 0.4) < 1e-9)
+  // 前窗下沿有个折角，门缝要在那里断开，两头都露在面外
+  assert.ok(door.length >= 4 && door.every((quad) => !(Math.min(...quad.map(([, y]) => y)) < 1.52 && Math.max(...quad.map(([, y]) => y)) > 1.52)))
+  assert.deepEqual(['15', '18'].map((line) => lineCabOf(line).front.hasDoor), [true, true])
+  assert.deepEqual(['3', '5', '6', '8', '17'].map((line) => [lineCabOf(line).front.value, Math.sign(lineCabOf(line).front.leanM ?? 0)]), [['slant', 0], ['blunt', 1], ['blunt', 1], ['blunt', 1], ['fast', -1]])
+})
+
+test('别的城市的车头和第一批一样：六类车头一个角都没动，资料里也没有上海才写的几项；中缝只在上海折着贴', () => {
+  // 照第一批 6eea170fe 的代码算出来的指纹。变了就是动到了别的城市
+  const before = { upright: '15b48df835ee4e5e', slant: '50b319befd2f7844', blunt: '0997aa4b599d7f2a', glass: '4440cdf011d21b29', fast: 'a20bdd643b327fc4', view: '52156250b622acf6' }
+  const look = Object.fromEntries(['body', 'teal', 'under', 'roof', 'screen', 'mask', 'lamp'].map((k) => [k, { ...finish(0, 1), k }])) as unknown as FrontLook
+  const drawn = (kind: FrontKind) => { const out: unknown[] = []; drawFront((corners, face) => out.push([corners, (face as unknown as { readonly k: string }).k]), kind, { halfM: 1.5, topM: 3.8 }, look); return out }
+  const inShanghai = drawn('blunt').length
+  for (const id of ['beijing', 'guangzhou', 'moscow', 'newyork', 'shenzhen', 'tokyo']) try {
+    const cabs = JSON.parse(readFileSync(new URL(`../../data/${id}/metro-cabs.json`, import.meta.url), 'utf8')) as { readonly lines: Readonly<Record<string, { readonly front: object }>> }
+    resetCity({ id, files: {} })
+    for (const [kind, sum] of Object.entries(before)) assert.equal(createHash('sha256').update(JSON.stringify(drawn(kind as FrontKind))).digest('hex').slice(0, 16), sum, `${id} ${kind}`)
+    assert.equal(drawn('blunt').length, inShanghai - 1)
+    for (const [line, own] of Object.entries(cabs.lines)) assert.ok(!('leanM' in own.front) && !('hasDoor' in own.front) && !('foldedBows' in own), `${id} ${line}`)
+  } finally { resetCity() }
+})
+
+test('16 号线车顶的受电弓收着：在资料写的那几节，低低地趴在车顶；别的线没有', () => {
+  const [six, pair] = trainsOf('16-longyang-road-to-dishui-lake').map((train) => shapeOfTrain(train, '16')), path = { frame, supply: 'third-rail' } as unknown as Parameters<typeof createExteriorTrain>[4]
+  assert.deepEqual([six?.folded, pair?.folded], [[3, 4], [1, 3, 4, 6]])
+  assert.equal(shapeOfTrain(trainsOf('17-hongqiao-railway-station-to-xicen')[0] ?? assert.fail(), '17').folded, undefined)
+  const shape = six ?? assert.fail(), train = createExteriorTrain(frame, shape, new MeshBasicMaterial(), false, path), origin = frame.at(12_600), mesh = train.pantographs
+  train.place(12_700, 0, origin)
+  assert.ok(mesh instanceof InstancedMesh && mesh.count === 2)
+  const matrix = new Matrix4(), cars = train.cars()
+  for (const [i, nth] of [3, 4].entries()) {
+    mesh.getMatrixAt(i, matrix)
+    const bow = new Vector3(0, 1, 0).applyMatrix4(matrix), car = cars[nth - 1] ?? assert.fail(), base = new Vector3().applyMatrix4(car.matrix)
+    const highM = bow.distanceTo(base) - shape.heightM
+    assert.ok(highM > 0.2 && highM < 0.45, `${highM}`)
+  }
+  train.dispose()
 })
 
 test('44 条交路的每种车都排得开：全长不变，两列连着开时中间多两个车头、门不落在车钩上', () => {

@@ -12,6 +12,7 @@ import type { MetroNetwork } from '../line/shanghai-schema.ts'
 import { laidBeside, laidTracks } from '../line/round-tracks.ts'
 import { resample, type Flat } from './city-geometry.ts'
 import type { TrackHeights } from './city-heights.ts'
+import { berthsOf } from '../line/stop-marks.ts'
 
 // 示意的楼给真的让地方：楼画全了的片区整片让，只有零星几栋的，压着真楼和真路的那几栋让。
 
@@ -80,8 +81,10 @@ function toSegment(x: number, z: number, { a, b }: Pick<Piece, 'a' | 'b'>): numb
   const dx = b.x - a.x, dz = b.z - a.z, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz || 1)))
   return Math.hypot(x - a.x - dx * t, z - a.z - dz * t)
 }
+/** 楼压没压着轨道；awayM 是一点离桥边、站台和站房多远，最多答到 mostM */
+export type OnTrack = ((body: Body) => boolean) & { awayM(x: number, z: number, mostM: number): number }
 /** 量的是每一股轨道，所以三线、四线和道岔自然按最外侧那股算 */
-export function* tracksOf({ hash, tracks, routes, stationTracks = [] }: Pick<MetroNetwork, 'tracks' | 'routes' | 'stationTracks'> & { readonly hash?: string | undefined }, heights: TrackHeights, standAt: (route: string, station: string) => Stand = standOf): Generator<void, (body: Body) => boolean> {
+export function* tracksOf({ hash, tracks, routes, stationTracks = [] }: Pick<MetroNetwork, 'tracks' | 'routes' | 'stationTracks'> & { readonly hash?: string | undefined }, heights: TrackHeights, standAt: (route: string, station: string) => Stand = standOf): Generator<void, OnTrack> {
   const cells = new Map<number, Piece[]>(), runs: Piece[][] = [], shut: { readonly piece: Piece; readonly mates: ReadonlySet<number> }[] = [], seen = new Set<number>(), raw = cityRaw('metro-fleets') as Fleets | undefined, { cellM, stepM, lineM } = NEAR // 格式由 metro-fleet.ts 查
   /** 这些点往外 far 米碰到的格子。行列合成一个数，全网几万段，拼文字太慢 */
   const cellsBy = (points: Ring, far: number): number[] => {
@@ -103,7 +106,7 @@ export function* tracksOf({ hash, tracks, routes, stationTracks = [] }: Pick<Met
   for (const { id, opposite, tracks: own, stops, loop } of routes) {
     const mates = new Set(routes.find((other) => other.id === opposite)?.tracks)
     const heightAt = heights.along(id), longM = raw?.fleets[raw.routes[id] ?? '']?.lengthM.value ?? 186, behindM = Math.ceil(longM) + 4, aheadM = Math.max(10, Math.min(18, Math.round(longM / 10)))
-    const middleM = (aheadM - behindM) / 2, stands = stops.map(({ m, station }) => ({ at: m, middleY: heightAt(m + middleM), ...standAt(id, station) }))
+    const middleM = (aheadM - behindM) / 2, stands = berthsOf({ id, stops }, behindM, aheadM).map(({ stopM: m, station }) => ({ at: m, middleY: heightAt(m + middleM), ...standAt(id, station) }))
     /** 停车点往前 d 米，左右各让多远 */
     const zoneM = (d: number, { middleY, side, isIsland }: typeof stands[number], isOwn: boolean): Reach => {
       if (d < -behindM - stepM || d > aheadM + stepM) return [lineM, lineM]
@@ -163,12 +166,22 @@ export function* tracksOf({ hash, tracks, routes, stationTracks = [] }: Pick<Met
     const moreM = run.map((piece) => { piece.run = undefined; const gapM = gapOf(piece, () => true); return gapM > 0.3 && gapM < NEAR.pairM ? NEAR.pairM - gapM : 0 })
     run.forEach((piece, i) => { const byM = Math.max(...moreM.slice(Math.max(0, i - NEAR.easeN), i + NEAR.easeN + 1)); if (byM > 0) piece.reach = [Math.max(piece.reach[0], lineM + byM), Math.max(piece.reach[1], lineM + byM)] })
   }
-  return (body) => {
+  /** 楼看在 b 的哪一侧 */
+  const sideOf = ({ x, z }: Flat, { a, b }: Piece): 0 | 1 => ((z - a.z) * (b.x - a.x) < (x - a.x) * (b.z - a.z) ? 0 : 1)
+  const awayM = (x: number, z: number, mostM: number): number => {
+    let least = mostM
+    for (const key of cellsBy([{ x, z }], mostM)) for (const piece of cells.get(key) ?? []) {
+      if (piece.run) widen(piece.run)
+      least = Math.min(least, Math.max(0, toSegment(x, z, piece) - piece.reach[sideOf({ x, z }, piece)]))
+    }
+    return least
+  }
+  return Object.assign((body: Body): boolean => {
     const { outer } = body, near = [...new Set(cellsBy(outer, NEAR.partM).flatMap((key) => cells.get(key) ?? []))], spots = near.length ? samples(outer) : []
     for (const { run } of near) if (run) widen(run)
     const isBy = ({ x, z }: Flat, { a, b }: Piece, far: number): boolean => isNearSegment(x, z, a.x, a.z, b.x, b.z, far)
     // 中间：轨道从屋里开始或到头，外框离它再远也不画
-    if (near.some((piece) => { const { a, b, reach } = piece; return spots.some((p) => isBy(p, piece, reach[(p.z - a.z) * (b.x - a.x) < (p.x - a.x) * (b.z - a.z) ? 0 : 1])) || isWithin(outer, a) })) return true
+    if (near.some((piece) => { const { a, reach } = piece; return spots.some((p) => isBy(p, piece, reach[sideOf(p, piece)])) || isWithin(outer, a) })) return true
     // 外框让开了，墙上伸出来的阳台、雨篷还可能够到桥边和车：高度对得上的也不画
     const close = near.filter((piece) => spots.some((p) => isBy(p, piece, lineM + NEAR.partM)))
     return close.length > 0 && wallGroups(body, 0).some(({ data, outX, outZ }) => {
@@ -178,7 +191,7 @@ export function* tracksOf({ hash, tracks, routes, stationTracks = [] }: Pick<Met
       }
       return false
     })
-  }
+  }, { awayM })
 }
 
 /** loaded 是已经读好的几格。街道目录里写着楼画全了的，格子没读好也让，不然远处会冒出一排示意高楼；其余没读好的照样画示意的；水、湿地和树林除外，那里等读完也没有楼 */

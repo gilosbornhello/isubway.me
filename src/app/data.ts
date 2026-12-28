@@ -1,5 +1,6 @@
 import { loadLine, loadVehicle, toLineData, toVehicleData, type LineData, type VehicleData } from '../line/load.ts'
 import type { Line } from '../line/schema.ts'
+import { loosen } from '../line/tight.ts'
 
 /** file 是没读到或没通过校验的那个文件，供界面说明 */
 export class PackageError extends Error {
@@ -23,7 +24,7 @@ export async function loadPackages({ lineUrl, vehicleUrl }: { readonly lineUrl: 
     try {
       const response = await fetchFile(url)
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
-      return await parse(await response.json())
+      return await parse(loosen(await response.json()))
     } catch (error) {
       throw new PackageError(url, error)
     }

@@ -35,9 +35,6 @@ export const LINE_LEVELS_M = [500, 1000, 1400, 12_000] as const
 const OFF_K = 1 / 4000
 
 export interface StationSpot extends Flat { readonly id: string; readonly line: string; readonly name: string; readonly y: number }
-export interface AsideSpot extends Flat { readonly line: string; readonly name: string }
-/** 标在线路的这一处：靠外一半，周围空 */
-const ASIDE_AT = 0.62
 type LineRibbon = Ribbon & { readonly points: readonly Point[] }
 type Network = Pick<ShanghaiNetwork, 'lines' | 'separateLines' | 'routes' | 'tracks' | 'stations' | 'hash'>
 
@@ -48,8 +45,9 @@ export function stationSpots(network: Network, routes: ShanghaiRoutes, heights: 
     for (const routeId of own) {
       const route = routes.route(routeId), stop = route.info.stops.find(({ station }) => station === id)
       if (!stop) continue
-      const { x, z } = route.poseAt(stop.m)
-      return [{ id, line, name: names.get(id) ?? id, x, z, y: heights.along(routeId)(stop.m) }]
+      // 地图上的点标在站台正中的多，车头停的地方在站台一头，标站用原来的点
+      const own = route.stop(id), m = own.m - own.aheadM, { x, z } = route.poseAt(m)
+      return [{ id, line, name: names.get(id) ?? id, x, z, y: heights.along(routeId)(m) }]
     }
     return []
   }))
@@ -58,8 +56,6 @@ export function stationSpots(network: Network, routes: ShanghaiRoutes, heights: 
 export interface NetworkLines {
   readonly group: Group
   readonly spots: readonly StationSpot[]
-  /** 单列的线（磁浮）标在哪里。它们没有站名，只标线名 */
-  readonly asides: readonly AsideSpot[]
   /** 沿全部线路隔一段取一点，标签靠它躲开线路 */
   readonly samples: readonly Spot[]
   /** 单独突出一条，null 是一视同仁 */
@@ -97,11 +93,6 @@ export function createNetworkLines({ network, routes, heights, uniforms }: { rea
   }
 
   const lines: LineUniforms = { chosen: { value: -1 }, presence: { value: 1 } }, spots = stationSpots(network, routes, heights)
-  const asides = network.separateLines.flatMap(({ id, name, routes: [first] }): AsideSpot[] => {
-    if (!first) return []
-    const route = routes.route(first), { x, z } = route.poseAt(route.lengthM * ASIDE_AT)
-    return [{ line: id, name: name.zh, x, z }]
-  })
   // 上下行离得近，取一边就够；同一处只留一点
   const samples = [...new Map([...under, ...open].flatMap(({ points }) => resample(points, SAMPLE_M, (a, b, t) => ({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, y: 0 }))).map((p) => [`${Math.round(p.x / SAMPLE_M)},${Math.round(p.z / SAMPLE_M)}`, { x: p.x, y: 0, z: p.z }])).values()]
   const materials = [metroMaterial(uniforms, lines, true), metroMaterial(uniforms, lines, false), stopMaterial(uniforms, lines)] as const
@@ -122,7 +113,7 @@ export function createNetworkLines({ network, routes, heights, uniforms }: { rea
   }
   const meshes = geometries.map((geometry, i) => add(geometry, materials[i] ?? materials[2], 100 + i))
   return {
-    group, spots, asides, samples,
+    group, spots, samples,
     highlight(line) { lines.chosen.value = line === null ? -1 : tags.get(line) ?? -1 },
     setPresence(presence, eyeM = 0) {
       lines.presence.value = presence

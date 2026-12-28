@@ -22,7 +22,7 @@ for (const { id, name } of CITIES) test(`${name}：每条线的车速上限和�
     await openEntry(entry ?? assert.fail(`${id} 没有入口`), read)
   }
   const network = id === 'shanghai' ? JSON.parse(await readFile(new URL('../../data/shanghai/network.json', import.meta.url), 'utf8')) as Awaited<ReturnType<typeof loadNetwork>> : await loadNetwork(read), { lines, separateLines } = network
-  // 上海磁浮单列，只能看、没有速度表；八通线、大兴线查贯通过来的车
+  // 上海磁浮的资料单独一份，另在 maglev-data.test.ts 查；八通线、大兴线查贯通过来的车
   assert.deepEqual(separateLines.map((own) => own.id), id === 'shanghai' ? ['maglev'] : [])
   for (const line of lines) assert.ok(routesFor(network, line.id).length > 0, `${line.id} 没有交路`)
   for (const { id: route } of lines.flatMap((line) => routesFor(network, line.id))) {
@@ -34,9 +34,10 @@ for (const { id, name } of CITIES) test(`${name}：每条线的车速上限和�
   }
 })
 
-test('140 以下照旧，160 的车用 0 到 180；最大的表刻度分得匀，数字隔得开', () => {
+test('140 以下照旧，160 的车用 0 到 180，磁浮用 0 到 450；刻度分得匀，数字隔得开', () => {
   assert.deepEqual([60, 80, 90, 100, 110, 120, 135, 140, 160].map(dialMaxKmh), [90, 90, 120, 120, 140, 140, 140, 180, 180])
-  assert.equal(scaleOf(180).at(-1), 180)
+  assert.equal(dialMaxKmh(430), 450)
+  for (const most of [180, 450]) assert.equal(scaleOf(most).at(-1), most)
   // 每 20 写一个数，相邻两个至少隔 22 度，三位数不会碰到
   assert.ok(GAUGE.sweepDeg / 180 * 20 > 22)
 })

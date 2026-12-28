@@ -18,9 +18,9 @@ export interface Mate {
   readonly points: readonly (readonly [m: number, speedKmh: number, atS: number])[]
 }
 
-/** 同一趟：交路、起讫、停法、车、开法、天气和按不按时刻表都一样。路上有事的不比 */
-export const mateKeyOf = ({ route, service, from, to, train, mode, sky }: Pick<TripSetup, 'route' | 'service' | 'from' | 'to' | 'train' | 'mode' | 'sky'>, isTimed: boolean): string =>
-  [route, service ?? 'all', from, to, train, mode, sky.weather, isTimed ? 'timed' : 'free'].join('|')
+/** 同一趟：交路、起讫、停法、车、开法、天气、停车点和按不按时刻表都一样。停车点挪之前的那一遍另存，不和现在的比，也不盖掉。路上有事的不比 */
+export const mateKeyOf = ({ route, service, from, to, train, mode, sky, isMoved }: Pick<TripSetup, 'route' | 'service' | 'from' | 'to' | 'train' | 'mode' | 'sky' | 'isMoved'>, isTimed: boolean): string =>
+  [route, service ?? 'all', from, to, train, mode, sky.weather, isTimed ? 'timed' : 'free', ...(isMoved ? ['moved'] : [])].join('|')
 
 const wasOnTime = ({ plan, fact }: StopRecord): boolean => plan?.arriveS != null && fact.arriveS !== null && isOnTime(fact.arriveS - plan.arriveS)
 /** 按限速开的照成绩单；轻松开但按时刻表的，照准点的站占几成 */

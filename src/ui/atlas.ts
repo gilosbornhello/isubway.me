@@ -27,20 +27,8 @@ export interface AtlasActions extends ZoomActions {
   /** 点了角上的「资料来源」 */
   readonly onSources: () => void
 }
-/** 不能坐车漫游、只看资料的线 */
-export interface SeparateInfo {
-  readonly id: string
-  readonly name: string
-  /** 两端停靠点之间沿线多长 */
-  readonly betweenM: number
-  /** lines 是在这一头能换的线 */
-  readonly ends: readonly { readonly name: string; readonly lines: readonly string[] }[]
-  readonly structures: readonly { readonly structure: Structure; readonly lengthM: number }[]
-  readonly notes: readonly string[]
-}
 export interface AtlasOptions {
   readonly network: Pick<ShanghaiNetwork, 'lines' | 'routes' | 'stations' | 'drivable'>
-  readonly separate: readonly SeparateInfo[]
   /** 线路颜色，写成 #rrggbb */
   readonly colourOf: (line: string) => string
   readonly rates: readonly number[]
@@ -76,7 +64,7 @@ const words = text.atlas
 /** 站很近时才报到 10 米以内 */
 const roundM = (m: number) => (m < 1000 ? words.metres(Math.round(m / 10) * 10) : words.kilometres(m / 1000))
 
-export function openAtlas(root: HTMLElement, { network, separate, colourOf, rates, credit: credited }: AtlasOptions, actions: AtlasActions): AtlasView {
+export function openAtlas(root: HTMLElement, { network, colourOf, rates, credit: credited }: AtlasOptions, actions: AtlasActions): AtlasView {
   const names = new Map(network.stations.map(({ id, name }) => [id, name.zh])), nameOf = (id: string) => names.get(id) ?? id
   const drivable = new Set(network.drivable.map(({ line }) => line)), { lines } = network
   const slider = createZoomSlider(actions), labels = createLabelLayer(), credit = createCredit(actions.onSources)
@@ -85,13 +73,6 @@ export function openAtlas(root: HTMLElement, { network, separate, colourOf, rate
 
   // ---- 选线 ----
   const chips = new Map(lines.map((line) => [line.id, chipOf(line)]))
-  /** 单列的线放在最后，虚线框，按下去只打开资料，不换掉正在漫游的线 */
-  const asides = separate.map((info) => {
-    const chip = button(words.short(info.id, info.name), 'atlas-chip is-separate', () => openSeparate(page, info, credited, actions.onSources))
-    chip.setAttribute('aria-label', words.separateLine(info.name))
-    chip.setAttribute('aria-haspopup', 'dialog')
-    return chip
-  })
   function chipOf({ id, name }: MetroLine): HTMLButtonElement {
     const chip = button(words.short(id, name.zh), 'atlas-chip', () => actions.onLine(id))
     chip.style.setProperty('--line', colourOf(id))
@@ -105,7 +86,7 @@ export function openAtlas(root: HTMLElement, { network, separate, colourOf, rate
   const drive = button(words.drive, 'menu-primary atlas-drive', actions.onDrive)
   const panel = el('aside', 'atlas-panel',
     el('header', 'atlas-head', el('h1', '', words.title), button(words.exit, 'menu-secondary atlas-exit', actions.onExit)),
-    el('div', 'atlas-lines', ...chips.values(), ...asides), el('p', 'atlas-legend', words.legend),
+    el('div', 'atlas-lines', ...chips.values()), el('p', 'atlas-legend', words.legend),
     el('div', 'atlas-named', title, metro), grade, drive, routes, stops)
   panel.setAttribute('aria-label', words.choose)
 
@@ -224,21 +205,4 @@ export function openAtlas(root: HTMLElement, { network, separate, colourOf, rate
     labels: labels.show,
     close: () => page.remove(),
   }
-}
-
-/** 单列线路的资料，盖在漫游页上，关掉就回到原处 */
-function openSeparate(page: HTMLElement, { name, betweenM, ends, structures, notes }: SeparateInfo, credited: Credit, onSources: () => void): void {
-  const credit = createCredit(onSources, ''), of = words.separate
-  credit.set(credited)
-  const row = (term: string, value: string) => [el('dt', '', term), el('dd', '', value)]
-  const close = openDialog(page, 'sources atlas-aside', name, [
-    button(of.close, 'menu-secondary sources-close', () => close()),
-    el('p', 'atlas-aside-why', of.why),
-    el('dl', '',
-      ...ends.flatMap(({ name: end, lines }, i) => row(of.end(i), of.change(end, lines))),
-      ...row(of.length, words.kilometres(betweenM / 1000)),
-      ...row(of.structure, structures.map(({ structure, lengthM }) => `${words.structure[structure]} ${words.kilometres(lengthM / 1000)}`).join('，')),
-      ...notes.flatMap((note) => row(of.note, note))),
-    el('p', '', of.unknown), credit.node,
-  ], () => close())
 }

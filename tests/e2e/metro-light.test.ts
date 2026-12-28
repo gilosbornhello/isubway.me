@@ -29,7 +29,8 @@ async function keep(name: string, shot: LightShot): Promise<string> {
 /** 按钮和表之间没有字的台面；刻度上的 0 和 10，不含会反光的表圈和指针；车窗正中 */
 const DESK: Patch = { x: 0.365, y: 0.72, w: 0.03, h: 0.22 }, DIAL: Patch = { x: 0.425, y: 0.8, w: 0.035, h: 0.07 }, WINDOW: Patch = { x: 0.3, y: 0.1, w: 0.4, h: 0.4 }
 const LINE_1 = '1-xinzhuang-to-fujin-road', LINE_3 = '3-shanghai-south-railway-station-to-north-jiangyang-road'
-const TUNNEL: LightShot = { route: LINE_1, station: '1/xujiahui', byM: -500, distanceM: 0, kmh: 40 }
+// 停车点往前挪了 93 m，这里多退 93 m，看的还是原来那段隧道；灯隔 10 m 一盏，挪 3 m 就会从两次取样当中漏过去
+const TUNNEL: LightShot = { route: LINE_1, station: '1/xujiahui', byM: -593, distanceM: 0, kmh: 40 }
 /** 1 号线出莘庄方向的地面段，进洞的地方在这座站后面 */
 const OPEN: LightShot = { route: LINE_3, station: '3/hongkou-football-stadium', byM: -300, distanceM: 0, kmh: 40 }
 

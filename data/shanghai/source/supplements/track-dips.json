@@ -1,0 +1,41 @@
+{
+ "schema": "itrain.track-dips/1",
+ "note": "轨道在公路桥底下过、照平常的高度会碰着桥的地方，轨面压低一截再慢慢放回去。at 是最低的一处，x 东 z 南，m。谁在上面照地图；高度和坡全是推定，算式写在每一条的 how 里。",
+ "sources": {
+  "osm-huadong": {
+   "title": "南六公路立交压过磁浮的四条路和两股磁浮的 bridge、layer 标签：OpenStreetMap 上海提取包",
+   "publisher": "Geofabrik GmbH",
+   "url": "https://download.geofabrik.de/asia/china/shanghai/shanghai-261224.osm.pbf",
+   "date": "2026-12-24",
+   "accessed": "2026-12-27",
+   "scope": "公开，来自地图：路 303192872、303192874、303193669、586003439 都写 bridge=yes、layer=2，磁浮 230069187、299283039 都写 bridge=yes、layer=1，公路在上。没有查到照片或文字佐证，将来有了再改",
+   "licence": "ODbL 1.0，© OpenStreetMap contributors",
+   "level": "public"
+  },
+  "gou-2007": {
+   "title": "苟智平：高速磁浮线路平纵面设计参数的建议",
+   "publisher": "交通运输工程与信息学报，第 5 卷第 4 期",
+   "url": "https://jtgc.cbpt.cnki.net/portal/journal/portal//client/paper/preview?cache=false&filePath=history/Editor/2021/0504/jtgc/6bb8f41b-8c20-4b83-90ee-5c3789377189.pdf",
+   "date": "2007-12",
+   "accessed": "2026-12-27",
+   "scope": "最大坡度建议取 10%；竖向加速度凸坡不超过 0.6、凹坡不超过 1.2 m/s²，时速 300 km 时竖曲线半径凸坡 11574 m、凹坡 5787 m。是论文建议，不是上海磁浮线的实际设计值",
+   "licence": "只引用事实",
+   "level": "public"
+  }
+ },
+ "dips": [
+  {
+   "name": "南六公路立交",
+   "ways": [299283039, 230069187],
+   "at": [23249, 4231],
+   "lowM": 6.6,
+   "usualM": 11,
+   "speedKmh": 300,
+   "sagMs2": 0.6,
+   "crestMs2": 0.3,
+   "above": { "value": "road", "level": "public", "source": "osm-huadong" },
+   "height": { "level": "inferred", "source": "gou-2007" },
+   "how": "桥面最低 12.60 m，梁厚 1.80 m，桥底 10.80 m。车顶在梁顶以上 3.35 m（公开车高 4.2 减裙边 0.85），悬浮抬高 0.01 m。10.80 − 6.60 − 3.35 − 0.01 = 0.84 m 余量。再低不行：50 m 外有一条匝道从梁下过，净高 4.5 加梁高 2.2，那里轨面要 6.7 m。竖向加速度取论文上限的一半，凹坡 0.6、凸坡 0.3 m/s²，时速 300 km 时半径 11574 和 23148 m；两头各 553 m 放回 11 m，最陡 1.6%"
+  }
+ ]
+}

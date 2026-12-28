@@ -26,7 +26,7 @@ import { bridgeShadeMaterial, groundDepthMaterial, parcelCode, roadMaterial, sha
 import { trackLooksOf } from './power-supply.ts'
 import { METRO_LOW_M, metroRoom } from './main-rail-metro.ts'
 import { createNearRail, metroBeside, metroCover, type NearRail } from './main-rail-near.ts'
-import { createTrackHeights, type Roof, type TrackHeights } from './city-heights.ts'
+import { trackHeights, type Roof, type TrackHeights } from './city-heights.ts'
 import { buildLandmarks, type LandmarkPlace } from './city-landmarks.ts'
 import { Pen } from './city-landmarks-pen.ts'
 import { createCityUniforms, PALETTE, rgb, SLOT_POINTS, solidMaterial, type CityUniforms } from './city-material.ts'
@@ -53,14 +53,14 @@ import { createStreets, type StreetLayer } from './city-streets.ts'
 import { standPier } from './street-piers.ts'
 import { ownBridges } from './bridge-style.ts'
 import { drawSpanCables, drawSpans } from './span-bridges.ts'
-import { HERE } from './city-style.ts'
+import { BUILT, HERE } from './city-style.ts'
 import { cutRibbons, cutRuns, holeGeometry, keepsCutsOpen, trenchGeometry } from './city-cut.ts'
 import { holeMaterial, trenchMaterial } from './city-cut-paint.ts'
 import { coverShare } from './cover-fit.ts'
-import { createLineMap, deckBodies, deckMaterial, deckPiers, type DeckLine } from './street-deck.ts'
+import { awayFromDecks, createLineMap, deckBodies, deckMaterial, deckPiers, type DeckLine } from './street-deck.ts'
 import { plantTrees } from './city-trees.ts'
 import { createTrackRoom, lowTracks } from './street-clear.ts'
-import { bridgeRuns, bridgeShades, coarse, HIGH_DECKS, levelled, metroDecks, openTracks, piersAlong, simplified, thinned, verges, withLanes } from './city-viaducts.ts'
+import { bridgeRuns, bridgeShades, coarse, HIGH_DECKS, levelled, metroDecks, metroRamps, openTracks, piersAlong, simplified, thinned, verges, wetSpots, withLanes } from './city-viaducts.ts'
 
 // 城市静态部分的总装：地面、水、绿地、道路、楼、树和地标。路面高度为 0，坐标 x 东、z 南。
 // 搭建分成很多小步，由调用方每帧给几毫秒，正在开的车不会顿住。
@@ -117,6 +117,8 @@ export interface City {
   streets(): StreetLayer | null
   /** 真实街道已经摆上了几格 */
   realTiles(): number
+  /** 是哪几格，空格隔开。画面照它在画布上留个记号，浏览器用例拿去和目录对 */
+  readonly tilesUsed: string
   /** 细楼，给测试和核对用 */
   readonly buildings: Pick<BuildingHerd, 'count' | 'partScale' | 'meshes'>
   /** 镜头正对的地方旁边画着国铁股道没有，有没有地图没写接触网的。没有画就是 null */
@@ -184,6 +186,8 @@ const HIGH_SIGHT_M = 3000
 const ORDER = { sky: -100, hole: -95, ground: -90, parcel: -86, area: -80, edge: -79.5, water: -79.4, street: -78, road: -77, shade: -72, shadow: -70, contact: -69, groundDepth: -60, raised: 1 } as const
 
 /** 什么也看不见的范围：坐在隧道里时用 */
+/** 树不进这几样 */
+const WET: ReadonlySet<Cover> = new Set(['sea', 'landmark', 'water'])
 const NOWHERE: Sight = { exact: [[0, 0, 0, -1]], ample: [[0, 0, 0, -1]] }
 
 const smoothstep = (from: number, to: number, value: number) => { const t = Math.max(0, Math.min(1, (value - from) / (to - from))); return t * t * (3 - 2 * t) }
@@ -282,6 +286,8 @@ export function createCity({ network, city, corridor: mapped, streets: tiles = n
   const isSketch = ({ x, z }: Flat): boolean => !(tiles?.covers(x, z) ?? false)
 
   function* steps(): Generator<Pause | void> {
+    buildings.paintSigns()
+    yield
     const sky = add(new IcosahedronGeometry(1, 2), own(skyMaterial(earth)), ORDER.sky)
     sky.frustumCulled = false
     // 楼影记好以后一次压暗
@@ -325,7 +331,7 @@ export function createCity({ network, city, corridor: mapped, streets: tiles = n
     sights = own(createSightLayer(uniforms, places, shadowAreas(landmarkPen, 0, uniforms.sun?.value as Vector3), { paving: ORDER.street - 0.5, shadow: ORDER.contact + 1.5 })) // createCityUniforms 里总有 sun
     group.add(...sights.objects)
     yield
-    heights = createTrackHeights(network, rise)
+    heights = yield* trackHeights(network, rise)
     yield
     if (rise && hasOpenCuts) {
       digCuts(heights, rise)
@@ -338,7 +344,8 @@ export function createCity({ network, city, corridor: mapped, streets: tiles = n
     if (shores.length > 0) farDecks.push(addSheet(ribbonGeometry(shores.map((points): Ribbon => ({ points, halfM: 0, color: [1, 1, 1] }))), own(shoreMaterial(earth)), ORDER.water + 0.05))
     yield
     const mask = createCityMask(city, corridor, network)
-    isClear = clearOf(mask, yield* tracksOf(network, heights))
+    const onTrack = yield* tracksOf(network, heights)
+    isClear = clearOf(mask, onTrack)
     yield
     const surveyed = mappedBlocks(corridor, mask, streets.map(({ points }) => pathPoints(points)))
     masses.push(addMany(surveyed, 'mapped'))
@@ -356,7 +363,8 @@ export function createCity({ network, city, corridor: mapped, streets: tiles = n
       roads: [...bridgeTraffic(bridge.roads, BRIDGE_CARS_ID), ...traffic, ...deckLines.filter(isDriven)], decks: deckLines, rails, ...laidRoofs(network, heights ? rise : undefined), overs,
     })
     group.add(streets3d.group)
-    if (tiles && heights) { const open = openTracks(network, heights); nearRail = createNearRail({ tiles, uniforms, coverAt: metroCover(open), besideAt: metroBeside(open), metro: metroRoom(openTracks(network, heights, METRO_LOW_M)), isShown: isClear }); group.add(nearRail.mesh) }
+    yield
+    if (tiles && heights) { const open = openTracks(network, heights); nearRail = createNearRail({ tiles, uniforms, coverAt: metroCover(open), besideAt: metroBeside(open), metro: metroRoom(openTracks(network, heights, METRO_LOW_M, undefined, !BUILT)), isShown: isClear }); group.add(nearRail.mesh) }
     yield
     trees.push(...addChunks((yield* plantTrees({ city, corridor, rivers, mask, real: surveyed })).filter(isSketch), 'tree', TREE.chunkM, TREE.least))
     yield
@@ -368,9 +376,11 @@ export function createCity({ network, city, corridor: mapped, streets: tiles = n
     done = Math.max(done, doneAfter)
     addParcels(parcels.filter(isSketch))
     const { nearCells } = blocks, solidOnly = createCityMask({ ...city, rivers: [], parks: [], expressways: roads }, { ...corridor, roads: [], parks: [], water: treelessAreas() }, network), barred: readonly Cover[] = ['sea', 'river', 'water', 'landmark', 'road']
+    // 上海的树照画出来的桥边、站台和站房让，别的城照旧按遮罩整条让
+    const deckAwayM = awayFromDecks(deckLines), spareM = (x: number, z: number, mostM: number): number => (railRoom.touches({ x, z }, 0.5) || WET.has(solidOnly.coverAt(x, z, 4.5)) ? 0 : Math.min(onTrack.awayM(x, z, mostM), deckAwayM({ x, z }, mostM)))
     const offTrack = createCityMask(city, corridor, { tracks: [] })
     greenery = createGreenery({
-      green, tiles, mask: { ...solidOnly, isInLake, isOnRail: (x, z, marginM) => (railRoom.walk ?? railRoom).touches({ x, z }, marginM), coverAt: (x, z, marginM = 0) => (railRoom.touches({ x, z }, marginM) || overs.some(({ lift }) => lift({ x, z }) > 0.5) ? 'track' : solidOnly.coverAt(x, z, marginM)) }, cellsNear: nearCells, trails: createTrails({ rivers, bridges: railLines, piers: HERE?.bridges ? [] : pierBlocks }), fixed: plots, material: own(plotMaterial(earth)), orders: [ORDER.area, ORDER.water],
+      green, tiles, mask: { ...solidOnly, isInLake, ...(isShanghai() && { spareM }), isOnRail: (x, z, marginM) => (railRoom.walk ?? railRoom).touches({ x, z }, marginM), coverAt: (x, z, marginM = 0) => (railRoom.touches({ x, z }, marginM) || overs.some(({ lift }) => lift({ x, z }) > 0.5) ? 'track' : solidOnly.coverAt(x, z, marginM)) }, cellsNear: nearCells, trails: createTrails({ rivers, bridges: railLines, piers: HERE?.bridges ? [] : pierBlocks }), fixed: plots, material: own(plotMaterial(earth)), orders: [ORDER.area, ORDER.water],
       isOpen: (x, z, reachM) => beside.coverAt(x, z, reachM) === 'open',
       // 江边和桥下本来就挨着江、挨着轨道，只让开街面和水
       isBeside: (x, z) => !barred.includes(offTrack.coverAt(x, z, 0)) && !plan.touches(x, z, 0.3),
@@ -400,9 +410,12 @@ export function createCity({ network, city, corridor: mapped, streets: tiles = n
     const color: Rgb = rgb(PALETTE.deck), railBridges = bridgeRuns(tracks), sun = uniforms.sun?.value as Vector3 // createCityUniforms 里总有
     const ramps = bridgeRamps(bridge), { frame, detail } = bridgeGeometry(bridge), steel = own(solidMaterial(uniforms))
     const thin = (lines: readonly (readonly Point[])[]) => lines.map((line) => thinned(line))
-    const ownRails = yield* ownBridges(tracks, thinned, HERE?.bridges && heights ? openTracks(network, heights, METRO_LOW_M) : []), rails = ownRails?.decks ?? metroDecks(thin(railBridges), color), allDecks = [...rails, ...ramps.decks]
+    // 引道先只给上海画：没有自己楼房样子的城就是上海，别的城照旧
+    const ownRails = yield* ownBridges(tracks, thinned, HERE?.bridges && heights ? openTracks(network, heights, METRO_LOW_M) : []), rails = ownRails?.decks ?? [...metroDecks(thin(railBridges), color), ...(BUILT ? [] : metroRamps(tracks, color, wetSpots(network, rise?.waters ?? [])))], allDecks = [...rails, ...ramps.decks]
+    yield // 桥面是最重的一样，自己占一步
     const deckSheet = (list: readonly Deck[], isFromAbove = false): Mesh => addSheet(withLanes(deckGeometry(list, isFromAbove), list, rails.length), solid)
     const deck = deckSheet(allDecks)
+    yield
     nearDecks.push(addSheet(deckBodies(raised), own(deckMaterial(uniforms))))
     addSheet(ribbonGeometry(bridgeRoads(bridge, rgb(PALETTE.road))), own(roadMaterial(uniforms, { leastPx: 0, isRaised: true })), ORDER.raised)
     // 主桥不揭开：列车从侧面就看得见
@@ -416,7 +429,7 @@ export function createCity({ network, city, corridor: mapped, streets: tiles = n
     // 桥下种树是上海的做法，别的城底下就是街
     vergeLines.push(...verges(thin(tracks)).filter(({ color: [, under] }) => !ownRails || under === 0))
     if (!ownRails) railLines.push(...railBridges)
-    overhead = createLineMap([...deckLines.map(({ points }) => points), ...railBridges])
+    overhead = createLineMap<Point>([...deckLines.map(({ points }) => points), ...railBridges])
     // 过江大桥几条桥面并排又高，各投一片影子会叠成一大块黑，只留股道的
     const shades = [...raised.filter(({ points }) => !points.some(isHeld)).flatMap(({ points }) => bridgeShades(thin(bridgeRuns([points])), points[0]?.halfM ?? DECK.halfM, sun)), ...bridgeShades(thin(railBridges), 4, sun)], dark = own(bridgeShadeMaterial(uniforms))
     const shadeSheet = (list: readonly Ribbon[]): Mesh => addSheet(ribbonGeometry(list), dark, ORDER.shade)
@@ -424,7 +437,7 @@ export function createCity({ network, city, corridor: mapped, streets: tiles = n
     // 高处用的几档到镜头真升上去才搭，进场不等它
     makeHighDeck = (level) => [deckSheet(coarse(allDecks, level), true), shadeSheet(shades.map((shade) => ({ ...shade, points: simplified(shade.points.map(({ x, z }) => ({ x, y: 0, z })), level.offM) })))]
     yield
-    pierBlocks.push(...ownRails?.piers ?? piersAlong(railBridges, { topM: 2, wideM: 2.4, thickM: 1.8 }).flatMap((pier, i) => { const spot = pierPlan?.far.get(i); return spot ? standPier(pier, spot) : spot === null ? [] : [pier] }).filter((pier) => !bridge.carries(pier)), ...piersAlong(bridgeRuns(ramps.piersOn), { topM: 1.2, wideM: 3.4, thickM: 1.6 }), ...(yield* deckPiers(raised, tracks, stops)).filter((pier) => !isUnderSpan(pier) && !isHeld(pier) && !isGap(pier)))
+    pierBlocks.push(...ownRails?.piers ?? piersAlong(railBridges, { topM: 2, wideM: 2.4, thickM: 1.8, isEach: pierPlan?.isEach ?? false }).flatMap((pier, i) => { const spot = pierPlan?.far.get(i); return spot ? standPier(pier, spot) : spot === null ? [] : [pier] }).filter((pier) => !bridge.carries(pier)), ...piersAlong(bridgeRuns(ramps.piersOn), { topM: 1.2, wideM: 3.4, thickM: 1.6 }), ...(yield* deckPiers(raised, tracks, stops)).filter((pier) => !isUnderSpan(pier) && !isHeld(pier) && !isGap(pier)))
     piers.push(...addChunks(pierBlocks, 'pier', (HERE?.bridges ? THIN_PIER : PIER).chunkM))
     yield
   }
@@ -445,11 +458,11 @@ export function createCity({ network, city, corridor: mapped, streets: tiles = n
   }
   /** 已经读好的真实街道里的楼，按格子摆上、撤下。同一处的示意楼跟着让开 */
   const realHomes = new Map<StreetTile, Lot>()
-  let loading: StreetTile | null = null, hasMore = false, isWanting = false, isHidden = true, isClear: ReturnType<typeof clearOf> | undefined
+  let tilesUsed = '', loading: StreetTile | null = null, hasMore = false, isWanting = false, isHidden = true, isClear: ReturnType<typeof clearOf> | undefined
   function arrangeReal(source: StreetTiles, focus: Flat, workMs: number): void {
     const awayM = ({ box: [west, north, east, south] }: StreetTile) => Math.hypot(Math.max(west - focus.x, focus.x - east, 0), Math.max(north - focus.z, focus.z - south, 0))
     // 近的先备
-    const here = [...source.near(focus.x, focus.z, STREETS.wantM)].sort((a, b) => awayM(a) - awayM(b)), settle = (tile: StreetTile) => { buildings.yieldTo(takenBy(source, [...realHomes.keys()].filter((own) => own !== loading)), tile.box) }
+    const here = [...source.near(focus.x, focus.z, STREETS.wantM)].sort((a, b) => awayM(a) - awayM(b)), settle = (tile: StreetTile) => { buildings.yieldTo(takenBy(source, [...realHomes.keys()].filter((own) => own !== loading)), tile.box); tilesUsed = [...realHomes.keys()].filter((own) => own !== loading).map(({ key }) => key).join(' ') }
     for (const [tile, lot] of realHomes) if (!here.includes(tile)) { buildings.drop(lot); realHomes.delete(tile); if (loading === tile) loading = null; settle(tile) }
     // 一次备一格，分几帧做；备好了真楼才出来，示意的同一帧让开
     loading ??= here.find((tile) => !realHomes.has(tile)) ?? null
@@ -560,6 +573,7 @@ export function createCity({ network, city, corridor: mapped, streets: tiles = n
   return {
     group, uniforms, places, bridge, buildings,
     realTiles: () => realHomes.size - (loading ? 1 : 0),
+    get tilesUsed() { return tilesUsed },
     get heights() { return heights },
     keepsCutsOpen: hasOpenCuts,
     get progress() { return isBuilt ? 1 : Math.min(0.99, done / STEPS) },

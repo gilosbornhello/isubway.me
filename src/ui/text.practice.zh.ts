@@ -29,6 +29,8 @@ export const practiceText = {
   card: {
     tries: (now: number, all: number) => `第 ${now} 次，共 ${all} 次`, last: (m: number | null) => (m === null ? '上次停偏太多' : `上次${signed(m)}`), first: '稳稳停准',
     eco: (kwh: number) => `已用 ${kwh.toFixed(2)} 度`, smooth: (rough: number) => `颠簸 ${rough.toFixed(2)}`, ontime: (s: number) => (s >= 0 ? `还剩 ${Math.ceil(s)} 秒` : `晚了 ${Math.ceil(-s)} 秒`),
+    /** 照现在的车速一直开，到站早几秒 */
+    ahead: (s: number) => `，照这样开${Math.abs(s) < 3 ? '正好' : `约${s > 0 ? '早' : '晚'} ${Math.abs(s)} 秒`}`,
     limit: (runS: number, mostS: number) => `走了 ${Math.floor(runS)} 秒，最多 ${Math.floor(mostS)} 秒`, plan: (s: number) => `计划 ${s} 秒`,
   },
   say: {
@@ -40,7 +42,7 @@ export const practiceText = {
 
   result: {
     again: '再来一次', back: '换一种练习', home: '回首页',
-    newBest: '这是最好的一次', best: (words: string) => `最好：${words}`, unsaved: '这台设备现在存不下成绩。',
+    newBest: '这是最好的一次', first: '第一次，记下了。', best: (words: string) => `最好：${words}`, unsaved: '这台设备现在存不下成绩。',
     miss: { overrun: '停过了站，这次不算。', slow: '到得太晚，这次不算。' } satisfies Record<Miss, string>,
     late: (s: number) => `比最多的时间晚了 ${s.toFixed(0)} 秒。`,
     took: (runS: number, plannedS: number) => `走了 ${runS.toFixed(0)} 秒，参考 ${plannedS} 秒。`,
@@ -67,7 +69,7 @@ export const practiceText = {
     way: { GoA3: '平时自动开，车上有人', GoA4: '平时自动开，车上不用有人' } satisfies Partial<Record<WayId, string>>,
     tag: (way: string, level: string) => `${way}（${level}）`,
     best: (total: number) => `最好 ${total} 分`,
-    platform: { boarding: '乘客正在上下车。', late: '还有人赶着上车，等一等。', clear: '站台上没有人赶车了，可以关门。' },
+    platform: { boarding: '乘客正在上下车。', late: '还有人赶着上车，等一等。', clear: '没有人赶车了，可以关门。按 R。' },
     needless: '现在没有事，不用接手。按“交还系统”，让列车自己开。',
     result: {
       title: '值守', total: (total: number) => `${total} 分`, best: (total: number) => `最好 ${total} 分`,

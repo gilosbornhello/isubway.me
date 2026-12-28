@@ -1,16 +1,18 @@
 import { Group, InstancedBufferAttribute, InstancedMesh, Matrix4, Sphere, Vector3, type Material } from 'three'
+import { isShanghai } from '../line/city-facts.ts'
 import type { DoorSide } from '../line/metro-doors.ts'
 import type { CityUniforms } from './city-material.ts'
 import { createLampHalos, type HaloTrain } from './exterior-halos.ts'
 import { isMateClear, SIGHT_M, TROUGH, type ExteriorPath } from './exterior-path.ts'
-import { block, drawCabEnd, panel, type ExteriorShape, type PlacedCar } from './exterior-train.ts'
+import { block, drawCabEnd, isBeamTrain, panel, type ExteriorShape, type PlacedCar } from './exterior-train.ts'
 import type { Section } from './frame.ts'
+import { railKit } from './rail-kit.ts'
 import { MATE_CELL_M } from './rail-mate.ts'
-import { DOOR, layoutTrain, skirtOf, TRAIN } from './station.ts'
+import { doorOf, layoutTrain, skirtOf, TRAIN, type Car } from './station.ts'
 import { createSurfaceMesh, type Corner, type Pen } from './track-mesh.ts'
 
 // 路上别的车：对向来车和前车。形体比自己那列简单，一种车一次绘制：前脸、门扇和车身在同一份形体里，
-// 每节车带四个数，说明要哪一头的前脸、门开多少、画出几分。位置全由外面给的里程和轨道算出。
+// 每节车带四个数，说明要哪一头的前脸、两侧的门各滑开几米、画出几分。位置全由外面给的里程和轨道算出。
 // 只记一件事：眼前这趟对向的车出不出现。刚看得见时定下，开出视线以前不改，车才不会在镜头里凭空冒出来、不见。
 
 /** 同时最多画几趟 */
@@ -68,11 +70,21 @@ export interface OtherTrains {
 // ---- 形体 ----
 
 const PART = { body: 0, front: 1, rear: 2, leaf: 3 } as const
-const QUADS = 420
+const QUADS = 420, BEAM_QUADS = 640
 
-/** 一节车，坐标和 exterior-train.ts 一样。u 记着是哪一部分，着色器照它挪 */
-function drawOther(pen: Pen, lengthM: number, doors: readonly number[], shape: ExteriorShape): void {
-  const tagged = (part: number): Pen => (a, b, c, d, face) => { const own = (corner: Corner): Corner => ({ ...corner, uv: [part, 0] }); pen(own(a), own(b), own(c), own(d), face) }
+const leafOf = (side: -1 | 1, by: -1 | 1): number => PART.leaf + (side > 0 ? 2 : 0) + (by > 0 ? 1 : 0)
+/** 同一份形体摆成头一节、最后一节时，前后各挪多少 */
+type Shift = readonly [front: number, rear: number]
+/** 一节车，坐标和 exterior-train.ts 一样。u 记着是哪一部分，v 和 m 记着摆成头尾两节时挪多少，着色器照它挪：每扇门照 shifts，车端往里收 insetM */
+function drawOther(pen: Pen, base: Car, doors: readonly number[], shape: ExteriorShape, shifts: readonly Shift[], insetM: number): void {
+  const lengthM = base.rearM - base.frontM, door = doorOf(shape), endM = lengthM / 2 - 0.5, tagged = (part: number, [front, rear]: Shift = [0, 0]): Pen => (a, b, c, d, face) => {
+    const isNose = part === PART.front || part === PART.rear, own = (corner: Corner): Corner => {
+      const [, , z] = corner.at, isEnd = Math.abs(z) > endM
+      return { ...corner, uv: [part, isNose || z < -endM ? insetM : isEnd ? 0 : front], m: isNose || z > endM ? -insetM : isEnd ? 0 : rear }
+    }
+    pen(own(a), own(b), own(c), own(d), face)
+  }
+  if (isBeamTrain(shape)) { railKit().drawOther({ body: tagged(PART.body), front: tagged(PART.front), rear: tagged(PART.rear), leaf: (side, by) => tagged(leafOf(side, by)) }, base, shape); return }
   const body = tagged(PART.body), half = shape.widthM / 2, z0 = 0.12 - lengthM / 2, z1 = lengthM / 2 - 0.12, skirtM = skirtOf(shape), top = shape.heightM
   /** 侧面一块，由前到后、由下到上，朝外 */
   const wall = (to: Pen, side: -1 | 1, from: number, till: number, y0: number, y1: number, face: Parameters<Pen>[4], proudM = 0): void => {
@@ -82,14 +94,15 @@ function drawOther(pen: Pen, lengthM: number, doors: readonly number[], shape: E
   }
   for (const side of [-1, 1] as const) {
     for (const [y0, y1, face] of [[skirtM, 1.5, TRAIN.body], [1.5, 1.555, TRAIN.teal], [1.555, 1.95, TRAIN.body], [1.95, 2.82, TRAIN.glass], [2.82, 3.12, TRAIN.body]] as const) wall(body, side, z0, z1, y0, y1, face)
-    wall(body, side, z0, (doors[0] ?? z1) - DOOR.widthM / 2, 1.95, 2.82, TRAIN.body, 0.004)
-    wall(body, side, (doors.at(-1) ?? z0) + DOOR.widthM / 2, z1, 1.95, 2.82, TRAIN.body, 0.004)
-    doors.forEach((z) => {
-      wall(body, side, z - DOOR.widthM / 2 - 0.5, z + DOOR.widthM / 2 + 0.5, 1.95, 2.82, TRAIN.body, 0.008)
-      wall(body, side, z - DOOR.widthM / 2, z + DOOR.widthM / 2, DOOR.bottomM, DOOR.topM, TRAIN.inside, 0.014)
+    wall(tagged(PART.body, shifts[0]), side, z0, (doors[0] ?? z1) - door.widthM / 2, 1.95, 2.82, TRAIN.body, 0.004)
+    wall(tagged(PART.body, shifts.at(-1)), side, (doors.at(-1) ?? z0) + door.widthM / 2, z1, 1.95, 2.82, TRAIN.body, 0.004)
+    doors.forEach((z, i) => {
+      const body = tagged(PART.body, shifts[i])
+      wall(body, side, z - door.widthM / 2 - 0.5, z + door.widthM / 2 + 0.5, 1.95, 2.82, TRAIN.body, 0.008)
+      wall(body, side, z - door.widthM / 2, z + door.widthM / 2, door.bottomM, door.topM, TRAIN.inside, 0.014)
       for (const by of [-1, 1] as const) {
-        const leaf = tagged(PART.leaf + (side > 0 ? 2 : 0) + (by > 0 ? 1 : 0)), from = Math.min(z, z + by * DOOR.leafM), to = from + DOOR.leafM
-        wall(leaf, side, from + 0.012, to - 0.012, DOOR.bottomM - 0.04, DOOR.topM + 0.04, TRAIN.leaf, 0.03)
+        const leaf = tagged(leafOf(side, by), shifts[i]), from = Math.min(z, z + by * door.leafM), to = from + door.leafM
+        wall(leaf, side, from + 0.012, to - 0.012, door.bottomM - 0.04, door.topM + 0.04, TRAIN.leaf, 0.03)
         wall(leaf, side, from + 0.012, to - 0.012, 1.5, 1.555, TRAIN.teal, 0.034)
         wall(leaf, side, from + 0.11, to - 0.11, 1.72, 2.84, TRAIN.glass, 0.034)
       }
@@ -103,7 +116,7 @@ function drawOther(pen: Pen, lengthM: number, doors: readonly number[], shape: E
     panel(body, isBack ? [b, a, d, c] : [a, b, c, d], TRAIN.under)
   }
   block(body, [-half + 0.25, half - 0.25], [skirtM - 0.4, skirtM + 0.02], [-lengthM / 2 + 6.2, lengthM / 2 - 6.2], TRAIN.under)
-  block(body, [-half + 0.4, half - 0.4], [0.9, 3.2], [-lengthM / 2 - 0.13, z0], TRAIN.under) // 风挡只画前面一半，后面一半是后一节的
+  if (!shape.isSplit) block(body, [-half + 0.4, half - 0.4], [0.9, 3.2], [-lengthM / 2 - 0.13, z0], TRAIN.under) // 风挡只画前面一半，后面一半是后一节的
   for (const by of [-1, 1]) {
     const z = by * (lengthM / 2 - 3.6)
     for (const side of [-1, 1]) block(body, [side * 0.92 - 0.13, side * 0.92 + 0.13], [0.03, 0.82], [z - 1.55, z + 1.55], TRAIN.under)
@@ -114,25 +127,31 @@ function drawOther(pen: Pen, lengthM: number, doors: readonly number[], shape: E
 
 /** 车体材质在顶点里多做的一步：收起用不着的前脸，挪开门扇。exterior.ts 拼进去 */
 export const OTHER_VERTEX = {
-  head: 'attribute vec4 car; varying float vShown;',
-  body: `vShown = car.w; if (uv.x > ${PART.leaf - 0.5}) at.z += (mod(uv.x, 2.0) < 0.5 ? 1.0 : -1.0) * ${DOOR.slideM.toFixed(2)} * (uv.x < ${PART.leaf + 1.5} ? car.y : car.z);
-        else if (uv.x > 0.5 && abs(uv.x - car.x) > 0.5) at.xyz = vec3(0.0);`,
+  head: 'attribute vec4 car; attribute float chainM; varying float vShown;',
+  body: `vShown = car.w; if (uv.x > ${PART.leaf - 0.5}) at.z += (mod(uv.x, 2.0) < 0.5 ? 1.0 : -1.0) * (uv.x < ${PART.leaf + 1.5} ? car.y : car.z);
+        else if (uv.x > 0.5 && abs(uv.x - car.x) > 0.5) at.xyz = vec3(0.0);
+        at.z += car.x > 1.5 ? chainM : car.x > 0.5 ? uv.y : 0.0;`,
 } as const
 /** 出现、撤掉时一点一点地画，不透明的车不用另排次序 */
 export const OTHER_FRAGMENT = { head: 'varying float vShown;', body: 'if (vShown < 1.0 && fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584)))) > vShown) discard;' } as const
 
-interface Fleet { readonly mesh: InstancedMesh; readonly car: InstancedBufferAttribute; readonly cars: readonly { readonly frontM: number; readonly rearM: number; readonly cab: 'front' | 'rear' | null }[]; readonly baseM: number }
+interface Fleet { readonly mesh: InstancedMesh; readonly car: InstancedBufferAttribute; readonly cars: readonly { readonly frontM: number; readonly rearM: number; readonly cab: 'front' | 'rear' | null; /** 形体从头到尾多长，正中离这节车的正中多远 */ readonly longM: number; readonly offM: number }[]; readonly slideM: number }
 
 function createFleet(shape: ExteriorShape, material: Material): Fleet {
-  const { cars, doors } = layoutTrain(shape), base = cars.find(({ cab }) => cab === null) ?? cars[0]
+  const { cars, doors, bodyFrontM } = layoutTrain(shape), { carPitchM } = shape, base = cars.find(({ cab }) => cab === null) ?? cars[0]
   if (!base) throw new Error('编组是空的')
-  const baseM = base.rearM - base.frontM, middleM = (base.frontM + base.rearM) / 2, surface = createSurfaceMesh(QUADS, material)
-  surface.refill({ x: 0, y: 0, z: 0 } as Section, new Sphere(), (pen) => drawOther(pen, baseM, doors.filter((m) => m > base.frontM && m < base.rearM).map((m) => m - middleM), shape))
+  // 门照固定间隔排的车，头尾两节和中间的一样摆，只把车端往里收；别的车整节对正，门各自挪到位。
+  // 别的城市还没有画站台门，头尾两节照旧借中间那节的门位，一处也不挪
+  const baseM = base.rearM - base.frontM, surface = createSurfaceMesh(isBeamTrain(shape) ? BEAM_QUADS : QUADS, material), spots = cars.map((car, i) => {
+    const middleM = (car.frontM + car.rearM) / 2, offM = carPitchM ? (i + 0.5) * carPitchM - middleM : 0, longM = carPitchM ? car.rearM - car.frontM : baseM, scale = (car.rearM - car.frontM) / longM
+    return { ...car, longM, offM, doors: doors.filter((m) => m > car.frontM && m < car.rearM).map((m) => (m - middleM) / scale - offM) }
+  }), doorsOf = (car = base): readonly number[] => spots.find(({ frontM }) => frontM === car.frontM)?.doors ?? [], own = doorsOf(), front = doorsOf(cars[0]), rear = doorsOf(cars.at(-1))
+  surface.refill({ x: 0, y: 0, z: 0 } as Section, new Sphere(), (pen) => drawOther(pen, base, own, shape, isShanghai() ? own.map((m, i) => [(front[i] ?? m) - m, (rear[i] ?? m) - m]) : [], carPitchM ? bodyFrontM : 0))
   const mesh = new InstancedMesh(surface.mesh.geometry, material, cars.length * MOST_OTHERS), car = new InstancedBufferAttribute(new Float32Array(cars.length * MOST_OTHERS * 4), 4)
   mesh.geometry.setAttribute('car', car)
   mesh.name = 'other-trains'
   mesh.frustumCulled = false
-  return { mesh, car, cars, baseM }
+  return { mesh, car, cars: spots, slideM: doorOf(shape).slideM }
 }
 
 // ---- 摆放 ----
@@ -181,7 +200,7 @@ const isInBox = ({ mate }: ExteriorPath, way: OtherTrain['way'], m: number | nul
 
 export function createOtherTrains(path: ExteriorPath, material: Material, uniforms: CityUniforms): OtherTrains {
   const group = new Group(), fleets = new Map<string, Fleet>(), halos = createLampHalos(uniforms, { widthM: 3 }, MOST_OTHERS)
-  const matrix = new Matrix4(), right = new Vector3(), up = new Vector3(), back = new Vector3(), { mate, groundY, frame } = path
+  const matrix = new Matrix4(), shift = new Matrix4(), right = new Vector3(), up = new Vector3(), back = new Vector3(), { mate, groundY, frame } = path
   /** 看得见的对向车，出不出现 */
   const allowed = new Map<string, boolean>()
   let clear: { readonly atM: number; readonly seenM: number; readonly isClear: boolean } | null = null
@@ -233,7 +252,7 @@ export function createOtherTrains(path: ExteriorPath, material: Material, unifor
         if (last.length >= MOST_OTHERS) break
         const fleet = fleetOf(train), placed: PlacedCar[] = [], from = used.get(fleet) ?? 0
         let n = from, first: PlacedCar | null = null, rear: PlacedCar | null = null
-        for (const { frontM: a, rearM: b, cab } of fleet.cars) {
+        for (const { frontM: a, rearM: b, cab, longM: fullM, offM } of fleet.cars) {
           const nose = spotOf(path, train.way, train.frontM - a, frontM), end = spotOf(path, train.way, train.frontM - b, frontM)
           if (!nose || !end) continue
           const [t0, t1] = shownOf(path, train.way, train.frontM - a, train.frontM - b, frontM) ?? [0, 1], cutAt = (t: number) => ({ x: nose.x + (end.x - nose.x) * t, y: nose.y + (end.y - nose.y) * t, z: nose.z + (end.z - nose.z) * t }), head = cutAt(t0), tail = cutAt(t1)
@@ -251,9 +270,9 @@ export function createOtherTrains(path: ExteriorPath, material: Material, unifor
           placed.push(car)
           if (cab === 'front') first ??= car
           if (cab === 'rear') rear = car
-          back.set(1, 1, (b - a) * (t1 - t0) / fleet.baseM)
-          fleet.mesh.setMatrixAt(n, matrix.scale(back))
-          fleet.car.setXYZW(n, cab === 'front' ? PART.front : cab === 'rear' ? PART.rear : 0, train.doorSide === 'right' ? 0 : train.door, train.doorSide === 'left' ? 0 : train.door, train.shown)
+          back.set(1, 1, car.lengthM / fullM)
+          fleet.mesh.setMatrixAt(n, matrix.scale(back).multiply(shift.makeTranslation(0, 0, offM)))
+          fleet.car.setXYZW(n, cab === 'front' ? PART.front : cab === 'rear' ? PART.rear : 0, train.doorSide === 'right' ? 0 : train.door * fleet.slideM, train.doorSide === 'left' ? 0 : train.door * fleet.slideM, train.shown)
           n++
         }
         if (placed.length === 0) continue

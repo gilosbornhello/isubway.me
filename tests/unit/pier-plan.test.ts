@@ -28,7 +28,7 @@ for (const [name, city, least] of CITIES) test(`${name}全城的示意桥墩：�
   assert.equal(pack.schema, PIER_SCHEMA)
   const network = networkOf(city), problems: string[] = [], tiles = decodeAll(readStreetFiles(fileURLToPath(at(city, 'streets'))), problems)
   const ground = createGround({ roads: tiles.flatMap(({ roads }) => roads), junctions: tiles.flatMap(({ junctions }) => junctions), tracks: tiles.flatMap(({ rail }) => rail?.tracks ?? []) })
-  const piers = piersAlong(bridgeRuns(levelled(openTracks(network, createTrackHeights(network, readRise(city))))), { topM: 2, wideM: 2.4, thickM: 1.8 }), far = unpackMoves(pack.far)
+  const piers = piersAlong(bridgeRuns(levelled(openTracks(network, createTrackHeights(network, readRise(city))))), { topM: 2, wideM: 2.4, thickM: 1.8, isEach: pack.isEach ?? false }), far = unpackMoves(pack.far)
   const blocked = (list: typeof piers) => list.filter((own) => own.baseM === 0 && ground.clearOf(own, own.northSouthM / 2) < own.northSouthM / 2).length
   assert.deepEqual(problems, [])
   assert.ok(blocked(piers) > least)

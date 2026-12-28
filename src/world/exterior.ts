@@ -56,6 +56,8 @@ export interface Exterior {
   /** 有造型的车站，最近的两座。没有造型时是空的 */
   readonly halls: readonly Mesh[]
   update(moment: ExteriorMoment): void
+  /** 与 update 做的一样，一样一停：头一回要铺轨道、摆车站，合在一步里等待页会停住 */
+  prepare(moment: ExteriorMoment): Generator<void>
   /** 剖口从哪里到哪里 */
   rangeOf(frontM: number, isCab?: boolean): Range
   cars(): PlacedCar[]
@@ -216,39 +218,49 @@ export interface ExteriorOptions {
 export function createExterior({ path, vehicle, uniforms, boards: texts, light = createRideLight() }: ExteriorOptions): Exterior {
   const group = new Group(), paint = createMaterial(uniforms, light, true), ground = createMaterial(uniforms, light, false), hallPaint = createMaterial(uniforms, light, false, true), halos = createLampHalos(uniforms, vehicle)
   const otherPaint = createMaterial(uniforms, light, true, false, true), others = createOtherTrains(path, otherPaint, uniforms)
-  const train = createExteriorTrain(path.frame, vehicle, paint, path.looks !== undefined && !path.isShut, path), way = createExteriorWay(path, ground), halls = createExteriorHalls(path, hallPaint, layoutTrain(vehicle).doors, WAY_KIND), boards = texts && path.stopsM.length > 0 ? createStopBoards(path, texts) : null
+  const train = createExteriorTrain(path.frame, vehicle, paint, path.looks !== undefined && !path.isShut, path), way = createExteriorWay(path, ground), halls = createExteriorHalls(path, hallPaint, layoutTrain(vehicle).doors, WAY_KIND, vehicle.doorWidthM), boards = texts && path.stopsM.length > 0 ? createStopBoards(path, texts) : null
   const crowd = halls.meshes.length > 0 ? createExteriorCrowd(path, vehicle, uniforms) : null
   const gates = path.looks?.some(({ gate }) => gate) ? createGates(path, vehicle, paint) : null
   group.add(...train.objects, way.mesh, ...halls.meshes, ...halls.gateMeshes, ...(gates?.objects ?? []), halos.mesh, others.group, ...(crowd?.objects ?? []), ...(boards ? [boards.mesh] : []))
+  const cellAt = (frontM: number): number => Math.round(frontM / SHIFT_M) * SHIFT_M
   const rangeOf = (frontM: number, isCab = false): Range => {
-    const at = Math.round(frontM / SHIFT_M) * SHIFT_M, { behindM, aheadM } = isCab ? CAB_WINDOW : WINDOW
+    const at = cellAt(frontM), { behindM, aheadM } = isCab ? CAB_WINDOW : WINDOW
     return { fromM: Math.max(path.frame.fromM, at - behindM), toM: Math.min(path.frame.toM, at + aheadM) }
+  }
+  /** 往哪头开，下一格就先填哪头 */
+  let lastM = -Infinity, heading: -1 | 1 = 1
+  function* parts({ frontM, doorProgress, doorSide = null, origin, grown, lidM, isAlone = false, isCab = false, timeS = 0, visits = [], awayM = 0, speedMs = 0, others: trains = [] }: ExteriorMoment): Generator<void> {
+    const range = rangeOf(frontM, isCab), lit = smooth(INSIDE_LID.fromM, INSIDE_LID.toM, lidM), dimmed = isAlone ? Math.max(OPENED_DIM, lit) : lit
+    light.update({ path, frontM, origin, isCab, speedMs })
+    if (frontM !== lastM) heading = frontM < lastM ? -1 : 1
+    lastM = frontM
+    const nextM = cellAt(frontM) + heading * SHIFT_M
+    way.update(range, origin, lidM, isAlone, { atM: cellAt(frontM), isCab }, { range: rangeOf(nextM, isCab), view: { atM: nextM, isCab } })
+    yield
+    halls.update(frontM, range, origin)
+    yield
+    boards?.update(frontM, origin)
+    for (const { uniforms: { inside, dim, roadM, lidM: cut } } of [ground, hallPaint, paint, otherPaint]) {
+      if (inside) inside.value = lit
+      if (dim) dim.value = dimmed
+      if (roadM) roadM.value = path.groundY - origin.y
+      if (cut) cut.value = lidM
+    }
+    for (const object of train.objects) object.visible = grown > 0
+    if (train.pantographs) train.pantographs.visible = grown > PANTOGRAPH_FROM
+    const { topM } = paint.uniforms
+    if (topM) topM.value = TRAIN_TOP_M * grown + 0.001
+    if (grown > 0) train.place(frontM, doorSide === 'right' ? 0 : doorProgress, origin, doorSide === 'left' ? 0 : doorProgress)
+    const isDark = uniforms.night.value > 0.5 || light.eyeSky < 0.6 || path.groundY - path.frame.at(frontM).y > 5
+    others.update({ trains, frontM, origin, toM: range.toM, glare: light.isSteady ? GLARE.steady : GLARE.usual, isDark })
+    halos.place(grown > 0.5 && !isCab ? train.cars() : [])
+    gates?.update({ halls: halls.shown(), frontM, doorProgress, doorSide, origin, lidM, others: others.shown().map(({ train }) => train) })
+    crowd?.place({ halls: halls.shown(), visits, timeS, origin, lidM, inside: lit, awayM, cars: grown > 0 ? train.cars() : [] })
   }
   return {
     group, way: way.mesh, halls: halls.meshes, rangeOf, cars: train.cars, passing: others.passing,
-    update({ frontM, doorProgress, doorSide = null, origin, grown, lidM, isAlone = false, isCab = false, timeS = 0, visits = [], awayM = 0, speedMs = 0, others: trains = [] }) {
-      const range = rangeOf(frontM, isCab), lit = smooth(INSIDE_LID.fromM, INSIDE_LID.toM, lidM), dimmed = isAlone ? Math.max(OPENED_DIM, lit) : lit
-      light.update({ path, frontM, origin, isCab, speedMs })
-      way.update(range, origin, lidM, isAlone, { atM: Math.round(frontM / SHIFT_M) * SHIFT_M, isCab })
-      halls.update(frontM, range, origin)
-      boards?.update(frontM, origin)
-      for (const { uniforms: { inside, dim, roadM, lidM: cut } } of [ground, hallPaint, paint, otherPaint]) {
-        if (inside) inside.value = lit
-        if (dim) dim.value = dimmed
-        if (roadM) roadM.value = path.groundY - origin.y
-        if (cut) cut.value = lidM
-      }
-      for (const object of train.objects) object.visible = grown > 0
-      if (train.pantographs) train.pantographs.visible = grown > PANTOGRAPH_FROM
-      const { topM } = paint.uniforms
-      if (topM) topM.value = TRAIN_TOP_M * grown + 0.001
-      if (grown > 0) train.place(frontM, doorSide === 'right' ? 0 : doorProgress, origin, doorSide === 'left' ? 0 : doorProgress)
-      const isDark = uniforms.night.value > 0.5 || light.eyeSky < 0.6 || path.groundY - path.frame.at(frontM).y > 5
-      others.update({ trains, frontM, origin, toM: range.toM, glare: light.isSteady ? GLARE.steady : GLARE.usual, isDark })
-      halos.place(grown > 0.5 && !isCab ? train.cars() : [])
-      gates?.update({ halls: halls.shown(), frontM, doorProgress, doorSide, origin, lidM, others: others.shown().map(({ train }) => train) })
-      crowd?.place({ halls: halls.shown(), visits, timeS, origin, lidM, inside: lit, awayM, cars: grown > 0 ? train.cars() : [] })
-    },
+    update(moment) { for (const _ of parts(moment)); },
+    prepare: parts,
     dispose() {
       group.removeFromParent()
       train.dispose()

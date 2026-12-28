@@ -4,7 +4,7 @@ import type { CityMask } from '../line/shanghai-mask.ts'
 // 城市用的几个基本形：贴地的带子、有厚度的桥面、面、单位盒子和海面贴图。只算顶点，不碰材质。坐标 x 东、y 上、z 南。
 
 export interface Flat { readonly x: number; readonly z: number }
-export interface Point extends Flat { readonly y: number; /** 不是 1435 mm 的轨道：钢轨中心离中线多远 */ readonly railAtM?: number }
+export interface Point extends Flat { readonly y: number; /** 不是 1435 mm 的轨道：钢轨中心离中线多远 */ readonly railAtM?: number; /** 磁浮的导轨梁，没有桥面 */ readonly isBeam?: true }
 export type Rgb = readonly [r: number, g: number, b: number]
 
 /** 折线在每一点的横向，指向行进方向右侧；转角处按夹角放大，最多两倍，急弯才不会甩出尖角 */

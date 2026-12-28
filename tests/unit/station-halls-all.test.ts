@@ -12,7 +12,8 @@ test('全网每座站都画得出来，什么都不伸进列车的空间，最�
   const wrong: string[] = [], own = new Set(network.lines.map(({ id }) => id))
   for (const { id, stops } of network.routes.filter(({ line }) => own.has(line))) {
     const path = styledPath(id), exterior = exteriorAt(path, id), half = shapeOf(fleetOf(id)).widthM / 2
-    for (const { station, m } of stops) {
+    for (const [i, { station }] of stops.entries()) {
+      const m = path.stopsM[i] ?? assert.fail() // 画面照这份立站台
       exterior.update({ frontM: m, origin: path.frame.at(m), doorProgress: 0, ...IN })
       const quads = Math.max(...quadsOf(exterior)), nearby = hallDots(exterior, path, m, -40, 10)
       count++

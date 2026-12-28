@@ -56,8 +56,8 @@ export interface RealArea {
   readonly id: number; readonly kind: AreaKind; readonly ring: readonly Flat[]; readonly name?: string
   /** 没写就是人画的。'inferred' 是推的，叠在人画的下面，理由见 outlineReason */
   readonly outlineLevel?: Level
-  /** imagery：卫星影像分出来的农田、树林和草地，边界能差几十米；tracks：铁路用地没人画，由股道外扩 */
-  readonly outlineReason?: 'imagery' | 'tracks'
+  /** imagery：卫星影像分出来的农田、树林和草地，边界能差几十米；tracks：铁路用地没人画，由股道外扩；belt：露天正线两旁没画东西的空地，补的绿带 */
+  readonly outlineReason?: 'imagery' | 'tracks' | 'belt'
 }
 
 /** main 干线、branch 支线、industrial 专用线 */
@@ -66,8 +66,9 @@ export type RailUsage = 'main' | 'branch' | 'industrial'
 export type RailRole = 'through' | 'siding' | 'yard' | 'spur' | 'crossover'
 /** national 国铁（日本是 JR 各公司）；private 私铁和第三部门的铁路 */
 /** regional：公营的通勤铁路，不是全国的，也不是私营的 */
-export type RailOwner = 'national' | 'private' | 'regional'
-/** 国铁的一股道，画的是中线。地铁自己的线和停车场不在这里。私铁和国铁并行的城市，私铁也在这里，看 owner */
+/** metro：地铁自己的停车场、车辆段，正线另在线网包里 */
+export type RailOwner = 'national' | 'private' | 'regional' | 'metro'
+/** 国铁的一股道，画的是中线。地铁自己的正线不在这里；停车场和车辆段的股道，写了 metroYards 的城市才有。私铁和国铁并行的城市，私铁也在这里，看 owner */
 export interface RealTrack {
   readonly id: number
   readonly points: readonly Flat[]
@@ -89,8 +90,8 @@ export interface RealTrack {
   /** 首尾接到哪里。-1：尽头，或者数据到此为止。编号相同就是连着的，和 RailPoint 的 id 是同一套 */
   readonly ends: readonly [number, number]
 }
-/** switch 道岔，咽喉区就是道岔密的地方；crossing 菱形交叉；buffer 车挡。level 为 inferred：没标道岔，但有三股以上相接 */
-export interface RailPoint { readonly id: number; readonly kind: 'switch' | 'crossing' | 'buffer'; readonly at: Flat; readonly level: Level }
+/** switch 道岔，咽喉区就是道岔密的地方；crossing 菱形交叉；buffer 车挡；door 股道从这里进库，库里的一截不收。level 为 inferred：没标道岔，但有三股以上相接 */
+export interface RailPoint { readonly id: number; readonly kind: 'switch' | 'crossing' | 'buffer' | 'door'; readonly at: Flat; readonly level: Level }
 export interface RailPlatform {
   readonly id: number
   /** area：points 是外圈，规矩同楼。line：地图上只画了一条线，宽度不知道 */

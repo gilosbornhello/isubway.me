@@ -12,7 +12,7 @@ import { boundsOf, createSurfaceMesh, type SurfaceMesh } from './track-mesh.ts'
 
 export const HALL_QUADS = 12_000
 /** 站台门的框另放一块：长站台四排门要四千多块，和车站挤在一起，最大的站会装不下 */
-const GATE_QUADS = 6_000
+export const GATE_QUADS = 6_000
 const KEPT = 2
 /** 每一帧最多新画一座，免得一顿 */
 export interface ExteriorHalls {
@@ -27,17 +27,18 @@ export interface ExteriorHalls {
 interface Slot { readonly surface: SurfaceMesh; readonly gates: SurfaceMesh | null; hall: Hall | null; base: Section | null }
 
 /** kinds 是着色器认的种类：平常的面、站厅里的物件、站厅的墙。doors 是各客门在车头后多远，站台门照它摆 */
-export function createExteriorHalls(path: ExteriorPath, material: Material, doors: readonly number[], kinds: { readonly plain: number; readonly room: number; readonly wall: number }): ExteriorHalls {
+export function createExteriorHalls(path: ExteriorPath, material: Material, doors: readonly number[], kinds: { readonly plain: number; readonly room: number; readonly wall: number }, doorM?: number): ExteriorHalls {
   const slots: Slot[] = path.looks?.some(({ design }) => design) ? Array.from({ length: KEPT }, () => ({ surface: createSurfaceMesh(HALL_QUADS, material), gates: path.looks?.some(({ gate }) => gate) ? createSurfaceMesh(GATE_QUADS, material) : null, hall: null, base: null })) : []
   const surfacesOf = ({ surface, gates }: Slot) => (gates ? [surface, gates] : [surface])
   for (const { mesh } of slots.flatMap(surfacesOf)) mesh.visible = false
+  for (const { gates } of slots) if (gates) gates.mesh.name = 'gate-frames'
   function fill(slot: Slot, hall: Hall): void {
     const { style } = hall.design, { colour, mateColour } = hall.look, paint = (kind: number) => paintOf(style, kind, colour, mateColour), base = path.frame.at(hall.stopM), bounds = boundsOf(path.frame, hall, base, 45), mateFrame = hall.mate?.frame
     slot.surface.refill(base, bounds, (pen) => {
       drawHall(createKit(pen, path.frame), hall, { own: paint(kinds.room), wall: paint(kinds.wall), open: paint(kinds.plain) }, mateFrame && createKit(pen, mateFrame))
     })
     slot.gates?.refill(base, bounds, (pen) => {
-      if (hall.gate) drawGates(createKit(pen, path.frame), mateFrame && createKit(pen, mateFrame), path, hall, doors, paint(hall.isUnder ? kinds.room : kinds.plain))
+      if (hall.gate) drawGates(createKit(pen, path.frame), mateFrame && createKit(pen, mateFrame), path, hall, doors, paint(hall.isUnder ? kinds.room : kinds.plain), doorM)
     })
     slot.hall = hall
     slot.base = base

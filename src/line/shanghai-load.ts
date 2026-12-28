@@ -2,6 +2,7 @@
 import { receiveTwice } from './again.ts'
 import manifest from '../../data/shanghai/manifest.json'
 import { contentHash } from './hash.ts'
+import { loosen } from './tight.ts'
 import type { PackHead, ShanghaiCity, ShanghaiCorridor, ShanghaiNetwork } from './shanghai-schema.ts'
 import { validateCity, validateCorridor, validateNetwork, type ShanghaiProblem } from './shanghai-validate.ts'
 
@@ -31,7 +32,7 @@ async function load<T extends PackHead>(name: PackName, validate: (raw: unknown)
   const { label, url } = PACKS[name]
   let raw: unknown
   try {
-    raw = await read(url)
+    raw = loosen(await read(url)) // 谁来读都在这里还原
   } catch (cause) {
     throw new Error(`${label}没有读到（${name}.json）：${cause instanceof Error ? cause.message : String(cause)}`, { cause })
   }

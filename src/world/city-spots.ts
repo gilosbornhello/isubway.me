@@ -1,7 +1,7 @@
 import type { Flat } from './city-geometry.ts'
 import type { LabelSpot } from './city-labels.ts'
 import type { LandmarkPlace } from './city-landmarks.ts'
-import type { AsideSpot, StationSpot } from './city-lines.ts'
+import type { StationSpot } from './city-lines.ts'
 
 // 现在值得标的地点和轻重。压不压得下由 city-labels.ts 决定。城市坐标，路面高 0。
 
@@ -19,8 +19,6 @@ const PLACE_WEIGHT = { from: 45, near: 45 } as const
 /** 离画面中心这么多倍镜头距离以外，多半在画面外 */
 const REACH = 1.5
 const LIFT_M = 8
-/** 排在自己的车和站之后、别的站之前。重到一定要标，见 city-labels.ts 的 MUST */
-const ASIDE_WEIGHT = 850
 
 /** 远到这里只标主要的：几条线相交的，和各头最远的终点 */
 export const MAIN_FROM_M = 45_000
@@ -40,8 +38,6 @@ export interface SpotView {
   readonly line: string | null
   /** 标不标地标。不给就是没有只看一条线时才标 */
   readonly places?: boolean
-  /** 单列的线怎么写。不给就不标 */
-  readonly asideText?: (name: string) => string
 }
 
 /** 离市中心最远的几个终点，由远到近挑，彼此隔开 */
@@ -53,13 +49,13 @@ function farEnds(stations: readonly StationSpot[]): ReadonlySet<string> {
   return new Set(chosen.map(({ id }) => id))
 }
 
-export function createSpots({ stations, places, asides = [] }: { readonly stations: readonly StationSpot[]; readonly places: readonly LandmarkPlace[]; readonly asides?: readonly AsideSpot[] }): { pick(view: SpotView): LabelSpot[] } {
+export function createSpots({ stations, places }: { readonly stations: readonly StationSpot[]; readonly places: readonly LandmarkPlace[] }): { pick(view: SpotView): LabelSpot[] } {
   const linesAt = new Map<string, Set<string>>()
   for (const { name, line } of stations) linesAt.set(name, (linesAt.get(name) ?? new Set<string>()).add(line))
   const ends = farEnds(stations)
 
   return {
-    pick({ distanceM, focus, train, own, line, places: isNamed = line === null, asideText }) {
+    pick({ distanceM, focus, train, own, line, places: isNamed = line === null }) {
       const out: LabelSpot[] = [], named = new Set<string>()
       if (train && distanceM > SHOWN_FROM_M.train) out.push({ id: 'train', text: train.text, x: train.x, y: Math.max(0, train.y) + LIFT_M, z: train.z, weight: 1000, kind: 'train' })
       // 看全城时这一趟只标最要紧的一站：几站挤在几十像素里，挪开了反而指错地方
@@ -74,8 +70,6 @@ export function createSpots({ stations, places, asides = [] }: { readonly statio
         const closeness = distanceM < Math.max(PLACE_LEAST_M, place.topM * PLACE_REACH) ? near(place) : 0
         if (closeness > 0) out.push({ id: place.id, text: place.name, x: place.x, y: Math.min(place.topM, distanceM * PLACE_UP), z: place.z, weight: PLACE_WEIGHT.from + closeness * PLACE_WEIGHT.near, kind: 'place' })
       }
-      // 单列的线画在图上就要标明，免得当成第 20 条地铁
-      if (distanceM > EVERY_STATION_M && line === null && asideText) for (const { line: id, name, x, z } of asides) out.push({ id, text: asideText(name), x, y: LIFT_M, z, weight: ASIDE_WEIGHT, kind: 'aside' })
       if (distanceM > SHOWN_FROM_M.station) for (const station of stations) {
         if (named.has(station.name) || (line !== null && station.line !== line)) continue
         const closeness = near(station), count = linesAt.get(station.name)?.size ?? 1, isEnd = ends.has(station.id)

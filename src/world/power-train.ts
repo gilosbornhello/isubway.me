@@ -15,7 +15,7 @@ const NO_MAP = [0, 0] as const
 
 /**
  * 哪几节车顶上有受电弓，从车头数，0 起。
- * 8 节照阿尔斯通公布的 1 号线编组 Tc-Mp-M=Mp-M=M-Mp-Tc，4 节、6 节照车型条目的 Tc-Mp-…-Mp-Tc；7 节没有查到，推定。
+ * 8 节照阿尔斯通公布的 1 号线编组 Tc-Mp-M=Mp-M=M-Mp-Tc，4 节、6 节照车型条目的 Tc-Mp-…-Mp-Tc，7 节照 08C02、08C03 条目，在第 2、6 节。
  */
 const PANTOGRAPH_CARS: Readonly<Record<number, readonly number[]>> = { 4: [1, 2], 6: [1, 4], 7: [1, 5], 8: [1, 3, 6] }
 export const pantographCars = (cars: number): readonly number[] => PANTOGRAPH_CARS[cars] ?? [Math.min(1, cars - 1)]
@@ -60,13 +60,15 @@ function drawPantograph(pen: Pen): void {
   }
 }
 
+/** 收着时弓头离车顶多高，推定 */
+const FOLDED_M = 0.32
 const PANTOGRAPH_QUADS = 128
 export interface Pantographs { readonly mesh: InstancedMesh; place(cars: readonly PlacedCar[], frontM: number): void; dispose(): void }
 /** 全列共用一份形体，一次画完。弓头总是顶着接触线，洞里低、露天高 */
-export function createPantographs(path: ExteriorPath, layout: TrainLayout, roofM: number, material: Material): Pantographs {
-  const surface = createSurfaceMesh(PANTOGRAPH_QUADS, material), own = pantographCars(layout.cars.length), mesh = new InstancedMesh(surface.mesh.geometry, material, own.length)
+export function createPantographs(path: ExteriorPath, layout: TrainLayout, roofM: number, material: Material, folded?: readonly number[]): Pantographs {
+  const surface = createSurfaceMesh(PANTOGRAPH_QUADS, material), own = folded ?? pantographCars(layout.cars.length), mesh = new InstancedMesh(surface.mesh.geometry, material, own.length)
   surface.refill({ x: 0, y: 0, z: 0 } as Section, new Sphere(), drawPantograph)
-  mesh.name = 'pantographs'
+  mesh.name = folded ? 'folded-pantographs' : 'pantographs'
   mesh.frustumCulled = false
   const lift = new Matrix4(), size = new Vector3()
   return {
@@ -75,7 +77,7 @@ export function createPantographs(path: ExteriorPath, layout: TrainLayout, roofM
       own.forEach((index, i) => {
         const car = cars[index], at = layout.cars[index]
         if (!car || !at) return
-        const wireM = contactHeightAt(path, frontM - (at.frontM + at.rearM) / 2)
+        const wireM = folded ? roofM + FOLDED_M : contactHeightAt(path, frontM - (at.frontM + at.rearM) / 2)
         mesh.setMatrixAt(i, lift.makeTranslation(0, roofM, 0).scale(size.set(1, wireM - roofM, 1)).premultiply(car.matrix))
       })
       mesh.instanceMatrix.needsUpdate = true

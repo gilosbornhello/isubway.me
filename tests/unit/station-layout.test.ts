@@ -19,8 +19,8 @@ test('全网每座站：岛式侧式照站台形式资料，不按开门侧推�
   let count = 0
   for (const { id, stops } of all) {
     const path = styledPath(id)
-    stops.forEach(({ station, m }, index) => {
-      const hall = hallOf(path, index, m)
+    stops.forEach(({ station }, index) => {
+      const hall = hallOf(path, index, path.stopsM[index] ?? assert.fail()) // 画面照这份立站台
       count++
       for (const side of hall.sides) {
         assert.ok(side.farM > side.nearM + 3.5 && side.farM < 15, `${id} ${station} 宽 ${side.farM}`)
@@ -41,7 +41,7 @@ test('全网每座站：岛式侧式照站台形式资料，不按开门侧推�
 
 test('从左右推会画错的站：开右的岛、开左的侧、分方向的港城路', () => {
   const at = (id: string, station: string) => {
-    const stops = stopsOf(id), index = stops.findIndex((stop) => stop.station === station), hall = hallOf(styledPath(id), index, stops[index]?.m ?? NaN)
+    const stops = stopsOf(id), index = stops.findIndex((stop) => stop.station === station), path = styledPath(id), hall = hallOf(path, index, path.stopsM[index] ?? NaN)
     return [hall.sides.map(({ side, isIsland }) => `${side < 0 ? '左' : '右'}${isIsland ? '岛' : '侧'}`).join(), Math.sign(hall.trackM ?? 0)]
   }
   for (const [id, station, kind, track] of [

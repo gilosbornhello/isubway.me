@@ -86,6 +86,8 @@ export interface MateSetting {
   /** 同一座站在两个方向上的里程，照本线的次序。找对向的点从这里起步 */
   readonly pairs: readonly (readonly [m: number, there: number])[]
   readonly reach: { readonly behindM: number; readonly aheadM: number }
+  /** 各站的站台不一样长时，第 index 座从停车点往后、往前各多长 */
+  reachAt?(index: number): MateSetting['reach']
   readonly nearM: number
   /** 第 index 座站哪几侧有站台；是不是按岛式画 */
   platformsOf(index: number): { readonly sides: readonly (-1 | 1)[]; readonly isIsland: boolean }
@@ -112,7 +114,7 @@ export function mateStopOf(offs: readonly number[], { sides, isIsland }: ReturnT
 interface Foot { readonly offM: number; readonly at: Section; readonly there: number }
 
 export function createMate(path: MateSource, opposite: TrackFrame, setting: MateSetting): Mate {
-  const { frame, groundY, stopsM, lapM } = path, { lengthM, oppositeM, reach, nearM } = setting
+  const { frame, groundY, stopsM, lapM } = path, { lengthM, oppositeM, nearM, reach, reachAt = () => reach } = setting
   // 对向的里程倒着走。环线接着绕下去，数一直往小里减
   const anchors = setting.pairs.reduce<(readonly [number, number])[]>((out, [m, there]) => {
     const last = out.at(-1)
@@ -193,7 +195,7 @@ export function createMate(path: MateSource, opposite: TrackFrame, setting: Mate
   const middleOf = (cell: number) => (cell + 0.5) * MATE_CELL_M, cellOf = (m: number) => Math.floor(m / MATE_CELL_M)
   const bores = createBores({
     isCut: (cell) => groundY - frame.at(middleOf(cell)).y >= STACKED.deepM,
-    isRoom: (cell) => stopsM.some((own) => { const by = middleOf(cell) - own, m = lapM === undefined ? by : by - Math.round(by / lapM) * lapM; return m > -reach.behindM - MATE_CELL_M / 2 && m < reach.aheadM + MATE_CELL_M / 2 }),
+    isRoom: (cell) => stopsM.some((own, index) => { const { behindM, aheadM } = reachAt(index), by = middleOf(cell) - own, m = lapM === undefined ? by : by - Math.round(by / lapM) * lapM; return m > -behindM - MATE_CELL_M / 2 && m < aheadM + MATE_CELL_M / 2 }),
     offOf(cell) {
       const m = middleOf(cell), offM = rawAt(m)?.offM
       return offM === undefined || oneOf(cell) || oneOf(cell + 1) ? null : offM + (offM < 0 ? -1 : 1) * easedAt(m)
@@ -222,7 +224,7 @@ export function createMate(path: MateSource, opposite: TrackFrame, setting: Mate
     return (index: number, stopM: number): MateStop | null => {
       const key = `${index} ${stopM}`, own = known.get(key)
       if (own !== undefined) return own
-      const fromM = stopM - reach.behindM, toM = stopM + reach.aheadM, offs: number[] = []
+      const { behindM, aheadM } = reachAt(index), fromM = stopM - behindM, toM = stopM + aheadM, offs: number[] = []
       for (let m = fromM; m <= toM; m += 6) { const foot = footAt(m); if (foot) offs.push(foot.offM) }
       const stop = offs.length === 0 ? null : mateStopOf(offs, setting.platformsOf(index), nearM, { fromM, toM })
       // 洞里两股近得两列车会叠在一起，站台在哪一侧都不画对向。4 号线南浦大桥就是上下两层，地图只有平面
@@ -233,8 +235,8 @@ export function createMate(path: MateSource, opposite: TrackFrame, setting: Mate
   })()
   /** m 附近各站的停车点，环线上取最近的一圈 */
   const stopsNear = (m: number, marginM: number): MateStop[] => stopsM.flatMap((own, index) => {
-    const stopM = lapM === undefined ? own : own + Math.round((m - own) / lapM) * lapM
-    return m > stopM - reach.behindM - marginM && m < stopM + reach.aheadM + marginM ? stopAt(index, stopM) ?? [] : []
+    const stopM = lapM === undefined ? own : own + Math.round((m - own) / lapM) * lapM, { behindM, aheadM } = reachAt(index)
+    return m > stopM - behindM - marginM && m < stopM + aheadM + marginM ? stopAt(index, stopM) ?? [] : []
   })
   /** 洞里站厅按格算，两头各多盖到一格，对向也得多收一格，不然那几米里两股和两列车叠在一起 */
   const isBlocked = (m: number): boolean => { const moreM = groundY - frame.at(m).y >= STACKED.deepM ? MATE_CELL_M : 0; return stopsNear(m, moreM).some(({ kind, fromM, toM }) => kind === 'blocked' && m > fromM - moreM && m < toM + moreM) }

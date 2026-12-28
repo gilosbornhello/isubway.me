@@ -45,7 +45,7 @@ export const dutyText = {
   legOf: (i: number) => `第 ${i + 1} 程`,
 
   turn: {
-    offer: '折返，往回开', lap: '接着绕下一圈', title: (station: string) => `${station}折返`,
+    offer: '折返，往回开', or: '「折返」是换一头，接着往回开。「反方向开」是从这一站另开一趟。', lap: '接着绕下一圈', title: (station: string) => `${station}折返`,
     steps: STEPS, note: '示意，实际折返位置未知。这里在站台上换端；走路和操作的用时是推定。',
     system: '这条线平时无人驾驶，由系统换端。', depart: (at: number, station: string) => `往回开的计划：${clockOf(at)} 从${station}发车`,
     go: '开始往回开', leave: '先到这里，返回首页',

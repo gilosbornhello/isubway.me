@@ -76,10 +76,10 @@ export function drawUnderfloor(panel: Panel, roomM: number, halfM: number, skirt
   }
 }
 
-/** 两节之间：折棚风挡上的一道棱，底下半截车钩。相邻两节各出一半 */
-export function drawCoupling(panel: Panel, end: -1 | 1, lengthM: number, halfM: number): void {
+/** 两节之间：折棚风挡上的一道棱，底下半截车钩。相邻两节各出一半。车厢不贯通的只有车钩 */
+export function drawCoupling(panel: Panel, end: -1 | 1, lengthM: number, halfM: number, isSplit = false): void {
   const edge = end * lengthM / 2, back = edge - end * 0.13, x = halfM - 0.29, z: Span = end < 0 ? [edge, back] : [back, edge], away = end < 0 ? 'back' : 'front'
-  crate(panel, [-x, x], [0.86, 3.27], [z[0] + 0.03, z[1] - 0.03], LOOK.rib, ['left', 'right', 'top', away])
+  if (!isSplit) crate(panel, [-x, x], [0.86, 3.27], [z[0] + 0.03, z[1] - 0.03], LOOK.rib, ['left', 'right', 'top', away])
   crate(panel, [-0.13, 0.13], [0.56, 0.8], end < 0 ? [edge, edge + 0.95] : [edge - 0.95, edge], LOOK.coupler, ['left', 'right', 'bottom'])
 }
 

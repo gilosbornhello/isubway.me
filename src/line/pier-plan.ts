@@ -4,8 +4,8 @@
 export interface PierSpot { readonly alongM: number; readonly isSlim: boolean; readonly legs: readonly number[] }
 /** 没列到的照原样立；null 是放不下，不画 */
 export type PierMoves = ReadonlyMap<number, PierSpot | null>
-export interface PierPlan { /** 键是 piersAlong 给的次序 */ readonly far: PierMoves; /** 列车近旁画的，按交路和走法分，见 nearIdOf；键是 pierKey */ readonly near: Readonly<Record<string, PierMoves>> }
-export interface PierPack { readonly schema: string; readonly far: readonly number[]; readonly near: Readonly<Record<string, readonly number[]>> }
+export interface PierPlan { /** 键是 piersAlong 给的次序 */ readonly far: PierMoves; /** 离开几米的两座桥各立各的墩，见 piersAlong 的 isEach */ readonly isEach?: boolean; /** 列车近旁画的，按交路和走法分，见 nearIdOf；键是 pierKey */ readonly near: Readonly<Record<string, PierMoves>> }
+export interface PierPack { readonly schema: string; readonly isEach?: true; readonly far: readonly number[]; readonly near: Readonly<Record<string, readonly number[]>> }
 export const PIER_SCHEMA = 'itrain.piers/1'
 
 /** 近旁画的桥墩立在哪条线上：本线、对向轨道自己的桥、两股道正中间 */
@@ -40,5 +40,5 @@ const SHANGHAI_PIERS = new URL('../../data/shanghai/piers.json', import.meta.url
 export async function loadPierPlan(url = SHANGHAI_PIERS): Promise<PierPlan> {
   const response = await fetch(url), pack = await response.json() as PierPack // 下一行核对
   if (pack.schema !== PIER_SCHEMA) throw new Error('桥墩数据不合格')
-  return { far: unpackMoves(pack.far), near: Object.fromEntries(Object.entries(pack.near).map(([id, row]) => [id, unpackMoves(row)])) }
+  return { far: unpackMoves(pack.far), isEach: pack.isEach === true, near: Object.fromEntries(Object.entries(pack.near).map(([id, row]) => [id, unpackMoves(row)])) }
 }

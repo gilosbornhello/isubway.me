@@ -4,7 +4,8 @@ import type { ShanghaiNetwork, Structure } from '../line/shanghai-schema.ts'
 import type { TrackRise } from '../line/track-rise.ts'
 import type { Range } from './frame.ts'
 import { milesOf, spotOn } from './street-net.ts'
-import { CUTTING_M, GRADE, MOST_GRADE, OVER_M, settle, type Laid, type Link } from './track-settle.ts'
+import { CUTTING_M, GRADE, MOST_GRADE, OVER_M, settleSteps, type Laid, type Link } from './track-settle.ts'
+import { berthsOf } from '../line/stop-marks.ts'
 
 // 轨道画在多高。资料只说地下、高架还是地面，没有埋深和桥高，这里的数全是示意，界面上要写明。
 // 做法：每段轨道按结构给一个高度，再在整张轨道网上反复取平均。共用轨道和岔口的点是同一个，所以各条交路自然接得上。
@@ -47,7 +48,12 @@ type Network = Pick<ShanghaiNetwork, 'tracks' | 'routes'>
 /** 按坡度铺的取密一点；坡顶坡脚前后各取这么远抹圆；两股道的点隔这么近算并排；横向不到 stackM、一股写高架一股写地面的是上下两层，不并；桥长过 riverBridgeM、底下水面宽过 riverM 算过河的长桥 */
 const RISE = { everyM: 25, roundM: 20, pairM: 30, stackM: 2, riverM: 20, riverBridgeM: 100 } as const
 
-export function createTrackHeights({ tracks, routes }: Network, rise?: TrackRise): TrackHeights {
+export function createTrackHeights(network: Network, rise?: TrackRise): TrackHeights {
+  const work = trackHeights(network, rise)
+  for (;;) { const step = work.next(); if (step.done) return step.value }
+}
+/** 分几步算，进场时等待页才动得起来 */
+export function* trackHeights({ tracks, routes }: Network, rise?: TrackRise): Generator<void, TrackHeights> {
   const nodeOf = new Map<string, number>(), start: number[] = [], neighbours: number[][] = [], kinds: Laid[][] = [], everyM = rise ? RISE.everyM : NODE_EVERY_M, held = new Map(rise?.held)
   const addNode = (structure: Laid): number => {
     neighbours.push([])
@@ -102,7 +108,8 @@ export function createTrackHeights({ tracks, routes }: Network, rise?: TrackRise
     })
   }
   const spansOf = new Map(routes.map((route) => [route.id, layOut(route.tracks)])), throughOf = new Map(routes.flatMap(({ id, through }) => (through ? [[id, { services: through.services as readonly string[], spans: layOut(through.tracks) }] as const] : [])))
-  const heights = rise ? settled(rise) : averaged()
+  yield
+  const heights = rise ? yield* settled(rise) : averaged()
   const spansBy = (route: string, service?: string) => { const through = throughOf.get(route); return through && service !== undefined && through.services.includes(service) ? through.spans : spans(route) }
   const spans = (route: string) => spansOf.get(route) ?? (() => { throw new Error(`没有交路 ${route}`) })()
   function averaged(): ArrayLike<number> {
@@ -132,20 +139,21 @@ export function createTrackHeights({ tracks, routes }: Network, rise?: TrackRise
     }
     return root.map((_, i) => rootOf(i))
   }
-  function settled({ platforms, roads, waters, cuts = [], grades = {}, spans: decked = [] }: TrackRise): ArrayLike<number> {
-    const flats = lines.map((): (readonly [fromM: number, toM: number])[] => []), over = start.map(() => -Infinity), root = paired(), isStop = start.map(() => false), isCrossed = start.map(() => false), isDeep = start.map(() => false), isRiver = start.map(() => false)
+  function* settled({ platforms, roads, waters, cuts = [], topped = [], grades = {}, spans: decked = [] }: TrackRise): Generator<void, ArrayLike<number>> {
+    const flats = lines.map((): (readonly [fromM: number, toM: number])[] => []), over = start.map(() => -Infinity), root = paired(), isStop = start.map(() => false), isCrossed = start.map(() => false), isDeep = start.map(() => false), isRiver = start.map(() => false), isTopped = start.map(() => false)
+    yield
     // 几条线共用的一段照最缓的那条，没查到的线按 GRADE 算
     const gradeOf = tracks.map(() => Infinity)
     for (const { line, tracks: own, through } of routes) { const most = Math.min((grades[line] ?? GRADE * 1000) / 1000, MOST_GRADE); for (const track of [...own, ...through?.tracks ?? []]) gradeOf[track] = Math.min(gradeOf[track] ?? Infinity, most) }
     for (const { id, line, stops } of routes) {
       const own = spansOf.get(id) ?? [], [behindM, aheadM] = platforms[line] ?? [0, 0]
-      for (const { m } of stops) {
+      for (const { stopM: m, fromM: flatFromM, toM: flatToM } of berthsOf({ id, stops }, behindM, aheadM)) {
         const isOpen = tracks[own.filter(({ fromM }) => fromM <= m).at(-1)?.track ?? -1]?.structure !== 'underground'
         for (const { track, fromM, lengthM, nodes } of own) {
-          if (m - behindM >= fromM + lengthM || m + aheadM <= fromM) continue
-          flats[track]?.push([m - behindM - fromM, m + aheadM - fromM])
+          if (flatFromM >= fromM + lengthM || flatToM <= fromM) continue
+          flats[track]?.push([flatFromM - fromM, flatToM - fromM])
           const isTunnel = tracks[track]?.structure === 'underground'
-          if (isOpen || isTunnel) nodes.forEach((node, i) => { const at = fromM + lengthM * i / (nodes.length - 1); if (at < m - behindM || at > m + aheadM) return; if (isOpen && !kinds[node]?.includes('underground')) isStop[node] = true; if (!isOpen && isTunnel) isDeep[node] = true })
+          if (isOpen || isTunnel) nodes.forEach((node, i) => { const at = fromM + lengthM * i / (nodes.length - 1); if (at < flatFromM || at > flatToM) return; if (isOpen && !kinds[node]?.includes('underground')) isStop[node] = true; if (!isOpen && isTunnel) isDeep[node] = true })
         }
       }
     }
@@ -159,6 +167,10 @@ export function createTrackHeights({ tracks, routes }: Network, rise?: TrackRise
       const own = lines[track], at = own ? atM / own.lengthM * (own.nodes.length - 1) : 0
       for (const i of [Math.floor(at), Math.ceil(at)]) { const node = own?.nodes[i]; if (node !== undefined) isCrossed[node] = true }
     }
+    for (const [track, atM] of topped) {
+      const own = lines[track], at = own ? atM / own.lengthM * (own.nodes.length - 1) : 0
+      for (const i of [Math.floor(at), Math.ceil(at)]) { const node = own?.nodes[i]; if (node !== undefined) isTopped[node] = true }
+    }
     for (const [track, fromM, toM] of waters) if (tracks[track]?.structure === 'elevated' && toM - fromM >= RISE.riverM && (lines[track]?.lengthM ?? 0) >= RISE.riverBridgeM) for (const node of lines[track]?.nodes ?? []) isRiver[node] = true
     const fixed = start.map((): number | undefined => undefined)
     for (const [track, line] of decked) {
@@ -169,6 +181,7 @@ export function createTrackHeights({ tracks, routes }: Network, rise?: TrackRise
       })
     }
     held.forEach((heightM, track) => { for (const node of lines[track]?.nodes ?? []) over[node] = heightM })
+    yield
     const links = lines.flatMap(({ lengthM, nodes }, track) => nodes.slice(1).map((b, i): Link => {
       const grade = gradeOf[track] ?? Infinity
       // 一小段分五份，落在站台里的不许有坡
@@ -177,9 +190,10 @@ export function createTrackHeights({ tracks, routes }: Network, rise?: TrackRise
       const from = fixed[nodes[i] ?? b], to = fixed[b], laid = from !== undefined && to !== undefined && open.length > 0 ? Math.min(MOST_GRADE, Math.abs(to - from) / (open.length * partM)) : 0, most = grade === Infinity ? GRADE : grade
       return { a: root[nodes[i] ?? b] ?? b, b: root[b] ?? b, longM: open.length * partM, grade: laid > most + 0.001 ? laid : most }
     }))
-    const both = kinds.map((): { structures: Laid[]; overM: number; isStop: boolean; isCrossed: boolean; isDeep: boolean; isRiver: boolean; fixedM?: number | undefined } => ({ structures: [], overM: -Infinity, isStop: false, isCrossed: false, isDeep: false, isRiver: false }))
-    root.forEach((to, i) => { const own = both[to]; if (own) { own.structures.push(...kinds[i] ?? []); own.overM = Math.max(own.overM, over[i] ?? -Infinity); own.isStop ||= isStop[i] ?? false; own.isCrossed ||= isCrossed[i] ?? false; own.isDeep ||= isDeep[i] ?? false; own.isRiver ||= isRiver[i] ?? false; const y = fixed[i]; if (y !== undefined) own.fixedM = Math.max(own.fixedM ?? y, y) } })
-    const settledAt = settle(both, links.filter(({ a, b }) => a !== b), HEIGHT_M)
+    const both = kinds.map((): { structures: Laid[]; overM: number; isStop: boolean; isCrossed: boolean; isDeep: boolean; isTopped: boolean; isRiver: boolean; fixedM?: number | undefined } => ({ structures: [], overM: -Infinity, isStop: false, isCrossed: false, isDeep: false, isTopped: false, isRiver: false }))
+    root.forEach((to, i) => { const own = both[to]; if (own) { own.structures.push(...kinds[i] ?? []); own.overM = Math.max(own.overM, over[i] ?? -Infinity); own.isStop ||= isStop[i] ?? false; own.isCrossed ||= isCrossed[i] ?? false; own.isDeep ||= isDeep[i] ?? false; own.isTopped ||= isTopped[i] ?? false; own.isRiver ||= isRiver[i] ?? false; const y = fixed[i]; if (y !== undefined) own.fixedM = Math.max(own.fixedM ?? y, y) } })
+    yield
+    const settledAt = yield* settleSteps(both, links.filter(({ a, b }) => a !== b), HEIGHT_M)
     return root.map((to) => settledAt[to] ?? 0)
   }
 

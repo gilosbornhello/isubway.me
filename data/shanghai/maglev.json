@@ -1,0 +1,857 @@
+{
+ "schema": "itrain.shanghai-maglev/1",
+ "version": "1.0.0",
+ "line": "maglev",
+ "note": "由 tools/maglev.ts 从 research/maglev.json 生成，不要手改。没有公开值的写推定和算法。弯道限速是推定：没有公开限速。225 按半径 1300、横坡 12°、剩余侧向 1.0 m/s² 算；其余弯道都容得下 300",
+ "files": {
+  "metro-fleets": {
+   "classes": {
+    "maglev": {}
+   },
+   "fleets": {
+    "maglev-5": {
+     "line": "maglev",
+     "remark": "磁浮车没有轮子，浮在导轨梁上走。车上的人平时不推手柄，车速由地面控制；手动开是游戏约定。",
+     "type": {
+      "value": "maglev",
+      "level": "public",
+      "source": "magnetbahn"
+     },
+     "cars": {
+      "value": 5,
+      "level": "public",
+      "source": "magnetbahn",
+      "note": "德国造 3 列；另有国产 4 节 1 列"
+     },
+     "lengthM": {
+      "value": 128.8,
+      "level": "public",
+      "source": "magnetbahn"
+     },
+     "widthM": {
+      "value": 3.7,
+      "level": "public",
+      "source": "magnetbahn"
+     },
+     "heightM": {
+      "value": 3.35,
+      "level": "inferred",
+      "source": "design",
+      "note": "从梁顶量：公开车高 4.2 m 含裙边，减去裙边包到梁顶以下的 0.85 m"
+     },
+     "doorsPerCar": {
+      "value": 2,
+      "level": "inferred",
+      "source": "photos",
+      "note": "数照片"
+     },
+     "doorWidthM": {
+      "value": 1.4,
+      "level": "inferred",
+      "source": "design",
+      "note": "没有查到公开值。取和本项目 A 型车一样的宽度，没有依据"
+     },
+     "doorGapM": {
+      "value": 22.4,
+      "level": "inferred",
+      "source": "photos",
+      "note": "照片上量的两扇门的中心距，误差约 0.5 m"
+     },
+     "topKmh": {
+      "value": 430,
+      "level": "public",
+      "source": "ndrc-2006",
+      "note": "车的设计最高速。现在全天按 300 km/h 运营，写在限速里"
+     },
+     "nowKmh": {
+      "value": 300,
+      "level": "public",
+      "source": "op-timetable"
+     },
+     "startAccelMs2": {
+      "value": 0.74,
+      "level": "inferred",
+      "source": "design",
+      "note": "报道约 134 秒到 300、再约 100 秒到 430，阻力照公式算，反解出起步的力和多快以后功率不变。车上实测起步约 1 m/s²，比反解的大，没有取"
+     },
+     "fullForceToKmh": {
+      "value": 293,
+      "level": "inferred",
+      "source": "design",
+      "note": "报道约 134 秒到 300、再约 100 秒到 430，阻力照公式算，反解出起步的力和多快以后功率不变。车上实测起步约 1 m/s²，比反解的大，没有取"
+     },
+     "serviceBrakeMs2": {
+      "value": 0.6,
+      "level": "inferred",
+      "source": "wiki-en",
+      "note": "平时减速。由单程 490 秒、29185 m、加减速对称反推；没有公开控制值"
+     },
+     "emergencyBrakeMs2": {
+      "value": 0.99,
+      "level": "inferred",
+      "source": "design",
+      "note": "最高速时的值，别的车速照表查。每节 53、105、130 kN 乘 5，除以满载 317.5 t。是设计上限，不含空气阻力；中间按直线插；10 km/h 以下落到滑橇上，减速度 2.7 m/s²"
+     },
+     "glide": {
+      "resist": {
+       "value": [
+        [
+         0,
+         0.01
+        ],
+        [
+         5.528,
+         0.01
+        ],
+        [
+         5.556,
+         0.125
+        ],
+        [
+         12.5,
+         0.1323
+        ],
+        [
+         19.444,
+         0.1399
+        ],
+        [
+         23.611,
+         0.1238
+        ],
+        [
+         27.778,
+         0.1143
+        ],
+        [
+         36.111,
+         0.1067
+        ],
+        [
+         44.444,
+         0.1078
+        ],
+        [
+         55.556,
+         0.1176
+        ],
+        [
+         69.444,
+         0.139
+        ],
+        [
+         83.333,
+         0.1683
+        ],
+        [
+         97.222,
+         0.2044
+        ],
+        [
+         111.111,
+         0.2468
+        ],
+        [
+         119.444,
+         0.2752
+        ]
+       ],
+       "level": "inferred",
+       "source": "tongji-2019",
+       "note": "车速 m/s、减速度 m/s²。空气、磁和车载发电机三项阻力照公开公式算，除以满载 317.5 t。20 km/h 以下不再变小，惰行才停得下来，是游戏约定"
+      },
+      "eddy": {
+       "value": [
+        [
+         0,
+         2.7
+        ],
+        [
+         2.778,
+         2.7
+        ],
+        [
+         3.278,
+         2.05
+        ],
+        [
+         12.778,
+         2.05
+        ],
+        [
+         36.111,
+         1.65
+        ],
+        [
+         138.889,
+         0.83
+        ]
+       ],
+       "level": "inferred",
+       "source": "book-load",
+       "note": "车速 m/s、减速度 m/s²。每节 53、105、130 kN 乘 5，除以满载 317.5 t。是设计上限，不含空气阻力；中间按直线插；10 km/h 以下落到滑橇上，减速度 2.7 m/s²"
+      },
+      "liftS": {
+       "value": 4,
+       "level": "inferred",
+       "source": "design",
+       "note": "没有查到公开值。游戏取值，没有依据，只为看得出起落"
+      },
+      "landS": {
+       "value": 4,
+       "level": "inferred",
+       "source": "design",
+       "note": "没有查到公开值。游戏取值，和起浮一样快"
+      }
+     }
+    }
+   },
+   "routes": {
+    "maglev-longyang-road-to-pudong-airport-terminal-1-and-2": "maglev-5",
+    "maglev-pudong-airport-terminal-1-and-2-to-longyang-road": "maglev-5"
+   },
+   "sources": {
+    "book-load": {
+     "title": "《常导高速磁浮轨道结构》第 2 章技术要求",
+     "publisher": "掌阅转载",
+     "url": "https://m.zhangyue.com/readbook/13052814/10.html",
+     "date": "页面没写日期",
+     "accessed": "2026-12-27",
+     "level": "公开二手",
+     "scope": "每节车制动力设计荷载；滑橇和滑行板材料。二手资料"
+    },
+    "magnetbahn": {
+     "title": "SMT 车辆页",
+     "publisher": "magnetbahn.de（爱好者网站）",
+     "url": "https://magnetbahn.de/fahrzeuguebersicht/smt/",
+     "date": "页面没写日期",
+     "accessed": "2026-12-27",
+     "level": "公开二手",
+     "scope": "编组、长度、重量。二手资料"
+    },
+    "ndrc-2006": {
+     "title": "上海磁浮示范运营线通过国家竣工验收",
+     "publisher": "国家发展改革委",
+     "url": "https://www.ndrc.gov.cn/xwdt/dt/dfdt/200604/t20060429_971472_ext.html",
+     "date": "2006-04-29",
+     "accessed": "2026-12-27",
+     "level": "公开一手",
+     "scope": "验收时的长度、速度、单程时间"
+    },
+    "op-timetable": {
+     "title": "票价与时刻表",
+     "publisher": "运营方网站（只登了一张图）",
+     "url": "http://www.smtdc.com/cn/jszl1_2.html",
+     "date": "2025-08-07",
+     "accessed": "2026-12-27",
+     "level": "公开一手",
+     "scope": "现行首末班、间隔、最高速度；日期是图片文件在服务器上的修改日"
+    },
+    "photos": {
+     "title": "上海磁浮照片 16 张",
+     "publisher": "维基共享资源，自由授权，各图作者见图页",
+     "url": "https://commons.wikimedia.org/wiki/Category:Shanghai_Maglev_Train",
+     "date": "页面没写日期",
+     "accessed": "2026-12-27",
+     "level": "公开二手",
+     "scope": "只看样子和数门，没有存进仓库；不照搬涂装和标志。二手资料"
+    },
+    "tongji-2019": {
+     "title": "基于防护速度的高速磁浮辅助停车区设置",
+     "publisher": "同济大学学报",
+     "url": "https://tjxb.ijournals.cn/html/2019/09/18449.htm",
+     "date": "2019-09",
+     "accessed": "2026-12-27",
+     "level": "公开二手",
+     "scope": "阻力公式、车上供电、停车区。二手资料"
+    },
+    "wiki-en": {
+     "title": "Shanghai maglev train",
+     "publisher": "英文维基百科，CC BY-SA 4.0",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shanghai_maglev_train&oldid=1379445589",
+     "date": "2026-10-10",
+     "accessed": "2026-12-27",
+     "level": "公开二手",
+     "scope": "线路概况、单程时间、降速日期。二手资料"
+    }
+   }
+  },
+  "metro-limits": {
+   "sources": {
+    "op-timetable": {
+     "title": "票价与时刻表",
+     "publisher": "运营方网站（只登了一张图）",
+     "url": "http://www.smtdc.com/cn/jszl1_2.html",
+     "date": "2025-08-07",
+     "accessed": "2026-12-27",
+     "scope": "现行首末班、间隔、最高速度；日期是图片文件在服务器上的修改日"
+    }
+   },
+   "routes": {
+    "maglev-longyang-road-to-pudong-airport-terminal-1-and-2": {
+     "topKmh": 430,
+     "lengthM": 29863.8,
+     "rows": [
+      [
+       1000,
+       300,
+       null,
+       "op-timetable"
+      ],
+      [
+       2500,
+       225,
+       1300
+      ],
+      [
+       29863.8,
+       300,
+       null,
+       "op-timetable"
+      ]
+     ]
+    },
+    "maglev-pudong-airport-terminal-1-and-2-to-longyang-road": {
+     "topKmh": 430,
+     "lengthM": 29878.7,
+     "rows": [
+      [
+       27378.7,
+       300,
+       null,
+       "op-timetable"
+      ],
+      [
+       28878.7,
+       225,
+       1300
+      ],
+      [
+       29878.7,
+       300,
+       null,
+       "op-timetable"
+      ]
+     ]
+    }
+   }
+  },
+  "metro-doors": {
+   "lines": {
+    "maglev": [
+     {
+      "side": "left",
+      "level": "inferred",
+      "source": "course-station",
+      "routes": [
+       "maglev-longyang-road-to-pudong-airport-terminal-1-and-2"
+      ],
+      "stations": [
+       "maglev/longyang-road"
+      ],
+      "note": "一岛两侧，两边都有站台。岛式上客，往机场发车时开岛式站台那一侧；两股道靠右行，岛在左边，是推定"
+     },
+     {
+      "side": "right",
+      "level": "public",
+      "source": "course-station",
+      "routes": [
+       "maglev-pudong-airport-terminal-1-and-2-to-longyang-road"
+      ],
+      "stations": [
+       "maglev/longyang-road"
+      ],
+      "note": "一岛两侧，两边都有站台。侧式下客，到站时开外侧"
+     },
+     {
+      "side": "right",
+      "level": "public",
+      "source": "wiki-pd",
+      "routes": [
+       "maglev-longyang-road-to-pudong-airport-terminal-1-and-2"
+      ],
+      "stations": [
+       "maglev/pudong-airport-terminal-1-and-2"
+      ],
+      "note": "两座侧式站台，开外侧"
+     },
+     {
+      "side": "right",
+      "level": "public",
+      "source": "wiki-pd",
+      "routes": [
+       "maglev-pudong-airport-terminal-1-and-2-to-longyang-road"
+      ],
+      "stations": [
+       "maglev/pudong-airport-terminal-1-and-2"
+      ],
+      "note": "两座侧式站台，开外侧"
+     }
+    ]
+   },
+   "sources": {
+    "course-station": {
+     "title": "磁浮车站课件",
+     "publisher": "人人文库转载，作者不明",
+     "url": "https://m.renrendoc.com/paper/302527040.html",
+     "date": "页面没写日期",
+     "accessed": "2026-12-27",
+     "level": "公开二手",
+     "scope": "龙阳路站和机场站的站台、楼层尺寸。二手资料"
+    },
+    "wiki-pd": {
+     "title": "浦东1号2号航站楼站",
+     "publisher": "中文维基百科，CC BY-SA 4.0",
+     "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B5%A6%E4%B8%9C1%E5%8F%B72%E5%8F%B7%E8%88%AA%E7%AB%99%E6%A5%BC%E7%AB%99&oldid=95407528",
+     "date": "2026-11-04",
+     "accessed": "2026-12-27",
+     "level": "公开二手",
+     "scope": "机场站楼层图、站台、开门侧。二手资料"
+    }
+   }
+  },
+  "metro-forms": {
+   "lines": {
+    "maglev": {
+     "source": "course-station",
+     "mixed": [
+      "longyang-road"
+     ],
+     "side": [
+      "pudong-airport-terminal-1-and-2"
+     ]
+    }
+   },
+   "sources": {
+    "course-station": {
+     "title": "磁浮车站课件",
+     "publisher": "人人文库转载，作者不明",
+     "url": "https://m.renrendoc.com/paper/302527040.html",
+     "date": "页面没写日期",
+     "accessed": "2026-12-27",
+     "level": "公开二手",
+     "scope": "龙阳路站和机场站的站台、楼层尺寸。二手资料"
+    }
+   }
+  },
+  "metro-traffic": {
+   "lines": {
+    "maglev": {
+     "level": "public",
+     "hours": [
+      7,
+      9,
+      17,
+      20
+     ],
+     "zones": [
+      {
+       "between": [
+        "longyang-road",
+        "pudong-airport-terminal-1-and-2"
+       ],
+       "am": 1200,
+       "flat": 1200,
+       "pm": 1200,
+       "other": 1200
+      }
+     ]
+    }
+   }
+  },
+  "metro-cabs": {
+   "lines": {
+    "maglev": {
+     "way": {
+      "value": "GoA2",
+      "level": "secondary",
+      "sources": [
+       "wiki-en",
+       "sina-driver"
+      ],
+      "note": "资料说法不一，另一份写 GoA4。车上有司机坐在车头，按启动按钮、看线路，不调速度，所以取 GoA2"
+     },
+     "signal": {
+      "value": "地面控制中心定车速",
+      "level": "secondary",
+      "sources": [
+       "sina-driver"
+      ]
+     },
+     "topKmh": {
+      "value": 300,
+      "level": "official",
+      "sources": [
+       "op-timetable"
+      ],
+      "note": "现在全天的最高速。设计最高 430 km/h"
+     },
+     "cab": {
+      "value": "screen",
+      "level": "inferred",
+      "sources": [
+       "design"
+      ]
+     },
+     "front": {
+      "value": "fast",
+      "level": "inferred",
+      "sources": [
+       "design"
+      ],
+      "note": "流线车头自绘，不仿真车涂装"
+     }
+    }
+   },
+   "sources": {
+    "op-timetable": {
+     "title": "票价与时刻表",
+     "publisher": "运营方网站（只登了一张图）",
+     "url": "http://www.smtdc.com/cn/jszl1_2.html",
+     "date": "2025-08-07",
+     "accessed": "2026-12-27",
+     "level": "公开一手",
+     "scope": "现行首末班、间隔、最高速度；日期是图片文件在服务器上的修改日"
+    },
+    "sina-driver": {
+     "title": "磁浮女司机报道",
+     "publisher": "新浪网",
+     "url": "https://news.sina.cn/sa/2005-03-09/detail-ikknscsi6020842.d.html",
+     "date": "2005-03-09",
+     "accessed": "2026-12-27",
+     "level": "公开二手",
+     "scope": "司机做什么。二手资料"
+    },
+    "wiki-en": {
+     "title": "Shanghai maglev train",
+     "publisher": "英文维基百科，CC BY-SA 4.0",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shanghai_maglev_train&oldid=1379445589",
+     "date": "2026-10-10",
+     "accessed": "2026-12-27",
+     "level": "公开二手",
+     "scope": "线路概况、单程时间、降速日期。二手资料"
+    }
+   }
+  },
+  "metro-sound": {
+   "classes": {
+    "maglev": {
+     "polePitchM": {
+      "value": 0.258,
+      "level": "inferred",
+      "source": "design",
+      "note": "长定子直线电机相邻两极隔多远。这条线没有查到公开值，按同类磁浮车常见的约 0.26 m 取。车速除以两倍极距就是电频率"
+     }
+    }
+   }
+  },
+  "street-scenes": {
+   "lines": {
+    "maglev": [
+     {
+      "from": "longyang-road",
+      "to": "pudong-airport-terminal-1-and-2",
+      "kind": "field",
+      "facts": [
+       "outskirts",
+       "elevated"
+      ],
+      "source": "network",
+      "basis": "两站之间只能登记一种。沿线多半是浦东的田野和村镇，有真实街道的地方照真实的画"
+     }
+    ]
+   }
+  },
+  "metro-drive": {
+   "lineNotes": {
+    "maglev": {
+     "value": "磁浮的车速平时由地面控制，车上的人不推手柄。手动开是游戏约定。",
+     "level": "public",
+     "source": "sina-driver"
+    }
+   },
+   "sources": {
+    "sina-driver": {
+     "title": "磁浮女司机报道",
+     "publisher": "新浪网",
+     "url": "https://news.sina.cn/sa/2005-03-09/detail-ikknscsi6020842.d.html",
+     "date": "2005-03-09",
+     "accessed": "2026-12-27",
+     "level": "公开二手",
+     "scope": "司机做什么。二手资料"
+    }
+   }
+  }
+ },
+ "beam": {
+  "topHalfM": {
+   "value": 1.4,
+   "level": "public",
+   "source": "paper-beam",
+   "note": "功能件外缘的一半；功能件外缘"
+  },
+  "depthM": {
+   "value": 2.2,
+   "level": "public",
+   "source": "course"
+  },
+  "spanM": {
+   "value": 24.768,
+   "level": "public",
+   "source": "course",
+   "note": "墩距相同"
+  },
+  "webHalfM": {
+   "value": 0.6,
+   "level": "inferred",
+   "source": "design",
+   "note": "腹板没有公开尺寸，按梁顶宽 1.78 m 收进去"
+  },
+  "flangeM": {
+   "value": 0.35,
+   "level": "inferred",
+   "source": "design",
+   "note": "功能件多厚没有公开尺寸"
+  },
+  "wrapM": {
+   "value": 0.85,
+   "level": "inferred",
+   "source": "design",
+   "note": "裙边包到梁顶以下多深没有公开尺寸，按功能件厚度加悬浮磁铁估"
+  },
+  "clearM": {
+   "value": 0.03,
+   "level": "inferred",
+   "source": "design",
+   "note": "画面上放大到 3 cm，免得两个面叠在一起闪"
+  },
+  "highM": {
+   "value": 12.5,
+   "level": "public",
+   "source": "course",
+   "note": "一般高架段；范围 2.2–20"
+  }
+ },
+ "switches": {
+  "maglev-longyang-road-to-pudong-airport-terminal-1-and-2": [
+   {
+    "fromM": 26040,
+    "toM": 26118.4
+   },
+   {
+    "fromM": 29545,
+    "toM": 29623.4
+   }
+  ],
+  "maglev-pudong-airport-terminal-1-and-2-to-longyang-road": [
+   {
+    "fromM": 240.5,
+    "toM": 318.9
+   },
+   {
+    "fromM": 3747.2,
+    "toM": 3825.7
+   }
+  ]
+ },
+ "sources": {
+  "airport-group": {
+   "title": "磁浮列车",
+   "publisher": "上海机场集团",
+   "url": "https://www.shanghaiairport.com/cxf/index.html",
+   "date": "2025-08-13",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "现行首末班、间隔、最高速度"
+  },
+  "book-load": {
+   "title": "《常导高速磁浮轨道结构》第 2 章技术要求",
+   "publisher": "掌阅转载",
+   "url": "https://m.zhangyue.com/readbook/13052814/10.html",
+   "date": "页面没写日期",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "每节车制动力设计荷载；滑橇和滑行板材料。二手资料"
+  },
+  "course-station": {
+   "title": "磁浮车站课件",
+   "publisher": "人人文库转载，作者不明",
+   "url": "https://m.renrendoc.com/paper/302527040.html",
+   "date": "页面没写日期",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "龙阳路站和机场站的站台、楼层尺寸。二手资料"
+  },
+  "docin-drive": {
+   "title": "TR08 磁浮列车驱动控制系统的研究",
+   "publisher": "电力电子技术，豆丁网转载",
+   "url": "https://www.docin.com/p-607836321.html",
+   "date": "2007-01",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "阻力公式，和同济的一致；单节 54.2 t。二手资料"
+  },
+  "emu-535": {
+   "title": "M-535-T",
+   "publisher": "china-emu.cn（爱好者网站）",
+   "url": "https://www.china-emu.cn/Trains/UrbanRails/Model/M-535-T.html",
+   "date": "页面没写日期",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "5 节列车。二手资料"
+  },
+  "kepu-open": {
+   "title": "磁浮线通车科普",
+   "publisher": "科普中国",
+   "url": "https://www.kepuchina.cn/kpcs/lcb/lcb5/201712/t20171230_432100.shtml",
+   "date": "2017-12-30",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "悬浮、导轨梁、高度。二手资料"
+  },
+  "magnetbahn": {
+   "title": "SMT 车辆页",
+   "publisher": "magnetbahn.de（爱好者网站）",
+   "url": "https://magnetbahn.de/fahrzeuguebersicht/smt/",
+   "date": "页面没写日期",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "编组、长度、重量。二手资料"
+  },
+  "ndrc-2006": {
+   "title": "上海磁浮示范运营线通过国家竣工验收",
+   "publisher": "国家发展改革委",
+   "url": "https://www.ndrc.gov.cn/xwdt/dt/dfdt/200604/t20060429_971472_ext.html",
+   "date": "2006-04-29",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "验收时的长度、速度、单程时间"
+  },
+  "op-timetable": {
+   "title": "票价与时刻表",
+   "publisher": "运营方网站（只登了一张图）",
+   "url": "http://www.smtdc.com/cn/jszl1_2.html",
+   "date": "2025-08-07",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "现行首末班、间隔、最高速度；日期是图片文件在服务器上的修改日"
+  },
+  "osm": {
+   "title": "OpenStreetMap，ODbL",
+   "publisher": "OpenStreetMap 贡献者",
+   "url": "https://www.openstreetmap.org/relation/443258",
+   "date": "2026-12-27",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "2026-12-27T12:51:50Z 的地图几何；距离是我量的。二手资料"
+  },
+  "paper-ac": {
+   "title": "高速磁浮车辆空调系统若干关键问题分析",
+   "publisher": "道客巴巴转载",
+   "url": "https://m.doc88.com/p-2847730034245.html",
+   "date": "页面没写日期",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "车门在车厢两端。二手资料"
+  },
+  "paper-beam": {
+   "title": "磁浮轨道梁论文",
+   "publisher": "中国科技论文在线",
+   "url": "https://www.paper.edu.cn/download/downpdf/paper/NUDGQF4QNRjVIIzeQNweQeQ",
+   "date": "页面没写日期",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "导轨梁跨度和截面。二手资料"
+  },
+  "patent-brake": {
+   "title": "一种用于常导高速磁浮列车的磁轨安全制动系统",
+   "publisher": "专利，X技术网转载",
+   "url": "https://www.xjishu.com/zhuanli/30/202610117064.html",
+   "date": "2026-04-14",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "背景技术里写了上海列车的安全制动步骤。二手资料"
+  },
+  "photos": {
+   "title": "上海磁浮照片 16 张",
+   "publisher": "维基共享资源，自由授权，各图作者见图页",
+   "url": "https://commons.wikimedia.org/wiki/Category:Shanghai_Maglev_Train",
+   "date": "页面没写日期",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "只看样子和数门，没有存进仓库；不照搬涂装和标志。二手资料"
+  },
+  "siemens-2004": {
+   "title": "Hoffmann，Maglev 2004 会议论文",
+   "publisher": "西门子",
+   "url": "https://www.maglev.ir/eng/documents/papers/conferences/maglev2004/topic1/IMT_CP_M2004_T1_15.pdf",
+   "date": "2004",
+   "accessed": "2026-12-27",
+   "level": "公开一手",
+   "scope": "供电、牵引分区、运行方式、道岔组数"
+  },
+  "sina-2002car": {
+   "title": "首批磁浮车厢报道",
+   "publisher": "新浪网",
+   "url": "https://news.sina.cn/sa/2002-08-10/detail-ikknscsi0206312.d.html",
+   "date": "2002-08-10",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "单节长、宽、重。二手资料"
+  },
+  "sina-driver": {
+   "title": "磁浮女司机报道",
+   "publisher": "新浪网",
+   "url": "https://news.sina.cn/sa/2005-03-09/detail-ikknscsi6020842.d.html",
+   "date": "2005-03-09",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "司机做什么。二手资料"
+  },
+  "switch": {
+   "title": "高速磁浮道岔科普",
+   "publisher": "科普中国（国家磁浮交通工程技术研究中心供稿）",
+   "url": "https://www.kepuchina.cn/article/articleinfo?ar_id=748013&business_type=100&classify=0",
+   "date": "2026-10-19",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "道岔长度、侧向速度、动作时间。二手资料"
+  },
+  "tongji-2019": {
+   "title": "基于防护速度的高速磁浮辅助停车区设置",
+   "publisher": "同济大学学报",
+   "url": "https://tjxb.ijournals.cn/html/2019/09/18449.htm",
+   "date": "2019-09",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "阻力公式、车上供电、停车区。二手资料"
+  },
+  "wiki-en": {
+   "title": "Shanghai maglev train",
+   "publisher": "英文维基百科，CC BY-SA 4.0",
+   "url": "https://en.wikipedia.org/w/index.php?title=Shanghai_maglev_train&oldid=1379445589",
+   "date": "2026-10-10",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "线路概况、单程时间、降速日期。二手资料"
+  },
+  "wiki-line": {
+   "title": "上海磁浮示范运营线",
+   "publisher": "中文维基百科，CC BY-SA 4.0",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E4%B8%8A%E6%B5%B7%E7%A3%81%E6%B5%AE%E7%A4%BA%E8%8C%83%E8%BF%90%E8%90%A5%E7%BA%BF&oldid=94996577",
+   "date": "2026-10-13",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "线路概况、速度沿革、配线图、车辆。二手资料"
+  },
+  "wiki-pd": {
+   "title": "浦东1号2号航站楼站",
+   "publisher": "中文维基百科，CC BY-SA 4.0",
+   "url": "https://zh.wikipedia.org/w/index.php?title=%E6%B5%A6%E4%B8%9C1%E5%8F%B72%E5%8F%B7%E8%88%AA%E7%AB%99%E6%A5%BC%E7%AB%99&oldid=95407528",
+   "date": "2026-11-04",
+   "accessed": "2026-12-27",
+   "level": "公开二手",
+   "scope": "机场站楼层图、站台、开门侧。二手资料"
+  }
+ }
+}

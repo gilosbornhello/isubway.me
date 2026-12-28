@@ -63,15 +63,15 @@ for (const [name, { width, height, blocked }] of Object.entries(SCREENS)) {
 
   test(`${name}：标签不碰界面，四面最远的站都标得出来`, () => {
     const whole = fitWhole(points, width, height, blocked), pose = poseAt(whole, 1), camera = cameraOf(pose, width, height)
-    const spots = createSpots({ stations: lines.spots, places: [], asides: lines.asides })
-    const picked = spots.pick({ distanceM: distanceAt(1), focus: pose.focus, train: { x: 0, y: -11, z: 0, text: '你的列车' }, own: ['1/xujiahui'], line: null, asideText: (aside) => `${aside} · 单列` })
+    const spots = createSpots({ stations: lines.spots, places: [] })
+    const picked = spots.pick({ distanceM: distanceAt(1), focus: pose.focus, train: { x: 0, y: -11, z: 0, text: '你的列车' }, own: ['1/xujiahui'], line: null })
     const shown = chooseLabels(picked, camera, width, height, 13, lines.samples, blocked)
     for (const { text, x, y, widthPx, heightPx } of shown) {
       const own = box(x - widthPx / 2, y - heightPx / 2, widthPx, heightPx)
       assert.ok(own.left >= 0 && own.right <= width && own.top >= 0 && own.bottom <= height && !blocked.some((b) => touches(own, b)), `${text} 碰到界面`)
     }
     const texts = shown.map(({ text }) => text)
-    for (const must of ['你的列车', '徐家汇', '磁浮线 · 单列', '滴水湖', '西岑', '奉贤新城', '花桥', '美兰湖']) assert.ok(texts.includes(must), `没标 ${must}：${texts.join()}`)
+    for (const must of ['你的列车', '徐家汇', '滴水湖', '西岑', '奉贤新城', '花桥', '美兰湖']) assert.ok(texts.includes(must), `没标 ${must}：${texts.join()}`)
   })
 }
 

@@ -62,6 +62,8 @@ export function openMetroEntry(root: HTMLElement, { vehicle, ride = null, route 
     const module = await import('./metro.ts').catch((error: unknown) => { isSpoilt = own.hasMissed; throw error })
     hasScript = true
     const [data, styles] = await Promise.all([module.loadCityData(), module.loadStationStyles()])
+    const past = opening?.kind === 'resume' ? journal?.loadDuty()?.setup : opening?.kind === 'replay' ? journal?.load().recent.find(({ id }) => id === opening.id)?.setup : null
+    await module.prepareKit([ride?.route, route, task?.line, opening?.kind === 'trip' ? opening.route : past?.route]).catch((error: unknown) => { isSpoilt = true; throw error }) // 磁浮的画法也是脚本，没装成的同样要重开这一页
     // 只记下怎么搭，到下一帧再搭：浏览器画不了三维时会在那里抛错，不能算成「资料没有读到」
     make = () => module.createMetroPage(root, { data, styles, vehicle, ride, route, task, ...(display && { display }), ...(sound && { sound }), ...(store && { store }), ...(settings && { settings }), ...(journal && { journal }), opening, onExit, openSources })
   }

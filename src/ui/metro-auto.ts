@@ -44,7 +44,9 @@ export function createWayCard({ onUsual, onTrain, onBasis }: WayCardActions): Wa
 /** 开车时顶上那一行：最高速度和平时怎么开，各带资料等级。车型、节数在它前面 */
 export function wayLine(line: string, { topKmh, facts }: Fleet): string {
   const { way } = lineCabOf(line)
-  return `${autoText.tagged(autoText.top(topKmh), autoText.fleetLevels[facts.topKmh.level])} · ${way.value === 'unknown' ? wayOf(way.value).name : autoText.tagged(autoText.way(wayOf(way.value).name, way.value), levelName(way.level))}`
+  // 设计能跑得更快的车，写现在运营的最高速，免得以为这趟开得到
+  const { nowKmh } = facts
+  return `${autoText.tagged(nowKmh ? autoText.topNow(nowKmh.value) : autoText.top(topKmh), autoText.fleetLevels[(nowKmh ?? facts.topKmh).level])} · ${way.value === 'unknown' ? wayOf(way.value).name : autoText.tagged(autoText.way(wayOf(way.value).name, way.value), levelName(way.level))}`
 }
 
 export interface PilotMoment { readonly isOn: boolean; readonly ask: AutoAsk | null; readonly kmh: number; readonly manualNote: string | null }

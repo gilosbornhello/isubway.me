@@ -18,6 +18,8 @@ export interface Room {
   isOnRoad(x: number, z: number, marginM: number): boolean
   /** 只算车走的一条，不算人行道 */
   isOnLane(x: number, z: number, marginM: number): boolean
+  /** 离楼、桥边、站房和轨道最近的有多远，最多答到 mostM；在海、地标和水里是 0。只有量得出桥边的城才有 */
+  spareM?(x: number, z: number, mostM: number): number
   /** 离轨道、高架路、地标和海都有 reachM 以上 */
   isClear(x: number, z: number, reachM: number): boolean
   /** 离贴地的轨道中线不到 KEEP_M + marginM。高架底下和有顶盖的不算 */
@@ -35,6 +37,11 @@ export function isInRing(ring: readonly Flat[], x: number, z: number): boolean {
   let inside = false, a = ring.at(-1)
   for (const b of ring) { if (a && a.z > z !== b.z > z && x < a.x + (z - a.z) / (b.z - a.z) * (b.x - a.x)) inside = !inside; a = b }
   return inside
+}
+/** 同一圈要问很多点时用：先看外框，多数点不必沿着圈走一遍 */
+export function insideOf(ring: readonly Flat[]): (x: number, z: number) => boolean {
+  const { west, east, north, south } = shapeOf(ring)
+  return (x, z) => x >= west && x <= east && z >= north && z <= south && isInRing(ring, x, z)
 }
 function touches({ ring, west, east, north, south }: Shape, x: number, z: number, marginM: number): boolean {
   if (x < west - marginM || x > east + marginM || z < north - marginM || z > south + marginM) return false
@@ -69,8 +76,8 @@ const GRASSY = { mostM: 100, roadM: 10, leastM2: 600 } as const
 const awayFrom = (x: number, z: number, a: Flat, b: Flat): number => { const dx = b.x - a.x, dz = b.z - a.z, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(a.x + dx * t - x, a.z + dz * t - z) }
 const TOWN: Readonly<Partial<Record<AreaKind, number>>> = { railway: 1, plaza: 1, parking: 1, farmland: -1, wood: -1, grass: -1, water: -1, wetland: -1 }
 
-/** isInLake：登记过的湖、江和海湾，画在街区上面。isOnRail：贴地的轨道，见 Room */
-export type RoomMask = Pick<CityMask, 'coverAt' | 'isOnLine'> & { isInLake?(x: number, z: number): boolean; isOnRail?(x: number, z: number, marginM: number): boolean }
+/** isInLake：登记过的湖、江和海湾，画在街区上面。isOnRail：贴地的轨道。spareM：离桥边、站房和轨道多远。后两样见 Room */
+export type RoomMask = Pick<CityMask, 'coverAt' | 'isOnLine'> & { isInLake?(x: number, z: number): boolean; spareM?(x: number, z: number, mostM: number): number; isOnRail?(x: number, z: number, marginM: number): boolean }
 /** mask 只管海、地标、轨道和高架快速路。地标的铺地和山脚在里面记作水面 */
 export function* createRoom(tiles: readonly StreetTile[], mask: RoomMask): Generator<void, Room> {
   const houses = createIndex<Shape>(), water = createIndex<Shape>(), lands = createIndex<{ readonly own: Shape; readonly town: number }>(), roads = createIndex<readonly [ax: number, az: number, bx: number, bz: number, halfM: number, laneM: number]>()
@@ -96,7 +103,11 @@ export function* createRoom(tiles: readonly StreetTile[], mask: RoomMask): Gener
     }
   }
   const isVacant = (x: number, z: number, reachM: number): boolean => !room.isOnRoad(x, z, reachM) && !room.isInHouse(x, z, reachM) && !water.some(x, z, Math.min(REACH_M, reachM), (own) => touches(own, x, z, reachM))
+  const { spareM } = mask
+  /** 离最近的楼多远 */
+  const houseM = (x: number, z: number, mostM: number): number => { let least = mostM; houses.some(x, z, mostM, (own) => { if (touches(own, x, z, least)) least = isInRing(own.ring, x, z) ? 0 : own.ring.reduce((m, b, i) => Math.min(m, awayFrom(x, z, own.ring.at(i - 1) ?? b, b)), least); return least === 0 }); return least }
   const room: Room = {
+    ...(spareM && { spareM: (x: number, z: number, mostM: number): number => houseM(x, z, spareM(x, z, mostM)) }),
     isInHouse: (x, z, marginM) => houses.some(x, z, marginM, (own) => touches(own, x, z, marginM)),
     isInLake: (x, z) => mask.isInLake?.(x, z) ?? false,
     isInWater: (x, z) => room.isInLake(x, z) || water.some(x, z, 0, (own) => touches(own, x, z, 0)),

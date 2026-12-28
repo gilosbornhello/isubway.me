@@ -9,7 +9,7 @@ import type { MetroNetwork } from './shanghai-schema.ts'
 export interface Flat { readonly x: number; readonly z: number }
 /** at 是每个点在原折线上的里程，从这一股的起点数，米 */
 export interface LaidTrack { readonly points: readonly Flat[]; readonly at: readonly number[] }
-export interface RoundPack { readonly schema: string; readonly version: string; readonly network: string; readonly note: string; readonly tracks: readonly (readonly number[])[] }
+export interface RoundPack { readonly schema: string; readonly version: string; readonly network: string; readonly note: string; readonly tracks: readonly (readonly number[])[]; /** 终点站前方的尾轨，按交路编号 */ readonly tails: Readonly<Record<string, readonly number[]>> }
 /** 里程 0.1 m、x cm、z cm、方向 1/5000 rad */
 type Row = readonly [number, number, number, number]
 
@@ -19,7 +19,7 @@ export type Rails = Pick<MetroNetwork, 'tracks'> & { readonly hash?: string | un
 type Lines = (index: number) => LaidTrack
 const known = new WeakMap<object, Map<string, Lines>>(), pack = config as RoundPack | null
 /** 取多密：一小段转过 rad 就再分细；又长又缓的弯照弦高分，长乘转角除以 offM 再开方。近处弦高不到 2 cm，远处的桥和线网不到 8 cm */
-const FINE = { near: { rad: 0.008, offM: 0.16 }, far: { rad: 0.03, offM: 0.6 } } as const
+const FINE = { near: { rad: 0.007, offM: 0.16 }, far: { rad: 0.03, offM: 0.6 } } as const
 const NOTHING: LaidTrack = { points: [], at: [] }
 
 /** 按 tracks 的下标取一股的线。用到哪股才展开哪股，同一份轨道每股只展开一次；没有圆顺资料的城市远近一样 */
@@ -35,6 +35,11 @@ export function laidTracks({ hash, tracks }: Rails, size: keyof typeof FINE = 'n
   }
   known.set(tracks, sets.set(key, lines))
   return lines
+}
+/** 终点站前方的尾轨，里程从正线尽头数起 */
+export function laidTail({ hash }: Pick<Rails, 'hash'>, route: string, points: readonly number[]): LaidTrack {
+  const raw = laid(unpackLine(points).map(([x, y]) => ({ x: x / 100, z: -y / 100 }))), rows = hash !== undefined && pack?.network === hash ? pack.tails[route] : undefined
+  return rows ? unfold(rows, raw.at.at(-1) ?? 0, FINE.near) : raw
 }
 export function laid(points: readonly Flat[]): LaidTrack {
   const at: number[] = []

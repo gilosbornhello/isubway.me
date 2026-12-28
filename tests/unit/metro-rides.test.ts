@@ -117,5 +117,5 @@ test('每趟都能照默认开法开完：辅助进站、一键开门，只停�
 test('按编号取短程只认登记过的写法', () => {
   assert.equal(rideOf('3')?.to, '3/dabaishu')
   assert.equal(rideOf('pujiang')?.line, 'pujiang')
-  for (const wrong of [null, '', '0', '03', '19', ' 3', '3 ', 'maglev', 'PUJIANG', 'network', '__proto__', 'constructor', '<b>3</b>']) assert.equal(rideOf(wrong), null, String(wrong))
+  for (const wrong of [null, '', '0', '03', '19', ' 3', '3 ', 'MAGLEV', 'PUJIANG', 'network', '__proto__', 'constructor', '<b>3</b>']) assert.equal(rideOf(wrong), null, String(wrong))
 })
