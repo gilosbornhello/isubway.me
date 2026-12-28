@@ -13,6 +13,47 @@ const LONG = { timeout: 240_000 }
 const usual = (page: Page) => page.getByRole('button', { name: /^照平时的方式开/ }).first().click()
 
 describe('磁浮线', { concurrency: 2 }, () => {
+  test('网慢时选磁浮：画法没下好以前不显示上一条线的方向，也开不了；改选机场线马上有方向；下好了磁浮的两个方向才出来', async () => {
+    let release = (): void => undefined
+    const held = new Promise<void>((done) => { release = done })
+    const { page, end } = await visit('', { prepare: (own) => own.route('**/assets/maglev-kit-*', async (route) => { await held; await route.continue() }) })
+    await enterMetro(page)
+    const line = (name: string) => page.locator('.metro-pick').getByRole('button', { name, exact: true }), ways = page.locator('.atlas-routes button'), go = page.getByRole('button', { name: '开这趟车' })
+    const old = await ways.allInnerTexts()
+    assert.ok(old.length > 0)
+    await line('磁浮线').click()
+    await frames(page, 3)
+    assert.equal(await ways.count(), 0)
+    assert.match(await page.locator('.atlas-routes').innerText(), /正在下载/)
+    assert.equal(await page.locator('.metro-pick .atlas-title').innerText(), '磁浮线')
+    assert.ok(!await go.isVisible() && !await page.locator('.metro-ends').isVisible())
+    await shoot(page, '慢网-还没装好')
+    await line('市域机场线').click()
+    await frames(page, 3)
+    assert.match((await ways.allInnerTexts()).join(), /虹桥2号航站楼 → 浦东1号2号航站楼/)
+    assert.ok(await go.isVisible())
+    await line('磁浮线').click()
+    await frames(page, 3)
+    assert.equal(await ways.count(), 0)
+    release()
+    await ways.first().waitFor()
+    assert.deepEqual(await ways.allInnerTexts(), TRIPS.map(([route]) => route))
+    assert.ok(await go.isVisible())
+    await end()
+  })
+
+  test('磁浮的画法没下成：说一声，方向回到原来选的那条线，照样能开', async () => {
+    const { page } = await visit('', { prepare: (own) => own.route('**/assets/maglev-kit-*', (route) => route.abort()) })
+    await enterMetro(page)
+    const ways = page.locator('.atlas-routes button'), old = await ways.allInnerTexts(), title = await page.locator('.metro-pick .atlas-title').innerText()
+    await page.locator('.metro-pick').getByRole('button', { name: '磁浮线', exact: true }).click()
+    await page.getByText('磁浮线的画面没有读到').waitFor()
+    assert.deepEqual(await ways.allInnerTexts(), old)
+    assert.equal(await page.locator('.metro-pick .atlas-title').innerText(), title)
+    assert.ok(await page.getByRole('button', { name: '开这趟车' }).isVisible())
+    await page.context().close()
+  })
+
   for (const [route, from] of TRIPS) test(`${route}：照平时的方式开到底，最高 300 km/h 上下，停准`, LONG, async (t) => {
     const { page, end } = await visit()
     await enterMetro(page)

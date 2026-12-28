@@ -117,7 +117,7 @@ export function createRain(): Rain {
     hole: { value: new Vector4() }, glassZ: { value: 0 }, wipe: { value: 0 }, water: { value: 0 }, timeS: { value: 0 }, night: { value: 0 },
   }
   const triangle = new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3))
-  const material = new RawShaderMaterial({ glslVersion: GLSL3, vertexShader: VERTEX, fragmentShader: FRAGMENT, depthTest: false, depthWrite: false, transparent: true, blending: NormalBlending, uniforms })
+  const material = new RawShaderMaterial({ glslVersion: GLSL3, vertexShader: VERTEX, fragmentShader: FRAGMENT, depthWrite: false, transparent: true, blending: NormalBlending, uniforms })
   const sheet = new Mesh(triangle, material), scene = new Scene(), flat = new OrthographicCamera()
   sheet.frustumCulled = false
   scene.add(sheet)

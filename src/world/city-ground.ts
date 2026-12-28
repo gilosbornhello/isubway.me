@@ -75,10 +75,10 @@ export const DARKEN = { ...FLAT, blending: CustomBlending, blendSrc: ZeroFactor,
 export const SHADED = { ...FLAT, blending: CustomBlending, blendEquation: AddEquation, blendSrc: ZeroFactor, blendDst: OneFactor, blendEquationAlpha: MinEquation } as const
 export const SHADED_IN = `
   vec4 shaded(float seen) { float t = clamp((length(vSeen) - hazeM.x) / (hazeM.y - hazeM.x), 0.0, 1.0); return vec4(0.0, 0.0, 0.0, 1.0 - 0.38 * seen * shadeK * (1.0 - t * t * (3.0 - 2.0 * t))); }`
-/** 影子里还有天光，所以补回一点冷色 */
-export const shadeLayMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uniforms, 'void main() { vAt = vSeen = vec3(0.0); gl_Position = vec4(position.xz * 2.0, 0.0, 1.0); }',
+/** 影子里还有天光，所以补回一点冷色。摆在最远处：先画好的驾驶台不压，那里的透明度另有用处 */
+export const shadeLayMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uniforms, 'void main() { vAt = vSeen = vec3(0.0); gl_Position = vec4(position.xz * 2.0, 1.0, 1.0); }',
   'void main() { gl_FragColor = vec4(vec3(0.07, 0.09, 0.13) * daylight, 1.0); }',
-  { depthTest: false, depthWrite: false, side: DoubleSide, blending: CustomBlending, blendEquation: AddEquation, blendSrc: OneMinusDstAlphaFactor, blendDst: DstAlphaFactor, blendSrcAlpha: OneFactor, blendDstAlpha: ZeroFactor })
+  { depthWrite: false, side: DoubleSide, blending: CustomBlending, blendEquation: AddEquation, blendSrc: OneMinusDstAlphaFactor, blendDst: DstAlphaFactor, blendSrcAlpha: OneFactor, blendDstAlpha: ZeroFactor })
 /** 桥的影子：离地越高越散。strength 由顶点颜色的红色给 */
 export const bridgeShadeMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uniforms, RIBBON(0), `
   ${RIBBON_IN}

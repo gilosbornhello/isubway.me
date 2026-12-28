@@ -9,7 +9,7 @@ import type { RouteGeometry } from '../line/shanghai-route.ts'
 import type { MetroRoute, Structure } from '../line/shanghai-schema.ts'
 import { besideTracks } from '../line/station-tracks.ts'
 import type { StationLevel, StationStyle } from '../line/station-styles.ts'
-import { CAB_PLANES, cabSteps, IDLE_READING, renderCab, ROOM_A, type Cab, type CabStyle, type CabKey, type CabReading, type CabWords, type ScreenBox as CabBox } from './cab.ts'
+import { CAB_PLANES, cabSteps, IDLE_READING, renderBehindCab, renderCab, ROOM_A, type Cab, type CabStyle, type CabKey, type CabReading, type CabWords, type ScreenBox as CabBox } from './cab.ts'
 import { EYE_BEHIND_FRONT_M, eyeOf, type HeadAngles } from './camera.ts'
 import type { CityData } from './city.ts'
 import type { ScreenBox } from './city-frame.ts'
@@ -356,21 +356,30 @@ export function createAtlasScene({ data, vehicle, boardOf, cab: words, cabStyle,
       const { origin, cut, isCab, shot } = aim(m, pose, value, drive, timeS, drive?.reading.speedKmh ?? 0)
       const draw = (): void => {
         post.begin()
-        outdoors.render(renderer, camera, origin, shot)
-        // 雨在街上面、驾驶台下面。洞里没有雨，玻璃上的水刮干就不再画
-        if (rain && isRaining) rain.render(renderer, camera, {
-          night: outdoors.city.uniforms.night.value, amount: isCab ? light.eyeSky : 1 - smooth(RAIN_SEEN_M.full, RAIN_SEEN_M.none, distanceAt(value)), timeS, speedMs: (drive?.reading.speedKmh ?? 0) / 3.6,
-          glass: isCab && drive ? { hole: (style?.room ?? ROOM_A).windshield, frontM: (style?.room ?? ROOM_A).frontM, yaw: drive.gaze.yaw, pitch: drive.gaze.pitch } : null,
-        })
         if (drive && cut.cab > 0) { finishCab(); swapCab() }
-        isCabShown = cab !== undefined && drive !== undefined && cut.cab > 0
-        if (cab && drive && isCabShown) {
-          cab.update(drive.reading)
-          lightCab(cab, m, origin)
-          cab.follow(camera, drive.gaze)
-          renderCab(cab, renderer, cut.cab)
-          if (cut.cab < 0.5) isCabShown = false // 台面收下去一半，就不能再点了
+        const own = drive && cut.cab > 0 ? cab : undefined
+        // 雨在街上面、驾驶台下面。洞里没有雨，玻璃上的水刮干就不再画
+        const rainNow = (nearest: number): void => {
+          if (!rain || !isRaining) return
+          const gl = renderer.getContext()
+          gl.depthRange(nearest, nearest) // 压在窗外的最前面：盖住街，不盖先画好的驾驶台
+          rain.render(renderer, camera, {
+            night: outdoors.city.uniforms.night.value, amount: isCab ? light.eyeSky : 1 - smooth(RAIN_SEEN_M.full, RAIN_SEEN_M.none, distanceAt(value)), timeS, speedMs: (drive?.reading.speedKmh ?? 0) / 3.6,
+            glass: isCab && drive ? { hole: (style?.room ?? ROOM_A).windshield, frontM: (style?.room ?? ROOM_A).frontM, yaw: drive.gaze.yaw, pitch: drive.gaze.pitch } : null,
+          })
+          gl.depthRange(0, 1)
         }
+        outdoors.render(renderer, camera, origin, shot, (city) => {
+          const outside = (nearest = 0): void => { city(); rainNow(nearest) }
+          if (!own || !drive) return outside()
+          own.update(drive.reading)
+          lightCab(own, m, origin)
+          own.follow(camera, drive.gaze)
+          if (cut.cab === 1) return renderBehindCab(own, renderer, outside)
+          outside() // 台面正在收，切口后面要看得见
+          renderCab(own, renderer, cut.cab)
+        })
+        isCabShown = own !== undefined && cut.cab >= 0.5 // 台面收下去一半，就不能再点了
         // 光晕和暗角只在洞里：露天的天和楼本来就亮，加上去会发白
         post.finish(isCab && tierOf(quality).hasPost ? 1 - light.eyeSky : 0)
       }

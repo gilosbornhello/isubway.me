@@ -705,6 +705,29 @@ export function renderCab(cab: Pick<Cab, 'render'>, renderer: WebGLRenderer, sho
   renderer.clippingPlanes = NO_PLANES
 }
 
+/** 隧道里驾驶室占最前面的这一段深度，窗外用后面的 */
+export const CAB_DEPTH = 0.05
+/** 窗外不挪位置时驾驶室占的一段。取一半，紧贴着的两个面才分得出前后；窗外两倍近平面以内没有东西，盖不着 */
+const CAB_HALF = 0.5
+/**
+ * 驾驶台盖住四成画面，底下的窗外不用算。先画驾驶室的实体，深度压在最前面的一小段里；
+ * 被挡住的像素一碰就退掉；最后叠上字和玻璃。画出来和先窗外后驾驶室一样。
+ * 窗外的深度从 worldFrom 起，不给就和不画驾驶室时一位不差
+ */
+export function renderBehindCab(cab: Pick<Cab, 'renderSolid' | 'renderGlass'>, renderer: WebGLRenderer, world: (nearest: number) => void, worldFrom = 0): void {
+  const gl = renderer.getContext(), cabTo = worldFrom || CAB_HALF
+  renderer.clear()
+  gl.depthRange(0, cabTo)
+  cab.renderSolid(renderer)
+  gl.depthRange(worldFrom, 1)
+  renderer.autoClear = false
+  world(cabTo)
+  renderer.autoClear = true
+  gl.depthRange(0, cabTo)
+  cab.renderGlass(renderer)
+  gl.depthRange(0, 1)
+}
+
 /** 台面上的一块落在画面哪里 */
 function projectArea({ x, y, widthM, heightM }: Area, panel: Group, camera: PerspectiveCamera): ScreenBox | null {
   const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a = 0, b = 0]) => new Vector3(x + a * widthM / 2, y + b * heightM / 2, 0.012).applyMatrix4(panel.matrixWorld).applyMatrix4(camera.matrixWorldInverse))

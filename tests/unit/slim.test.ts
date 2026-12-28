@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { build, type Plugin, type Rolldown } from 'vite'
-import { prune, simplify, tighten, tightenTemplates, type Off } from '../../tools/slim-glsl.ts'
+import { prune, shortenNumbers, simplify, tighten, tightenTemplates, type Off } from '../../tools/slim-glsl.ts'
 import { reachedFrom, slimPacks, tablesIn, TEXTS, textsIn, waitingWorkers } from '../../tools/slim-packs.ts'
 import { cutCore, cutParts } from '../../tools/slim-parts.ts'
 import { slimThree, slimThreePlugin, THREE_VERSION, usedNames } from '../../tools/slim-three.ts'
@@ -39,6 +39,10 @@ test('模板里只动着色器的文字：夹着的程序、普通文字、带�
   for (const kept of ['const a = `第 ${n} 站 ,  到了`', 'const a = `void main() { \\n  x ; }`', 'const a = `float x = 1.0; // ${why}\nfloat y = 2.0;`']) assert.equal(tightenTemplates(kept), kept)
 })
 
+test('数字写短，值不变；挨着看不见的字符就不动', () => {
+  assert.equal(shortenNumbers('x=0.5*2.0+10.0-0.25/0.0;v=vec2(1.0,100.0);'), 'x=.5*2.+10.-.25/0.;v=vec2(1.,100.);')
+  for (const kept of ['0.5', '1.0', 'a=1.05;', 'a=10.5;', 'a=1.0e4;', 'a=b0.xy;', 'a=2;', 'a=1.50;', ' * 2.0']) assert.equal(shortenNumbers(kept), kept)
+})
 test('源码里没有用到去掉的三维功能；用到一个就报出文件和行；写在注释里的不算', () => {
   assert.deepEqual(usedNames(sources), [])
   assert.deepEqual(usedNames([['a.ts', 'const x = 1\nnew MeshPhysicalMaterial({ clearcoat: 1 })\n// PointLight\n']]), ['a.ts:2 MeshPhysicalMaterial', 'a.ts:2 clearcoat'])

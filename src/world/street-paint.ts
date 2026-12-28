@@ -215,10 +215,10 @@ export function* roadGeometry(net: Net, isKept: (road: Road) => boolean, isNear:
     under.close()
     over.close()
     if (road.paint === 'street') for (const id of road.ends) if (id >= 0) ids.add(id)
-    if (i % 60 === 59) yield
+    if (i % 20 === 19) yield
   }
   let n = 0
-  for (const id of ids) { paveNode(under, over, net, id); under.close(); over.close(); if (n++ % 25 === 24) yield }
+  for (const id of ids) { paveNode(under, over, net, id); under.close(); over.close(); if (n++ % 6 === 5) yield }
   const first = under.count, firstIndex = under.index.length
   under.lists.forEach((list, k) => { for (const v of over.lists[k] ?? []) list.push(v) })
   for (const i of over.index) under.index.push(i + first)
@@ -234,8 +234,9 @@ const paving = (own = HERE?.roads) => `
   vec3 asphalt(float seed, float foot) {
     float old = noise(vAt.xz / 23.0) * 0.5 + noise(vAt.xz / 5.0) * 0.3 + seed * 0.35;
     vec3 c = mix(vec3(0.43, 0.44, 0.45), vec3(0.6, 0.6, 0.59), old);
-    c *= 1.0 + (hash(floor(vAt.xz * 26.0)) - 0.5) * 0.2 * clear(0.05, foot) + (noise(vAt.xz / 0.35) - 0.5) * 0.08 * clear(0.35, foot);
+    c *= 1.0 + (hash(floor(vAt.xz * 26.0)) - 0.5) * 0.2 * clear(0.05, foot) + (foot < 0.175 ? (noise(vAt.xz / 0.35) - 0.5) * 0.08 * clear(0.35, foot) : 0.0);
     // 细裂缝，补过的地方有胶
+    if (foot > 0.06) return c;
     float crack = abs(noise(vAt.xz / 3.7 + 31.0) - 0.5); c *= 1.0 - 0.3 * smoothstep(0.012, 0.004, crack) * step(0.6, noise(vAt.xz / 17.0 + 9.0)) * clear(0.12, foot);
     return c;
   }

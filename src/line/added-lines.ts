@@ -18,6 +18,8 @@ export interface AddedLine {
   readonly rise?: Partial<Omit<TrackRise, 'schema' | 'network'>>
   /** 盾构是一个大洞走两股的一段，各交路自己的里程，和洞的内半径。露天的部分也写在里面，不起作用。wireM 是接触线离轨面，singleM 是别处一股一洞的内半径，照地铁画的线不写 */
   readonly bore?: Readonly<Record<string, { readonly fromM: number; readonly toM: number; readonly radiusM: number; readonly wireM?: number; readonly singleM?: number }>>
+  /** 车头在各交路这一段里程时，旁边国铁站台的雨棚挡着侧后方，跟车的镜头改到正后方 */
+  readonly hoods?: Readonly<Record<string, { readonly fromM: number; readonly toM: number }>>
   /** 查得到各站时刻的，各交路依次每站停多久，秒。按公开的发车时刻减去区间时分，见 tools/airport.ts */
   readonly dwells?: Readonly<Record<string, readonly number[]>>
   /** 没有车走的股道：进维修基地的一股 */
@@ -34,6 +36,7 @@ let laid: { readonly fromTrack: number; readonly added: AddedLine } | null = nul
 export const laidLine = (): typeof laid => laid
 /** 只给工具用：换城以前放掉加开的线 */
 export function closeLines(): void { opened = laid = null }
+export const hoodOf = (route: string): NonNullable<AddedLine['hoods']>[string] | undefined => laid?.added.hoods?.[route]
 export const wideBoreOf = (route: string): NonNullable<AddedLine['bore']>[string] | undefined => laid?.added.bore?.[route]
 /** 自己带轨道的线，站台从停车点往后、往前各多长：照公开的站台长画，比车长。别的线没有这个数，照车长画 */
 export const laidPlatform = (line: string): readonly [behindM: number, aheadM: number] | undefined => (laid?.added.line === line ? laid.added.rise?.platforms?.[line] : undefined)

@@ -186,6 +186,8 @@ export function buildPack(research: Research, source: SourceFile, base: Shanghai
   }
   const radiusM = numberAt('structure.boreInnerDiameterM') / 2, wide = { fromM: 0, toM: LINGKONG_ROAD_M }
   cite(leaf('structure.boreInnerDiameterM').sources[0])
+  // 虹桥2号航站楼站两边都是国铁站台的雨棚，车头在这一段时镜头从正后方看。离停车点多远用 airport-hood.test.ts 照画出来的雨棚量
+  const hoods = { [out.id]: { fromM: 0, toM: 200 }, [back.id]: { fromM: round(back.lengthM - 250), toM: round(back.lengthM + 100) } }
   const tall = { wireM: numberAt('power.contactWireM'), singleM: numberAt('structure.singleBoreInnerDiameterM') / 2 }
   const sources = Object.fromEntries([...used].sort().map((id) => { const { level: _, ...rest } = research.sources[id] ?? {}; return [`airport-${id}`, { ...rest, date: rest['date'] ?? '页面没写日期' }] }))
   for (const own_ of Object.values(files)) { const text = JSON.stringify(own_), mine = Object.fromEntries(Object.entries(sources).filter(([id]) => text.includes(`"${id}"`))); if (Object.keys(mine).length > 0) Object.assign(own_, { sources: mine }) }
@@ -198,7 +200,7 @@ export function buildPack(research: Research, source: SourceFile, base: Shanghai
   const line = { id: AIRPORT_LINE, name: { zh: '市域机场线', en: 'Airport Link Line' }, mode: 'suburban' as const, colour: { value: COLOUR, level: 'inferred' as const, source: 'design', note: '只用于在地图上区分线路' }, stations: out.stops.map(({ station }) => station), routes: both }
   const pack: Pack = {
     schema: 'itrain.shanghai-airport/1', version: '1.0.0', line: AIRPORT_LINE, note: '由 tools/airport.ts 从 research/airport-line.json 和 source/supplements/airport.json 生成，不要手改。它是市域铁路，不是地铁。没有公开值的写推定和算法。轨道的下标从 0 数起，载入时接在线网包后面',
-    own: { lines: [line], stations: own.stations, routes: own.routes, tracks: own.tracks, nameGroups: own.nameGroups, sources: own.sources }, round: shape.round, rise: shape.rise, bore: { [out.id]: { ...wide, radiusM, ...tall }, [back.id]: { fromM: round(back.lengthM * (1 - wide.toM / out.lengthM), 0), toM: back.lengthM, radiusM, ...tall } }, files, sources,
+    own: { lines: [line], stations: own.stations, routes: own.routes, tracks: own.tracks, nameGroups: own.nameGroups, sources: own.sources }, round: shape.round, rise: shape.rise, hoods, bore: { [out.id]: { ...wide, radiusM, ...tall }, [back.id]: { fromM: round(back.lengthM * (1 - wide.toM / out.lengthM), 0), toM: back.lengthM, radiusM, ...tall } }, files, sources,
   }
   // 夹在国铁中间走的一段，近处的围栏、支柱给国铁的股道让开。照画出来的高低，所以等这条线的高低定了再算
   const whole = openLine(base, pack), rise = readRise('shanghai')

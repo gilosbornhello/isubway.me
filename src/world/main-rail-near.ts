@@ -2,11 +2,13 @@ import type { Mesh } from 'three'
 import type { RealRoad, StreetTile, StreetTiles } from '../line/street-tiles.ts'
 import { realBody, type Body } from './building-body.ts'
 import { isWithin } from './building-shape.ts'
+import { LEAP_M } from './catch-up.ts'
 import type { Flat, Point } from './city-geometry.ts'
 import type { CityUniforms } from './city-material.ts'
 import { createMainRail } from './main-rail-draw.ts'
-import { finer, planMainRail, REACH, type MainRailData, type MainRailPlan, type MainTrack } from './main-rail.ts'
+import { finer, planSteps, REACH, type MainRailData, type MainRailPlan, type MainTrack } from './main-rail.ts'
 import type { MetroRoom } from './main-rail-metro.ts'
+import { createPace, type Pace } from './pace.ts'
 import { mainRailGauge } from './power-supply.ts'
 import { createLineMap } from './street-deck.ts'
 
@@ -68,13 +70,22 @@ export function metroBeside(runs: readonly (readonly Point[])[]): (at: Flat, hea
 /** 抬高的小桥两头引道有多长 */
 const RAMP_M = 300
 /** isShown：这栋楼画不画。给地标让掉的不画，它的棚子就不算 */
-export function railDataOf(tiles: readonly StreetTile[], coverAt: (at: Flat) => number, isShown: (body: Body) => boolean, besideAt?: MainRailData['besideAt'], metro?: MetroRoom): MainRailData {
+export function railDataOf(...from: Parameters<typeof dataSteps>): MainRailData {
+  const steps = dataSteps(...from)
+  for (;;) { const step = steps.next(); if (step.done) return step.value }
+}
+/** 分成小步，理由同 planSteps */
+function* dataSteps(tiles: readonly StreetTile[], coverAt: (at: Flat) => number, isShown: (body: Body) => boolean, besideAt?: MainRailData['besideAt'], metro?: MetroRoom): Generator<void, MainRailData> {
   const rails = tiles.flatMap(({ rail }) => (rail ? [rail] : [])), roads = tiles.flatMap((tile) => tile.roads).filter((road) => !road.bridge && !road.tunnel && !WALKED.has(road.class)), platforms = rails.flatMap((one) => one.platforms)
-  const tracks = rails.flatMap((one) => one.tracks).map((track): MainTrack => { const gaugeM = mainRailGauge(track.name); return gaugeM === null || gaugeM === 1.435 ? track : { ...track, gaugeM } }), low = tracks.filter(({ tunnel }) => !tunnel).flatMap(({ points }) => finer(points, 8)).filter((p) => coverAt(p) < 14)
-  const roofs = tiles.flatMap((tile) => tile.buildings).filter((own) => {
+  const tracks = rails.flatMap((one) => one.tracks).map((track): MainTrack => { const gaugeM = mainRailGauge(track.name); return gaugeM === null || gaugeM === 1.435 ? track : { ...track, gaugeM } })
+  yield
+  const low: Flat[] = [], roofs: StreetTile['buildings'][number][] = []
+  for (const { tunnel, points } of tracks) if (!tunnel) { low.push(...finer(points, 8).filter((p) => coverAt(p) < 14)); yield }
+  for (const own of tiles.flatMap((tile) => tile.buildings)) {
     const body = platforms.some(({ points }) => own.ring.some((p) => points.some((q) => Math.hypot(p.x - q.x, p.z - q.z) < 300))) && realBody(own)
-    return body && isShown(body)
-  })
+    if (body && isShown(body)) roofs.push(own)
+    yield
+  }
   const boxes = roads.map(({ points }) => boxOf(points))
   return {
     tracks, points: rails.flatMap(({ points }) => points), platforms, coverAt, ...(besideAt && { besideAt }), ...(metro && { metro }),
@@ -90,25 +101,39 @@ export function railDataOf(tiles: readonly StreetTile[], coverAt: (at: Flat) => 
 
 /** 这么近才算看得见，资料条上说一句 */
 const SEEN_M = 200
+/** 开着车换一批格子，每帧算这么久，最迟多久算好。见 pace.ts */
+const WORK_MS = 1.5, DUE_MS = 1000
 export interface NearRail {
   readonly mesh: Mesh
-  update(focus: Flat): void
+  /** isHurried：等待页挡着，或者跳过来以后附近还没到齐，到一格就一口气算完；开着车就每帧算一点，备好之前旧的先留着 */
+  update(focus: Flat, isHurried: boolean, pace?: Pace): void
   /** 近旁的国铁股道有没有地图没写接触网的。近旁没有股道是 null */
   noteAt(focus: Flat): 'written' | 'unwritten' | null
   dispose(): void
 }
 export function createNearRail({ tiles, uniforms, coverAt, besideAt, metro, isShown }: { readonly tiles: StreetTiles; readonly uniforms: CityUniforms; readonly coverAt: (at: Flat) => number; readonly besideAt: MainRailData['besideAt']; readonly metro: MetroRoom; readonly isShown: (body: Body) => boolean }): NearRail {
-  const layer = createMainRail(uniforms)
-  let here: readonly StreetTile[] = [], plan: MainRailPlan | null = null
+  const layer = createMainRail(uniforms), own = createPace()
+  /** drawn 是正画着的那几格，here 是正在算的 */
+  let drawn: readonly StreetTile[] = [], here: readonly StreetTile[] = [], plan: MainRailPlan | null = null, work: Generator<void, MainRailPlan> | null = null, last: Flat | null = null, sinceMs = 0
+  const isSame = (a: readonly StreetTile[], b: readonly StreetTile[]): boolean => a.length === b.length && a.every((tile) => b.includes(tile))
+  const isOn = ({ box: [west, north, east, south] }: StreetTile, { x, z }: Flat): boolean => x > west - SEEN_M && x < east + SEEN_M && z > north - SEEN_M && z < south + SEEN_M
   return {
     mesh: layer.mesh,
-    update(focus) {
+    update(focus, isHurried, pace = own) {
       const now = tiles.near(focus.x, focus.z, REACH.bed).filter(({ rail }) => rail)
-      if (!plan || now.length !== here.length || now.some((tile) => !here.includes(tile))) {
+      // 停了一段没画、一格都接不上、脚下这一格还没画出来，旧的留着也没用
+      const isNow = isHurried || !plan || !last || Math.hypot(last.x - focus.x, last.z - focus.z) > LEAP_M || !now.some((tile) => drawn.includes(tile)) || now.some((tile) => isOn(tile, focus) && !drawn.includes(tile))
+      last = { x: focus.x, z: focus.z }
+      // 分步算到一半又到一格：手上这批先算完换上，再算下一批，不从头来
+      if (!isSame(now, work ? here : drawn) && (isNow || !work) || !plan && !work) {
         here = now
-        plan = planMainRail(railDataOf(now, coverAt, isShown, besideAt, metro))
+        sinceMs = performance.now()
+        work = (function* () { return yield* planSteps(yield* dataSteps(now, coverAt, isShown, besideAt, metro)) })()
       }
-      layer.show(plan, focus)
+      const fromMs = performance.now(), mostMs = isNow || !work ? Infinity : pace.give(WORK_MS, DUE_MS, sinceMs)
+      while (work && performance.now() - fromMs < mostMs) { const step = work.next(); if (step.done) { plan = step.value; drawn = here; work = null } }
+      pace.took(fromMs)
+      if (plan) layer.show(plan, focus, isNow, pace)
     },
     noteAt(focus) {
       const close = plan?.runs.filter(({ track, spots }) => track.owner !== 'metro' && spots.some((p) => Math.hypot(p.x - focus.x, p.z - focus.z) < SEEN_M)) ?? []

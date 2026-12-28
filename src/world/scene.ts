@@ -2,7 +2,7 @@ import { AgXToneMapping, Color, DoubleSide, Euler, Fog, Group, Matrix4, MeshBasi
 import type { SimEvent } from '../core/index.ts'
 import type { VehicleData } from '../line/load.ts'
 import type { Line } from '../line/schema.ts'
-import { createCab, IDLE_READING, renderCab, type Cab, type CabKey, type CabReading, type CabWords, type ScreenBox } from './cab.ts'
+import { CAB_DEPTH, createCab, IDLE_READING, renderBehindCab as paintBehindCab, renderCab, type Cab, type CabKey, type CabReading, type CabWords, type ScreenBox } from './cab.ts'
 import { eyeOf, FRONT_GAZE, placeCamera, type Gaze, type View } from './camera.ts'
 import { createCrowd, visitsOf, type Crowd } from './crowd.ts'
 import { createQuadMesh, createTrackFrame, originMAt, overlap, type Quad, type Range, type Section, type TrackFrame } from './frame.ts'
@@ -257,8 +257,6 @@ function createTunnelLook(site: Site): Look {
 }
 
 const NO_PLANES: Plane[] = []
-/** 深度的前面这一份留给驾驶室，其余给世界 */
-const CAB_DEPTH = 0.05
 const LOOKS = { tunnel: createTunnelLook, graybox: createGraybox }
 
 interface Slot { readonly group: Group; readonly segment: Segment; index: number | null; origin: Section | null }
@@ -401,27 +399,14 @@ export function createWorldScene(line: Line, { look: lookName = 'tunnel', vehicl
     cab.follow(camera, moment.gaze)
   }
 
-  /**
-   * 驾驶台盖住四成画面，底下的隧道不用算。先画驾驶室的实体，深度压在最前面的一小段里；
-   * 世界用后面那一段，被挡住的像素一碰就退掉；最后叠上字和玻璃。画出来和先世界后驾驶室一样
-   */
   function renderBehindCab(cab: Cab, frontM: number, moment: Moment, origin: Section): void {
     const { background } = scene
     isCabShown = true
     readyCab(cab, frontM, moment, origin)
     renderer.setClearColor(look.haze)
-    renderer.clear()
-    gl.depthRange(0, CAB_DEPTH)
-    cab.renderSolid(renderer)
-    gl.depthRange(CAB_DEPTH, 1)
     scene.background = null // 有底色时 three 会自己再清一遍
-    renderer.autoClear = false
-    renderer.render(scene, camera)
-    renderer.autoClear = true
+    paintBehindCab(cab, renderer, () => renderer.render(scene, camera), CAB_DEPTH)
     scene.background = background
-    gl.depthRange(0, CAB_DEPTH)
-    cab.renderGlass(renderer)
-    gl.depthRange(0, 1)
     renderer.setClearColor(0x000000)
   }
 

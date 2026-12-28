@@ -19,7 +19,7 @@ import { clearAt, EDGE_BAND, type Mouths } from './rail-mouths.ts'
 import { hallsOf, ISLAND, type VehicleShape } from './station.ts'
 import type { StopDesign } from './station-hall.ts'
 import type { WideRange } from './rail-wide.ts'
-import { wideBoreOf } from '../line/added-lines.ts'
+import { hoodOf, wideBoreOf } from '../line/added-lines.ts'
 import { clearOf, tallClear, type Clear } from './rail-clear.ts'
 
 // 车外要用的线路：驾驶段照驾驶线形，其余照全网线形；路面在哪、哪里是站、剖口开多宽。
@@ -46,6 +46,8 @@ export interface ExteriorPath {
   readonly cuttings?: readonly Range[]
   /** 两股同走一个大洞的一段 */
   readonly bore?: WideRange
+  /** 旁边有国铁雨棚挡着侧后方的一段，见 added-lines.ts 的 hoods */
+  readonly hood?: Range
   /** 路堑上面有平桥的几段：街道从上面过，路面不让开 */
   readonly lids?: readonly Range[]
   /** 有轨电车和路平交的地方：路面抬到和轨面平 */
@@ -161,10 +163,10 @@ function sectionAt(x: number, y: number, z: number, heading: number, slope: numb
 
 /** 全网的一条交路。超出起终点时照端点的方向直着延伸，折返时整列车才摆得开 */
 export function createRoutePath(route: RouteGeometry, heightAt: (m: number) => number, berth?: Berth, looks?: readonly StopLook[]): ExteriorPath {
-  const { lengthM, endM, loop, info } = route, bore = wideBoreOf(info.id), clear = bore?.wireM !== undefined && bore.singleM !== undefined ? tallClear(bore.wireM, bore.singleM) : undefined
+  const { lengthM, endM, loop, info } = route, bore = wideBoreOf(info.id), hood = hoodOf(info.id), clear = bore?.wireM !== undefined && bore.singleM !== undefined ? tallClear(bore.wireM, bore.singleM) : undefined
   const yAt = (m: number) => heightAt(loop ? m - Math.floor(m / lengthM) * lengthM : Math.max(0, Math.min(lengthM, m)))
   return {
-    groundY: 0, halls: [], stopsM: info.stops.map(({ m }) => m), drawn: null, ...(loop && { lapM: lengthM }), ...(berth && { berth }), ...(looks && { looks }), ...(bore && { bore }), ...(clear && { clear }),
+    groundY: 0, halls: [], stopsM: info.stops.map(({ m }) => m), drawn: null, ...(loop && { lapM: lengthM }), ...(berth && { berth }), ...(looks && { looks }), ...(bore && { bore }), ...(hood && { hood }), ...(clear && { clear }),
     frame: {
       fromM: loop ? -Infinity : -400, toM: loop ? Infinity : lengthM + 400,
       at(m) {

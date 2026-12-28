@@ -117,16 +117,21 @@ const SIDE: Readonly<Record<number, { readonly bikeM: number; readonly walkM: nu
 /** 高架、高速、过江桥隧落到地面的那一截和匝道只走汽车，两边没有非机动车道和人行道 */
 const isCarsOnly = ({ name }: RealRoad): boolean => name !== undefined && name !== null && /高架|高速|匝道|立交|大桥|二桥|隧道/.test(name)
 
-/** 一批真实道路。隧道、架空的快速路不在地面画 */
-export function waysOfTiles(tiles: readonly StreetTile[], kindAt: (at: Flat) => StreetKind): Way[] {
+/** 一口气走完 */
+const atOnce = <T>(work: Generator<void, T>): T => { for (;;) { const step = work.next(); if (step.done) return step.value } }
+export const waysOfTiles = (tiles: readonly StreetTile[], kindAt: (at: Flat) => StreetKind): Way[] => atOnce(waySteps(tiles, kindAt))
+/** 一批真实道路，分成几步。隧道、架空的快速路不在地面画 */
+export function* waySteps(tiles: readonly StreetTile[], kindAt: (at: Flat) => StreetKind): Generator<void, Way[]> {
   const seen = new Set<number>(), kept: RealRoad[] = []
   for (const { roads } of tiles) for (const road of roads) {
     if (seen.has(road.id) || road.tunnel || isOnSpanRoad(road.id) || road.points.length < 2 || (road.bridge && RANK[road.class] >= 6) || isFlyover(road) || (road.ends[0] === road.ends[1] && road.ends[0] >= 0)) continue
     seen.add(road.id)
     kept.push(road)
   }
-  const partner = pairsOf(kept), between = BUILT ? null : openingsOf(kept), own = HERE?.roads, park = own?.parking, always = new Set(HERE?.bridges?.streets?.rows.map(({ street, parks }) => parks && street))
-  return clearGaps(kept.map((road): Way => {
+  yield
+  const partner = yield* pairsOf(kept), between = BUILT ? null : openingsOf(kept), own = HERE?.roads, park = own?.parking, always = new Set(HERE?.bridges?.streets?.rows.map(({ street, parks }) => parks && street))
+  yield
+  const wayOf = (road: RealRoad): Way => {
     const rank = RANK[road.class], paint: Paint = rank === 0 ? 'path' : rank === 1 ? 'alley' : 'street', middle = road.points[road.points.length >> 1] ?? { x: 0, z: 0 }, kind = kindAt(middle), side = (isCarsOnly(road) ? null : (own?.sides ?? SIDE)[rank]) ?? { bikeM: 0, walkM: 0 }
     const lanes = Math.max(1, road.lanes), fwd = road.oneway ? lanes : Math.max(1, Math.ceil(lanes / 2)), back = road.oneway ? 0 : Math.max(1, lanes >> 1), count = fwd + back, apartM = partner.get(road.id) ?? null
     const base = { id: road.id, points: road.points, rank, paint, kind, name: road.name ?? null, salt: hashOf(road.name ?? `#${road.id}`), ends: road.ends }
@@ -140,7 +145,10 @@ export function waysOfTiles(tiles: readonly StreetTile[], kindAt: (at: Flat) => 
     // 单行路的非机动车道只加在右边，中线跟着往右挪，左边不挤到对面去
     const line = { points: road.points, at: milesOf(road.points) }, points = road.oneway && side.bikeM > 0 ? line.at.map((m) => { const { x, z } = spotOn(line, m, side.bikeM / 2); return { x, z } }) : road.points
     return { ...base, ...(isOpening && { isOpening }), points, fwd, back, halfM, laneM, bikeM: side.bikeM, parkM, medianM, walkL: apartM === null ? walkM : 0, walkR: walkM, gapL: apartM === null ? 0 : Math.max(0, apartM / 2 - count * laneM / 2 - gutterM) }
-  }), HERE ? tiles.flatMap(({ areas }) => areas).filter(({ kind }) => kind === 'parking') : [])
+  }
+  const ways: Way[] = []
+  for (const road of kept) { ways.push(wayOf(road)); if (ways.length % 60 === 0) yield }
+  return yield* clearGaps(ways, HERE ? tiles.flatMap(({ areas }) => areas).filter(({ kind }) => kind === 'parking') : [])
 }
 export const isInside = (ring: readonly Flat[], { x, z }: Flat): boolean => {
   let isIn = false
@@ -148,9 +156,10 @@ export const isInside = (ring: readonly Flat[], { x, z }: Flat): boolean => {
   return isIn
 }
 /** 对向两条路中间的绿化带让开夹在里面的路（多半是匝道和引桥），不然车像开在草地上。中间在资料里是停车场的，如高架底下，也不画绿化带 */
-function clearGaps(ways: readonly Way[], lots: readonly { readonly ring: readonly Flat[] }[]): Way[] {
+function* clearGaps(ways: readonly Way[], lots: readonly { readonly ring: readonly Flat[] }[]): Generator<void, Way[]> {
   const lines = ways.filter(({ paint }) => paint === 'street').map((way) => ({ way, line: { points: way.points, at: milesOf(way.points) }, west: Math.min(...way.points.map(({ x }) => x)), east: Math.max(...way.points.map(({ x }) => x)), north: Math.min(...way.points.map(({ z }) => z)), south: Math.max(...way.points.map(({ z }) => z)) })), room = new Map<number, number>()
   for (const { way, line } of lines) if (way.gapL > 0.3) {
+    yield
     let least = way.gapL
     for (const k of [0.1, 0.3, 0.5, 0.7, 0.9]) {
       const p = spotOn(line, (line.at.at(-1) ?? 0) * k), reachM = way.halfM + way.gapL + 12, inGap = spotOn(line, (line.at.at(-1) ?? 0) * k, -way.halfM - way.gapL * 0.6)
@@ -179,9 +188,10 @@ function openingsOf(roads: readonly RealRoad[], mostM = 60): ReadonlySet<number>
     && (heads.get(ends[1]) ?? []).some((b) => a.road !== b.road && a.road.name === b.road.name && Math.cos(a.turnRad - b.turnRad) < -0.85))).map(({ id }) => id))
 }
 /** 双向分开的两条：左手边不远处有一条反向的单行路。返回两条中线离多远 */
-function pairsOf(roads: readonly RealRoad[]): Map<number, number> {
+function* pairsOf(roads: readonly RealRoad[]): Generator<void, Map<number, number>> {
   const out = new Map<number, number>(), lines = roads.filter((r) => r.oneway && RANK[r.class] >= 3).map((r) => ({ r, line: { points: r.points, at: milesOf(r.points) } }))
-  for (const { r, line } of lines) {
+  for (const [i, { r, line }] of lines.entries()) {
+    if (i % 8 === 7) yield
     const p = spotOn(line, (line.at.at(-1) ?? 0) / 2)
     let best = 34
     for (const other of lines) {

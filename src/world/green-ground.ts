@@ -88,18 +88,22 @@ const soil = (): string => `
   ${'' /* 弯弯绕绕的小路：离路心多远，按噪声的坡度换成米 */}
   float windM(vec2 at, float sizeM) { float n = noise(at / sizeM + 7.0) - 0.5, e = 0.6; vec2 g = vec2(noise((at + vec2(e, 0.0)) / sizeM + 7.0), noise((at + vec2(0.0, e)) / sizeM + 7.0)) - 0.5 - n; return n / max(length(g) / e, 0.35 / sizeM); }
   vec3 lawnPath(vec3 grass, vec2 at, float sizeM, float halfM, float foot) {
-    float awayM = abs(windM(at, sizeM)), seen = clear(halfM * 2.0, foot);
+    float seen = clear(halfM * 2.0, foot); if (seen <= 0.0) return grass;
+    float awayM = abs(windM(at, sizeM)), in_ = inside(halfM - awayM, foot) * seen;
     vec3 c = mix(grass, vec3(0.83, 0.82, 0.785), rim(awayM - halfM - 0.08, 0.08, foot) * seen);
-    return mix(c, path(at, foot), inside(halfM - awayM, foot) * seen);
+    return in_ > 0.0 ? mix(c, path(at, foot), in_) : c;
   }
   ${'' /* 大片草坪：起伏的明暗、踩出来的小路、草稀的黄斑和落叶 */}
   vec3 meadow(vec2 at, float foot) {
-    vec3 c = turf(at, foot); float slope = noise(at / 19.0) - noise((at + sun.xz * 5.0) / 19.0) + 0.6 * (noise(at / 7.0) - noise((at + sun.xz * 2.0) / 7.0));
-    c *= 1.0 + 0.34 * slope * clear(7.0, foot);
+    ${'' /* 看不清或者轮不到的几样先问再算，结果一样 */}
+    vec3 c = turf(at, foot); float rough = clear(7.0, foot);
+    if (rough > 0.0) c *= 1.0 + 0.34 * (noise(at / 19.0) - noise((at + sun.xz * 5.0) / 19.0) + 0.6 * (noise(at / 7.0) - noise((at + sun.xz * 2.0) / 7.0))) * rough;
     c = mix(c, ${pale('vec3(0.64, 0.61, 0.46) * (0.88 + 0.2 * grit(at, 1.7).r)', 0.6)}, smoothstep(0.55, 0.8, noise(at / 13.0 + 31.0)) * 0.42);
-    float awayM = abs(windM(at + 97.0, 39.0)) + (grit(at, 2.2).r - 0.5) * 0.5;
-    c = mix(c, earth(at), (1.0 - smoothstep(0.18, 0.75, awayM)) * 0.72 * step(0.4, noise(at / 60.0 + 5.0)) * clear(1.6, foot));
-    vec2 q = at / 0.42, cell = floor(q); float pick = hash(cell + 5.0), leaf = length((fract(q) - 0.25 - 0.5 * vec2(hash(cell), hash(cell + 9.0))) * vec2(1.0, 1.7));
+    float trod = 0.72 * clear(1.6, foot);
+    if (trod > 0.0 && noise(at / 60.0 + 5.0) >= 0.4) c = mix(c, earth(at), (1.0 - smoothstep(0.18, 0.75, abs(windM(at + 97.0, 39.0)) + (grit(at, 2.2).r - 0.5) * 0.5)) * trod);
+    vec2 q = at / 0.42, cell = floor(q); float pick = hash(cell + 5.0);
+    if (foot > 0.08 || pick > 0.25) return c;
+    float leaf = length((fract(q) - 0.25 - 0.5 * vec2(hash(cell), hash(cell + 9.0))) * vec2(1.0, 1.7));
     c = mix(c, mix(vec3(0.62, 0.47, 0.25), vec3(0.72, 0.63, 0.34), fract(pick * 9.0)), step(pick, 0.05 + 0.2 * smoothstep(0.5, 0.75, noise(at / 8.0))) * (1.0 - smoothstep(0.09, 0.13, leaf)) * clear(0.16, foot));
     return c;
   }
@@ -200,7 +204,7 @@ export const parcelMaterial = (uniforms: CityUniforms): ShaderMaterial => make(u
     c = mix(c, street, inside(out_, foot));
     ${'' /* 远看街区只比底色略有深浅 */}
     ${snowOn(`0.55 * ${patchy('vAt.xz')}`)}
-    c = mix(${pale('land(vAt.xz, foot)', 0.86)}, c, mix(0.06, 1.0, 1.0 - smoothstep(5.0, 45.0, foot)));
+    if (foot > 5.0) c = mix(${pale('land(vAt.xz, foot)', 0.86)}, c, mix(0.06, 1.0, 1.0 - smoothstep(5.0, 45.0, foot)));
     gl_FragColor = vec4(haze(soaked(c)), 1.0);
   }`, FLAT)
 
@@ -389,7 +393,7 @@ export const plotMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uni
       if (isWater) c *= 1.0 - 0.35 * rim(vRim - 0.3, 0.05, foot);
     } else if (vKind == 0 || vKind == 3) {
       c = mix(meadow(at, foot), mulch(at), smoothstep(0.56, 0.62, grit(at, 58.0).b) * 0.55); c = lawnPath(c, at, 74.0, 1.5, foot); c = lawnPath(c, at + 311.0, 53.0, 0.7, foot);
-      c = mix(c, ${pale('lawn(at, foot)', 0.94)}, smoothstep(3.0, 20.0, foot) * 0.6);
+      if (foot > 3.0) c = mix(c, ${pale('lawn(at, foot)', 0.94)}, smoothstep(3.0, 20.0, foot) * 0.6);
     } else if (vKind == 1) c = meadow(at, foot);
     else if (vKind == 2) {
       ${'' /* 林地：脚边是落叶，远了只看得见树冠。树只种到几百米外，再远全靠这层绿，不然像烧过的荒地 */}
@@ -445,7 +449,7 @@ export const plotMaterial = (uniforms: CityUniforms): ShaderMaterial => make(uni
     else if (vKind == 14) c = mix(${laid('school', 'paver(p, vec2(0.6, 0.3), vec3(0.75, 0.7, 0.64), foot)', 'p')}, meadow(at, foot), inside((noise(at / 41.0) * 0.8 + noise(at / 15.0) * 0.2 - 0.42) * 28.0, foot));
     else { float field = (noise(at / 41.0) * 0.8 + noise(at / 15.0) * 0.2 - 0.36) * 28.0; c = mix(${laid('homes', 'slabs(p, 3.6, foot)', 'p')}, meadow(at, foot), inside(field, foot)); c = mix(c, vec3(0.83, 0.82, 0.78), rim(field, 0.09, foot)); }
     ${snowOn(`vKind == 6 ? 0.88 + 0.1 * ${patchy('at')} : 0.62 * ${patchy('at')}`)}
-    c = mix(${pale('blank(at, foot)', 0.86)}, c, mix(0.25, 1.0, 1.0 - smoothstep(5.0, 45.0, foot)));
+    if (foot > 5.0) c = mix(${pale('blank(at, foot)', 0.86)}, c, mix(0.25, 1.0, 1.0 - smoothstep(5.0, 45.0, foot)));
     gl_FragColor = vec4(haze(soaked(c)), 1.0);
   }`, FLAT)
 

@@ -92,6 +92,8 @@ export interface MetroView {
   readonly root: HTMLElement
   /** fleet 是选中的那种车，不给就是代表列车 */
   showChoice(choice: MetroChoice, assist: boolean, choosesSide: boolean, fleet?: Fleet): void
+  /** 选了这条线，画法还在下载：先只写线名，方向和站等装好再出。null 是没下载成，回到原来选的 */
+  waitFor(line: string | null): void
   showDrive(choice: MetroChoice, plan: TripPlan, choosesSide: boolean, fleet?: Fleet): void
   update(moment: MetroMoment): void
   /** 键位改了，或换成触屏、手柄控制器 */
@@ -164,6 +166,7 @@ export function openMetro(root: HTMLElement, { network, colourOf, factOf, credit
       page.style.setProperty('--line', colourOf(choice.route.info.line))
       chooser.show(choice, assist, choosesSide, fleet)
     },
+    waitFor: chooser.waitFor,
     showDrive({ route, service }, plan, choosesSide, fleet = fleetOf(route.id)) {
       page.style.setProperty('--line', colourOf(route.info.line))
       page.classList.toggle('picks-side', choosesSide)
@@ -288,14 +291,26 @@ function createChooser(network: MetroOptions['network'], colourOf: MetroOptions[
     if (current) stops.scrollTop = current.offsetTop - stops.clientHeight / 2
   }
 
+  let again = (): void => undefined
   return {
     node,
+    waitFor(line: string | null): void {
+      node.classList.toggle('is-waiting', line !== null)
+      if (line === null) { again(); return }
+      for (const [id, chip] of chips) chip.setAttribute('aria-pressed', String(id === line))
+      node.style.setProperty('--line', colourOf(line))
+      write(title, lineNameOf(line))
+      routes.replaceChildren(el('p', 'atlas-route-note', words.fitting))
+    },
     setKeys({ say }: KeyWords): void {
       const names = { ...words.keys, ...words.sideKeys }
       write(assistNote, say(words.assistNote, names))
       write(sideNote, say(words.doors.chooseNote, names))
     },
     show(choice: MetroChoice, isAssisted: boolean, choosesSide: boolean, own: Fleet = fleetOf(choice.route.id)): void {
+      again = () => this.show(choice, isAssisted, choosesSide, own)
+      node.classList.remove('is-waiting')
+      node.style.removeProperty('--line')
       const { route, service, from, to } = choice, { line } = route.info, plan = planTrip(route, from, to, service?.stops), note = lineNote(line) ?? own.remark
       fleet.show(own)
       write(basisNote, own.glide ? words.glideNote : laidLine()?.added.line === line ? words.suburbanNote : words.note)

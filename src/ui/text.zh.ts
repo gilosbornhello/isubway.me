@@ -478,6 +478,7 @@ export const text = {
       onward: '从这一站接着开', reverse: '反方向开', again: '这趟再开一次', choose: '回全网选线', back: '回练习和值守', transfer: '在这里换一条线：',
     },
     loading: (progress: number) => (progress > 0 ? `正在搭${cityName()} ${Math.round(progress * 100)}%` : '正在读全网资料'),
+    fitting: '正在下载这条线的画面，好了就能选方向。',
   },
 
   /** 报站，字幕和合成语音同一句。自己写的说法，不照任何线路的广播词 */

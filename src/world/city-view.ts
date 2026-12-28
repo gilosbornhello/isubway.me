@@ -48,9 +48,9 @@ export const tunnelLidAt = (value: number): number => mix(TUNNEL_LID.shutM, TUNN
 export const linesAt = (value: number): number => smooth(LINES_M.fromM, LINES_M.toM, distanceAt(value))
 
 /** 缩放镜头要知道的：车在哪里、路面多高 */
-export function zoomSceneOf({ frame, groundY, berth }: ExteriorPath, frontM: number, eye: ZoomScene['eye'], whole: ZoomScene['whole'] = WHOLE): ZoomScene {
+export function zoomSceneOf({ frame, groundY, berth, hood }: ExteriorPath, frontM: number, eye: ZoomScene['eye'], whole: ZoomScene['whole'] = WHOLE): ZoomScene {
   const train = frame.at(frontM), middle = frame.at(frontM - (berth?.lengthM ?? TRAIN_M) / 2)
-  return { eye, heading: train.heading, train, middle, groundY, whole, isBuried: train.y < groundY - 3 }
+  return { eye, heading: train.heading, train, middle, groundY, whole, isBuried: train.y < groundY - 3, ...(hood && { isHooded: frontM >= hood.fromM && frontM <= hood.toM }) }
 }
 
 export interface OutdoorShot {
@@ -98,8 +98,8 @@ export interface Outdoors {
   foresee(frontM: number, origin: Section): Generator<void>
   /** 和 render 一样，只是不画，分成几步。到了要画的那一帧就没有多少要做 */
   prepare(camera: PerspectiveCamera, origin: Section, shot: OutdoorShot): Generator<void>
-  /** camera 已按 shot.pose 摆好，坐标相对 origin */
-  render(renderer: WebGLRenderer, camera: PerspectiveCamera, origin: Section, shot: OutdoorShot): void
+  /** camera 已按 shot.pose 摆好，坐标相对 origin。给了 paint 就由它决定什么时候画城市，这时灯和景已经摆好 */
+  render(renderer: WebGLRenderer, camera: PerspectiveCamera, origin: Section, shot: OutdoorShot, paint?: (city: () => void) => void): void
   /** 最近一次 render 时正在和谁错车 */
   passing(): Passing | null
   /** 城市坐标（路面高 0）的地点，标在画面哪里。在 render 之后调用。blocked 是界面占住的地方 */
@@ -183,10 +183,10 @@ export function createOutdoors({ data, vehicle }: { readonly data: CityData; rea
       if (near && !near.exterior.group.visible) yield* near.exterior.prepare({ frontM, doorProgress: 0, origin, grown: 1, lidM: tunnelLidAt(0), isAlone: true, isCab: true })
     },
     prepare: parts,
-    render(renderer, camera, origin, shot) {
+    render(renderer, camera, origin, shot, paint = (city) => city()) {
       if (isDisposed) return
       for (const _ of parts(camera, origin, shot));
-      renderer.render(scene, camera)
+      paint(() => renderer.render(scene, camera))
       leaving?.dispose()
       leaving = null
     },

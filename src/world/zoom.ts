@@ -50,6 +50,8 @@ export interface ZoomScene {
   readonly whole: { readonly x: number; readonly z: number; readonly scale?: number }
   /** 车在地下，两边是土 */
   readonly isBuried: boolean
+  /** 两边紧挨着别人的雨棚，只有正后方看得见车 */
+  readonly isHooded?: boolean
 }
 export interface Cut {
   /** 隧道和车站从轨面以上多高处切开 */
@@ -117,6 +119,8 @@ export function createZoomRig(): ZoomRig {
   let lastBase: number | null = null
   /** 0 在地下、1 在露天，进出隧道时慢慢换 */
   let surface = 0
+  /** 1 时跟到正后方，驶出雨棚慢慢转回来 */
+  let hood = 0
   let spot: Spot | null = null
   let focusLag = { x: 0, y: 0, z: 0 }
 
@@ -125,7 +129,8 @@ export function createZoomRig(): ZoomRig {
   /** 用跟车角度的份量：只在看得清车的那一段 */
   const chaseAt = () => smooth(0.1, 0.185, value) * (1 - smooth(0.24, 0.44, value))
   const chaseOf = (key: 'sideRad' | 'pitchRad') => mix(CHASE.buried[key], CHASE.open[key], surface)
-  const baseYaw = ({ heading }: ZoomScene) => (spot || northAt(value) ? 0 : heading) + (northAt(value) ? 0 : mix(SIDE_RAD * smooth(0.1, 0.32, value), chaseOf('sideRad'), chaseAt()))
+  const chaseSide = () => mix(chaseOf('sideRad'), 0, hood)
+  const baseYaw = ({ heading }: ZoomScene) => (spot || northAt(value) ? 0 : heading) + (northAt(value) ? 0 : mix(SIDE_RAD * smooth(0.1, 0.32, value), chaseSide(), chaseAt()))
   /** 从对准列车慢慢换成对准全网 */
   const farAt = () => smooth(0.74, 0.97, value)
   const wanted = ({ train, middle, whole, groundY }: ZoomScene): Spot => {
@@ -185,7 +190,8 @@ export function createZoomRig(): ZoomRig {
       turned = raised = 0
     },
     advance(seconds, where) {
-      const open = where.isBuried ? 0 : 1
+      const open = where.isBuried ? 0 : 1, under = where.isHooded ? 1 : 0
+      hood = lastBase === null || Math.abs(under - hood) < 1e-3 ? under : hood + (under - hood) * (1 - Math.exp(-RATE.surface * seconds))
       // 第一次直接到位；之后默认角度跟着慢慢变，不算突变
       surface = lastBase === null || Math.abs(open - surface) < 1e-3 ? open : surface + (open - surface) * (1 - Math.exp(-RATE.surface * seconds))
       const goal = Math.min(target, most), wasNorth = northAt(value), before = baseYaw(where)

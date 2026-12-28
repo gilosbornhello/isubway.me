@@ -26,8 +26,12 @@ const marks = new WeakMap<StreetTile, Uint8Array>()
 const BARE: ReadonlySet<string> = new Set(['water', 'pitch', 'railway', 'plaza', 'park', 'garden', 'wetland'])
 /** 一格里哪些小块被真楼、真路、水面和球场占了 */
 function marksOf(tile: StreetTile): Uint8Array {
-  const known = marks.get(tile)
-  if (known) return known
+  for (const _ of markSteps(tile));
+  return marks.get(tile) ?? new Uint8Array(SIDE * SIDE)
+}
+/** 先把一格占了哪些小块算好，分几步。算过的一步都不走 */
+export function* markSteps(tile: StreetTile): Generator<void> {
+  if (marks.has(tile)) return
   const own = new Uint8Array(SIDE * SIDE), [west, north] = tile.box
   const mark = (x: number, z: number): void => { const i = Math.floor((x - west) / CELL_M), j = Math.floor((z - north) / CELL_M); if (i >= 0 && j >= 0 && i < SIDE && j < SIDE) own[j * SIDE + i] = 1 }
   const along = (a: { x: number; z: number }, b: { x: number; z: number }, halfM: number): void => {
@@ -39,11 +43,10 @@ function marksOf(tile: StreetTile): Uint8Array {
     const xs = ring.map((p) => p.x), zs = ring.map((p) => p.z)
     for (let x = Math.min(...xs) + CELL_M / 2; x < Math.max(...xs); x += CELL_M) for (let z = Math.min(...zs) + CELL_M / 2; z < Math.max(...zs); z += CELL_M) if (isWithin(ring, { x, z })) mark(x, z)
   }
-  for (const { ring } of tile.buildings) fill(ring)
-  for (const { ring, kind } of tile.areas) if (BARE.has(kind)) fill(ring)
+  for (const { ring } of tile.buildings) { fill(ring); yield }
+  for (const { ring, kind } of tile.areas) if (BARE.has(kind)) { fill(ring); yield }
   for (const { points, widthM, tunnel, bridge } of tile.roads) if (!tunnel && !bridge) points.forEach((b, i) => { const a = points[i - 1]; if (a) along(a, b, widthM / 2 + WALK_M) })
   marks.set(tile, own)
-  return own
 }
 export const samples = (ring: Ring) => ring.flatMap((a, i) => { const b = ring[(i + 1) % ring.length] ?? a, n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 6)); return Array.from({ length: n }, (_, k) => ({ x: a.x + (b.x - a.x) * k / n, z: a.z + (b.z - a.z) * k / n })) })
 

@@ -11,6 +11,7 @@ import { HERE, IS_LEFT } from './city-style.ts'
 import { frontsOf, type Fronts, type Prop } from './city-street-fronts.ts'
 import { yardMaterial } from './city-street-material.ts'
 import { carsNear, closestOn, LANES, pointOn, ROW_M, rowsOf, WALK_M, type Car, type Street, type StreetPlan } from './city-street-plan.ts'
+import { createPace, type Pace } from './pace.ts'
 import { cropped, type Cropped, type Lot, type Sight } from './city-sight.ts'
 import { thinned } from './city-viaducts.ts'
 import { createDecks, deckDetail, deckMaterial, type DeckLine } from './street-deck.ts'
@@ -23,7 +24,7 @@ import { raiseWays, turnedOvers, type Over } from './street-over.ts'
 import { createWater, footprints, deckFixtures, entrancesOf, furnish, isVehicle, standsDry, type Fixture, type Lamp } from './street-furnish.ts'
 import { box, createKitLayer, createPools, FACE, half, isCutThrough, Kit, kitMaterial, POOL, spanOf, wheel, type Part, type Pose } from './street-kit.ts'
 import { BARGE, BRAKES, dyesOf, fixtureOf, paintOf, placePerson, placeRider, VEHICLES } from './street-models.ts'
-import { createNet, isSketch, waysOfStreet, waysOfTiles, type Net, type Road, type Way } from './street-net.ts'
+import { createNet, isSketch, waysOfStreet, waySteps, type Net, type Road, type Way } from './street-net.ts'
 import { farPaint, roadGeometry, roadPaint, type Chunk } from './street-paint.ts'
 import { footwaysOf, peopleNear, type Footways } from './street-people.ts'
 import { gatesOf, lotsOf, sideParked, yardsOf } from './street-lots.ts'
@@ -33,7 +34,7 @@ import { createSigns } from './street-signs.ts'
 // 沿途街景的画面。有真实路网的地方照真实的画，没有的地方画示意街道，两样用同一套画法。
 // 镜头附近的路、街具、车和人每走一段换一批，分几帧备好再换上；远处只留示意街道的一条带子。
 
-export interface StreetView { readonly focus: Flat; readonly distanceM: number; /** 游戏时间。车、人和灯只跟着它走 */ readonly timeS: number; /** 见 CityView.sight */ readonly sight?: Sight | null; /** 高峰有几成，0 至 1。不给当平常 */ readonly busy?: number; /** 见 CityView.workMs */ readonly workMs?: number }
+export interface StreetView { readonly focus: Flat; readonly distanceM: number; /** 游戏时间。车、人和灯只跟着它走 */ readonly timeS: number; /** 见 CityView.sight */ readonly sight?: Sight | null; /** 高峰有几成，0 至 1。不给当平常 */ readonly busy?: number; /** 见 CityView.workMs */ readonly workMs?: number; /** 见 catch-up.ts */ readonly isBehind?: boolean; readonly pace?: Pace }
 export interface StreetCount { readonly cars: number; readonly people: number; readonly props: number; readonly blocks: number; readonly trees: number; /** 画出来的零件 */ readonly parts: number }
 export interface StreetLayer {
   readonly group: Group
@@ -79,8 +80,8 @@ const MOVE_M = 200, JUMP_M = 900
 const FIRST_M = 340
 /** 镜头比这远，小东西只有一两个像素 */
 const FAR_M = 3800, STREET_SEEN_M = 14_000
-/** 每帧最多花这么多毫秒备料，不让正在开的车顿住 */
-const WORK_MS = 2.5
+/** 每帧花这么多毫秒备料，不让正在开的车顿住；一批最迟多久备好。见 pace.ts */
+const WORK_MS = 2.5, DUE_MS = 4000
 const MOST_CELLS = 2600
 /** 街和高架之间那条绿化的半宽。外缘 5 m 渐隐，要伸进街面底下 */
 const VERGE_HALF_M = 8
@@ -181,8 +182,8 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
 
   // ---- 镜头附近的一批 ----
 
-  const cells = new Map<string, Fronts>()
-  let isFirst = false, anchor: Flat | null = null, work: Generator<void, () => void> | null = null, shown: { readonly near?: Lot; readonly tree?: Lot } = {}, scene: Scene | null = null, tilesNow: readonly StreetTile[] = []
+  const cells = new Map<string, Fronts>(), ownPace = createPace()
+  let anchor: Flat | null = null, work: Generator<void, () => void> | null = null, shown: { readonly near?: Lot; readonly tree?: Lot } = {}, scene: Scene | null = null, tilesNow: readonly StreetTile[] = []
   let decksHere: readonly Street[] = [], real: RoadMap = createRoadMap([]), counted = { props: 0, blocks: 0, trees: 0 }, carCount = 0, peopleCount = 0, isDisposed = false
   let roadsNow: { readonly chunks: readonly Chunk[]; readonly all: ArrayLike<number> } = { chunks: [], all: [] }
   /** 街具是照哪个镜头摆的 */
@@ -219,7 +220,9 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
     const isIn = (p: Flat, reachM: number) => Math.hypot(p.x - at.x, p.z - at.z) < reachM
     // 以下凡是和路有关的都在翻过来的一面算，there 是镜头在那一面的位置；map、楼、树和桥面在原来的一面
     const there = turned(at), kindThere = (p: Flat) => kindAt(turned(p)), flipped = own.map(turnedTile)
-    const isBuilt = footprints(own), cleared = yield* clearWays(raiseWays(waysOfTiles(flipped, kindThere), lifted).filter((way) => isWithin(way, there, roadsM + 120)), room, (p) => isBuilt(turned(p)), new Set(flipped.flatMap(({ roads: list }) => list.filter(({ bridge, layer }) => bridge || layer > 0).map(({ id }) => id)))), { ways } = cleared
+    const isBuilt = footprints(own)
+    yield
+    const cleared = yield* clearWays(raiseWays(yield* waySteps(flipped, kindThere), lifted).filter((way) => isWithin(way, there, roadsM + 120)), room, (p) => isBuilt(turned(p)), new Set(flipped.flatMap(({ roads: list }) => list.filter(({ bridge, layer }) => bridge || layer > 0).map(({ id }) => id)))), { ways } = cleared
     yield
     const map = createRoadMap(turnedLines(ways)), bare = plan.near(at.x, at.z, roadsM + 200).flatMap(waysOfStreet).filter((way) => isWithin(way, at, roadsM + 200) && isBare(way, map)), sketches = turnedLines(bare), isStray = strayStops(bare)
     yield
@@ -308,28 +311,38 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
   }
   function sideOf(road: Road, at: Flat): number { const p = pointOn({ points: road.points.map(({ x, z }) => ({ x, y: 0, z })), at: road.at }, closestOn({ points: road.points.map(({ x, z }) => ({ x, y: 0, z })), at: road.at }, at.x, at.z)), offM = (at.z - p.z) * Math.cos(p.turnRad) - (at.x - p.x) * Math.sin(p.turnRad); return Math.hypot(at.x - p.x, at.z - p.z) > Math.abs(offM) + 0.1 ? Infinity : offM }
 
-  function arrange(focus: Flat, workMs: number, isHurried: boolean): void {
-    const movedM = anchor ? Math.max(Math.abs(focus.x - anchor.x), Math.abs(focus.z - anchor.z)) : Infinity, isMoved = movedM > MOVE_M * 0.75
+  let sinceMs = 0, isCatching = true, gatheredAt: Flat | null = null
+  function arrange(focus: Flat, { workMs, isBehind = false, pace = ownPace }: Pick<StreetView, 'workMs' | 'isBehind' | 'pace'>): void {
+    const isHurried = workMs !== undefined, startMs = performance.now()
+    if (!isHurried && pace.isFull) return
+    const movedM = anchor ? Math.max(Math.abs(focus.x - anchor.x), Math.abs(focus.z - anchor.z)) : Infinity, isMoved = movedM > MOVE_M * 0.75, isJump = movedM > JUMP_M
     if (isMoved) anchor = { x: Math.round(focus.x / MOVE_M) * MOVE_M, z: Math.round(focus.z / MOVE_M) * MOVE_M }
     const at = anchor ?? focus, here = tiles?.near(at.x, at.z, ROADS_M) ?? []
-    if (isMoved || here.length !== tilesNow.length || here.some((tile) => !tilesNow.includes(tile))) {
+    if (isJump) isCatching = true
+    const isOld = at !== gatheredAt || here.length !== tilesNow.length || here.some((tile) => !tilesNow.includes(tile))
+    if (!isOld && !work && !isBehind) isCatching = false
+    // 摆到一半又到了一格、又挪了一段：手上这批先摆出来，再摆新的，不从头来
+    if (isOld && (!work || isJump || isHurried)) {
+      const isEmpty = !isHurried && isJump
       tilesNow = here
-      // 换线、跳站一下子到了别处：先摆跟前的，再补远的。都分成小步，摆好之前上一批还在
-      isFirst = !isHurried && (movedM > JUMP_M || (isFirst && work !== null))
-      work = gather(at, isFirst ? FIRST_M : BLOCKS_M, here)
+      gatheredAt = at
+      sinceMs = startMs
+      // 换线、跳站一下子到了别处，跟前是空的：跟前的一圈当场摆，远的再分步补
+      if (isEmpty) for (const near = gather(at, FIRST_M, here);;) { const step = near.next(); if (step.done) { step.value(); break } }
+      work = gather(at, BLOCKS_M, here)
       decksHere = [...roads.filter((road) => { const p = pointOn(road, closestOn(road, at.x, at.z)); return Math.hypot(p.x - at.x, p.z - at.z) < CARS_M + MOVE_M })]
     }
     if (!work) return
-    const startMs = performance.now()
     // 一点点备，备好之前旧的先留着
+    const mostMs = workMs ?? pace.give(WORK_MS, DUE_MS, sinceMs, isCatching)
     do {
       const step = work.next()
       if (!step.done) continue
       step.value()
-      work = isFirst ? gather(at, BLOCKS_M, tilesNow) : null
-      isFirst = false
-      return
-    } while (performance.now() - startMs < workMs)
+      work = null
+      break
+    } while (performance.now() - startMs < mostMs)
+    pace.took(startMs)
   }
 
   // ---- 每帧 ----
@@ -432,11 +445,11 @@ export function createStreets({ plan, roads, barges, uniforms, addBlocks, dropBl
 
   return {
     group,
-    update({ focus, distanceM, timeS, sight = null, busy = 0.5, workMs }) {
+    update({ focus, distanceM, timeS, sight = null, busy = 0.5, workMs, isBehind, pace }) {
       if (isDisposed) return
       const isNear = distanceM < FAR_M, isWorn = distanceM < STREET_SEEN_M
       for (const { mesh, crop } of surfaces) { mesh.visible = isWorn; if (isWorn) crop(sight) }
-      if (isWorn) arrange(focus, workMs ?? WORK_MS, workMs !== undefined)
+      if (isWorn) arrange(focus, { ...(workMs !== undefined && { workMs }), ...(isBehind && { isBehind }), ...(pace && { pace }) })
       if (scene) hole.value.w = Math.max(0, Math.min(1, (FAR_M - distanceM) / 900))
       if (sheet) sheet.visible = isWorn && hole.value.w > 0
       for (const { mesh, crop } of deckParts) { mesh.visible = isWorn && hole.value.w > 0; if (mesh.visible) crop(sight) }

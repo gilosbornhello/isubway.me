@@ -16,7 +16,9 @@ import { TILE_M } from '../line/street-tiles-codec.ts'
 import { createBuildings, type BuildingHerd } from './building-herd.ts'
 import { frontsOf } from './building-fronts.ts'
 import { isShanghai } from '../line/city-facts.ts'
-import { clearOf, takenBy, tracksOf } from './building-yield.ts'
+import { createCatchUp } from './catch-up.ts'
+import { createPace } from './pace.ts'
+import { clearOf, markSteps, takenBy, tracksOf } from './building-yield.ts'
 import { mappedBlocks, type Block, type Blocks, type Parcel } from './city-blocks.ts'
 import { blockCode, pierCode, boxMaterial, contactMaterial, shadowMaterial, type BoxRole } from './city-building.ts'
 import { bridgeDecks, bridgeGeometry, bridgeRamps, bridgeRoads } from './city-bridge.ts'
@@ -151,7 +153,7 @@ const MASS_GONE_M = 60_000
 /** 搭建时备细楼，一步最多用多少毫秒 */
 const WARM_MS = 6
 /** 开着车时备真楼，一帧最多用多少毫秒 */
-const REAL_MS = 1.5
+const REAL_MS = 1.5, /** 一格真楼最迟多久摆上，见 pace.ts */ REAL_DUE_MS = 1000
 /** 真实街道：离目标这么近的先读好；目标挪这么远再问一次 */
 const STREETS = { wantM: 1400, moveM: 60, /** 真楼画到这么远，再远换回示意的 */ realM: 1400 } as const
 /** 高到这里的地标周围当作高楼区 */
@@ -459,30 +461,44 @@ export function createCity({ network, city, corridor: mapped, streets: tiles = n
   /** 已经读好的真实街道里的楼，按格子摆上、撤下。同一处的示意楼跟着让开 */
   const realHomes = new Map<StreetTile, Lot>()
   let tilesUsed = '', loading: StreetTile | null = null, hasMore = false, isWanting = false, isHidden = true, isClear: ReturnType<typeof clearOf> | undefined
-  function arrangeReal(source: StreetTiles, focus: Flat, workMs: number): void {
+  type Taken = ReturnType<typeof takenBy>
+  let giving: { readonly by: Taken; readonly work: Generator<void> } | null = null
+  const takenNow = (source: StreetTiles): Taken => takenBy(source, [...realHomes.keys()].filter((own) => own !== loading))
+  function* giveWay(tile: StreetTile, by: Taken): Generator<void> { yield* markSteps(tile); yield* buildings.weigh(by, tile.box) }
+  const catchUp = createCatchUp(), pace = createPace()
+  let loadingMs = 0
+  /** isBehind：跳过来以后还没到齐，一幅摆上一格，不分步 */
+  function arrangeReal(source: StreetTiles, focus: Flat, workMs: number | undefined, isBehind: boolean): void {
     const awayM = ({ box: [west, north, east, south] }: StreetTile) => Math.hypot(Math.max(west - focus.x, focus.x - east, 0), Math.max(north - focus.z, focus.z - south, 0))
     // 近的先备
-    const here = [...source.near(focus.x, focus.z, STREETS.wantM)].sort((a, b) => awayM(a) - awayM(b)), settle = (tile: StreetTile) => { buildings.yieldTo(takenBy(source, [...realHomes.keys()].filter((own) => own !== loading)), tile.box); tilesUsed = [...realHomes.keys()].filter((own) => own !== loading).map(({ key }) => key).join(' ') }
+    const here = [...source.near(focus.x, focus.z, STREETS.wantM)].sort((a, b) => awayM(a) - awayM(b)), settle = (tile: StreetTile, by = takenNow(source)) => { buildings.yieldTo(by, tile.box); giving = null; tilesUsed = [...realHomes.keys()].filter((own) => own !== loading).map(({ key }) => key).join(' ') }
     for (const [tile, lot] of realHomes) if (!here.includes(tile)) { buildings.drop(lot); realHomes.delete(tile); if (loading === tile) loading = null; settle(tile) }
     // 一次备一格，分几帧做；备好了真楼才出来，示意的同一帧让开
-    loading ??= here.find((tile) => !realHomes.has(tile)) ?? null
+    if (!loading) { loading = here.find((tile) => !realHomes.has(tile)) ?? null; loadingMs = performance.now() }
     hasMore = loading !== null
     if (!loading) return
     const tile = loading, lot = realHomes.get(tile) ?? buildings.addReal(tile.buildings, { isClear, facesStreet: frontsOf(tile.roads) })
     realHomes.set(tile, lot)
-    if (!buildings.warm(workMs, lot)) return
+    const fromMs = performance.now(), mostMs = workMs ?? (isBehind ? Infinity : pace.give(REAL_MS, REAL_DUE_MS, loadingMs))
+    if (!buildings.warm(mostMs, lot)) { pace.took(fromMs); return }
+    // 换上的那一帧只换，哪些示意楼要让开先判好
+    if (!giving) { const by = takenBy(source, [...realHomes.keys()]); giving = { by, work: giveWay(tile, by) } }
+    const { by, work } = giving
+    while (!work.next().done) if (!isBehind && performance.now() - fromMs > mostMs) { pace.took(fromMs); return }
+    pace.took(fromMs)
     lot.isShown = true
     loading = null
-    settle(tile)
+    settle(tile, by)
   }
   const checked = new Set<string>()
   function restore(source: StreetTiles, { x, z }: Flat): void {
+    giving = null // 又读到几格，判过的不作数
     const read = new Set(source.near(x, z, STREETS.wantM).map(({ box }) => box.join())), index = (m: number) => Math.floor(m / TILE_M)
     for (let i = index(x - STREETS.wantM); i <= index(x + STREETS.wantM); i++) for (let j = index(z - STREETS.wantM); j <= index(z + STREETS.wantM); j++) {
       const box = [i * TILE_M, j * TILE_M, (i + 1) * TILE_M, (j + 1) * TILE_M] as const, key = box.join()
       if (read.has(key) || checked.has(key)) continue
       checked.add(key)
-      buildings.yieldTo(takenBy(source, [...realHomes.keys()].filter((own) => own !== loading)), box)
+      buildings.yieldTo(takenNow(source), box)
     }
   }
   function wantTiles(focus: Flat): void {
@@ -519,21 +535,25 @@ export function createCity({ network, city, corridor: mapped, streets: tiles = n
     uniforms.reachM.value = reachM
     uniforms.pxPerRad.value = pxPerRad
     applyDaylight(uniforms, DAY)
-    if (streets3d) {
-      streets3d.group.visible = !isBuried
-      if (!isBuried) streets3d.update({ focus, distanceM, timeS, sight, ...(workMs !== undefined && { workMs }) })
-      yield
-    }
+    pace.begin()
+    const isBehind = catchUp.isBehind(focus, !isWanting && wantedAt !== null && Math.hypot(focus.x - wantedAt.x, focus.z - wantedAt.z) < STREETS.moveM, !isHidden && !hasMore)
+    // 国铁的站台、雨棚最大，空着最显眼，先算
     if (nearRail) {
       nearRail.mesh.visible = !isBuried && distanceM < RAIL_SEEN_M
-      if (nearRail.mesh.visible) nearRail.update(focus)
+      if (nearRail.mesh.visible) nearRail.update(focus, workMs !== undefined || isBehind, pace)
+      yield
+    }
+    if (streets3d) {
+      streets3d.group.visible = !isBuried
+      if (!isBuried) streets3d.update({ focus, distanceM, timeS, sight, pace, isBehind, ...(workMs !== undefined && { workMs }) })
       yield
     }
     if (reachM > 0) yield* arrange(focus)
     if (reachM > 0) wantTiles(focus)
     if (tiles && reachM > 0 && !isBuried) {
       const startMs = performance.now()
-      do arrangeReal(tiles, focus, workMs ?? REAL_MS); while (workMs !== undefined && hasMore && performance.now() - startMs < workMs)
+      if (workMs === undefined && pace.isFull) hasMore = true
+      else do arrangeReal(tiles, focus, workMs, isBehind); while (workMs !== undefined && hasMore && performance.now() - startMs < workMs)
     }
     for (const placed of [detail, garden]) if (placed) placed.lot.isShown = reachM > 0
     for (const mesh of raisedMeshes) mesh.visible = distanceM < MASS_GONE_M

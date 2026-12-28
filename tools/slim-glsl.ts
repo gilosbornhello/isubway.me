@@ -104,13 +104,15 @@ function tightenPiece(piece: string): string {
   const head = before === '' ? '' : before.includes('\n') || own.startsWith('#') ? '\n' : ' ', tail = after === '' ? '' : after.includes('\n') || /(?:^|\n)#[^\n]*$/.test(own) ? '\n' : ' '
   return head + own + tail
 }
-/** 源码里的着色器模板：只动模板里的文字，${} 里的程序不动。带反斜线的照原样，免得把转义弄坏；注释里夹着 ${} 的也照原样 */
-export function tightenTemplates(code: string): string {
+/** 0.5 写成 .5，2.0 写成 2.，是同一个数。前后得看得见是什么字符才动：模板拼接的地方挨着什么不知道 */
+export const shortenNumbers = (glsl: string): string => glsl.replace(/(?<=[^\w.]\d*)(\d)\.0+(?=[^\w.])/g, '$1.').replace(/(?<=[^\w.])0\.(?=\d)/g, '.')
+/** 源码里的着色器模板：只动模板里的文字，${} 里的程序不动。带反斜线的照原样，免得把转义弄坏；注释里夹着 ${} 的也照原样。压完的每一截再交给 finish */
+export function tightenTemplates(code: string, finish: (piece: string) => string = (piece) => piece): string {
   const source = ts.createSourceFile('shader.ts', code, ts.ScriptTarget.Latest, true), cuts: { readonly from: number; readonly to: number; readonly text: string }[] = []
   const walk = (node: ts.Node): void => {
     if (ts.isTemplateExpression(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
       const pieces = (ts.isTemplateExpression(node) ? [node.head, ...node.templateSpans.map(({ literal }) => literal)] : [node]).map((piece) => { const text = piece.getText(source), from = piece.getStart(source) + 1; return { from, text: text.slice(1, text.endsWith('${') ? -2 : -1) } })
-      if (IS_GLSL.test(pieces.map(({ text }) => text).join(' ')) && !pieces.some(({ text }, i) => text.includes('\\') || (i + 1 < pieces.length && /\/\/[^\n]*$|\/\*(?![\s\S]*\*\/)/.test(text)))) for (const { from, text } of pieces) cuts.push({ from, to: from + text.length, text: tightenPiece(text) })
+      if (IS_GLSL.test(pieces.map(({ text }) => text).join(' ')) && !pieces.some(({ text }, i) => text.includes('\\') || (i + 1 < pieces.length && /\/\/[^\n]*$|\/\*(?![\s\S]*\*\/)/.test(text)))) for (const { from, text } of pieces) cuts.push({ from, to: from + text.length, text: finish(tightenPiece(text)) })
     }
     ts.forEachChild(node, walk)
   }

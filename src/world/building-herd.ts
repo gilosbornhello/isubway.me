@@ -23,6 +23,8 @@ export interface BuildingHerd {
   addReal(shapes: readonly RealShape[], rules?: RealRules): Lot
   /** 示意的楼哪些该给真楼让开。换了一格真数据就再说一遍，只重看这个框里的 */
   yieldTo(isTaken: (body: Body) => boolean, box: readonly [west: number, north: number, east: number, south: number]): void
+  /** 先判好 yieldTo 要问的，分几步，画面不动。随后拿同一个 isTaken 去 yieldTo 就不用再问 */
+  weigh(isTaken: (body: Body) => boolean, box: Parameters<BuildingHerd['yieldTo']>[1]): Generator<void>
   /** 提前备料，做完返回 true。不给 lot 就是全部 */
   /** eye 是到时候从哪里看，不给就是现在的镜头：在跟前的连屋顶、墙面的小件一起备 */
   warm(budgetMs: number, lot?: Lot, eye?: Point): boolean
@@ -230,11 +232,19 @@ export function createBuildings(uniforms: CityUniforms, sun: Point, order: { rea
   }
   const modeOf = ({ isAlways, isTaken, isReal }: Pick<Kept, 'isAlways' | 'isTaken' | 'isReal'>): number => (isAlways ? 1 : 0) + (isTaken ? 2 : 0) + (isReal ? 4 : 0)
   /** 自己压着真的，或者下面垫着的那一栋让开了 */
-  function isGivingWay(body: Body, block: Block | null): boolean {
-    if (!taken) return false
-    if (taken(body)) return true
+  function isGivingWay(body: Body, block: Block | null, by = taken): boolean {
+    if (!by) return false
+    if (by(body)) return true
     const host = hostOf(block)
-    return host ? isGivingWay(host, underOf(block)) : false
+    return host ? isGivingWay(host, underOf(block), by) : false
+  }
+  let weighed: { readonly by: (body: Body) => boolean; readonly found: Map<Kept, boolean> } | null = null
+  /** 框里的示意楼 */
+  function* sketchesIn([west, north, east, south]: Parameters<BuildingHerd['yieldTo']>[1]): Generator<Kept> {
+    for (const kept of known.values()) {
+      const { x, z, radiusM } = kept.body, reachM = radiusM + (underOf(kept.block) ? HOST_M : 0)
+      if (!kept.isReal && x + reachM >= west && x - reachM <= east && z + reachM >= north && z - reachM <= south) yield kept
+    }
   }
   function keep(source: Source, isAlways: boolean): Kept | null {
     const key = 'block' in source ? source.block : source.real.id, old = known.get(key)
@@ -406,13 +416,17 @@ export function createBuildings(uniforms: CityUniforms, sun: Point, order: { rea
       lot.isShown = false
       return lot
     },
-    yieldTo(isTaken, [west, north, east, south]) {
+    *weigh(isTaken, box) {
+      const found = new Map<Kept, boolean>()
+      for (const kept of [...sketchesIn(box)]) { found.set(kept, isGivingWay(kept.body, kept.block, isTaken)); if (found.size % 8 === 0) yield }
+      weighed = { by: isTaken, found }
+    },
+    yieldTo(isTaken, box) {
+      const found = weighed?.by === isTaken ? weighed.found : null
       taken = isTaken
-      for (const kept of known.values()) {
-        const { x, z, radiusM } = kept.body
-        const reachM = radiusM + (underOf(kept.block) ? HOST_M : 0)
-        if (kept.isReal || x + reachM < west || x - reachM > east || z + reachM < north || z - reachM > south) continue
-        const now = isGivingWay(kept.body, kept.block)
+      weighed = null
+      for (const kept of sketchesIn(box)) {
+        const now = found?.get(kept) ?? isGivingWay(kept.body, kept.block)
         if (now === kept.isTaken) continue
         kept.isTaken = now
         write(kept.id, kept.body, kept.block, modeOf(kept))

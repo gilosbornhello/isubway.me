@@ -1,6 +1,7 @@
 import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, type ShaderMaterial } from 'three'
 import type { Flat } from './city-geometry.ts'
 import { make, type CityUniforms } from './city-material.ts'
+import { createPace, type Pace } from './pace.ts'
 import { mainRailSteps, PART, type Box, type MainRailParts, type MainRailPlan, type Quad } from './main-rail.ts'
 
 // 国铁股道上屏：床面、钢轨、站台、导线、支柱合成一张网格，一次绘制。
@@ -91,25 +92,28 @@ function facesOf({ x, y, z, wide, high, long, heading, ink }: Box): Quad[] {
 export interface MainRailLayer {
   readonly mesh: Mesh
   /** 画出这一处四周的股道，每次只做一点，备好之前旧的先留着。数据没变、挪得不远就什么也不做 */
-  show(plan: MainRailPlan, focus: Flat): void
+  /** isHurried：换了布局就这一帧画完，不分步 */
+  show(plan: MainRailPlan, focus: Flat, isHurried?: boolean, pace?: Pace): void
   dispose(): void
 }
 /** 挪出这么远才重排 */
-const MOVED_M = 90, WORK_MS = 1.5
+const MOVED_M = 90, WORK_MS = 1.5, DUE_MS = 1000
 export function createMainRail(uniforms: CityUniforms): MainRailLayer {
-  const mesh = new Mesh(new BufferGeometry(), bedMaterial(uniforms))
-  let last: { readonly plan: MainRailPlan; readonly focus: Flat } | null = null, work: Generator<void, MainRailParts> | null = null
+  const mesh = new Mesh(new BufferGeometry(), bedMaterial(uniforms)), own = createPace()
+  let last: { readonly plan: MainRailPlan; readonly focus: Flat; readonly sinceMs: number } | null = null, work: Generator<void, MainRailParts> | null = null
   // 顶点是城市坐标，外框不逐次算；东西都在镜头四周，不裁
   mesh.frustumCulled = false
   return {
     mesh,
-    show(plan, focus) {
-      if (last?.plan !== plan || Math.hypot(last.focus.x - focus.x, last.focus.z - focus.z) >= MOVED_M) {
-        last = { plan, focus: { x: focus.x, z: focus.z } }
+    show(plan, focus, isHurried = false, pace = own) {
+      const isWhole = isHurried && last?.plan !== plan
+      // 排到一半又换了布局：手上这份先画出来，再排新的，不从头来
+      if ((!work || isHurried) && (last?.plan !== plan || Math.hypot(last.focus.x - focus.x, last.focus.z - focus.z) >= MOVED_M)) {
+        last = { plan, focus: { x: focus.x, z: focus.z }, sinceMs: performance.now() }
         work = mainRailSteps(plan, last.focus)
       }
-      if (!work) return
-      const fromMs = performance.now()
+      if (!work || !last) return
+      const fromMs = performance.now(), mostMs = isWhole ? Infinity : pace.give(WORK_MS, DUE_MS, last.sinceMs)
       do {
         const step = work.next()
         if (!step.done) continue
@@ -119,8 +123,9 @@ export function createMainRail(uniforms: CityUniforms): MainRailLayer {
         mesh.geometry.dispose()
         mesh.geometry = new BufferGeometry()
         fillBed(mesh.geometry, [...quads, ...boxes.flatMap(facesOf)])
-        return
-      } while (performance.now() - fromMs < WORK_MS)
+        break
+      } while (performance.now() - fromMs < mostMs)
+      pace.took(fromMs)
     },
     dispose() { mesh.geometry.dispose(); mesh.material.dispose(); mesh.removeFromParent() },
   }

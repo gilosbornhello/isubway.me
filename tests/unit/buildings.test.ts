@@ -102,6 +102,26 @@ test('每帧只抄一次：不动就不重抄，走近了部件变多，走远�
   herd.dispose()
 })
 
+test('让位先判好再换，和当场判一样；判的时候画面不动，换的时候不再问', () => {
+  const box = [0, 0, 400, 400] as const, view = { focus: { x: 300, z: 130 }, eye: { x: 300, y: 15, z: 165 }, reachM: 2000, realM: 1500, sight: null }, left = (x: number) => x < 330
+  const shown = (isAhead: boolean) => {
+    const { herd } = herdWith(street)
+    herd.crop(view)
+    const before = counts(herd)
+    let asked = 0
+    const isTaken = ({ x }: Body) => { asked++; return left(x) }
+    if (isAhead) { for (const _ of herd.weigh(isTaken, box)); herd.crop(view); assert.deepEqual(counts(herd), before); assert.ok(asked > 0); asked = 0 }
+    herd.yieldTo(isTaken, box)
+    assert.equal(asked === 0, isAhead)
+    herd.crop(view)
+    const after = counts(herd)
+    assert.notDeepEqual(after, before)
+    herd.dispose()
+    return after
+  }
+  assert.deepEqual(shown(true), shown(false))
+})
+
 test('真实街道：楼画全了的片区示意楼全让开，其余只让压着真楼、真路的', async () => {
   const root = new URL('../../data/shanghai/streets/', import.meta.url), index = checkIndex(JSON.parse(readFileSync(new URL('index.json', root), 'utf8')))
   const tiles = createStreetTiles(index, { tile: async (key) => { const file = readFileSync(new URL(`tiles/${key}.bin`, root)); return file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer } }, { nextFrame: async () => {} })

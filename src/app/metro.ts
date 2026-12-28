@@ -304,9 +304,9 @@ function openTour(root: HTMLElement, { data: { network }, styles, scene, ride, r
   // ---- 选车 ----
 
   function showBrakes(isUsual: boolean): void { brakes.show(choice.route.info.line, isUsual) }
-  const kit = createKitGate(() => { unread.hidden = false; unread.textContent = text.atlas.kitFailed })
+  const kit = createKitGate(() => { view.waitFor(null); unread.hidden = false; unread.textContent = text.atlas.kitFailed })
   function choose(next: MetroChoice): void {
-    if (!kit.has(next.route.info.line, () => choose(next))) return
+    if (!kit.has(next.route.info.line, () => choose(next))) { view.waitFor(next.route.info.line); return }
     run = null
     useFormerRules(false)
     shifts.begin(null)

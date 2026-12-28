@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import type { Plugin, Rolldown } from 'vite'
-import { tightenTemplates } from './slim-glsl.ts'
+import { shortenNumbers, tightenTemplates } from './slim-glsl.ts'
 
 // 脚本里只是资料的两样东西，正式构建时另存成资料文件，运行到那里再读：
 // 点开才看的几份界面文字里的整句，和画面用的大表。源码照旧写在原处，开发和单元测试也读原处的。
@@ -140,5 +140,5 @@ export function waitingWorkers(bundle: Rolldown.OutputBundle): string[] {
 /** 我们自己写在模板里的着色器压紧。要排在去掉行首空白的那一步后面 */
 export const slimShaders = (): Plugin => ({
   name: 'itrain-slim-shaders', apply: 'build', enforce: 'pre',
-  transform: (code, id) => (WORLD.test(id) ? { code: tightenTemplates(code), map: null } : null),
+  transform: (code, id) => (WORLD.test(id) ? { code: tightenTemplates(code, shortenNumbers), map: null } : null),
 })
