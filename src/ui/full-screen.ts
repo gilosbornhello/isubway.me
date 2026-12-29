@@ -8,7 +8,7 @@ import { fullText as words } from './text.full.zh.ts'
 
 const LEFT_KEY = 'itrain:v1:full-left', HINT_KEY = 'itrain:v1:full-hint'
 /** 点了就要开起来或进到画面里的那些 */
-const STARTERS = '.start-begin, .metro-begin, .home-key, .start-metro, .start-atlas, .start-resume, .practice-card'
+const STARTERS = '.start-begin, .metro-begin, .duty-begin, .home-key, .start-metro, .start-atlas, .start-resume, .practice-card'
 /** 进出全屏时系统可能让窗口失焦一下，这么久以内不当成离开 */
 const SWITCH_MS = 1000
 

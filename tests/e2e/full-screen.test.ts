@@ -28,6 +28,98 @@ const count = (page: Page, refuse: boolean) => page.addInitScript({ content: `((
 const asked = (page: Page) => page.evaluate('window.asked')
 const reload = async (page: Page, query = '') => { await page.goto(new URL(`/${query}`, page.url()).href) }
 const dialogs = (page: Page) => page.locator('dialog[open]').count()
+const unsupported = (page: Page) => page.addInitScript({ content: `Object.defineProperty(Document.prototype, 'fullscreenEnabled', { get: () => false }); Object.defineProperty(Document.prototype, 'webkitFullscreenEnabled', { get: () => false })` })
+
+// 直达选线页没有点过首页的「全网驾驶」。画布铺满不能证明发车键申请过浏览器全屏。
+const network = '?ride=network'
+async function depart(page: Page, timed: boolean, touch = true): Promise<void> {
+  const button = page.locator(timed ? '.duty-begin' : '.metro-begin')
+  if (touch) await button.tap()
+  else await button.click()
+  await page.locator('.metro.is-driving').waitFor()
+  await settle(page)
+  const station = page.locator('.metro-next')
+  for (let i = 0; i < 100 && !await station.textContent(); i++) await run(page, 1)
+  assert.ok(await station.textContent())
+  assert.equal(await page.locator('.duty-strip').isVisible(), timed)
+  assert.equal(await dialogs(page), 0)
+  if (touch) {
+    const { canvas, view } = await fit(page)
+    assert.deepEqual(canvas, view)
+  }
+}
+
+describe('全网发车的全屏请求', () => {
+  for (const [width, height] of [[740, 360], [844, 390], [1024, 698]]) {
+    for (const home of [false, true]) for (const timed of [true, false]) {
+      test(`${width}×${height} ${home ? '首页进入' : '直达选线'} · ${timed ? '按时刻表开' : '开这趟车'}只请求一次`, async () => {
+        const { page, end } = await visit('', { size: { width, height } })
+        try {
+          await count(page, false)
+          await reload(page, home ? '' : network)
+          if (home) {
+            await page.locator('.start-metro').tap()
+            await waitFull(page, true)
+          }
+          await arriveInCab(page)
+          assert.deepEqual([await asked(page), await isFull(page)], [home ? 1 : 0, home])
+          await depart(page, timed)
+          assert.equal(await asked(page), 1)
+          await waitFull(page, true)
+          assert.equal(await isFull(page), true)
+          await shoot(page, `发车-${width}-${home ? '首页' : '直达'}-${timed ? '计时' : '普通'}`)
+        } finally { await end() }
+      })
+    }
+  }
+
+  test('退出全屏后回选线和重载再按时刻表开都不强拉，仍能手动进入', async () => {
+    const { page, end } = await visit()
+    try {
+      await count(page, false)
+      await reload(page, network)
+      await arriveInCab(page)
+      await depart(page, false)
+      await waitFull(page, true)
+      const key = page.locator('.hud-guide .key-full')
+      await key.tap()
+      await waitFull(page, false)
+      await settle(page)
+      await page.locator('.key-pause').tap()
+      await page.getByRole('dialog').getByRole('button', { name: '选线', exact: true }).tap()
+      await depart(page, true)
+      assert.deepEqual([await asked(page), await isFull(page)], [1, false])
+      await reload(page, network)
+      await arriveInCab(page)
+      await depart(page, true)
+      assert.deepEqual([await asked(page), await isFull(page)], [0, false])
+      await key.tap()
+      await waitFull(page, true)
+      assert.equal(await asked(page), 1)
+    } finally { await end() }
+  })
+
+  for (const mode of ['电脑', '浏览器拒绝', '不支持全屏']) test(`按时刻表开 · ${mode}也能发车`, async () => {
+    const touch = mode !== '电脑'
+    const { page, end } = await visit('', { touch, size: touch ? { width: 844, height: 390 } : { width: 1280, height: 720 } })
+    try {
+      await count(page, mode === '浏览器拒绝')
+      if (mode === '不支持全屏') await unsupported(page)
+      await reload(page, network)
+      await arriveInCab(page)
+      await depart(page, true, touch)
+      assert.deepEqual([await asked(page), await isFull(page)], [mode === '浏览器拒绝' ? 1 : 0, false])
+      const key = page.locator('.hud-guide .key-full')
+      if (mode === '不支持全屏') {
+        assert.equal(await key.count(), 0)
+        await page.locator('.key-pause').tap()
+        const hint = page.locator('dialog.pause .full-hint')
+        await hint.scrollIntoViewIfNeeded()
+        assert.match(await hint.innerText(), /加到主屏幕/)
+      } else assert.equal(await key.innerText(), '全屏')
+    } finally { await end() }
+  })
+})
 
 describe('手机、平板横过来全屏玩', { concurrency: 3 }, () => {
   test('画布等于视口：三站、全网、漫游，七种大小；转屏和变高后一秒内跟上', async () => {
@@ -83,7 +175,7 @@ describe('手机、平板横过来全屏玩', { concurrency: 3 }, () => {
 
   test('不支持全屏的手机：首页和暂停页有一句怎么办，关掉不再出现；没有全屏按钮', async () => {
     const { page, end } = await visit()
-    await page.addInitScript({ content: `Object.defineProperty(Document.prototype, 'fullscreenEnabled', { get: () => false }); Object.defineProperty(Document.prototype, 'webkitFullscreenEnabled', { get: () => false })` })
+    await unsupported(page)
     await reload(page)
     const hint = page.locator('.full-hint')
     assert.match(await hint.textContent() ?? '', /^在 Safari 点分享，加到主屏幕，就能全屏玩/)
